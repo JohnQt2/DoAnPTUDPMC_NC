@@ -83,4 +83,5 @@ export const QUESTION_TYPE_OPTIONS: Array<{ value: SupportedQuestionType; label:
   { value: 'TONE_SELECTION', label: 'Chọn thanh điệu', desc: 'Luyện nhận biết thanh 1, 2, 3, 4' },
   { value: 'CHARACTER_WRITING', label: 'Tập viết chữ Hán', desc: 'Kiểm tra thứ tự nét viết chữ Hán' },
   { value: 'TEXT_INPUT', label: 'Điền từ / Điền câu', desc: 'Nhập câu trả lời dạng văn bản' },
+  { value: 'READ_ALOUD', label: 'Đọc thành tiếng', desc: 'Hiển thị từ/câu để học viên tự luyện đọc' },
 ];

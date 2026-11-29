@@ -149,8 +149,10 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
     return true;
   });
 
-  // Tổng hợp kiến thức cần ghi nhớ từ các câu hỏi
-  const wrongQuestions = (result.questions || []).filter((q: any) => !q.isCorrect);
+  // Tổng hợp kiến thức cần ghi nhớ từ các câu hỏi (loại trừ hoạt động tự luyện READ_ALOUD)
+  const wrongQuestions = (result.questions || []).filter(
+    (q: any) => !q.isCorrect && q.type !== 'READ_ALOUD'
+  );
 
   const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
   const stateCollectionId =
@@ -386,7 +388,11 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                 </div>
 
                 <div className="flex items-center gap-3">
-                  {q.isCorrect ? (
+                  {q.type === 'READ_ALOUD' ? (
+                    <span className="flex items-center gap-1 text-xs font-bold text-amber-600 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300/40">
+                      Tự luyện (0đ)
+                    </span>
+                  ) : q.isCorrect ? (
                     <span className="flex items-center gap-1 text-xs font-bold text-[#22C55E] px-2.5 py-1 rounded-lg bg-[#ECFDF5] border border-[#22C55E]/30">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Đúng (+{q.earnedScore}đ)
                     </span>
@@ -419,8 +425,8 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                     explanation={q.explanation}
                   />
 
-                  {/* Nút yêu cầu AI giải thích tự động cho các câu sai (Chuẩn bị kiến trúc AI) */}
-                  {!q.isCorrect && (
+                  {/* Nút yêu cầu AI giải thích tự động cho các câu sai (Chuẩn bị kiến trúc AI, không áp dụng READ_ALOUD) */}
+                  {!q.isCorrect && q.type !== 'READ_ALOUD' && (
                     <div className="pt-3 border-t border-[#F3E8D6]">
                       {!hasAiExp ? (
                         <button

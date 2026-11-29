@@ -105,6 +105,11 @@ export class PracticeService {
         return userAnswer.completed === true;
       }
 
+      case 'READ_ALOUD': {
+        // Hoạt động tự luyện đọc thành tiếng, không đánh giá đúng/sai hay chất lượng phát âm
+        return false;
+      }
+
       case 'TEXT_INPUT': {
         if (typeof userAnswer !== 'string' && typeof userAnswer !== 'number') return false;
         // Chuỗi rỗng luôn sai
@@ -839,7 +844,7 @@ export class PracticeService {
         userAnswer: parsedUserAns,
         isCorrect: studentAns?.isCorrect ?? false,
         earnedScore: studentAns?.earnedScore ?? 0,
-        correctAnswer: parsedAnswer,
+        correctAnswer: q.type === 'READ_ALOUD' ? null : parsedAnswer,
         explanation: parsedExplanation,
       };
     });

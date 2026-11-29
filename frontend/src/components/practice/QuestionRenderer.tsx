@@ -1,5 +1,16 @@
-import React, { useState } from 'react';
-import { Check, X, Volume2, ImageOff, AlertCircle } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  Check,
+  X,
+  Volume2,
+  ImageOff,
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  Sparkles,
+  BookOpen,
+} from 'lucide-react';
 import { CharacterWritingQuestion } from './CharacterWritingQuestion';
 
 // Component hiển thị hình ảnh an toàn có fallback
@@ -98,7 +109,506 @@ export const cleanVocab = (zh: any, py: any) => {
   };
 };
 
-interface QuestionRendererProps {
+// ========================================================
+// READ_ALOUD Sequential Practice Player
+// ========================================================
+interface ReadAloudPlayerProps {
+  prompt: any;
+  userAnswer: any;
+  onChangeAnswer: (val: any) => void;
+  readOnly?: boolean;
+  showResult?: boolean;
+  explanation?: any;
+  showAllItems?: boolean;
+}
+
+export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
+  prompt,
+  userAnswer,
+  onChangeAnswer,
+  readOnly = false,
+  showResult = false,
+  explanation,
+  showAllItems = false,
+}) => {
+  const instructionZh = prompt?.instructionZh || prompt?.instruction || '朗读下列音节/词语';
+  const instructionVi = prompt?.instructionVi || 'Đọc thành tiếng các âm tiết/từ dưới đây';
+  const items: Array<{ text?: string; pinyin?: string; hanzi?: string; audioUrl?: string }> =
+    prompt?.items || [];
+  const showPinyin = prompt?.showPinyin !== false;
+  const total = items.length;
+
+  // Initialize from userAnswer (supporting both legacy boolean and new detailed object)
+  const isLegacyCompleted = userAnswer === true || userAnswer?.completed === true;
+  const initialCompletedIndexes: number[] = (() => {
+    if (Array.isArray(userAnswer?.completedItemIndexes)) {
+      return userAnswer.completedItemIndexes.filter((idx: any) => typeof idx === 'number' && idx >= 0 && idx < total);
+    }
+    if (isLegacyCompleted && total > 0) {
+      return items.map((_, i) => i);
+    }
+    return [];
+  })();
+
+  const [completedIndexes, setCompletedIndexes] = useState<Set<number>>(
+    () => new Set(initialCompletedIndexes)
+  );
+
+  const initialIndex = (() => {
+    if (typeof userAnswer?.currentItemIndex === 'number' && userAnswer.currentItemIndex >= 0 && userAnswer.currentItemIndex < total) {
+      return userAnswer.currentItemIndex;
+    }
+    // If some completed, find first uncompleted
+    for (let i = 0; i < total; i++) {
+      if (!initialCompletedIndexes.includes(i)) return i;
+    }
+    return Math.max(0, total - 1);
+  })();
+
+  const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
+  const [showSummary, setShowSummary] = useState<boolean>(() => {
+    if (showResult) return true;
+    return isLegacyCompleted && initialCompletedIndexes.length === total && total > 0;
+  });
+
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Sync state if external userAnswer changes (e.g. initial fetch or page reset)
+  useEffect(() => {
+    if (Array.isArray(userAnswer?.completedItemIndexes)) {
+      setCompletedIndexes(new Set(userAnswer.completedItemIndexes));
+      if (typeof userAnswer.currentItemIndex === 'number' && userAnswer.currentItemIndex >= 0 && userAnswer.currentItemIndex < total) {
+        setCurrentIndex(userAnswer.currentItemIndex);
+      }
+    } else if (userAnswer?.completed === true || userAnswer === true) {
+      setCompletedIndexes(new Set(items.map((_, i) => i)));
+    }
+  }, [userAnswer, total]);
+
+  // Stop audio on index change or unmount
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setIsPlayingAudio(false);
+    }
+  }, [currentIndex, showSummary]);
+
+  const currentItem = items[currentIndex] || {};
+  const hanziText = currentItem.text || currentItem.hanzi || '';
+  const pinyinText = currentItem.pinyin || '';
+  const audioSource = currentItem.audioUrl || prompt?.sampleAudioUrl || null;
+  const isCurrentItemCompleted = completedIndexes.has(currentIndex);
+  const completedCount = completedIndexes.size;
+  const allCompleted = total > 0 && completedCount === total;
+  const progressPercent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+
+  const playSampleAudio = () => {
+    if (!audioSource) return;
+    if (audioRef.current) {
+      if (isPlayingAudio) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        setIsPlayingAudio(false);
+      } else {
+        audioRef.current.play().catch(() => setIsPlayingAudio(false));
+        setIsPlayingAudio(true);
+      }
+    }
+  };
+
+  const handleMarkItemCompleted = () => {
+    if (readOnly) return;
+    const nextSet = new Set(completedIndexes);
+    nextSet.add(currentIndex);
+    setCompletedIndexes(nextSet);
+
+    const isFullyDone = nextSet.size === total;
+    const nextIndex = currentIndex < total - 1 ? currentIndex + 1 : currentIndex;
+
+    onChangeAnswer({
+      completed: isFullyDone,
+      completedItemIndexes: Array.from(nextSet).sort((a, b) => a - b),
+      currentItemIndex: nextIndex,
+    });
+
+    if (currentIndex < total - 1) {
+      setCurrentIndex(nextIndex);
+    } else {
+      setShowSummary(true);
+    }
+  };
+
+  const handleUnmarkCurrentItem = () => {
+    if (readOnly) return;
+    const nextSet = new Set(completedIndexes);
+    nextSet.delete(currentIndex);
+    setCompletedIndexes(nextSet);
+
+    onChangeAnswer({
+      completed: false,
+      completedItemIndexes: Array.from(nextSet).sort((a, b) => a - b),
+      currentItemIndex: currentIndex,
+    });
+  };
+
+  const handleResetAll = () => {
+    if (readOnly) return;
+    setCompletedIndexes(new Set());
+    setCurrentIndex(0);
+    setShowSummary(false);
+    onChangeAnswer({
+      completed: false,
+      completedItemIndexes: [],
+      currentItemIndex: 0,
+    });
+  };
+
+  const handleCompleteActivity = () => {
+    if (readOnly) return;
+    const fullIndexes = items.map((_, i) => i);
+    setCompletedIndexes(new Set(fullIndexes));
+    onChangeAnswer({
+      completed: true,
+      completedItemIndexes: fullIndexes,
+      currentItemIndex: Math.max(0, total - 1),
+    });
+  };
+
+  // If editor requested "Xem toàn bộ nội dung" (Grid proofing view)
+  if (showAllItems) {
+    return (
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <div className="text-sm font-bold font-chinese text-[#1F2937] dark:text-slate-100">
+            {instructionZh}
+          </div>
+          {instructionVi && (
+            <div className="text-xs text-[#6B7280] dark:text-slate-400">
+              {instructionVi}
+            </div>
+          )}
+        </div>
+
+        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
+          <span>Xem toàn bộ nội dung ({total} mục) - Dành cho biên tập viên kiểm tra</span>
+          <span className="text-[11px] font-semibold opacity-80">(0 điểm)</span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+          {items.map((item, idx) => {
+            const h = item.text || item.hanzi || '';
+            const p = item.pinyin || '';
+            const isDone = completedIndexes.has(idx);
+            return (
+              <div
+                key={idx}
+                className={`p-3 rounded-xl border flex flex-col items-center justify-center text-center transition-all ${
+                  isDone
+                    ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/20'
+                    : 'border-[#F3E8D6] dark:border-slate-800 bg-[#FAF7F2] dark:bg-slate-800/50'
+                }`}
+              >
+                <span className="text-[10px] text-slate-400 font-mono mb-1">{idx + 1}</span>
+                {showPinyin && p && (
+                  <span className="text-sm font-mono font-medium text-[#D97706] dark:text-amber-400 leading-tight">
+                    {p}
+                  </span>
+                )}
+                {h && (
+                  <span className="text-base font-bold font-chinese text-[#1F2937] dark:text-slate-100 mt-0.5">
+                    {h}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  // Fallback if no items configured
+  if (total === 0) {
+    return (
+      <div className="p-6 rounded-2xl bg-[#FAF7F2] dark:bg-slate-800/50 border border-[#F3E8D6] dark:border-slate-800 text-center text-slate-500">
+        Hoạt động luyện đọc chưa có nội dung.
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Hidden audio element */}
+      {audioSource && (
+        <audio
+          ref={audioRef}
+          src={audioSource}
+          onEnded={() => setIsPlayingAudio(false)}
+          onError={() => setIsPlayingAudio(false)}
+          preload="none"
+        />
+      )}
+
+      {/* Instruction Header */}
+      <div className="space-y-1">
+        <div className="text-sm font-bold font-chinese text-[#1F2937] dark:text-slate-100">
+          {instructionZh}
+        </div>
+        {instructionVi && (
+          <div className="text-xs text-[#6B7280] dark:text-slate-400">
+            {instructionVi}
+          </div>
+        )}
+      </div>
+
+      {/* Read-Aloud Notice Banner */}
+      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 font-medium">
+          <BookOpen className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          <span>Tự luyện đọc thành tiếng, không chấm phát âm tự động</span>
+        </span>
+        <span className="text-[11px] font-semibold opacity-80">(0 điểm)</span>
+      </div>
+
+      {/* Progress Bar & Counter Header */}
+      <div className="space-y-1.5" aria-live="polite">
+        <div className="flex items-center justify-between text-xs font-medium">
+          <span className="text-slate-600 dark:text-slate-300">
+            Đã luyện: <strong className="text-emerald-600 dark:text-emerald-400">{completedCount}</strong> / {total} mục
+          </span>
+          <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+            {progressPercent}%
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-valuenow={completedCount}
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-label={`Tiến độ luyện đọc ${completedCount} trên ${total} mục`}
+          className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"
+        >
+          <div
+            className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Main Container: Summary Screen OR Sequential Item Card */}
+      {showSummary ? (
+        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-[#F3E8D6] dark:border-slate-800 shadow-sm text-center space-y-5">
+          <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-sm">
+            <Sparkles className="w-8 h-8" />
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-lg font-bold text-[#1F2937] dark:text-slate-100">
+              {allCompleted
+                ? 'Tuyệt vời! Bạn đã hoàn thành tất cả các mục'
+                : `Bạn đã luyện ${completedCount} / ${total} mục`}
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+              {allCompleted
+                ? 'Bạn đã đọc thành tiếng đầy đủ các âm tiết trong bài tập này. Hãy nhấn nút bên dưới để hoàn tất hoạt động.'
+                : 'Bạn có thể xem lại các mục chưa luyện hoặc bấm hoàn thành ngay.'}
+            </p>
+          </div>
+
+          {/* Action buttons on summary */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={handleCompleteActivity}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all cursor-pointer min-h-[44px]"
+              >
+                <Check className="w-4 h-4" />
+                <span>Hoàn thành hoạt động luyện đọc</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowSummary(false);
+                setCurrentIndex(0);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-[#F3E8D6] dark:border-slate-700 hover:border-amber-500 transition-all cursor-pointer min-h-[44px]"
+            >
+              <span>Xem lại các mục</span>
+            </button>
+
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={handleResetAll}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 transition-colors cursor-pointer min-h-[44px]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Luyện lại từ đầu</span>
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center">
+          {/* Card luyện đọc: Focus item duy nhất, căn giữa, kích thước tối ưu */}
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-[#F3E8D6] dark:border-slate-800 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4 min-h-[260px] relative">
+            {/* Header mục: Chỉ số và trạng thái */}
+            <div className="w-full flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 text-xs">
+              <span className="font-mono font-bold text-slate-500 dark:text-slate-400">
+                Mục {currentIndex + 1} / {total}
+              </span>
+
+              <span
+                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${
+                  isCurrentItemCompleted
+                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                }`}
+              >
+                {isCurrentItemCompleted ? (
+                  <>
+                    <Check className="w-3 h-3" />
+                    Đã luyện
+                  </>
+                ) : (
+                  'Chưa luyện'
+                )}
+              </span>
+            </div>
+
+            {/* Pinyin to, rõ ràng */}
+            {showPinyin && pinyinText && (
+              <div className="text-xl sm:text-2xl font-mono font-medium text-[#D97706] dark:text-amber-400 select-all tracking-wide">
+                {pinyinText}
+              </div>
+            )}
+
+            {/* Chữ Hán to, chuẩn font tiếng Trung */}
+            {hanziText ? (
+              <div className="text-3xl sm:text-4xl font-chinese font-bold text-[#1F2937] dark:text-slate-100 select-all leading-tight">
+                {hanziText}
+              </div>
+            ) : (
+              <div className="text-3xl sm:text-4xl font-chinese font-bold text-[#1F2937] dark:text-slate-100 select-all leading-tight">
+                {pinyinText}
+              </div>
+            )}
+
+            {/* Audio sample button (nếu có audioUrl hoặc sampleAudioUrl) */}
+            {audioSource && (
+              <button
+                type="button"
+                onClick={playSampleAudio}
+                aria-label="Nghe mẫu phát âm"
+                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[44px] ${
+                  isPlayingAudio
+                    ? 'bg-amber-500 text-white border-amber-600 animate-pulse'
+                    : 'bg-[#FAF7F2] dark:bg-slate-800 border-[#F3E8D6] dark:border-slate-700 text-[#D97706] dark:text-amber-400 hover:border-amber-500'
+                }`}
+              >
+                <Volume2 className="w-4 h-4" />
+                <span>{isPlayingAudio ? 'Đang phát mẫu...' : 'Nghe mẫu'}</span>
+              </button>
+            )}
+
+            {/* Hint / Reminder for student */}
+            <div className="text-[11px] text-slate-400 dark:text-slate-500 pt-1">
+              Đọc to rõ ràng theo ngữ điệu chuẩn trước khi chuyển sang mục tiếp theo.
+            </div>
+          </div>
+
+          {/* Navigation and Action Toolbar */}
+          <div className="w-full max-w-md pt-4 flex flex-col gap-3">
+            {/* Primary Action Button: "Đã đọc xong" / "Luyện lại mục này" */}
+            <div className="w-full">
+              {!readOnly && (
+                <button
+                  type="button"
+                  onClick={isCurrentItemCompleted ? handleUnmarkCurrentItem : handleMarkItemCompleted}
+                  aria-pressed={isCurrentItemCompleted}
+                  className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold shadow-sm transition-all cursor-pointer min-h-[48px] ${
+                    isCurrentItemCompleted
+                      ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700'
+                      : 'bg-[#F59E0B] hover:bg-[#D97706] text-white active:scale-[0.99]'
+                  }`}
+                >
+                  <Check className="w-4 h-4" />
+                  <span>{isCurrentItemCompleted ? 'Luyện lại mục này' : 'Đã đọc xong (Mục tiếp theo)'}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Prev / Next controls */}
+            <div className="w-full flex items-center justify-between gap-2">
+              <button
+                type="button"
+                disabled={currentIndex === 0}
+                onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
+                aria-label="Quay lại mục trước"
+                className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-[#F3E8D6] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all min-h-[44px]"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Quay lại</span>
+              </button>
+
+              {/* View summary / all button */}
+              <button
+                type="button"
+                onClick={() => setShowSummary(true)}
+                className="text-xs text-slate-500 hover:text-amber-600 font-medium px-2 py-1 transition-colors"
+              >
+                Tổng kết ({completedCount}/{total})
+              </button>
+
+              <button
+                type="button"
+                disabled={currentIndex >= total - 1}
+                onClick={() => setCurrentIndex((prev) => Math.min(total - 1, prev + 1))}
+                aria-label="Chuyển đến mục tiếp theo"
+                className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-[#F3E8D6] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all min-h-[44px]"
+              >
+                <span>Tiếp theo</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Result feedback */}
+      {showResult && (
+        <div className="p-4 rounded-xl bg-[#FAF7F2] dark:bg-slate-900/60 border border-[#F3E8D6] dark:border-slate-800 text-xs space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-[#6B7280]">Trạng thái:</span>
+            <span className={`font-bold ${allCompleted ? 'text-emerald-600' : 'text-slate-500'}`}>
+              {allCompleted
+                ? `Đã hoàn thành hoạt động luyện đọc (${completedCount}/${total} mục)`
+                : `Đang luyện tập (${completedCount}/${total} mục đã hoàn thành)`}
+            </span>
+          </div>
+          {explanation && (
+            <div className="pt-2 border-t border-[#F3E8D6] dark:border-slate-800 text-[#6B7280] leading-relaxed">
+              <span className="font-semibold text-[#1F2937] dark:text-slate-200">Hướng dẫn: </span>
+              <span>
+                {typeof explanation === 'object'
+                  ? explanation.vi || JSON.stringify(explanation)
+                  : explanation}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+
+export interface QuestionRendererProps {
   question: any;
   userAnswer: any;
   onChangeAnswer: (val: any) => void;
@@ -106,6 +616,7 @@ interface QuestionRendererProps {
   showResult?: boolean;
   correctAnswer?: any;
   explanation?: any;
+  showAllItems?: boolean;
 }
 
 export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
@@ -116,6 +627,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   showResult = false,
   correctAnswer,
   explanation,
+  showAllItems = false,
 }) => {
   if (!question) {
     return (
@@ -556,17 +1068,19 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs space-y-2">
             <div className="flex items-start gap-2">
               <span className="font-semibold text-[#6B7280] shrink-0">Đáp án chuẩn:</span>
-              <span className="font-bold text-[#22C55E]">{correctText}</span>
+              <span className="font-bold text-[#22C55E] break-words overflow-wrap-anywhere" style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
+                {correctText}
+              </span>
             </div>
 
             <div className="flex items-start gap-2">
               <span className="font-semibold text-[#6B7280] shrink-0">Bạn đã nhập:</span>
-              <span className={`font-semibold ${rawVal ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`}>
+              <span className={`font-semibold break-words overflow-wrap-anywhere ${rawVal ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`} style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
                 {rawVal || '(Bỏ trống)'}
               </span>
             </div>
 
-            <div className="pt-2 border-t border-[#F3E8D6] text-[#6B7280] leading-relaxed">
+            <div className="pt-2 border-t border-[#F3E8D6] text-[#6B7280] leading-relaxed break-words" style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
               <span>
                 {explanation
@@ -577,6 +1091,21 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
       </div>
+    );
+  }
+
+  // Read Aloud Question (Tự luyện đọc từng mục tuần tự, không chấm điểm phát âm)
+  if (type === 'READ_ALOUD') {
+    return (
+      <ReadAloudPlayer
+        prompt={prompt}
+        userAnswer={userAnswer}
+        onChangeAnswer={onChangeAnswer}
+        readOnly={readOnly}
+        showResult={showResult}
+        explanation={explanation}
+        showAllItems={showAllItems}
+      />
     );
   }
 

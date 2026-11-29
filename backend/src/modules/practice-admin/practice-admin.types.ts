@@ -26,7 +26,8 @@ export type QuestionType =
   | 'LISTEN_AND_CHOOSE'
   | 'TONE_SELECTION'
   | 'CHARACTER_WRITING'
-  | 'TEXT_INPUT';
+  | 'TEXT_INPUT'
+  | 'READ_ALOUD';
 
 export type ExerciseSkill =
   | 'LISTENING'

@@ -1,7 +1,17 @@
 import { Router } from 'express';
+import multer from 'multer';
 import { practiceAdminController } from './practice-admin.controller';
 import { authenticate } from '../../shared/middleware/auth.middleware';
 import { authorize } from '../../shared/middleware/rbac.middleware';
+
+// Cấu hình Multer lưu vào memory để service kiểm tra magic bytes và ghi an toàn
+const uploadImageMulter = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5MB
+    files: 1,
+  },
+});
 
 const router = Router();
 
@@ -52,5 +62,10 @@ router.put('/exercise-sets/:exerciseSetId/questions/reorder', practiceAdminContr
 router.put('/questions/:questionId', practiceAdminController.updateQuestion);
 router.delete('/questions/:questionId', practiceAdminController.deleteQuestion);
 router.post('/questions/:questionId/duplicate', practiceAdminController.duplicateQuestion);
+
+// ==========================================
+// 5. MEDIA UPLOADS
+// ==========================================
+router.post('/media/images', uploadImageMulter.single('file'), practiceAdminController.uploadImage);
 
 export const practiceAdminRoutes = router;

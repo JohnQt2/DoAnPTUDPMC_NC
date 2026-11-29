@@ -12,6 +12,8 @@ import { appConfirm } from '../../lib/dialog';
 
 interface QuestionEditorProps {
   question: PracticeAdminQuestion;
+  collectionId?: number;
+  versionId?: number;
   isEditable: boolean;
   onSave: (data: Partial<PracticeAdminQuestion>) => Promise<void>;
   onDelete: () => Promise<void>;
@@ -20,6 +22,8 @@ interface QuestionEditorProps {
 
 export const QuestionEditor: React.FC<QuestionEditorProps> = ({
   question,
+  collectionId,
+  versionId,
   isEditable,
   onSave,
   onDelete,
@@ -132,7 +136,14 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
             <select
               disabled={!isEditable}
               value={type}
-              onChange={(e) => setType(e.target.value as any)}
+              onChange={(e) => {
+                const nextType = e.target.value as any;
+                setType(nextType);
+                if (nextType === 'READ_ALOUD') {
+                  setScore(0);
+                  setAnswer({ completionRequired: true });
+                }
+              }}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
             >
               {QUESTION_TYPE_OPTIONS.map((opt) => (
@@ -150,11 +161,11 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
             </label>
             <input
               type="number"
-              min="1"
+              min="0"
               max="100"
-              disabled={!isEditable}
-              value={score}
-              onChange={(e) => setScore(parseInt(e.target.value, 10) || 1)}
+              disabled={!isEditable || type === 'READ_ALOUD'}
+              value={type === 'READ_ALOUD' ? 0 : score}
+              onChange={(e) => setScore(parseInt(e.target.value, 10) || 0)}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
           </div>
@@ -181,6 +192,10 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
           type={type}
           prompt={prompt}
           answer={answer}
+          collectionId={collectionId}
+          versionId={versionId}
+          exerciseSetId={question.exerciseSetId}
+          questionId={question.id}
           isEditable={isEditable}
           onChangePrompt={setPrompt}
           onChangeAnswer={setAnswer}

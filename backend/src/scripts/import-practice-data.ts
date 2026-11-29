@@ -74,6 +74,7 @@ export async function importPracticeData(options: {
     'TONE_SELECTION',
     'CHARACTER_WRITING',
     'TEXT_INPUT',
+    'READ_ALOUD',
   ]);
   const seenCodes = new Set<string>();
   const publicMediaDir = path.resolve(__dirname, '../../public');

@@ -1,4 +1,7 @@
 import { Prisma } from '@prisma/client';
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
 import {
@@ -17,6 +20,7 @@ import {
   SubmitPracticeReviewDto,
   RequestPracticeChangesDto,
   PublishPracticeVersionDto,
+  UploadPracticeImageDto,
 } from './practice-admin.dto';
 import {
   CollectionStatus,
@@ -1046,8 +1050,19 @@ export class PracticeAdminService {
             entityType: 'QUESTION',
             entityId: q.id,
             field: 'validation',
-            code: 'QUESTION_STRUCTURE_INVALID',
+            code: validation.code || 'QUESTION_STRUCTURE_INVALID',
             message: `Câu hỏi ${q.code}: ${validation.error}`,
+          });
+        }
+
+        // Với READ_ALOUD, score bắt buộc bằng 0
+        if (q.type === 'READ_ALOUD' && q.score > 0) {
+          errors.push({
+            entityType: 'QUESTION',
+            entityId: q.id,
+            field: 'score',
+            code: 'READ_ALOUD_SCORE_MUST_BE_ZERO',
+            message: `Câu hỏi ${q.code}: READ_ALOUD là hoạt động tự luyện tập phát âm nên điểm số (score) phải bằng 0.`,
           });
         }
 
@@ -2065,6 +2080,202 @@ export class PracticeAdminService {
 
       return { success: true, message: 'Đã sắp xếp lại thứ tự các câu hỏi thành công.' };
     });
+  }
+
+  /**
+   * Xác minh magic bytes của ảnh (PNG, JPEG, WEBP)
+   */
+  private verifyImageMagicBytes(buffer: Buffer): { mime: string; ext: string } {
+    if (!buffer || buffer.length < 12) {
+      throw AppError.badRequest('File không đủ dung lượng hoặc bị hỏng.', 'INVALID_FILE');
+    }
+
+    // PNG: 89 50 4E 47 0D 0A 1A 0A
+    if (
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47 &&
+      buffer[4] === 0x0d &&
+      buffer[5] === 0x0a &&
+      buffer[6] === 0x1a &&
+      buffer[7] === 0x0a
+    ) {
+      return { mime: 'image/png', ext: 'png' };
+    }
+
+    // JPEG / JPG: FF D8 FF
+    if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+      return { mime: 'image/jpeg', ext: 'jpg' };
+    }
+
+    // WEBP: RIFF....WEBP (52 49 46 46 .... 57 45 42 50)
+    if (
+      buffer[0] === 0x52 &&
+      buffer[1] === 0x49 &&
+      buffer[2] === 0x46 &&
+      buffer[3] === 0x46 &&
+      buffer[8] === 0x57 &&
+      buffer[9] === 0x45 &&
+      buffer[10] === 0x42 &&
+      buffer[11] === 0x50
+    ) {
+      return { mime: 'image/webp', ext: 'webp' };
+    }
+
+    // Từ chối SVG, Executable, hoặc định dạng khác
+    const textStart = buffer.subarray(0, 100).toString('utf8').toLowerCase();
+    if (textStart.includes('<svg') || textStart.includes('<?xml')) {
+      throw AppError.badRequest('Định dạng SVG không được hỗ trợ vì lý do bảo mật.', 'SVG_NOT_ALLOWED');
+    }
+
+    throw AppError.badRequest(
+      'Định dạng ảnh không hợp lệ hoặc nội dung file không khớp với header. Chỉ chấp nhận PNG, JPEG, WEBP.',
+      'INVALID_IMAGE_MAGIC_BYTES'
+    );
+  }
+
+  /**
+   * Upload ảnh an toàn phục vụ Practice CMS
+   */
+  async uploadImage(
+    file: Express.Multer.File | undefined,
+    dto: UploadPracticeImageDto,
+    actor: { userId: number; role: string },
+    ipAddress?: string
+  ) {
+    if (!file || !file.buffer || file.buffer.length === 0) {
+      throw AppError.badRequest('Không tìm thấy file ảnh được gửi lên hoặc file rỗng.', 'EMPTY_FILE');
+    }
+
+    // 1. Kiểm tra dung lượng tối đa 5 MiB (5 * 1024 * 1024 bytes)
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.buffer.length > MAX_SIZE) {
+      throw AppError.badRequest('Dung lượng file vượt quá giới hạn 5 MiB.', 'FILE_TOO_LARGE');
+    }
+
+    // 2. Kiểm tra magic bytes và lấy mimeType/extension chuẩn hóa
+    const { mime: verifiedMime, ext: normalizedExt } = this.verifyImageMagicBytes(file.buffer);
+
+    // 3. Tìm version và kiểm tra trạng thái biên tập
+    const version = await prisma.practiceCollectionVersion.findUnique({
+      where: { id: dto.versionId },
+      include: {
+        collection: {
+          include: {
+            level: true,
+          },
+        },
+      },
+    });
+
+    if (!version) {
+      throw AppError.notFound('Phiên bản (version) không tồn tại.', 'VERSION_NOT_FOUND');
+    }
+
+    if (version.collectionId !== dto.collectionId) {
+      throw AppError.badRequest('versionId không thuộc collectionId đã chỉ định.', 'COLLECTION_VERSION_MISMATCH');
+    }
+
+    // Kiểm tra trạng thái bất biến của version: Chỉ cho phép DRAFT hoặc REVISION_REQUIRED
+    this.ensureVersionEditable(version);
+
+    // 4. Kiểm tra quyền sở hữu đối với CONTENT_EDITOR
+    const hasPermission = this.checkOwnership(actor, version);
+    if (!hasPermission) {
+      throw AppError.forbidden(
+        'Bạn không có quyền tải ảnh lên phiên bản bài luyện tập này.',
+        'FORBIDDEN_VERSION_ACCESS'
+      );
+    }
+
+    // 5. Xác định thư mục đích an toàn
+    const levelCode = (version.collection.level?.code || 'hsk1').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const safeCollectionFolder = (version.collection.code || `col-${dto.collectionId}`)
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, '_');
+
+    // Luôn resolve đường dẫn chính xác của backend/public/media
+    const mediaBaseDir = path.resolve(__dirname, '../../../public/media');
+    const uploadsDir = path.join(
+      mediaBaseDir,
+      'practice',
+      levelCode,
+      'images',
+      safeCollectionFolder
+    );
+
+    await fs.promises.mkdir(uploadsDir, { recursive: true });
+
+    // 6. Tạo tên file ngẫu nhiên UUID để chống ghi đè và path traversal
+    const fileUuid = crypto.randomUUID();
+    const storedFileName = `${fileUuid}.${normalizedExt}`;
+    const absoluteFilePath = path.join(uploadsDir, storedFileName);
+
+    // 7. Ghi file lên đĩa
+    await fs.promises.writeFile(absoluteFilePath, file.buffer);
+
+    // 8. Tính SHA-256 Checksum
+    const checksum = crypto.createHash('sha256').update(file.buffer).digest('hex');
+
+    // 9. Tạo public URL chuẩn static
+    const publicUrl = `/media/practice/${levelCode}/images/${safeCollectionFolder}/${storedFileName}`;
+
+    // Lưu vào PracticeMediaAsset
+    const sanitizedOriginalName = path.basename(file.originalname).slice(0, 255);
+    const assetMetadata = JSON.stringify({
+      purpose: dto.purpose,
+      collectionId: dto.collectionId,
+      versionId: dto.versionId,
+      exerciseSetId: dto.exerciseSetId || null,
+      questionId: dto.questionId || null,
+      fileSize: file.buffer.length,
+    });
+
+    const mediaAsset = await prisma.practiceMediaAsset.create({
+      data: {
+        type: 'IMAGE',
+        storagePath: `practice/${levelCode}/images/${safeCollectionFolder}/${storedFileName}`,
+        publicUrl,
+        mimeType: verifiedMime,
+        originalFilename: sanitizedOriginalName,
+        checksum,
+        metadata: assetMetadata,
+      },
+    });
+
+    // Ghi AuditLog (không ghi binary, token, hay absolute filesystem path)
+    await prisma.$transaction(async (tx) => {
+      await this.recordAuditLog(
+        tx,
+        actor.userId,
+        'UPLOAD_PRACTICE_IMAGE',
+        'PracticeMediaAsset',
+        mediaAsset.id,
+        null,
+        {
+          mediaAssetId: mediaAsset.id,
+          publicUrl,
+          mimeType: verifiedMime,
+          fileSize: file.buffer.length,
+          purpose: dto.purpose,
+          collectionId: dto.collectionId,
+          versionId: dto.versionId,
+        },
+        ipAddress
+      );
+    });
+
+    // 10. Trả về Response 201 an toàn
+    return {
+      id: mediaAsset.id,
+      url: publicUrl,
+      fileName: storedFileName,
+      mimeType: verifiedMime,
+      fileSize: file.buffer.length,
+      width: null,
+      height: null,
+    };
   }
 }
 

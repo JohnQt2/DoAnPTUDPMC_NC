@@ -85,14 +85,21 @@ export function validatePracticeQuestion(
   // 3. Semantic check: Phát hiện hoạt động đọc thành tiếng bị gán sai thành TEXT_INPUT
   if (type === 'TEXT_INPUT') {
     const textToCheck = `${String(prompt.instruction || '')} ${String(prompt.text || '')} ${String(prompt.content || '')}`.toLowerCase();
+    const isWriteFillTask =
+      textToCheck.includes('写出') ||
+      textToCheck.includes('viết') ||
+      textToCheck.includes('điền') ||
+      (typeof prompt.promptText === 'string' && prompt.promptText.includes('_'));
+
     const isReadAloudSignal =
-      textToCheck.includes('朗读') ||
-      textToCheck.includes('đọc thành tiếng') ||
-      textToCheck.includes('luyện đọc') ||
-      textToCheck.includes('đọc to các từ') ||
-      textToCheck.includes('đọc to câu') ||
-      textToCheck.includes('đọc to') ||
-      textToCheck.includes('phát âm');
+      !isWriteFillTask &&
+      (textToCheck.includes('朗读') ||
+        textToCheck.includes('đọc thành tiếng') ||
+        textToCheck.includes('luyện đọc') ||
+        textToCheck.includes('đọc to các từ') ||
+        textToCheck.includes('đọc to câu') ||
+        textToCheck.includes('đọc to') ||
+        textToCheck.includes('phát âm'));
 
     if (isReadAloudSignal) {
       return {
@@ -180,6 +187,30 @@ export function validatePracticeQuestion(
     }
 
     case 'TEXT_INPUT': {
+      const hasRealPromptContent =
+        (typeof prompt.text === 'string' && prompt.text.trim().length > 0) ||
+        (typeof prompt.textZh === 'string' && prompt.textZh.trim().length > 0) ||
+        (typeof prompt.content === 'string' && prompt.content.trim().length > 0) ||
+        (typeof prompt.promptText === 'string' && prompt.promptText.trim().length > 0) ||
+        (typeof prompt.questionText === 'string' && prompt.questionText.trim().length > 0) ||
+        (typeof prompt.sentence === 'string' && prompt.sentence.trim().length > 0) ||
+        (typeof prompt.character === 'string' && prompt.character.trim().length > 0) ||
+        (typeof prompt.hanzi === 'string' && prompt.hanzi.trim().length > 0) ||
+        (typeof prompt.word === 'string' && prompt.word.trim().length > 0) ||
+        (typeof prompt.wordZh === 'string' && prompt.wordZh.trim().length > 0) ||
+        (typeof prompt.textBefore === 'string' && prompt.textBefore.trim().length > 0) ||
+        (typeof prompt.textAfter === 'string' && prompt.textAfter.trim().length > 0) ||
+        (typeof prompt.prefix === 'string' && prompt.prefix.trim().length > 0) ||
+        (typeof prompt.suffix === 'string' && prompt.suffix.trim().length > 0);
+
+      if (!hasRealPromptContent) {
+        return {
+          valid: false,
+          code: 'QUESTION_PROMPT_CONTENT_REQUIRED',
+          error: 'TEXT_INPUT phải có nội dung đề bài thực tế (text, content, questionText, character, hanzi, word hoặc textBefore/textAfter). Không thể chỉ có instruction hoặc placeholder.',
+        };
+      }
+
       if (typeof answer.value !== 'string') {
         return { valid: false, code: 'TEXT_INPUT_NOT_STRING', error: 'TEXT_INPUT yêu cầu answer.value là chuỗi văn bản.' };
       }

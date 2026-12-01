@@ -1132,13 +1132,22 @@ export class PracticeAdminService {
         },
       });
 
-      await tx.practiceCollection.update({
-        where: { id: version.collectionId },
-        data: {
-          status: 'IN_REVIEW',
-          updatedById: actor.userId,
-        },
-      });
+      if (version.collection.currentVersionId === null) {
+        await tx.practiceCollection.update({
+          where: { id: version.collectionId },
+          data: {
+            status: 'IN_REVIEW',
+            updatedById: actor.userId,
+          },
+        });
+      } else {
+        await tx.practiceCollection.update({
+          where: { id: version.collectionId },
+          data: {
+            updatedById: actor.userId,
+          },
+        });
+      }
 
       await this.recordAuditLog(
         tx,
@@ -1194,15 +1203,26 @@ export class PracticeAdminService {
         },
       });
 
-      await tx.practiceCollection.update({
-        where: { id: version.collectionId },
-        data: {
-          status: 'REVISION_REQUIRED',
-          reviewedById: actor.userId,
-          reviewedAt: now,
-          updatedById: actor.userId,
-        },
-      });
+      if (version.collection.currentVersionId === null) {
+        await tx.practiceCollection.update({
+          where: { id: version.collectionId },
+          data: {
+            status: 'REVISION_REQUIRED',
+            reviewedById: actor.userId,
+            reviewedAt: now,
+            updatedById: actor.userId,
+          },
+        });
+      } else {
+        await tx.practiceCollection.update({
+          where: { id: version.collectionId },
+          data: {
+            reviewedById: actor.userId,
+            reviewedAt: now,
+            updatedById: actor.userId,
+          },
+        });
+      }
 
       await this.recordAuditLog(
         tx,

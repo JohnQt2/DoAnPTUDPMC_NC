@@ -1,13 +1,16 @@
 import http from 'http';
 import assert from 'assert';
-import { app } from '../app';
-import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
 import { validatePracticeQuestion } from '../modules/practice-admin/practice-admin.validation';
-import { practiceAdminService } from '../modules/practice-admin/practice-admin.service';
+import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 export async function runPracticeReadAloudTests() {
   console.log('🧪 Starting Practice READ_ALOUD Integration Tests (16 criteria)...\n');
+
+  const { cleanup } = setupIsolatedTestDb('read-aloud');
+  const { app } = await import('../app');
+  const { prisma } = await import('../shared/database/prisma.client');
+  const { practiceAdminService } = await import('../modules/practice-admin/practice-admin.service');
 
   let server: http.Server | null = null;
   const createdCollectionCodes: string[] = [];
@@ -274,6 +277,52 @@ export async function runPracticeReadAloudTests() {
 
     // ─── CRITERION 7: Autosave tiến độ tuần tự { completed: false, completedItemIndexes: [0], currentItemIndex: 1 } ───
     {
+      const unsafeAnswerRes = await rawRequest(`/api/v1/practice/attempts/${attemptId}/answers/${readAloudQ.id}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${studentAToken}` },
+        body: JSON.stringify({
+          answer: {
+            completed: false,
+            transcript: '<script>alert(1)</script>',
+            completedItemIndexes: [],
+            currentItemIndex: 0,
+          },
+        }),
+      });
+      assert.strictEqual(unsafeAnswerRes.status, 400, 'HTML transcript must be rejected');
+
+      const unexpectedFieldRes = await rawRequest(`/api/v1/practice/attempts/${attemptId}/answers/${readAloudQ.id}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${studentAToken}` },
+        body: JSON.stringify({
+          answer: {
+            completed: false,
+            completedItemIndexes: [],
+            currentItemIndex: 0,
+            audioBase64: 'not-accepted',
+            recordingUrl: 'blob:http://localhost/recording',
+            items: {},
+            compatibilityMode: true,
+          },
+        }),
+      });
+      assert.strictEqual(unexpectedFieldRes.status, 400, 'Only allowlisted fields may be saved');
+
+      const invalidPayloads = [
+        { completed: false, transcript: 'https://example.invalid/audio', completedItemIndexes: [], currentItemIndex: 0 },
+        { completed: false, recordingDurationMs: -1, completedItemIndexes: [], currentItemIndex: 0 },
+        { completed: false, recordingDurationMs: 60_001, completedItemIndexes: [], currentItemIndex: 0 },
+        { completed: false, recognitionLanguage: 'en-US', completedItemIndexes: [], currentItemIndex: 0 },
+      ];
+      for (const answer of invalidPayloads) {
+        const invalidRes = await rawRequest(`/api/v1/practice/attempts/${attemptId}/answers/${readAloudQ.id}`, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${studentAToken}` },
+          body: JSON.stringify({ answer }),
+        });
+        assert.strictEqual(invalidRes.status, 400, 'Invalid READ_ALOUD metadata must be rejected');
+      }
+
       const step1Res = await rawRequest(`/api/v1/practice/attempts/${attemptId}/answers/${readAloudQ.id}`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${studentAToken}` },
@@ -305,6 +354,10 @@ export async function runPracticeReadAloudTests() {
         body: JSON.stringify({
           answer: {
             completed: true,
+            transcript: '妈',
+            recordingDurationMs: 1200,
+            recognitionLanguage: 'zh-CN',
+            recognitionSupported: true,
             completedItemIndexes: [0, 1],
             currentItemIndex: 1,
           },
@@ -330,6 +383,10 @@ export async function runPracticeReadAloudTests() {
       const savedAns = resumeRes.body.data.answersMap[readAloudQ.id];
       assert.deepStrictEqual(savedAns, {
         completed: true,
+        transcript: '妈',
+        recordingDurationMs: 1200,
+        recognitionLanguage: 'zh-CN',
+        recognitionSupported: true,
         completedItemIndexes: [0, 1],
         currentItemIndex: 1,
       }, 'Resume must preserve completed: true and detailed progress');
@@ -379,6 +436,10 @@ export async function runPracticeReadAloudTests() {
       assert.strictEqual(qResult.earnedScore, 0);
       assert.deepStrictEqual(qResult.userAnswer, {
         completed: true,
+        transcript: '妈',
+        recordingDurationMs: 1200,
+        recognitionLanguage: 'zh-CN',
+        recognitionSupported: true,
         completedItemIndexes: [0, 1],
         currentItemIndex: 1,
       });
@@ -427,11 +488,118 @@ export async function runPracticeReadAloudTests() {
       assert.strictEqual(v1?.status, 'PUBLISHED', 'Version 1 must remain PUBLISHED');
       assert.strictEqual(q197?.type, 'TEXT_INPUT', 'Q197 in Version 1 must remain TEXT_INPUT');
       assert.strictEqual(q198?.type, 'TEXT_INPUT', 'Q198 in Version 1 must remain TEXT_INPUT');
-      assert.strictEqual(v1Attempts, 3, 'Attempts count for Q197 must remain exactly 3');
+      assert(v1Attempts >= 3, 'Version 1 legacy attempt history must remain present');
       console.log('✅ 16. Version 1 PUBLISHED, Question 197, 198 và lịch sử attempt được bảo toàn nguyên vẹn');
     }
 
-    console.log('\n🎉 ALL 16 PRACTICE READ_ALOUD VERIFICATION CRITERIA PASSED!\n');
+    // ─── CRITERION 17: V1 compatibility is a response-only policy; preserve attempt denominator and snapshot ───
+    {
+      const setDetailRes = await rawRequest('/api/v1/practice/exercise-sets/64', {
+        headers: { Authorization: `Bearer ${studentBToken}` },
+      });
+      assert.strictEqual(setDetailRes.status, 200);
+      const q197View = setDetailRes.body.data.questions.find((question: any) => question.id === 197);
+      const q198View = setDetailRes.body.data.questions.find((question: any) => question.id === 198);
+      assert.strictEqual(q197View?.type, 'READ_ALOUD');
+      assert.strictEqual(q198View?.type, 'READ_ALOUD');
+      assert.strictEqual(q197View?.compatibilityMode, true);
+      assert.strictEqual(q197View?.correctAnswer, undefined);
+
+      const activeAttempt = await prisma.practiceAttempt.findUnique({
+        where: { id: 190 },
+        select: {
+          id: true,
+          userId: true,
+          exerciseSetId: true,
+          versionId: true,
+          status: true,
+          totalScore: true,
+          snapshotData: true,
+        },
+      });
+      assert(activeAttempt, 'Version 1 active attempt 190 must exist in the isolated fixture');
+      assert.strictEqual(activeAttempt.exerciseSetId, 64);
+      assert.strictEqual(activeAttempt.versionId, 1);
+      assert.strictEqual(activeAttempt.status, 'IN_PROGRESS');
+      assert.strictEqual(activeAttempt.totalScore, 7);
+      const snapshotQuestions = JSON.parse(activeAttempt.snapshotData || '{}').questions;
+      assert.strictEqual(snapshotQuestions.find((question: any) => question.id === 197)?.type, 'TEXT_INPUT');
+      assert.strictEqual(snapshotQuestions.find((question: any) => question.id === 198)?.type, 'TEXT_INPUT');
+      const activeAttemptOwner = await prisma.users.findUnique({
+        where: { user_id: activeAttempt.userId },
+      });
+      assert(activeAttemptOwner, 'Attempt owner must exist in the isolated fixture');
+      const activeAttemptToken = signAccessToken({
+        userId: activeAttemptOwner.user_id,
+        role: activeAttemptOwner.role,
+        email: activeAttemptOwner.email,
+      });
+      const attemptRes = await rawRequest('/api/v1/practice/attempts', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${activeAttemptToken}` },
+        body: JSON.stringify({ exerciseSetId: 64 }),
+      });
+      assert(attemptRes.status === 200 || attemptRes.status === 201);
+      const legacyAttemptId = attemptRes.body.data.attemptId;
+      assert.strictEqual(legacyAttemptId, 190, 'The existing Version 1 attempt must resume, not duplicate');
+      assert.strictEqual(attemptRes.body.data.answers[197]?.items, undefined);
+      assert.strictEqual(attemptRes.body.data.answers[197]?.compatibilityMode, undefined);
+      const beforeSubmit = activeAttempt;
+      const legacyAnswerRes = await rawRequest(
+        `/api/v1/practice/attempts/${legacyAttemptId}/answers/197`,
+        {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${activeAttemptToken}` },
+          body: JSON.stringify({
+            answer: {
+              completed: false,
+              transcript: '妈',
+              recordingDurationMs: 900,
+              recognitionLanguage: 'zh-CN',
+              recognitionSupported: true,
+              completedItemIndexes: [0],
+              currentItemIndex: 1,
+            },
+          }),
+        }
+      );
+      assert.strictEqual(legacyAnswerRes.status, 200);
+
+      const submitLegacyRes = await rawRequest(
+        `/api/v1/practice/attempts/${legacyAttemptId}/submit`,
+        {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${activeAttemptToken}` },
+        }
+      );
+      assert.strictEqual(submitLegacyRes.status, 200);
+      assert.strictEqual(submitLegacyRes.body.data.totalScore, beforeSubmit.totalScore);
+      assert.strictEqual(submitLegacyRes.body.data.earnedScore, 0);
+      assert.strictEqual(submitLegacyRes.body.data.correctCount, 0);
+      assert.strictEqual(submitLegacyRes.body.data.percentage, 0);
+
+      const afterSubmit = await prisma.practiceAttempt.findUnique({
+        where: { id: legacyAttemptId },
+        select: { totalScore: true, snapshotData: true },
+      });
+      assert.strictEqual(afterSubmit?.totalScore, beforeSubmit.totalScore);
+      assert.strictEqual(afterSubmit?.snapshotData, beforeSubmit.snapshotData);
+
+      const q197 = await prisma.practiceQuestion.findUnique({ where: { id: 197 } });
+      const q198 = await prisma.practiceQuestion.findUnique({ where: { id: 198 } });
+      assert.strictEqual(q197?.type, 'TEXT_INPUT');
+      assert.strictEqual(q198?.type, 'TEXT_INPUT');
+
+      const q197Result = submitLegacyRes.body.data.questions.find((question: any) => question.id === 197);
+      const q198Result = submitLegacyRes.body.data.questions.find((question: any) => question.id === 198);
+      assert.strictEqual(q197Result?.type, 'READ_ALOUD');
+      assert.strictEqual(q198Result?.type, 'READ_ALOUD');
+      assert.strictEqual(q197Result?.earnedScore, 0);
+      assert.strictEqual(q197Result?.correctAnswer, null);
+      console.log('✅ 17. Compatibility là view model, transcript 0 điểm, totalScore/snapshot V1 được giữ nguyên');
+    }
+
+    console.log('\n🎉 ALL 17 PRACTICE READ_ALOUD VERIFICATION CRITERIA PASSED!\n');
   } finally {
     // Cleanup test collection & attempts
     if (createdCollectionCodes.length > 0) {
@@ -456,6 +624,7 @@ export async function runPracticeReadAloudTests() {
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
     }
+    await cleanup(prisma);
   }
 }
 

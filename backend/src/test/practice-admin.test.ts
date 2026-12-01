@@ -1,11 +1,14 @@
 import http from 'http';
 import assert from 'assert';
-import { app } from '../app';
-import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
+import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 async function runPracticeAdminTests() {
   console.log('🧪 Starting Practice CMS Admin Integration Tests (30 verification criteria)...\n');
+
+  const { cleanup } = setupIsolatedTestDb('admin');
+  const { app } = await import('../app');
+  const { prisma } = await import('../shared/database/prisma.client');
 
   let server: http.Server | null = null;
   const createdTestCollectionCodes: string[] = [];
@@ -851,6 +854,7 @@ async function runPracticeAdminTests() {
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
     }
+    await cleanup(prisma);
   }
 }
 

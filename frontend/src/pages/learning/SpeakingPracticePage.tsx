@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
 import { PathMap, PathNode } from '../../components/PathMap';
@@ -65,6 +65,23 @@ export const SpeakingPracticePage: React.FC = () => {
       return [];
     }
   });
+  const recognitionRef = useRef<any>(null);
+
+  const releaseRecognition = (abort: boolean, updateUi = false) => {
+    const recognition = recognitionRef.current;
+    recognitionRef.current = null;
+    if (recognition) {
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      try {
+        if (abort) recognition.abort();
+      } catch {
+        recognitionRef.current = null;
+      }
+    }
+    if (updateUi) setIsListening(false);
+  };
 
   const filteredList =
     levelFilter === 'ALL'
@@ -73,6 +90,7 @@ export const SpeakingPracticePage: React.FC = () => {
 
   const safeIndex = currentIndex < filteredList.length ? currentIndex : 0;
   const item = filteredList[safeIndex] || HANPEAK_SPEAKING_BANK[0];
+  useEffect(() => () => releaseRecognition(true), [item.id]);
 
   const speakText = (text: string, rate = speechRate) => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -95,6 +113,7 @@ export const SpeakingPracticePage: React.FC = () => {
   };
 
   const startRecording = () => {
+    if (recognitionRef.current) releaseRecognition(true, true);
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
@@ -107,6 +126,7 @@ export const SpeakingPracticePage: React.FC = () => {
     recognition.lang = 'zh-CN';
     recognition.interimResults = false;
     recognition.maxAlternatives = 1;
+    recognitionRef.current = recognition;
 
     setIsListening(true);
     setSpokenText(null);
@@ -114,6 +134,7 @@ export const SpeakingPracticePage: React.FC = () => {
     setFeedback('idle');
 
     recognition.onresult = (event: any) => {
+      if (recognitionRef.current !== recognition) return;
       const transcript = (event.results?.[0]?.[0]?.transcript || '').trim();
       setSpokenText(transcript);
       const pct = evaluateSpeech(transcript, item.hanzi);
@@ -132,18 +153,29 @@ export const SpeakingPracticePage: React.FC = () => {
     };
 
     recognition.onerror = () => {
+      if (recognitionRef.current !== recognition) return;
+      releaseRecognition(true);
       setIsListening(false);
       setFeedback('try_again');
     };
 
     recognition.onend = () => {
+      if (recognitionRef.current !== recognition) return;
+      releaseRecognition(false);
       setIsListening(false);
     };
 
-    recognition.start();
+    try {
+      recognition.start();
+    } catch {
+      releaseRecognition(true);
+      setIsListening(false);
+      setFeedback('unsupported');
+    }
   };
 
   const selectSentence = (idx: number) => {
+    releaseRecognition(true, true);
     setCurrentIndex(idx);
     setSpokenText(null);
     setScorePercent(null);
@@ -151,6 +183,7 @@ export const SpeakingPracticePage: React.FC = () => {
   };
 
   const openSentenceOnStudio = (sentenceId: number) => {
+    releaseRecognition(true, true);
     setLevelFilter('ALL');
     const idx = HANPEAK_SPEAKING_BANK.findIndex((s) => s.id === sentenceId);
     setCurrentIndex(idx >= 0 ? idx : 0);

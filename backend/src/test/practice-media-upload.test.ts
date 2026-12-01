@@ -2,12 +2,15 @@ import http from 'http';
 import assert from 'assert';
 import path from 'path';
 import fs from 'fs';
-import { app } from '../app';
-import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
+import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 export async function runPracticeMediaUploadTests() {
   console.log('🧪 Starting Practice Media Upload Integration Tests...\n');
+
+  const { cleanup } = setupIsolatedTestDb('media-upload');
+  const { app } = await import('../app');
+  const { prisma } = await import('../shared/database/prisma.client');
 
   let server: http.Server | null = null;
   const createdMediaAssetIds: number[] = [];
@@ -348,6 +351,7 @@ export async function runPracticeMediaUploadTests() {
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
     }
+    await cleanup(prisma);
   }
 }
 

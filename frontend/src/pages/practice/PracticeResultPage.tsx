@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
 import { QuestionRenderer } from '../../components/practice/QuestionRenderer';
+import { enterPracticeExercise, getPracticeExerciseRoute } from './practice-navigation';
 import {
   Trophy,
   CheckCircle2,
@@ -164,7 +165,13 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
 
   const backUrl = stateCollectionId
     ? `#/practice/collections/${stateCollectionId}`
-    : '#/practice';
+    : '#/exams/workbook';
+  const retryReturnTo = stateCollectionId ? backUrl : '#/exams/workbook';
+  const retryRoute = getPracticeExerciseRoute({
+    exerciseSetId: result.exerciseSetId,
+    collectionId: stateCollectionId,
+    returnTo: retryReturnTo,
+  });
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-24">
@@ -259,7 +266,12 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
         {/* Action Buttons */}
         <div className="flex items-center gap-3 pt-4 border-t border-[#F3E8D6] flex-wrap">
           <a
-            href={`#/practice/exercise/${result.exerciseSetId}`}
+            href={retryRoute}
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              void enterPracticeExercise(retryRoute);
+            }}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F59E0B] hover:bg-[#D97706] text-white transition-all shadow-sm"
           >
             <RotateCcw className="w-4 h-4" />

@@ -13,10 +13,6 @@ import {
   Award,
   Play,
   CheckCircle2,
-  AlarmClock,
-  Target,
-  ArrowRight,
-  ArrowLeft,
   History,
   RotateCcw,
   Sparkles,
@@ -109,16 +105,14 @@ const CATEGORIES = [
 ] as const;
 
 interface ExamListPageProps {
-  initialTab?: 'MOCK_EXAM' | 'WORKBOOK';
+  initialTab: 'MOCK_EXAM' | 'WORKBOOK';
 }
 
 export const ExamListPage: React.FC<ExamListPageProps> = ({ initialTab }) => {
   const cachedTests = getCached<TestSummary[]>('exams:list');
   const cachedSubs = getCached<any[]>('exams:submissions');
 
-  const [section, setSection] = useState<'MOCK_EXAM' | 'WORKBOOK' | null>(
-    initialTab ?? null
-  );
+  const section = initialTab;
   const [selectedLevel, setSelectedLevel] = useState<string>('HSK1');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
@@ -132,10 +126,6 @@ export const ExamListPage: React.FC<ExamListPageProps> = ({ initialTab }) => {
   const [levelCounts, setLevelCounts] = useState<Record<string, number>>({});
 
   const [loading, setLoading] = useState(!cachedTests);
-
-  useEffect(() => {
-    setSection(initialTab ?? null);
-  }, [initialTab]);
 
   // Load Mock Exam data
   useEffect(() => {
@@ -179,13 +169,22 @@ export const ExamListPage: React.FC<ExamListPageProps> = ({ initialTab }) => {
 
         const colItems = colRes?.items || [];
         setCollections(colItems);
-        setPracticeHistory(historyRes?.items || []);
+        const rawHistory = historyRes?.items || [];
+        const cleanHistory = rawHistory.filter((h: any) => {
+          const code = String(h?.collectionCode || '').trim().toUpperCase();
+          if (!code) return false;
+          if (/^TEST-|^PHASE1-/.test(code)) return false;
+          if (h?.collectionStatus === 'ARCHIVED') return false;
+          return true;
+        });
+        setPracticeHistory(cleanHistory);
 
         // Count per level
         const counts: Record<string, number> = {
           HSK1: 0, HSK2: 0, HSK3: 0, HSK4: 0, HSK5: 0, HSK6: 0,
         };
-        (allColRes?.items || []).forEach((c) => {
+        const countSource = (allColRes?.items && allColRes.items.length > 0) ? allColRes.items : colItems;
+        countSource.forEach((c) => {
           const lvl = c.levelCode?.toUpperCase();
           if (counts[lvl] !== undefined) {
             counts[lvl]++;
@@ -212,128 +211,13 @@ export const ExamListPage: React.FC<ExamListPageProps> = ({ initialTab }) => {
   // In-progress collections for "Tiếp tục làm"
   const inProgressCollections = collections.filter((c) => c.userStatus === 'IN_PROGRESS');
 
-  // Mode Selection View
-  if (!section) {
-    return (
-      <div className="max-w-5xl mx-auto py-10 px-4 sm:px-6 space-y-8">
-        <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl font-display font-black text-slate-900 dark:text-white tracking-tight">
-            Đề thi HSK
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Chọn chế độ làm bài trước khi vào kho đề. Bạn có thể đổi chế độ bất cứ lúc nào.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Card 1: Mô phỏng thi thật */}
-          <button
-            type="button"
-            onClick={() => {
-              window.location.hash = '#/mock-exams';
-            }}
-            className="group relative overflow-hidden rounded-[26px] p-7 sm:p-8 text-left bg-white dark:bg-[#141a22] border border-slate-200/90 dark:border-white/10 hover:border-[#C41E3A]/60 shadow-sm hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[270px]"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-8 -right-8 w-36 h-36 rounded-bl-[72px] bg-[#C41E3A]/[0.08] dark:bg-[#C41E3A]/[0.16] transition-transform duration-300 group-hover:scale-105"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute right-5 bottom-2 font-hanzi-serif font-black text-[96px] leading-none text-[#C41E3A]/[0.08] dark:text-[#C41E3A]/[0.15]"
-            >
-              考
-            </span>
-
-            <div className="relative z-10 space-y-5">
-              <div className="w-12 h-12 rounded-2xl bg-[#C41E3A] text-white flex items-center justify-center shadow-[0_4px_0_#8A1228]">
-                <AlarmClock className="w-6 h-6" />
-              </div>
-
-              <div className="space-y-2.5">
-                <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white">
-                  Mô phỏng thi thật
-                </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
-                  Đây là bản mô phỏng sát nhất với phòng thi thật: cùng giao diện tiếng Trung, cùng cách tính giờ, cùng quy tắc không được quay lại phần trước — để bạn thi thử với đúng áp lực như thi thật.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative z-10 pt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[#C41E3A] group-hover:gap-3 transition-all">
-              <span>Vào kho đề</span>
-              <ArrowRight className="w-4 h-4" />
-            </div>
-          </button>
-
-          {/* Card 2: Luyện tập */}
-          <button
-            type="button"
-            onClick={() => setSection('WORKBOOK')}
-            className="group relative overflow-hidden rounded-[26px] p-7 sm:p-8 text-left bg-white dark:bg-[#141a22] border border-slate-200/90 dark:border-white/10 hover:border-[#C41E3A]/60 shadow-sm hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[270px]"
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-8 -right-8 w-36 h-36 rounded-bl-[72px] bg-[#C41E3A]/[0.08] dark:bg-[#C41E3A]/[0.16] transition-transform duration-300 group-hover:scale-105"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute right-5 bottom-2 font-hanzi-serif font-black text-[96px] leading-none text-[#C41E3A]/[0.08] dark:text-[#C41E3A]/[0.15]"
-            >
-              练
-            </span>
-
-            <div className="relative z-10 space-y-5">
-              <div className="w-12 h-12 rounded-2xl bg-[#C41E3A] text-white flex items-center justify-center shadow-[0_4px_0_#8A1228]">
-                <Target className="w-6 h-6" />
-              </div>
-
-              <div className="space-y-2.5">
-                <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white">
-                  Luyện tập
-                </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
-                  Học từng bước với hướng dẫn đi kèm. Luyện riêng theo phần hoặc dạng bài bạn muốn, xem ngay đáp án và lời thoại sau khi làm xong.
-                </p>
-              </div>
-            </div>
-
-            <div className="relative z-10 pt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[#C41E3A] group-hover:gap-3 transition-all">
-              <span>Vào kho đề</span>
-              <ArrowRight className="w-4 h-4" />
-            </div>
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6">
-      {/* Compact Header with Back / Mode Switch */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setSection(null)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl glass-light text-xs font-bold text-slate-700 hover:text-[#C41E3A] cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Đổi chế độ</span>
-          </button>
-          <h1 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white">
-            {section === 'MOCK_EXAM' ? 'Mô phỏng thi thật' : 'Luyện tập Sách bài tập & Bộ đề'}
-          </h1>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setSection(section === 'MOCK_EXAM' ? 'WORKBOOK' : 'MOCK_EXAM')}
-          className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-[#C41E3A] hover:bg-rose-50 dark:hover:bg-rose-950/20 cursor-pointer"
-        >
-          Chuyển sang {section === 'MOCK_EXAM' ? 'Luyện tập' : 'Mô phỏng thi thật'}
-        </button>
-      </div>
+      <header>
+        <h1 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white">
+          {section === 'MOCK_EXAM' ? 'Mô phỏng thi thật' : 'Luyện tập Sách bài tập & Bộ đề'}
+        </h1>
+      </header>
 
       {/* HSK 1–6 Level Pills */}
       <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl glass-light w-fit">
@@ -551,7 +435,14 @@ export const ExamListPage: React.FC<ExamListPageProps> = ({ initialTab }) => {
                         <span
                           className={`px-3 py-1 rounded-full text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad}`}
                         >
-                          {`BÀI TẬP 0${idx + 1} • ${col.levelCode.replace('HSK', 'HSK ')}`}
+                          {(() => {
+                          const match = col.code?.match(/-L(\d+)/i);
+                          const levelLabel = col.levelCode.replace('HSK', 'HSK ');
+                          if (match) {
+                            return `BÀI ${match[1].padStart(2, '0')} • ${levelLabel}`;
+                          }
+                          return `LUYỆN TẬP • ${levelLabel}`;
+                        })()}
                         </span>
                         {col.bestScore !== null && (
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800">

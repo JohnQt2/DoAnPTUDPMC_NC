@@ -1,11 +1,14 @@
 import http from 'http';
 import assert from 'assert';
-import { app } from '../app';
-import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
+import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 export async function runPracticeWorkflowRefreshTests() {
   console.log('🧪 Starting Practice Workflow Refresh & Review State Integration Tests...\n');
+
+  const { cleanup } = setupIsolatedTestDb('workflow-refresh');
+  const { app } = await import('../app');
+  const { prisma } = await import('../shared/database/prisma.client');
 
   let server: http.Server | null = null;
   const createdCollectionCodes: string[] = [];
@@ -214,6 +217,7 @@ export async function runPracticeWorkflowRefreshTests() {
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
     }
+    await cleanup(prisma);
   }
 }
 

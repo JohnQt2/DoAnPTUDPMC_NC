@@ -348,7 +348,7 @@ export const Sidebar: React.FC<{
     return [
       { label: 'Quản lý khóa học', hash: '#/admin/courses', icon: BookOpen },
       { label: 'Ngân hàng câu hỏi', hash: '#/admin/questions', icon: FileQuestion },
-      { label: 'Đề thi thử HSK', hash: '#/admin/exams', icon: FileText },
+      { label: 'Đề thi thử HSK', hash: '#/exams/manage', icon: FileText },
       ...(isSuperAdmin
         ? [{ label: 'Người dùng & Phân quyền', hash: '#/admin/users', icon: Users }]
         : []),
@@ -359,7 +359,13 @@ export const Sidebar: React.FC<{
     if (isAdmin) {
       if (basePath.startsWith('#/admin/questions')) return '#/admin/questions';
       if (basePath.startsWith('#/admin/users') && isSuperAdmin) return '#/admin/users';
-      if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) return '#/admin/exams';
+      if (
+        basePath.startsWith('#/exams/manage') ||
+        basePath.startsWith('#/teacher/exams') ||
+        basePath.startsWith('#/admin/exams')
+      ) {
+        return '#/exams/manage';
+      }
       return '#/admin/courses';
     }
     if (
@@ -389,8 +395,6 @@ export const Sidebar: React.FC<{
     if (basePath.startsWith('#/speak-learn') || basePath === '#/pinyin') return '#/speak-learn';
     if (basePath.startsWith('#/speak-practice')) return '#/speak-practice';
     if (
-      basePath.startsWith('#/mock-exams') ||
-      basePath.startsWith('#/mock-exam/') ||
       basePath.startsWith('#/exams') ||
       basePath.startsWith('#/quizzes') ||
       basePath.startsWith('#/test')

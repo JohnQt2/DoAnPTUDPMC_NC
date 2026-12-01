@@ -8,6 +8,7 @@ import {
   createDefaultTrueFalseOptions,
   normalizeMcqOptions,
   normalizeCorrectAnswer,
+  formatQuestionTypeLabel,
   OptionItem,
 } from './exam-helpers';
 
@@ -120,14 +121,46 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   const [saving, setSaving] = useState(false);
   const [uploadingMedia, setUploadingMedia] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const messageTimerRef = useRef<number | null>(null);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
+
+  const dismissMessage = () => {
+    if (messageTimerRef.current !== null) {
+      window.clearTimeout(messageTimerRef.current);
+      messageTimerRef.current = null;
+    }
+    setMessage(null);
+  };
+
+  useEffect(() => {
+    if (messageTimerRef.current !== null) {
+      window.clearTimeout(messageTimerRef.current);
+      messageTimerRef.current = null;
+    }
+    if (!message) return;
+
+    const delayMs = message.type === 'error' ? 4000 : 3000;
+    messageTimerRef.current = window.setTimeout(() => {
+      setMessage(null);
+      messageTimerRef.current = null;
+    }, delayMs);
+
+    return () => {
+      if (messageTimerRef.current !== null) {
+        window.clearTimeout(messageTimerRef.current);
+        messageTimerRef.current = null;
+      }
+    };
+  }, [message]);
 
   const [confirmModal, setConfirmModal] = useState<{
     title: string;
-    message: string;
+    message: React.ReactNode;
     confirmText?: string;
-    onConfirm: () => void;
+    variant?: 'danger' | 'publish' | 'neutral';
+    onConfirm: () => Promise<void> | void;
   } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   // Audio testing preview
   const [playingAudioUrl, setPlayingAudioUrl] = useState<string | null>(null);
@@ -171,6 +204,36 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     (sum, sec) => sum + sec.questions.length,
     0
   );
+
+  const resetEditorForm = () => {
+    setEditingExamId(null);
+    setCode('');
+    setTitle('');
+    setDescription('');
+    setHskLevel(1);
+    setPassScore(120);
+    setStatus('DRAFT');
+    setSections([
+      {
+        section_type: 'LISTENING',
+        title: 'Phần 1: Nghe hiểu (听力理解)',
+        order_index: 1,
+        duration_minutes: 15,
+        audio_url: '',
+        questions: [],
+      },
+      {
+        section_type: 'READING',
+        title: 'Phần 2: Đọc hiểu (阅读理解)',
+        order_index: 2,
+        duration_minutes: 15,
+        audio_url: '',
+        questions: [],
+      },
+    ]);
+    setActiveSectionTab(0);
+    setPlayingAudioUrl(null);
+  };
 
   const handleOpenCreateNew = () => {
     setEditingExamId(null);
@@ -336,18 +399,81 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       title: 'Xóa đề thi',
       message: `Bạn có chắc chắn muốn xóa đề thi "${examTitle}"? Tất cả câu hỏi và lượt thi liên quan sẽ bị xóa vĩnh viễn.`,
       confirmText: 'Xóa đề thi',
+      variant: 'danger',
       onConfirm: async () => {
         try {
+          setConfirmLoading(true);
           await api.delete(`/exams/${examId}`);
           setMessage({ text: 'Đã xóa đề thi thành công.', type: 'success' });
-          fetchExams();
+          await fetchExams();
         } catch (err: any) {
           setMessage({ text: err.message || 'Không thể xóa đề thi.', type: 'error' });
         } finally {
+          setConfirmLoading(false);
           setConfirmModal(null);
         }
       },
     });
+  };
+
+  const handleToggleExamStatus = (ex: any, targetStatus: 'PUBLISHED' | 'DRAFT') => {
+    if (targetStatus === 'PUBLISHED') {
+      setConfirmModal({
+        title: 'Xuất bản đề thi?',
+        message: (
+          <>
+            Đề thi <strong className="text-stone-900">{ex.title} - {ex.code}</strong> sẽ được công khai để học viên có thể nhìn thấy và tham gia thi.
+          </>
+        ),
+        confirmText: 'Xác nhận xuất bản',
+        variant: 'publish',
+        onConfirm: async () => {
+          try {
+            setConfirmLoading(true);
+            await api.patch(`/exams/${ex.id}/status`, { status: 'PUBLISHED' });
+            setMessage({ text: 'Đã xuất bản đề thi thành công!', type: 'success' });
+            await fetchExams();
+          } catch (err: any) {
+            setMessage({
+              text:
+                err.message ||
+                'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi trước khi xuất bản.',
+              type: 'error',
+            });
+          } finally {
+            setConfirmLoading(false);
+            setConfirmModal(null);
+          }
+        },
+      });
+    } else {
+      setConfirmModal({
+        title: 'Chuyển đề thi về bản nháp?',
+        message: (
+          <>
+            Đề thi <strong className="text-stone-900">{ex.title} - {ex.code}</strong> sẽ tạm ẩn khỏi danh sách làm bài của học viên.
+          </>
+        ),
+        confirmText: 'Chuyển về nháp',
+        variant: 'neutral',
+        onConfirm: async () => {
+          try {
+            setConfirmLoading(true);
+            await api.patch(`/exams/${ex.id}/status`, { status: 'DRAFT' });
+            setMessage({ text: 'Đã chuyển đề thi về trạng thái Bản nháp.', type: 'success' });
+            await fetchExams();
+          } catch (err: any) {
+            setMessage({
+              text: err.message || 'Không thể cập nhật trạng thái đề thi.',
+              type: 'error',
+            });
+          } finally {
+            setConfirmLoading(false);
+            setConfirmModal(null);
+          }
+        },
+      });
+    }
   };
 
   // Upload Media (audio hoặc hình ảnh) lên backend
@@ -618,21 +744,23 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
       if (editingExamId) {
         await api.put(`/exams/${editingExamId}`, payload);
-        setMessage({
-          text: `Đã cập nhật đề thi thành công (${saveStatus === 'PUBLISHED' ? 'Đã xuất bản' : 'Lưu nháp'}).`,
-          type: 'success',
-        });
       } else {
-        const created = await api.post<any>('/exams', payload);
-        if (created?.id) setEditingExamId(created.id);
-        setMessage({
-          text: `Đã tạo mới đề thi thành công (${saveStatus === 'PUBLISHED' ? 'Đã xuất bản' : 'Lưu nháp'}).`,
-          type: 'success',
-        });
+        await api.post<any>('/exams', payload);
       }
 
-      setStatus(saveStatus);
-      fetchExams();
+      const successText =
+        saveStatus === 'PUBLISHED'
+          ? editingExamId
+            ? 'Đã cập nhật & xuất bản đề thi thành công!'
+            : 'Đã tạo mới & xuất bản đề thi thành công!'
+          : editingExamId
+          ? 'Đã cập nhật bản nháp đề thi thành công!'
+          : 'Đã lưu bản nháp đề thi thành công!';
+
+      setMessage({ text: successText, type: 'success' });
+      await fetchExams();
+      resetEditorForm();
+      setViewMode('LIST');
     } catch (err: any) {
       console.error('Lỗi lưu đề thi:', err);
       setMessage({ text: err.message || 'Không thể lưu đề thi.', type: 'error' });
@@ -692,20 +820,22 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       {/* Thông báo dạng Toast */}
       {message && (
         <div
-          className={`fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all animate-in fade-in slide-in-from-top-2 ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-200 animate-in fade-in slide-in-from-bottom-2 ${
             message.type === 'success'
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
               : 'bg-rose-50 text-rose-800 border-rose-200'
           }`}
         >
           {message.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-rose-600" />
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           )}
           <span>{message.text}</span>
           <button
-            onClick={() => setMessage(null)}
+            type="button"
+            onClick={dismissMessage}
+            aria-label="Đóng thông báo"
             className="ml-2 text-stone-400 hover:text-stone-600"
           >
             <X className="w-3.5 h-3.5" />
@@ -871,7 +1001,13 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           <div className="flex items-center gap-4 text-xs text-stone-500 mt-1">
                             <span className="flex items-center gap-1">
                               <Clock className="w-3 h-3 text-stone-400" />
-                              {ex.duration_minutes || 30} phút
+                              {Array.isArray(ex.sections) && ex.sections.length > 0
+                                ? ex.sections.reduce(
+                                    (sum: number, s: any) => sum + Number(s?.duration_minutes || 0),
+                                    0
+                                  )
+                                : Number(ex.duration_minutes || 0)}{' '}
+                              phút
                             </span>
                             <span>•</span>
                             <span className="flex items-center gap-1">
@@ -884,16 +1020,37 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 shrink-0">
+                        {ex.status === 'DRAFT' ? (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleExamStatus(ex, 'PUBLISHED')}
+                            className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors"
+                          >
+                            <Send className="w-3.5 h-3.5" />
+                            <span>Xuất bản</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleExamStatus(ex, 'DRAFT')}
+                            className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 transition-colors"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            <span>Chuyển về nháp</span>
+                          </button>
+                        )}
                         <button
+                          type="button"
                           onClick={() => handleEditExam(ex.id)}
-                          className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 transition-colors"
+                          className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
                         >
                           Chỉnh sửa
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDeleteExam(ex.id, ex.title)}
-                          className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          className="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                           title="Xóa đề thi"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1241,10 +1398,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                 }
                                 className="px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-medium bg-stone-50 text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500"
                               >
-                                <option value="TRUE_FALSE">Đúng / Sai (Phán đoán)</option>
-                                <option value="MCQ">Trắc nghiệm (MCQ lựa chọn động)</option>
-                                <option value="WRITING_FILL">Điền từ (Viết)</option>
-                                <option value="WRITING_ESSAY">Viết câu / Đoạn văn</option>
+                                <option value="TRUE_FALSE">{formatQuestionTypeLabel('TRUE_FALSE')}</option>
+                                <option value="MCQ">{formatQuestionTypeLabel('MCQ')}</option>
+                                <option value="WRITING_FILL">{formatQuestionTypeLabel('WRITING_FILL')}</option>
+                                <option value="WRITING_ESSAY">{formatQuestionTypeLabel('WRITING_ESSAY')}</option>
                               </select>
                             </div>
                           </div>
@@ -1426,7 +1583,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   }
                                   className="text-emerald-600 focus:ring-emerald-500"
                                 />
-                                <span>✓ Đúng (对 - TRUE)</span>
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span className="font-bold text-emerald-600">✓</span>
+                                  <span>Đúng (对)</span>
+                                </span>
                               </label>
 
                               <label
@@ -1445,7 +1605,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   }
                                   className="text-rose-600 focus:ring-rose-500"
                                 />
-                                <span>✗ Sai (错 - FALSE)</span>
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span className="font-bold text-rose-600">✗</span>
+                                  <span>Sai (错)</span>
+                                </span>
                               </label>
                             </div>
                           ) : q.question_type === 'WRITING_FILL' ||
@@ -1597,26 +1760,51 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       {/* MODAL XÁC NHẬN (THAY THẾ WINDOW.CONFIRM) */}
       {confirmModal && (
         <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white max-w-sm w-full rounded-3xl p-6 shadow-2xl border border-stone-200 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
-              <AlertTriangle className="w-6 h-6" />
+          <div className="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border border-stone-200 space-y-4">
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
+                confirmModal.variant === 'publish'
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : confirmModal.variant === 'neutral'
+                  ? 'bg-stone-100 text-stone-700'
+                  : 'bg-rose-100 text-rose-700'
+              }`}
+            >
+              {confirmModal.variant === 'publish' ? (
+                <Send className="w-5 h-5" />
+              ) : confirmModal.variant === 'neutral' ? (
+                <RotateCcw className="w-5 h-5" />
+              ) : (
+                <AlertTriangle className="w-6 h-6" />
+              )}
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <h3 className="text-base font-bold text-stone-900">{confirmModal.title}</h3>
               <p className="text-xs text-stone-500 leading-relaxed">{confirmModal.message}</p>
             </div>
             <div className="flex items-center justify-end gap-2.5 pt-2">
               <button
+                type="button"
+                disabled={confirmLoading}
                 onClick={() => setConfirmModal(null)}
-                className="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50"
+                className="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50 disabled:opacity-50"
               >
                 Hủy
               </button>
               <button
+                type="button"
+                disabled={confirmLoading}
                 onClick={confirmModal.onConfirm}
-                className="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800 shadow"
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-semibold shadow disabled:opacity-50 ${
+                  confirmModal.variant === 'publish'
+                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    : confirmModal.variant === 'neutral'
+                    ? 'bg-stone-800 hover:bg-stone-900'
+                    : 'bg-rose-700 hover:bg-rose-800'
+                }`}
               >
-                {confirmModal.confirmText || 'Xác nhận'}
+                {confirmLoading && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
+                <span>{confirmModal.confirmText || 'Xác nhận'}</span>
               </button>
             </div>
           </div>

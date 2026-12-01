@@ -115,3 +115,38 @@ export function normalizeCorrectAnswer(
 
   return validKeys[0] || 'A';
 }
+
+/**
+ * Quy đổi mã loại câu hỏi nội bộ sang nhãn Tiếng Việt / Tiếng Trung thân thiện
+ */
+export function formatQuestionTypeLabel(type: string): string {
+  const norm = String(type || '').trim().toUpperCase();
+  if (norm === 'TRUE_FALSE') return 'Đúng / Sai (对 / 错)';
+  if (norm === 'MCQ' || norm.startsWith('MCQ')) return 'Trắc nghiệm (A, B, C, D...)';
+  if (norm === 'WRITING_FILL') return 'Điền từ (Viết)';
+  if (norm === 'WRITING_ESSAY') return 'Viết câu / Đoạn văn';
+  return type || '';
+}
+
+/**
+ * Quy đổi giá trị đáp án ('TRUE', 'FALSE', rỗng...) sang chữ hiển thị Tiếng Việt / Tiếng Trung
+ */
+export function formatAnswerDisplay(
+  value: string | null | undefined,
+  questionType?: string
+): string {
+  if (value === null || value === undefined || String(value).trim() === '') {
+    return 'Chưa trả lời';
+  }
+  const trimmed = String(value).trim();
+  const upper = trimmed.toUpperCase();
+  const normType = String(questionType || '').trim().toUpperCase();
+
+  if (upper === 'TRUE' || (normType === 'TRUE_FALSE' && upper === 'T')) {
+    return 'Đúng (对)';
+  }
+  if (upper === 'FALSE' || (normType === 'TRUE_FALSE' && upper === 'F')) {
+    return 'Sai (错)';
+  }
+  return trimmed;
+}

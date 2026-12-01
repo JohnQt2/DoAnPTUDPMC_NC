@@ -32,8 +32,8 @@ model Users {
   profile            UserProfiles?
   pushSubscriptions  PushSubscriptions[]
   reminderLogs       ReminderDeliveryLogs[]
-  createdMockExams   MockExam[]             @relation("ExamCreator")
-  mockExamAttempts   ExamAttempt[]
+  createdExams       Exam[]                 @relation("ExamCreator")
+  examAttempts       ExamAttempt[]
 
   @@map("Users")
 }
@@ -724,10 +724,10 @@ model ExerciseAnswer {
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  MOCK EXAM REPOSITORY — Phân hệ Đề thi thử HSK (Nhập liệu trực tiếp, Thi theo phần)
+//  EXAM REPOSITORY — Phân hệ Đề thi thử HSK (Nhập liệu trực tiếp, Thi theo phần)
 // ═══════════════════════════════════════════════════════════════
 
-model MockExam {
+model Exam {
   id          Int           @id @default(autoincrement())
   code        String        @unique // Mã đề (VD: H11332)
   title       String        // VD: Đề thi thử HSK 1 – Mã H11332
@@ -745,7 +745,7 @@ model MockExam {
 
   @@index([hsk_level])
   @@index([status])
-  @@map("MockExam")
+  @@map("Exam")
 }
 
 model ExamSection {
@@ -757,7 +757,7 @@ model ExamSection {
   duration_minutes Int                  @default(15) // Thời gian làm bài riêng của phần (phút), VD: 18
   audio_url        String?              // URL file audio chung cho toàn phần Nghe (nếu có)
 
-  exam             MockExam             @relation(fields: [exam_id], references: [id], onDelete: Cascade)
+  exam             Exam                 @relation(fields: [exam_id], references: [id], onDelete: Cascade)
   questions        ExamQuestion[]
   attemptSections  ExamAttemptSection[]
 
@@ -798,7 +798,7 @@ model ExamAttempt {
   completed_at          DateTime?
 
   user                  Users                @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
-  exam                  MockExam             @relation(fields: [exam_id], references: [id], onDelete: Cascade)
+  exam                  Exam                 @relation(fields: [exam_id], references: [id], onDelete: Cascade)
   sections              ExamAttemptSection[]
   answers               ExamAttemptAnswer[]
 

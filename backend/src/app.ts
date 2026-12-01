@@ -89,10 +89,9 @@ app.use('/api/v1/learning', learningRoutes);
 app.use('/api/v1/assessment', assessmentRoutes);
 app.use('/api/v1/srs', srsRoutes);
 
-// Mock Exam Module — Phân hệ Luyện thi thử HSK 1–6 (Thi tuần tự từng phần)
+// Exam Module — Phân hệ Luyện thi thử HSK 1–6 (Thi tuần tự từng phần)
 app.use('/api/v1/exams', examRoutes);
 app.use('/api/exams', examRoutes);
-app.use('/exams', examRoutes);
 
 // Content Module — HSK Curriculum Content APIs (Giai đoạn 4)
 app.use('/api/v1/content', contentRoutes);

@@ -116,17 +116,33 @@ export class ExamController {
   }
 
   /**
-   * PATCH /api/exams/:id/publish - Xuất bản / Thu hồi đề thi
+   * PATCH /api/exams/:id/publish (hoặc /:id/status) - Đổi nhanh trạng thái DRAFT <-> PUBLISHED
    */
   async publishExam(req: Request, res: Response, next: NextFunction) {
     try {
       const examId = parseInt(req.params.examId || req.params.id, 10);
-      const status = req.body?.status;
+      if (!examId || isNaN(examId)) {
+        throw AppError.badRequest('ID đề thi không hợp lệ.');
+      }
+
+      const rawStatus = req.body?.status;
+      let status: 'DRAFT' | 'PUBLISHED' | undefined;
+      if (rawStatus !== undefined) {
+        const upper = String(rawStatus).trim().toUpperCase();
+        if (upper !== 'DRAFT' && upper !== 'PUBLISHED') {
+          throw AppError.badRequest('Trạng thái đề thi chỉ chấp nhận DRAFT hoặc PUBLISHED.');
+        }
+        status = upper as 'DRAFT' | 'PUBLISHED';
+      }
+
       const data = await examService.publishExam(examId, status);
 
       res.json({
         success: true,
-        message: `Đề thi đã được ${data.status === 'PUBLISHED' ? 'xuất bản' : 'chuyển sang bản nháp'}.`,
+        message:
+          data.status === 'PUBLISHED'
+            ? 'Đã xuất bản đề thi thành công!'
+            : 'Đã chuyển đề thi về trạng thái Bản nháp.',
         data,
       });
     } catch (err) {

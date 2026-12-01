@@ -64,6 +64,7 @@ router.get('/admin/all', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), exa
 router.post('/', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.createExam);
 router.put('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.updateExam);
 router.patch('/:id/publish', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.publishExam);
+router.patch('/:id/status', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.publishExam);
 router.delete('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.deleteExam);
 
 // ── Học viên: Phòng thi & nộp bài tuần tự theo phần ──────────────────────────

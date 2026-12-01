@@ -78,13 +78,16 @@ export class ExamService {
       where.status = options.status;
     }
 
-    const exams = await prisma.mockExam.findMany({
+    const exams = await prisma.exam.findMany({
       where,
       orderBy: [{ hsk_level: 'asc' }, { created_at: 'desc' }],
       include: {
         sections: {
           orderBy: { order_index: 'asc' },
           include: {
+            questions: {
+              select: { points: true },
+            },
             _count: {
               select: { questions: true },
             },
@@ -93,11 +96,11 @@ export class ExamService {
       },
     });
 
-    // Lấy lịch sử làm bài nếu có userId
+    // Lấy lịch sử làm bài nếu có userId (chỉ tính các lượt đã hoàn tất cho điểm cao nhất)
     let attemptsMap: Record<number, { bestScore: number; attemptsCount: number; passed: boolean }> = {};
     if (options.userId) {
       const attempts = await prisma.examAttempt.findMany({
-        where: { user_id: options.userId },
+        where: { user_id: options.userId, status: 'COMPLETED' },
         select: {
           exam_id: true,
           total_score: true,
@@ -119,7 +122,13 @@ export class ExamService {
     return exams.map((ex) => {
       const totalMinutes = ex.sections.reduce((sum, sec) => sum + (sec.duration_minutes || 0), 0);
       const totalQuestions = ex.sections.reduce((sum, sec) => sum + (sec._count?.questions || 0), 0);
+      const totalScore = ex.sections.reduce(
+        (sum, sec) => sum + sec.questions.reduce((qSum, q) => qSum + (q.points || 0), 0),
+        0
+      );
+      const sectionTypes = ex.sections.map((s) => s.section_type);
       const userStat = attemptsMap[ex.id];
+      const userPassed = userStat ? userStat.bestScore >= ex.pass_score : false;
 
       return {
         id: ex.id,
@@ -128,14 +137,22 @@ export class ExamService {
         hsk_level: ex.hsk_level,
         description: ex.description,
         pass_score: ex.pass_score,
+        total_score: totalScore,
         status: ex.status,
         duration_minutes: totalMinutes,
+        total_duration: totalMinutes,
         total_questions: totalQuestions,
+        questions_count: totalQuestions,
+        sections_count: ex.sections.length,
+        section_types: sectionTypes,
         created_at: ex.created_at,
         updated_at: ex.updated_at,
         best_score: userStat ? userStat.bestScore : null,
         attempts_count: userStat ? userStat.attemptsCount : 0,
-        is_passed: userStat ? userStat.bestScore >= ex.pass_score : false,
+        is_passed: userPassed,
+        user_best_score: userStat ? userStat.bestScore : null,
+        user_attempts_count: userStat ? userStat.attemptsCount : 0,
+        user_passed: userPassed,
         sections: ex.sections.map((s) => ({
           id: s.id,
           section_type: s.section_type,
@@ -153,7 +170,7 @@ export class ExamService {
    * Lấy chi tiết đề thi đầy đủ (dành cho Quản trị viên / Biên tập viên hoặc đề đã xuất bản)
    */
   async getExamById(examId: number, options?: { isAdmin?: boolean }) {
-    const exam = await prisma.mockExam.findUnique({
+    const exam = await prisma.exam.findUnique({
       where: { id: examId },
       include: {
         sections: {
@@ -190,6 +207,7 @@ export class ExamService {
       pass_score: exam.pass_score,
       status: exam.status,
       duration_minutes: totalMinutes,
+      total_duration: totalMinutes,
       total_points: totalPoints,
       created_by: exam.created_by,
       created_at: exam.created_at,
@@ -226,7 +244,7 @@ export class ExamService {
     const validated = validateSaveExamDto(data);
 
     // Kiểm tra trùng mã đề
-    const existing = await prisma.mockExam.findUnique({
+    const existing = await prisma.exam.findUnique({
       where: { code: validated.code },
     });
     if (existing && (!examId || existing.id !== examId)) {
@@ -238,7 +256,7 @@ export class ExamService {
 
       if (examId) {
         // Cập nhật thông tin chung
-        await tx.mockExam.update({
+        await tx.exam.update({
           where: { id: examId },
           data: {
             code: validated.code,
@@ -256,7 +274,7 @@ export class ExamService {
         });
       } else {
         // Tạo mới
-        const created = await tx.mockExam.create({
+        const created = await tx.exam.create({
           data: {
             code: validated.code,
             title: validated.title,
@@ -320,7 +338,7 @@ export class ExamService {
    * Đổi trạng thái xuất bản
    */
   async publishExam(examId: number, status?: 'DRAFT' | 'PUBLISHED') {
-    const exam = await prisma.mockExam.findUnique({
+    const exam = await prisma.exam.findUnique({
       where: { id: examId },
       include: {
         sections: {
@@ -334,16 +352,15 @@ export class ExamService {
     const newStatus = status || (exam.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED');
 
     if (newStatus === 'PUBLISHED') {
-      if (exam.sections.length === 0) {
-        throw AppError.badRequest('Đề thi phải có ít nhất 1 phần thi trước khi xuất bản.');
-      }
       const totalQuestions = exam.sections.reduce((acc, s) => acc + s.questions.length, 0);
-      if (totalQuestions === 0) {
-        throw AppError.badRequest('Đề thi chưa có câu hỏi nào. Vui lòng thêm câu hỏi trước khi xuất bản.');
+      if (exam.sections.length === 0 || totalQuestions < 1) {
+        throw AppError.badRequest(
+          'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi trước khi xuất bản.'
+        );
       }
     }
 
-    return prisma.mockExam.update({
+    return prisma.exam.update({
       where: { id: examId },
       data: { status: newStatus },
     });
@@ -353,10 +370,10 @@ export class ExamService {
    * Xóa đề thi
    */
   async deleteExam(examId: number) {
-    const exam = await prisma.mockExam.findUnique({ where: { id: examId } });
+    const exam = await prisma.exam.findUnique({ where: { id: examId } });
     if (!exam) throw AppError.notFound('Không tìm thấy đề thi này.');
 
-    return prisma.mockExam.delete({
+    return prisma.exam.delete({
       where: { id: examId },
     });
   }
@@ -408,7 +425,7 @@ export class ExamService {
    * Khởi tạo hoặc tiếp tục lượt thi (bảo đảm phần 1 là IN_PROGRESS, các phần sau LOCKED)
    */
   async startExam(userId: number, examId: number) {
-    const exam = await prisma.mockExam.findUnique({
+    const exam = await prisma.exam.findUnique({
       where: { id: examId },
       include: {
         sections: {
@@ -546,13 +563,20 @@ export class ExamService {
       || attempt.exam.sections[0];
     let activeAttemptSection = attemptSectionMap.get(activeExamSection.id);
 
-    // Tính thời gian của section đang làm
-    let sectionDurationSeconds = (activeExamSection.duration_minutes || 15) * 60;
+    // Tính thời gian chuẩn của section đang làm theo server_now (nguồn chân lý duy nhất)
+    const serverNow = new Date();
+    const serverNowMs = serverNow.getTime();
+    const sectionDurationSeconds = (activeExamSection.duration_minutes || 0) * 60;
     let sectionRemainingSeconds = sectionDurationSeconds;
+    let sectionStartedAtIso: string | null = null;
+    let sectionExpiresAtIso: string | null = null;
 
     if (activeAttemptSection?.started_at && activeAttemptSection.status === 'IN_PROGRESS') {
-      const elapsed = Math.floor((Date.now() - new Date(activeAttemptSection.started_at).getTime()) / 1000);
-      sectionRemainingSeconds = Math.max(0, sectionDurationSeconds - elapsed);
+      const startedMs = new Date(activeAttemptSection.started_at).getTime();
+      const expiresMs = startedMs + sectionDurationSeconds * 1000;
+      sectionStartedAtIso = new Date(startedMs).toISOString();
+      sectionExpiresAtIso = new Date(expiresMs).toISOString();
+      sectionRemainingSeconds = Math.max(0, Math.floor((expiresMs - serverNowMs) / 1000));
 
       // Nếu hết giờ phần hiện tại -> Tự động nộp phần này và chuyển phần tiếp theo!
       if (sectionRemainingSeconds <= 0 && attempt.status === 'IN_PROGRESS') {
@@ -566,13 +590,16 @@ export class ExamService {
     }
 
     // Tính tổng thời gian còn lại của toàn bài thi:
-    // (thời gian còn lại của phần hiện tại + toàn bộ thời gian của các phần LOCKED kế tiếp)
-    let totalExamRemainingSeconds = sectionRemainingSeconds;
-    for (const sec of attempt.exam.sections) {
-      if (sec.order_index > activeSectionOrder) {
-        totalExamRemainingSeconds += (sec.duration_minutes || 15) * 60;
+    // remaining_total_seconds = remaining_section_seconds + tổng thời gian các phần chưa mở (LOCKED / NOT_STARTED)
+    const unstartedSectionsSeconds = attempt.exam.sections.reduce((sum, sec) => {
+      const attSec = attemptSectionMap.get(sec.id);
+      const secStatus = attSec?.status || 'LOCKED';
+      if (secStatus === 'LOCKED' || secStatus === 'NOT_STARTED') {
+        return sum + (sec.duration_minutes || 0) * 60;
       }
-    }
+      return sum;
+    }, 0);
+    const totalExamRemainingSeconds = sectionRemainingSeconds + unstartedSectionsSeconds;
 
     // Xây dựng danh sách sections an toàn
     const safeSections = attempt.exam.sections.map((sec) => {
@@ -598,6 +625,12 @@ export class ExamService {
         orderIndex: sec.order_index,
         duration_minutes: sec.duration_minutes,
         durationMinutes: sec.duration_minutes,
+        started_at: attSec?.started_at ? new Date(attSec.started_at).toISOString() : null,
+        expires_at: attSec?.started_at
+          ? new Date(
+              new Date(attSec.started_at).getTime() + (sec.duration_minutes || 0) * 60 * 1000
+            ).toISOString()
+          : null,
         audio_url: isCurrent && sec.section_type === 'LISTENING' ? sec.audio_url : null, // Chỉ trả audio của phần Nghe đang làm
         audioUrl: isCurrent && sec.section_type === 'LISTENING' ? sec.audio_url : null,
         audio_play_counts: parsedAudioPlayCounts,
@@ -669,8 +702,15 @@ export class ExamService {
       currentSectionType: activeExamSection.section_type,
       currentSectionAudioUrl: activeExamSection.section_type === 'LISTENING' ? activeExamSection.audio_url : null,
       currentSectionAudioPlayCounts: activeAudioPlayCounts,
+      server_now: serverNow.toISOString(),
+      serverNow: serverNow.toISOString(),
+      remaining_section_seconds: sectionRemainingSeconds,
+      remaining_total_seconds: totalExamRemainingSeconds,
       currentSectionRemainingSeconds: sectionRemainingSeconds,
       totalExamRemainingSeconds: totalExamRemainingSeconds,
+      activeSectionDurationMinutes: activeExamSection.duration_minutes,
+      activeSectionStartedAt: sectionStartedAtIso,
+      activeSectionExpiresAt: sectionExpiresAtIso,
       totalQuestions,
       answeredCount: attempt.answers.filter((a) => a.user_answer !== null && a.user_answer !== '').length,
       sections: safeSections,
@@ -922,6 +962,7 @@ export class ExamService {
       const nextSection = attempt.exam.sections.find((s) => s.order_index === currentExamSec.order_index + 1);
 
       if (nextSection) {
+        const nextStartedAt = new Date();
         // Mở khóa phần tiếp theo
         const nextAttemptSec = attempt.sections.find((s) => s.section_id === nextSection.id);
         if (nextAttemptSec) {
@@ -929,7 +970,7 @@ export class ExamService {
             where: { id: nextAttemptSec.id },
             data: {
               status: 'IN_PROGRESS',
-              started_at: new Date(),
+              started_at: nextStartedAt,
             },
           });
         }
@@ -941,6 +982,12 @@ export class ExamService {
           },
         });
 
+        const nextRemainingSectionSeconds = (nextSection.duration_minutes || 0) * 60;
+        const unstartedAfterNextSeconds = attempt.exam.sections
+          .filter((s) => s.order_index > nextSection.order_index)
+          .reduce((sum, s) => sum + (s.duration_minutes || 0) * 60, 0);
+        const nextRemainingTotalSeconds = nextRemainingSectionSeconds + unstartedAfterNextSeconds;
+
         return {
           isCompleted: false,
           submittedSectionId: sectionId,
@@ -948,6 +995,9 @@ export class ExamService {
           submittedSectionScore: sectionScore,
           nextSectionOrder: nextSection.order_index,
           nextSectionTitle: nextSection.title,
+          server_now: nextStartedAt.toISOString(),
+          remaining_section_seconds: nextRemainingSectionSeconds,
+          remaining_total_seconds: nextRemainingTotalSeconds,
         };
       } else {
         // Đây là phần cuối cùng -> Kết thúc bài thi
@@ -955,12 +1005,13 @@ export class ExamService {
           where: { attempt_id: attemptId },
         });
         const totalExamScore = allAttemptSecs.reduce((acc, s) => acc + (s.score || 0), 0);
+        const completedAt = new Date();
 
         await tx.examAttempt.update({
           where: { id: attemptId },
           data: {
             status: 'COMPLETED',
-            completed_at: new Date(),
+            completed_at: completedAt,
             total_score: totalExamScore,
           },
         });
@@ -972,6 +1023,9 @@ export class ExamService {
           submittedSectionScore: sectionScore,
           totalScore: totalExamScore,
           isPassed: totalExamScore >= attempt.exam.pass_score,
+          server_now: completedAt.toISOString(),
+          remaining_section_seconds: 0,
+          remaining_total_seconds: 0,
         };
       }
     });
@@ -1139,9 +1193,9 @@ export class ExamService {
    * Khởi tạo đề thi Test Demo chuẩn (HSK1-DEMO) tự động nếu hệ thống chưa có đề thi nào
    */
   async ensureSeedExam() {
-    const existingCount = await prisma.mockExam.count();
+    const existingCount = await prisma.exam.count();
     if (existingCount > 0) {
-      return prisma.mockExam.findFirst({
+      return prisma.exam.findFirst({
         orderBy: { id: 'asc' },
         include: { sections: { include: { questions: true } } },
       });

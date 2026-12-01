@@ -494,12 +494,96 @@ async function runAdminExamStep1Tests() {
     assert.strictEqual(resTeacherCreate.status, 403, 'Vai trò ngoài ADMIN/CONTENT_EDITOR phải bị chặn tạo đề thi (403)');
     console.log('  ✔ Đã chặn STUDENT và các vai trò ngoài ADMIN / CONTENT_EDITOR tạo đề thi (403 Forbidden).');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // TEST 5: API ĐỔI NHANH TRẠNG THÁI XUẤT BẢN (PATCH /api/exams/:id/status)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [TEST 5] ĐỔI NHANH TRẠNG THÁI XUẤT BẢN (DRAFT <-> PUBLISHED)');
+
+    // 5.1 Tạo đề nháp rỗng (0 câu hỏi) -> không thể xuất bản
+    const resEmptyDraft = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `EMPTY_DRAFT_${timestamp}`,
+        title: 'Đề nháp chưa có câu hỏi',
+        hsk_level: 1,
+        status: 'DRAFT',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Phần 1',
+            order_index: 1,
+            duration_minutes: 10,
+            questions: [],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(resEmptyDraft.status, 201);
+    const emptyDraftJson: any = await resEmptyDraft.json();
+    createdExamIds.push(emptyDraftJson.data.id);
+
+    const resPublishEmpty = await fetch(`${baseUrl}/api/exams/${emptyDraftJson.data.id}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'PUBLISHED' }),
+    });
+    assert.strictEqual(resPublishEmpty.status, 400, 'Xuất bản đề chưa có câu hỏi phải trả về 400');
+
+    // 5.2 Tạo đề nháp hợp lệ -> xuất bản -> chuyển lại về nháp
+    const resValidDraft = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        ...examPayload,
+        code: `VALID_DRAFT_${timestamp}`,
+        status: 'DRAFT',
+      }),
+    });
+    assert.strictEqual(resValidDraft.status, 201);
+    const validDraftJson: any = await resValidDraft.json();
+    createdExamIds.push(validDraftJson.data.id);
+
+    const resPublishValid = await fetch(`${baseUrl}/api/exams/${validDraftJson.data.id}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'PUBLISHED' }),
+    });
+    assert.strictEqual(resPublishValid.status, 200, 'Xuất bản đề hợp lệ phải trả về 200');
+    const publishedValidJson: any = await resPublishValid.json();
+    assert.strictEqual(publishedValidJson.data.status, 'PUBLISHED');
+
+    const resRevertDraft = await fetch(`${baseUrl}/api/exams/${validDraftJson.data.id}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'DRAFT' }),
+    });
+    assert.strictEqual(resRevertDraft.status, 200);
+    const revertedJson: any = await resRevertDraft.json();
+    assert.strictEqual(revertedJson.data.status, 'DRAFT');
+    console.log('  ✔ Đổi trạng thái DRAFT <-> PUBLISHED thành công và chặn đề rỗng (400 Bad Request).');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST STEP 1 ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');
   } finally {
     if (createdExamIds.length > 0) {
-      await prisma.mockExam.deleteMany({ where: { id: { in: createdExamIds } } });
+      await prisma.exam.deleteMany({ where: { id: { in: createdExamIds } } });
     }
     if (createdUserIds.length > 0) {
       await prisma.users.deleteMany({ where: { user_id: { in: createdUserIds } } });

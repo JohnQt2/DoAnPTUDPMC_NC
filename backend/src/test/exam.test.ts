@@ -6,7 +6,7 @@ import { app } from '../app';
 import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
 
-async function runMockExamTests() {
+async function runExamTests() {
   console.log('🧪 Bắt đầu Bộ Kiểm Thử Hệ Thống Thi Thử HSK Mới (Thi Tuần Tự Từng Phần & Bảo Mật)...\n');
 
   let server: http.Server | null = null;
@@ -426,7 +426,7 @@ async function runMockExamTests() {
     console.log('======================================================\n');
   } finally {
     if (createdExamId !== null) {
-      await prisma.mockExam.deleteMany({ where: { id: createdExamId } });
+      await prisma.exam.deleteMany({ where: { id: createdExamId } });
     }
     if (createdUserIds.length > 0) {
       await prisma.users.deleteMany({ where: { user_id: { in: createdUserIds } } });
@@ -437,7 +437,7 @@ async function runMockExamTests() {
   }
 }
 
-runMockExamTests().catch((err) => {
+runExamTests().catch((err) => {
   console.error('❌ Kiểm thử thất bại:', err);
   process.exit(1);
 });

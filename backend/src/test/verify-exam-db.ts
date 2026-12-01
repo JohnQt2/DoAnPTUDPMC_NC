@@ -239,7 +239,7 @@ async function runDatabaseLifecycleVerification() {
   await examService.deleteExam(examId);
 
   // Kiểm tra trong DB các bản ghi con đã tự động bị xóa theo Cascade
-  const examAfter = await prisma.mockExam.findUnique({ where: { id: examId } });
+  const examAfter = await prisma.exam.findUnique({ where: { id: examId } });
   const sectionsAfter = await prisma.examSection.count({ where: { exam_id: examId } });
   const questionsAfter = await prisma.examQuestion.count({
     where: { section_id: { in: [sec1Attempt.section_id, sec2Attempt.section_id] } },
@@ -248,7 +248,7 @@ async function runDatabaseLifecycleVerification() {
   const attemptSecsAfter = await prisma.examAttemptSection.count({ where: { attempt_id: attemptId } });
   const attemptAnsAfter = await prisma.examAttemptAnswer.count({ where: { attempt_id: attemptId } });
 
-  assert.strictEqual(examAfter, null, 'MockExam phải bị xóa');
+  assert.strictEqual(examAfter, null, 'Exam phải bị xóa');
   assert.strictEqual(sectionsAfter, 0, 'Toàn bộ ExamSection phải bị xóa theo Cascade');
   assert.strictEqual(questionsAfter, 0, 'Toàn bộ ExamQuestion phải bị xóa theo Cascade');
   assert.strictEqual(attemptsAfter, 0, 'Toàn bộ ExamAttempt phải bị xóa theo Cascade');

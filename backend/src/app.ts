@@ -27,7 +27,7 @@ app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  // Allow framing for uploads (PDF split screen preview across different dev ports)
+  // Allow framing for uploads (Media files: Audio, Images across different dev ports)
   if (req.path.startsWith('/uploads')) {
     res.removeHeader('X-Frame-Options');
     res.setHeader('Content-Security-Policy', "frame-ancestors *");
@@ -89,12 +89,17 @@ app.use('/api/v1/learning', learningRoutes);
 app.use('/api/v1/assessment', assessmentRoutes);
 app.use('/api/v1/srs', srsRoutes);
 
+// Mock Exam Module — Phân hệ Luyện thi thử HSK 1–6 (Thi tuần tự từng phần)
+app.use('/api/v1/exams', examRoutes);
+app.use('/api/exams', examRoutes);
+app.use('/exams', examRoutes);
+
 // Content Module — HSK Curriculum Content APIs (Giai đoạn 4)
 app.use('/api/v1/content', contentRoutes);
 // Shorthand aliases (/api/courses, /api/units, /api/materials) for frontend convenience
 app.use('/api', contentRoutes);
 
-// Static file serving for uploads (PDFs, Audio MP3s with Accept-Ranges support and cross-origin iframe embedding)
+// Static file serving for uploads (Media files: Audio MP3, Images with Accept-Ranges support)
 app.use(
   '/uploads',
   (req, res, next) => {
@@ -118,9 +123,7 @@ app.use(
       res.removeHeader('X-Frame-Options');
       res.setHeader('Content-Security-Policy', "frame-ancestors *; default-src * 'unsafe-inline' 'unsafe-eval' data: blob:");
       const ext = path.extname(filePath).toLowerCase();
-      if (ext === '.pdf') {
-        res.setHeader('Content-Type', 'application/pdf');
-      } else if (ext === '.mp3') {
+      if (ext === '.mp3') {
         res.setHeader('Content-Type', 'audio/mpeg');
       } else if (ext === '.m4a') {
         res.setHeader('Content-Type', 'audio/mp4');
@@ -128,15 +131,16 @@ app.use(
         res.setHeader('Content-Type', 'audio/wav');
       } else if (ext === '.ogg') {
         res.setHeader('Content-Type', 'audio/ogg');
+      } else if (ext === '.png') {
+        res.setHeader('Content-Type', 'image/png');
+      } else if (ext === '.jpg' || ext === '.jpeg') {
+        res.setHeader('Content-Type', 'image/jpeg');
+      } else if (ext === '.webp') {
+        res.setHeader('Content-Type', 'image/webp');
       }
     },
   })
 );
-
-// Mock Exam Module — Phân hệ Luyện thi thử HSK 1–6 (PDF + Audio)
-app.use('/api/v1/exams', examRoutes);
-app.use('/api/exams', examRoutes);
-app.use('/exams', examRoutes);
 
 // Global Error Handler
 app.use(errorHandler);

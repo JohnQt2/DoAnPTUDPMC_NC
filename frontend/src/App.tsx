@@ -34,7 +34,7 @@ import { TestPage } from './pages/test/TestPage';
 import { TestResultPage } from './pages/test/TestResultPage';
 import { LeaderboardPage } from './pages/leaderboard/LeaderboardPage';
 import { AdminCMSPage } from './pages/admin/AdminCMSPage';
-import { StudentExamSplitScreen } from './pages/exam/StudentExamSplitScreen';
+import { StudentExamPage } from './pages/exam/StudentExamPage';
 import { TeacherExamManager } from './pages/exam/TeacherExamManager';
 import { Lock, ShieldAlert, ArrowRight, Home } from 'lucide-react';
 
@@ -158,12 +158,12 @@ const AppContent: React.FC = () => {
   }
 
   // ──────────────────────────────────────────────────────────────────────────
-  // DEDICATED FULLSCREEN SPLIT-SCREEN WORKSPACE FOR MOCK EXAMS (PDF + AUDIO)
+  // DEDICATED FULLSCREEN SECURE WORKSPACE FOR HSK MOCK EXAMS (SEQUENTIAL SECTIONS)
   // ──────────────────────────────────────────────────────────────────────────
   if (basePath.startsWith('#/mock-exam/')) {
     const id = parseInt(basePath.replace('#/mock-exam/', ''), 10);
     return (
-      <StudentExamSplitScreen
+      <StudentExamPage
         examId={id || 1}
         onBack={() => {
           window.location.hash = '#/exams?mode=mock';
@@ -310,7 +310,7 @@ const AppContent: React.FC = () => {
     if (basePath.startsWith('#/mock-exam/')) {
       const id = parseInt(basePath.replace('#/mock-exam/', ''), 10);
       return (
-        <StudentExamSplitScreen
+        <StudentExamPage
           examId={id || 1}
           onBack={() => {
             window.location.hash = '#/exams?mode=mock';
@@ -321,11 +321,18 @@ const AppContent: React.FC = () => {
 
     if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) {
       return (
-        <TeacherExamManager
-          onBack={() => {
-            window.location.hash = '#/exams';
-          }}
-        />
+        <div className="max-w-lg mx-auto my-20 px-4">
+          <GlassCard className="p-8 text-center space-y-5">
+            <div className="w-16 h-16 rounded-3xl bg-red-50 text-red-600 mx-auto flex items-center justify-center">
+              <ShieldAlert className="w-8 h-8" />
+            </div>
+            <h2 className="text-2xl font-black text-gray-900">403 - Không Có Quyền Truy Cập</h2>
+            <p className="text-sm text-stone-600">
+              Chức năng tạo và quản lý đề thi chỉ dành cho Quản trị viên và Biên tập viên nội dung.
+            </p>
+            <ShimmerButton href="#/exams">Quay lại Kho Đề Thi</ShimmerButton>
+          </GlassCard>
+        </div>
       );
     }
 

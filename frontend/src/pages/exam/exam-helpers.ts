@@ -1,0 +1,117 @@
+export const MCQ_KEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
+export type McqKey = typeof MCQ_KEYS[number];
+
+export interface OptionItem {
+  key: string;
+  text: string;
+  imageUrl?: string;
+}
+
+/**
+ * Trả về 4 lựa chọn MCQ mặc định sạch sẽ: A, B, C, D (text và imageUrl rỗng)
+ */
+export function createDefaultMcqOptions(): OptionItem[] {
+  return [
+    { key: 'A', text: '', imageUrl: '' },
+    { key: 'B', text: '', imageUrl: '' },
+    { key: 'C', text: '', imageUrl: '' },
+    { key: 'D', text: '', imageUrl: '' },
+  ];
+}
+
+/**
+ * Trả về 2 lựa chọn mặc định cho câu hỏi Phán đoán Đúng / Sai
+ */
+export function createDefaultTrueFalseOptions(): OptionItem[] {
+  return [
+    { key: 'TRUE', text: 'Đúng (对)' },
+    { key: 'FALSE', text: 'Sai (错)' },
+  ];
+}
+
+/**
+ * Kiểm tra xem một danh sách options có phải là tàn dư của câu hỏi TRUE/FALSE hay không
+ */
+export function isTrueFalseOptions(rawOptions?: any[] | null): boolean {
+  if (!rawOptions || !Array.isArray(rawOptions) || rawOptions.length === 0) return false;
+  return rawOptions.some((opt) => {
+    const k = String(opt?.key || '').trim().toUpperCase();
+    const t = String(opt?.text || '').trim();
+    return (
+      k === 'TRUE' ||
+      k === 'FALSE' ||
+      t === 'Đúng (对)' ||
+      t === 'Sai (错)' ||
+      t === 'Đúng' ||
+      t === 'Sai' ||
+      t === '对' ||
+      t === '错'
+    );
+  });
+}
+
+/**
+ * Chuẩn hóa danh sách lựa chọn cho loại câu hỏi trắc nghiệm (MCQ):
+ * 1. Nếu options rỗng hoặc là tàn dư của TRUE/FALSE -> Reset sạch về 4 lựa chọn mặc định [A, B, C, D].
+ * 2. Nếu là các lựa chọn thông thường -> Luôn luôn ép key theo thứ tự A, B, C, D... tương ứng index.
+ * 3. Đảm bảo số lượng từ 2 đến 10 lựa chọn. Nếu < 2 thì bù thêm cho đủ 2.
+ */
+export function normalizeMcqOptions(rawOptions?: any[] | null): OptionItem[] {
+  if (!rawOptions || !Array.isArray(rawOptions) || rawOptions.length === 0 || isTrueFalseOptions(rawOptions)) {
+    return createDefaultMcqOptions();
+  }
+
+  // Lọc lấy các options hợp lệ và ép key theo thứ tự MCQ_KEYS
+  const cleaned: OptionItem[] = [];
+  const limit = Math.min(rawOptions.length, MCQ_KEYS.length);
+
+  for (let i = 0; i < limit; i++) {
+    const opt = rawOptions[i];
+    cleaned.push({
+      key: MCQ_KEYS[i],
+      text: typeof opt?.text === 'string' ? opt.text : (opt?.text ? String(opt.text) : ''),
+      imageUrl: opt?.imageUrl ? String(opt.imageUrl) : undefined,
+    });
+  }
+
+  // Đảm bảo tối thiểu 2 lựa chọn
+  while (cleaned.length < 2) {
+    const nextKey = MCQ_KEYS[cleaned.length];
+    cleaned.push({ key: nextKey, text: '', imageUrl: '' });
+  }
+
+  return cleaned;
+}
+
+/**
+ * Chuẩn hóa đáp án đúng theo loại câu hỏi và danh sách options hiện có
+ */
+export function normalizeCorrectAnswer(
+  questionType: string,
+  options: OptionItem[],
+  currentAnswer?: string | null
+): string {
+  const normType = questionType.startsWith('MCQ') ? 'MCQ' : questionType;
+
+  if (normType === 'TRUE_FALSE') {
+    return currentAnswer === 'FALSE' ? 'FALSE' : 'TRUE';
+  }
+
+  if (normType === 'WRITING_FILL' || normType === 'WRITING_ESSAY') {
+    // Không dùng key A/B/C/TRUE/FALSE làm đáp án cho bài viết
+    if (currentAnswer === 'TRUE' || currentAnswer === 'FALSE' || currentAnswer === 'A') {
+      return '';
+    }
+    return currentAnswer || '';
+  }
+
+  // Với MCQ: Đáp án đúng bắt buộc phải nằm trong các key A, B, C...
+  const validKeys = options.map((o) => o.key);
+  const upper = String(currentAnswer || '').trim().toUpperCase();
+
+  if (validKeys.includes(upper)) {
+    return upper;
+  }
+
+  return validKeys[0] || 'A';
+}

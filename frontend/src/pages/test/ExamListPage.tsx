@@ -52,9 +52,7 @@ interface MockExamItem {
   title: string;
   description?: string | null;
   hsk_level: string;
-  exam_pdf_url: string;
   audio_url?: string | null;
-  has_answer_pdf: boolean;
   duration_minutes: number;
   total_score: number;
   pass_score: number;
@@ -91,9 +89,7 @@ interface AttemptDetailData {
   exam_code: string;
   exam_title: string;
   hsk_level: string;
-  exam_pdf_url: string;
   audio_url?: string | null;
-  answer_pdf_url?: string | null;
   listening_score: number;
   reading_score: number;
   writing_score: number;
@@ -187,12 +183,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   initialMode = null,
 }) => {
   const { user } = useAuth();
-  const isTeacherOrAdmin =
-    user?.role === 'ADMIN' ||
-    user?.role === 'CONTENT_EDITOR' ||
-    (user?.role as string) === 'TEACHER';
+  const canManageExams =
+    user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
 
-  const cachedMockExams = getCached<MockExamItem[]>('exams:mock-pdf-list');
+  const cachedMockExams = getCached<MockExamItem[]>('exams:mock-list');
   const cachedTests = getCached<TestSummary[]>('exams:list');
   const cachedSubs = getCached<any[]>('exams:submissions');
 
@@ -233,17 +227,17 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const loadAllExamData = useCallback(async (showSpinner = false) => {
     if (showSpinner) setRefreshing(true);
     try {
-      const [pdfMockList, allTests, subs] = await Promise.all([
+      const [mockListRes, allTests, subs] = await Promise.all([
         api.get<MockExamItem[]>('/exams').catch(() => []),
         api.get<TestSummary[]>('/assessment/tests').catch(() => []),
         api.get<any[]>('/assessment/submissions').catch(() => []),
       ]);
 
-      const mList = Array.isArray(pdfMockList) ? pdfMockList : [];
+      const mList = Array.isArray(mockListRes) ? mockListRes : [];
       const tList = Array.isArray(allTests) ? allTests : [];
       const sList = Array.isArray(subs) ? subs : [];
 
-      setCached('exams:mock-pdf-list', mList);
+      setCached('exams:mock-list', mList);
       setCached('exams:list', tList);
       setCached('exams:submissions', sList);
       setMockExams(mList);
@@ -355,7 +349,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredPdfMockExams = useMemo(() => {
+  const filteredMockExams = useMemo(() => {
     return mockExams.filter((ex) => {
       if ((ex.hsk_level || '').toUpperCase() !== selectedLevel.toUpperCase()) return false;
       if (!normalizedQuery) return true;
@@ -379,9 +373,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const getLevelCount = (lvl: string) => {
     const upper = lvl.toUpperCase();
     if (section === 'MOCK_EXAM') {
-      const pdfCount = mockExams.filter((ex) => (ex.hsk_level || '').toUpperCase() === upper).length;
+      const mockCount = mockExams.filter((ex) => (ex.hsk_level || '').toUpperCase() === upper).length;
       const legacyCount = legacyMockTests.filter((t) => t.level.toUpperCase() === upper).length;
-      return pdfCount + legacyCount;
+      return mockCount + legacyCount;
     }
     return workbookTests.filter((t) => t.level.toUpperCase() === upper).length;
   };
@@ -407,13 +401,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             </p>
           </div>
 
-          {isTeacherOrAdmin && (
+          {canManageExams && (
             <a
-              href="#/teacher/exams"
+              href="#/admin/exams"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-light hover:bg-white border border-slate-200/80 dark:border-white/15 text-xs font-extrabold text-[#C41E3A] dark:text-rose-300 shadow-xs transition-all self-start sm:self-auto shrink-0"
             >
               <Settings className="w-4 h-4" />
-              <span>Quản lý &amp; bóc tách đề PDF</span>
+              <span>Quản lý &amp; Soạn thảo đề thi</span>
             </a>
           )}
         </div>
@@ -508,7 +502,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   // ══════════════════════════════════════════════════════════════════════════
   const isMockSection = section === 'MOCK_EXAM';
   const totalVisibleInLevel =
-    (isMockSection ? filteredPdfMockExams.length : 0) + filteredLegacyTests.length;
+    (isMockSection ? filteredMockExams.length : 0) + filteredLegacyTests.length;
 
   const filteredModalAnswers = (attemptDetail?.answers || []).filter((ans) => {
     if (attemptFilter === 'ALL') return true;
@@ -535,9 +529,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {isTeacherOrAdmin && (
+          {canManageExams && (
             <a
-              href="#/teacher/exams"
+              href="#/admin/exams"
               className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full glass-light border border-[#1C1917]/10 dark:border-white/12 text-xs font-bold text-slate-700 hover:text-[#C41E3A] transition-colors"
             >
               <Settings className="w-3.5 h-3.5" />
@@ -668,14 +662,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
           >
             {/* Real Mock Exams from /api/v1/exams — Clean uncluttered local card anatomy */}
             {isMockSection &&
-              filteredPdfMockExams.map((ex) => {
+              filteredMockExams.map((ex) => {
                 const lvlKey = (ex.hsk_level || 'HSK1').toUpperCase();
                 const lvlGrad = LEVEL_GRADIENTS[lvlKey] || LEVEL_GRADIENTS.HSK1;
                 const uniqueSkills = Array.from(new Set(ex.section_types || []));
 
                 return (
                   <SpotlightCard
-                    key={`pdf-mock-${ex.id}`}
+                    key={`mock-${ex.id}`}
                     className="p-6 flex flex-col justify-between gap-5"
                   >
                     <div className="space-y-3">
@@ -836,7 +830,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
           </GlassCard>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Real PDF+Audio Mock Exam Attempts (click to inspect Nghe/Đọc/Viết & unlocked PDF answer) */}
+            {/* Real Mock Exam Attempts (click to inspect Nghe/Đọc/Viết) */}
             {isMockSection &&
               mockAttempts.slice(0, 8).map((att) => (
                 <button
@@ -923,7 +917,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         )}
       </div>
 
-      {/* Interactive Mock Exam Attempt Detail Modal (Nghe/Đọc/Viết + Unlocked PDF Answer + Teacher Feedback) */}
+      {/* Interactive Mock Exam Attempt Detail Modal (Nghe/Đọc/Viết + Teacher Feedback) */}
       <AnimatePresence>
         {attemptModalOpen && (
           <motion.div
@@ -1031,35 +1025,6 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       </div>
                     </div>
 
-                    {/* Unlocked PDF Documents */}
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      {attemptDetail.exam_pdf_url && (
-                        <a
-                          href={resolveMediaUrl(attemptDetail.exam_pdf_url)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-700 hover:text-[#C41E3A] transition-colors"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>Xem file Đề PDF</span>
-                          <ExternalLink className="w-3 h-3 opacity-60" />
-                        </a>
-                      )}
-
-                      {attemptDetail.answer_pdf_url && (
-                        <a
-                          href={resolveMediaUrl(attemptDetail.answer_pdf_url)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/45 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 transition-colors"
-                        >
-                          <FileCheck2 className="w-3.5 h-3.5" />
-                          <span>Mở file Đáp án &amp; Transcript PDF</span>
-                          <ExternalLink className="w-3 h-3 opacity-70" />
-                        </a>
-                      )}
-                    </div>
-
                     {/* Filter Pills for Detailed Answers */}
                     <div className="flex flex-wrap items-center gap-1.5">
                       {(
@@ -1148,7 +1113,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                               <div className="ml-6 mt-1 p-2.5 rounded-xl bg-amber-50/85 dark:bg-amber-950/35 border border-amber-200/70 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
                                 <MessageSquareText className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
                                 <span>
-                                  <strong>Nhận xét giáo viên:</strong> {q.teacher_feedback}
+                                  <strong>Nhận xét chấm bài:</strong> {q.teacher_feedback}
                                 </span>
                               </div>
                             )}

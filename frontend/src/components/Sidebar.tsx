@@ -348,7 +348,7 @@ export const Sidebar: React.FC<{
     return [
       { label: 'Quản lý khóa học', hash: '#/admin/courses', icon: BookOpen },
       { label: 'Ngân hàng câu hỏi', hash: '#/admin/questions', icon: FileQuestion },
-      { label: 'Đề thi thử HSK', hash: '#/teacher/exams', icon: FileText },
+      { label: 'Đề thi thử HSK', hash: '#/admin/exams', icon: FileText },
       ...(isSuperAdmin
         ? [{ label: 'Người dùng & Phân quyền', hash: '#/admin/users', icon: Users }]
         : []),
@@ -359,7 +359,7 @@ export const Sidebar: React.FC<{
     if (isAdmin) {
       if (basePath.startsWith('#/admin/questions')) return '#/admin/questions';
       if (basePath.startsWith('#/admin/users') && isSuperAdmin) return '#/admin/users';
-      if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) return '#/teacher/exams';
+      if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) return '#/admin/exams';
       return '#/admin/courses';
     }
     if (

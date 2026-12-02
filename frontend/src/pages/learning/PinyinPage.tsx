@@ -4,6 +4,7 @@ import { api } from '../../lib/api';
 import { celebrateSuccess } from '../../lib/celebration';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
 import { PathMap, PathNode } from '../../components/PathMap';
+import { PinyinMiniQuizModal } from './PinyinMiniQuizModal';
 import { GlassCard, SpotlightCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
 import {
   PINYIN_INITIALS_DATA,
@@ -91,6 +92,12 @@ export const PinyinPage: React.FC = () => {
     id: string;
     title: string;
     items: PinyinCharItem[];
+  } | null>(null);
+  const [activeMiniQuiz, setActiveMiniQuiz] = useState<{
+    nodeId: string;
+    title: string;
+    pool: PinyinCharItem[];
+    questionCount?: number;
   } | null>(null);
 
   // Minimal Pairs Quiz state
@@ -208,27 +215,55 @@ export const PinyinPage: React.FC = () => {
     const rawSections = [
       {
         title: 'Nền tảng 1/3 • Thanh mẫu (Âm đầu)',
-        items: initialGroups.map(([groupName, chars], idx) => ({
-          id: `init-${idx}`,
-          label: groupName,
-          glyph: chars[0]?.speakHanzi || '基',
-          onOpen: () => {
-            setActiveChar(chars[0]);
-            setActivePracticeGroup({ id: `init-${idx}`, title: groupName, items: chars });
+        items: [
+          ...initialGroups.map(([groupName, chars], idx) => ({
+            id: `init-${idx}`,
+            label: groupName,
+            glyph: chars[0]?.speakHanzi || '基',
+            onOpen: () => {
+              setActiveChar(chars[0]);
+              setActivePracticeGroup({ id: `init-${idx}`, title: groupName, items: chars });
+            },
+          })),
+          {
+            id: 'quiz-foundation-1',
+            label: 'Kiểm tra phát âm 1/3',
+            glyph: '测',
+            onOpen: () =>
+              setActiveMiniQuiz({
+                nodeId: 'quiz-foundation-1',
+                title: 'Kiểm tra phát âm • Nền tảng 1/3 (Thanh mẫu)',
+                pool: PINYIN_INITIALS_DATA,
+                questionCount: 6,
+              }),
           },
-        })),
+        ],
       },
       {
         title: 'Nền tảng 2/3 • Vận mẫu (Nguyên âm)',
-        items: finalGroups.map(([groupName, chars], idx) => ({
-          id: `final-${idx}`,
-          label: groupName,
-          glyph: chars[0]?.speakHanzi || '基',
-          onOpen: () => {
-            setActiveChar(chars[0]);
-            setActivePracticeGroup({ id: `final-${idx}`, title: groupName, items: chars });
+        items: [
+          ...finalGroups.map(([groupName, chars], idx) => ({
+            id: `final-${idx}`,
+            label: groupName,
+            glyph: chars[0]?.speakHanzi || '基',
+            onOpen: () => {
+              setActiveChar(chars[0]);
+              setActivePracticeGroup({ id: `final-${idx}`, title: groupName, items: chars });
+            },
+          })),
+          {
+            id: 'quiz-foundation-2',
+            label: 'Kiểm tra phát âm 2/3',
+            glyph: '测',
+            onOpen: () =>
+              setActiveMiniQuiz({
+                nodeId: 'quiz-foundation-2',
+                title: 'Kiểm tra phát âm • Nền tảng 2/3 (Vận mẫu)',
+                pool: PINYIN_FINALS_DATA,
+                questionCount: 6,
+              }),
           },
-        })),
+        ],
       },
       {
         title: 'Nền tảng 3/3 • Âm tiết & Thanh điệu',
@@ -257,6 +292,18 @@ export const PinyinPage: React.FC = () => {
             label: 'Phân biệt cặp âm dễ nhầm',
             glyph: '音',
             onOpen: () => setTab('MINIMAL_PAIRS'),
+          },
+          {
+            id: 'quiz-foundation-3',
+            label: 'Kiểm tra phát âm 3/3',
+            glyph: '测',
+            onOpen: () =>
+              setActiveMiniQuiz({
+                nodeId: 'quiz-foundation-3',
+                title: 'Kiểm tra phát âm • Nền tảng 3/3 (Tổng hợp)',
+                pool: PINYIN_WHOLE_SYLLABLES_DATA,
+                questionCount: 6,
+              }),
           },
         ],
       },
@@ -837,7 +884,7 @@ export const PinyinPage: React.FC = () => {
                 {activePracticeGroup.items.map((item) => renderCharCard(item))}
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+              <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setActivePracticeGroup(null)}
@@ -847,8 +894,25 @@ export const PinyinPage: React.FC = () => {
                 </button>
                 <button
                   type="button"
+                  onClick={() => {
+                    const grp = activePracticeGroup;
+                    setActivePracticeGroup(null);
+                    setActiveMiniQuiz({
+                      nodeId: grp.id,
+                      title: `Kiểm tra phát âm: ${grp.title}`,
+                      pool: grp.items,
+                      questionCount: Math.min(4, Math.max(3, grp.items.length)),
+                    });
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#C41E3A] text-[#C41E3A] hover:bg-primary-50 text-xs font-bold cursor-pointer"
+                >
+                  <Mic className="w-4 h-4" />
+                  <span>Kiểm tra phát âm bài này</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => markNodeDone(activePracticeGroup.id)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-700 text-slate-950 hover:text-white text-xs font-bold shadow-sm cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs font-bold shadow-sm cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Hoàn thành bài này</span>
@@ -856,6 +920,23 @@ export const PinyinPage: React.FC = () => {
               </div>
             </motion.div>
           </div>
+        )}
+      </AnimatePresence>
+
+      {/* Standalone Mini Pronunciation Quiz Modal (Not integrated into Exams) */}
+      <AnimatePresence>
+        {activeMiniQuiz && (
+          <PinyinMiniQuizModal
+            title={activeMiniQuiz.title}
+            pool={activeMiniQuiz.pool}
+            fallbackPool={[...PINYIN_INITIALS_DATA, ...PINYIN_FINALS_DATA]}
+            questionCount={activeMiniQuiz.questionCount}
+            onClose={() => setActiveMiniQuiz(null)}
+            onPass={() => {
+              markNodeDone(activeMiniQuiz.nodeId);
+              setActiveMiniQuiz(null);
+            }}
+          />
         )}
       </AnimatePresence>
     </div>

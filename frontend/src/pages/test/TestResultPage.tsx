@@ -93,6 +93,9 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
 
   const passThreshold = result.passingScore || 60;
   const isPassed = result.score >= passThreshold;
+  const gradableDetails = (result.details || []).filter(
+    (d: any) => !d?.is_example && !d?.isExample
+  );
 
   return (
     <div className="max-w-3xl mx-auto py-10 px-4 sm:px-6 space-y-8">
@@ -151,7 +154,7 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
         </h2>
 
         <div className="space-y-4">
-          {result.details?.map((detail: any, idx: number) => (
+          {gradableDetails.map((detail: any, idx: number) => (
             <GlassCard
               key={detail.questionId}
               className={`p-6 rounded-[26px] space-y-4 ${

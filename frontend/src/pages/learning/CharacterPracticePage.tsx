@@ -128,7 +128,7 @@ export const CharacterPracticePage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <GlassCard className="lg:col-span-5 rounded-[28px] p-5 space-y-4">
           <form onSubmit={handleSearchSubmit} className="relative">
-            <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+            <Search className="pointer-events-none w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
             <input
               type="text"
               placeholder="Tìm chữ Hán, Pinyin, nghĩa..."

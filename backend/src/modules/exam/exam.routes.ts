@@ -6,6 +6,7 @@ import crypto from 'crypto';
 import { examController } from './exam.controller';
 import { authenticate, optionalAuthenticate } from '../../shared/middleware/auth.middleware';
 import { authorize } from '../../shared/middleware/rbac.middleware';
+import { AppError } from '../../shared/errors/app-error';
 
 // Đảm bảo thư mục lưu trữ uploads/exams luôn sẵn sàng
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads', 'exams');
@@ -25,18 +26,42 @@ const storage = multer.diskStorage({
   },
 });
 
+const ALLOWED_UPLOAD_EXTS = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.png', '.jpg', '.jpeg', '.webp', '.gif'];
+const ALLOWED_UPLOAD_MIMES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'audio/mpeg',
+  'audio/mp3',
+  'audio/wav',
+  'audio/x-wav',
+  'audio/ogg',
+  'audio/mp4',
+  'audio/x-m4a',
+  'audio/m4a',
+  'audio/aac',
+]);
+
 const upload = multer({
   storage,
   limits: {
-    fileSize: 100 * 1024 * 1024, // 100MB cho audio HSK dài
+    fileSize: 50 * 1024 * 1024, // 50MB cho audio HSK toàn phần dài 15–40 phút
   },
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
-    const allowed = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.png', '.jpg', '.jpeg', '.webp'];
-    if (allowed.includes(ext)) {
+    const mime = String(file.mimetype || '').toLowerCase();
+    const hasValidExt = ALLOWED_UPLOAD_EXTS.includes(ext);
+    const hasValidMime = ALLOWED_UPLOAD_MIMES.has(mime) || mime === 'application/octet-stream';
+
+    if (hasValidExt && (hasValidMime || !mime)) {
       cb(null, true);
     } else {
-      cb(new Error(`Định dạng file không hỗ trợ: ${ext}. Chỉ chấp nhận Audio (.mp3, .m4a, .wav, .ogg) và Hình ảnh (.jpg, .png, .webp).`));
+      cb(
+        AppError.badRequest(
+          `Định dạng file không hỗ trợ (${ext || mime}). Chỉ chấp nhận Audio (.mp3, .m4a, .wav, .ogg, .aac) và Hình ảnh (.jpg, .png, .webp, .gif).`
+        )
+      );
     }
   },
 });

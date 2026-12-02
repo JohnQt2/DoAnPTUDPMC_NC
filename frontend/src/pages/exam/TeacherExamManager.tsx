@@ -123,6 +123,13 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const messageTimerRef = useRef<number | null>(null);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
+  const [loadingDemoExamId, setLoadingDemoExamId] = useState<number | null>(null);
+  const [demoExamData, setDemoExamData] = useState<{
+    title: string;
+    code: string;
+    hskLevel: number;
+    sections: SectionDraft[];
+  } | null>(null);
 
   const dismissMessage = () => {
     if (messageTimerRef.current !== null) {
@@ -298,6 +305,96 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     setViewMode('EDITOR');
   };
 
+  const mapExamSectionsFromApi = (rawSections: any[]): SectionDraft[] => {
+    return (rawSections || []).map((s: any) => ({
+      id: s.id,
+      section_type: s.section_type,
+      title: s.title,
+      order_index: s.order_index,
+      duration_minutes: s.duration_minutes || 15,
+      audio_url: s.section_type === 'LISTENING' ? s.audio_url || '' : '',
+      questions: (s.questions || []).map((q: any) => {
+        let opts: OptionItem[] = [];
+        if (Array.isArray(q.options)) {
+          opts = q.options;
+        } else if (typeof q.options === 'string') {
+          try {
+            opts = JSON.parse(q.options);
+          } catch {
+            opts = [];
+          }
+        }
+
+        const rawType = q.question_type || 'MCQ';
+        const isMcq = rawType.startsWith('MCQ') || rawType === 'MCQ';
+        const normType: QuestionType = isMcq ? 'MCQ' : rawType;
+        let cleanOptions: OptionItem[] = [];
+
+        if (normType === 'MCQ') {
+          cleanOptions = normalizeMcqOptions(opts);
+        } else if (normType === 'TRUE_FALSE') {
+          cleanOptions = createDefaultTrueFalseOptions();
+        } else {
+          cleanOptions = [];
+        }
+
+        const cleanAnswer = normalizeCorrectAnswer(normType, cleanOptions, q.correct_answer);
+
+        return {
+          id: q.id,
+          question_number: q.question_number,
+          sub_part_label: q.sub_part_label || `Phần ${s.order_index}`,
+          question_type: normType,
+          prompt_text: q.prompt_text || '',
+          image_url: q.image_url || '',
+          audio_url: s.section_type === 'LISTENING' ? q.audio_url || '' : '',
+          options: cleanOptions,
+          correct_answer: cleanAnswer,
+          explanation: q.explanation || '',
+          points: q.points || 5,
+        };
+      }),
+    }));
+  };
+
+  const handleOpenListDemo = async (examId: number) => {
+    if (loadingDemoExamId !== null) return;
+    try {
+      setLoadingDemoExamId(examId);
+      const res = await api.get<any>(`/exams/${examId}`);
+      if (!res) throw new Error('Không tìm thấy thông tin đề thi.');
+
+      const mappedSections = mapExamSectionsFromApi(res.sections || []);
+      const totalQuestions = mappedSections.reduce(
+        (sum, sec) => sum + sec.questions.length,
+        0
+      );
+
+      if (mappedSections.length === 0 || totalQuestions === 0) {
+        setMessage({
+          text: 'Đề thi này chưa có câu hỏi để xem demo.',
+          type: 'error',
+        });
+        return;
+      }
+
+      setDemoExamData({
+        title: res.title || 'Đề thi thử HSK',
+        code: res.code || '',
+        hskLevel: Number(res.hsk_level) || 1,
+        sections: mappedSections,
+      });
+    } catch (err: any) {
+      console.error('Lỗi tải đề thi để xem demo:', err);
+      setMessage({
+        text: err.message || 'Không thể mở xem demo đề thi.',
+        type: 'error',
+      });
+    } finally {
+      setLoadingDemoExamId(null);
+    }
+  };
+
   const handleEditExam = async (examId: number) => {
     try {
       setLoading(true);
@@ -311,55 +408,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       setPassScore(res.pass_score || 120);
       setStatus(res.status || 'DRAFT');
 
-      const loadedSections: SectionDraft[] = (res.sections || []).map((s: any) => ({
-        id: s.id,
-        section_type: s.section_type,
-        title: s.title,
-        order_index: s.order_index,
-        duration_minutes: s.duration_minutes || 15,
-        audio_url: s.section_type === 'LISTENING' ? s.audio_url || '' : '',
-        questions: (s.questions || []).map((q: any) => {
-          let opts: OptionItem[] = [];
-          if (Array.isArray(q.options)) {
-            opts = q.options;
-          } else if (typeof q.options === 'string') {
-            try {
-              opts = JSON.parse(q.options);
-            } catch {
-              opts = [];
-            }
-          }
-
-          const rawType = q.question_type || 'MCQ';
-          const isMcq = rawType.startsWith('MCQ') || rawType === 'MCQ';
-          const normType: QuestionType = isMcq ? 'MCQ' : rawType;
-          let cleanOptions: OptionItem[] = [];
-
-          if (normType === 'MCQ') {
-            cleanOptions = normalizeMcqOptions(opts);
-          } else if (normType === 'TRUE_FALSE') {
-            cleanOptions = createDefaultTrueFalseOptions();
-          } else {
-            cleanOptions = [];
-          }
-
-          const cleanAnswer = normalizeCorrectAnswer(normType, cleanOptions, q.correct_answer);
-
-          return {
-            id: q.id,
-            question_number: q.question_number,
-            sub_part_label: q.sub_part_label || `Phần ${s.order_index}`,
-            question_type: normType,
-            prompt_text: q.prompt_text || '',
-            image_url: q.image_url || '',
-            audio_url: s.section_type === 'LISTENING' ? q.audio_url || '' : '',
-            options: cleanOptions,
-            correct_answer: cleanAnswer,
-            explanation: q.explanation || '',
-            points: q.points || 5,
-          };
-        }),
-      }));
+      const loadedSections = mapExamSectionsFromApi(res.sections || []);
 
       // Nếu không có phần nào, khởi tạo mặc định Nghe và Đọc
       if (loadedSections.length === 0) {
@@ -476,12 +525,34 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     }
   };
 
-  // Upload Media (audio hoặc hình ảnh) lên backend
+  // Upload Media (audio hoặc hình ảnh) lên backend qua FormData (có kiểm tra dung lượng trước khi gửi)
   const handleUploadFile = async (
     file: File,
     onSuccess: (url: string) => void,
-    fieldKey: string
+    fieldKey: string,
+    kind?: 'audio' | 'image'
   ) => {
+    const detectedIsAudio =
+      kind === 'audio' ||
+      file.type.startsWith('audio/') ||
+      /\.(mp3|m4a|wav|ogg|aac)$/i.test(file.name);
+
+    if (detectedIsAudio && file.size > 50 * 1024 * 1024) {
+      setMessage({
+        text: 'File audio vượt quá 50MB, vui lòng nén nhẹ hơn (khuyên dùng MP3 128kbps).',
+        type: 'error',
+      });
+      return;
+    }
+
+    if (!detectedIsAudio && file.size > 10 * 1024 * 1024) {
+      setMessage({
+        text: 'Ảnh minh họa vượt quá 10MB, vui lòng chọn ảnh nhẹ hơn.',
+        type: 'error',
+      });
+      return;
+    }
+
     try {
       setUploadingMedia(fieldKey);
       const formData = new FormData();
@@ -972,19 +1043,25 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   </button>
                 </div>
               ) : (
-                <div className="divide-y divide-stone-100">
-                  {exams.map((ex) => (
+                <div className="space-y-1.5">
+                  {exams.map((ex) => {
+                    const isOpeningDemo = loadingDemoExamId === ex.id;
+                    return (
                     <div
                       key={ex.id}
-                      className="py-4 flex items-center justify-between hover:bg-stone-50/70 px-3 rounded-xl transition-colors"
+                      onClick={() => handleOpenListDemo(ex.id)}
+                      title="Bấm để xem demo phòng thi"
+                      className="py-4 px-3.5 rounded-xl border border-stone-100 flex items-center justify-between gap-4 cursor-pointer transition hover:bg-rose-50/30 hover:border-rose-200"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/60 flex items-center justify-center font-bold text-rose-800 text-sm">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/60 flex items-center justify-center font-bold text-rose-800 text-sm shrink-0">
                           H{ex.hsk_level}
                         </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-semibold text-stone-900 text-sm">{ex.title}</span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-semibold text-stone-900 text-sm truncate">
+                              {ex.title}
+                            </span>
                             <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-mono">
                               {ex.code}
                             </span>
@@ -997,6 +1074,12 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                             >
                               {ex.status === 'PUBLISHED' ? 'Đã xuất bản' : 'Bản nháp'}
                             </span>
+                            {isOpeningDemo && (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-rose-700 font-medium">
+                                <RefreshCw className="w-3 h-3 animate-spin" />
+                                <span>Đang mở demo...</span>
+                              </span>
+                            )}
                           </div>
                           <div className="flex items-center gap-4 text-xs text-stone-500 mt-1">
                             <span className="flex items-center gap-1">
@@ -1020,11 +1103,17 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div
+                        className="flex items-center gap-2 shrink-0"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         {ex.status === 'DRAFT' ? (
                           <button
                             type="button"
-                            onClick={() => handleToggleExamStatus(ex, 'PUBLISHED')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleExamStatus(ex, 'PUBLISHED');
+                            }}
                             className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors"
                           >
                             <Send className="w-3.5 h-3.5" />
@@ -1033,7 +1122,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         ) : (
                           <button
                             type="button"
-                            onClick={() => handleToggleExamStatus(ex, 'DRAFT')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleExamStatus(ex, 'DRAFT');
+                            }}
                             className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 transition-colors"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
@@ -1042,14 +1134,20 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         )}
                         <button
                           type="button"
-                          onClick={() => handleEditExam(ex.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleEditExam(ex.id);
+                          }}
                           className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
                         >
                           Chỉnh sửa
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDeleteExam(ex.id, ex.title)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteExam(ex.id, ex.title);
+                          }}
                           className="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                           title="Xóa đề thi"
                         >
@@ -1057,7 +1155,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         </button>
                       </div>
                     </div>
-                  ))}
+                  );
+                  })}
                 </div>
               )}
             </div>
@@ -1301,15 +1400,17 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           <span>Tải</span>
                           <input
                             type="file"
-                            accept=".mp3,.m4a,.wav,.ogg"
+                            accept=".mp3,.m4a,.wav,.ogg,.aac"
                             className="hidden"
                             onChange={(e) => {
                               const file = e.target.files?.[0];
+                              e.target.value = '';
                               if (file) {
                                 handleUploadFile(
                                   file,
                                   (url) => handleUpdateCurrentSection({ audio_url: url }),
-                                  `section-audio-${activeSectionTab}`
+                                  `section-audio-${activeSectionTab}`,
+                                  'audio'
                                 );
                               }
                             }}
@@ -1330,6 +1431,9 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           </button>
                         )}
                       </div>
+                      <p className="text-[11px] text-stone-400 mt-1">
+                        Hỗ trợ MP3, M4A, WAV, OGG, AAC (tối đa 50MB)
+                      </p>
                     </div>
                   )}
                 </div>
@@ -1481,15 +1585,17 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                 <span>Tải</span>
                                 <input
                                   type="file"
-                                  accept=".jpg,.jpeg,.png,.webp"
+                                  accept=".jpg,.jpeg,.png,.webp,.gif"
                                   className="hidden"
                                   onChange={(e) => {
                                     const file = e.target.files?.[0];
+                                    e.target.value = '';
                                     if (file) {
                                       handleUploadFile(
                                         file,
                                         (url) => handleUpdateQuestion(qIdx, { image_url: url }),
-                                        `q-img-${qIdx}`
+                                        `q-img-${qIdx}`,
+                                        'image'
                                       );
                                     }
                                   }}
@@ -1527,15 +1633,17 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   <span>Tải</span>
                                   <input
                                     type="file"
-                                    accept=".mp3,.m4a,.wav,.ogg"
+                                    accept=".mp3,.m4a,.wav,.ogg,.aac"
                                     className="hidden"
                                     onChange={(e) => {
                                       const file = e.target.files?.[0];
+                                      e.target.value = '';
                                       if (file) {
                                         handleUploadFile(
                                           file,
                                           (url) => handleUpdateQuestion(qIdx, { audio_url: url }),
-                                          `q-audio-${qIdx}`
+                                          `q-audio-${qIdx}`,
+                                          'audio'
                                         );
                                       }
                                     }}
@@ -1671,10 +1779,11 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                     <ImageIcon className="w-3.5 h-3.5" />
                                     <input
                                       type="file"
-                                      accept=".jpg,.jpeg,.png,.webp"
+                                      accept=".jpg,.jpeg,.png,.webp,.gif"
                                       className="hidden"
                                       onChange={(e) => {
                                         const file = e.target.files?.[0];
+                                        e.target.value = '';
                                         if (file) {
                                           handleUploadFile(
                                             file,
@@ -1683,7 +1792,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                               updatedOpts[optIdx] = { ...opt, imageUrl: url };
                                               handleUpdateQuestion(qIdx, { options: updatedOpts });
                                             },
-                                            `opt-${qIdx}-${optIdx}`
+                                            `opt-${qIdx}-${optIdx}`,
+                                            'image'
                                           );
                                         }
                                       }}
@@ -1813,12 +1923,15 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
       {/* MODAL XEM DEMO ĐỀ THI & MÔ PHỎNG THI TUẦN TỰ */}
       <TeacherDemoModal
-        open={previewModalOpen}
-        onClose={() => setPreviewModalOpen(false)}
-        title={title}
-        code={code}
-        hskLevel={hskLevel}
-        sections={sections}
+        open={previewModalOpen || demoExamData !== null}
+        onClose={() => {
+          setPreviewModalOpen(false);
+          setDemoExamData(null);
+        }}
+        title={demoExamData ? demoExamData.title : title}
+        code={demoExamData ? demoExamData.code : code}
+        hskLevel={demoExamData ? demoExamData.hskLevel : hskLevel}
+        sections={demoExamData ? demoExamData.sections : sections}
       />
     </div>
   );

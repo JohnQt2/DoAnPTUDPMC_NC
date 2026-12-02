@@ -46,6 +46,15 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
 
   useEffect(() => {
     if (!open) return;
+    setDemoActiveSectionIndex(0);
+    setDemoSubmittedSections([]);
+    setDemoAudioPlayCounts({});
+    setActiveAudioTarget(null);
+    setDemoSectionRemaining((Number(sections[0]?.duration_minutes) || 0) * 60);
+  }, [open, code, title]);
+
+  useEffect(() => {
+    if (!open) return;
     const secDuration = (Number(sections[demoActiveSectionIndex]?.duration_minutes) || 0) * 60;
     setDemoSectionRemaining(secDuration);
   }, [open, demoActiveSectionIndex, sections]);

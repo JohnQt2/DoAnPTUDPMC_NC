@@ -53,8 +53,8 @@ app.use(
 );
 
 app.use(cookieParser());
-app.use(express.json({ limit: '60mb' }));
-app.use(express.urlencoded({ extended: true, limit: '60mb' }));
+app.use(express.json({ limit: '20mb' }));
+app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 
 // Health Check Endpoint (UC16)
 app.get('/api/v1/health', async (req, res) => {

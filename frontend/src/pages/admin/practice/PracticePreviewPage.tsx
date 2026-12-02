@@ -138,7 +138,7 @@ export const PracticePreviewPage: React.FC<{ versionId: number }> = ({ versionId
                 <QuestionRenderer
                   question={q}
                   userAnswer={answersMap[q.id]}
-                  onChangeAnswer={(val) => setAnswersMap((prev) => ({ ...prev, [q.id]: val }))}
+                  onChangeAnswer={(val: any) => setAnswersMap((prev) => ({ ...prev, [q.id]: val }))}
                   showResult={showAnswers}
                   correctAnswer={q.answer}
                   explanation={q.explanation}

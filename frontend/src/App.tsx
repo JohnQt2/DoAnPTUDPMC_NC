@@ -113,7 +113,9 @@ const AppContent: React.FC = () => {
 
   const isStudent = user?.role === 'STUDENT';
   const isAdminRole = user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
-  const basePath = currentHash.split('?')[0] || '#/';
+  const rawBasePath = currentHash.split('?')[0] || '#/';
+  const basePath = rawBasePath.length > 2 ? rawBasePath.replace(/\/+$/, '') : rawBasePath;
+  const isPracticeExerciseRoute = /^#\/practice\/exercise\/\d+$/.test(basePath);
 
   useEffect(() => {
     if (basePath !== '#/practice') return;
@@ -121,6 +123,14 @@ const AppContent: React.FC = () => {
     const workbookRoute = '#/exams/workbook';
     window.history.replaceState(window.history.state, '', workbookRoute);
     setCurrentHash(workbookRoute);
+  }, [basePath]);
+
+  useEffect(() => {
+    if (basePath !== '#/quizzes' && basePath !== '#/old-exams') return;
+
+    const examRoute = '#/mock-exams';
+    window.history.replaceState(window.history.state, '', examRoute);
+    setCurrentHash(examRoute);
   }, [basePath]);
 
   // Normalize root / login / landing routes to #/today (or #/admin/courses for Admin)
@@ -314,7 +324,7 @@ const AppContent: React.FC = () => {
     }
 
     if (basePath === '#/quizzes' || basePath === '#/old-exams') {
-      return <ExamListPage />;
+      return null;
     }
 
 
@@ -449,6 +459,16 @@ const AppContent: React.FC = () => {
 
     return <TodayPage />;
   };
+
+  if (isPracticeExerciseRoute) {
+    return (
+      <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F6] font-sans text-gray-900">
+        <main className="min-h-[100dvh] w-full min-w-0">
+          {renderCurrentPage()}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <MeshBackground variant="light" showHanzi={false} className="text-gray-900 font-sans">

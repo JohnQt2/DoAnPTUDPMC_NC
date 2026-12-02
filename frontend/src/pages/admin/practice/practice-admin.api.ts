@@ -9,6 +9,7 @@ import {
   PracticeValidationResult,
   PracticeLevelOption,
   PracticeAssignableUsersResponse,
+  PracticeImageUploadResponse,
 } from './practice-admin.types';
 
 const ADMIN_PRACTICE_BASE = '/practice/admin';
@@ -198,4 +199,12 @@ export const practiceAdminApi = {
       `${ADMIN_PRACTICE_BASE}/exercise-sets/${exerciseSetId}/questions/reorder`,
       { items }
     ),
+
+  // Media
+  uploadImage: (formData: FormData) =>
+    api.post<PracticeImageUploadResponse>(`${ADMIN_PRACTICE_BASE}/media/images`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    }),
 };

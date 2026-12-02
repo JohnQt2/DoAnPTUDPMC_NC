@@ -74,6 +74,7 @@ export async function importPracticeData(options: {
     'TONE_SELECTION',
     'CHARACTER_WRITING',
     'TEXT_INPUT',
+    'READ_ALOUD',
   ]);
   const seenCodes = new Set<string>();
   const publicMediaDir = path.resolve(__dirname, '../../public');
@@ -246,13 +247,26 @@ export async function importPracticeData(options: {
 
     // 3. Upsert Exercise Sets & Questions for detailed lessons
     if (lessonData.exerciseSets && lessonData.exerciseSets.length > 0) {
+      const targetCollectionCode = `HSK1-WORKBOOK-L${String(item.lessonNumber).padStart(2, '0')}`;
+      const targetCollection = await prisma.practiceCollection.findUnique({
+        where: { code: targetCollectionCode },
+        include: {
+          versions: {
+            where: { status: { in: ['DRAFT', 'REVISION_REQUIRED'] } },
+            orderBy: { versionNumber: 'desc' },
+          },
+        },
+      });
+      const targetDraftVersion = targetCollection?.versions?.length === 1 ? targetCollection.versions[0] : null;
+
       for (const [sIdx, es] of lessonData.exerciseSets.entries()) {
         console.log(`     => [ExerciseSet] ${es.code} - ${es.titleZh} (${es.skill}) [${es.questions?.length || 0} questions]`);
 
         let dbSet: any = null;
         if (dbLesson || dryRun) {
-          const setFields = {
+          const setFields: any = {
             lessonId: dbLesson?.id,
+            ...(targetDraftVersion ? { versionId: targetDraftVersion.id } : {}),
             skill: es.skill,
             titleZh: es.titleZh,
             titleVi: es.titleVi || null,
@@ -297,7 +311,7 @@ export async function importPracticeData(options: {
               prompt: JSON.stringify(q.prompt),
               answer: JSON.stringify(q.answer),
               explanation: typeof q.explanation === 'object' ? JSON.stringify(q.explanation) : q.explanation,
-              score: q.score || 1,
+              score: q.score ?? 1,
               sortOrder: qIdx + 1,
               status,
               sourcePage: q.sourcePage || null,

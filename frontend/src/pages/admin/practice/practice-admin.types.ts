@@ -26,7 +26,8 @@ export type SupportedQuestionType =
   | 'LISTEN_AND_CHOOSE'
   | 'TONE_SELECTION'
   | 'CHARACTER_WRITING'
-  | 'TEXT_INPUT';
+  | 'TEXT_INPUT'
+  | 'READ_ALOUD';
 
 export type ExerciseSkill =
   | 'LISTENING'
@@ -185,4 +186,14 @@ export interface PracticeAssignableUser {
 export interface PracticeAssignableUsersResponse {
   users: PracticeAssignableUser[];
   pagination: PracticePagination;
+}
+
+export interface PracticeImageUploadResponse {
+  id: number;
+  url: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  width: number | null;
+  height: number | null;
 }

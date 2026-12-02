@@ -1,11 +1,14 @@
 import http from 'http';
 import assert from 'assert';
-import { app } from '../app';
-import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
+import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 async function runPracticeVersionE2ETests() {
   console.log('🧪 Starting Practice Versioning E2E & Student Integration Tests (12 criteria)...\n');
+
+  const { cleanup } = setupIsolatedTestDb('version-e2e');
+  const { app } = await import('../app');
+  const { prisma } = await import('../shared/database/prisma.client');
 
   let server: http.Server | null = null;
   const testCollectionCodes: string[] = [];
@@ -541,6 +544,7 @@ async function runPracticeVersionE2ETests() {
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
     }
+    await cleanup(prisma);
   }
 }
 
@@ -548,7 +552,4 @@ runPracticeVersionE2ETests()
   .catch((err) => {
     console.error('❌ E2E Test Failed:', err);
     process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
   });

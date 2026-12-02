@@ -19,6 +19,22 @@ export function formatDateTime(isoString?: string | null): string {
 }
 
 /**
+ * Hiển thị khoảng thời gian tương đối
+ */
+export function relativeDate(value?: string | null): string {
+  if (!value) return '—';
+  const timestamp = new Date(value).getTime();
+  if (!Number.isFinite(timestamp)) return '—';
+  const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60_000));
+  if (minutes < 1) return 'Vừa cập nhật';
+  if (minutes < 60) return `${minutes} phút trước`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} giờ trước`;
+  const days = Math.floor(hours / 24);
+  return days < 30 ? `${days} ngày trước` : formatDateTime(value);
+}
+
+/**
  * Trích xuất lỗi từ error catch của api.ts
  */
 export function extractErrorMessage(err: any): { message: string; code?: string; details?: any } {

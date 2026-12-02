@@ -18,35 +18,91 @@
       "questions": [
         {
           "code": "HSK1-L02-PRONUNCIATION-Q01",
-          "type": "TEXT_INPUT",
+          "type": "READ_ALOUD",
           "prompt": {
             "instruction": "朗读下列单音节词语 (Đọc to các từ có một âm tiết dưới đây)",
-            "content": "zhī ? zhí ? zhǐ ? zhì ? zān ? zán ? zǎn ? zàn ? chuāng ? chuáng ? chuǎng ? chuàng ? xuān ? xuán ? xuǎn ? xuàn ? xiāng ? xiáng ? xiǎng ? xiàng ? yīng ? yíng ? yǐng ? yìng ? shēn ? shén ? shěn ? shèn ? rāng ? ráng ? rǎng ? ràng"
+            "instructionZh": "朗读下列单音节词语",
+            "instructionVi": "Đọc to các từ có một âm tiết dưới đây",
+            "sampleAudioUrl": "/media/practice/hsk1/audio/02-1.mp3",
+            "items": [
+              { "text": "zhī", "pinyin": "zhī" },
+              { "text": "zhí", "pinyin": "zhí" },
+              { "text": "zhǐ", "pinyin": "zhǐ" },
+              { "text": "zhì", "pinyin": "zhì" },
+              { "text": "zān", "pinyin": "zān" },
+              { "text": "zán", "pinyin": "zán" },
+              { "text": "zǎn", "pinyin": "zǎn" },
+              { "text": "zàn", "pinyin": "zàn" },
+              { "text": "chuāng", "pinyin": "chuāng" },
+              { "text": "chuáng", "pinyin": "chuáng" },
+              { "text": "chuǎng", "pinyin": "chuǎng" },
+              { "text": "chuàng", "pinyin": "chuàng" },
+              { "text": "xuān", "pinyin": "xuān" },
+              { "text": "xuán", "pinyin": "xuán" },
+              { "text": "xuǎn", "pinyin": "xuǎn" },
+              { "text": "xuàn", "pinyin": "xuàn" },
+              { "text": "xiāng", "pinyin": "xiāng" },
+              { "text": "xiáng", "pinyin": "xiáng" },
+              { "text": "xiǎng", "pinyin": "xiǎng" },
+              { "text": "xiàng", "pinyin": "xiàng" },
+              { "text": "yīng", "pinyin": "yīng" },
+              { "text": "yíng", "pinyin": "yíng" },
+              { "text": "yǐng", "pinyin": "yǐng" },
+              { "text": "yìng", "pinyin": "yìng" },
+              { "text": "shēn", "pinyin": "shēn" },
+              { "text": "shén", "pinyin": "shén" },
+              { "text": "shěn", "pinyin": "shěn" },
+              { "text": "shèn", "pinyin": "shèn" },
+              { "text": "rāng", "pinyin": "rāng" },
+              { "text": "ráng", "pinyin": "ráng" },
+              { "text": "rǎng", "pinyin": "rǎng" },
+              { "text": "ràng", "pinyin": "ràng" }
+            ]
           },
-          "answer": {
-            "value": "zhī\nzhí\nzhǐ\nzhì\nzān\nzán\nzǎn\nzàn\nchuāng\nchuáng\nchuǎng\nchuàng\nxuān\nxuán\nxuǎn\nxuàn\nxiāng\nxiáng\nxiǎng\nxiàng\nyīng\nyíng\nyǐng\nyìng\nshēn\nshén\nshěn\nshèn\nrāng\nráng\nrǎng\nràng"
-          },
+          "answer": {},
           "explanation": "Đối chiếu trực tiếp danh sách âm tiết in ở bài tập 1, trang 11. Audio gắn theo biểu tượng 02-1.",
-          "score": 1,
+          "score": 0,
           "sourcePage": 11,
           "sourceAudio": "02-1.mp3",
-          "verificationStatus": "NEEDS_REVIEW"
+          "verificationStatus": "VERIFIED"
         },
         {
           "code": "HSK1-L02-PRONUNCIATION-Q02",
-          "type": "TEXT_INPUT",
+          "type": "READ_ALOUD",
           "prompt": {
             "instruction": "朗读下列双音节词语 (Đọc to các từ có hai âm tiết dưới đây)",
-            "content": "rènzhēn ? rúguǒ ? xǐzǎo ? zhàopiàn ? cídiǎn ? yǐqián ? yǐhòu ? yánliào ? zháojí ? huǒchē ? zìjǐ ? yǎnjìng ? tóngxué ? tóngshì ? tóngyì ? tūrán ? yìsi ? zhàngfu ? tóufa ? shìqing"
+            "instructionZh": "朗读下列双音节词语",
+            "instructionVi": "Đọc to các từ có hai âm tiết dưới đây",
+            "sampleAudioUrl": "/media/practice/hsk1/audio/02-2.mp3",
+            "items": [
+              { "text": "rènzhēn", "pinyin": "rènzhēn" },
+              { "text": "rúguǒ", "pinyin": "rúguǒ" },
+              { "text": "xǐzǎo", "pinyin": "xǐzǎo" },
+              { "text": "zhàopiàn", "pinyin": "zhàopiàn" },
+              { "text": "cídiǎn", "pinyin": "cídiǎn" },
+              { "text": "yǐqián", "pinyin": "yǐqián" },
+              { "text": "yǐhòu", "pinyin": "yǐhòu" },
+              { "text": "yánliào", "pinyin": "yánliào" },
+              { "text": "zháojí", "pinyin": "zháojí" },
+              { "text": "huǒchē", "pinyin": "huǒchē" },
+              { "text": "zìjǐ", "pinyin": "zìjǐ" },
+              { "text": "yǎnjìng", "pinyin": "yǎnjìng" },
+              { "text": "tóngxué", "pinyin": "tóngxué" },
+              { "text": "tóngshì", "pinyin": "tóngshì" },
+              { "text": "tóngyì", "pinyin": "tóngyì" },
+              { "text": "tūrán", "pinyin": "tūrán" },
+              { "text": "yìsi", "pinyin": "yìsi" },
+              { "text": "zhàngfu", "pinyin": "zhàngfu" },
+              { "text": "tóufa", "pinyin": "tóufa" },
+              { "text": "shìqing", "pinyin": "shìqing" }
+            ]
           },
-          "answer": {
-            "value": "rènzhēn\nrúguǒ\nxǐzǎo\nzhàopiàn\ncídiǎn\nyǐqián\nyǐhòu\nyánliào\nzháojí\nhuǒchē\nzìjǐ\nyǎnjìng\ntóngxué\ntóngshì\ntóngyì\ntūrán\nyìsi\nzhàngfu\ntóufa\nshìqing"
-          },
+          "answer": {},
           "explanation": "Đối chiếu trực tiếp danh sách từ in ở bài tập 2, trang 11. Audio gắn theo biểu tượng 02-2.",
-          "score": 1,
+          "score": 0,
           "sourcePage": 11,
           "sourceAudio": "02-2.mp3",
-          "verificationStatus": "NEEDS_REVIEW"
+          "verificationStatus": "VERIFIED"
         },
         {
           "code": "HSK1-L02-PRONUNCIATION-Q03",

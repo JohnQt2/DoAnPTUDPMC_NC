@@ -73,11 +73,25 @@ export const PracticeReviewPage: React.FC<{ versionId: number }> = ({ versionId 
     try {
       setIsSubmitting(true);
       await practiceAdminApi.requestChanges(versionId, { reviewNote: changesNote.trim() });
+      window.dispatchEvent(
+        new CustomEvent('practice-admin-data-changed', {
+          detail: {
+            collectionId: version?.collectionId,
+            versionId,
+            action: 'REVISION_REQUIRED',
+          },
+        })
+      );
       appNotice('Đã gửi yêu cầu chỉnh sửa cho Biên tập viên!', 'success');
       window.location.hash = `#/admin/practice/${version?.collectionId}`;
     } catch (err: any) {
-      const error = extractErrorMessage(err);
-      appNotice(error.message, 'error');
+      if (err?.response?.status === 409 || err?.status === 409) {
+        appNotice('Nội dung đã được thay đổi bởi người khác. Dữ liệu mới nhất đang được tải lại.', 'warning');
+        loadData();
+      } else {
+        const error = extractErrorMessage(err);
+        appNotice(error.message, 'error');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -99,11 +113,25 @@ export const PracticeReviewPage: React.FC<{ versionId: number }> = ({ versionId 
     try {
       setIsSubmitting(true);
       await practiceAdminApi.publishVersion(versionId);
+      window.dispatchEvent(
+        new CustomEvent('practice-admin-data-changed', {
+          detail: {
+            collectionId: version?.collectionId,
+            versionId,
+            action: 'PUBLISHED',
+          },
+        })
+      );
       appNotice('Đã phê duyệt và xuất bản thành công!', 'success');
       window.location.hash = `#/admin/practice/${version?.collectionId}`;
     } catch (err: any) {
-      const error = extractErrorMessage(err);
-      appNotice(error.message, 'error');
+      if (err?.response?.status === 409 || err?.status === 409) {
+        appNotice('Nội dung đã được thay đổi bởi người khác. Dữ liệu mới nhất đang được tải lại.', 'warning');
+        loadData();
+      } else {
+        const error = extractErrorMessage(err);
+        appNotice(error.message, 'error');
+      }
     } finally {
       setIsSubmitting(false);
     }

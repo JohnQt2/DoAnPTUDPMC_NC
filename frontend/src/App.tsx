@@ -34,7 +34,7 @@ import { TestPage } from './pages/test/TestPage';
 import { TestResultPage } from './pages/test/TestResultPage';
 import { LeaderboardPage } from './pages/leaderboard/LeaderboardPage';
 import { AdminCMSPage } from './pages/admin/AdminCMSPage';
-import { StudentExamSplitScreen } from './pages/exam/StudentExamSplitScreen';
+import { StudentExamPage } from './pages/exam/StudentExamPage';
 import { TeacherExamManager } from './pages/exam/TeacherExamManager';
 import { Lock, ShieldAlert, ArrowRight, Home } from 'lucide-react';
 
@@ -88,9 +88,40 @@ const AppContent: React.FC = () => {
   const isStudent = user?.role === 'STUDENT';
   const basePath = currentHash.split('?')[0] || '#/';
 
-  // Normalize root / login / landing routes to #/today for authenticated students
+  // Normalize root / login / landing routes to #/today for authenticated students,
+  // and redirect legacy exam URLs (#/mock-exam, #/mock-exams, #/admin/exams, #/teacher/exams) to #/exams*
   useEffect(() => {
-    if (!user || !isStudent || hasCompletedOnboarding !== true) return;
+    if (!user) return;
+    const querySuffix = currentHash.includes('?') ? `?${currentHash.split('?')[1]}` : '';
+
+    if (
+      basePath === '#/mock-exams' ||
+      basePath === '#/mock-exam' ||
+      basePath === '#/old-exams'
+    ) {
+      const nextHash = `#/exams${querySuffix}`;
+      window.history.replaceState(null, '', nextHash);
+      setCurrentHash(nextHash);
+      return;
+    }
+
+    if (basePath.startsWith('#/mock-exam/')) {
+      const rawId = basePath.replace('#/mock-exam/', '');
+      const id = parseInt(rawId, 10);
+      const nextHash = Number.isFinite(id) && id > 0 ? `#/exams/${id}${querySuffix}` : '#/exams';
+      window.history.replaceState(null, '', nextHash);
+      setCurrentHash(nextHash);
+      return;
+    }
+
+    if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) {
+      const nextHash = `#/exams/manage${querySuffix}`;
+      window.history.replaceState(null, '', nextHash);
+      setCurrentHash(nextHash);
+      return;
+    }
+
+    if (!isStudent || hasCompletedOnboarding !== true) return;
     if (
       basePath === '#/' ||
       basePath === '' ||
@@ -100,7 +131,7 @@ const AppContent: React.FC = () => {
       window.history.replaceState(null, '', '#/today');
       setCurrentHash('#/today');
     }
-  }, [user, isStudent, hasCompletedOnboarding, basePath]);
+  }, [user, isStudent, hasCompletedOnboarding, basePath, currentHash]);
 
   if (isLoading || (isStudent && hasCompletedOnboarding === null)) {
     return <HanziLoadingScreen visible={true} progress={82} />;
@@ -158,15 +189,32 @@ const AppContent: React.FC = () => {
   }
 
   // ──────────────────────────────────────────────────────────────────────────
-  // DEDICATED FULLSCREEN SPLIT-SCREEN WORKSPACE FOR MOCK EXAMS (PDF + AUDIO)
+  // DEDICATED FULLSCREEN SECURE WORKSPACE FOR HSK EXAMS (/exams/attempt/:id & /exams/:id)
   // ──────────────────────────────────────────────────────────────────────────
-  if (basePath.startsWith('#/mock-exam/')) {
-    const id = parseInt(basePath.replace('#/mock-exam/', ''), 10);
+  if (basePath.startsWith('#/exams/attempt/')) {
+    const attemptId = parseInt(basePath.replace('#/exams/attempt/', ''), 10);
+    if (Number.isFinite(attemptId) && attemptId > 0) {
+      return (
+        <StudentExamPage
+          attemptId={attemptId}
+          onBack={() => {
+            window.location.hash = '#/exams';
+          }}
+        />
+      );
+    }
+  }
+
+  if (/^#\/exams\/\d+$/.test(basePath) || /^#\/mock-exam\/\d+$/.test(basePath)) {
+    const rawId = basePath.startsWith('#/exams/')
+      ? basePath.replace('#/exams/', '')
+      : basePath.replace('#/mock-exam/', '');
+    const id = parseInt(rawId, 10);
     return (
-      <StudentExamSplitScreen
+      <StudentExamPage
         examId={id || 1}
         onBack={() => {
-          window.location.hash = '#/exams?mode=mock';
+          window.location.hash = '#/exams';
         }}
       />
     );
@@ -180,8 +228,12 @@ const AppContent: React.FC = () => {
   if (isAdminRole) {
     const isAdminProfile = basePath.startsWith('#/profile');
     const isAdminLessonPreview = basePath.startsWith('#/lessons/');
-    const isTeacherExams = basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams');
-    const isMockExamList = basePath === '#/mock-exams' || basePath === '#/exams';
+    const isExamManager =
+      basePath === '#/exams/manage' ||
+      basePath.startsWith('#/exams/manage/') ||
+      basePath.startsWith('#/teacher/exams') ||
+      basePath.startsWith('#/admin/exams');
+    const isExamList = basePath === '#/exams' || basePath === '#/mock-exams' || basePath === '#/mock-exam';
     const adminTab: 'courses' | 'questions' | 'rbac' = basePath.startsWith('#/admin/questions')
       ? 'questions'
       : basePath.startsWith('#/admin/users') && user.role === 'ADMIN'
@@ -208,10 +260,10 @@ const AppContent: React.FC = () => {
                   ? 'admin-profile'
                   : isAdminLessonPreview
                     ? basePath
-                    : isTeacherExams
+                    : isExamManager
                       ? 'admin-exams'
-                      : isMockExamList
-                        ? 'admin-mock-exams'
+                      : isExamList
+                        ? 'admin-exam-list'
                         : adminTab
               }
             >
@@ -219,9 +271,9 @@ const AppContent: React.FC = () => {
                 <ProfilePage />
               ) : isAdminLessonPreview ? (
                 <LessonPage lessonId={parseInt(basePath.replace('#/lessons/', ''), 10) || 1} />
-              ) : isTeacherExams ? (
+              ) : isExamManager ? (
                 <TeacherExamManager onBack={() => { window.location.hash = '#/exams'; }} />
-              ) : isMockExamList ? (
+              ) : isExamList ? (
                 <ExamListPage />
               ) : (
                 <AdminCMSPage initialTab={adminTab} />
@@ -299,33 +351,35 @@ const AppContent: React.FC = () => {
       return <SpeakingPracticePage />;
     }
 
-    if (basePath === '#/exams' || basePath === '#/quizzes' || basePath === '#/old-exams') {
+    if (
+      basePath === '#/exams' ||
+      basePath === '#/quizzes' ||
+      basePath === '#/old-exams' ||
+      basePath === '#/mock-exams' ||
+      basePath === '#/mock-exam' ||
+      basePath.startsWith('#/mock-exam/')
+    ) {
       return <ExamListPage />;
     }
 
-    if (basePath === '#/mock-exams') {
-      return <ExamListPage initialMode="MOCK_EXAM" />;
-    }
-
-    if (basePath.startsWith('#/mock-exam/')) {
-      const id = parseInt(basePath.replace('#/mock-exam/', ''), 10);
+    if (
+      basePath.startsWith('#/exams/manage') ||
+      basePath.startsWith('#/teacher/exams') ||
+      basePath.startsWith('#/admin/exams')
+    ) {
       return (
-        <StudentExamSplitScreen
-          examId={id || 1}
-          onBack={() => {
-            window.location.hash = '#/exams?mode=mock';
-          }}
-        />
-      );
-    }
-
-    if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) {
-      return (
-        <TeacherExamManager
-          onBack={() => {
-            window.location.hash = '#/exams';
-          }}
-        />
+        <div className="max-w-lg mx-auto my-20 px-4">
+          <GlassCard className="p-8 text-center space-y-5">
+            <div className="w-16 h-16 rounded-3xl bg-red-50 text-red-600 mx-auto flex items-center justify-center">
+              <ShieldAlert className="w-8 h-8" />
+            </div>
+            <h2 className="text-2xl font-black text-gray-900">403 - Không Có Quyền Truy Cập</h2>
+            <p className="text-sm text-stone-600">
+              Chức năng tạo và quản lý đề thi chỉ dành cho Quản trị viên và Biên tập viên nội dung.
+            </p>
+            <ShimmerButton href="#/exams">Quay lại Kho Đề Thi</ShimmerButton>
+          </GlassCard>
+        </div>
       );
     }
 

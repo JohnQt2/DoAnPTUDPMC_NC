@@ -348,7 +348,7 @@ export const api = {
 };
 
 /**
- * Chuẩn hóa URL tài nguyên tĩnh (PDF đề thi, Audio MP3, PDF đáp án, hình ảnh).
+ * Chuẩn hóa URL tài nguyên tĩnh (Audio MP3, hình ảnh minh họa, media đề thi).
  * Đảm bảo các đường dẫn tương đối `/uploads/...` được ghép chính xác origin của Backend
  * thay vì trỏ nhầm vào Vite dev server (gây lỗi SPA load nhầm index.html vào iframe và audio player).
  */

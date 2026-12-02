@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api, resolveMediaUrl } from '../../lib/api';
+import { formatAnswerDisplay, formatQuestionTypeLabel } from '../exam/exam-helpers';
 import { useAuth } from '../../context/AuthContext';
 import { getCached, setCached } from '../../lib/cache';
 import {
@@ -46,15 +47,13 @@ interface TestSummary {
   userPassed: boolean;
 }
 
-interface MockExamItem {
+interface ExamItem {
   id: number;
   code: string;
   title: string;
   description?: string | null;
   hsk_level: string;
-  exam_pdf_url: string;
   audio_url?: string | null;
-  has_answer_pdf: boolean;
   duration_minutes: number;
   total_score: number;
   pass_score: number;
@@ -67,7 +66,7 @@ interface MockExamItem {
   user_passed: boolean;
 }
 
-interface MockExamAttemptSummary {
+interface ExamAttemptSummary {
   id: number;
   exam_id: number;
   exam_code: string;
@@ -91,9 +90,7 @@ interface AttemptDetailData {
   exam_code: string;
   exam_title: string;
   hsk_level: string;
-  exam_pdf_url: string;
   audio_url?: string | null;
-  answer_pdf_url?: string | null;
   listening_score: number;
   reading_score: number;
   writing_score: number;
@@ -177,6 +174,130 @@ function formatDateTime(iso?: string | null): string {
   });
 }
 
+function normalizeHskLevel(level: string | number | null | undefined): string {
+  if (typeof level === 'number' && Number.isFinite(level) && level > 0) {
+    return `HSK${level}`;
+  }
+  const str = String(level ?? '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!str) return 'HSK1';
+  if (/^\d+$/.test(str)) return `HSK${str}`;
+  if (str.startsWith('HSK')) return str;
+  const digits = str.replace(/\D/g, '');
+  return digits ? `HSK${digits}` : 'HSK1';
+}
+
+function normalizeExamItem(raw: any): ExamItem {
+  const sections = Array.isArray(raw?.sections) ? raw.sections : [];
+  const sectionsDurationSum = sections.reduce(
+    (sum: number, sec: any) => sum + Number(sec?.duration_minutes ?? 0),
+    0
+  );
+  const durationMinutes =
+    sections.length > 0
+      ? sectionsDurationSum
+      : Number(raw?.total_duration ?? raw?.duration_minutes ?? 0);
+  const questionsCount = Number(
+    raw?.total_questions ??
+      raw?.questions_count ??
+      sections.reduce(
+        (sum: number, sec: any) => sum + Number(sec?.question_count ?? sec?._count?.questions ?? 0),
+        0
+      )
+  );
+  const totalScore = Number(raw?.total_score ?? 100) || 100;
+  const passScore = Number(raw?.pass_score ?? 60);
+  const rawSectionTypes = Array.isArray(raw?.section_types)
+    ? raw.section_types
+    : sections.map((s: any) => s?.section_type).filter(Boolean);
+  const rawBestScore = raw?.user_best_score ?? raw?.best_score;
+  const userBestScore =
+    rawBestScore !== null && rawBestScore !== undefined && !Number.isNaN(Number(rawBestScore))
+      ? Number(rawBestScore)
+      : null;
+  const userAttemptsCount = Number(raw?.user_attempts_count ?? raw?.attempts_count ?? 0);
+  const userPassed = Boolean(raw?.user_passed ?? raw?.is_passed);
+
+  return {
+    id: Number(raw?.id ?? 0),
+    code: String(raw?.code ?? ''),
+    title: String(raw?.title ?? ''),
+    description: raw?.description ?? null,
+    hsk_level: normalizeHskLevel(raw?.hsk_level),
+    audio_url: raw?.audio_url ?? null,
+    duration_minutes: Number.isFinite(durationMinutes) ? durationMinutes : 0,
+    total_score: totalScore,
+    pass_score: Number.isFinite(passScore) ? passScore : 60,
+    status: String(raw?.status ?? 'PUBLISHED'),
+    sections_count: Number(raw?.sections_count ?? sections.length),
+    questions_count: Number.isFinite(questionsCount) ? questionsCount : 0,
+    section_types: rawSectionTypes.map((st: any) => String(st).toUpperCase()),
+    user_best_score: userBestScore,
+    user_attempts_count: Number.isFinite(userAttemptsCount) ? userAttemptsCount : 0,
+    user_passed: userPassed,
+  };
+}
+
+function normalizeAttemptDetail(raw: any): AttemptDetailData | null {
+  if (!raw) return null;
+  const sections = Array.isArray(raw.sections) ? raw.sections : [];
+
+  const getSectionScore = (type: string) =>
+    sections
+      .filter((s: any) => String(s?.section_type ?? s?.sectionType ?? '').toUpperCase() === type)
+      .reduce((sum: number, s: any) => sum + Number(s?.score ?? 0), 0);
+
+  const answers: AttemptDetailData['answers'] = Array.isArray(raw.answers)
+    ? raw.answers
+    : sections.flatMap((sec: any) => {
+        const secType = String(sec?.section_type ?? sec?.sectionType ?? '').toUpperCase();
+        const qs = Array.isArray(sec?.questions) ? sec.questions : [];
+        return qs.map((q: any) => ({
+          question_id: Number(q?.id ?? q?.question_id ?? 0),
+          question_number: Number(q?.question_number ?? q?.questionNumber ?? 0),
+          section_id: Number(sec?.id ?? 0),
+          section_type: secType,
+          question_type: String(q?.question_type ?? q?.questionType ?? 'MCQ'),
+          prompt_text: q?.prompt_text ?? q?.promptText ?? null,
+          user_answer: q?.user_answer ?? q?.userAnswer ?? null,
+          correct_answer: q?.correct_answer ?? q?.correctAnswer ?? null,
+          sample_answer: q?.sample_answer ?? null,
+          explanation: q?.explanation ?? null,
+          is_correct: Boolean(q?.is_correct ?? q?.isCorrect),
+          earned_score: Number(q?.earned_points ?? q?.earnedPoints ?? q?.earned_score ?? 0),
+          max_points: Number(q?.points ?? q?.max_points ?? 0),
+          teacher_feedback: q?.teacher_feedback ?? null,
+        }));
+      });
+
+  const correctCount = Number(
+    raw.totalCorrect ?? raw.correct_count ?? answers.filter((a) => a.is_correct).length
+  );
+  const wrongCount = Number(
+    raw.totalWrong ?? raw.wrong_count ?? answers.filter((a) => !a.is_correct).length
+  );
+
+  return {
+    attempt_id: Number(raw.attemptId ?? raw.attempt_id ?? raw.id ?? 0),
+    exam_id: Number(raw.examId ?? raw.exam_id ?? 0),
+    exam_code: String(raw.examCode ?? raw.exam_code ?? ''),
+    exam_title: String(raw.examTitle ?? raw.exam_title ?? ''),
+    hsk_level: normalizeHskLevel(raw.hskLevel ?? raw.hsk_level),
+    audio_url: raw.audio_url ?? null,
+    listening_score: Number(raw.listening_score ?? getSectionScore('LISTENING')),
+    reading_score: Number(raw.reading_score ?? getSectionScore('READING')),
+    writing_score: Number(raw.writing_score ?? getSectionScore('WRITING')),
+    total_score: Number(raw.totalScore ?? raw.total_score ?? 0),
+    max_score: Number(raw.totalPossibleScore ?? raw.max_score ?? 100) || 100,
+    pass_score: Number(raw.passScore ?? raw.pass_score ?? 60),
+    is_passed: Boolean(raw.isPassed ?? raw.is_passed),
+    correct_count: correctCount,
+    wrong_count: wrongCount,
+    started_at: String(raw.startedAt ?? raw.started_at ?? ''),
+    submitted_at: raw.completedAt ?? raw.submitted_at ?? null,
+    answers,
+  };
+}
+
 function formatScore(val: number | null | undefined): string {
   if (val === null || val === undefined || Number.isNaN(Number(val))) return '0';
   const n = Number(val);
@@ -187,12 +308,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   initialMode = null,
 }) => {
   const { user } = useAuth();
-  const isTeacherOrAdmin =
-    user?.role === 'ADMIN' ||
-    user?.role === 'CONTENT_EDITOR' ||
-    (user?.role as string) === 'TEACHER';
+  const canManageExams =
+    user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
 
-  const cachedMockExams = getCached<MockExamItem[]>('exams:mock-pdf-list');
+  const cachedExams = getCached<ExamItem[]>('exams:mock-list');
   const cachedTests = getCached<TestSummary[]>('exams:list');
   const cachedSubs = getCached<any[]>('exams:submissions');
 
@@ -202,13 +321,16 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const [selectedLevel, setSelectedLevel] = useState<string>(readLevelFromHash);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [mockExams, setMockExams] = useState<MockExamItem[]>(cachedMockExams || []);
-  const [mockAttempts, setMockAttempts] = useState<MockExamAttemptSummary[]>([]);
+  const [examItems, setExamItems] = useState<ExamItem[]>(() =>
+    Array.isArray(cachedExams) ? cachedExams.map(normalizeExamItem) : []
+  );
+  const [examAttempts, setExamAttempts] = useState<ExamAttemptSummary[]>([]);
   const [tests, setTests] = useState<TestSummary[]>(cachedTests || []);
   const [submissions, setSubmissions] = useState<any[]>(cachedSubs || []);
-  const [loading, setLoading] = useState(!cachedMockExams && !cachedTests);
+  const [loading, setLoading] = useState(!cachedExams && !cachedTests);
   const [refreshing, setRefreshing] = useState(false);
   const [justRefreshed, setJustRefreshed] = useState(false);
+  const [startingExamId, setStartingExamId] = useState<number | null>(null);
 
   // Interactive Attempt Detail Review Modal (powered by GET /exams/attempts/:attemptId)
   const [attemptModalOpen, setAttemptModalOpen] = useState(false);
@@ -233,49 +355,57 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const loadAllExamData = useCallback(async (showSpinner = false) => {
     if (showSpinner) setRefreshing(true);
     try {
-      const [pdfMockList, allTests, subs] = await Promise.all([
-        api.get<MockExamItem[]>('/exams').catch(() => []),
+      const [examListRes, allTests, subs] = await Promise.all([
+        api.get<ExamItem[]>('/exams').catch(() => []),
         api.get<TestSummary[]>('/assessment/tests').catch(() => []),
         api.get<any[]>('/assessment/submissions').catch(() => []),
       ]);
 
-      const mList = Array.isArray(pdfMockList) ? pdfMockList : [];
+      const mList = Array.isArray(examListRes) ? examListRes.map(normalizeExamItem) : [];
       const tList = Array.isArray(allTests) ? allTests : [];
       const sList = Array.isArray(subs) ? subs : [];
 
-      setCached('exams:mock-pdf-list', mList);
+      setCached('exams:mock-list', mList);
       setCached('exams:list', tList);
       setCached('exams:submissions', sList);
-      setMockExams(mList);
+      setExamItems(mList);
       setTests(tList);
       setSubmissions(sList);
 
-      // Load real attempt breakdowns (Listening / Reading / Writing) for mock exams the student has attempted
+      // Load real attempt breakdowns (Listening / Reading / Writing) for exams the student has attempted
       const attemptedExams = mList.filter((ex) => ex.user_attempts_count > 0).slice(0, 10);
       if (attemptedExams.length > 0) {
         const attemptGroups = await Promise.all(
           attemptedExams.map(async (ex) => {
             const list = await api.get<any[]>(`/exams/${ex.id}/my-attempts`).catch(() => []);
             if (!Array.isArray(list)) return [];
-            return list.map(
-              (att): MockExamAttemptSummary => ({
-                id: att.id,
-                exam_id: ex.id,
-                exam_code: ex.code,
-                exam_title: ex.title,
-                hsk_level: ex.hsk_level,
-                max_score: ex.total_score || 100,
-                listening_score: Number(att.listening_score || 0),
-                reading_score: Number(att.reading_score || 0),
-                writing_score: Number(att.writing_score || 0),
-                total_score: Number(att.total_score || 0),
-                correct_count: Number(att.correct_count || 0),
-                wrong_count: Number(att.wrong_count || 0),
-                is_passed: Boolean(att.is_passed),
-                started_at: att.started_at,
-                submitted_at: att.submitted_at,
-              })
-            );
+            return list
+              .filter((att) => !att?.status || att.status === 'COMPLETED')
+              .map((att): ExamAttemptSummary => {
+                const attSections = Array.isArray(att.sections) ? att.sections : [];
+                const sumSec = (t: string) =>
+                  attSections
+                    .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
+                    .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
+                const totalScore = Number(att.total_score ?? 0);
+                return {
+                  id: att.id,
+                  exam_id: ex.id,
+                  exam_code: ex.code,
+                  exam_title: ex.title,
+                  hsk_level: normalizeHskLevel(ex.hsk_level),
+                  max_score: ex.total_score || 100,
+                  listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
+                  reading_score: Number(att.reading_score ?? sumSec('READING')),
+                  writing_score: Number(att.writing_score ?? sumSec('WRITING')),
+                  total_score: totalScore,
+                  correct_count: Number(att.correct_count || 0),
+                  wrong_count: Number(att.wrong_count || 0),
+                  is_passed: Boolean(att.is_passed ?? totalScore >= ex.pass_score),
+                  started_at: att.started_at,
+                  submitted_at: att.completed_at ?? att.submitted_at ?? null,
+                };
+              });
           })
         );
         const flatAttempts = attemptGroups
@@ -285,9 +415,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               new Date(b.submitted_at || b.started_at).getTime() -
               new Date(a.submitted_at || a.started_at).getTime()
           );
-        setMockAttempts(flatAttempts);
+        setExamAttempts(flatAttempts);
       } else {
-        setMockAttempts([]);
+        setExamAttempts([]);
       }
     } finally {
       setLoading(false);
@@ -319,8 +449,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     setAttemptDetail(null);
     setAttemptFilter('ALL');
     try {
-      const detail = await api.get<AttemptDetailData>(`/exams/attempts/${attemptId}`);
-      setAttemptDetail(detail);
+      const raw = await api.get<any>(`/exams/attempts/${attemptId}/result`).catch(async () =>
+        api.get<any>(`/exams/attempts/${attemptId}`)
+      );
+      setAttemptDetail(normalizeAttemptDetail(raw));
     } catch (err) {
       console.error('Failed to load mock exam attempt detail:', err);
     } finally {
@@ -328,8 +460,26 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     }
   };
 
+  const handleStartExam = async (examId: number) => {
+    if (startingExamId !== null) return;
+    setStartingExamId(examId);
+    let targetHash = `#/exams/${examId}`;
+    try {
+      const startRes = await api.post<any>(`/exams/${examId}/start`);
+      const attemptId = Number(startRes?.attemptId ?? startRes?.data?.attemptId ?? 0);
+      if (Number.isFinite(attemptId) && attemptId > 0) {
+        targetHash = `#/exams/attempt/${attemptId}`;
+      }
+    } catch (err) {
+      console.error('Failed to pre-start exam:', err);
+    } finally {
+      setStartingExamId(null);
+      window.location.hash = targetHash;
+    }
+  };
+
   const openLatestAttemptForExam = async (examId: number) => {
-    const existing = mockAttempts.find((a) => a.exam_id === examId);
+    const existing = examAttempts.find((a) => a.exam_id === examId);
     if (existing) {
       openAttemptDetail(existing.id);
       return;
@@ -355,35 +505,35 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredPdfMockExams = useMemo(() => {
-    return mockExams.filter((ex) => {
-      if ((ex.hsk_level || '').toUpperCase() !== selectedLevel.toUpperCase()) return false;
+  const filteredExamItems = useMemo(() => {
+    return examItems.filter((ex) => {
+      if (normalizeHskLevel(ex.hsk_level) !== selectedLevel.toUpperCase()) return false;
       if (!normalizedQuery) return true;
       return (
-        ex.title.toLowerCase().includes(normalizedQuery) ||
-        ex.code.toLowerCase().includes(normalizedQuery) ||
+        (ex.title || '').toLowerCase().includes(normalizedQuery) ||
+        (ex.code || '').toLowerCase().includes(normalizedQuery) ||
         (ex.description || '').toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [mockExams, selectedLevel, normalizedQuery]);
+  }, [examItems, selectedLevel, normalizedQuery]);
 
   const filteredLegacyTests = useMemo(() => {
     const base = section === 'MOCK_EXAM' ? legacyMockTests : workbookTests;
     return base.filter((t) => {
-      if (t.level.toUpperCase() !== selectedLevel.toUpperCase()) return false;
+      if ((t.level || '').toUpperCase() !== selectedLevel.toUpperCase()) return false;
       if (!normalizedQuery) return true;
-      return t.title.toLowerCase().includes(normalizedQuery);
+      return (t.title || '').toLowerCase().includes(normalizedQuery);
     });
   }, [section, legacyMockTests, workbookTests, selectedLevel, normalizedQuery]);
 
   const getLevelCount = (lvl: string) => {
     const upper = lvl.toUpperCase();
     if (section === 'MOCK_EXAM') {
-      const pdfCount = mockExams.filter((ex) => (ex.hsk_level || '').toUpperCase() === upper).length;
-      const legacyCount = legacyMockTests.filter((t) => t.level.toUpperCase() === upper).length;
-      return pdfCount + legacyCount;
+      const examCount = examItems.filter((ex) => normalizeHskLevel(ex.hsk_level) === upper).length;
+      const legacyCount = legacyMockTests.filter((t) => (t.level || '').toUpperCase() === upper).length;
+      return examCount + legacyCount;
     }
-    return workbookTests.filter((t) => t.level.toUpperCase() === upper).length;
+    return workbookTests.filter((t) => (t.level || '').toUpperCase() === upper).length;
   };
 
   const enterSection = (next: 'MOCK_EXAM' | 'WORKBOOK' | null) => {
@@ -407,13 +557,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             </p>
           </div>
 
-          {isTeacherOrAdmin && (
+          {canManageExams && (
             <a
-              href="#/teacher/exams"
+              href="#/exams/manage"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-light hover:bg-white border border-slate-200/80 dark:border-white/15 text-xs font-extrabold text-[#C41E3A] dark:text-rose-300 shadow-xs transition-all self-start sm:self-auto shrink-0"
             >
               <Settings className="w-4 h-4" />
-              <span>Quản lý &amp; bóc tách đề PDF</span>
+              <span>Quản lý &amp; Soạn thảo đề thi</span>
             </a>
           )}
         </div>
@@ -508,7 +658,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   // ══════════════════════════════════════════════════════════════════════════
   const isMockSection = section === 'MOCK_EXAM';
   const totalVisibleInLevel =
-    (isMockSection ? filteredPdfMockExams.length : 0) + filteredLegacyTests.length;
+    (isMockSection ? filteredExamItems.length : 0) + filteredLegacyTests.length;
 
   const filteredModalAnswers = (attemptDetail?.answers || []).filter((ans) => {
     if (attemptFilter === 'ALL') return true;
@@ -535,9 +685,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {isTeacherOrAdmin && (
+          {canManageExams && (
             <a
-              href="#/teacher/exams"
+              href="#/exams/manage"
               className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full glass-light border border-[#1C1917]/10 dark:border-white/12 text-xs font-bold text-slate-700 hover:text-[#C41E3A] transition-colors"
             >
               <Settings className="w-3.5 h-3.5" />
@@ -666,16 +816,16 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 md:grid-cols-2 gap-4"
           >
-            {/* Real Mock Exams from /api/v1/exams — Clean uncluttered local card anatomy */}
+            {/* Real Exams from /api/v1/exams — Clean uncluttered local card anatomy */}
             {isMockSection &&
-              filteredPdfMockExams.map((ex) => {
-                const lvlKey = (ex.hsk_level || 'HSK1').toUpperCase();
+              filteredExamItems.map((ex) => {
+                const lvlKey = normalizeHskLevel(ex.hsk_level);
                 const lvlGrad = LEVEL_GRADIENTS[lvlKey] || LEVEL_GRADIENTS.HSK1;
                 const uniqueSkills = Array.from(new Set(ex.section_types || []));
 
                 return (
                   <SpotlightCard
-                    key={`pdf-mock-${ex.id}`}
+                    key={`mock-${ex.id}`}
                     className="p-6 flex flex-col justify-between gap-5"
                   >
                     <div className="space-y-3">
@@ -723,7 +873,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Award className="w-3.5 h-3.5 text-amber-500" />
-                          {ex.questions_count || 40} câu • Đạt ≥{formatScore(ex.pass_score)}/{formatScore(ex.total_score)}đ
+                          {ex.questions_count ?? 0} câu • Đạt ≥{formatScore(ex.pass_score)}/{formatScore(ex.total_score)}đ
                         </span>
                       </div>
 
@@ -740,9 +890,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                           </button>
                         )}
 
-                        <ShimmerButton href={`#/mock-exam/${ex.id}`} size="sm" className="rounded-xl">
+                        <ShimmerButton
+                          onClick={() => handleStartExam(ex.id)}
+                          disabled={startingExamId === ex.id}
+                          size="sm"
+                          className="rounded-xl"
+                        >
                           <Play className="w-3.5 h-3.5 fill-current" />
-                          <span>Vào thi</span>
+                          <span>{startingExamId === ex.id ? 'Đang vào...' : 'Vào thi'}</span>
                         </ShimmerButton>
                       </div>
                     </div>
@@ -820,25 +975,25 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         </AnimatePresence>
       )}
 
-      {/* Unified Past History (Real MockExam Attempts with Nghe/Đọc/Viết + Legacy Assessment Submissions) */}
+      {/* Unified Past History (Real Exam Attempts with Nghe/Đọc/Viết + Legacy Assessment Submissions) */}
       <div className="space-y-3 pt-2">
         <h3 className="text-base font-display font-extrabold text-slate-900 flex items-center gap-2">
           <History className="w-5 h-5 text-[#C41E3A]" />
           <span>
-            Lịch sử làm bài gần đây ({(isMockSection ? mockAttempts.length : 0) + submissions.length})
+            Lịch sử làm bài gần đây ({(isMockSection ? examAttempts.length : 0) + submissions.length})
           </span>
         </h3>
 
-        {(isMockSection ? mockAttempts.length : 0) + submissions.length === 0 ? (
+        {(isMockSection ? examAttempts.length : 0) + submissions.length === 0 ? (
           <GlassCard className="p-8 text-center space-y-2">
             <FileText className="w-8 h-8 text-slate-300 mx-auto" />
             <p className="text-sm text-slate-500">Bạn chưa hoàn thành bài thi hoặc bài luyện tập nào.</p>
           </GlassCard>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Real PDF+Audio Mock Exam Attempts (click to inspect Nghe/Đọc/Viết & unlocked PDF answer) */}
+            {/* Real Exam Attempts (click to inspect Nghe/Đọc/Viết) */}
             {isMockSection &&
-              mockAttempts.slice(0, 8).map((att) => (
+              examAttempts.slice(0, 8).map((att) => (
                 <button
                   key={`mock-att-${att.id}`}
                   type="button"
@@ -923,7 +1078,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         )}
       </div>
 
-      {/* Interactive Mock Exam Attempt Detail Modal (Nghe/Đọc/Viết + Unlocked PDF Answer + Teacher Feedback) */}
+      {/* Interactive Mock Exam Attempt Detail Modal (Nghe/Đọc/Viết + Teacher Feedback) */}
       <AnimatePresence>
         {attemptModalOpen && (
           <motion.div
@@ -946,7 +1101,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-2.5 py-0.5 rounded-full bg-[#C41E3A]/10 text-[#C41E3A] dark:text-rose-300 text-[11px] font-black">
-                      {attemptDetail ? `${attemptDetail.exam_code} • ${attemptDetail.hsk_level.replace('HSK', 'HSK ')}` : 'Kết quả bài thi'}
+                      {attemptDetail
+                        ? `${attemptDetail.exam_code} • ${normalizeHskLevel(attemptDetail.hsk_level).replace('HSK', 'HSK ')}`
+                        : 'Kết quả bài thi'}
                     </span>
                     {attemptDetail && (
                       <span
@@ -1031,35 +1188,6 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       </div>
                     </div>
 
-                    {/* Unlocked PDF Documents */}
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      {attemptDetail.exam_pdf_url && (
-                        <a
-                          href={resolveMediaUrl(attemptDetail.exam_pdf_url)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-700 hover:text-[#C41E3A] transition-colors"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>Xem file Đề PDF</span>
-                          <ExternalLink className="w-3 h-3 opacity-60" />
-                        </a>
-                      )}
-
-                      {attemptDetail.answer_pdf_url && (
-                        <a
-                          href={resolveMediaUrl(attemptDetail.answer_pdf_url)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/45 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 transition-colors"
-                        >
-                          <FileCheck2 className="w-3.5 h-3.5" />
-                          <span>Mở file Đáp án &amp; Transcript PDF</span>
-                          <ExternalLink className="w-3 h-3 opacity-70" />
-                        </a>
-                      )}
-                    </div>
-
                     {/* Filter Pills for Detailed Answers */}
                     <div className="flex flex-wrap items-center gap-1.5">
                       {(
@@ -1115,6 +1243,11 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 text-slate-500">
                                   {SKILL_VI[q.section_type] || q.section_type}
                                 </span>
+                                {q.question_type && (
+                                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 text-slate-500">
+                                    {formatQuestionTypeLabel(q.question_type)}
+                                  </span>
+                                )}
                               </div>
                               <span className="text-xs font-bold tabular-nums text-slate-700">
                                 +{formatScore(q.earned_score)}/{formatScore(q.max_points)}đ
@@ -1125,14 +1258,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                               <span className="text-slate-600">
                                 Bạn chọn:{' '}
                                 <strong className={q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}>
-                                  {q.user_answer || '(Bỏ trống)'}
+                                  {formatAnswerDisplay(q.user_answer, q.question_type)}
                                 </strong>
                               </span>
                               {(q.correct_answer || q.sample_answer) && (
                                 <span className="text-slate-600">
                                   Đáp án chuẩn:{' '}
                                   <strong className="text-emerald-700 dark:text-emerald-300">
-                                    {q.correct_answer || q.sample_answer}
+                                    {formatAnswerDisplay(q.correct_answer || q.sample_answer, q.question_type)}
                                   </strong>
                                 </span>
                               )}
@@ -1148,7 +1281,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                               <div className="ml-6 mt-1 p-2.5 rounded-xl bg-amber-50/85 dark:bg-amber-950/35 border border-amber-200/70 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
                                 <MessageSquareText className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
                                 <span>
-                                  <strong>Nhận xét giáo viên:</strong> {q.teacher_feedback}
+                                  <strong>Nhận xét chấm bài:</strong> {q.teacher_feedback}
                                 </span>
                               </div>
                             )}
@@ -1175,8 +1308,11 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       Đóng
                     </button>
                     <ShimmerButton
-                      href={`#/mock-exam/${attemptDetail.exam_id}`}
-                      onClick={() => setAttemptModalOpen(false)}
+                      onClick={() => {
+                        const targetExamId = attemptDetail.exam_id;
+                        setAttemptModalOpen(false);
+                        void handleStartExam(targetExamId);
+                      }}
                       size="sm"
                       className="rounded-xl"
                     >

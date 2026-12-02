@@ -32,8 +32,8 @@ model Users {
   profile            UserProfiles?
   pushSubscriptions  PushSubscriptions[]
   reminderLogs       ReminderDeliveryLogs[]
-  createdMockExams   MockExam[]             @relation("ExamCreator")
-  mockExamAttempts   ExamAttempt[]
+  createdExams       Exam[]                 @relation("ExamCreator")
+  examAttempts       ExamAttempt[]
 
   @@map("Users")
 }
@@ -724,47 +724,44 @@ model ExerciseAnswer {
 }
 
 // ═══════════════════════════════════════════════════════════════
-//  MOCK EXAM REPOSITORY — Phân hệ Luyện thi thử HSK 1–6 (PDF + Audio)
+//  EXAM REPOSITORY — Phân hệ Đề thi thử HSK (Nhập liệu trực tiếp, Thi theo phần)
 // ═══════════════════════════════════════════════════════════════
 
-model MockExam {
-  id               Int           @id @default(autoincrement())
-  code             String        @unique // Mã đề (VD: H11332)
-  title            String        // VD: Đề thi thử HSK 1 - Mã H11332
-  description      String?
-  hsk_level        String        // HSK1, HSK2, HSK3, HSK4, HSK5, HSK6
-  exam_pdf_url     String        // URL file đề PDF
-  audio_url        String?       // URL file nghe MP3
-  answer_pdf_url   String?       // URL file đáp án/transcript PDF (chỉ hiển thị sau khi nộp)
-  duration_minutes Int           @default(35)
-  total_score      Float         @default(100)
-  pass_score       Float         @default(60)
-  status           String        @default("PUBLISHED") // DRAFT, PUBLISHED
-  created_by       Int?
-  created_at       DateTime      @default(now())
-  updated_at       DateTime      @default(now()) @updatedAt
+model Exam {
+  id          Int           @id @default(autoincrement())
+  code        String        @unique // Mã đề (VD: H11332)
+  title       String        // VD: Đề thi thử HSK 1 – Mã H11332
+  hsk_level   Int           // 1–6
+  description String?
+  pass_score  Int           @default(120) // Mặc định 120 điểm
+  status      String        @default("DRAFT") // DRAFT | PUBLISHED
+  created_by  Int?
+  created_at  DateTime      @default(now())
+  updated_at  DateTime      @default(now()) @updatedAt
 
-  creator          Users?        @relation("ExamCreator", fields: [created_by], references: [user_id], onDelete: SetNull)
-  sections         ExamSection[]
-  attempts         ExamAttempt[]
+  creator     Users?        @relation("ExamCreator", fields: [created_by], references: [user_id], onDelete: SetNull)
+  sections    ExamSection[]
+  attempts    ExamAttempt[]
 
   @@index([hsk_level])
   @@index([status])
-  @@map("MockExam")
+  @@map("Exam")
 }
 
 model ExamSection {
-  id           Int            @id @default(autoincrement())
-  exam_id      Int
-  section_type String         // LISTENING, READING, WRITING
-  title        String         // VD: Phần 1: Nghe hiểu (听力)
-  instructions String?
-  audio_url    String?        // Tùy chọn nếu có file nghe riêng
-  order_index  Int            @default(0)
+  id               Int                  @id @default(autoincrement())
+  exam_id          Int
+  section_type     String               // LISTENING | READING | WRITING
+  title            String               // VD: Nghe · 听力理解, Đọc · 阅读理解, Viết · 书写
+  order_index      Int                  // 1, 2, 3
+  duration_minutes Int                  @default(15) // Thời gian làm bài riêng của phần (phút), VD: 18
+  audio_url        String?              // URL file audio chung cho toàn phần Nghe (nếu có)
 
-  exam         MockExam       @relation(fields: [exam_id], references: [id], onDelete: Cascade)
-  questions    ExamQuestion[]
+  exam             Exam                 @relation(fields: [exam_id], references: [id], onDelete: Cascade)
+  questions        ExamQuestion[]
+  attemptSections  ExamAttemptSection[]
 
+  @@unique([exam_id, order_index])
   @@index([exam_id, order_index])
   @@map("ExamSection")
 }
@@ -772,58 +769,75 @@ model ExamSection {
 model ExamQuestion {
   id              Int                 @id @default(autoincrement())
   section_id      Int
-  question_number Int                 // 1, 2, 3... 40
-  question_type   String              // MCQ_ABCD, TRUE_FALSE, MCQ_ABCDEF, WRITING_FILL, WRITING_ESSAY
-  prompt_text     String?             // Tùy chọn ghi chú/tiêu đề câu
-  options         String?             // JSON array ["A","B","C","D"]
-  correct_answer  String?             // A, B, TRUE, FALSE, đáp án viết cách nhau bởi |
-  sample_answer   String?             // Đáp án mẫu cho phần viết
-  points          Float               @default(2.5) // Điểm riêng cho từng câu
-  explanation     String?             // Giải thích đáp án
-  order_index     Int                 @default(0)
+  question_number Int                 // Số thứ tự câu trong đề: 1, 2, ..., 40
+  sub_part_label  String              @default("Phần 1") // Nhóm tiểu mục (VD: Phần 1 · câu 1–5, Phần 2 · câu 6–10)
+  question_type   String              // TRUE_FALSE | MCQ | WRITING_FILL | WRITING_ESSAY
+  prompt_text     String              @default("") // Nội dung câu hỏi / chữ Hán / Pinyin
+  image_url       String?             // Hình ảnh minh họa cho câu hỏi HSK 1–2
+  audio_url       String?             // File ghi âm riêng của từng câu nghe
+  options         String?             // JSON mảng [{ key: "A", text: "...", imageUrl?: "..." }]
+  correct_answer  String              @default("A") // TRUE | FALSE | A..F | đáp án chuẩn
+  explanation     String?             // Giải thích đáp án sư phạm
+  points          Float               @default(5) // Điểm của câu
 
   section         ExamSection         @relation(fields: [section_id], references: [id], onDelete: Cascade)
   attemptAnswers  ExamAttemptAnswer[]
 
-  @@index([section_id, order_index])
+  @@index([section_id, question_number])
   @@map("ExamQuestion")
 }
 
 model ExamAttempt {
-  id              Int                 @id @default(autoincrement())
-  user_id         Int
-  exam_id         Int
-  listening_score Float               @default(0)
-  reading_score   Float               @default(0)
-  writing_score   Float               @default(0)
-  total_score     Float               @default(0)
-  correct_count   Int                 @default(0)
-  wrong_count     Int                 @default(0)
-  is_passed       Boolean             @default(false)
-  started_at      DateTime            @default(now())
-  submitted_at    DateTime?
+  id                    Int                  @id @default(autoincrement())
+  user_id               Int
+  exam_id               Int
+  status                String               @default("IN_PROGRESS") // IN_PROGRESS | COMPLETED
+  current_section_order Int                  @default(1)
+  total_score           Float                @default(0)
+  started_at            DateTime             @default(now())
+  completed_at          DateTime?
 
-  user            Users               @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
-  exam            MockExam            @relation(fields: [exam_id], references: [id], onDelete: Cascade)
-  answers         ExamAttemptAnswer[]
+  user                  Users                @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  exam                  Exam                 @relation(fields: [exam_id], references: [id], onDelete: Cascade)
+  sections              ExamAttemptSection[]
+  answers               ExamAttemptAnswer[]
 
   @@index([user_id])
   @@index([exam_id])
   @@map("ExamAttempt")
 }
 
+model ExamAttemptSection {
+  id           Int         @id @default(autoincrement())
+  attempt_id   Int
+  section_id   Int
+  status       String      @default("LOCKED") // LOCKED | IN_PROGRESS | SUBMITTED
+  started_at   DateTime?
+  submitted_at DateTime?
+  score        Float       @default(0)
+  audio_play_counts String  @default("{}") // JSON: {"section": 1, "q_15": 2}
+
+  attempt      ExamAttempt @relation(fields: [attempt_id], references: [id], onDelete: Cascade)
+  section      ExamSection @relation(fields: [section_id], references: [id], onDelete: Cascade)
+
+  @@unique([attempt_id, section_id])
+  @@index([attempt_id, section_id])
+  @@map("ExamAttemptSection")
+}
+
 model ExamAttemptAnswer {
-  id               Int          @id @default(autoincrement())
-  attempt_id       Int
-  question_id      Int
-  user_answer      String?
-  is_correct       Boolean      @default(false)
-  earned_score     Float        @default(0)
-  teacher_feedback String?
+  id            Int          @id @default(autoincrement())
+  attempt_id    Int
+  question_id   Int
+  user_answer   String?
+  is_flagged    Boolean      @default(false)
+  is_correct    Boolean?
+  earned_points Float        @default(0)
 
-  attempt          ExamAttempt  @relation(fields: [attempt_id], references: [id], onDelete: Cascade)
-  question         ExamQuestion @relation(fields: [question_id], references: [id], onDelete: Cascade)
+  attempt       ExamAttempt  @relation(fields: [attempt_id], references: [id], onDelete: Cascade)
+  question      ExamQuestion @relation(fields: [question_id], references: [id], onDelete: Cascade)
 
+  @@unique([attempt_id, question_id])
   @@index([attempt_id])
   @@index([question_id])
   @@map("ExamAttemptAnswer")

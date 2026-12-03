@@ -374,52 +374,91 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
       setTests(tList);
       setSubmissions(sList);
 
-      // Load real attempt breakdowns (Listening / Reading / Writing) for exams the student has attempted
-      const attemptedExams = mList.filter((ex) => ex.user_attempts_count > 0).slice(0, 10);
-      if (attemptedExams.length > 0) {
-        const attemptGroups = await Promise.all(
-          attemptedExams.map(async (ex) => {
-            const list = await api.get<any[]>(`/exams/${ex.id}/my-attempts`).catch(() => []);
-            if (!Array.isArray(list)) return [];
-            return list
-              .filter((att) => !att?.status || att.status === 'COMPLETED')
-              .map((att): ExamAttemptSummary => {
-                const attSections = Array.isArray(att.sections) ? att.sections : [];
-                const sumSec = (t: string) =>
-                  attSections
-                    .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
-                    .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
-                const totalScore = Number(att.total_score ?? 0);
-                return {
-                  id: att.id,
-                  exam_id: ex.id,
-                  exam_code: ex.code,
-                  exam_title: ex.title,
-                  hsk_level: normalizeHskLevel(ex.hsk_level),
-                  max_score: ex.total_score || 100,
-                  listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
-                  reading_score: Number(att.reading_score ?? sumSec('READING')),
-                  writing_score: Number(att.writing_score ?? sumSec('WRITING')),
-                  total_score: totalScore,
-                  correct_count: Number(att.correct_count || 0),
-                  wrong_count: Number(att.wrong_count || 0),
-                  is_passed: Boolean(att.is_passed ?? totalScore >= ex.pass_score),
-                  started_at: att.started_at,
-                  submitted_at: att.completed_at ?? att.submitted_at ?? null,
-                };
-              });
+      // Tải toàn bộ lịch sử làm bài đã hoàn tất (bảo toàn ngay cả khi đề được thu hồi về DRAFT, lọc bỏ CANCELLED)
+      const allMyAttempts = await api.get<any[]>('/exams/my-attempts').catch(() => null);
+      if (Array.isArray(allMyAttempts)) {
+        const mappedHistory = allMyAttempts
+          .filter((att) => ['COMPLETED', 'SUBMITTED', 'GRADED'].includes(String(att?.status || '')))
+          .map((att): ExamAttemptSummary => {
+            const attSections = Array.isArray(att.sections) ? att.sections : [];
+            const sumSec = (t: string) =>
+              attSections
+                .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
+                .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
+            const totalScore = Number(att.total_score ?? 0);
+            const passScore = Number(att.pass_score ?? 120);
+            return {
+              id: att.id,
+              exam_id: att.exam_id,
+              exam_code: att.exam_code || '',
+              exam_title: att.exam_title || 'Đề thi thử HSK',
+              hsk_level: normalizeHskLevel(att.hsk_level),
+              max_score: Number(att.max_score || 100),
+              listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
+              reading_score: Number(att.reading_score ?? sumSec('READING')),
+              writing_score: Number(att.writing_score ?? sumSec('WRITING')),
+              total_score: totalScore,
+              correct_count: Number(att.correct_count || 0),
+              wrong_count: Number(att.wrong_count || 0),
+              is_passed: Boolean(att.is_passed ?? totalScore >= passScore),
+              started_at: att.started_at,
+              submitted_at: att.completed_at ?? att.submitted_at ?? null,
+            };
           })
-        );
-        const flatAttempts = attemptGroups
-          .flat()
           .sort(
             (a, b) =>
               new Date(b.submitted_at || b.started_at).getTime() -
               new Date(a.submitted_at || a.started_at).getTime()
           );
-        setExamAttempts(flatAttempts);
+        setExamAttempts(mappedHistory);
       } else {
-        setExamAttempts([]);
+        // Fallback nếu endpoint tổng hợp không khả dụng
+        const attemptedExams = mList.filter((ex) => ex.user_attempts_count > 0).slice(0, 10);
+        if (attemptedExams.length > 0) {
+          const attemptGroups = await Promise.all(
+            attemptedExams.map(async (ex) => {
+              const list = await api.get<any[]>(`/exams/${ex.id}/my-attempts`).catch(() => []);
+              if (!Array.isArray(list)) return [];
+              return list
+                .filter((att) => ['COMPLETED', 'SUBMITTED', 'GRADED'].includes(String(att?.status || '')))
+                .map((att): ExamAttemptSummary => {
+                  const attSections = Array.isArray(att.sections) ? att.sections : [];
+                  const sumSec = (t: string) =>
+                    attSections
+                      .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
+                      .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
+                  const totalScore = Number(att.total_score ?? 0);
+                  return {
+                    id: att.id,
+                    exam_id: ex.id,
+                    exam_code: ex.code,
+                    exam_title: ex.title,
+                    hsk_level: normalizeHskLevel(ex.hsk_level),
+                    max_score: ex.total_score || 100,
+                    listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
+                    reading_score: Number(att.reading_score ?? sumSec('READING')),
+                    writing_score: Number(att.writing_score ?? sumSec('WRITING')),
+                    total_score: totalScore,
+                    correct_count: Number(att.correct_count || 0),
+                    wrong_count: Number(att.wrong_count || 0),
+                    is_passed: Boolean(att.is_passed ?? totalScore >= ex.pass_score),
+                    started_at: att.started_at,
+                    submitted_at: att.completed_at ?? att.submitted_at ?? null,
+                  };
+                });
+            })
+          );
+          const flatAttempts = attemptGroups
+            .flat()
+            .sort(
+              (a, b) =>
+                new Date(b.submitted_at || b.started_at).getTime() -
+                new Date(a.submitted_at || a.started_at).getTime()
+            );
+          setExamAttempts(flatAttempts);
+        } else {
+          setExamAttempts([]);
+        }
       }
     } finally {
       setLoading(false);
@@ -488,8 +527,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     }
     try {
       const list = await api.get<any[]>(`/exams/${examId}/my-attempts`);
-      if (Array.isArray(list) && list.length > 0) {
-        openAttemptDetail(list[0].id);
+      if (Array.isArray(list)) {
+        const validAttempt = list.find((att) =>
+          ['COMPLETED', 'SUBMITTED', 'GRADED'].includes(String(att?.status || ''))
+        );
+        if (validAttempt) {
+          openAttemptDetail(validAttempt.id);
+        }
       }
     } catch (err) {
       console.error('Failed to fetch exam attempts:', err);

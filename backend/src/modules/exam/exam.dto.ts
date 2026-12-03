@@ -33,6 +33,8 @@ export interface QuestionOptionItem {
 export interface ExamQuestionDto {
   id?: number;
   question_number: number;
+  order_index?: number;
+  is_example?: boolean;
   sub_part_label: string; // VD: "Phần 1 · câu 1–5"
   question_type: QuestionType | LegacyQuestionType | string;
   prompt_text: string;
@@ -192,36 +194,52 @@ export function validateSaveExamDto(input: any): SaveExamDto {
         throw AppError.badRequest(`Câu hỏi thứ ${qIdx + 1} trong phần "${secTitle}" không hợp lệ.`);
       }
 
-      const qNum = Number(q.question_number ?? qIdx + 1);
-      if (!Number.isInteger(qNum) || qNum < 1) {
+      const isExample = Boolean(q.is_example);
+      const qOrderIndex =
+        q.order_index !== undefined && Number.isInteger(Number(q.order_index)) && Number(q.order_index) >= 0
+          ? Number(q.order_index)
+          : qIdx + 1;
+
+      const qNum =
+        q.question_number !== undefined
+          ? Number(q.question_number)
+          : isExample
+            ? 0
+            : qIdx + 1;
+      if (!Number.isInteger(qNum) || (isExample ? qNum < 0 : qNum < 1)) {
         throw AppError.badRequest(`Số thứ tự câu hỏi (question_number) phải là số nguyên >= 1.`);
       }
+      const qDisplayLabel = isExample ? `câu mẫu #${qIdx + 1}` : `câu ${qNum}`;
 
       const qType: QuestionType = normalizeQuestionType(q.question_type);
       if (!validQuestionTypes.includes(qType)) {
         throw AppError.badRequest(
-          `Loại câu hỏi "${q.question_type}" tại câu ${qNum} không hợp lệ. Chỉ chấp nhận: ${validQuestionTypes.join(', ')}.`
+          `Loại câu hỏi "${q.question_type}" tại ${qDisplayLabel} không hợp lệ. Chỉ chấp nhận: ${validQuestionTypes.join(', ')}.`
         );
       }
 
       const promptText = typeof q.prompt_text === 'string' ? q.prompt_text.trim() : '';
       const qAudioUrl = secType === 'LISTENING' && q.audio_url ? String(q.audio_url).trim() : null;
       if (!promptText && !q.image_url && !qAudioUrl) {
-        throw AppError.badRequest(`Câu ${qNum} phải có nội dung chữ Hán/Pinyin hoặc hình ảnh/audio.`);
+        throw AppError.badRequest(`Nội dung ${qDisplayLabel} phải có chữ Hán/Pinyin hoặc hình ảnh/audio.`);
       }
 
       const subPartLabel = typeof q.sub_part_label === 'string' && q.sub_part_label.trim()
         ? q.sub_part_label.trim()
         : `Phần ${orderIndex}`;
 
-      const points = q.points !== undefined ? Number(q.points) : 5;
-      if (!Number.isFinite(points) || points <= 0) {
+      const points = isExample
+        ? 0
+        : q.points !== undefined
+          ? Number(q.points)
+          : 5;
+      if (!isExample && (!Number.isFinite(points) || points <= 0)) {
         throw AppError.badRequest(`Điểm số câu ${qNum} (points) phải là số dương lớn hơn 0.`);
       }
 
       let correctAnswer = typeof q.correct_answer === 'string' ? q.correct_answer.trim() : '';
       if (!correctAnswer) {
-        throw AppError.badRequest(`Câu ${qNum} bắt buộc phải có đáp án đúng (correct_answer).`);
+        throw AppError.badRequest(`Nội dung ${qDisplayLabel} bắt buộc phải có đáp án đúng (correct_answer).`);
       }
 
       // Chuẩn hóa options
@@ -318,6 +336,8 @@ export function validateSaveExamDto(input: any): SaveExamDto {
       validatedQuestions.push({
         id: q.id ? Number(q.id) : undefined,
         question_number: qNum,
+        order_index: qOrderIndex,
+        is_example: isExample,
         sub_part_label: subPartLabel,
         question_type: qType,
         prompt_text: promptText,

@@ -780,6 +780,7 @@ model ExamSection {
   @@map("ExamSection")
 }
 
+
 model ExamQuestion {
   id              Int     @id @default(autoincrement())
   section_id      Int
@@ -793,6 +794,8 @@ model ExamQuestion {
   correct_answer  String  @default("A") // TRUE | FALSE | A..F | đáp án chuẩn
   explanation     String? // Giải thích đáp án sư phạm
   points          Float   @default(5) // Điểm của câu
+  is_example      Boolean @default(false) // Câu mẫu (例如) - không tính điểm
+  order_index     Int     @default(0) // Thứ tự hiển thị tuần tự trong phần thi
 
   section        ExamSection         @relation(fields: [section_id], references: [id], onDelete: Cascade)
   attemptAnswers ExamAttemptAnswer[]
@@ -800,6 +803,7 @@ model ExamQuestion {
   @@index([section_id, question_number])
   @@map("ExamQuestion")
 }
+
 
 model ExamAttempt {
   id                    Int       @id @default(autoincrement())

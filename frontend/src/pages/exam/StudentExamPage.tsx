@@ -43,6 +43,8 @@ interface QuestionOption {
 interface StudentQuestion {
   id: number;
   questionNumber: number;
+  orderIndex?: number;
+  isExample?: boolean;
   subPartLabel: string;
   questionType: string;
   promptText: string;
@@ -50,6 +52,8 @@ interface StudentQuestion {
   audioUrl?: string | null;
   options: QuestionOption[];
   points: number;
+  correctAnswer?: string | null;
+  explanation?: string | null;
   userAnswer?: string | null;
   isFlagged?: boolean;
 }
@@ -90,30 +94,45 @@ interface AttemptState {
 }
 
 function normalizeAttemptState(rawState: any): AttemptState {
-  const normalizedSections: StudentSection[] = (rawState.sections || []).map((sec: any) => ({
-    id: sec.id,
-    sectionType: (sec.sectionType || sec.section_type || 'READING') as any,
-    title: sec.title || '',
-    orderIndex: Number(sec.orderIndex || sec.order_index || 1),
-    durationMinutes: Number(sec.durationMinutes || sec.duration_minutes || 15),
-    audioUrl: sec.audioUrl || sec.audio_url || null,
-    status: sec.status || 'LOCKED',
-    score: Number(sec.score || 0),
-    questionsCount: Number(sec.questionCount || sec.question_count || sec.questions?.length || 0),
-    questions: (sec.questions || []).map((q: any) => ({
-      id: q.id,
-      questionNumber: Number(q.questionNumber || q.question_number || 1),
-      subPartLabel: q.subPartLabel || q.sub_part_label || '',
-      questionType: q.questionType || q.question_type || 'MCQ',
-      promptText: q.promptText || q.prompt_text || '',
-      imageUrl: q.imageUrl || q.image_url || null,
-      audioUrl: q.audioUrl || q.audio_url || null,
-      options: q.options || [],
-      points: Number(q.points || 5),
-      userAnswer: q.userAnswer || q.user_answer || null,
-      isFlagged: Boolean(q.isFlagged ?? q.is_flagged),
-    })),
-  }));
+  const normalizedSections: StudentSection[] = (rawState.sections || []).map((sec: any) => {
+    const qs: StudentQuestion[] = (sec.questions || []).map((q: any) => {
+      const isExample = Boolean(q.isExample ?? q.is_example);
+      return {
+        id: q.id,
+        questionNumber: Number(q.questionNumber ?? q.question_number ?? (isExample ? 0 : 1)),
+        orderIndex: Number(q.orderIndex ?? q.order_index ?? 0),
+        isExample,
+        subPartLabel: q.subPartLabel || q.sub_part_label || '',
+        questionType: q.questionType || q.question_type || 'MCQ',
+        promptText: q.promptText || q.prompt_text || '',
+        imageUrl: q.imageUrl || q.image_url || null,
+        audioUrl: q.audioUrl || q.audio_url || null,
+        options: q.options || [],
+        points: isExample ? 0 : Number(q.points ?? 5),
+        correctAnswer: q.correctAnswer ?? q.correct_answer ?? null,
+        explanation: q.explanation ?? null,
+        userAnswer: isExample
+          ? (q.correctAnswer ?? q.correct_answer ?? q.userAnswer ?? q.user_answer ?? null)
+          : (q.userAnswer ?? q.user_answer ?? null),
+        isFlagged: isExample ? false : Boolean(q.isFlagged ?? q.is_flagged),
+      };
+    });
+
+    return {
+      id: sec.id,
+      sectionType: (sec.sectionType || sec.section_type || 'READING') as any,
+      title: sec.title || '',
+      orderIndex: Number(sec.orderIndex || sec.order_index || 1),
+      durationMinutes: Number(sec.durationMinutes || sec.duration_minutes || 15),
+      audioUrl: sec.audioUrl || sec.audio_url || null,
+      status: sec.status || 'LOCKED',
+      score: Number(sec.score || 0),
+      questionsCount: Number(
+        sec.questionCount ?? sec.question_count ?? qs.filter((q) => !q.isExample).length
+      ),
+      questions: qs,
+    };
+  });
 
   const activeSec = normalizedSections.find((s) => s.status === 'IN_PROGRESS');
   return {
@@ -154,6 +173,7 @@ function resolveSectionRemainingSeconds(rawState: any, normalizedState: AttemptS
 
 interface ResultQuestion {
   questionNumber: number;
+  isExample?: boolean;
   subPartLabel: string;
   questionType: string;
   promptText: string;
@@ -165,6 +185,38 @@ interface ResultQuestion {
   isCorrect?: boolean | null;
   earnedPoints: number;
   explanation?: string | null;
+}
+
+function normalizeAttemptResultPayload(rawResult: any): AttemptResult {
+  return {
+    ...rawResult,
+    maxScore: Number(rawResult?.maxScore ?? rawResult?.totalPossibleScore ?? 0),
+    sections: (rawResult?.sections || []).map((sec: any) => ({
+      ...sec,
+      sectionId: Number(sec.sectionId ?? sec.id ?? 0),
+      sectionType: sec.sectionType || sec.section_type || 'READING',
+      maxScore: Number(sec.maxScore ?? sec.possiblePoints ?? sec.possible_points ?? 0),
+      questions: (sec.questions || []).map((q: any) => {
+        const isExample = Boolean(q.isExample ?? q.is_example);
+        return {
+          ...q,
+          questionNumber: Number(q.questionNumber ?? q.question_number ?? (isExample ? 0 : 1)),
+          isExample,
+          subPartLabel: q.subPartLabel || q.sub_part_label || '',
+          questionType: q.questionType || q.question_type || 'MCQ',
+          promptText: q.promptText || q.prompt_text || '',
+          imageUrl: q.imageUrl || q.image_url || null,
+          userAnswer: q.userAnswer ?? q.user_answer ?? null,
+          correctAnswer: q.correctAnswer ?? q.correct_answer ?? '',
+          isCorrect: isExample ? null : (q.isCorrect !== undefined ? q.isCorrect : q.is_correct),
+          earnedPoints: isExample
+            ? 0
+            : Number(q.earnedPoints !== undefined ? q.earnedPoints : (q.earned_points ?? 0)),
+          points: isExample ? 0 : Number(q.points ?? 0),
+        };
+      }),
+    })),
+  };
 }
 
 interface AttemptResult {
@@ -288,25 +340,7 @@ export const StudentExamPage: React.FC<{
         const rawResult = await api.get<any>(
           `/exams/attempts/${attemptId}/result`
         );
-        const normalizedResult: AttemptResult = rawResult ? {
-          ...rawResult,
-          sections: (rawResult.sections || []).map((sec: any) => ({
-            ...sec,
-            sectionType: sec.sectionType || sec.section_type || 'READING',
-            questions: (sec.questions || []).map((q: any) => ({
-              ...q,
-              questionNumber: q.questionNumber || q.question_number || 1,
-              subPartLabel: q.subPartLabel || q.sub_part_label || '',
-              questionType: q.questionType || q.question_type || 'MCQ',
-              promptText: q.promptText || q.prompt_text || '',
-              imageUrl: q.imageUrl || q.image_url || null,
-              userAnswer: q.userAnswer || q.user_answer || null,
-              correctAnswer: q.correctAnswer || q.correct_answer || '',
-              isCorrect: q.isCorrect !== undefined ? q.isCorrect : q.is_correct,
-              earnedPoints: q.earnedPoints !== undefined ? q.earnedPoints : q.earned_points,
-            })),
-          })),
-        } : rawResult;
+        const normalizedResult = rawResult ? normalizeAttemptResultPayload(rawResult) : rawResult;
         setAttemptResult(normalizedResult);
         setAttemptState(stateRes);
         setAudioPlayCounts(stateRes.currentSectionAudioPlayCounts || {});
@@ -316,11 +350,12 @@ export const StudentExamPage: React.FC<{
       setAttemptState(stateRes);
       setAudioPlayCounts(stateRes.currentSectionAudioPlayCounts || {});
 
-      // Đồng bộ câu trả lời hiện tại
+      // Đồng bộ câu trả lời hiện tại (chỉ lưu câu hỏi thật, không đưa câu mẫu vào answersMap)
       const initAnswers: Record<number, { userAnswer: string; isFlagged: boolean }> = {};
       const activeSec = stateRes.sections.find((s) => s.status === 'IN_PROGRESS');
       if (activeSec) {
         activeSec.questions.forEach((q) => {
+          if (q.isExample) return;
           initAnswers[q.id] = {
             userAnswer: q.userAnswer || '',
             isFlagged: Boolean(q.isFlagged),
@@ -356,6 +391,10 @@ export const StudentExamPage: React.FC<{
   const activeQuestions = useMemo(() => {
     return activeSection?.questions || [];
   }, [activeSection]);
+
+  const gradableQuestions = useMemo(() => {
+    return activeQuestions.filter((q) => !q.isExample);
+  }, [activeQuestions]);
 
   // Thời gian Toàn bài được suy xuất trực tiếp từ Phần hiện tại + các phần chưa mở
   const unstartedSectionsSeconds = useMemo(() => {
@@ -400,6 +439,8 @@ export const StudentExamPage: React.FC<{
   const handleSelectAnswer = async (userAnswer: string, targetQuestionId?: number) => {
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
     if (!qId || !attemptState) return;
+    const targetQ = activeQuestions.find((q) => q.id === qId);
+    if (targetQ?.isExample) return;
 
     const currentFlag = answersMap[qId]?.isFlagged || false;
 
@@ -427,6 +468,8 @@ export const StudentExamPage: React.FC<{
   const handleToggleFlag = async (targetQuestionId?: number) => {
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
     if (!qId || !attemptState) return;
+    const targetQ = activeQuestions.find((q) => q.id === qId);
+    if (targetQ?.isExample) return;
 
     const currentAns = answersMap[qId]?.userAnswer || '';
     const newFlag = !answersMap[qId]?.isFlagged;
@@ -469,10 +512,10 @@ export const StudentExamPage: React.FC<{
 
       if (submitRes?.isCompleted) {
         // Bài thi đã hoàn tất cả các phần! Lấy kết quả tổng quan
-        const resultRes = await api.get<AttemptResult>(
+        const rawRes = await api.get<any>(
           `/exams/attempts/${attemptState.attemptId}/result`
         );
-        setAttemptResult(resultRes);
+        setAttemptResult(rawRes ? normalizeAttemptResultPayload(rawRes) : rawRes);
         setAttemptState((prev) => (prev ? { ...prev, status: 'COMPLETED' } : null));
       } else {
         // Chuyển sang phần tiếp theo
@@ -486,11 +529,12 @@ export const StudentExamPage: React.FC<{
         // Reset câu hỏi về câu đầu tiên của phần mới
         setCurrentQuestionIndex(0);
 
-        // Cập nhật danh sách câu trả lời cho phần mới
+        // Cập nhật danh sách câu trả lời cho phần mới (bỏ qua câu mẫu)
         const nextSec = nextState.sections.find((s) => s.status === 'IN_PROGRESS');
         const nextAnswers: Record<number, { userAnswer: string; isFlagged: boolean }> = {};
         if (nextSec) {
           nextSec.questions.forEach((q) => {
+            if (q.isExample) return;
             nextAnswers[q.id] = {
               userAnswer: q.userAnswer || '',
               isFlagged: Boolean(q.isFlagged),
@@ -611,68 +655,97 @@ export const StudentExamPage: React.FC<{
     return () => observer.disconnect();
   }, [activeSection?.id, activeQuestions]);
 
-  // ── Helper render Lựa chọn đáp án dùng chung ──────────────────────────────
+  // ── Helper render Lựa chọn đáp án dùng chung (hỗ trợ cả Câu mẫu read-only) ──
   const renderQuestionOptions = (q: StudentQuestion) => {
     const qType = String(q.questionType || (q as any).question_type || 'MCQ');
+    const isExample = Boolean(q.isExample);
+    const rawAns = isExample
+      ? (q.correctAnswer ?? q.userAnswer ?? '')
+      : answersMap[q.id]?.userAnswer;
+    const normalizedAns = String(rawAns || '').trim().toUpperCase();
 
     if (qType === 'TRUE_FALSE') {
-      const userAns = answersMap[q.id]?.userAnswer;
+      const userAns = isExample
+        ? ['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(normalizedAns)
+          ? 'TRUE'
+          : ['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(normalizedAns)
+            ? 'FALSE'
+            : normalizedAns
+        : rawAns;
+
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <button
-            type="button"
-            onClick={() => handleSelectAnswer('TRUE', q.id)}
-            className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between ${userAns === 'TRUE'
-              ? 'border-[#BE123C] bg-rose-50/40 ring-1 ring-[#BE123C] shadow-xs'
-              : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
-              }`}
-          >
-            <div className="flex items-center gap-3">
-              <span
-                className={`w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center transition-colors ${userAns === 'TRUE'
-                  ? 'bg-[#BE123C] text-white'
-                  : 'bg-slate-100 text-slate-700'
-                  }`}
-              >
-                ✓
-              </span>
-              <div>
-                <div className="font-semibold text-sm text-slate-900">Đúng (对)</div>
-                <div className="text-[11px] text-slate-500">Khớp với nội dung</div>
-              </div>
-            </div>
-            {userAns === 'TRUE' && <Check className="w-4 h-4 text-[#BE123C]" />}
-          </button>
+          {(['TRUE', 'FALSE'] as const).map((tfKey) => {
+            const isSelected = userAns === tfKey;
+            const iconText = tfKey === 'TRUE' ? '✓' : '✗';
+            const subLabel = tfKey === 'TRUE' ? 'Khớp với nội dung' : 'Không khớp với nội dung';
 
-          <button
-            type="button"
-            onClick={() => handleSelectAnswer('FALSE', q.id)}
-            className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between ${userAns === 'FALSE'
-              ? 'border-[#BE123C] bg-rose-50/40 ring-1 ring-[#BE123C] shadow-xs'
-              : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
-              }`}
-          >
-            <div className="flex items-center gap-3">
-              <span
-                className={`w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center transition-colors ${userAns === 'FALSE'
-                  ? 'bg-[#BE123C] text-white'
-                  : 'bg-slate-100 text-slate-700'
-                  }`}
+            return (
+              <button
+                key={tfKey}
+                type="button"
+                disabled={isExample}
+                onClick={() => {
+                  if (!isExample) handleSelectAnswer(tfKey, q.id);
+                }}
+                className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between ${
+                  isExample
+                    ? isSelected
+                      ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 cursor-default'
+                      : 'border-stone-200/80 bg-white/60 opacity-55 cursor-default'
+                    : isSelected
+                      ? 'border-[#BE123C] bg-rose-50/40 ring-1 ring-[#BE123C] shadow-xs'
+                      : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
+                }`}
               >
-                ✗
-              </span>
-              <div>
-                <div className="font-semibold text-sm text-slate-900">Sai (错)</div>
-                <div className="text-[11px] text-slate-500">Không khớp với nội dung</div>
-              </div>
-            </div>
-            {userAns === 'FALSE' && <Check className="w-4 h-4 text-[#BE123C]" />}
-          </button>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center transition-colors ${
+                      isSelected
+                        ? isExample
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-[#BE123C] text-white'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {iconText}
+                  </span>
+                  <div>
+                    <div className="font-semibold text-sm text-slate-900">
+                      {formatAnswerDisplay(tfKey, 'TRUE_FALSE')}
+                    </div>
+                    <div className="text-[11px] text-slate-500">{subLabel}</div>
+                  </div>
+                </div>
+                {isSelected && (
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {isExample && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        Đáp án mẫu
+                      </span>
+                    )}
+                    <Check className={`w-4 h-4 ${isExample ? 'text-emerald-600' : 'text-[#BE123C]'}`} />
+                  </div>
+                )}
+              </button>
+            );
+          })}
         </div>
       );
     }
 
     if (qType === 'WRITING_FILL' || qType === 'WRITING_ESSAY') {
+      if (isExample) {
+        return (
+          <div className="p-3.5 rounded-2xl border border-emerald-300 bg-emerald-50/70 text-emerald-950 text-sm">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
+              Đáp án mẫu
+            </span>
+            <p className="font-serif font-semibold">{String(rawAns || '')}</p>
+          </div>
+        );
+      }
+
       return (
         <div className="space-y-2">
           <label className="block text-xs font-semibold text-slate-700">
@@ -701,23 +774,36 @@ export const StudentExamPage: React.FC<{
     return (
       <div className={`grid ${gridColsClass} gap-3`}>
         {safeOptions.map((opt) => {
-          const isSelected = answersMap[q.id]?.userAnswer === opt.key;
+          const isSelected = isExample
+            ? normalizedAns === String(opt.key || '').trim().toUpperCase()
+            : answersMap[q.id]?.userAnswer === opt.key;
           return (
             <button
               key={opt.key}
               type="button"
-              onClick={() => handleSelectAnswer(opt.key, q.id)}
-              className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${isSelected
-                ? 'border-[#BE123C] bg-rose-50/40 ring-1 ring-[#BE123C] shadow-xs'
-                : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
-                }`}
+              disabled={isExample}
+              onClick={() => {
+                if (!isExample) handleSelectAnswer(opt.key, q.id);
+              }}
+              className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${
+                isExample
+                  ? isSelected
+                    ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 cursor-default'
+                    : 'border-stone-200/80 bg-white/60 opacity-60 cursor-default'
+                  : isSelected
+                    ? 'border-[#BE123C] bg-rose-50/40 ring-1 ring-[#BE123C] shadow-xs'
+                    : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
+              }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className={`w-7 h-7 rounded-full font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${isSelected
-                    ? 'bg-[#BE123C] text-white'
-                    : 'bg-slate-100 text-slate-700'
-                    }`}
+                  className={`w-7 h-7 rounded-full font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${
+                    isSelected
+                      ? isExample
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-[#BE123C] text-white'
+                      : 'bg-slate-100 text-slate-700'
+                  }`}
                 >
                   {opt.key}
                 </span>
@@ -734,7 +820,16 @@ export const StudentExamPage: React.FC<{
                   )}
                 </div>
               </div>
-              {isSelected && <Check className="w-4 h-4 text-[#BE123C] shrink-0" />}
+              {isSelected && (
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {isExample && (
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      Đáp án mẫu
+                    </span>
+                  )}
+                  <Check className={`w-4 h-4 ${isExample ? 'text-emerald-600' : 'text-[#BE123C]'}`} />
+                </div>
+              )}
             </button>
           );
         })}
@@ -742,15 +837,15 @@ export const StudentExamPage: React.FC<{
     );
   };
 
-  // ── Đếm số lượng câu đã trả lời / chưa trả lời ─────────────────────────────
+  // ── Đếm số lượng câu đã trả lời / chưa trả lời (chỉ tính câu thi thật, bỏ qua câu mẫu) ──
   const answeredCount = useMemo(() => {
-    return activeQuestions.filter((q) => {
+    return gradableQuestions.filter((q) => {
       const ans = answersMap[q.id]?.userAnswer;
       return ans !== undefined && ans !== null && ans.trim() !== '';
     }).length;
-  }, [activeQuestions, answersMap]);
+  }, [gradableQuestions, answersMap]);
 
-  const unansweredCount = activeQuestions.length - answeredCount;
+  const unansweredCount = gradableQuestions.length - answeredCount;
 
   // ──────────────────────────────────────────────────────────────────────────
   // VIEW: LOADING / ERROR
@@ -891,17 +986,76 @@ export const StudentExamPage: React.FC<{
           <div className="space-y-6">
             <h3 className="text-base font-bold text-stone-900">Chi Tiết Từng Câu Hỏi & Lời Giải</h3>
 
-            {attemptResult.sections.map((sec) => (
+            {attemptResult.sections.map((sec) => {
+              const realSectionCount = sec.questions.filter(
+                (q) => !q.isExample && !(q as any).is_example
+              ).length;
+              return (
               <div key={sec.sectionId} className="space-y-4">
                 <div className="flex items-center gap-2 border-b border-stone-200 pb-2">
                   <h4 className="font-bold text-stone-900 text-sm">{sec.title}</h4>
-                  <span className="text-xs text-stone-500">({sec.questions.length} câu)</span>
+                  <span className="text-xs text-stone-500">({realSectionCount} câu)</span>
                 </div>
 
                 <div className="space-y-4">
-                  {sec.questions.map((q) => (
+                  {sec.questions.map((q, qIdx) => {
+                    const isExample = Boolean(q.isExample ?? (q as any).is_example);
+                    if (isExample) {
+                      return (
+                        <div
+                          key={`ex-${qIdx}`}
+                          className="bg-amber-50/55 rounded-2xl border border-amber-200 p-5 shadow-sm space-y-3 text-xs"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">
+                                CÂU MẪU (例如)
+                              </span>
+                              <span className="font-semibold text-stone-700">{q.subPartLabel}</span>
+                              {q.questionType && (
+                                <span className="px-2 py-0.5 rounded-md bg-white text-stone-600 text-[11px] font-medium border border-amber-200/70">
+                                  {formatQuestionTypeLabel(q.questionType)}
+                                </span>
+                              )}
+                            </div>
+                            <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">
+                              Không tính điểm
+                            </span>
+                          </div>
+
+                          {q.imageUrl && (
+                            <div className="my-2 text-center">
+                              <img
+                                src={resolveMediaUrl(q.imageUrl)}
+                                alt="Illustrate"
+                                className="max-h-48 rounded-xl border border-stone-200 mx-auto"
+                              />
+                            </div>
+                          )}
+
+                          <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+
+                          <div className="p-3 rounded-xl border bg-emerald-50/60 border-emerald-300">
+                            <span className="text-[11px] font-semibold text-emerald-700 block mb-1">
+                              Đáp án mẫu:
+                            </span>
+                            <span className="font-bold text-sm text-emerald-900">
+                              {formatAnswerDisplay(q.correctAnswer, q.questionType)}
+                            </span>
+                          </div>
+
+                          {q.explanation && (
+                            <div className="p-3 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs">
+                              <strong>💡 Giải thích mẫu:</strong> {q.explanation}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+
+                    return (
                     <div
-                      key={q.questionNumber}
+                      key={q.questionNumber || qIdx}
                       className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm space-y-3 text-xs"
                     >
                       <div className="flex items-center justify-between">
@@ -974,10 +1128,12 @@ export const StudentExamPage: React.FC<{
                         </div>
                       )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </main>
       </div>
@@ -1120,7 +1276,8 @@ export const StudentExamPage: React.FC<{
 
                       <div className="space-y-4">
                         {group.items.map(({ q }) => {
-                          const isFlagged = Boolean(answersMap[q.id]?.isFlagged);
+                          const isExample = Boolean(q.isExample);
+                          const isFlagged = !isExample && Boolean(answersMap[q.id]?.isFlagged);
                           const isHighlighted = highlightedQuestionId === q.id;
 
                           return (
@@ -1128,36 +1285,51 @@ export const StudentExamPage: React.FC<{
                               key={q.id}
                               id={`exam-q-${q.id}`}
                               data-question-id={q.id}
-                              className={`scroll-mt-4 rounded-2xl bg-white border shadow-sm p-5 space-y-4 transition-all duration-300 ${isHighlighted
-                                ? 'border-[#BE123C] ring-2 ring-[#BE123C]/25'
-                                : 'border-slate-200/80'
-                                }`}
+                              className={`scroll-mt-4 rounded-2xl border shadow-sm p-5 space-y-4 transition-all duration-300 ${
+                                isExample
+                                  ? 'bg-amber-50/50 border-amber-200'
+                                  : isHighlighted
+                                    ? 'bg-white border-[#BE123C] ring-2 ring-[#BE123C]/25'
+                                    : 'bg-white border-slate-200/80'
+                              }`}
                             >
-                              {/* Hàng tiêu đề thẻ câu: Câu X + sub_part_label | Nút pill Cắm cờ */}
+                              {/* Hàng tiêu đề thẻ câu: Câu mẫu (例如) hoặc Câu X + sub_part_label */}
                               <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
                                 <div className="flex items-center gap-2.5 min-w-0">
-                                  <span className="text-sm font-bold text-slate-900">
-                                    Câu {q.questionNumber}
-                                  </span>
+                                  {isExample ? (
+                                    <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold shrink-0">
+                                      CÂU MẪU (例如)
+                                    </span>
+                                  ) : (
+                                    <span className="text-sm font-bold text-slate-900">
+                                      Câu {q.questionNumber}
+                                    </span>
+                                  )}
                                   <span className="text-xs text-slate-500 truncate">
                                     {q.subPartLabel}
                                   </span>
                                 </div>
 
-                                <button
-                                  type="button"
-                                  onClick={() => handleToggleFlag(q.id)}
-                                  className={`rounded-full px-3 py-1 text-xs font-medium border flex items-center gap-1.5 transition-colors shrink-0 ${isFlagged
-                                    ? 'border-amber-400 bg-amber-50 text-amber-600'
-                                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                                    }`}
-                                >
-                                  <Flag
-                                    className={`w-3.5 h-3.5 ${isFlagged ? 'fill-amber-400 text-amber-500' : 'text-slate-400'
+                                {isExample ? (
+                                  <span className="text-[11px] font-semibold text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full shrink-0">
+                                    Không tính điểm
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleToggleFlag(q.id)}
+                                    className={`rounded-full px-3 py-1 text-xs font-medium border flex items-center gap-1.5 transition-colors shrink-0 ${isFlagged
+                                      ? 'border-amber-400 bg-amber-50 text-amber-600'
+                                      : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                                       }`}
-                                  />
-                                  <span>Cắm cờ</span>
-                                </button>
+                                  >
+                                    <Flag
+                                      className={`w-3.5 h-3.5 ${isFlagged ? 'fill-amber-400 text-amber-500' : 'text-slate-400'
+                                        }`}
+                                    />
+                                    <span>Cắm cờ</span>
+                                  </button>
+                                )}
                               </div>
 
                               {/* Audio riêng từng câu (nếu là Phần Nghe và câu có audio riêng) */}
@@ -1203,6 +1375,13 @@ export const StudentExamPage: React.FC<{
 
                               {/* Lựa chọn đáp án */}
                               <div>{renderQuestionOptions(q)}</div>
+
+                              {/* Giải thích mẫu (nếu là câu mẫu có lời giải ngắn) */}
+                              {isExample && q.explanation && (
+                                <div className="p-3 rounded-xl bg-amber-100/60 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                                  <strong>💡 Giải thích mẫu:</strong> {q.explanation}
+                                </div>
+                              )}
                             </div>
                           );
                         })}
@@ -1294,23 +1473,26 @@ export const StudentExamPage: React.FC<{
             })}
           </div>
 
-          {/* BẢNG CÂU HỎI (5 CỘT HÌNH TRÒN, ĐÚNG 3 TRẠNG THÁI) */}
+          {/* BẢNG CÂU HỎI (5 CỘT HÌNH TRÒN, CHỈ HIỂN THỊ CÂU THI THẬT, BỎ QUA CÂU MẪU) */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-slate-900">Bảng câu hỏi</h3>
               <span className="text-xs text-slate-500">
-                Đã trả lời {answeredCount} / {activeQuestions.length}
+                Đã trả lời {answeredCount} / {gradableQuestions.length}
               </span>
             </div>
 
             <div className="space-y-4">
-              {sectionSubPartGroups.map((group, gIdx) => (
+              {sectionSubPartGroups.map((group, gIdx) => {
+                const realItems = group.items.filter(({ q }) => !q.isExample);
+                if (realItems.length === 0) return null;
+                return (
                 <div key={gIdx} className="space-y-2">
                   <div className="text-[11px] font-semibold text-slate-500">
                     {group.label}
                   </div>
                   <div className="grid grid-cols-5 gap-2.5">
-                    {group.items.map(({ q, index }) => {
+                    {realItems.map(({ q, index }) => {
                       const isCurrent = index === currentQuestionIndex;
                       const ans = answersMap[q.id]?.userAnswer;
                       const isAnswered = ans !== undefined && ans !== null && ans.trim() !== '';
@@ -1337,7 +1519,8 @@ export const StudentExamPage: React.FC<{
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

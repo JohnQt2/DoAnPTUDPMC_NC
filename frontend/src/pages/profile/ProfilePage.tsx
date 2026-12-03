@@ -1029,7 +1029,7 @@ export const ProfilePage: React.FC = () => {
 
             <div className="flex items-center gap-2">
               <div className="relative">
-                <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                <Search className="pointer-events-none w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   placeholder="Tìm email hoặc tên..."

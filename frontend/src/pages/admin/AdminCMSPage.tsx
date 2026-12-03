@@ -146,19 +146,19 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
   const [loadingLesson, setLoadingLesson] = useState(false);
 
   // Inline Chapter / Lesson / Block Forms
-  const [chapterForm, setChapterForm] = useState<{ id?: number; title: string; order_index: number } | null>(null);
+  const [chapterForm, setChapterForm] = useState<{ id?: number; title: string; order_index: number | '' } | null>(null);
   const [lessonForm, setLessonForm] = useState<{
     id?: number;
     chapter_id: number;
     title: string;
-    order_index: number;
-    estimated_duration_mins: number;
+    order_index: number | '';
+    estimated_duration_mins: number | '';
     status: 'DRAFT' | 'PUBLISHED';
   } | null>(null);
   const [blockForm, setBlockForm] = useState<{
     id?: number;
     block_type: (typeof BLOCK_TYPES)[number];
-    order_index: number;
+    order_index: number | '';
     title: string;
     summary: string;
     pointsText: string;
@@ -354,18 +354,19 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     e.preventDefault();
     if (!chapterForm || !selectedCourseForEdit) return;
     const courseId = selectedCourseForEdit.courseId ?? selectedCourseForEdit.course_id;
+    const orderIndex = Math.max(1, Number(chapterForm.order_index) || 1);
     try {
       if (chapterForm.id) {
         await api.put(`/curriculum/chapters/${chapterForm.id}`, {
           title: chapterForm.title,
-          order_index: chapterForm.order_index,
+          order_index: orderIndex,
         });
         showToast('Đã cập nhật chương học.');
       } else {
         await api.post('/curriculum/chapters', {
           course_id: courseId,
           title: chapterForm.title,
-          order_index: chapterForm.order_index,
+          order_index: orderIndex,
         });
         showToast('Đã thêm chương mới.');
       }
@@ -399,12 +400,17 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     e.preventDefault();
     if (!lessonForm || !selectedCourseForEdit) return;
     const courseId = selectedCourseForEdit.courseId ?? selectedCourseForEdit.course_id;
+    const orderIndex = Math.max(1, Number(lessonForm.order_index) || 1);
+    const estimatedDurationMins =
+      lessonForm.estimated_duration_mins === ''
+        ? 15
+        : Math.max(1, Number(lessonForm.estimated_duration_mins) || 1);
     try {
       if (lessonForm.id) {
         await api.put(`/curriculum/lessons/${lessonForm.id}`, {
           title: lessonForm.title,
-          order_index: lessonForm.order_index,
-          estimated_duration_mins: lessonForm.estimated_duration_mins,
+          order_index: orderIndex,
+          estimated_duration_mins: estimatedDurationMins,
           status: lessonForm.status,
         });
         showToast('Đã cập nhật thông tin bài học.');
@@ -415,8 +421,8 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
         const created = await api.post<any>('/curriculum/lessons', {
           chapter_id: lessonForm.chapter_id,
           title: lessonForm.title,
-          order_index: lessonForm.order_index,
-          estimated_duration_mins: lessonForm.estimated_duration_mins,
+          order_index: orderIndex,
+          estimated_duration_mins: estimatedDurationMins,
           status: lessonForm.status,
         });
         showToast('Đã tạo bài học mới.');
@@ -514,11 +520,13 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
       });
     }
 
+    const orderIndex = Math.max(1, Number(blockForm.order_index) || 1);
+
     try {
       if (blockForm.id) {
         await api.put(`/curriculum/lesson-blocks/${blockForm.id}`, {
           block_type: blockForm.block_type,
-          order_index: blockForm.order_index,
+          order_index: orderIndex,
           content_json: contentJsonStr,
         });
         showToast('Đã cập nhật nội dung bài học.');
@@ -526,7 +534,7 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
         await api.post('/curriculum/lesson-blocks', {
           lesson_id: selectedLessonId,
           block_type: blockForm.block_type,
-          order_index: blockForm.order_index,
+          order_index: orderIndex,
           content_json: contentJsonStr,
         });
         showToast('Đã thêm phần nội dung mới vào bài học.');
@@ -1022,7 +1030,17 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
                     required
                     value={chapterForm.order_index}
                     onChange={(e) =>
-                      setChapterForm({ ...chapterForm, order_index: parseInt(e.target.value, 10) || 1 })
+                      setChapterForm({
+                        ...chapterForm,
+                        order_index: e.target.value === '' ? '' : Number(e.target.value),
+                      })
+                    }
+                    onBlur={() =>
+                      setChapterForm((prev) =>
+                        prev
+                          ? { ...prev, order_index: Math.max(1, Number(prev.order_index) || 1) }
+                          : prev
+                      )
                     }
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 border border-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm"
                   />
@@ -1080,7 +1098,17 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
                       min={1}
                       value={lessonForm.order_index}
                       onChange={(e) =>
-                        setLessonForm({ ...lessonForm, order_index: parseInt(e.target.value, 10) || 1 })
+                        setLessonForm({
+                          ...lessonForm,
+                          order_index: e.target.value === '' ? '' : Number(e.target.value),
+                        })
+                      }
+                      onBlur={() =>
+                        setLessonForm((prev) =>
+                          prev
+                            ? { ...prev, order_index: Math.max(1, Number(prev.order_index) || 1) }
+                            : prev
+                        )
                       }
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 border border-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm"
                     />
@@ -1094,8 +1122,22 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
                       onChange={(e) =>
                         setLessonForm({
                           ...lessonForm,
-                          estimated_duration_mins: parseInt(e.target.value, 10) || 15,
+                          estimated_duration_mins:
+                            e.target.value === '' ? '' : Number(e.target.value),
                         })
+                      }
+                      onBlur={() =>
+                        setLessonForm((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                estimated_duration_mins:
+                                  prev.estimated_duration_mins === ''
+                                    ? 15
+                                    : Math.max(1, Number(prev.estimated_duration_mins) || 1),
+                              }
+                            : prev
+                        )
                       }
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 border border-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm"
                     />
@@ -1173,7 +1215,17 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
                       min={1}
                       value={blockForm.order_index}
                       onChange={(e) =>
-                        setBlockForm({ ...blockForm, order_index: parseInt(e.target.value, 10) || 1 })
+                        setBlockForm({
+                          ...blockForm,
+                          order_index: e.target.value === '' ? '' : Number(e.target.value),
+                        })
+                      }
+                      onBlur={() =>
+                        setBlockForm((prev) =>
+                          prev
+                            ? { ...prev, order_index: Math.max(1, Number(prev.order_index) || 1) }
+                            : prev
+                        )
                       }
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white/75 border border-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm"
                     />
@@ -1453,7 +1505,7 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
               </div>
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                  <Search className="pointer-events-none w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                   <input
                     value={questionSearch}
                     onChange={(e) => setQuestionSearch(e.target.value)}
@@ -1603,7 +1655,7 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
             <GlassCard className="p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                  <Search className="pointer-events-none w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                   <input
                     value={adminSearch}
                     onChange={(e) => setAdminSearch(e.target.value)}

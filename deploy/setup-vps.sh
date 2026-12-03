@@ -32,7 +32,7 @@ apt-get install -y jenkins
 systemctl enable --now jenkins
 
 echo "==> [4/8] Tạo thư mục ứng dụng"
-mkdir -p "$APP_ROOT"/backend "$APP_ROOT"/frontend "$APP_ROOT"/data
+mkdir -p "$APP_ROOT"/backend/uploads/exams "$APP_ROOT"/frontend "$APP_ROOT"/data
 if [ ! -f "$APP_ROOT/backend/.env" ]; then
     cp "$DIR/.env.production.example" "$APP_ROOT/backend/.env"
     sed -i "s|^JWT_ACCESS_SECRET=.*|JWT_ACCESS_SECRET=\"$(openssl rand -hex 48)\"|"   "$APP_ROOT/backend/.env"

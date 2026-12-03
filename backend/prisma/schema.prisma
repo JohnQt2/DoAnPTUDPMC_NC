@@ -564,7 +564,7 @@ model Phonetic {
 model Hanzi {
   id                   Int          @id @default(autoincrement())
   hanzi_id             String       @unique // e.g. "hsk1_hanzi01"
-  character            String       @unique
+  character            String
   pinyin               String?
   meaning              String?
   stroke_count         Int?

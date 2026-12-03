@@ -475,7 +475,7 @@ export class ExamService {
                 is_example: isExample,
                 sub_part_label: q.sub_part_label,
                 question_type: q.question_type,
-                prompt_text: q.prompt_text,
+                prompt_text: q.prompt_text ?? '',
                 image_url: q.image_url || null,
                 audio_url: isListening ? q.audio_url || null : null,
                 options: optionsStr,
@@ -642,20 +642,22 @@ export class ExamService {
     if (!attempt) {
       // Khởi tạo attempt mới trong transaction
       attempt = await prisma.$transaction(async (tx) => {
+        const firstSection = exam.sections[0];
         const newAttempt = await tx.examAttempt.create({
           data: {
             user_id: userId,
             exam_id: examId,
             status: 'IN_PROGRESS',
-            current_section_order: 1,
+            current_section_order: firstSection.order_index,
             total_score: 0,
             started_at: new Date(),
           },
         });
 
-        // Tạo trạng thái khóa cho từng phần: chỉ phần 1 mở (IN_PROGRESS), các phần sau LOCKED
-        for (const sec of exam.sections) {
-          const isFirst = sec.order_index === 1;
+        // Tạo trạng thái khóa cho từng phần: chỉ phần đầu tiên mở (IN_PROGRESS), các phần sau LOCKED
+        for (let idx = 0; idx < exam.sections.length; idx++) {
+          const sec = exam.sections[idx];
+          const isFirst = idx === 0;
           await tx.examAttemptSection.create({
             data: {
               attempt_id: newAttempt.id,
@@ -750,10 +752,79 @@ export class ExamService {
       attemptSectionMap.set(as.section_id, as);
     }
 
-    // Tìm section đang IN_PROGRESS
-    let activeSectionOrder = attempt.current_section_order;
-    let activeExamSection = attempt.exam.sections.find((s) => s.order_index === activeSectionOrder)
-      || attempt.exam.sections[0];
+    // Tự động đồng bộ / phục hồi nếu ExamSection bị cập nhật sau khi lượt thi khởi tạo hoặc chưa có phần IN_PROGRESS
+    if (attempt.status === 'IN_PROGRESS' && attempt.exam.sections.length > 0) {
+      const missingSections = attempt.exam.sections.filter((sec) => !attemptSectionMap.has(sec.id));
+      const existingInProgress = attempt.exam.sections.find(
+        (sec) => attemptSectionMap.get(sec.id)?.status === 'IN_PROGRESS'
+      );
+
+      if (missingSections.length > 0 || !existingInProgress) {
+        const targetActiveSection =
+          existingInProgress ||
+          attempt.exam.sections.find(
+            (sec) =>
+              sec.order_index === attempt.current_section_order &&
+              attemptSectionMap.get(sec.id)?.status !== 'SUBMITTED'
+          ) ||
+          attempt.exam.sections.find(
+            (sec) => attemptSectionMap.get(sec.id)?.status !== 'SUBMITTED'
+          );
+
+        if (targetActiveSection) {
+          const now = new Date();
+          await prisma.$transaction(async (tx) => {
+            for (const sec of missingSections) {
+              const isTarget = sec.id === targetActiveSection.id;
+              await tx.examAttemptSection.create({
+                data: {
+                  attempt_id: attempt.id,
+                  section_id: sec.id,
+                  status: isTarget ? 'IN_PROGRESS' : 'LOCKED',
+                  started_at: isTarget ? now : null,
+                  score: 0,
+                },
+              });
+            }
+
+            const existingTargetRow = attemptSectionMap.get(targetActiveSection.id);
+            if (existingTargetRow && existingTargetRow.status !== 'IN_PROGRESS') {
+              await tx.examAttemptSection.update({
+                where: { id: existingTargetRow.id },
+                data: {
+                  status: 'IN_PROGRESS',
+                  started_at: existingTargetRow.started_at || now,
+                },
+              });
+            }
+
+            if (attempt.current_section_order !== targetActiveSection.order_index) {
+              await tx.examAttempt.update({
+                where: { id: attempt.id },
+                data: { current_section_order: targetActiveSection.order_index },
+              });
+            }
+          });
+
+          const refreshedAttemptSections = await prisma.examAttemptSection.findMany({
+            where: { attempt_id: attempt.id },
+            include: { section: true },
+          });
+          attemptSectionMap.clear();
+          for (const as of refreshedAttemptSections) {
+            attemptSectionMap.set(as.section_id, as);
+          }
+          attempt.current_section_order = targetActiveSection.order_index;
+        }
+      }
+    }
+
+    // Tìm section đang IN_PROGRESS (ưu tiên theo status thực tế trong ExamAttemptSection)
+    let activeExamSection =
+      attempt.exam.sections.find((s) => attemptSectionMap.get(s.id)?.status === 'IN_PROGRESS') ||
+      attempt.exam.sections.find((s) => s.order_index === attempt.current_section_order) ||
+      attempt.exam.sections[0];
+    let activeSectionOrder = activeExamSection.order_index;
     let activeAttemptSection = attemptSectionMap.get(activeExamSection.id);
 
     // Tính thời gian chuẩn của section đang làm theo server_now (nguồn chân lý duy nhất)
@@ -783,8 +854,9 @@ export class ExamService {
     }
 
     // Tính tổng thời gian còn lại của toàn bài thi:
-    // remaining_total_seconds = remaining_section_seconds + tổng thời gian các phần chưa mở (LOCKED / NOT_STARTED)
+    // remaining_total_seconds = remaining_section_seconds + tổng thời gian các phần chưa mở (không tính trùng phần đang làm)
     const unstartedSectionsSeconds = attempt.exam.sections.reduce((sum, sec) => {
+      if (sec.id === activeExamSection.id) return sum;
       const attSec = attemptSectionMap.get(sec.id);
       const secStatus = attSec?.status || 'LOCKED';
       if (secStatus === 'LOCKED' || secStatus === 'NOT_STARTED') {
@@ -867,7 +939,7 @@ export class ExamService {
                 subPartLabel: q.sub_part_label,
                 question_type: q.question_type,
                 questionType: q.question_type,
-                prompt_text: q.prompt_text,
+                prompt_text: q.prompt_text ?? '',
                 promptText: q.prompt_text,
                 image_url: q.image_url,
                 imageUrl: q.image_url,
@@ -1185,8 +1257,12 @@ export class ExamService {
         },
       });
 
-      // 4. Tìm phần tiếp theo theo order_index
-      const nextSection = attempt.exam.sections.find((s) => s.order_index === currentExamSec.order_index + 1);
+      // 4. Tìm phần tiếp theo theo thứ tự đã sắp xếp
+      const currentIdx = attempt.exam.sections.findIndex((s) => s.id === currentExamSec.id);
+      const nextSection =
+        currentIdx >= 0 && currentIdx + 1 < attempt.exam.sections.length
+          ? attempt.exam.sections[currentIdx + 1]
+          : undefined;
 
       if (nextSection) {
         const nextStartedAt = new Date();
@@ -1198,6 +1274,16 @@ export class ExamService {
             data: {
               status: 'IN_PROGRESS',
               started_at: nextStartedAt,
+            },
+          });
+        } else {
+          await tx.examAttemptSection.create({
+            data: {
+              attempt_id: attemptId,
+              section_id: nextSection.id,
+              status: 'IN_PROGRESS',
+              started_at: nextStartedAt,
+              score: 0,
             },
           });
         }

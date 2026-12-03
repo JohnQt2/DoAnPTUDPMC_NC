@@ -122,8 +122,8 @@ function normalizeAttemptState(rawState: any): AttemptState {
       id: sec.id,
       sectionType: (sec.sectionType || sec.section_type || 'READING') as any,
       title: sec.title || '',
-      orderIndex: Number(sec.orderIndex || sec.order_index || 1),
-      durationMinutes: Number(sec.durationMinutes || sec.duration_minutes || 15),
+      orderIndex: Number(sec.orderIndex ?? sec.order_index ?? 1),
+      durationMinutes: Number(sec.durationMinutes ?? sec.duration_minutes ?? 15),
       audioUrl: sec.audioUrl || sec.audio_url || null,
       status: sec.status || 'LOCKED',
       score: Number(sec.score || 0),
@@ -385,7 +385,14 @@ export const StudentExamPage: React.FC<{
   // ── Tìm phần thi đang hoạt động (IN_PROGRESS) ──────────────────────────────
   const activeSection = useMemo(() => {
     if (!attemptState) return null;
-    return attemptState.sections.find((s) => s.status === 'IN_PROGRESS') || null;
+    return (
+      attemptState.sections.find((s) => s.status === 'IN_PROGRESS') ||
+      attemptState.sections.find(
+        (s) => s.orderIndex === attemptState.currentSectionOrder && s.status !== 'SUBMITTED'
+      ) ||
+      attemptState.sections.find((s) => s.status !== 'SUBMITTED') ||
+      null
+    );
   }, [attemptState]);
 
   const activeQuestions = useMemo(() => {
@@ -396,13 +403,17 @@ export const StudentExamPage: React.FC<{
     return activeQuestions.filter((q) => !q.isExample);
   }, [activeQuestions]);
 
-  // Thời gian Toàn bài được suy xuất trực tiếp từ Phần hiện tại + các phần chưa mở
+  // Thời gian Toàn bài được suy xuất trực tiếp từ Phần hiện tại + các phần chưa mở (loại trừ phần hiện tại để không cộng trùng)
   const unstartedSectionsSeconds = useMemo(() => {
     if (!attemptState) return 0;
     return attemptState.sections
-      .filter((s) => s.status === 'LOCKED' || (s.status as string) === 'NOT_STARTED')
+      .filter(
+        (s) =>
+          s.id !== activeSection?.id &&
+          (s.status === 'LOCKED' || (s.status as string) === 'NOT_STARTED')
+      )
       .reduce((sum, s) => sum + (Number(s.durationMinutes) || 0) * 60, 0);
-  }, [attemptState]);
+  }, [attemptState, activeSection?.id]);
 
   const totalTimeRemaining = sectionTimeRemaining + unstartedSectionsSeconds;
 
@@ -808,14 +819,16 @@ export const StudentExamPage: React.FC<{
                   {opt.key}
                 </span>
                 <div className="min-w-0">
-                  <span className="text-sm font-medium text-slate-900 font-serif break-words">
-                    {opt.text}
-                  </span>
+                  {opt.text && (
+                    <span className="text-sm font-medium text-slate-900 font-serif break-words">
+                      {opt.text}
+                    </span>
+                  )}
                   {opt.imageUrl && (
                     <img
                       src={resolveMediaUrl(opt.imageUrl)}
                       alt="Option"
-                      className="w-12 h-12 rounded-lg object-cover border border-slate-200 mt-2"
+                      className={`w-12 h-12 rounded-lg object-cover border border-slate-200 ${opt.text ? 'mt-2' : ''}`}
                     />
                   )}
                 </div>
@@ -1033,7 +1046,9 @@ export const StudentExamPage: React.FC<{
                             </div>
                           )}
 
-                          <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                          {q.promptText && (
+                            <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                          )}
 
                           <div className="p-3 rounded-xl border bg-emerald-50/60 border-emerald-300">
                             <span className="text-[11px] font-semibold text-emerald-700 block mb-1">
@@ -1093,7 +1108,9 @@ export const StudentExamPage: React.FC<{
                         </div>
                       )}
 
-                      <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                      {q.promptText && (
+                        <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                      )}
 
                       {/* Hiển thị câu trả lời của thí sinh vs Đáp án đúng */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
@@ -1143,17 +1160,25 @@ export const StudentExamPage: React.FC<{
   // ──────────────────────────────────────────────────────────────────────────
   // VIEW: PHÒNG THI CHÍNH (THI TUẦN TỰ TỪNG PHẦN - GIAO DIỆN CHUẨN TỐI GIẢN)
   // ──────────────────────────────────────────────────────────────────────────
-  const isLastSection = activeSection?.orderIndex === attemptState.sections.length;
+  const activeSectionIdx = activeSection
+    ? attemptState.sections.findIndex((s) => s.id === activeSection.id)
+    : -1;
+  const isLastSection =
+    activeSectionIdx !== -1 && activeSectionIdx === attemptState.sections.length - 1;
   const sectionShortName =
     activeSection?.sectionType === 'LISTENING'
       ? 'Nghe'
       : activeSection?.sectionType === 'READING'
         ? 'Đọc'
-        : 'Viết';
-  const submitButtonLabel = isLastSection ? 'Nộp bài thi' : `Nộp phần ${sectionShortName}`;
-  const bottomSubmitLabel = isLastSection
-    ? 'Nộp bài thi'
-    : `Hoàn tất & Nộp phần ${sectionShortName}`;
+        : activeSection?.sectionType === 'WRITING'
+          ? 'Viết'
+          : '';
+  const submitButtonLabel =
+    isLastSection || !sectionShortName ? 'Nộp bài thi' : `Nộp phần ${sectionShortName}`;
+  const bottomSubmitLabel =
+    isLastSection || !sectionShortName
+      ? 'Nộp bài thi'
+      : `Hoàn tất & Nộp phần ${sectionShortName}`;
 
   return (
     <div className="h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200">

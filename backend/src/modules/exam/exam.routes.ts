@@ -103,6 +103,7 @@ router.get('/manage', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examCo
 router.get('/admin/all', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.listAdminExams);
 router.post('/', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.createExam);
 router.put('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.updateExam);
+router.post('/:id/duplicate', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.duplicateExam);
 router.patch('/:id/publish', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.publishExam);
 router.patch('/:id/status', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.publishExam);
 router.delete('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.deleteExam);
@@ -111,6 +112,7 @@ router.delete('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examCo
 router.post('/:examId/start', authenticate, examController.startExam);
 router.post('/:id/start', authenticate, examController.startExam);
 
+router.get('/my-attempts', authenticate, examController.getAllUserAttempts);
 router.get('/attempts/:attemptId/status', authenticate, examController.getAttemptStatus);
 router.get('/attempts/:attemptId', authenticate, examController.getAttemptState);
 router.patch('/attempts/:attemptId/answers', authenticate, examController.saveAnswer);

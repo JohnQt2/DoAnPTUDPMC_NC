@@ -152,6 +152,28 @@ export class ExamController {
   }
 
   /**
+   * POST /api/exams/:id/duplicate - Nhân bản đề thi (tạo bản sao DRAFT)
+   */
+  async duplicateExam(req: Request, res: Response, next: NextFunction) {
+    try {
+      const examId = parseInt(req.params.examId || req.params.id, 10);
+      if (!examId || isNaN(examId)) {
+        throw AppError.badRequest('ID đề thi không hợp lệ.');
+      }
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.duplicateExam(examId, userId);
+
+      res.status(201).json({
+        success: true,
+        message: 'Đã nhân bản đề thi thành công ở trạng thái Bản nháp.',
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
    * DELETE /api/exams/:id - Xóa đề thi
    */
   async deleteExam(req: Request, res: Response, next: NextFunction) {
@@ -368,6 +390,23 @@ export class ExamController {
       const userId = (req as any).user?.user_id || (req as any).user?.userId;
 
       const data = await examService.getAttemptResult(attemptId, userId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/my-attempts - Toàn bộ lịch sử các lượt thi đã hoàn tất của học viên
+   */
+  async getAllUserAttempts(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.getAllUserAttempts(userId);
 
       res.json({
         success: true,

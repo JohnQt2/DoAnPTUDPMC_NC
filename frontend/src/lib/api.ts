@@ -198,6 +198,13 @@ interface RequestOptions extends RequestInit {
   params?: Record<string, string | number | boolean | undefined>;
 }
 
+export interface UploadOptions {
+  onProgress?: (percent: number) => void;
+  signal?: AbortSignal;
+  headers?: Record<string, string>;
+  timeoutMs?: number;
+}
+
 const SKIP_REFRESH_ENDPOINTS = [
   '/auth/refresh',
   '/auth/login',
@@ -245,8 +252,9 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   }
 
   const controller = new AbortController();
+  const timeoutMs = isFormData ? 120_000 : 20_000;
   const timeoutId =
-    typeof window !== 'undefined' ? window.setTimeout(() => controller.abort(), 20_000) : null;
+    typeof window !== 'undefined' ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
 
   const config: RequestInit = {
     ...customConfig,
@@ -295,38 +303,225 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     }
   }
 
-  const data = await response.json().catch(() => null);
+  const rawText = await response.text().catch(() => '');
+  let data: any = null;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = null;
+    }
+  }
 
   if (!response.ok) {
-    const retryHeader =
-      response.headers.get('Retry-After') || response.headers.get('X-RateLimit-Reset');
-    const retrySeconds = retryHeader ? parseInt(retryHeader, 10) : NaN;
-    const validRetry = Number.isFinite(retrySeconds) && retrySeconds > 0 ? retrySeconds : undefined;
+    throw buildHttpError(response.status, rawText, (name) => response.headers.get(name));
+  }
 
-    let fallbackMsg = `Yêu cầu không thành công (mã ${response.status}). Vui lòng thử lại.`;
-    if (response.status === 429) {
-      fallbackMsg = validRetry
-        ? `Bạn vừa thao tác quá nhiều lần liên tiếp. Vui lòng chờ ${validRetry} giây trước khi thử lại.`
-        : 'Bạn vừa gửi yêu cầu quá nhiều lần liên tiếp. Vui lòng chờ 1 phút trước khi thử lại.';
-    } else if (response.status === 502 || response.status === 503 || response.status === 504) {
-      fallbackMsg = 'Máy chủ Hanzi4U tạm thời quá tải hoặc đang bảo trì. Vui lòng thử lại sau vài giây.';
-    } else if (response.status >= 500) {
-      fallbackMsg = 'Hệ thống đang gặp sự cố tạm thời. Vui lòng thử lại sau ít phút.';
+  return data?.data !== undefined ? data.data : data;
+}
+
+function buildHttpError(
+  status: number,
+  rawText: string,
+  getHeader: (name: string) => string | null
+): Error {
+  let data: any = null;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = null;
+    }
+  }
+
+  const retryHeader = getHeader('Retry-After') || getHeader('X-RateLimit-Reset');
+  const retrySeconds = retryHeader ? parseInt(retryHeader, 10) : NaN;
+  const validRetry = Number.isFinite(retrySeconds) && retrySeconds > 0 ? retrySeconds : undefined;
+
+  let fallbackMsg = 'Không thể xử lý yêu cầu. Vui lòng kiểm tra lại thông tin và thử lại.';
+  if (status === 400 || status === 422) {
+    fallbackMsg = 'Dữ liệu gửi lên chưa hợp lệ. Vui lòng kiểm tra lại thông tin đã nhập.';
+  } else if (status === 403) {
+    fallbackMsg = 'Bạn không có quyền thực hiện thao tác này.';
+  } else if (status === 404) {
+    fallbackMsg = 'Không tìm thấy dữ liệu hoặc tài nguyên yêu cầu.';
+  } else if (status === 413) {
+    fallbackMsg = 'Dung lượng tệp hoặc dữ liệu tải lên vượt quá giới hạn cho phép. Vui lòng nén nhỏ hơn rồi thử lại.';
+  } else if (status === 415) {
+    fallbackMsg = 'Định dạng tệp tải lên không được hệ thống hỗ trợ.';
+  } else if (status === 429) {
+    fallbackMsg = validRetry
+      ? `Bạn vừa thao tác quá nhiều lần liên tiếp. Vui lòng chờ ${validRetry} giây trước khi thử lại.`
+      : 'Bạn vừa gửi yêu cầu quá nhiều lần liên tiếp. Vui lòng chờ 1 phút trước khi thử lại.';
+  } else if (status === 502 || status === 503 || status === 504) {
+    fallbackMsg = 'Máy chủ Hanzi4U tạm thời quá tải hoặc đang bảo trì. Vui lòng thử lại sau vài giây.';
+  } else if (status >= 500) {
+    fallbackMsg = 'Máy chủ gặp sự cố khi xử lý yêu cầu. Vui lòng thử lại sau ít phút.';
+  }
+
+  const plainTextError =
+    !data && rawText.trim() && !/^<!doctype|^<html/i.test(rawText.trim()) && rawText.trim().length <= 300
+      ? rawText.trim()
+      : '';
+
+  const errorMsg =
+    (typeof data?.message === 'string' && data.message.trim()) ||
+    (typeof data?.error?.message === 'string' && data.error.message.trim()) ||
+    (typeof data?.error === 'string' && data.error.trim()) ||
+    plainTextError ||
+    fallbackMsg;
+  const error = new Error(errorMsg);
+  (error as any).status = status;
+  (error as any).retryAfterSeconds =
+    data?.error?.details?.remainingSeconds ?? validRetry;
+  (error as any).data = data || {
+    error: {
+      code: status === 429 ? 'RATE_LIMIT_EXCEEDED' : `HTTP_${status}`,
+      message: errorMsg,
+      details: validRetry ? { remainingSeconds: validRetry } : undefined,
+    },
+  };
+  return error;
+}
+
+function createAbortError(message = 'Đã hủy yêu cầu.'): Error {
+  const err = new Error(message);
+  err.name = 'AbortError';
+  (err as any).status = 0;
+  return err;
+}
+
+function sendUploadXhr(
+  url: string,
+  formData: FormData,
+  options: UploadOptions | undefined,
+  token: string | null
+): Promise<{ status: number; responseText: string; getHeader: (name: string) => string | null }> {
+  return new Promise((resolve, reject) => {
+    if (options?.signal?.aborted) {
+      reject(createAbortError('Đã hủy tải tệp lên.'));
+      return;
     }
 
-    const errorMsg = data?.error?.message || data?.message || fallbackMsg;
-    const error = new Error(errorMsg);
-    (error as any).status = response.status;
-    (error as any).retryAfterSeconds =
-      data?.error?.details?.remainingSeconds ?? validRetry;
-    (error as any).data = data || {
-      error: {
-        code: response.status === 429 ? 'RATE_LIMIT_EXCEEDED' : `HTTP_${response.status}`,
-        message: errorMsg,
-        details: validRetry ? { remainingSeconds: validRetry } : undefined,
-      },
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url, true);
+    xhr.withCredentials = true;
+    xhr.timeout = options?.timeoutMs ?? 180_000;
+
+    if (token) {
+      xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+    }
+    if (options?.headers) {
+      Object.entries(options.headers).forEach(([key, val]) => {
+        if (key.toLowerCase() !== 'content-type') {
+          xhr.setRequestHeader(key, val);
+        }
+      });
+    }
+
+    const onAbortSignal = () => {
+      xhr.abort();
     };
-    throw error;
+
+    const cleanup = () => {
+      options?.signal?.removeEventListener('abort', onAbortSignal);
+    };
+
+    if (options?.signal) {
+      options.signal.addEventListener('abort', onAbortSignal, { once: true });
+    }
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        const percent = Math.min(100, Math.max(0, Math.round((event.loaded / event.total) * 100)));
+        options?.onProgress?.(percent);
+      }
+    };
+
+    xhr.onabort = () => {
+      cleanup();
+      reject(createAbortError('Đã hủy tải tệp lên.'));
+    };
+
+    xhr.ontimeout = () => {
+      cleanup();
+      const timeoutMsg = 'Máy chủ phản hồi quá lâu (hết thời gian chờ). Vui lòng thử lại sau ít giây.';
+      const err = new Error(timeoutMsg);
+      (err as any).status = 0;
+      (err as any).data = { error: { code: 'REQUEST_TIMEOUT', message: timeoutMsg } };
+      reject(err);
+    };
+
+    xhr.onerror = () => {
+      cleanup();
+      const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const friendlyMsg = isOffline
+        ? 'Thiết bị đang mất kết nối Internet. Vui lòng kiểm tra Wi-Fi hoặc 4G rồi thử lại.'
+        : 'Không thể kết nối tới máy chủ Hanzi4U. Vui lòng kiểm tra kết nối và thử lại.';
+      const err = new Error(friendlyMsg);
+      (err as any).status = 0;
+      (err as any).data = {
+        error: {
+          code: isOffline ? 'OFFLINE' : 'NETWORK_ERROR',
+          message: friendlyMsg,
+        },
+      };
+      reject(err);
+    };
+
+    xhr.onload = () => {
+      cleanup();
+      resolve({
+        status: xhr.status,
+        responseText: xhr.responseText || '',
+        getHeader: (name: string) => xhr.getResponseHeader(name),
+      });
+    };
+
+    xhr.send(formData);
+  });
+}
+
+async function uploadWithProgress<T>(
+  endpoint: string,
+  formData: FormData,
+  options?: UploadOptions
+): Promise<T> {
+  if (options?.signal?.aborted) {
+    throw createAbortError('Đã hủy tải tệp lên.');
+  }
+
+  if (
+    inMemoryAccessToken &&
+    !shouldSkipAutoRefresh(endpoint) &&
+    isAccessTokenExpiringSoon(90_000)
+  ) {
+    await silentRefreshAccessToken({ notifyOnFail: false });
+  }
+
+  const url = `${API_BASE}${endpoint}`;
+  let res = await sendUploadXhr(url, formData, options, inMemoryAccessToken);
+
+  if (res.status === 401 && !shouldSkipAutoRefresh(endpoint)) {
+    const newToken = await silentRefreshAccessToken({ notifyOnFail: true, force: true });
+    if (newToken) {
+      res = await sendUploadXhr(url, formData, options, newToken);
+    } else {
+      throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
+    }
+  }
+
+  if (res.status < 200 || res.status >= 300) {
+    throw buildHttpError(res.status, res.responseText, res.getHeader);
+  }
+
+  let data: any = null;
+  if (res.responseText) {
+    try {
+      data = JSON.parse(res.responseText);
+    } catch {
+      data = null;
+    }
   }
 
   return data?.data !== undefined ? data.data : data;
@@ -343,6 +538,44 @@ export const api = {
     request<T>(endpoint, { ...options, method: 'PATCH', body: body ? JSON.stringify(body) : undefined }),
   delete: <T>(endpoint: string, options?: RequestOptions) =>
     request<T>(endpoint, { ...options, method: 'DELETE' }),
-  upload: <T>(endpoint: string, formData: FormData, options?: RequestOptions) =>
-    request<T>(endpoint, { ...options, method: 'POST', body: formData }),
+  upload: <T>(endpoint: string, formData: FormData, options?: UploadOptions) =>
+    uploadWithProgress<T>(endpoint, formData, options),
 };
+
+/**
+ * Chuẩn hóa URL tài nguyên tĩnh (Audio MP3, hình ảnh minh họa, media đề thi).
+ * Đảm bảo các đường dẫn tương đối `/uploads/...` được ghép chính xác origin của Backend
+ * thay vì trỏ nhầm vào Vite dev server (gây lỗi SPA load nhầm index.html vào iframe và audio player).
+ */
+export function resolveMediaUrl(url?: string | null): string {
+  if (!url) return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('blob:') ||
+    trimmed.startsWith('data:')
+  ) {
+    return trimmed;
+  }
+
+  // Lấy Backend origin từ biến môi trường VITE_API_URL hoặc fallback về server Backend
+  const envApiUrl = (import.meta as any).env?.VITE_API_URL as string | undefined;
+  let backendOrigin = '';
+  if (envApiUrl && envApiUrl.startsWith('http')) {
+    backendOrigin = envApiUrl.replace(/\/api(\/v\d+)?\/?$/, '');
+  } else if (typeof window !== 'undefined') {
+    // Khi đang chạy Vite dev server ở port 5173, backend đang chạy ở port 5000
+    if (window.location.port === '5173') {
+      backendOrigin = `${window.location.protocol}//${window.location.hostname}:5000`;
+    } else {
+      backendOrigin = window.location.origin;
+    }
+  } else {
+    backendOrigin = 'http://localhost:5000';
+  }
+
+  const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return `${backendOrigin}${normalizedPath}`;
+}

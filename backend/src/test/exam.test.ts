@@ -1,0 +1,571 @@
+import http from 'http';
+import assert from 'assert';
+import fs from 'fs';
+import path from 'path';
+import { app } from '../app';
+import { prisma } from '../shared/database/prisma.client';
+import { signAccessToken } from '../shared/utils/crypto';
+
+async function runExamTests() {
+  console.log('🧪 Bắt đầu Bộ Kiểm Thử Hệ Thống Thi Thử HSK Mới (Thi Tuần Tự Từng Phần & Bảo Mật)...\n');
+
+  let server: http.Server | null = null;
+  let createdExamId: number | null = null;
+  let draftExamId: number | null = null;
+  const createdUserIds: number[] = [];
+  try {
+    server = http.createServer(app);
+    await new Promise<void>((resolve) => server!.listen(0, resolve));
+    const address = server.address() as any;
+    const baseUrl = `http://127.0.0.1:${address.port}`;
+
+    const timestamp = Date.now();
+
+    // 1. Khởi tạo tài khoản Quản trị viên (ADMIN) và Học viên (STUDENT)
+    const teacherUser = await prisma.users.create({
+      data: {
+        email: `admin_seq_${timestamp}@hanzi4u.test`,
+        display_name: 'Quản Trị Viên Soạn Đề',
+        role: 'ADMIN',
+        status: 'ACTIVE',
+      },
+    });
+    createdUserIds.push(teacherUser.user_id);
+
+    const studentUser = await prisma.users.create({
+      data: {
+        email: `student_seq_${timestamp}@hanzi4u.test`,
+        display_name: 'Học Viên Thi Thử',
+        role: 'STUDENT',
+        status: 'ACTIVE',
+      },
+    });
+    createdUserIds.push(studentUser.user_id);
+
+    const teacherToken = signAccessToken({
+      userId: teacherUser.user_id,
+      email: teacherUser.email,
+      role: teacherUser.role,
+    });
+
+    const studentToken = signAccessToken({
+      userId: studentUser.user_id,
+      email: studentUser.email,
+      role: studentUser.role,
+    });
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 1: QUẢN TRỊ VIÊN / BIÊN TẬP VIÊN SOẠN ĐỀ VÀ XUẤT BẢN ĐỀ THI
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('▶ [PHẦN 1] QUẢN TRỊ VIÊN TẠO ĐỀ THI VỚI 2 PHẦN: NGHE VÀ ĐỌC');
+
+    const testExamCode = `TEST_SEQ_${timestamp}`;
+    const createPayload = {
+      code: testExamCode,
+      title: 'Đề thi thử HSK 1 Kiểm Thử Tuần Tự',
+      hsk_level: 1,
+      description: 'Đề kiểm thử luồng thi tuần tự không PDF',
+      pass_score: 120,
+      status: 'PUBLISHED',
+      sections: [
+        {
+          section_type: 'LISTENING',
+          title: 'Nghe · 听力理解',
+          order_index: 1,
+          duration_minutes: 15,
+          questions: [
+            {
+              question_number: 1,
+              sub_part_label: 'Phần 1 · câu 1–2',
+              question_type: 'TRUE_FALSE',
+              prompt_text: '第一题：听录音，判断对错。',
+              correct_answer: 'TRUE',
+              points: 50,
+              explanation: 'Nghe chuẩn âm.',
+            },
+            {
+              question_number: 2,
+              sub_part_label: 'Phần 1 · câu 1–2',
+              question_type: 'MCQ_ABC',
+              prompt_text: '第二题：选择正确选项。',
+              options: [
+                { key: 'A', text: '喝茶' },
+                { key: 'B', text: '看书' },
+                { key: 'C', text: '去学校' },
+              ],
+              correct_answer: 'B',
+              points: 50,
+              explanation: 'Đáp án B đúng.',
+            },
+          ],
+        },
+        {
+          section_type: 'READING',
+          title: 'Đọc · 阅读理解',
+          order_index: 2,
+          duration_minutes: 15,
+          questions: [
+            {
+              question_number: 3,
+              sub_part_label: 'Phần 2 · câu 3–4',
+              question_type: 'TRUE_FALSE',
+              prompt_text: '第三题：看图判断句子对错。',
+              correct_answer: 'FALSE',
+              points: 50,
+              explanation: 'Câu này sai ngữ nghĩa.',
+            },
+            {
+              question_number: 4,
+              sub_part_label: 'Phần 2 · câu 3–4',
+              question_type: 'MCQ_ABCD',
+              prompt_text: '第四题：选词填空。',
+              options: [
+                { key: 'A', text: '猫' },
+                { key: 'B', text: '狗' },
+                { key: 'C', text: '苹果' },
+                { key: 'D', text: '飞机' },
+              ],
+              correct_answer: 'C',
+              points: 50,
+              explanation: 'Ăn táo dùng 苹果.',
+            },
+          ],
+        },
+      ],
+    };
+
+    const createRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(createPayload),
+    });
+
+    assert.strictEqual(createRes.status, 201, 'Tạo đề thi mới phải trả về 201 Created');
+    const createJson: any = await createRes.json();
+    assert.strictEqual(createJson.success, true);
+    const createdExam = createJson.data;
+    createdExamId = createdExam.id;
+    assert.strictEqual(createdExam.code, testExamCode);
+    assert.strictEqual(createdExam.sections.length, 2);
+    assert.strictEqual(createdExam.duration_minutes, 30);
+    console.log('  ✔ Quản trị viên tạo đề thi thành công với tổng thời gian 30 phút (Nghe 15 + Đọc 15).');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 2: HỌC VIÊN BẮT ĐẦU LÀM BÀI — PHẦN 1 MỞ, PHẦN 2 KHÓA
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 2] HỌC VIÊN BẮT ĐẦU THI: PHẦN NGHE MỞ, PHẦN ĐỌC KHÓA (LOCKED)');
+
+    const startRes = await fetch(`${baseUrl}/api/exams/${createdExam.id}/start`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${studentToken}`,
+      },
+    });
+
+    assert.strictEqual(startRes.status, 200);
+    const startJson: any = await startRes.json();
+    assert.strictEqual(startJson.success, true);
+    const roomState = startJson.data;
+
+    assert.strictEqual(roomState.currentSectionOrder, 1);
+    assert.strictEqual(roomState.currentSectionType, 'LISTENING');
+    assert.ok(roomState.currentSectionRemainingSeconds > 0, 'Phải có thời gian đếm ngược của phần Nghe');
+
+    const sec1 = roomState.sections.find((s: any) => s.order_index === 1);
+    const sec2 = roomState.sections.find((s: any) => s.order_index === 2);
+
+    assert.strictEqual(sec1.status, 'IN_PROGRESS', 'Phần 1 (Nghe) phải có trạng thái IN_PROGRESS');
+    assert.strictEqual(sec2.status, 'LOCKED', 'Phần 2 (Đọc) phải có trạng thái LOCKED');
+
+    // BẢO MẬT: Phần 1 có câu hỏi nhưng ĐÃ ẨN correct_answer
+    assert.strictEqual(sec1.questions.length, 2, 'Phần 1 phải có 2 câu hỏi');
+    assert.strictEqual(sec1.questions[0].correct_answer, undefined, 'Phải ẩn đáp án đúng của câu hỏi');
+    assert.strictEqual(sec1.questions[0].explanation, undefined, 'Phải ẩn giải thích đáp án');
+
+    // BẢO MẬT: Phần 2 TUYỆT ĐỐI KHÔNG GỬI CÂU HỎI KHI ĐANG LOCKED
+    assert.strictEqual(sec2.questions.length, 0, 'Phần 2 (LOCKED) tuyệt đối không được gửi câu hỏi sang client');
+
+    // BẢO MẬT: Cố tình nộp phần 2 khi đang LOCKED phải bị chặn 403 Forbidden
+    const illegalSubmitRes = await fetch(`${baseUrl}/api/exams/attempts/${roomState.attemptId}/sections/${sec2.id}/submit`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({}),
+    });
+    assert.strictEqual(illegalSubmitRes.status, 403, 'Cố tình nộp phần đang LOCKED phải bị chặn 403 Forbidden');
+    console.log('  ✔ Luồng bảo mật phòng thi chuẩn xác: Phần 1 mở, Phần 2 khóa, ẩn toàn bộ đáp án, chặn nộp phần chưa mở.');
+
+    const attemptId = roomState.attemptId;
+    const section1Id = sec1.id;
+    const section2Id = sec2.id;
+    const question1Id = sec1.questions[0].id;
+    const question2Id = sec1.questions[1].id;
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 2.5: GIỚI HẠN TỐI ĐA 2 LƯỢT NGHE & LƯU VẾT CHỐNG F5
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 2.5] KIỂM SOÁT LƯỢT NGHE AUDIO (GIỚI HẠN 2 LƯỢT, CHẶN LƯỢT 3, LƯU VẾT F5)');
+
+    // Lượt 1: Bắt đầu nghe lần 1
+    const play1Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/audio-play`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ target: 'section' }),
+    });
+    assert.strictEqual(play1Res.status, 200, 'Lượt nghe thứ 1 phải trả về 200 OK');
+    const play1Json: any = await play1Res.json();
+    assert.strictEqual(play1Json.success, true);
+    assert.strictEqual(play1Json.data.playCount, 1);
+    assert.strictEqual(play1Json.data.remainingPlays, 1);
+    console.log('  ✔ Ghi nhận lượt nghe 1/2 thành công (còn 1 lượt).');
+
+    // Lượt 2: Bắt đầu nghe lần 2
+    const play2Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/audio-play`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ target: 'section' }),
+    });
+    assert.strictEqual(play2Res.status, 200, 'Lượt nghe thứ 2 phải trả về 200 OK');
+    const play2Json: any = await play2Res.json();
+    assert.strictEqual(play2Json.success, true);
+    assert.strictEqual(play2Json.data.playCount, 2);
+    assert.strictEqual(play2Json.data.remainingPlays, 0);
+    console.log('  ✔ Ghi nhận lượt nghe 2/2 thành công (còn 0 lượt).');
+
+    // Lượt 3: Vượt quá giới hạn 2 lượt -> Phải bị chặn 403 Forbidden
+    const play3Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/audio-play`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ target: 'section' }),
+    });
+    assert.strictEqual(play3Res.status, 403, 'Lượt nghe thứ 3 phải bị chặn 403 Forbidden');
+    console.log('  ✔ Hệ thống chặn đứng lượt nghe thứ 3 (403 Forbidden) chuẩn nghiệp vụ bảo mật.');
+
+    // Chống F5: Gọi getAttemptState kiểm tra dữ liệu lượt nghe vẫn còn nguyên
+    const stateAfterF5Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(stateAfterF5Res.status, 200);
+    const stateAfterF5Json: any = await stateAfterF5Res.json();
+    assert.strictEqual(stateAfterF5Json.data.currentSectionAudioPlayCounts?.section, 2);
+    console.log('  ✔ Trạng thái phòng thi bảo toàn số lượt nghe khi F5 tải lại trang.');
+
+    // Chặn phát âm thanh của phần đang LOCKED
+    const illegalAudioRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section2Id}/audio-play`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ target: 'section' }),
+    });
+    assert.strictEqual(illegalAudioRes.status, 403, 'Chặn phát audio của phần thi đang LOCKED (403)');
+    console.log('  ✔ Chặn phát âm thanh của phần thi chưa mở khóa thành công.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 3: LƯU NHÁP ĐÁP ÁN PHẦN NGHE
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 3] HỌC VIÊN LƯU NHÁP ĐÁP ÁN VÀ CẮM CỜ CÂU HỎI');
+
+    const saveAnsRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/answers`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({
+        question_id: question1Id,
+        user_answer: 'TRUE',
+        is_flagged: true,
+      }),
+    });
+
+    assert.strictEqual(saveAnsRes.status, 200);
+    const saveAnsJson: any = await saveAnsRes.json();
+    assert.strictEqual(saveAnsJson.success, true);
+    assert.strictEqual(saveAnsJson.data.userAnswer, 'TRUE');
+    assert.strictEqual(saveAnsJson.data.isFlagged, true);
+    console.log('  ✔ Lưu nháp đáp án và cắm cờ câu 1 thành công.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 4: NỘP PHẦN 1 -> KHÓA VĨNH VIỄN PHẦN 1, MỞ KHÓA PHẦN 2
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 4] HỌC VIÊN NỘP PHẦN NGHE: KHÓA PHẦN NGHE, MỞ KHÓA PHẦN ĐỌC');
+
+    const submitSec1Res = await fetch(
+      `${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/submit`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+        body: JSON.stringify({
+          answers: [
+            { question_id: question2Id, user_answer: 'B', is_flagged: false },
+          ],
+        }),
+      }
+    );
+
+    assert.strictEqual(submitSec1Res.status, 200);
+    const submitSec1Json: any = await submitSec1Res.json();
+    assert.strictEqual(submitSec1Json.data.isCompleted, false);
+    assert.strictEqual(submitSec1Json.data.nextSectionOrder, 2);
+    console.log('  ✔ Nộp phần Nghe thành công. Đã chấm điểm phần Nghe và tự động kích hoạt phần Đọc.');
+
+    // Kiểm tra trạng thái phòng thi lúc này: Phần 1 đã SUBMITTED, Phần 2 là IN_PROGRESS
+    const roomStateAfterSec1: any = await (
+      await fetch(`${baseUrl}/api/exams/attempts/${attemptId}`, {
+        headers: { Authorization: `Bearer ${studentToken}` },
+      })
+    ).json();
+
+    const sec1After = roomStateAfterSec1.data.sections.find((s: any) => s.order_index === 1);
+    const sec2After = roomStateAfterSec1.data.sections.find((s: any) => s.order_index === 2);
+
+    assert.strictEqual(sec1After.status, 'SUBMITTED', 'Phần 1 phải chuyển sang SUBMITTED');
+    assert.strictEqual(sec1After.questions.length, 0, 'Phần 1 đã nộp thì không trả câu hỏi nữa');
+    assert.strictEqual(sec2After.status, 'IN_PROGRESS', 'Phần 2 phải chuyển sang IN_PROGRESS');
+    assert.strictEqual(sec2After.questions.length, 2, 'Phần 2 đã mở khóa và trả về 2 câu hỏi');
+    console.log('  ✔ Phần 1 đã bị khóa vĩnh viễn (SUBMITTED), Phần 2 đã mở ra để học sinh làm bài.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 5: CHỐNG GIAN LẬN: KHÔNG THỂ LƯU ĐÁP ÁN CHO PHẦN ĐÃ NỘP
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 5] KIỂM TRA CHỐNG GIAN LẬN: CỐ TÌNH SỬA ĐÁP ÁN PHẦN ĐÃ NỘP BỊ CHẶN (403)');
+
+    const cheatRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/answers`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({
+        question_id: question1Id, // Thuộc phần 1 đã nộp
+        user_answer: 'FALSE',
+      }),
+    });
+
+    assert.strictEqual(cheatRes.status, 403, 'Sửa đáp án phần đã nộp bắt buộc phải trả về 403 Forbidden');
+    console.log('  ✔ Hệ thống chặn đứng nỗ lực sửa đáp án của phần đã nộp (403 Forbidden).');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 6: NỘP PHẦN ĐỌC (PHẦN CUỐI CÙNG) VÀ XEM KẾT QUẢ TOÀN BÀI
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 6] NỘP PHẦN ĐỌC: KẾT THÚC BÀI THI & TÍNH TỔNG ĐIỂM');
+
+    const question3Id = sec2After.questions[0].id;
+    const question4Id = sec2After.questions[1].id;
+
+    const submitSec2Res = await fetch(
+      `${baseUrl}/api/exams/attempts/${attemptId}/sections/${section2Id}/submit`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+        body: JSON.stringify({
+          answers: [
+            { question_id: question3Id, user_answer: 'FALSE' },
+            { question_id: question4Id, user_answer: 'C' },
+          ],
+        }),
+      }
+    );
+
+    assert.strictEqual(submitSec2Res.status, 200);
+    const submitSec2Json: any = await submitSec2Res.json();
+    assert.strictEqual(submitSec2Json.data.isCompleted, true, 'Nộp phần cuối cùng phải hoàn thành bài thi');
+    assert.strictEqual(submitSec2Json.data.totalScore, 200, 'Trả lời đúng cả 4 câu phải được 200/200 điểm');
+    assert.strictEqual(submitSec2Json.data.isPassed, true, 'Đạt 200/120 điểm phải là ĐẠT (isPassed = true)');
+    console.log(`  ✔ Toàn bộ bài thi đã hoàn thành với tổng điểm: ${submitSec2Json.data.totalScore} điểm (ĐẠT).`);
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 7: XEM KẾT QUẢ CHI TIẾT
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 7] HỌC VIÊN XEM KẾT QUẢ CHI TIẾT TỪNG PHẦN VÀ GIẢI THÍCH');
+
+    const resultRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/result`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+
+    assert.strictEqual(resultRes.status, 200);
+    const resultJson: any = await resultRes.json();
+    const resultData = resultJson.data;
+
+    assert.strictEqual(resultData.isPassed, true);
+    assert.strictEqual(resultData.totalScore, 200);
+    assert.strictEqual(resultData.totalCorrect, 4);
+    assert.strictEqual(resultData.totalWrong, 0);
+    assert.strictEqual(resultData.sections.length, 2);
+    assert.strictEqual(resultData.sections[0].score, 100);
+    assert.strictEqual(resultData.sections[1].score, 100);
+
+    // Ở màn hình kết quả, đáp án đúng và giải thích đã được mở cho học sinh xem
+    assert.strictEqual(resultData.sections[0].questions[0].correct_answer, 'TRUE');
+    assert.ok(resultData.sections[0].questions[0].explanation);
+    console.log('  ✔ Màn hình kết quả hiển thị đầy đủ điểm từng phần và giải thích đáp án chi tiết.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 8: TẠO BẢN NHÁP (2 PHẦN, CÓ CÂU MẪU + CÂU THẬT) -> GẮN AUDIO_URL & XUẤT BẢN (CHỐNG P2002)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 8] TẠO BẢN NHÁP (CÂU MẪU + CÂU THẬT) -> CẬP NHẬT AUDIO_URL & XUẤT BẢN');
+
+    const draftPayload = {
+      code: `DRAFT_EX_${timestamp}`,
+      title: 'Đề nháp có câu mẫu & cập nhật audio',
+      hsk_level: 1,
+      pass_score: 120,
+      status: 'DRAFT',
+      sections: [
+        {
+          section_type: 'LISTENING',
+          title: 'Phần 1: Nghe hiểu',
+          order_index: 1,
+          duration_minutes: 15,
+          questions: [
+            {
+              question_number: 0,
+              is_example: true,
+              sub_part_label: 'Phần 1 · câu 1',
+              question_type: 'TRUE_FALSE',
+              prompt_text: 'Câu mẫu nghe: 你好！',
+              correct_answer: 'TRUE',
+              points: 0,
+              explanation: 'Ví dụ minh họa cách chọn đáp án Đúng.',
+            },
+            {
+              question_number: 1,
+              is_example: false,
+              sub_part_label: 'Phần 1 · câu 1',
+              question_type: 'TRUE_FALSE',
+              prompt_text: 'Câu thật 1: 谢谢！',
+              correct_answer: 'FALSE',
+              points: 50,
+            },
+          ],
+        },
+        {
+          section_type: 'READING',
+          title: 'Phần 2: Đọc hiểu',
+          order_index: 1, // Cố tình gửi trùng order_index từ client để kiểm tra server tự chuẩn hóa
+          duration_minutes: 15,
+          questions: [
+            {
+              question_number: 0,
+              is_example: true,
+              sub_part_label: 'Phần 2 · câu 2',
+              question_type: 'MCQ',
+              prompt_text: 'Câu mẫu đọc: 他是____。',
+              options: [
+                { key: 'A', text: '老师' },
+                { key: 'B', text: '苹果' },
+              ],
+              correct_answer: 'A',
+              points: 10, // Cố tình gửi > 0, server phải ép về 0
+            },
+            {
+              question_number: 2,
+              is_example: false,
+              sub_part_label: 'Phần 2 · câu 2',
+              question_type: 'MCQ',
+              prompt_text: 'Câu thật 2: 我吃____。',
+              options: [
+                { key: 'A', text: '桌子' },
+                { key: 'B', text: '米饭' },
+              ],
+              correct_answer: 'B',
+              points: 50,
+            },
+          ],
+        },
+      ],
+    };
+
+    const createDraftRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(draftPayload),
+    });
+    assert.strictEqual(createDraftRes.status, 201, 'Tạo bản nháp 2 phần có câu mẫu phải trả về 201');
+    const createDraftJson: any = await createDraftRes.json();
+    draftExamId = createDraftJson.data.id;
+    assert.strictEqual(createDraftJson.data.status, 'DRAFT');
+    assert.strictEqual(createDraftJson.data.sections[0].order_index, 1);
+    assert.strictEqual(createDraftJson.data.sections[1].order_index, 2);
+    assert.strictEqual(createDraftJson.data.sections[1].questions[0].points, 0, 'Câu mẫu phải bị ép points = 0');
+
+    // Cập nhật gắn audio_url và chuyển sang PUBLISHED (không gặp lỗi P2002)
+    const updatePublishPayload = {
+      ...draftPayload,
+      status: 'PUBLISHED',
+      sections: [
+        {
+          ...draftPayload.sections[0],
+          audio_url: '/uploads/exams/sample-listening-test.mp3',
+        },
+        draftPayload.sections[1],
+      ],
+    };
+
+    const updatePublishRes = await fetch(`${baseUrl}/api/exams/${draftExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(updatePublishPayload),
+    });
+    assert.strictEqual(updatePublishRes.status, 200, 'Cập nhật audio_url và Xuất bản không được lỗi P2002');
+    const updatePublishJson: any = await updatePublishRes.json();
+    assert.strictEqual(updatePublishJson.data.status, 'PUBLISHED');
+    assert.strictEqual(
+      updatePublishJson.data.sections[0].audio_url,
+      '/uploads/exams/sample-listening-test.mp3'
+    );
+    assert.strictEqual(updatePublishJson.data.sections[0].order_index, 1);
+    assert.strictEqual(updatePublishJson.data.sections[1].order_index, 2);
+    console.log('  ✔ Tạo bản nháp (2 phần, câu mẫu + câu thật) -> cập nhật audio_url & Xuất bản thành công (không P2002).');
+
+    console.log('\n======================================================');
+    console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
+    console.log('======================================================\n');
+  } finally {
+    if (createdExamId !== null) {
+      await prisma.exam.deleteMany({ where: { id: createdExamId } });
+    }
+    if (draftExamId !== null) {
+      await prisma.exam.deleteMany({ where: { id: draftExamId } });
+    }
+    if (createdUserIds.length > 0) {
+      await prisma.users.deleteMany({ where: { user_id: { in: createdUserIds } } });
+    }
+    if (server) {
+      await new Promise<void>((resolve) => server!.close(() => resolve()));
+    }
+  }
+}
+
+runExamTests().catch((err) => {
+  console.error('❌ Kiểm thử thất bại:', err);
+  process.exit(1);
+});

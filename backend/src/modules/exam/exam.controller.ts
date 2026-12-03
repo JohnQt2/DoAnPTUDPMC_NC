@@ -1,376 +1,382 @@
 import { Request, Response, NextFunction } from 'express';
 import { examService } from './exam.service';
 import { AppError } from '../../shared/errors/app-error';
+import { mediaStorageService } from '../../shared/storage/media-storage.service';
 
 export class ExamController {
   /**
-   * GET /api/v1/exams
-   * Lấy danh sách đề thi (Học viên & Giáo viên)
+   * GET /api/exams - Danh sách đề thi cho học viên
    */
-  listExams = async (req: Request, res: Response, next: NextFunction) => {
+  async listExams(req: Request, res: Response, next: NextFunction) {
     try {
-      const level = (req.query.level || req.query.hsk_level) as string | undefined;
-      const status = req.query.status as string | undefined;
-      const userId = req.user?.userId;
-      const isAdmin =
-        req.user?.role === 'ADMIN' ||
-        req.user?.role === 'CONTENT_EDITOR' ||
-        (req.user?.role as string) === 'TEACHER';
-
+      const hskLevel = req.query.hsk_level ? String(req.query.hsk_level) : undefined;
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
       const data = await examService.listExams({
-        hsk_level: level,
-        status,
+        hsk_level: hskLevel,
         userId,
-        isAdmin,
+        isAdmin: false,
       });
-
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * GET /api/v1/exams/admin/all
-   * Lấy toàn bộ đề thi bao gồm cả DRAFT (Giáo viên / Admin)
-   */
-  listAdminExams = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const level = (req.query.level || req.query.hsk_level) as string | undefined;
-      const data = await examService.listExams({
-        hsk_level: level,
-        isAdmin: true,
-      });
-
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * GET /api/v1/exams/:id
-   * Xem chi tiết đề thi và phiếu câu hỏi
-   */
-  getExamById = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const id = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(id)) {
-        throw AppError.badRequest('ID đề thi không hợp lệ.');
-      }
-
-      const userId = req.user?.userId;
-      const isAdmin =
-        req.user?.role === 'ADMIN' ||
-        req.user?.role === 'CONTENT_EDITOR' ||
-        (req.user?.role as string) === 'TEACHER';
-
-      const data = await examService.getExamById(id, userId, isAdmin);
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * GET /api/exams/:examId/take
-   * Lấy đề thi cho học viên làm bài (Tuyệt đối che giấu đáp án đúng và file PDF đáp án)
-   */
-  getExamForTaking = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const examId = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(examId)) {
-        throw AppError.badRequest('ID đề thi không hợp lệ.');
-      }
-
-      const userId = req.user?.userId;
-      const data = await examService.getExamForTaking(examId, userId);
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * POST /api/v1/exams
-   * Tạo đề thi mới (Giáo viên / Admin)
-   */
-  createExam = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const userId = req.user?.userId;
-      if (!userId) {
-        throw AppError.unauthorized('Vui lòng đăng nhập.');
-      }
-
-      const {
-        code,
-        title,
-        description,
-        hsk_level,
-        exam_pdf_url,
-        audio_url,
-        answer_pdf_url,
-        duration_minutes,
-        total_score,
-        pass_score,
-        status,
-        sections,
-      } = req.body;
-
-      if (!code || !title || !hsk_level || !exam_pdf_url) {
-        throw AppError.badRequest('Thiếu thông tin bắt buộc: code, title, hsk_level, exam_pdf_url.');
-      }
-
-      const data = await examService.createExam(
-        {
-          code,
-          title,
-          description,
-          hsk_level,
-          exam_pdf_url,
-          audio_url,
-          answer_pdf_url,
-          duration_minutes: duration_minutes ? Number(duration_minutes) : undefined,
-          total_score: total_score ? Number(total_score) : undefined,
-          pass_score: pass_score ? Number(pass_score) : undefined,
-          status,
-          sections,
-        },
-        userId
-      );
-
-      res.status(201).json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * PUT /api/v1/exams/:id hoặc /api/exams/:examId
-   * Cập nhật thông tin đề thi (Giáo viên / Admin)
-   */
-  updateExam = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const id = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(id)) {
-        throw AppError.badRequest('ID đề thi không hợp lệ.');
-      }
-
-      const userId = req.user?.userId;
-      if (!userId) {
-        throw AppError.unauthorized('Vui lòng đăng nhập.');
-      }
-
-      const data = await examService.updateExam(id, req.body, userId);
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * PATCH /api/exams/:examId/publish
-   * Chuyển trạng thái DRAFT <-> PUBLISHED (Giáo viên / Admin)
-   */
-  publishExam = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const examId = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(examId)) {
-        throw AppError.badRequest('ID đề thi không hợp lệ.');
-      }
-
-      const status = req.body?.status;
-      const result = await examService.publishExam(examId, status);
-      res.json(result);
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * POST /api/v1/exams/:id/sections
-   * Lưu nhanh cấu trúc Phần thi & Câu hỏi kèm thang điểm (Giáo viên / Admin)
-   */
-  saveSections = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const id = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(id)) {
-        throw AppError.badRequest('ID đề thi không hợp lệ.');
-      }
-
-      const userId = req.user?.userId;
-      if (!userId) {
-        throw AppError.unauthorized('Vui lòng đăng nhập.');
-      }
-
-      const { sections } = req.body;
-      if (!Array.isArray(sections)) {
-        throw AppError.badRequest('sections phải là một mảng.');
-      }
-
-      const data = await examService.saveExamStructure(id, sections, userId);
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * DELETE /api/v1/exams/:id hoặc /api/exams/:examId
-   * Xóa đề thi (Giáo viên / Admin)
-   */
-  deleteExam = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const id = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(id)) {
-        throw AppError.badRequest('ID đề thi không hợp lệ.');
-      }
-
-      const result = await examService.deleteExam(id);
-      res.json(result);
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * POST /api/v1/exams/upload
-   * Upload file đề PDF, audio MP3, hoặc đáp án PDF (Giáo viên / Admin)
-   */
-  uploadFiles = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const files = req.files as { [fieldname: string]: Express.Multer.File[] } | Express.Multer.File[] | undefined;
-
-      const result: Record<string, string> = {};
-
-      if (Array.isArray(files)) {
-        for (const file of files) {
-          result[file.fieldname] = `/uploads/exams/${file.filename}`;
-        }
-      } else if (files && typeof files === 'object') {
-        for (const [key, fileArray] of Object.entries(files)) {
-          if (fileArray && fileArray.length > 0) {
-            result[key] = `/uploads/exams/${fileArray[0].filename}`;
-          }
-        }
-      }
-
-      // Single file fallback
-      if (req.file) {
-        result['file'] = `/uploads/exams/${req.file.filename}`;
-      }
 
       res.json({
         success: true,
-        message: 'Upload file thành công',
-        urls: result,
+        data,
       });
     } catch (err) {
       next(err);
     }
-  };
+  }
 
   /**
-   * POST /api/v1/exams/:id/submit hoặc /api/exams/:examId/submit
-   * Nộp bài thi thử & nhận kết quả chấm tự động
+   * GET /api/exams/manage hoặc /api/exams/admin/all - Danh sách đề thi cho Quản trị viên / Biên tập viên
    */
-  submitExam = async (req: Request, res: Response, next: NextFunction) => {
+  async listAdminExams(req: Request, res: Response, next: NextFunction) {
+    try {
+      const hskLevel = req.query.hsk_level ? String(req.query.hsk_level) : undefined;
+      const status = req.query.status ? String(req.query.status) : undefined;
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      const data = await examService.listExams({
+        hsk_level: hskLevel,
+        status,
+        userId,
+        isAdmin: true,
+      });
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/:id - Xem chi tiết đề thi (Quản trị viên / Biên tập viên hoặc đề đã xuất bản)
+   */
+  async getExamById(req: Request, res: Response, next: NextFunction) {
     try {
       const examId = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(examId)) {
+      if (!examId || isNaN(examId)) {
         throw AppError.badRequest('ID đề thi không hợp lệ.');
       }
 
-      const userId = req.user?.userId;
-      if (!userId) {
-        throw AppError.unauthorized('Vui lòng đăng nhập để nộp bài.');
-      }
+      const role = (req as any).user?.role;
+      const isAdmin = role === 'ADMIN' || role === 'CONTENT_EDITOR';
 
-      const answers = req.body?.answers !== undefined ? req.body.answers : req.body;
-      if (!Array.isArray(answers)) {
-        throw AppError.badRequest('answers phải là một danh sách câu trả lời.');
-      }
+      const data = await examService.getExamById(examId, { isAdmin });
 
-      const result = await examService.submitExam(examId, userId, { answers });
-      res.json({ success: true, data: result });
+      res.json({
+        success: true,
+        data,
+      });
     } catch (err) {
       next(err);
     }
-  };
+  }
 
   /**
-   * PATCH /api/exams/attempts/:attemptId/grade
-   * Cho phép giáo viên chấm hoặc điều chỉnh điểm các câu hỏi (WRITING_ESSAY, v.v.)
+   * POST /api/exams - Tạo mới đề thi (Quản trị viên / Biên tập viên)
    */
-  gradeAttempt = async (req: Request, res: Response, next: NextFunction) => {
+  async createExam(req: Request, res: Response, next: NextFunction) {
     try {
-      const attemptId = parseInt(req.params.attemptId || req.params.id, 10);
-      if (isNaN(attemptId)) {
-        throw AppError.badRequest('ID bài làm không hợp lệ.');
-      }
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.saveExam(req.body, userId);
 
-      const grades = Array.isArray(req.body) ? req.body : req.body?.grades;
-      if (!Array.isArray(grades)) {
-        throw AppError.badRequest('grades phải là một mảng danh sách điểm câu hỏi.');
-      }
-
-      const result = await examService.gradeAttempt(attemptId, grades);
-      res.json({ success: true, data: result });
+      res.status(201).json({
+        success: true,
+        message: 'Tạo đề thi mới thành công.',
+        data,
+      });
     } catch (err) {
       next(err);
     }
-  };
+  }
 
   /**
-   * GET /api/v1/exams/attempts/:attemptId
-   * Xem kết quả bài làm chi tiết
+   * PUT /api/exams/:id - Cập nhật đề thi (Quản trị viên / Biên tập viên)
    */
-  getAttemptDetails = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const attemptId = parseInt(req.params.attemptId || req.params.id, 10);
-      if (isNaN(attemptId)) {
-        throw AppError.badRequest('ID bài làm không hợp lệ.');
-      }
-
-      const userId = req.user?.userId;
-      if (!userId) {
-        throw AppError.unauthorized('Vui lòng đăng nhập.');
-      }
-
-      const isAdmin =
-        req.user?.role === 'ADMIN' ||
-        req.user?.role === 'CONTENT_EDITOR' ||
-        (req.user?.role as string) === 'TEACHER';
-
-      const data = await examService.getAttemptDetails(attemptId, userId, isAdmin);
-      res.json({ success: true, data });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  /**
-   * GET /api/v1/exams/:id/my-attempts
-   * Xem lịch sử các lần làm đề của bản thân
-   */
-  getUserAttempts = async (req: Request, res: Response, next: NextFunction) => {
+  async updateExam(req: Request, res: Response, next: NextFunction) {
     try {
       const examId = parseInt(req.params.examId || req.params.id, 10);
-      if (isNaN(examId)) {
+      if (!examId || isNaN(examId)) {
         throw AppError.badRequest('ID đề thi không hợp lệ.');
       }
 
-      const userId = req.user?.userId;
-      if (!userId) {
-        throw AppError.unauthorized('Vui lòng đăng nhập.');
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.saveExam(req.body, userId, examId);
+
+      res.json({
+        success: true,
+        message: 'Cập nhật đề thi thành công.',
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * PATCH /api/exams/:id/publish (hoặc /:id/status) - Đổi nhanh trạng thái DRAFT <-> PUBLISHED
+   */
+  async publishExam(req: Request, res: Response, next: NextFunction) {
+    try {
+      const examId = parseInt(req.params.examId || req.params.id, 10);
+      if (!examId || isNaN(examId)) {
+        throw AppError.badRequest('ID đề thi không hợp lệ.');
       }
+
+      const rawStatus = req.body?.status;
+      let status: 'DRAFT' | 'PUBLISHED' | undefined;
+      if (rawStatus !== undefined) {
+        const upper = String(rawStatus).trim().toUpperCase();
+        if (upper !== 'DRAFT' && upper !== 'PUBLISHED') {
+          throw AppError.badRequest('Trạng thái đề thi chỉ chấp nhận DRAFT hoặc PUBLISHED.');
+        }
+        status = upper as 'DRAFT' | 'PUBLISHED';
+      }
+
+      const data = await examService.publishExam(examId, status);
+
+      res.json({
+        success: true,
+        message:
+          data.status === 'PUBLISHED'
+            ? 'Đã xuất bản đề thi thành công!'
+            : 'Đã chuyển đề thi về trạng thái Bản nháp.',
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * DELETE /api/exams/:id - Xóa đề thi
+   */
+  async deleteExam(req: Request, res: Response, next: NextFunction) {
+    try {
+      const examId = parseInt(req.params.examId || req.params.id, 10);
+      await examService.deleteExam(examId);
+
+      res.json({
+        success: true,
+        message: 'Đã xóa đề thi thành công.',
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * POST /api/exams/upload-media - Upload file audio hoặc hình ảnh
+   */
+  async uploadMedia(req: Request, res: Response, next: NextFunction) {
+    try {
+      const file = req.file;
+      if (!file) {
+        throw AppError.badRequest('Vui lòng chọn file âm thanh (.mp3, .wav, .m4a) hoặc hình ảnh (.jpg, .png, .webp).');
+      }
+
+      const { url: publicUrl, storage } = await mediaStorageService.uploadExamMedia(file);
+      const isAudio =
+        ['.mp3', '.m4a', '.wav', '.ogg', '.aac'].some((ext) => file.originalname.toLowerCase().endsWith(ext)) ||
+        file.mimetype.startsWith('audio/');
+      const mediaType: 'audio' | 'image' = isAudio ? 'audio' : 'image';
+
+      res.json({
+        success: true,
+        url: publicUrl,
+        file_url: publicUrl,
+        storage,
+        file_name: file.filename,
+        filename: file.filename,
+        original_name: file.originalname,
+        originalName: file.originalname,
+        originalname: file.originalname,
+        mimeType: file.mimetype,
+        mimetype: file.mimetype,
+        size: file.size,
+        mediaType,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * DELETE /api/exams/upload-media - Xóa file media đã upload (an toàn chống Path Traversal & kiểm tra tham chiếu DB)
+   */
+  async deleteMedia(req: Request, res: Response, next: NextFunction) {
+    try {
+      const fileUrl =
+        req.body?.url ||
+        req.body?.fileUrl ||
+        req.body?.filename ||
+        req.query?.url ||
+        req.query?.fileUrl ||
+        req.query?.filename;
+      const result = await examService.deleteMedia(String(fileUrl || ''));
+
+      res.json({
+        success: true,
+        message: result.message,
+        deletedFromDisk: result.deletedFromDisk,
+        data: result,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // HỌC VIÊN: PHÒNG THI TUẦN TỰ
+  // ════════════════════════════════════════════════════════════════════════════
+
+  /**
+   * POST /api/exams/:examId/start - Bắt đầu làm bài thi (hoặc tiếp tục)
+   */
+  async startExam(req: Request, res: Response, next: NextFunction) {
+    try {
+      const examId = parseInt(req.params.examId || req.params.id, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      if (!userId) {
+        throw AppError.unauthorized('Vui lòng đăng nhập để bắt đầu thi.');
+      }
+
+      const data = await examService.startExam(userId, examId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/attempts/:attemptId - Lấy trạng thái phòng thi an toàn
+   */
+  async getAttemptState(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      const data = await examService.getAttemptState(attemptId, userId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * PATCH /api/exams/attempts/:attemptId/answers - Lưu nháp đáp án / cắm cờ
+   */
+  async saveAnswer(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      const data = await examService.saveAnswer(attemptId, userId, req.body);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play - Ghi nhận lượt nghe audio (tối đa 2 lượt)
+   */
+  async recordAudioPlay(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const sectionId = parseInt(req.params.sectionId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const target = req.body?.target;
+
+      const data = await examService.recordAudioPlay(attemptId, sectionId, userId, target);
+
+      res.json({
+        success: true,
+        message: `Đã ghi nhận lượt nghe ${data.playCount}/${data.maxPlays} cho "${data.target}".`,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * POST /api/exams/attempts/:attemptId/sections/:sectionId/submit - Nộp 1 phần thi
+   */
+  async submitSection(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const sectionId = parseInt(req.params.sectionId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const answersPayload = req.body?.answers;
+
+      const data = await examService.submitSection(attemptId, sectionId, userId, answersPayload);
+
+      res.json({
+        success: true,
+        message: data.isCompleted
+          ? 'Đã nộp toàn bộ bài thi thành công!'
+          : `Đã nộp ${data.submittedSectionTitle}. Chuyển sang phần ${data.nextSectionTitle}.`,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/attempts/:attemptId/result - Xem kết quả chi tiết bài thi
+   */
+  async getAttemptResult(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      const data = await examService.getAttemptResult(attemptId, userId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/:examId/my-attempts - Lịch sử làm bài thi
+   */
+  async getUserAttempts(req: Request, res: Response, next: NextFunction) {
+    try {
+      const examId = parseInt(req.params.examId || req.params.id, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
 
       const data = await examService.getUserAttempts(examId, userId);
-      res.json({ success: true, data });
+
+      res.json({
+        success: true,
+        data,
+      });
     } catch (err) {
       next(err);
     }
-  };
+  }
 }
 
 export const examController = new ExamController();

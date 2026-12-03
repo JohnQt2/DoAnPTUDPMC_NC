@@ -187,7 +187,9 @@ export class ExamController {
         success: true,
         url: publicUrl,
         file_url: publicUrl,
+        file_name: file.filename,
         filename: file.filename,
+        original_name: file.originalname,
         originalName: file.originalname,
         originalname: file.originalname,
         mimeType: file.mimetype,
@@ -201,16 +203,23 @@ export class ExamController {
   }
 
   /**
-   * DELETE /api/exams/upload-media - Xóa file media đã upload
+   * DELETE /api/exams/upload-media - Xóa file media đã upload (an toàn chống Path Traversal & kiểm tra tham chiếu DB)
    */
   async deleteMedia(req: Request, res: Response, next: NextFunction) {
     try {
-      const fileUrl = req.body?.fileUrl || req.body?.url || req.body?.filename || req.query?.fileUrl;
+      const fileUrl =
+        req.body?.url ||
+        req.body?.fileUrl ||
+        req.body?.filename ||
+        req.query?.url ||
+        req.query?.fileUrl ||
+        req.query?.filename;
       const result = await examService.deleteMedia(String(fileUrl || ''));
 
       res.json({
         success: true,
         message: result.message,
+        deletedFromDisk: result.deletedFromDisk,
         data: result,
       });
     } catch (err) {

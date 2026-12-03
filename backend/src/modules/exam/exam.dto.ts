@@ -141,7 +141,6 @@ export function validateSaveExamDto(input: any): SaveExamDto {
   ];
   const optionKeys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
-  const seenOrderIndices = new Set<number>();
   const validatedSections: ExamSectionDto[] = [];
 
   for (let sIdx = 0; sIdx < input.sections.length; sIdx++) {
@@ -157,16 +156,8 @@ export function validateSaveExamDto(input: any): SaveExamDto {
       );
     }
 
-    const orderIndex = Number(sec.order_index ?? sIdx + 1);
-    if (!Number.isInteger(orderIndex) || orderIndex < 1) {
-      throw AppError.badRequest(`Thứ tự phần thi (order_index) phải là số nguyên dương >= 1.`);
-    }
-    if (seenOrderIndices.has(orderIndex)) {
-      throw AppError.badRequest(
-        `Thứ tự phần thi order_index=${orderIndex} bị trùng lặp. Mỗi phần thi trong cùng đề phải có thứ tự riêng biệt.`
-      );
-    }
-    seenOrderIndices.add(orderIndex);
+    // Luôn chuẩn hóa order_index tuần tự 1..N trên server để tránh trùng lặp (exam_id, order_index)
+    const orderIndex = sIdx + 1;
 
     const durationMinutes = Number(sec.duration_minutes ?? 15);
     if (!Number.isInteger(durationMinutes) || durationMinutes < 1) {

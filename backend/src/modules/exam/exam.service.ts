@@ -86,10 +86,7 @@ export class ExamService {
           orderBy: { order_index: 'asc' },
           include: {
             questions: {
-              select: { points: true },
-            },
-            _count: {
-              select: { questions: true },
+              select: { points: true, is_example: true },
             },
           },
         },
@@ -121,9 +118,13 @@ export class ExamService {
 
     return exams.map((ex) => {
       const totalMinutes = ex.sections.reduce((sum, sec) => sum + (sec.duration_minutes || 0), 0);
-      const totalQuestions = ex.sections.reduce((sum, sec) => sum + (sec._count?.questions || 0), 0);
+      const totalQuestions = ex.sections.reduce(
+        (sum, sec) => sum + sec.questions.filter((q) => !q.is_example).length,
+        0
+      );
       const totalScore = ex.sections.reduce(
-        (sum, sec) => sum + sec.questions.reduce((qSum, q) => qSum + (q.points || 0), 0),
+        (sum, sec) =>
+          sum + sec.questions.reduce((qSum, q) => qSum + (q.is_example ? 0 : q.points || 0), 0),
         0
       );
       const sectionTypes = ex.sections.map((s) => s.section_type);
@@ -159,7 +160,8 @@ export class ExamService {
           title: s.title,
           order_index: s.order_index,
           duration_minutes: s.duration_minutes,
-          question_count: s._count?.questions || 0,
+          question_count: s.questions.filter((q) => !q.is_example).length,
+          example_count: s.questions.filter((q) => q.is_example).length,
           audio_url: s.audio_url,
         })),
       };
@@ -177,7 +179,11 @@ export class ExamService {
           orderBy: { order_index: 'asc' },
           include: {
             questions: {
-              orderBy: { question_number: 'asc' },
+              orderBy: [
+                { order_index: 'asc' },
+                { question_number: 'asc' },
+                { id: 'asc' },
+              ],
             },
           },
         },
@@ -194,7 +200,9 @@ export class ExamService {
 
     const totalMinutes = exam.sections.reduce((sum, sec) => sum + (sec.duration_minutes || 0), 0);
     const totalPoints = exam.sections.reduce(
-      (secSum, sec) => secSum + sec.questions.reduce((qSum, q) => qSum + q.points, 0),
+      (secSum, sec) =>
+        secSum +
+        sec.questions.reduce((qSum, q) => qSum + (q.is_example ? 0 : q.points), 0),
       0
     );
 
@@ -223,6 +231,8 @@ export class ExamService {
           id: q.id,
           section_id: q.section_id,
           question_number: q.question_number,
+          order_index: q.order_index,
+          is_example: Boolean(q.is_example),
           sub_part_label: q.sub_part_label,
           question_type: q.question_type,
           prompt_text: q.prompt_text,
@@ -231,7 +241,7 @@ export class ExamService {
           options: q.options ? (typeof q.options === 'string' ? JSON.parse(q.options) : q.options) : null,
           correct_answer: q.correct_answer,
           explanation: q.explanation,
-          points: q.points,
+          points: q.is_example ? 0 : q.points,
         })),
       })),
     };
@@ -304,7 +314,9 @@ export class ExamService {
         });
 
         if (Array.isArray(sec.questions) && sec.questions.length > 0) {
-          for (const q of sec.questions) {
+          for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
+            const q = sec.questions[qIdx];
+            const isExample = Boolean(q.is_example);
             const optionsStr = q.options
               ? (typeof q.options === 'string' ? q.options : JSON.stringify(q.options))
               : null;
@@ -313,6 +325,8 @@ export class ExamService {
               data: {
                 section_id: createdSec.id,
                 question_number: q.question_number,
+                order_index: q.order_index ?? qIdx + 1,
+                is_example: isExample,
                 sub_part_label: q.sub_part_label,
                 question_type: q.question_type,
                 prompt_text: q.prompt_text,
@@ -321,7 +335,7 @@ export class ExamService {
                 options: optionsStr,
                 correct_answer: q.correct_answer,
                 explanation: q.explanation || null,
-                points: q.points ?? 5,
+                points: isExample ? 0 : (q.points ?? 5),
               },
             });
           }
@@ -352,10 +366,13 @@ export class ExamService {
     const newStatus = status || (exam.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED');
 
     if (newStatus === 'PUBLISHED') {
-      const totalQuestions = exam.sections.reduce((acc, s) => acc + s.questions.length, 0);
+      const totalQuestions = exam.sections.reduce(
+        (acc, s) => acc + s.questions.filter((q) => !q.is_example).length,
+        0
+      );
       if (exam.sections.length === 0 || totalQuestions < 1) {
         throw AppError.badRequest(
-          'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi trước khi xuất bản.'
+          'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi thật trước khi xuất bản.'
         );
       }
     }
@@ -511,11 +528,17 @@ export class ExamService {
               orderBy: { order_index: 'asc' },
               include: {
                 questions: {
-                  orderBy: { question_number: 'asc' },
+                  orderBy: [
+                    { order_index: 'asc' },
+                    { question_number: 'asc' },
+                    { id: 'asc' },
+                  ],
                   select: {
                     id: true,
                     section_id: true,
                     question_number: true,
+                    order_index: true,
+                    is_example: true,
                     sub_part_label: true,
                     question_type: true,
                     prompt_text: true,
@@ -523,7 +546,9 @@ export class ExamService {
                     audio_url: true,
                     options: true,
                     points: true,
-                    // correct_answer & explanation TUYỆT ĐỐI KHÔNG LẤY Ở ĐÂY
+                    // Chỉ lộ correct_answer & explanation khi câu có is_example === true
+                    correct_answer: true,
+                    explanation: true,
                   },
                 },
               },
@@ -602,12 +627,20 @@ export class ExamService {
     const totalExamRemainingSeconds = sectionRemainingSeconds + unstartedSectionsSeconds;
 
     // Xây dựng danh sách sections an toàn
+    const exampleQuestionIdSet = new Set<number>();
+    for (const sec of attempt.exam.sections) {
+      for (const q of sec.questions) {
+        if (q.is_example) exampleQuestionIdSet.add(q.id);
+      }
+    }
+
     const safeSections = attempt.exam.sections.map((sec) => {
       const attSec = attemptSectionMap.get(sec.id);
       const isCurrent = sec.id === activeExamSection.id && attSec?.status === 'IN_PROGRESS';
-      const questionCount = sec.questions.length;
-      const minQ = questionCount > 0 ? sec.questions[0].question_number : 1;
-      const maxQ = questionCount > 0 ? sec.questions[questionCount - 1].question_number : questionCount;
+      const realQuestions = sec.questions.filter((q) => !q.is_example);
+      const questionCount = realQuestions.length;
+      const minQ = questionCount > 0 ? realQuestions[0].question_number : 1;
+      const maxQ = questionCount > 0 ? realQuestions[questionCount - 1].question_number : questionCount;
 
       let parsedAudioPlayCounts: Record<string, number> = {};
       try {
@@ -640,9 +673,10 @@ export class ExamService {
         questionsCount: questionCount,
         question_range: `${minQ}–${maxQ}`,
         questionRange: `${minQ}–${maxQ}`,
-        // BẢO MẬT: Chỉ trả câu hỏi nếu phần này đang IN_PROGRESS
+        // BẢO MẬT: Chỉ trả câu hỏi nếu phần này đang IN_PROGRESS; chỉ mở correct_answer/explanation với câu mẫu
         questions: isCurrent
           ? sec.questions.map((q) => {
+              const isExample = Boolean(q.is_example);
               const saved = savedAnswersMap.get(q.id);
               let parsedOptions = null;
               try {
@@ -657,6 +691,10 @@ export class ExamService {
                 sectionId: q.section_id,
                 question_number: q.question_number,
                 questionNumber: q.question_number,
+                order_index: q.order_index,
+                orderIndex: q.order_index,
+                is_example: isExample,
+                isExample: isExample,
                 sub_part_label: q.sub_part_label,
                 subPartLabel: q.sub_part_label,
                 question_type: q.question_type,
@@ -668,18 +706,28 @@ export class ExamService {
                 audio_url: sec.section_type === 'LISTENING' ? q.audio_url : null,
                 audioUrl: sec.section_type === 'LISTENING' ? q.audio_url : null,
                 options: parsedOptions,
-                points: q.points,
-                user_answer: saved?.user_answer ?? null,
-                userAnswer: saved?.user_answer ?? null,
-                is_flagged: saved?.is_flagged ?? false,
-                isFlagged: saved?.is_flagged ?? false,
+                points: isExample ? 0 : q.points,
+                ...(isExample
+                  ? {
+                      correct_answer: q.correct_answer,
+                      correctAnswer: q.correct_answer,
+                      explanation: q.explanation,
+                    }
+                  : {}),
+                user_answer: isExample ? q.correct_answer : (saved?.user_answer ?? null),
+                userAnswer: isExample ? q.correct_answer : (saved?.user_answer ?? null),
+                is_flagged: isExample ? false : (saved?.is_flagged ?? false),
+                isFlagged: isExample ? false : (saved?.is_flagged ?? false),
               };
             })
           : [],
       };
     });
 
-    const totalQuestions = attempt.exam.sections.reduce((acc, s) => acc + s.questions.length, 0);
+    const totalQuestions = attempt.exam.sections.reduce(
+      (acc, s) => acc + s.questions.filter((q) => !q.is_example).length,
+      0
+    );
 
     let activeAudioPlayCounts: Record<string, number> = {};
     try {
@@ -712,7 +760,12 @@ export class ExamService {
       activeSectionStartedAt: sectionStartedAtIso,
       activeSectionExpiresAt: sectionExpiresAtIso,
       totalQuestions,
-      answeredCount: attempt.answers.filter((a) => a.user_answer !== null && a.user_answer !== '').length,
+      answeredCount: attempt.answers.filter(
+        (a) =>
+          !exampleQuestionIdSet.has(a.question_id) &&
+          a.user_answer !== null &&
+          a.user_answer !== ''
+      ).length,
       sections: safeSections,
     };
   }
@@ -741,6 +794,9 @@ export class ExamService {
     });
 
     if (!question) throw AppError.notFound('Không tìm thấy câu hỏi này.');
+    if (question.is_example) {
+      throw AppError.badRequest('Câu mẫu không cho phép sửa hoặc lưu đáp án.');
+    }
 
     const attemptSec = attempt.sections.find((s) => s.section_id === question.section_id);
     if (!attemptSec || attemptSec.status !== 'IN_PROGRESS') {
@@ -884,11 +940,14 @@ export class ExamService {
     const currentExamSec = attempt.exam.sections.find((s) => s.id === sectionId);
     if (!currentExamSec) throw AppError.notFound('Phần thi không hợp lệ.');
 
+    const gradableQuestions = currentExamSec.questions.filter((q) => !q.is_example);
+    const gradableQuestionIds = new Set(gradableQuestions.map((q) => q.id));
+
     return await prisma.$transaction(async (tx) => {
-      // 1. Lưu các đáp án gửi kèm nếu có
+      // 1. Lưu các đáp án gửi kèm nếu có (bỏ qua mọi câu mẫu)
       if (Array.isArray(payloadAnswers)) {
         for (const ans of payloadAnswers) {
-          if (ans.question_id) {
+          if (ans.question_id && gradableQuestionIds.has(ans.question_id)) {
             await tx.examAttemptAnswer.upsert({
               where: {
                 attempt_id_question_id: {
@@ -911,7 +970,7 @@ export class ExamService {
         }
       }
 
-      // 2. Chấm điểm các câu hỏi trong phần này
+      // 2. Chấm điểm các câu hỏi thật trong phần này (lọc bỏ câu mẫu is_example === true)
       const allAnswers = await tx.examAttemptAnswer.findMany({
         where: { attempt_id: attemptId },
       });
@@ -921,7 +980,7 @@ export class ExamService {
       }
 
       let sectionScore = 0;
-      for (const q of currentExamSec.questions) {
+      for (const q of gradableQuestions) {
         const userAns = ansMap.get(q.id);
         const correct = isAnswerCorrect(userAns, q.correct_answer, q.question_type);
         const earned = correct ? q.points : 0;
@@ -1044,7 +1103,11 @@ export class ExamService {
               orderBy: { order_index: 'asc' },
               include: {
                 questions: {
-                  orderBy: { question_number: 'asc' },
+                  orderBy: [
+                    { order_index: 'asc' },
+                    { question_number: 'asc' },
+                    { id: 'asc' },
+                  ],
                 },
               },
             },
@@ -1076,14 +1139,20 @@ export class ExamService {
 
     const sectionsResult = attempt.exam.sections.map((sec) => {
       const attSec = attempt.sections.find((s) => s.section_id === sec.id);
-      const secPossiblePoints = sec.questions.reduce((sum, q) => sum + q.points, 0);
+      const secPossiblePoints = sec.questions.reduce(
+        (sum, q) => sum + (q.is_example ? 0 : q.points),
+        0
+      );
       totalPossibleScore += secPossiblePoints;
 
       const questionsResult = sec.questions.map((q) => {
-        const userAns = answersMap.get(q.id);
-        const isCorrect = userAns?.is_correct ?? false;
-        if (isCorrect) totalCorrect++;
-        else totalWrong++;
+        const isExample = Boolean(q.is_example);
+        const userAns = isExample ? undefined : answersMap.get(q.id);
+        const isCorrect = isExample ? null : (userAns?.is_correct ?? false);
+        if (!isExample) {
+          if (isCorrect) totalCorrect++;
+          else totalWrong++;
+        }
 
         let parsedOptions = null;
         try {
@@ -1096,6 +1165,10 @@ export class ExamService {
           id: q.id,
           question_number: q.question_number,
           questionNumber: q.question_number,
+          order_index: q.order_index,
+          orderIndex: q.order_index,
+          is_example: isExample,
+          isExample: isExample,
           sub_part_label: q.sub_part_label,
           subPartLabel: q.sub_part_label,
           question_type: q.question_type,
@@ -1107,15 +1180,15 @@ export class ExamService {
           audio_url: q.audio_url,
           audioUrl: q.audio_url,
           options: parsedOptions,
-          user_answer: userAns?.user_answer ?? null,
-          userAnswer: userAns?.user_answer ?? null,
+          user_answer: isExample ? q.correct_answer : (userAns?.user_answer ?? null),
+          userAnswer: isExample ? q.correct_answer : (userAns?.user_answer ?? null),
           correct_answer: q.correct_answer,
           correctAnswer: q.correct_answer,
           is_correct: isCorrect,
           isCorrect: isCorrect,
-          earned_points: userAns?.earned_points ?? 0,
-          earnedPoints: userAns?.earned_points ?? 0,
-          points: q.points,
+          earned_points: isExample ? 0 : (userAns?.earned_points ?? 0),
+          earnedPoints: isExample ? 0 : (userAns?.earned_points ?? 0),
+          points: isExample ? 0 : q.points,
           explanation: q.explanation,
         };
       });

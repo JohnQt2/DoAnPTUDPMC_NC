@@ -45,6 +45,8 @@ import {
   Lock,
   RotateCcw,
   ShieldAlert,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 
 export type QuestionType =
@@ -59,6 +61,8 @@ export type QuestionType =
 export interface QuestionDraft {
   id?: number;
   question_number: number;
+  order_index?: number;
+  is_example?: boolean;
   sub_part_label: string;
   question_type: QuestionType;
   prompt_text: string;
@@ -67,7 +71,24 @@ export interface QuestionDraft {
   options: OptionItem[];
   correct_answer: string;
   explanation?: string;
-  points: number;
+  points: number | '';
+}
+
+function renumberExamSections(rawSections: SectionDraft[]): SectionDraft[] {
+  let nextRealNum = 1;
+  return rawSections.map((sec) => ({
+    ...sec,
+    questions: sec.questions.map((q, qIdx) => {
+      const isExample = Boolean(q.is_example);
+      return {
+        ...q,
+        is_example: isExample,
+        order_index: qIdx + 1,
+        question_number: isExample ? 0 : nextRealNum++,
+        points: isExample ? 0 : q.points,
+      };
+    }),
+  }));
 }
 
 export interface SectionDraft {
@@ -75,7 +96,7 @@ export interface SectionDraft {
   section_type: 'LISTENING' | 'READING' | 'WRITING';
   title: string;
   order_index: number;
-  duration_minutes: number;
+  duration_minutes: number | '';
   audio_url?: string;
   questions: QuestionDraft[];
 }
@@ -94,7 +115,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   const [title, setTitle] = useState('Đề thi thử HSK 1 – Mã H11332');
   const [description, setDescription] = useState('Đề thi mô phỏng định dạng chuẩn HSK quốc tế mới.');
   const [hskLevel, setHskLevel] = useState<number>(1);
-  const [passScore, setPassScore] = useState<number>(120);
+  const [passScore, setPassScore] = useState<number | ''>(120);
   const [status, setStatus] = useState<'DRAFT' | 'PUBLISHED'>('PUBLISHED');
 
   // Sections State
@@ -200,15 +221,24 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     0
   );
 
-  // Tính tổng điểm toàn bài (tổng các câu hỏi của tất cả các phần)
+  // Tính tổng điểm toàn bài (chỉ tính các câu thi thật, loại trừ câu mẫu)
   const totalExamScore = sections.reduce(
     (sum, sec) =>
-      sum + sec.questions.reduce((qSum, q) => qSum + (Number(q.points) || 0), 0),
+      sum +
+      sec.questions.reduce(
+        (qSum, q) => qSum + (q.is_example ? 0 : Number(q.points) || 0),
+        0
+      ),
     0
   );
 
   const totalQuestionsCount = sections.reduce(
-    (sum, sec) => sum + sec.questions.length,
+    (sum, sec) => sum + sec.questions.filter((q) => !q.is_example).length,
+    0
+  );
+
+  const totalExamplesCount = sections.reduce(
+    (sum, sec) => sum + sec.questions.filter((q) => Boolean(q.is_example)).length,
     0
   );
 
@@ -339,10 +369,13 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
         }
 
         const cleanAnswer = normalizeCorrectAnswer(normType, cleanOptions, q.correct_answer);
+        const isExample = Boolean(q.is_example);
 
         return {
           id: q.id,
-          question_number: q.question_number,
+          question_number: isExample ? 0 : q.question_number,
+          order_index: q.order_index,
+          is_example: isExample,
           sub_part_label: q.sub_part_label || `Phần ${s.order_index}`,
           question_type: normType,
           prompt_text: q.prompt_text || '',
@@ -351,7 +384,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
           options: cleanOptions,
           correct_answer: cleanAnswer,
           explanation: q.explanation || '',
-          points: q.points || 5,
+          points: isExample ? 0 : (q.points ?? 5),
         };
       }),
     }));
@@ -626,16 +659,32 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     );
   };
 
-  const handleAddQuestion = () => {
+  const handleAddQuestion = (asExample = false) => {
     const questions = currentSection.questions;
     const lastQ = questions[questions.length - 1];
-    const nextNum = lastQ ? lastQ.question_number + 1 : (activeSectionTab * 20) + 1;
+    const realQuestionsBefore = sections
+      .slice(0, activeSectionTab + 1)
+      .reduce((sum, s) => sum + s.questions.filter((q) => !q.is_example).length, 0);
+    const nextNum = realQuestionsBefore + 1;
 
     let defaultType: QuestionType = 'MCQ';
     let defaultOptions: OptionItem[] = createDefaultMcqOptions();
     let defaultCorrect = 'A';
 
-    if (currentSection.section_type === 'LISTENING') {
+    if (asExample && lastQ) {
+      const inheritedType = lastQ.question_type.startsWith('MCQ') ? 'MCQ' : lastQ.question_type;
+      defaultType = inheritedType;
+      if (inheritedType === 'TRUE_FALSE') {
+        defaultOptions = createDefaultTrueFalseOptions();
+        defaultCorrect = 'TRUE';
+      } else if (inheritedType === 'MCQ') {
+        defaultOptions = createDefaultMcqOptions();
+        defaultCorrect = 'A';
+      } else {
+        defaultOptions = [];
+        defaultCorrect = '';
+      }
+    } else if (currentSection.section_type === 'LISTENING') {
       defaultType = 'TRUE_FALSE';
       defaultOptions = createDefaultTrueFalseOptions();
       defaultCorrect = 'TRUE';
@@ -646,8 +695,11 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     }
 
     const newQ: QuestionDraft = {
-      question_number: nextNum,
-      sub_part_label: lastQ ? lastQ.sub_part_label : `Phần ${activeSectionTab + 1} · câu ${nextNum}–${nextNum + 4}`,
+      question_number: asExample ? 0 : nextNum,
+      is_example: asExample,
+      sub_part_label: lastQ
+        ? lastQ.sub_part_label
+        : `Phần ${activeSectionTab + 1} · câu ${nextNum}–${nextNum + 4}`,
       question_type: defaultType,
       prompt_text: '',
       image_url: '',
@@ -655,15 +707,21 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       options: defaultOptions,
       correct_answer: defaultCorrect,
       explanation: '',
-      points: 5,
+      points: asExample ? 0 : 5,
     };
 
-    handleUpdateCurrentSection({
-      questions: [...questions, newQ],
-    });
+    setSections((prev) =>
+      renumberExamSections(
+        prev.map((sec, idx) =>
+          idx === activeSectionTab
+            ? { ...sec, questions: [...sec.questions, newQ] }
+            : sec
+        )
+      )
+    );
   };
 
-  // Nút tiện ích: Nhân bản câu trước (Clone previous question)
+  // Nút tiện ích: Nhân bản câu (Clone question)
   const handleClonePreviousQuestion = (qIndex: number) => {
     const questions = currentSection.questions;
     const sourceQ = questions[qIndex];
@@ -679,27 +737,75 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       clonedOptions = [];
     }
     const clonedCorrect = normalizeCorrectAnswer(normType, clonedOptions, sourceQ.correct_answer);
+    const isExample = Boolean(sourceQ.is_example);
 
     const cloned: QuestionDraft = {
       ...sourceQ,
       id: undefined,
-      question_number: sourceQ.question_number + 1,
+      is_example: isExample,
+      question_number: isExample ? 0 : sourceQ.question_number + 1,
       question_type: normType,
       prompt_text: `${sourceQ.prompt_text} (Bản sao)`,
       options: clonedOptions,
       correct_answer: clonedCorrect,
+      points: isExample ? 0 : sourceQ.points || 5,
     };
 
     const newQuestions = [
       ...questions.slice(0, qIndex + 1),
       cloned,
-      ...questions.slice(qIndex + 1).map((q) => ({
-        ...q,
-        question_number: q.question_number + 1,
-      })),
+      ...questions.slice(qIndex + 1),
     ];
 
-    handleUpdateCurrentSection({ questions: newQuestions });
+    setSections((prev) =>
+      renumberExamSections(
+        prev.map((sec, idx) =>
+          idx === activeSectionTab ? { ...sec, questions: newQuestions } : sec
+        )
+      )
+    );
+  };
+
+  const handleToggleExampleQuestion = (qIndex: number) => {
+    setSections((prev) =>
+      renumberExamSections(
+        prev.map((sec, sIdx) => {
+          if (sIdx !== activeSectionTab) return sec;
+          return {
+            ...sec,
+            questions: sec.questions.map((q, idx) => {
+              if (idx !== qIndex) return q;
+              const nextIsExample = !Boolean(q.is_example);
+              return {
+                ...q,
+                is_example: nextIsExample,
+                points: nextIsExample
+                  ? 0
+                  : Number(q.points) > 0
+                    ? q.points
+                    : 5,
+              };
+            }),
+          };
+        })
+      )
+    );
+  };
+
+  const handleMoveQuestion = (qIndex: number, direction: -1 | 1) => {
+    const targetIdx = qIndex + direction;
+    if (targetIdx < 0 || targetIdx >= currentSection.questions.length) return;
+    setSections((prev) =>
+      renumberExamSections(
+        prev.map((sec, sIdx) => {
+          if (sIdx !== activeSectionTab) return sec;
+          const nextQs = [...sec.questions];
+          const [moved] = nextQs.splice(qIndex, 1);
+          nextQs.splice(targetIdx, 0, moved);
+          return { ...sec, questions: nextQs };
+        })
+      )
+    );
   };
 
   const handleUpdateQuestion = (qIndex: number, patch: Partial<QuestionDraft>) => {
@@ -749,15 +855,23 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   };
 
   const handleDeleteQuestion = (qIndex: number) => {
-    const updated = currentSection.questions.filter((_, idx) => idx !== qIndex);
-    handleUpdateCurrentSection({ questions: updated });
+    setSections((prev) =>
+      renumberExamSections(
+        prev.map((sec, idx) =>
+          idx === activeSectionTab
+            ? { ...sec, questions: sec.questions.filter((_, i) => i !== qIndex) }
+            : sec
+        )
+      )
+    );
   };
 
   // Lưu đề thi (DRAFT hoặc PUBLISHED)
   const handleSaveExam = async (targetStatus?: 'DRAFT' | 'PUBLISHED') => {
     const saveStatus = targetStatus || status;
+    const normalizedCode = code.trim().toUpperCase();
 
-    if (!code.trim()) {
+    if (!normalizedCode) {
       setMessage({ text: 'Vui lòng nhập Mã đề thi (VD: H11332)!', type: 'error' });
       return;
     }
@@ -770,20 +884,24 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       return;
     }
 
+    const normalizedPassScore =
+      passScore === '' ? 120 : Math.max(0, Number(passScore) || 0);
+    const normalizedSections = renumberExamSections(sections);
+
     try {
       setSaving(true);
       const payload = {
-        code: code.trim(),
+        code: normalizedCode,
         title: title.trim(),
         description: description.trim(),
         hsk_level: Number(hskLevel),
-        pass_score: Number(passScore),
+        pass_score: normalizedPassScore,
         status: saveStatus,
-        sections: sections.map((sec, secIdx) => ({
+        sections: normalizedSections.map((sec, secIdx) => ({
           section_type: sec.section_type,
           title: sec.title.trim() || `Phần ${secIdx + 1}`,
           order_index: secIdx + 1,
-          duration_minutes: Number(sec.duration_minutes) || 15,
+          duration_minutes: Math.max(1, Number(sec.duration_minutes) || 15),
           audio_url: sec.section_type === 'LISTENING' ? sec.audio_url || undefined : undefined,
           questions: sec.questions.map((q, qIdx) => {
             const nextType = q.question_type?.startsWith('MCQ') ? 'MCQ' : q.question_type;
@@ -796,9 +914,12 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   : createDefaultTrueFalseOptions()
                 : [];
             const normCorrect = normalizeCorrectAnswer(nextType, normOptions, q.correct_answer);
+            const isExample = Boolean(q.is_example);
 
             return {
-              question_number: q.question_number || qIdx + 1,
+              question_number: isExample ? 0 : (q.question_number || qIdx + 1),
+              order_index: qIdx + 1,
+              is_example: isExample,
               sub_part_label: q.sub_part_label || `Phần ${secIdx + 1}`,
               question_type: nextType,
               prompt_text: q.prompt_text,
@@ -807,7 +928,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
               options: normOptions,
               correct_answer: normCorrect,
               explanation: q.explanation || undefined,
-              points: Number(q.points) || 5,
+              points: isExample ? 0 : Math.max(1, Number(q.points) || 5),
             };
           }),
         })),
@@ -1183,6 +1304,12 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                     <span>
                       Tổng số câu:{' '}
                       <strong className="text-stone-800">{totalQuestionsCount} câu</strong>
+                      {totalExamplesCount > 0 && (
+                        <span className="text-amber-700 font-medium">
+                          {' '}
+                          ({totalExamplesCount} mẫu)
+                        </span>
+                      )}
                     </span>
                     <span>•</span>
                     <span>
@@ -1210,9 +1337,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   <input
                     type="text"
                     value={code}
-                    onChange={(e) => setCode(e.target.value.toUpperCase())}
+                    onChange={(e) => setCode(e.target.value)}
+                    onBlur={() => setCode((prev) => prev.trim().toUpperCase())}
                     placeholder="VD: H11332"
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 font-mono"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 font-mono uppercase"
                   />
                 </div>
 
@@ -1268,8 +1396,16 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   </label>
                   <input
                     type="number"
+                    min={0}
                     value={passScore}
-                    onChange={(e) => setPassScore(Number(e.target.value))}
+                    onChange={(e) =>
+                      setPassScore(e.target.value === '' ? '' : Number(e.target.value))
+                    }
+                    onBlur={() =>
+                      setPassScore((prev) =>
+                        prev === '' ? 120 : Math.max(0, Number(prev) || 0)
+                      )
+                    }
                     className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
@@ -1291,6 +1427,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                 <div className="flex items-center gap-1.5 overflow-x-auto">
                   {sections.map((sec, idx) => {
                     const isActive = activeSectionTab === idx;
+                    const secRealCount = sec.questions.filter((q) => !q.is_example).length;
+                    const secExampleCount = sec.questions.filter((q) => Boolean(q.is_example)).length;
                     const Icon =
                       sec.section_type === 'LISTENING'
                         ? Headphones
@@ -1310,7 +1448,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         <Icon className="w-4 h-4" />
                         <span>{sec.title}</span>
                         <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-100 text-stone-600 font-normal">
-                          {sec.questions.length} câu • {sec.duration_minutes}p
+                          {secRealCount} câu{secExampleCount > 0 ? ` • ${secExampleCount} mẫu` : ''} • {sec.duration_minutes}p
                         </span>
                       </button>
                     );
@@ -1370,7 +1508,16 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         value={currentSection.duration_minutes}
                         onChange={(e) =>
                           handleUpdateCurrentSection({
-                            duration_minutes: Math.max(1, Number(e.target.value)),
+                            duration_minutes:
+                              e.target.value === '' ? '' : Number(e.target.value),
+                          })
+                        }
+                        onBlur={() =>
+                          handleUpdateCurrentSection({
+                            duration_minutes:
+                              currentSection.duration_minutes === ''
+                                ? 15
+                                : Math.max(1, Number(currentSection.duration_minutes) || 1),
                           })
                         }
                         className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 pr-12 font-medium"
@@ -1441,49 +1588,94 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
               {/* KHU VỰC 3: TRÌNH SOẠN THẢO DANH SÁCH CÂU HỎI TRỰC TIẾP */}
               <div className="p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-rose-600" />
-                    <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wide">
-                      Danh sách câu hỏi: {currentSection.title} ({currentSection.questions.length} câu)
-                    </h3>
-                  </div>
-                  <button
-                    onClick={handleAddQuestion}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Thêm câu hỏi</span>
-                  </button>
-                </div>
+                {(() => {
+                  const currentRealCount = currentSection.questions.filter((q) => !q.is_example).length;
+                  const currentExampleCount = currentSection.questions.filter((q) => Boolean(q.is_example)).length;
+                  return (
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <FileText className="w-4 h-4 text-rose-600" />
+                        <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wide">
+                          Danh sách câu hỏi: {currentSection.title} ({currentRealCount} câu
+                          {currentExampleCount > 0 ? ` • ${currentExampleCount} mẫu` : ''})
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleAddQuestion(true)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 text-xs font-semibold transition-colors"
+                          title="Thêm 1 câu mẫu (例如) không tính điểm"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Thêm câu mẫu</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleAddQuestion(false)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-colors"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Thêm câu hỏi</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {currentSection.questions.length === 0 ? (
                   <div className="py-10 text-center border-2 border-dashed border-stone-200 rounded-2xl">
                     <p className="text-xs text-stone-500 font-medium">
                       Phần thi này chưa có câu hỏi nào.
                     </p>
-                    <button
-                      onClick={handleAddQuestion}
-                      className="mt-3 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Thêm câu hỏi đầu tiên</span>
-                    </button>
+                    <div className="mt-3 flex items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleAddQuestion(true)}
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Thêm câu mẫu (例如)</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAddQuestion(false)}
+                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Thêm câu hỏi đầu tiên</span>
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {currentSection.questions.map((q, qIdx) => (
+                    {currentSection.questions.map((q, qIdx) => {
+                      const isExample = Boolean(q.is_example);
+                      return (
                       <div
                         key={q.id || `q-${qIdx}`}
-                        className="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm hover:border-stone-300 transition-colors space-y-3"
+                        className={`rounded-2xl p-4 shadow-sm transition-colors space-y-3 border ${
+                          isExample
+                            ? 'bg-amber-50/45 border-amber-200/90 hover:border-amber-300'
+                            : 'bg-white border-stone-200 hover:border-stone-300'
+                        }`}
                       >
                         {/* Tiêu đề & Công cụ câu hỏi */}
-                        <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                          <div className="flex items-center gap-3">
-                            <span className="w-7 h-7 rounded-lg bg-stone-900 text-white font-bold text-xs flex items-center justify-center">
-                              {q.question_number}
-                            </span>
-                            <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-100">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            {isExample ? (
+                              <span
+                                title="Câu mẫu minh họa (例如) - không tính điểm"
+                                className="px-2.5 h-7 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px] flex items-center justify-center shrink-0"
+                              >
+                                例如 · MẪU
+                              </span>
+                            ) : (
+                              <span className="w-7 h-7 rounded-lg bg-stone-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                                {q.question_number}
+                              </span>
+                            )}
+                            <div className="flex flex-wrap items-center gap-2">
                               <input
                                 type="text"
                                 value={q.sub_part_label}
@@ -1491,7 +1683,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   handleUpdateQuestion(qIdx, { sub_part_label: e.target.value })
                                 }
                                 placeholder="Nhãn nhóm (VD: Phần 1 · câu 1–5)"
-                                className="px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-medium text-stone-700 w-48 focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                className="px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-xs font-medium text-stone-700 w-48 focus:outline-none focus:ring-1 focus:ring-rose-500"
                               />
                               <select
                                 value={q.question_type.startsWith('MCQ') ? 'MCQ' : q.question_type}
@@ -1510,21 +1702,85 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2">
-                            <div className="flex items-center gap-1 text-xs text-stone-500">
-                              <span>Điểm:</span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={50}
-                                value={q.points}
-                                onChange={(e) =>
-                                  handleUpdateQuestion(qIdx, { points: Number(e.target.value) })
-                                }
-                                className="w-14 px-1.5 py-0.5 rounded border border-stone-200 text-xs font-semibold text-center focus:outline-none focus:ring-1 focus:ring-rose-500"
-                              />
+                          <div className="flex flex-wrap items-center gap-2">
+                            {/* Nút mũi tên lên / xuống */}
+                            <div className="flex items-center rounded-lg border border-stone-200 bg-white overflow-hidden">
+                              <button
+                                type="button"
+                                disabled={qIdx === 0}
+                                onClick={() => handleMoveQuestion(qIdx, -1)}
+                                title="Di chuyển lên trên"
+                                className="p-1 text-stone-500 hover:text-stone-900 hover:bg-stone-100 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                              >
+                                <ArrowUp className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={qIdx === currentSection.questions.length - 1}
+                                onClick={() => handleMoveQuestion(qIdx, 1)}
+                                title="Di chuyển xuống dưới"
+                                className="p-1 text-stone-500 hover:text-stone-900 hover:bg-stone-100 border-l border-stone-200 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                              >
+                                <ArrowDown className="w-3.5 h-3.5" />
+                              </button>
                             </div>
+
+                            {/* Công tắc chuyển Câu mẫu (例如) */}
                             <button
+                              type="button"
+                              onClick={() => handleToggleExampleQuestion(qIdx)}
+                              aria-pressed={isExample}
+                              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors ${
+                                isExample
+                                  ? 'bg-amber-100 border-amber-300 text-amber-900 font-semibold'
+                                  : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-100'
+                              }`}
+                              title="Bật/tắt chế độ Câu mẫu (例如) - không tính điểm"
+                            >
+                              <span
+                                className={`w-3.5 h-3.5 rounded flex items-center justify-center border text-[10px] ${
+                                  isExample
+                                    ? 'bg-amber-600 border-amber-600 text-white'
+                                    : 'border-stone-300 bg-white'
+                                }`}
+                              >
+                                {isExample ? '✓' : ''}
+                              </span>
+                              <span>Câu mẫu (例如)</span>
+                            </button>
+
+                            {isExample ? (
+                              <span className="px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+                                Không tính điểm
+                              </span>
+                            ) : (
+                              <div className="flex items-center gap-1 text-xs text-stone-500">
+                                <span>Điểm:</span>
+                                <input
+                                  type="number"
+                                  min={1}
+                                  max={50}
+                                  value={q.points}
+                                  onChange={(e) =>
+                                    handleUpdateQuestion(qIdx, {
+                                      points:
+                                        e.target.value === '' ? '' : Number(e.target.value),
+                                    })
+                                  }
+                                  onBlur={() =>
+                                    handleUpdateQuestion(qIdx, {
+                                      points:
+                                        q.points === ''
+                                          ? 5
+                                          : Math.max(1, Number(q.points) || 1),
+                                    })
+                                  }
+                                  className="w-14 px-1.5 py-0.5 rounded border border-stone-200 text-xs font-semibold text-center focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                />
+                              </div>
+                            )}
+                            <button
+                              type="button"
                               onClick={() => handleClonePreviousQuestion(qIdx)}
                               className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 transition-colors"
                               title="Tạo nhanh câu tiếp theo với định dạng tương tự"
@@ -1533,6 +1789,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                               <span>Nhân bản câu</span>
                             </button>
                             <button
+                              type="button"
                               onClick={() => handleDeleteQuestion(qIdx)}
                               className="p-1 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                               title="Xóa câu hỏi"
@@ -1858,7 +2115,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           />
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>

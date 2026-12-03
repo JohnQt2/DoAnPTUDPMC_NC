@@ -93,9 +93,17 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
   if (!open) return null;
 
   const totalDurationMinutes = sections.reduce((sum, s) => sum + (Number(s.duration_minutes) || 0), 0);
-  const totalQuestionsCount = sections.reduce((sum, s) => sum + s.questions.length, 0);
+  const totalQuestionsCount = sections.reduce(
+    (sum, s) => sum + s.questions.filter((q) => !q.is_example).length,
+    0
+  );
+  const totalExamplesCount = sections.reduce(
+    (sum, s) => sum + s.questions.filter((q) => Boolean(q.is_example)).length,
+    0
+  );
   const totalExamScore = sections.reduce(
-    (sum, s) => sum + s.questions.reduce((qSum, q) => qSum + (q.points || 0), 0),
+    (sum, s) =>
+      sum + s.questions.reduce((qSum, q) => qSum + (q.is_example ? 0 : Number(q.points) || 0), 0),
     0
   );
 
@@ -238,7 +246,8 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                     <strong>Thời gian:</strong> {totalDurationMinutes} phút
                   </div>
                   <div>
-                    <strong>Tổng số câu:</strong> {totalQuestionsCount} câu •{' '}
+                    <strong>Tổng số câu:</strong> {totalQuestionsCount} câu
+                    {totalExamplesCount > 0 ? ` (+ ${totalExamplesCount} mẫu)` : ''} •{' '}
                     <strong>Điểm tối đa:</strong> {totalExamScore} điểm
                   </div>
                 </div>
@@ -307,16 +316,28 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                       <div className="space-y-4">
                         {/* Danh sách câu hỏi cuộn dọc */}
                         <div className="space-y-3.5">
-                          {sec.questions.map((q, qIdx) => (
+                          {sec.questions.map((q, qIdx) => {
+                            const isExample = Boolean(q.is_example);
+                            return (
                             <div
                               key={qIdx}
-                              className="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm space-y-3 text-xs"
+                              className={`p-4 rounded-2xl border shadow-sm space-y-3 text-xs ${
+                                isExample
+                                  ? 'bg-amber-50/55 border-amber-200'
+                                  : 'bg-white border-stone-200'
+                              }`}
                             >
                               <div className="flex items-center justify-between font-semibold text-stone-700 pb-2 border-b border-stone-100">
-                                <div className="flex items-center gap-2">
-                                  <span className="font-bold text-stone-900">
-                                    Câu {q.question_number}
-                                  </span>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  {isExample ? (
+                                    <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">
+                                      CÂU MẪU (例如)
+                                    </span>
+                                  ) : (
+                                    <span className="font-bold text-stone-900">
+                                      Câu {q.question_number}
+                                    </span>
+                                  )}
                                   <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-600 text-[11px]">
                                     {q.sub_part_label}
                                   </span>
@@ -324,7 +345,11 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                                     {formatQuestionTypeLabel(q.question_type)}
                                   </span>
                                 </div>
-                                <span className="text-rose-600 font-bold">{q.points} điểm</span>
+                                {isExample ? (
+                                  <span className="text-amber-700 font-semibold">Không tính điểm</span>
+                                ) : (
+                                  <span className="text-rose-600 font-bold">{q.points} điểm</span>
+                                )}
                               </div>
 
                               {/* Audio riêng từng câu (chỉ hiển thị cho Phần Nghe) */}
@@ -382,7 +407,7 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                                   </>
                                 ) : q.question_type === 'WRITING_FILL' || q.question_type === 'WRITING_ESSAY' ? (
                                   <div className="sm:col-span-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900">
-                                    <strong>Đáp án chuẩn:</strong> {q.correct_answer}
+                                    <strong>{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong> {q.correct_answer}
                                   </div>
                                 ) : (
                                   (q.question_type.startsWith('MCQ') ? normalizeMcqOptions(q.options) : q.options).map((opt) => (
@@ -413,11 +438,12 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                               {/* Giải thích */}
                               {q.explanation && (
                                 <div className="mt-2 p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px] leading-relaxed">
-                                  <strong>Giải thích:</strong> {q.explanation}
+                                  <strong>{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong> {q.explanation}
                                 </div>
                               )}
                             </div>
-                          ))}
+                            );
+                          })}
                         </div>
 
                         {/* Nút nộp phần / nộp bài thi ở cuối danh sách câu hỏi phần đang mở */}

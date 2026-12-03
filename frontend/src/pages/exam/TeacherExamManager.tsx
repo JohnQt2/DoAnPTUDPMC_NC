@@ -173,6 +173,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   const [uploadedMediaNames, setUploadedMediaNames] = useState<Record<string, string>>({});
   const uploadAbortControllersRef = useRef<Record<string, AbortController>>({});
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+  const questionCardRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const pendingScrollQuestionIndexRef = useRef<number | null>(null);
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const messageTimerRef = useRef<number | null>(null);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
@@ -812,6 +814,18 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   // Helper quản lý Câu hỏi (Questions)
   const currentSection = sections[activeSectionTab] || sections[0];
 
+  useEffect(() => {
+    const targetIdx = pendingScrollQuestionIndexRef.current;
+    if (targetIdx === null) return;
+    pendingScrollQuestionIndexRef.current = null;
+    window.requestAnimationFrame(() => {
+      questionCardRefs.current[targetIdx]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+    });
+  }, [currentSection.questions.length, activeSectionTab]);
+
   const handleUpdateCurrentSection = (patch: Partial<SectionDraft>) => {
     setSections((prev) =>
       prev.map((sec, idx) => (idx === activeSectionTab ? { ...sec, ...patch } : sec))
@@ -868,6 +882,9 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       explanation: '',
       points: asExample ? 0 : 5,
     };
+
+    const targetIndex = questions.length;
+    pendingScrollQuestionIndexRef.current = targetIndex;
 
     setSections((prev) =>
       renumberExamSections(
@@ -1790,52 +1807,15 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           {currentExampleCount > 0 ? ` • ${currentExampleCount} mẫu` : ''})
                         </h3>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleAddQuestion(true)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 text-xs font-semibold transition-colors"
-                          title="Thêm 1 câu mẫu (例如) không tính điểm"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Thêm câu mẫu</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleAddQuestion(false)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-colors"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Thêm câu hỏi</span>
-                        </button>
-                      </div>
                     </div>
                   );
                 })()}
 
                 {currentSection.questions.length === 0 ? (
-                  <div className="py-10 text-center border-2 border-dashed border-stone-200 rounded-2xl">
+                  <div className="py-8 text-center border-2 border-dashed border-stone-200 rounded-2xl">
                     <p className="text-xs text-stone-500 font-medium">
                       Phần thi này chưa có câu hỏi nào.
                     </p>
-                    <div className="mt-3 flex items-center justify-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleAddQuestion(true)}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold hover:bg-amber-100"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Thêm câu mẫu (例如)</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleAddQuestion(false)}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Thêm câu hỏi đầu tiên</span>
-                      </button>
-                    </div>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -1844,6 +1824,9 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                       return (
                       <div
                         key={q.id || `q-${qIdx}`}
+                        ref={(el) => {
+                          questionCardRefs.current[qIdx] = el;
+                        }}
                         className={`rounded-2xl p-4 shadow-sm transition-colors space-y-3 border ${
                           isExample
                             ? 'bg-amber-50/45 border-amber-200/90 hover:border-amber-300'
@@ -2370,6 +2353,26 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                     })}
                   </div>
                 )}
+
+                <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-2xl border border-dashed border-stone-300 bg-stone-50/80 px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => handleAddQuestion(true)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 text-xs font-semibold transition-colors"
+                    title="Thêm 1 câu mẫu (例如) không tính điểm"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Thêm câu mẫu</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleAddQuestion(false)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-xs font-semibold transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Thêm câu hỏi</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

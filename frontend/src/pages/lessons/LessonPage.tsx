@@ -39,7 +39,7 @@ interface VocabularyItem {
 
 interface LessonBlockItem {
   blockId: number;
-  blockType: 'THEORY' | 'PINYIN' | 'HANZI' | 'AUDIO';
+  blockType: 'THEORY' | 'PINYIN' | 'HANZI' | 'AUDIO' | 'VOCABULARY' | 'EXAMPLE';
   orderIndex: number;
   contentJson: string;
   mediaUrl?: string | null;
@@ -69,6 +69,44 @@ interface LessonDetailData {
   };
   blocks: LessonBlockItem[];
   vocabularies: VocabularyItem[];
+  hanzis?: Array<{
+    id: number;
+    hanziId: string;
+    character: string;
+    pinyin: string;
+    meaning: string;
+    strokesCount: number;
+    radical?: string | null;
+    strokeOrderSvg?: string | null;
+    audioUrl?: string | null;
+  }>;
+  dialogues?: Array<{
+    id: number;
+    dialogueId: string;
+    title: string;
+    audioUrl?: string | null;
+    turns: Array<{ speaker: string; hanzi: string; pinyin: string; meaning: string }>;
+  }>;
+  grammars?: Array<{
+    id: number;
+    grammarId: string;
+    title: string;
+    structure?: string | null;
+    explanation: string;
+  }>;
+  phonetics?: Array<{
+    id: number;
+    phoneticId: string;
+    syllables: Array<{ syllable?: string } | string>;
+    rules: Array<{ title?: string; explanation?: string }>;
+  }>;
+  sentencePatterns?: Array<{
+    id: number;
+    sentencePatternId: string;
+    title?: string | null;
+    pattern: string;
+    explanation: string;
+  }>;
   tests: Array<{
     test_id: number;
     title: string;
@@ -204,18 +242,40 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     blockContent = {};
   }
 
-  // Extract all dialogue lines from all AUDIO blocks for Tab 4
+  // Extract all dialogue lines from AUDIO blocks or fallback to Unit dialogues from DB
   const allDialogues: any[] = [];
   blocks.forEach((b) => {
     if (b.blockType === 'AUDIO' && b.contentJson) {
       try {
         const parsed = JSON.parse(b.contentJson);
-        if (Array.isArray(parsed.dialogue)) {
-          allDialogues.push(...parsed.dialogue);
-        }
+        const list = Array.isArray(parsed.dialogue)
+          ? parsed.dialogue
+          : Array.isArray(parsed.lines)
+          ? parsed.lines
+          : [];
+        list.forEach((d: any) => {
+          allDialogues.push({
+            speaker: d.speaker || 'A',
+            hanzi: d.hanzi || '',
+            pinyin: d.pinyin || '',
+            meaning: d.meaning || d.vietnamese || '',
+          });
+        });
       } catch {}
     }
   });
+  if (allDialogues.length === 0 && Array.isArray(lesson.dialogues)) {
+    lesson.dialogues.forEach((dlg) => {
+      (dlg.turns || []).forEach((t) => {
+        allDialogues.push({
+          speaker: t.speaker || 'A',
+          hanzi: t.hanzi || '',
+          pinyin: t.pinyin || '',
+          meaning: t.meaning || '',
+        });
+      });
+    });
+  }
 
   // Extract all theory / grammar blocks for Tab 3
   const grammarBlocks = blocks.filter((b) => b.blockType === 'THEORY');
@@ -223,14 +283,29 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   // Extract all pinyin blocks
   const pinyinBlocks = blocks.filter((b) => b.blockType === 'PINYIN');
 
+  // Tab 5 Hanzi practice list: ưu tiên bảng Hanzi của Unit từ DB, fallback sang vocabularies
+  const hanziPracticeList: VocabularyItem[] =
+    lesson.hanzis && lesson.hanzis.length > 0
+      ? lesson.hanzis.map((h) => ({
+          charId: h.id,
+          character: h.character,
+          pinyin: h.pinyin,
+          sinoVietnamese: h.meaning,
+          meaning: h.meaning,
+          strokesCount: h.strokesCount,
+          strokeOrderSvg: h.strokeOrderSvg || null,
+          audioUrl: h.audioUrl || null,
+        }))
+      : lesson.vocabularies || [];
+
   const linkedTest = lesson.tests && lesson.tests.length > 0 ? lesson.tests[0] : null;
   const isCompleted = lesson.userProgress?.isCompleted ?? false;
   const isInProgress = lesson.userProgress?.status === 'IN_PROGRESS';
   const highestScore = lesson.userProgress?.highestScore ?? 0;
 
   const selectedChar =
-    lesson.vocabularies && lesson.vocabularies.length > 0
-      ? lesson.vocabularies[selectedCharIdx]
+    hanziPracticeList.length > 0
+      ? hanziPracticeList[Math.min(selectedCharIdx, hanziPracticeList.length - 1)]
       : null;
 
   // Handle Dialogue Auto-play sequential
@@ -489,6 +564,8 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   {currentBlock.blockType === 'PINYIN' && 'Ngữ Âm Pinyin & Thanh Điệu'}
                   {currentBlock.blockType === 'HANZI' && 'Chữ Hán & Bút Thuận'}
                   {currentBlock.blockType === 'AUDIO' && 'Hội Thoại Audio Thực Tế'}
+                  {currentBlock.blockType === 'VOCABULARY' && 'Từ Vựng Trọng Tâm'}
+                  {currentBlock.blockType === 'EXAMPLE' && 'Mẫu Câu Giao Tiếp'}
                 </span>
 
                 <span className="text-xs text-gray-400 font-medium">Thứ tự {currentBlock.orderIndex}</span>
@@ -500,9 +577,137 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   {blockContent.title && (
                     <h3 className="text-xl font-extrabold text-gray-900">{blockContent.title}</h3>
                   )}
-                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">
-                    {blockContent.content || 'Nội dung kiến thức lý thuyết bài học.'}
-                  </p>
+                  {blockContent.summary && (
+                    <p className="text-sm font-semibold text-primary-700 bg-primary-50/70 px-4 py-2.5 rounded-xl border border-primary-100">
+                      {blockContent.summary}
+                    </p>
+                  )}
+                  {Array.isArray(blockContent.points) && blockContent.points.length > 0 ? (
+                    <ul className="space-y-2.5">
+                      {blockContent.points.map((pt: string, idx: number) => (
+                        <li
+                          key={idx}
+                          className="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-sm text-gray-800 leading-relaxed"
+                        >
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">
+                      {blockContent.content || 'Nội dung kiến thức lý thuyết bài học.'}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* 1b. VOCABULARY */}
+              {currentBlock.blockType === 'VOCABULARY' && (
+                <div className="space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-gray-900">
+                        {blockContent.title || 'Từ vựng trọng tâm trong bài'}
+                      </h3>
+                      {blockContent.summary && (
+                        <p className="text-xs text-gray-500 mt-0.5">{blockContent.summary}</p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('vocab')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-700 text-xs font-bold self-start sm:self-auto cursor-pointer"
+                    >
+                      <BookMarked className="w-3.5 h-3.5" />
+                      <span>Mở Flashcard từ vựng</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {(Array.isArray(blockContent.vocabularies) && blockContent.vocabularies.length > 0
+                      ? blockContent.vocabularies
+                      : lesson.vocabularies.map((v) => ({
+                          vocabularyId: String(v.charId),
+                          word: v.character,
+                          pinyin: v.pinyin,
+                          meaning: v.meaning,
+                          wordType: null,
+                          audioUrl: v.audioUrl,
+                        }))
+                    ).map((v: any, idx: number) => (
+                      <div
+                        key={v.vocabularyId || idx}
+                        className="p-4 rounded-2xl bg-gray-50/90 border border-gray-200 flex items-center justify-between gap-3"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex items-baseline gap-2 flex-wrap">
+                            <span className="text-2xl font-chinese font-black text-gray-900">{v.word}</span>
+                            <span className="text-sm font-bold text-primary-600">{v.pinyin}</span>
+                            {v.wordType && (
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-500">
+                                {v.wordType}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs sm:text-sm text-gray-700 font-medium">{v.meaning}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => playSpeech(v.word, v.audioUrl)}
+                          className="p-2.5 rounded-xl bg-white hover:bg-primary-50 border border-gray-200 text-gray-600 hover:text-primary-600 shrink-0 cursor-pointer"
+                          title="Nghe phát âm"
+                        >
+                          <Volume2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 1c. EXAMPLE (Sentence Patterns) */}
+              {currentBlock.blockType === 'EXAMPLE' && (
+                <div className="space-y-4">
+                  <h3 className="text-xl font-extrabold text-gray-900">
+                    {blockContent.title || 'Mẫu câu giao tiếp'}
+                  </h3>
+                  {blockContent.summary && (
+                    <p className="text-xs text-gray-500">{blockContent.summary}</p>
+                  )}
+                  <div className="space-y-3">
+                    {Array.isArray(blockContent.patterns) && blockContent.patterns.length > 0 ? (
+                      blockContent.patterns.map((pat: any, idx: number) => (
+                        <div
+                          key={pat.sentencePatternId || idx}
+                          className="p-4 rounded-2xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-4"
+                        >
+                          <div className="space-y-1">
+                            <p className="text-lg font-chinese font-bold text-gray-900">{pat.pattern}</p>
+                            <p className="text-xs sm:text-sm text-gray-600">{pat.explanation}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => playSpeech(pat.pattern)}
+                            className="p-2.5 rounded-xl bg-white hover:bg-primary-50 border border-gray-200 text-gray-600 hover:text-primary-600 shrink-0 cursor-pointer"
+                            title="Nghe mẫu câu"
+                          >
+                            <Volume2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))
+                    ) : Array.isArray(blockContent.points) ? (
+                      blockContent.points.map((pt: string, idx: number) => (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-sm text-gray-800"
+                        >
+                          {pt}
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-sm text-gray-700 whitespace-pre-line">{blockContent.content}</p>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -542,15 +747,42 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
               {/* 3. HANZI */}
               {currentBlock.blockType === 'HANZI' && (
-                <div className="space-y-4 text-center">
-                  <div className="py-2">
-                    <span className="text-6xl font-chinese font-black text-gray-900 block hover:scale-105 transition-transform">
-                      {blockContent.character}
-                    </span>
-                    <p className="text-sm text-gray-600 mt-2 max-w-md mx-auto">{blockContent.meaning}</p>
-                  </div>
+                <div className="space-y-5">
+                  {Array.isArray(blockContent.allHanzi) && blockContent.allHanzi.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                      {blockContent.allHanzi.map((h: any, idx: number) => (
+                        <div
+                          key={h.hanziId || idx}
+                          onClick={() => {
+                            const matchIdx = hanziPracticeList.findIndex((x) => x.character === h.character);
+                            setSelectedCharIdx(matchIdx >= 0 ? matchIdx : 0);
+                            setActiveTab('hanzi');
+                          }}
+                          className="p-4 rounded-2xl bg-gray-50 hover:bg-primary-50/70 border border-gray-200 hover:border-primary-300 text-center space-y-1.5 cursor-pointer transition-all"
+                        >
+                          <span className="text-4xl font-chinese font-black text-gray-900 block">
+                            {h.character}
+                          </span>
+                          <p className="text-xs font-bold text-primary-600">{h.pinyin}</p>
+                          <p className="text-xs text-gray-600 line-clamp-2">{h.meaning}</p>
+                          {h.strokeCount ? (
+                            <span className="inline-block text-[10px] font-semibold text-gray-400">
+                              {h.strokeCount} nét
+                            </span>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="py-2 text-center">
+                      <span className="text-6xl font-chinese font-black text-gray-900 block hover:scale-105 transition-transform">
+                        {blockContent.character}
+                      </span>
+                      <p className="text-sm text-gray-600 mt-2 max-w-md mx-auto">{blockContent.meaning}</p>
+                    </div>
+                  )}
 
-                  <div className="pt-2">
+                  <div className="pt-1 text-center">
                     <button
                       type="button"
                       onClick={() => setActiveTab('hanzi')}
@@ -566,28 +798,35 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
               {/* 4. AUDIO / DIALOGUE */}
               {currentBlock.blockType === 'AUDIO' && (
                 <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-gray-900">Đoạn Hội Thoại Thực Tế</h3>
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {blockContent.title || 'Đoạn Hội Thoại Thực Tế'}
+                  </h3>
                   <div className="space-y-3">
-                    {blockContent.dialogue?.map((d: any, idx: number) => (
+                    {(Array.isArray(blockContent.dialogue)
+                      ? blockContent.dialogue
+                      : Array.isArray(blockContent.lines)
+                      ? blockContent.lines
+                      : []
+                    ).map((d: any, idx: number) => (
                       <div
                         key={idx}
                         className="p-4 rounded-2xl bg-gray-50 border border-gray-200 flex items-start justify-between gap-4"
                       >
                         <div className="space-y-1">
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-2.5 flex-wrap">
                             <span className="w-6 h-6 rounded-full bg-primary-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
                               {d.speaker}
                             </span>
                             <span className="text-lg font-bold text-gray-900 font-chinese">{d.hanzi}</span>
                             <span className="text-sm font-semibold text-primary-600">({d.pinyin})</span>
                           </div>
-                          <p className="text-xs text-gray-500 pl-8.5">{d.meaning}</p>
+                          <p className="text-xs text-gray-500 pl-8.5">{d.meaning || d.vietnamese}</p>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => playSpeech(d.hanzi)}
-                          className="p-2.5 rounded-xl bg-white hover:bg-primary-50 border border-gray-200 text-gray-600 hover:text-primary-600 transition-colors shadow-sm cursor-pointer"
+                          className="p-2.5 rounded-xl bg-white hover:bg-primary-50 border border-gray-200 text-gray-600 hover:text-primary-600 transition-colors shadow-sm cursor-pointer shrink-0"
                           title="Nghe phát âm câu này"
                         >
                           <Volume2 className="w-4 h-4" />
@@ -722,11 +961,16 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
                   {/* Bottom Practice Shortcut */}
                   <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                    <span className="text-gray-400">{vocab.strokesCount || 6} nét bút</span>
+                    <span className="text-gray-400">
+                      {vocab.strokesCount > 0 ? `${vocab.strokesCount} nét bút` : 'Tập viết chữ Hán'}
+                    </span>
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedCharIdx(idx);
+                        const matchIdx = hanziPracticeList.findIndex(
+                          (h) => h.character === vocab.character
+                        );
+                        setSelectedCharIdx(matchIdx >= 0 ? matchIdx : 0);
                         setActiveTab('hanzi');
                       }}
                       className="font-bold text-primary-600 hover:text-primary-700 flex items-center gap-1 cursor-pointer"
@@ -754,8 +998,10 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             </p>
           </div>
 
-          {/* Grammar theory cards */}
-          {grammarBlocks.length > 0 ? (
+          {/* Grammar theory cards (từ LessonBlocks + bảng Grammar/SentencePattern của Unit trong DB) */}
+          {grammarBlocks.length > 0 ||
+          (lesson.grammars && lesson.grammars.length > 0) ||
+          (lesson.sentencePatterns && lesson.sentencePatterns.length > 0) ? (
             <div className="space-y-4">
               {grammarBlocks.map((b) => {
                 let content: any = {};
@@ -776,11 +1022,55 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     </div>
 
                     <div className="p-4 rounded-2xl bg-white/55 border border-white/80 text-sm leading-relaxed text-gray-700 whitespace-pre-line">
-                      {content.content}
+                      {content.content ||
+                        (Array.isArray(content.points) ? content.points.join('\n') : content.summary)}
                     </div>
                   </div>
                 );
               })}
+
+              {lesson.grammars?.map((g) => (
+                <div
+                  key={g.grammarId}
+                  className="glass-light rounded-[28px] p-6 sm:p-8 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 className="text-lg font-display font-bold text-gray-900">{g.title}</h3>
+                    {g.structure && (
+                      <span className="px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold border border-primary-100">
+                        {g.structure}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-gray-700 leading-relaxed">{g.explanation}</p>
+                </div>
+              ))}
+
+              {lesson.sentencePatterns && lesson.sentencePatterns.length > 0 && (
+                <div className="glass-light rounded-[28px] p-6 sm:p-8 space-y-3">
+                  <h3 className="text-lg font-display font-bold text-gray-900">Mẫu câu trọng tâm</h3>
+                  <div className="space-y-2.5">
+                    {lesson.sentencePatterns.map((sp) => (
+                      <div
+                        key={sp.sentencePatternId}
+                        className="p-3.5 rounded-2xl bg-white/60 border border-white/85 flex items-center justify-between gap-3"
+                      >
+                        <div>
+                          <p className="text-base font-chinese font-bold text-gray-900">{sp.pattern}</p>
+                          <p className="text-xs text-gray-600">{sp.explanation}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => playSpeech(sp.pattern)}
+                          className="p-2 rounded-xl bg-white hover:bg-primary-50 border border-gray-200 text-primary-600 cursor-pointer shrink-0"
+                        >
+                          <Volume2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="glass-light rounded-[28px] p-8 text-center text-gray-600">
@@ -1059,14 +1349,14 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
             {selectedChar && (
               <span className="text-xs font-semibold text-gray-500 bg-gray-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
-                Chữ {selectedCharIdx + 1} / {lesson.vocabularies.length}
+                Chữ {Math.min(selectedCharIdx, hanziPracticeList.length - 1) + 1} / {hanziPracticeList.length}
               </span>
             )}
           </div>
 
           {/* Character horizontal selector */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-            {lesson.vocabularies.map((v, idx) => {
+            {hanziPracticeList.map((v, idx) => {
               const isSelected = selectedCharIdx === idx;
               return (
                 <button
@@ -1100,14 +1390,14 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
               />
 
               {/* Next Character Shortcut button */}
-              {selectedCharIdx < lesson.vocabularies.length - 1 && (
+              {selectedCharIdx < hanziPracticeList.length - 1 && (
                 <div className="text-center pt-2 border-t border-gray-100">
                   <button
                     type="button"
                     onClick={() => setSelectedCharIdx((prev) => prev + 1)}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-primary-50 text-gray-700 hover:text-primary-700 font-bold text-xs transition-colors cursor-pointer"
                   >
-                    <span>Luyện viết chữ tiếp theo: {lesson.vocabularies[selectedCharIdx + 1].character}</span>
+                    <span>Luyện viết chữ tiếp theo: {hanziPracticeList[selectedCharIdx + 1].character}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

@@ -111,6 +111,7 @@ router.delete('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examCo
 router.post('/:examId/start', authenticate, examController.startExam);
 router.post('/:id/start', authenticate, examController.startExam);
 
+router.get('/attempts/:attemptId/status', authenticate, examController.getAttemptStatus);
 router.get('/attempts/:attemptId', authenticate, examController.getAttemptState);
 router.patch('/attempts/:attemptId/answers', authenticate, examController.saveAnswer);
 router.post('/attempts/:attemptId/sections/:sectionId/audio-play', authenticate, examController.recordAudioPlay);

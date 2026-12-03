@@ -258,6 +258,7 @@ export const StudentExamPage: React.FC<{
   const [showExitModal, setShowExitModal] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [submittingSection, setSubmittingSection] = useState(false);
+  const [isExamRevoked, setIsExamRevoked] = useState(false);
   const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<{
     text: string;
@@ -296,6 +297,39 @@ export const StudentExamPage: React.FC<{
 
   const showToast = (text: string, type: 'info' | 'error' | 'warning' | 'success' = 'info') => {
     setToastMessage({ text, type });
+  };
+
+  const isRevokedApiError = (err: any): boolean => {
+    const code = err?.code || err?.data?.error?.code || err?.data?.code;
+    return code === 'EXAM_REVOKED' || err?.status === 410;
+  };
+
+  const triggerExamRevoked = useCallback(() => {
+    setIsExamRevoked(true);
+    setActiveAudioTarget(null);
+    setShowSubmitModal(false);
+    setShowExitModal(false);
+    setEnlargedImage(null);
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('audio').forEach((audioEl) => {
+        try {
+          audioEl.pause();
+        } catch {
+          // ignore
+        }
+      });
+      if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  }, []);
+
+  const handleExitToExamList = () => {
+    if (onBack) {
+      onBack();
+    } else {
+      window.location.hash = '#/exams';
+    }
   };
 
   // Bộ đếm duy nhất: số giây còn lại của Phần hiện tại (Toàn bài được suy xuất trực tiếp)
@@ -371,12 +405,16 @@ export const StudentExamPage: React.FC<{
       setSectionTimeRemaining(initialSectionRemaining);
       setCurrentQuestionIndex(0);
     } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return;
+      }
       console.error('Lỗi khởi tạo phòng thi:', err);
       setError(err.message || 'Không thể vào phòng thi. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
-  }, [examId, propAttemptId]);
+  }, [examId, propAttemptId, triggerExamRevoked]);
 
   useEffect(() => {
     initializeExam();
@@ -419,7 +457,7 @@ export const StudentExamPage: React.FC<{
 
   // ── Duy nhất 1 interval đếm ngược phần hiện tại & tự động nộp khi hết giờ ──
   useEffect(() => {
-    if (!attemptState || attemptState.status === 'COMPLETED' || !activeSection) return;
+    if (!attemptState || attemptState.status === 'COMPLETED' || !activeSection || isExamRevoked) return;
 
     const tick = () => {
       const nextRemaining = Math.max(
@@ -437,7 +475,43 @@ export const StudentExamPage: React.FC<{
 
     const timer = setInterval(tick, 500);
     return () => clearInterval(timer);
-  }, [attemptState?.status, activeSection?.id]);
+  }, [attemptState?.status, activeSection?.id, isExamRevoked]);
+
+  // ── Kiểm tra trạng thái đề thi định kỳ mỗi 4s để phát hiện thu hồi tức thì ──
+  useEffect(() => {
+    if (!attemptState?.attemptId || attemptState.status !== 'IN_PROGRESS' || isExamRevoked) {
+      return;
+    }
+
+    const checkAttemptStatus = async () => {
+      try {
+        await api.get(`/exams/attempts/${attemptState.attemptId}/status`);
+      } catch (err: any) {
+        if (isRevokedApiError(err)) {
+          triggerExamRevoked();
+        }
+      }
+    };
+
+    const pollTimer = window.setInterval(() => {
+      void checkAttemptStatus();
+    }, 4000);
+
+    return () => window.clearInterval(pollTimer);
+  }, [attemptState?.attemptId, attemptState?.status, isExamRevoked, triggerExamRevoked]);
+
+  // ── Chặn phím ESC khi đang hiển thị modal đề thi bị thu hồi ──────────────
+  useEffect(() => {
+    if (!isExamRevoked) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isExamRevoked]);
 
   // Format mm:ss
   const formatTime = (seconds: number) => {
@@ -448,6 +522,7 @@ export const StudentExamPage: React.FC<{
 
   // ── Xử lý lưu nháp câu trả lời & Cắm cờ ─────────────────────────────────────
   const handleSelectAnswer = async (userAnswer: string, targetQuestionId?: number) => {
+    if (isExamRevoked) return;
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
     if (!qId || !attemptState) return;
     const targetQ = activeQuestions.find((q) => q.id === qId);
@@ -471,12 +546,17 @@ export const StudentExamPage: React.FC<{
         userAnswer,
         isFlagged: currentFlag,
       });
-    } catch (err) {
+    } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return;
+      }
       console.error('Lưu nháp câu trả lời thất bại:', err);
     }
   };
 
   const handleToggleFlag = async (targetQuestionId?: number) => {
+    if (isExamRevoked) return;
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
     if (!qId || !attemptState) return;
     const targetQ = activeQuestions.find((q) => q.id === qId);
@@ -499,14 +579,18 @@ export const StudentExamPage: React.FC<{
         userAnswer: currentAns,
         isFlagged: newFlag,
       });
-    } catch (err) {
+    } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return;
+      }
       console.error('Cập nhật trạng thái cắm cờ thất bại:', err);
     }
   };
 
   // ── Xử lý nộp phần thi hiện tại & chuyển sang phần tiếp theo ────────────────
   const handleConfirmSubmitSection = async () => {
-    if (!attemptState || !activeSection) return;
+    if (!attemptState || !activeSection || isExamRevoked) return;
 
     try {
       setSubmittingSection(true);
@@ -561,6 +645,10 @@ export const StudentExamPage: React.FC<{
         setSectionTimeRemaining(nextRemainingSec);
       }
     } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return;
+      }
       console.error('Lỗi khi nộp phần thi:', err);
       showToast(err.message || 'Không thể nộp phần thi. Vui lòng thử lại.', 'error');
     } finally {
@@ -569,6 +657,7 @@ export const StudentExamPage: React.FC<{
   };
 
   const handleAutoSubmitSectionOnTimeout = async () => {
+    if (isExamRevoked) return;
     showToast(
       `Đã hết thời gian làm bài của "${activeSection?.title || 'phần hiện tại'}". Hệ thống đang tự động khóa phần này và chuyển sang phần tiếp theo...`,
       'warning'
@@ -578,7 +667,7 @@ export const StudentExamPage: React.FC<{
 
   // ── Ghi nhận lượt nghe Audio bảo mật (tối đa 2 lượt, lưu DB chống F5) ──────
   const handleRecordAudioPlay = async (target: string): Promise<boolean> => {
-    if (!attemptState || !activeSection) return false;
+    if (!attemptState || !activeSection || isExamRevoked) return false;
     try {
       const res = await api.post<any>(
         `/exams/attempts/${attemptState.attemptId}/sections/${activeSection.id}/audio-play`,
@@ -593,6 +682,10 @@ export const StudentExamPage: React.FC<{
       }
       return true;
     } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return false;
+      }
       console.error('Lỗi ghi nhận lượt nghe:', err);
       showToast(err.message || 'Không thể phát đoạn âm thanh này.', 'error');
       return false;
@@ -860,9 +953,49 @@ export const StudentExamPage: React.FC<{
 
   const unansweredCount = gradableQuestions.length - answeredCount;
 
+  const renderExamRevokedModal = () => (
+    <div
+      className="fixed inset-0 z-[100] bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exam-revoked-title"
+    >
+      <div className="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border border-rose-200 space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
+          <AlertTriangle className="w-6 h-6" />
+        </div>
+        <div className="space-y-1.5">
+          <h3 id="exam-revoked-title" className="text-base font-bold text-stone-900">
+            Đề thi đã bị thu hồi
+          </h3>
+          <p className="text-xs text-stone-600 leading-relaxed">
+            Đề thi này vừa được biên tập viên thu hồi về bản nháp nên phiên làm bài hiện tại đã dừng lại. Vui lòng thoát ra ngoài và quay lại sau.
+          </p>
+        </div>
+        <div className="flex items-center justify-end pt-2">
+          <button
+            type="button"
+            onClick={handleExitToExamList}
+            className="px-5 py-2.5 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800 shadow transition-colors"
+          >
+            Thoát
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   // ──────────────────────────────────────────────────────────────────────────
   // VIEW: LOADING / ERROR
   // ──────────────────────────────────────────────────────────────────────────
+  if (isExamRevoked && !attemptState) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5]">
+        {renderExamRevokedModal()}
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-6 text-stone-800">
@@ -1653,6 +1786,9 @@ export const StudentExamPage: React.FC<{
           </div>
         </div>
       )}
+
+      {/* MODAL CẢNH BÁO THU HỒI ĐỀ THI BẮT BUỘC */}
+      {isExamRevoked && renderExamRevokedModal()}
 
       {/* MODAL PHÓNG TO HÌNH ẢNH */}
       {enlargedImage && (

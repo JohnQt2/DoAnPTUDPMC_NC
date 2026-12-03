@@ -257,6 +257,25 @@ export class ExamController {
   }
 
   /**
+   * GET /api/exams/attempts/:attemptId/status - Kiểm tra nhanh trạng thái phiên thi
+   */
+  async getAttemptStatus(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      const data = await examService.getAttemptHeartbeat(attemptId, userId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
    * GET /api/exams/attempts/:attemptId - Lấy trạng thái phòng thi an toàn
    */
   async getAttemptState(req: Request, res: Response, next: NextFunction) {

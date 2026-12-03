@@ -563,6 +563,106 @@ async function runExamTests() {
     assert.strictEqual(updatePublishJson.data.sections[1].order_index, 2);
     console.log('  ✔ Tạo bản nháp (2 phần, câu mẫu + câu thật) -> cập nhật audio_url & Xuất bản thành công (không P2002).');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 9: CHẶN SỬA ĐỀ ĐANG PUBLISHED & THU HỒI TỨC THÌ PHIÊN THI KHI CHUYỂN VỀ NHÁP
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 9] CHẶN SỬA ĐỀ PUBLISHED & THU HỒI PHIÊN THI KHI CHUYỂN VỀ DRAFT');
+
+    // 9.1 Không cho PUT trực tiếp khi đề đang PUBLISHED
+    const blockedEditRes = await fetch(`${baseUrl}/api/exams/${draftExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(updatePublishPayload),
+    });
+    assert.strictEqual(blockedEditRes.status, 409, 'Sửa trực tiếp đề PUBLISHED phải bị chặn (409)');
+    const blockedEditJson: any = await blockedEditRes.json();
+    assert.strictEqual(blockedEditJson.error?.code, 'EXAM_PUBLISHED_LOCKED');
+    console.log('  ✔ Đã chặn sửa trực tiếp đề đang PUBLISHED (409 EXAM_PUBLISHED_LOCKED).');
+
+    // 9.2 Học viên bắt đầu thi đề draftExamId (hiện đang PUBLISHED)
+    const studentStartDraftRes = await fetch(`${baseUrl}/api/exams/${draftExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(studentStartDraftRes.status, 200);
+    const studentStartDraftJson: any = await studentStartDraftRes.json();
+    const activeAttemptId = studentStartDraftJson.data.attemptId;
+    const activeSec1 = studentStartDraftJson.data.sections[0];
+    const activeRealQ = activeSec1.questions.find((q: any) => !q.is_example);
+
+    // 9.3 Biên tập viên chuyển đề về DRAFT -> thu hồi phiên thi đang IN_PROGRESS
+    const unpublishRes = await fetch(`${baseUrl}/api/exams/${draftExamId}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'DRAFT' }),
+    });
+    assert.strictEqual(unpublishRes.status, 200);
+    const unpublishJson: any = await unpublishRes.json();
+    assert.strictEqual(unpublishJson.data.status, 'DRAFT');
+
+    const dbRevokedAttempt = await prisma.examAttempt.findUnique({ where: { id: activeAttemptId } });
+    assert.strictEqual(dbRevokedAttempt?.status, 'CANCELLED', 'ExamAttempt phải bị chuyển sang CANCELLED');
+
+    // 9.4 Mọi API phòng thi của học viên đều phải trả về 410 EXAM_REVOKED
+    const heartbeatRes = await fetch(`${baseUrl}/api/exams/attempts/${activeAttemptId}/status`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(heartbeatRes.status, 410);
+    assert.strictEqual(((await heartbeatRes.json()) as any).error?.code, 'EXAM_REVOKED');
+
+    const stateRevokedRes = await fetch(`${baseUrl}/api/exams/attempts/${activeAttemptId}`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(stateRevokedRes.status, 410);
+    assert.strictEqual(((await stateRevokedRes.json()) as any).error?.code, 'EXAM_REVOKED');
+
+    const saveRevokedRes = await fetch(`${baseUrl}/api/exams/attempts/${activeAttemptId}/answers`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ question_id: activeRealQ.id, user_answer: 'TRUE' }),
+    });
+    assert.strictEqual(saveRevokedRes.status, 410);
+    assert.strictEqual(((await saveRevokedRes.json()) as any).error?.code, 'EXAM_REVOKED');
+
+    const submitRevokedRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${activeAttemptId}/sections/${activeSec1.id}/submit`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+      }
+    );
+    assert.strictEqual(submitRevokedRes.status, 410);
+    assert.strictEqual(((await submitRevokedRes.json()) as any).error?.code, 'EXAM_REVOKED');
+    console.log('  ✔ Đã thu hồi phiên thi sang CANCELLED và mọi API phòng thi trả 410 EXAM_REVOKED.');
+
+    // 9.5 Sau khi chuyển về DRAFT thì giáo viên được phép chỉnh sửa đề bình thường
+    const editAfterDraftRes = await fetch(`${baseUrl}/api/exams/${draftExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        ...updatePublishPayload,
+        status: 'DRAFT',
+        title: 'Đề nháp đã mở khóa sửa',
+      }),
+    });
+    assert.strictEqual(editAfterDraftRes.status, 200, 'Sửa đề sau khi chuyển về DRAFT phải thành công');
+    console.log('  ✔ Sửa đề thành công sau khi chuyển từ PUBLISHED về DRAFT.');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');

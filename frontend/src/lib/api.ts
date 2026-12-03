@@ -372,6 +372,10 @@ function buildHttpError(
     fallbackMsg;
   const error = new Error(errorMsg);
   (error as any).status = status;
+  (error as any).code =
+    data?.error?.code ||
+    data?.code ||
+    (status === 429 ? 'RATE_LIMIT_EXCEEDED' : `HTTP_${status}`);
   (error as any).retryAfterSeconds =
     data?.error?.details?.remainingSeconds ?? validRetry;
   (error as any).data = data || {

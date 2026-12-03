@@ -22,7 +22,6 @@ router.use(authenticate, authorize('ADMIN', 'CONTENT_EDITOR'));
 // 1. COLLECTIONS
 // ==========================================
 router.get('/collections', practiceAdminController.listCollections);
-router.get('/collections/summary', practiceAdminController.getCollectionsSummary);
 router.post('/collections', practiceAdminController.createCollection);
 router.get('/collections/:collectionId', practiceAdminController.getCollectionById);
 router.put('/collections/:collectionId', practiceAdminController.updateCollection);
@@ -37,7 +36,6 @@ router.get('/collections/:collectionId/versions', practiceAdminController.getVer
 router.post('/collections/:collectionId/versions', practiceAdminController.createVersionRevision);
 
 router.get('/versions/:versionId', practiceAdminController.getVersionDetail);
-// REVIEW: PRACTICE_NOT_USED_BY_FRONTEND — the API wrapper has no UI caller for version metadata updates; retain for other clients.
 router.put('/versions/:versionId', practiceAdminController.updateVersion);
 router.get('/versions/:versionId/preview', practiceAdminController.previewVersion);
 router.post('/versions/:versionId/validate', practiceAdminController.validateVersion);

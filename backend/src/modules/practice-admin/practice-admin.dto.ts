@@ -91,16 +91,6 @@ export const ListPracticeCollectionsQuerySchema = z.object({
 
 export type ListPracticeCollectionsQueryDto = z.infer<typeof ListPracticeCollectionsQuerySchema>;
 
-export const SummaryPracticeCollectionsQuerySchema = z.object({
-  levelCode: z.string().trim().toUpperCase().optional(),
-  category: z.enum(CATEGORIES).optional(),
-  status: z.enum(['DRAFT', 'IN_REVIEW', 'REVISION_REQUIRED', 'PUBLISHED', 'ARCHIVED']).optional(),
-  createdBy: z.coerce.number().int().positive().optional(),
-  search: z.string().trim().optional(),
-});
-
-export type SummaryPracticeCollectionsQueryDto = z.infer<typeof SummaryPracticeCollectionsQuerySchema>;
-
 // 2. Versions
 export const CreatePracticeVersionSchema = z.object({
   sourceVersionId: z.number().int().positive('sourceVersionId phải là số nguyên dương').optional(),

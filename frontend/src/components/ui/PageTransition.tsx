@@ -13,7 +13,7 @@ interface PageTransitionProps {
  */
 export const PageTransition: React.FC<PageTransitionProps> = ({ routeKey, children }) => {
   return (
-    <div className="w-full min-w-0 flex-1 flex flex-col min-h-0 overflow-hidden">
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* Top shimmer bar */}
       <motion.div
         key={`bar-${routeKey}`}
@@ -26,7 +26,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ routeKey, childr
       />
       <motion.div
         key={routeKey}
-        className="w-full min-w-0 flex-1 flex flex-col min-h-0 overflow-hidden"
+        className="flex-1 flex flex-col min-h-0 overflow-hidden"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}

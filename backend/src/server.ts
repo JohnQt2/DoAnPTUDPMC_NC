@@ -15,12 +15,8 @@ async function bootstrap() {
       console.warn('Exam seed check notice:', seedErr);
     }
 
-    // Khởi chạy cron scheduler nhắc học hằng ngày (tắt khi DISABLE_BACKGROUND_JOBS=true)
-    if (process.env.DISABLE_BACKGROUND_JOBS === 'true') {
-      console.log('[BackgroundJobs] Disabled by DISABLE_BACKGROUND_JOBS=true');
-    } else {
-      studyReminderJob.start();
-    }
+    // Khởi chạy cron scheduler nhắc học hằng ngày
+    studyReminderJob.start();
 
     const server = app.listen(env.PORT, () => {
       console.log('====================================================');

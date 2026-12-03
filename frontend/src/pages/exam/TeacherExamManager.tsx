@@ -91,24 +91,33 @@ function renumberExamSections(rawSections: SectionDraft[]): SectionDraft[] {
   }));
 }
 
+function isManagedMediaUrl(url?: string | null): boolean {
+  if (!url) return false;
+  const cleanUrl = url.trim().split('?')[0];
+  if (cleanUrl.startsWith('/uploads/exams/')) return true;
+  if (/^https?:\/\/[^/]*\.r2\.dev\/exams\/.+/i.test(cleanUrl)) return true;
+  if (/^https?:\/\/[^/]+\/exams\/[^/?#]+__[^/?#]+$/i.test(cleanUrl)) return true;
+  return false;
+}
+
 function getDisplayMediaName(url: string, uploadedNames?: Record<string, string>): string {
   if (!url) return '';
   if (uploadedNames?.[url]) return uploadedNames[url];
   const cleanUrl = url.trim().split('?')[0];
-  if (cleanUrl.startsWith('/uploads/exams/')) {
+  if (isManagedMediaUrl(cleanUrl)) {
     const fileName = cleanUrl.slice(cleanUrl.lastIndexOf('/') + 1);
     const sepIdx = fileName.indexOf('__');
-    if (sepIdx !== -1 && sepIdx + 2 < fileName.length) {
-      return fileName.slice(sepIdx + 2);
+    const rawName =
+      sepIdx !== -1 && sepIdx + 2 < fileName.length
+        ? fileName.slice(sepIdx + 2)
+        : fileName;
+    try {
+      return decodeURIComponent(rawName);
+    } catch {
+      return rawName;
     }
-    return fileName;
   }
   return url;
-}
-
-function isServerExamMediaUrl(url?: string | null): boolean {
-  if (!url) return false;
-  return url.trim().split('?')[0].startsWith('/uploads/exams/');
 }
 
 export interface SectionDraft {
@@ -677,7 +686,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       inputEl.value = '';
     }
     const cleanUrl = url.trim();
-    if (cleanUrl.startsWith('/uploads/exams/')) {
+    if (isManagedMediaUrl(cleanUrl)) {
       void api
         .delete('/exams/upload-media', { body: JSON.stringify({ url: cleanUrl }) })
         .catch(() => {});
@@ -717,7 +726,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     mediaKind: 'audio' | 'image',
     variant: 'section' | 'question'
   ) => {
-    if (isServerExamMediaUrl(value)) {
+    if (isManagedMediaUrl(value)) {
       const displayName = getDisplayMediaName(value, uploadedMediaNames);
       return (
         <div
@@ -1018,6 +1027,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
   // Lưu đề thi (DRAFT hoặc PUBLISHED)
   const handleSaveExam = async (targetStatus?: 'DRAFT' | 'PUBLISHED') => {
+    if (saving) return;
     const saveStatus = targetStatus || status;
     const normalizedCode = code.trim().toUpperCase();
 
@@ -1202,7 +1212,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
             <div>
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-100 text-rose-700">
-                  QUẢN TRỊ VIÊN / BIÊN TẬP VIÊN
+                  {user?.role === 'ADMIN' ? 'QUẢN TRỊ VIÊN' : 'BIÊN TẬP VIÊN'}
                 </span>
                 <h1 className="text-lg font-bold tracking-tight text-stone-900">
                   Quản lý Đề thi Thử HSK Trực tiếp

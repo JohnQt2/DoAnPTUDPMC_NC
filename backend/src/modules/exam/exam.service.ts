@@ -380,12 +380,12 @@ export class ExamService {
             });
           }
 
-          // Dịch tạm order_index sang vùng +10000 để tránh P2002 (exam_id, order_index) khi đổi thứ tự
+          // Dịch tạm order_index sang giá trị âm duy nhất (-sec.id) để tránh va chạm P2002 (exam_id, order_index)
           for (const sec of existingSections) {
             if (keptIds.has(sec.id)) {
               await tx.examSection.update({
                 where: { id: sec.id },
-                data: { order_index: sec.order_index + 10000 },
+                data: { order_index: -sec.id },
               });
             }
           }
@@ -412,6 +412,13 @@ export class ExamService {
           },
         });
         savedExamId = created.id;
+        // Dọn phòng vệ trường hợp SQLite còn sót bản ghi ExamSection/ExamQuestion mồ côi trùng exam_id
+        await tx.examQuestion.deleteMany({
+          where: { section: { exam_id: savedExamId } },
+        });
+        await tx.examSection.deleteMany({
+          where: { exam_id: savedExamId },
+        });
       }
 
       // Luôn tự đánh lại order_index tuần tự 1..N trên server cho sections & questions

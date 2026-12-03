@@ -1,0 +1,23 @@
+{
+  "levelCode": "HSK3",
+  "levelName": "HSK Cấp độ 3",
+  "description": "HSK 3 Standard Course Workbook",
+  "lessons": [
+    {
+      "lessonNumber": 1,
+      "titleZh": "周末你有什么打算？",
+      "titlePinyin": "Zhōumò nǐ yǒu shénme dǎsuàn?",
+      "titleVi": "Bài 1: Anh dự định làm gì vào cuối tuần vậy?",
+      "detailFile": "lessons/lesson-01.json",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "lessonNumber": 2,
+      "titleZh": "他什么时候回来？",
+      "titlePinyin": "Tā shénme shíhou huílai?",
+      "titleVi": "Bài 2: Khi nào anh ấy quay về?",
+      "detailFile": "lessons/lesson-02.json",
+      "status": "NEEDS_REVIEW"
+    }
+  ]
+}

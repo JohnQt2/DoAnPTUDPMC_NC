@@ -1,0 +1,392 @@
+[
+  {
+    "collectionId": 163,
+    "code": "PHASE1-TEXTINPUT-1795677972201",
+    "status": "PUBLISHED",
+    "currentVersionId": 219,
+    "versions": [
+      {
+        "id": 219,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-26T07:26:12.251Z",
+    "updatedAt": "2026-11-26T07:26:12.468Z"
+  },
+  {
+    "collectionId": 169,
+    "code": "TEST-E2E-1795677972832",
+    "status": "PUBLISHED",
+    "currentVersionId": 227,
+    "versions": [
+      {
+        "id": 225,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 227,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-26T07:26:12.870Z",
+    "updatedAt": "2026-11-26T07:26:13.271Z"
+  },
+  {
+    "collectionId": 173,
+    "code": "PHASE1-TEXTINPUT-1795971559428",
+    "status": "PUBLISHED",
+    "currentVersionId": 232,
+    "versions": [
+      {
+        "id": 232,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T16:59:20.018Z",
+    "updatedAt": "2026-11-29T16:59:20.904Z"
+  },
+  {
+    "collectionId": 174,
+    "code": "PHASE1-TEXTINPUT-1795972715546",
+    "status": "PUBLISHED",
+    "currentVersionId": 234,
+    "versions": [
+      {
+        "id": 234,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T17:18:35.612Z",
+    "updatedAt": "2026-11-29T17:18:35.790Z"
+  },
+  {
+    "collectionId": 185,
+    "code": "TEST-E2E-1795972744354",
+    "status": "PUBLISHED",
+    "currentVersionId": 248,
+    "versions": [
+      {
+        "id": 247,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 248,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T17:19:04.367Z",
+    "updatedAt": "2026-11-29T17:19:04.715Z"
+  },
+  {
+    "collectionId": 200,
+    "code": "TEST-E2E-1795975601467",
+    "status": "PUBLISHED",
+    "currentVersionId": 269,
+    "versions": [
+      {
+        "id": 268,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 269,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T18:06:41.480Z",
+    "updatedAt": "2026-11-29T18:06:41.721Z"
+  },
+  {
+    "collectionId": 201,
+    "code": "PHASE1-TEXTINPUT-1795975612992",
+    "status": "PUBLISHED",
+    "currentVersionId": 270,
+    "versions": [
+      {
+        "id": 270,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T18:06:53.103Z",
+    "updatedAt": "2026-11-29T18:06:53.270Z"
+  },
+  {
+    "collectionId": 218,
+    "code": "TEST-E2E-1795977790293",
+    "status": "PUBLISHED",
+    "currentVersionId": 291,
+    "versions": [
+      {
+        "id": 290,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 291,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T18:43:10.303Z",
+    "updatedAt": "2026-11-29T18:43:10.753Z"
+  },
+  {
+    "collectionId": 219,
+    "code": "PHASE1-TEXTINPUT-1795977806834",
+    "status": "PUBLISHED",
+    "currentVersionId": 292,
+    "versions": [
+      {
+        "id": 292,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T18:43:26.954Z",
+    "updatedAt": "2026-11-29T18:43:27.268Z"
+  },
+  {
+    "collectionId": 221,
+    "code": "PHASE1-TEXTINPUT-1795978987146",
+    "status": "PUBLISHED",
+    "currentVersionId": 294,
+    "versions": [
+      {
+        "id": 294,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T19:03:07.881Z",
+    "updatedAt": "2026-11-29T19:03:09.913Z"
+  },
+  {
+    "collectionId": 233,
+    "code": "TEST-E2E-1795979019285",
+    "status": "PUBLISHED",
+    "currentVersionId": 310,
+    "versions": [
+      {
+        "id": 309,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 310,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T19:03:39.340Z",
+    "updatedAt": "2026-11-29T19:03:40.247Z"
+  },
+  {
+    "collectionId": 237,
+    "code": "PHASE1-TEXTINPUT-1795979051803",
+    "status": "PUBLISHED",
+    "currentVersionId": 315,
+    "versions": [
+      {
+        "id": 315,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T19:04:12.169Z",
+    "updatedAt": "2026-11-29T19:04:13.249Z"
+  },
+  {
+    "collectionId": 240,
+    "code": "TEST-E2E-1795979052898",
+    "status": "PUBLISHED",
+    "currentVersionId": 322,
+    "versions": [
+      {
+        "id": 318,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 322,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T19:04:12.935Z",
+    "updatedAt": "2026-11-29T19:04:14.356Z"
+  },
+  {
+    "collectionId": 251,
+    "code": "TEST-E2E-1795980551864",
+    "status": "PUBLISHED",
+    "currentVersionId": 337,
+    "versions": [
+      {
+        "id": 333,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 337,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T19:29:11.904Z",
+    "updatedAt": "2026-11-29T19:29:12.597Z"
+  },
+  {
+    "collectionId": 262,
+    "code": "PHASE1-TEXTINPUT-1795981755307",
+    "status": "PUBLISHED",
+    "currentVersionId": 347,
+    "versions": [
+      {
+        "id": 347,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 3,
+    "nonTestUserAttempts": 1,
+    "createdAt": "2026-11-29T19:49:15.829Z",
+    "updatedAt": "2026-11-29T19:49:17.458Z"
+  },
+  {
+    "collectionId": 267,
+    "code": "TEST-E2E-1795981756842",
+    "status": "PUBLISHED",
+    "currentVersionId": 357,
+    "versions": [
+      {
+        "id": 353,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 357,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T19:49:16.923Z",
+    "updatedAt": "2026-11-29T19:49:18.291Z"
+  },
+  {
+    "collectionId": 290,
+    "code": "PHASE1-TEXTINPUT-1795982415318",
+    "status": "PUBLISHED",
+    "currentVersionId": 382,
+    "versions": [
+      {
+        "id": 382,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T20:00:15.798Z",
+    "updatedAt": "2026-11-29T20:00:16.859Z"
+  },
+  {
+    "collectionId": 296,
+    "code": "TEST-E2E-1795982417202",
+    "status": "PUBLISHED",
+    "currentVersionId": 391,
+    "versions": [
+      {
+        "id": 388,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 391,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 2,
+    "nonTestUserAttempts": 0,
+    "createdAt": "2026-11-29T20:00:17.279Z",
+    "updatedAt": "2026-11-29T20:00:18.648Z"
+  },
+  {
+    "collectionId": 305,
+    "code": "PHASE1-TEXTINPUT-1795982656249",
+    "status": "PUBLISHED",
+    "currentVersionId": 401,
+    "versions": [
+      {
+        "id": 401,
+        "versionNumber": 1,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 4,
+    "nonTestUserAttempts": 2,
+    "createdAt": "2026-11-29T20:04:16.662Z",
+    "updatedAt": "2026-11-29T20:04:18.131Z"
+  },
+  {
+    "collectionId": 308,
+    "code": "TEST-E2E-1795982657728",
+    "status": "PUBLISHED",
+    "currentVersionId": 409,
+    "versions": [
+      {
+        "id": 404,
+        "versionNumber": 1,
+        "status": "RETIRED"
+      },
+      {
+        "id": 409,
+        "versionNumber": 2,
+        "status": "PUBLISHED"
+      }
+    ],
+    "attemptCount": 5,
+    "nonTestUserAttempts": 3,
+    "createdAt": "2026-11-29T20:04:17.891Z",
+    "updatedAt": "2026-11-29T20:04:19.647Z"
+  }
+]

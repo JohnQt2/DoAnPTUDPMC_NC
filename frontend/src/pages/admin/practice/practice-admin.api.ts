@@ -1,6 +1,7 @@
 import { api } from '../../../lib/api';
 import {
   PracticeCollectionListResponse,
+  PracticeCollectionFacetedSummary,
   PracticeAdminCollectionDetail,
   PracticeAdminVersionDetail,
   PracticeAdminVersionSummary,
@@ -20,6 +21,11 @@ export const practiceAdminApi = {
     params?: Record<string, string | number | boolean | undefined>,
     options?: { signal?: AbortSignal }
   ) => api.get<PracticeCollectionListResponse>(`${ADMIN_PRACTICE_BASE}/collections`, { params, ...options }),
+
+  getCollectionsSummary: (
+    params?: Record<string, string | number | boolean | undefined>,
+    options?: { signal?: AbortSignal }
+  ) => api.get<PracticeCollectionFacetedSummary>(`${ADMIN_PRACTICE_BASE}/collections/summary`, { params, ...options }),
 
   listLevels: () => api.get<PracticeLevelOption[]>('/practice/levels'),
 

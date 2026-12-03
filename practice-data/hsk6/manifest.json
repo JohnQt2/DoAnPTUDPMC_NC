@@ -1,0 +1,26 @@
+{
+  "levelCode": "HSK6",
+  "levelName": "HSK Cấp độ 6",
+  "level": {
+    "code": "HSK6",
+    "title": "HSK Cấp độ 6",
+    "description": "Giáo trình chuẩn HSK 6 (Tập 1) - Sách bài tập",
+    "orderIndex": 6
+  },
+  "lessons": [
+    {
+      "lessonNumber": 1,
+      "file": "lessons/lesson-01.json",
+      "collectionCode": "HSK6-WORKBOOK-L01",
+      "titleZh": "孩子给我们的启示",
+      "titleVi": "Bài 1: Điều con trẻ gợi mở cho chúng ta"
+    },
+    {
+      "lessonNumber": 2,
+      "file": "lessons/lesson-02.json",
+      "collectionCode": "HSK6-WORKBOOK-L02",
+      "titleZh": "父母之爱",
+      "titleVi": "Bài 2: Tình yêu của cha mẹ"
+    }
+  ]
+}

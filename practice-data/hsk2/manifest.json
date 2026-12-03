@@ -1,0 +1,19 @@
+{
+  "levelCode": "HSK2",
+  "levelName": "HSK Cấp độ 2",
+  "level": {
+    "code": "HSK2",
+    "title": "HSK Cấp độ 2",
+    "description": "Giáo trình chuẩn HSK 2 - Sách bài tập",
+    "orderIndex": 2
+  },
+  "lessons": [
+    {
+      "lessonNumber": 1,
+      "file": "lessons/lesson-01.json",
+      "collectionCode": "HSK2-WORKBOOK-L01",
+      "titleZh": "九月去北京旅游最好",
+      "titleVi": "Bài 1: Tháng 9 đi Bắc Kinh du lịch là tốt nhất"
+    }
+  ]
+}

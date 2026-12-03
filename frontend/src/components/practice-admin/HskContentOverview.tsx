@@ -13,6 +13,7 @@ import { PracticeCollectionSummaryCounts } from '../../pages/admin/practice/prac
 export interface HskContentOverviewProps {
   levelCode: string;
   summary: PracticeCollectionSummaryCounts;
+  summaryTotal: number;
   totalFiltered: number;
   workbookRealCount?: number;
   publishedWorkbookCount?: number;
@@ -26,10 +27,11 @@ export interface HskContentOverviewProps {
 export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
   levelCode,
   summary,
+  summaryTotal,
   totalFiltered,
-  workbookRealCount = 15,
-  publishedWorkbookCount = 2,
-  draftWorkbookCount = 13,
+  workbookRealCount = 0,
+  publishedWorkbookCount = 0,
+  draftWorkbookCount = 0,
   statusFilter,
   onSelectStatusFilter,
   hideTestData,
@@ -39,7 +41,7 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
     {
       key: 'ALL',
       title: 'Tất cả',
-      count: totalFiltered,
+      count: summaryTotal,
       icon: Layers,
       color: 'text-slate-600 dark:text-slate-300',
       activeBorder: 'border-slate-400 dark:border-slate-500',
@@ -95,7 +97,11 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
           </h2>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
             <span className="font-semibold text-slate-700 dark:text-slate-300">
-              Đã tạo Collection: {workbookRealCount}/15 bài theo sách
+              Tổng Collection: {workbookRealCount}
+            </span>
+            <span>·</span>
+            <span className="text-slate-500 dark:text-slate-400">
+              Tìm thấy: {totalFiltered} kết quả
             </span>
             <span>·</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">
@@ -134,7 +140,7 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="grid w-full grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
         {cards.map((card) => {
           const Icon = card.icon;
           const active = statusFilter === card.key;
@@ -145,17 +151,17 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
               type="button"
               aria-pressed={active}
               onClick={() => onSelectStatusFilter(card.key)}
-              className={`rounded-2xl border p-3.5 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${
+              className={`flex min-h-[86px] flex-col justify-between rounded-2xl border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${
                 active
                   ? `border-rose-500 bg-rose-50/70 shadow-sm dark:bg-rose-950/30 ${card.activeBorder}`
-                  : 'border-slate-200 bg-white/70 hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-900'
+                  : 'border-slate-200 bg-white/80 hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-900'
               }`}
             >
-              <span className={`flex items-center gap-1.5 text-xs font-bold ${card.color}`}>
-                <Icon className="h-4 w-4" />
-                {card.title}
+              <span className={`flex items-center gap-1.5 text-xs font-bold leading-none ${card.color}`}>
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{card.title}</span>
               </span>
-              <span className="mt-2 block text-2xl font-black text-slate-900 dark:text-slate-50">
+              <span className="mt-2 block text-2xl font-black leading-none tabular-nums text-slate-900 dark:text-slate-50">
                 {card.count}
               </span>
             </button>

@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-01T17:10:15.995Z",
+  "dryRun": false,
+  "targetLevel": "HSK1",
+  "stats": {
+    "created": 0,
+    "updated": 2,
+    "unchanged": 88,
+    "failed": 0,
+    "byEntity": {
+      "levels": {
+        "created": 0,
+        "updated": 0,
+        "unchanged": 1
+      },
+      "lessons": {
+        "created": 0,
+        "updated": 0,
+        "unchanged": 1
+      },
+      "exerciseSets": {
+        "created": 0,
+        "updated": 0,
+        "unchanged": 6
+      },
+      "questions": {
+        "created": 0,
+        "updated": 2,
+        "unchanged": 80
+      }
+    }
+  }
+}

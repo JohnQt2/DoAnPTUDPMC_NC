@@ -1,0 +1,2012 @@
+{
+  "levelCode": "HSK3",
+  "lessonNumber": 1,
+  "collectionCode": "HSK3-WORKBOOK-L01",
+  "titleZh": "周末你有什么打算？",
+  "titlePinyin": "Zhōumò nǐ yǒu shénme dǎsuàn?",
+  "titleVi": "Bài 1: Anh dự định làm gì vào cuối tuần vậy?",
+  "sortOrder": 1,
+  "exerciseSets": [
+    {
+      "code": "HSK3-L01-LISTENING",
+      "skill": "LISTENING",
+      "titleZh": "一、听力",
+      "titleVi": "Phần 1: Nghe hiểu",
+      "instructions": "第1-5题：听对话，选择与对话内容一致的图片；第6-10题：听句子，判断对错。",
+      "estimatedMinutes": 15,
+      "audioUrl": "/media/practice/hsk3/audio/01.mp3",
+      "questions": [
+        {
+          "code": "HSK3-L01-LISTENING-Q01",
+          "type": "IMAGE_CHOICE",
+          "prompt": {
+            "instruction": "听对话，选择与对话内容一致的图片 (Nghe đối thoại, chọn hình phù hợp)",
+            "itemNumber": 1,
+            "options": [
+              {
+                "key": "A",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+              },
+              {
+                "key": "B",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+              },
+              {
+                "key": "C",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+              },
+              {
+                "key": "D",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+              },
+              {
+                "key": "E",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+              },
+              {
+                "key": "F",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+              }
+            ]
+          },
+          "answer": {
+            "value": "F"
+          },
+          "score": 1,
+          "sourcePage": 5,
+          "verificationStatus": "VERIFIED",
+          "options": [
+            {
+              "key": "A",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+            },
+            {
+              "key": "B",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+            },
+            {
+              "key": "C",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+            },
+            {
+              "key": "D",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+            },
+            {
+              "key": "E",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+            },
+            {
+              "key": "F",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+            }
+          ]
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q02",
+          "type": "IMAGE_CHOICE",
+          "prompt": {
+            "instruction": "听对话，选择与对话内容一致的图片 (Nghe đối thoại, chọn hình phù hợp)",
+            "itemNumber": 2,
+            "options": [
+              {
+                "key": "A",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+              },
+              {
+                "key": "B",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+              },
+              {
+                "key": "C",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+              },
+              {
+                "key": "D",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+              },
+              {
+                "key": "E",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+              },
+              {
+                "key": "F",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+              }
+            ]
+          },
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 5,
+          "verificationStatus": "VERIFIED",
+          "options": [
+            {
+              "key": "A",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+            },
+            {
+              "key": "B",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+            },
+            {
+              "key": "C",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+            },
+            {
+              "key": "D",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+            },
+            {
+              "key": "E",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+            },
+            {
+              "key": "F",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+            }
+          ]
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q03",
+          "type": "IMAGE_CHOICE",
+          "prompt": {
+            "instruction": "听对话，选择与对话内容一致的图片 (Nghe đối thoại, chọn hình phù hợp)",
+            "itemNumber": 3,
+            "options": [
+              {
+                "key": "A",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+              },
+              {
+                "key": "B",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+              },
+              {
+                "key": "C",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+              },
+              {
+                "key": "D",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+              },
+              {
+                "key": "E",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+              },
+              {
+                "key": "F",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+              }
+            ]
+          },
+          "answer": {
+            "value": "E"
+          },
+          "score": 1,
+          "sourcePage": 5,
+          "verificationStatus": "VERIFIED",
+          "options": [
+            {
+              "key": "A",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+            },
+            {
+              "key": "B",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+            },
+            {
+              "key": "C",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+            },
+            {
+              "key": "D",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+            },
+            {
+              "key": "E",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+            },
+            {
+              "key": "F",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+            }
+          ]
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q04",
+          "type": "IMAGE_CHOICE",
+          "prompt": {
+            "instruction": "听对话，选择与对话内容一致的图片 (Nghe đối thoại, chọn hình phù hợp)",
+            "itemNumber": 4,
+            "options": [
+              {
+                "key": "A",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+              },
+              {
+                "key": "B",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+              },
+              {
+                "key": "C",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+              },
+              {
+                "key": "D",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+              },
+              {
+                "key": "E",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+              },
+              {
+                "key": "F",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+              }
+            ]
+          },
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 5,
+          "verificationStatus": "VERIFIED",
+          "options": [
+            {
+              "key": "A",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+            },
+            {
+              "key": "B",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+            },
+            {
+              "key": "C",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+            },
+            {
+              "key": "D",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+            },
+            {
+              "key": "E",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+            },
+            {
+              "key": "F",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+            }
+          ]
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q05",
+          "type": "IMAGE_CHOICE",
+          "prompt": {
+            "instruction": "听对话，选择与对话内容一致的图片 (Nghe đối thoại, chọn hình phù hợp)",
+            "itemNumber": 5,
+            "options": [
+              {
+                "key": "A",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+              },
+              {
+                "key": "B",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+              },
+              {
+                "key": "C",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+              },
+              {
+                "key": "D",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+              },
+              {
+                "key": "E",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+              },
+              {
+                "key": "F",
+                "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+              }
+            ]
+          },
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 5,
+          "verificationStatus": "VERIFIED",
+          "options": [
+            {
+              "key": "A",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-a.png"
+            },
+            {
+              "key": "B",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-b.png"
+            },
+            {
+              "key": "C",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-c.png"
+            },
+            {
+              "key": "D",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-d.png"
+            },
+            {
+              "key": "E",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-e.png"
+            },
+            {
+              "key": "F",
+              "imageUrl": "/media/practice/hsk3/images/hsk3-l01-listening-opt-f.png"
+            }
+          ]
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q06",
+          "type": "TRUE_FALSE",
+          "prompt": {
+            "instruction": "听句子，判断对错 (Nghe câu và phán đoán đúng sai)",
+            "questionText": "6. 他不喜欢这个电影。"
+          },
+          "answer": {
+            "value": true
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q07",
+          "type": "TRUE_FALSE",
+          "prompt": {
+            "instruction": "听句子，判断对错 (Nghe câu và phán đoán đúng sai)",
+            "questionText": "7. 他一点儿也不着急。"
+          },
+          "answer": {
+            "value": false
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q08",
+          "type": "TRUE_FALSE",
+          "prompt": {
+            "instruction": "听句子，判断对错 (Nghe câu và phán đoán đúng sai)",
+            "questionText": "8. 他考试考得很好。"
+          },
+          "answer": {
+            "value": false
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q09",
+          "type": "TRUE_FALSE",
+          "prompt": {
+            "instruction": "听句子，判断对错 (Nghe câu và phán đoán đúng sai)",
+            "questionText": "9. 他还没想好去哪儿旅游。"
+          },
+          "answer": {
+            "value": true
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q10",
+          "type": "TRUE_FALSE",
+          "prompt": {
+            "instruction": "听句子，判断对错 (Nghe câu và phán đoán đúng sai)",
+            "questionText": "10. 家里还有很多鸡蛋。"
+          },
+          "answer": {
+            "value": false
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q11",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听短对话，选择正确答案 (Nghe đoạn đối thoại ngắn và chọn đáp án đúng)",
+            "questionText": "11.",
+            "options": [
+              {
+                "key": "A",
+                "label": "送朋友",
+                "text": "送朋友"
+              },
+              {
+                "key": "B",
+                "label": "送衣服",
+                "text": "送衣服"
+              },
+              {
+                "key": "C",
+                "label": "去外边",
+                "text": "去外边"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "送朋友",
+              "text": "送朋友"
+            },
+            {
+              "key": "B",
+              "label": "送衣服",
+              "text": "送衣服"
+            },
+            {
+              "key": "C",
+              "label": "去外边",
+              "text": "去外边"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q12",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听短对话，选择正确答案 (Nghe đoạn đối thoại ngắn và chọn đáp án đúng)",
+            "questionText": "12.",
+            "options": [
+              {
+                "key": "A",
+                "label": "去过一次南方",
+                "text": "去过一次南方"
+              },
+              {
+                "key": "B",
+                "label": "上个月去了南方",
+                "text": "上个月去了南方"
+              },
+              {
+                "key": "C",
+                "label": "很想去南方",
+                "text": "很想去南方"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "去过一次南方",
+              "text": "去过一次南方"
+            },
+            {
+              "key": "B",
+              "label": "上个月去了南方",
+              "text": "上个月去了南方"
+            },
+            {
+              "key": "C",
+              "label": "很想去南方",
+              "text": "很想去南方"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q13",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听短对话，选择正确答案 (Nghe đoạn đối thoại ngắn và chọn đáp án đúng)",
+            "questionText": "13.",
+            "options": [
+              {
+                "key": "A",
+                "label": "买东西",
+                "text": "买东西"
+              },
+              {
+                "key": "B",
+                "label": "搬东西",
+                "text": "搬东西"
+              },
+              {
+                "key": "C",
+                "label": "找儿子",
+                "text": "找儿子"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "买东西",
+              "text": "买东西"
+            },
+            {
+              "key": "B",
+              "label": "搬东西",
+              "text": "搬东西"
+            },
+            {
+              "key": "C",
+              "label": "找儿子",
+              "text": "找儿子"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q14",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听短对话，选择正确答案 (Nghe đoạn đối thoại ngắn và chọn đáp án đúng)",
+            "questionText": "14.",
+            "options": [
+              {
+                "key": "A",
+                "label": "票卖完了",
+                "text": "票卖完了"
+              },
+              {
+                "key": "B",
+                "label": "没有好看的电影",
+                "text": "没有好看的电影"
+              },
+              {
+                "key": "C",
+                "label": "没带钱",
+                "text": "没带钱"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "票卖完了",
+              "text": "票卖完了"
+            },
+            {
+              "key": "B",
+              "label": "没有好看的电影",
+              "text": "没有好看的电影"
+            },
+            {
+              "key": "C",
+              "label": "没带钱",
+              "text": "没带钱"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q15",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听短对话，选择正确答案 (Nghe đoạn đối thoại ngắn và chọn đáp án đúng)",
+            "questionText": "15.",
+            "options": [
+              {
+                "key": "A",
+                "label": "他带地图了",
+                "text": "他带地图了"
+              },
+              {
+                "key": "B",
+                "label": "他没带地图",
+                "text": "他没带地图"
+              },
+              {
+                "key": "C",
+                "label": "他知道这是哪儿",
+                "text": "他知道这是哪儿"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "他带地图了",
+              "text": "他带地图了"
+            },
+            {
+              "key": "B",
+              "label": "他没带地图",
+              "text": "他没带地图"
+            },
+            {
+              "key": "C",
+              "label": "他知道这是哪儿",
+              "text": "他知道这是哪儿"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 6,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q16",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听长对话，选择正确答案 (Nghe đoạn đối thoại dài và chọn đáp án đúng)",
+            "questionText": "16.",
+            "options": [
+              {
+                "key": "A",
+                "label": "公司南边",
+                "text": "公司南边"
+              },
+              {
+                "key": "B",
+                "label": "医院北边",
+                "text": "医院北边"
+              },
+              {
+                "key": "C",
+                "label": "医院北门",
+                "text": "医院北门"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "公司南边",
+              "text": "公司南边"
+            },
+            {
+              "key": "B",
+              "label": "医院北边",
+              "text": "医院北边"
+            },
+            {
+              "key": "C",
+              "label": "医院北门",
+              "text": "医院北门"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 7,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q17",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听长对话，选择正确答案 (Nghe đoạn đối thoại dài và chọn đáp án đúng)",
+            "questionText": "17.",
+            "options": [
+              {
+                "key": "A",
+                "label": "谢谢",
+                "text": "谢谢"
+              },
+              {
+                "key": "B",
+                "label": "漂亮",
+                "text": "漂亮"
+              },
+              {
+                "key": "C",
+                "label": "还没有名字",
+                "text": "还没有名字"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "谢谢",
+              "text": "谢谢"
+            },
+            {
+              "key": "B",
+              "label": "漂亮",
+              "text": "漂亮"
+            },
+            {
+              "key": "C",
+              "label": "还没有名字",
+              "text": "还没有名字"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 7,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q18",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听长对话，选择正确答案 (Nghe đoạn đối thoại dài và chọn đáp án đúng)",
+            "questionText": "18.",
+            "options": [
+              {
+                "key": "A",
+                "label": "没去过那个饭馆",
+                "text": "没去过那个饭馆"
+              },
+              {
+                "key": "B",
+                "label": "晚上没有时间",
+                "text": "晚上没有时间"
+              },
+              {
+                "key": "C",
+                "label": "要请男的吃饭",
+                "text": "要请男的吃饭"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "没去过那个饭馆",
+              "text": "没去过那个饭馆"
+            },
+            {
+              "key": "B",
+              "label": "晚上没有时间",
+              "text": "晚上没有时间"
+            },
+            {
+              "key": "C",
+              "label": "要请男的吃饭",
+              "text": "要请男的吃饭"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 7,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q19",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听长对话，选择正确答案 (Nghe đoạn đối thoại dài và chọn đáp án đúng)",
+            "questionText": "19.",
+            "options": [
+              {
+                "key": "A",
+                "label": "考得不好",
+                "text": "考得不好"
+              },
+              {
+                "key": "B",
+                "label": "没带手表",
+                "text": "没带手表"
+              },
+              {
+                "key": "C",
+                "label": "还没复习",
+                "text": "还没复习"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "考得不好",
+              "text": "考得不好"
+            },
+            {
+              "key": "B",
+              "label": "没带手表",
+              "text": "没带手表"
+            },
+            {
+              "key": "C",
+              "label": "还没复习",
+              "text": "还没复习"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 7,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-LISTENING-Q20",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听长对话，选择正确答案 (Nghe đoạn đối thoại dài và chọn đáp án đúng)",
+            "questionText": "20.",
+            "options": [
+              {
+                "key": "A",
+                "label": "爱买书",
+                "text": "爱买书"
+              },
+              {
+                "key": "B",
+                "label": "爱看书",
+                "text": "爱看书"
+              },
+              {
+                "key": "C",
+                "label": "读了一本书",
+                "text": "读了一本书"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "爱买书",
+              "text": "爱买书"
+            },
+            {
+              "key": "B",
+              "label": "爱看书",
+              "text": "爱看书"
+            },
+            {
+              "key": "C",
+              "label": "读了一本书",
+              "text": "读了一本书"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 7,
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "code": "HSK3-L01-READING",
+      "titleZh": "二、阅读",
+      "titleVi": "Phần 2: Đọc hiểu",
+      "skill": "READING",
+      "orderIndex": 2,
+      "sourcePageRange": "8-9",
+      "questions": [
+        {
+          "code": "HSK3-L01-READING-Q21",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择与下列句子对应的答语或问句 (Chọn câu đối thoại tương ứng)",
+            "questionText": "21. 你怎么了？今天一点儿东西都没吃。",
+            "options": [
+              {
+                "key": "A",
+                "label": "不是，我一直在这家医院工作。",
+                "text": "不是，我一直在这家医院工作。"
+              },
+              {
+                "key": "B",
+                "label": "对不起，周老师现在不在。",
+                "text": "对不起，周老师现在不在。"
+              },
+              {
+                "key": "C",
+                "label": "今天学校里一个人都没有，大家都去哪儿了？",
+                "text": "今天学校里一个人都没有，大家都去哪儿了？"
+              },
+              {
+                "key": "D",
+                "label": "周末有时间吗？我打算请你吃个饭。",
+                "text": "周末有时间吗？我打算请你吃个饭。"
+              },
+              {
+                "key": "E",
+                "label": "当然。我们先坐公共汽车，然后换地铁。",
+                "text": "当然。我们先坐公共汽车，然后换地铁。"
+              },
+              {
+                "key": "F",
+                "label": "可能是工作太累，生病了。",
+                "text": "可能是工作太累，生病了。"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "不是，我一直在这家医院工作。",
+              "text": "不是，我一直在这家医院工作。"
+            },
+            {
+              "key": "B",
+              "label": "对不起，周老师现在不在。",
+              "text": "对不起，周老师现在不在。"
+            },
+            {
+              "key": "C",
+              "label": "今天学校里一个人都没有，大家都去哪儿了？",
+              "text": "今天学校里一个人都没有，大家都去哪儿了？"
+            },
+            {
+              "key": "D",
+              "label": "周末有时间吗？我打算请你吃个饭。",
+              "text": "周末有时间吗？我打算请你吃个饭。"
+            },
+            {
+              "key": "E",
+              "label": "当然。我们先坐公共汽车，然后换地铁。",
+              "text": "当然。我们先坐公共汽车，然后换地铁。"
+            },
+            {
+              "key": "F",
+              "label": "可能是工作太累，生病了。",
+              "text": "可能是工作太累，生病了。"
+            }
+          ],
+          "answer": {
+            "value": "F"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q22",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择与下列句子对应的答语或问句 (Chọn câu đối thoại tương ứng)",
+            "questionText": "22. 今天是周末，你去学校做什么？",
+            "options": [
+              {
+                "key": "A",
+                "label": "不是，我一直在这家医院工作。",
+                "text": "不是，我一直在这家医院工作。"
+              },
+              {
+                "key": "B",
+                "label": "对不起，周老师现在不在。",
+                "text": "对不起，周老师现在不在。"
+              },
+              {
+                "key": "C",
+                "label": "今天学校里一个人都没有，大家都去哪儿了？",
+                "text": "今天学校里一个人都没有，大家都去哪儿了？"
+              },
+              {
+                "key": "D",
+                "label": "周末有时间吗？我打算请你吃个饭。",
+                "text": "周末有时间吗？我打算请你吃个饭。"
+              },
+              {
+                "key": "E",
+                "label": "当然。我们先坐公共汽车，然后换地铁。",
+                "text": "当然。我们先坐公共汽车，然后换地铁。"
+              },
+              {
+                "key": "F",
+                "label": "可能是工作太累，生病了。",
+                "text": "可能是工作太累，生病了。"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "不是，我一直在这家医院工作。",
+              "text": "不是，我一直在这家医院工作。"
+            },
+            {
+              "key": "B",
+              "label": "对不起，周老师现在不在。",
+              "text": "对不起，周老师现在不在。"
+            },
+            {
+              "key": "C",
+              "label": "今天学校里一个人都没有，大家都去哪儿了？",
+              "text": "今天学校里一个人都没有，大家都去哪儿了？"
+            },
+            {
+              "key": "D",
+              "label": "周末有时间吗？我打算请你吃个饭。",
+              "text": "周末有时间吗？我打算请你吃个饭。"
+            },
+            {
+              "key": "E",
+              "label": "当然。我们先坐公共汽车，然后换地铁。",
+              "text": "当然。我们先坐公共汽车，然后换地铁。"
+            },
+            {
+              "key": "F",
+              "label": "可能是工作太累，生病了。",
+              "text": "可能是工作太累，生病了。"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q23",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择与下列句子对应的答语或问句 (Chọn câu đối thoại tương ứng)",
+            "questionText": "23. 好啊，哪天？",
+            "options": [
+              {
+                "key": "A",
+                "label": "不是，我一直在这家医院工作。",
+                "text": "不是，我一直在这家医院工作。"
+              },
+              {
+                "key": "B",
+                "label": "对不起，周老师现在不在。",
+                "text": "对不起，周老师现在不在。"
+              },
+              {
+                "key": "C",
+                "label": "今天学校里一个人都没有，大家都去哪儿了？",
+                "text": "今天学校里一个人都没有，大家都去哪儿了？"
+              },
+              {
+                "key": "D",
+                "label": "周末有时间吗？我打算请你吃个饭。",
+                "text": "周末有时间吗？我打算请你吃个饭。"
+              },
+              {
+                "key": "E",
+                "label": "当然。我们先坐公共汽车，然后换地铁。",
+                "text": "当然。我们先坐公共汽车，然后换地铁。"
+              },
+              {
+                "key": "F",
+                "label": "可能是工作太累，生病了。",
+                "text": "可能是工作太累，生病了。"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "不是，我一直在这家医院工作。",
+              "text": "不是，我一直在这家医院工作。"
+            },
+            {
+              "key": "B",
+              "label": "对不起，周老师现在不在。",
+              "text": "对不起，周老师现在不在。"
+            },
+            {
+              "key": "C",
+              "label": "今天学校里一个人都没有，大家都去哪儿了？",
+              "text": "今天学校里一个人都没有，大家都去哪儿了？"
+            },
+            {
+              "key": "D",
+              "label": "周末有时间吗？我打算请你吃个饭。",
+              "text": "周末有时间吗？我打算请你吃个饭。"
+            },
+            {
+              "key": "E",
+              "label": "当然。我们先坐公共汽车，然后换地铁。",
+              "text": "当然。我们先坐公共汽车，然后换地铁。"
+            },
+            {
+              "key": "F",
+              "label": "可能是工作太累，生病了。",
+              "text": "可能是工作太累，生病了。"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q24",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择与下列句子对应的答语或问句 (Chọn câu đối thoại tương ứng)",
+            "questionText": "24. 你是新来的医生吗？",
+            "options": [
+              {
+                "key": "A",
+                "label": "不是，我一直在这家医院工作。",
+                "text": "不是，我一直在这家医院工作。"
+              },
+              {
+                "key": "B",
+                "label": "对不起，周老师现在不在。",
+                "text": "对不起，周老师现在不在。"
+              },
+              {
+                "key": "C",
+                "label": "今天学校里一个人都没有，大家都去哪儿了？",
+                "text": "今天学校里一个人都没有，大家都去哪儿了？"
+              },
+              {
+                "key": "D",
+                "label": "周末有时间吗？我打算请你吃个饭。",
+                "text": "周末有时间吗？我打算请你吃个饭。"
+              },
+              {
+                "key": "E",
+                "label": "当然。我们先坐公共汽车，然后换地铁。",
+                "text": "当然。我们先坐公共汽车，然后换地铁。"
+              },
+              {
+                "key": "F",
+                "label": "可能是工作太累，生病了。",
+                "text": "可能是工作太累，生病了。"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "不是，我一直在这家医院工作。",
+              "text": "不是，我一直在这家医院工作。"
+            },
+            {
+              "key": "B",
+              "label": "对不起，周老师现在不在。",
+              "text": "对不起，周老师现在不在。"
+            },
+            {
+              "key": "C",
+              "label": "今天学校里一个人都没有，大家都去哪儿了？",
+              "text": "今天学校里一个人都没有，大家都去哪儿了？"
+            },
+            {
+              "key": "D",
+              "label": "周末有时间吗？我打算请你吃个饭。",
+              "text": "周末有时间吗？我打算请你吃个饭。"
+            },
+            {
+              "key": "E",
+              "label": "当然。我们先坐公共汽车，然后换地铁。",
+              "text": "当然。我们先坐公共汽车，然后换地铁。"
+            },
+            {
+              "key": "F",
+              "label": "可能是工作太累，生病了。",
+              "text": "可能是工作太累，生病了。"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q25",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择与下列句子对应的答语或问句 (Chọn câu đối thoại tương ứng)",
+            "questionText": "25. 那我明天再来吧，谢谢。",
+            "options": [
+              {
+                "key": "A",
+                "label": "不是，我一直在这家医院工作。",
+                "text": "不是，我一直在这家医院工作。"
+              },
+              {
+                "key": "B",
+                "label": "对不起，周老师现在不在。",
+                "text": "对不起，周老师现在不在。"
+              },
+              {
+                "key": "C",
+                "label": "今天学校里一个人都没有，大家都去哪儿了？",
+                "text": "今天学校里一个人都没有，大家都去哪儿了？"
+              },
+              {
+                "key": "D",
+                "label": "周末有时间吗？我打算请你吃个饭。",
+                "text": "周末有时间吗？我打算请你吃个饭。"
+              },
+              {
+                "key": "E",
+                "label": "当然。我们先坐公共汽车，然后换地铁。",
+                "text": "当然。我们先坐公共汽车，然后换地铁。"
+              },
+              {
+                "key": "F",
+                "label": "可能是工作太累，生病了。",
+                "text": "可能是工作太累，生病了。"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "不是，我一直在这家医院工作。",
+              "text": "不是，我一直在这家医院工作。"
+            },
+            {
+              "key": "B",
+              "label": "对不起，周老师现在不在。",
+              "text": "对不起，周老师现在不在。"
+            },
+            {
+              "key": "C",
+              "label": "今天学校里一个人都没有，大家都去哪儿了？",
+              "text": "今天学校里一个人都没有，大家都去哪儿了？"
+            },
+            {
+              "key": "D",
+              "label": "周末有时间吗？我打算请你吃个饭。",
+              "text": "周末有时间吗？我打算请你吃个饭。"
+            },
+            {
+              "key": "E",
+              "label": "当然。我们先坐公共汽车，然后换地铁。",
+              "text": "当然。我们先坐公共汽车，然后换地铁。"
+            },
+            {
+              "key": "F",
+              "label": "可能是工作太累，生病了。",
+              "text": "可能是工作太累，生病了。"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q26",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择适当的词语填空 (Chọn từ thích hợp điền vào chỗ trống)",
+            "questionText": "26. 这几年我（ ）忙工作，没时间去旅游。",
+            "options": [
+              {
+                "key": "A",
+                "label": "一直",
+                "text": "一直"
+              },
+              {
+                "key": "B",
+                "label": "周末",
+                "text": "周末"
+              },
+              {
+                "key": "C",
+                "label": "带",
+                "text": "带"
+              },
+              {
+                "key": "D",
+                "label": "搬",
+                "text": "搬"
+              },
+              {
+                "key": "E",
+                "label": "声音",
+                "text": "声音"
+              },
+              {
+                "key": "F",
+                "label": "面包",
+                "text": "面包"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "一直",
+              "text": "一直"
+            },
+            {
+              "key": "B",
+              "label": "周末",
+              "text": "周末"
+            },
+            {
+              "key": "C",
+              "label": "带",
+              "text": "带"
+            },
+            {
+              "key": "D",
+              "label": "搬",
+              "text": "搬"
+            },
+            {
+              "key": "E",
+              "label": "声音",
+              "text": "声音"
+            },
+            {
+              "key": "F",
+              "label": "面包",
+              "text": "面包"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q27",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择适当的词语填空 (Chọn từ thích hợp điền vào chỗ trống)",
+            "questionText": "27. 你（ ）家的时候，我来帮你吧。",
+            "options": [
+              {
+                "key": "A",
+                "label": "一直",
+                "text": "一直"
+              },
+              {
+                "key": "B",
+                "label": "周末",
+                "text": "周末"
+              },
+              {
+                "key": "C",
+                "label": "带",
+                "text": "带"
+              },
+              {
+                "key": "D",
+                "label": "搬",
+                "text": "搬"
+              },
+              {
+                "key": "E",
+                "label": "声音",
+                "text": "声音"
+              },
+              {
+                "key": "F",
+                "label": "面包",
+                "text": "面包"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "一直",
+              "text": "一直"
+            },
+            {
+              "key": "B",
+              "label": "周末",
+              "text": "周末"
+            },
+            {
+              "key": "C",
+              "label": "带",
+              "text": "带"
+            },
+            {
+              "key": "D",
+              "label": "搬",
+              "text": "搬"
+            },
+            {
+              "key": "E",
+              "label": "声音",
+              "text": "声音"
+            },
+            {
+              "key": "F",
+              "label": "面包",
+              "text": "面包"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q28",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择适当的词语填空 (Chọn từ thích hợp điền vào chỗ trống)",
+            "questionText": "28. 这个（ ）很不错，是你买的吗？",
+            "options": [
+              {
+                "key": "A",
+                "label": "一直",
+                "text": "一直"
+              },
+              {
+                "key": "B",
+                "label": "周末",
+                "text": "周末"
+              },
+              {
+                "key": "C",
+                "label": "带",
+                "text": "带"
+              },
+              {
+                "key": "D",
+                "label": "搬",
+                "text": "搬"
+              },
+              {
+                "key": "E",
+                "label": "声音",
+                "text": "声音"
+              },
+              {
+                "key": "F",
+                "label": "面包",
+                "text": "面包"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "一直",
+              "text": "一直"
+            },
+            {
+              "key": "B",
+              "label": "周末",
+              "text": "周末"
+            },
+            {
+              "key": "C",
+              "label": "带",
+              "text": "带"
+            },
+            {
+              "key": "D",
+              "label": "搬",
+              "text": "搬"
+            },
+            {
+              "key": "E",
+              "label": "声音",
+              "text": "声音"
+            },
+            {
+              "key": "F",
+              "label": "面包",
+              "text": "面包"
+            }
+          ],
+          "answer": {
+            "value": "F"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q29",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择适当的词语填空 (Chọn từ thích hợp điền vào chỗ trống)",
+            "questionText": "29. A：这件新衣服是什么时候买的？\nB：上（ ），我妹妹跟我一起去买的。",
+            "options": [
+              {
+                "key": "A",
+                "label": "一直",
+                "text": "一直"
+              },
+              {
+                "key": "B",
+                "label": "周末",
+                "text": "周末"
+              },
+              {
+                "key": "C",
+                "label": "带",
+                "text": "带"
+              },
+              {
+                "key": "D",
+                "label": "搬",
+                "text": "搬"
+              },
+              {
+                "key": "E",
+                "label": "声音",
+                "text": "声音"
+              },
+              {
+                "key": "F",
+                "label": "面包",
+                "text": "面包"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "一直",
+              "text": "一直"
+            },
+            {
+              "key": "B",
+              "label": "周末",
+              "text": "周末"
+            },
+            {
+              "key": "C",
+              "label": "带",
+              "text": "带"
+            },
+            {
+              "key": "D",
+              "label": "搬",
+              "text": "搬"
+            },
+            {
+              "key": "E",
+              "label": "声音",
+              "text": "声音"
+            },
+            {
+              "key": "F",
+              "label": "面包",
+              "text": "面包"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q30",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择适当的词语填空 (Chọn từ thích hợp điền vào chỗ trống)",
+            "questionText": "30. A：现在北方很冷，多（ ）几件衣服吧。\nB：我已经准备好了。",
+            "options": [
+              {
+                "key": "A",
+                "label": "一直",
+                "text": "一直"
+              },
+              {
+                "key": "B",
+                "label": "周末",
+                "text": "周末"
+              },
+              {
+                "key": "C",
+                "label": "带",
+                "text": "带"
+              },
+              {
+                "key": "D",
+                "label": "搬",
+                "text": "搬"
+              },
+              {
+                "key": "E",
+                "label": "声音",
+                "text": "声音"
+              },
+              {
+                "key": "F",
+                "label": "面包",
+                "text": "面包"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "一直",
+              "text": "一直"
+            },
+            {
+              "key": "B",
+              "label": "周末",
+              "text": "周末"
+            },
+            {
+              "key": "C",
+              "label": "带",
+              "text": "带"
+            },
+            {
+              "key": "D",
+              "label": "搬",
+              "text": "搬"
+            },
+            {
+              "key": "E",
+              "label": "声音",
+              "text": "声音"
+            },
+            {
+              "key": "F",
+              "label": "面包",
+              "text": "面包"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 8,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q31",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择正确答案 (Chọn đáp án đúng)",
+            "questionText": "31. 妈妈是个北方人，20 岁的时候跟爸爸一起搬到南方住，一直住到今天。南方话她现在能听懂一点儿，但是一点儿也不会说。\n＊ 妈妈：",
+            "options": [
+              {
+                "key": "A",
+                "label": "不是南方人",
+                "text": "不是南方人"
+              },
+              {
+                "key": "B",
+                "label": "会说南方话",
+                "text": "会说南方话"
+              },
+              {
+                "key": "C",
+                "label": "今天搬到南方",
+                "text": "今天搬到南方"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "不是南方人",
+              "text": "不是南方人"
+            },
+            {
+              "key": "B",
+              "label": "会说南方话",
+              "text": "会说南方话"
+            },
+            {
+              "key": "C",
+              "label": "今天搬到南方",
+              "text": "今天搬到南方"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q32",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择正确答案 (Chọn đáp án đúng)",
+            "questionText": "32. 我们小时候，下了课都在外边玩儿游戏，那时候的游戏是运动。现在的孩子也玩儿游戏，他们在家里，坐在电脑桌前，玩儿的是电脑游戏。\n＊ 现在的孩子们喜欢：",
+            "options": [
+              {
+                "key": "A",
+                "label": "运动",
+                "text": "运动"
+              },
+              {
+                "key": "B",
+                "label": "玩儿电脑游戏",
+                "text": "玩儿电脑游戏"
+              },
+              {
+                "key": "C",
+                "label": "在外边玩儿游戏",
+                "text": "在外边玩儿游戏"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "运动",
+              "text": "运动"
+            },
+            {
+              "key": "B",
+              "label": "玩儿电脑游戏",
+              "text": "玩儿电脑游戏"
+            },
+            {
+              "key": "C",
+              "label": "在外边玩儿游戏",
+              "text": "在外边玩儿游戏"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q33",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择正确答案 (Chọn đáp án đúng)",
+            "questionText": "33. 中国人说：做事的时候别着急，要多想想，想好了再做。\n＊ 中国人觉得做事不能：",
+            "options": [
+              {
+                "key": "A",
+                "label": "着急",
+                "text": "着急"
+              },
+              {
+                "key": "B",
+                "label": "想好",
+                "text": "想好"
+              },
+              {
+                "key": "C",
+                "label": "多想",
+                "text": "多想"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "着急",
+              "text": "着急"
+            },
+            {
+              "key": "B",
+              "label": "想好",
+              "text": "想好"
+            },
+            {
+              "key": "C",
+              "label": "多想",
+              "text": "多想"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q34",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择正确答案 (Chọn đáp án đúng)",
+            "questionText": "34. 我爱旅游，喜欢走南走北。第一次去旅游，我买最便宜的火车票，因为那时候没有那么多钱。现在，我可以开车去想去的地方，车上有电子地图，能告诉我怎么走。\n＊ 我现在：",
+            "options": [
+              {
+                "key": "A",
+                "label": "没有那么多钱",
+                "text": "没有那么多钱"
+              },
+              {
+                "key": "B",
+                "label": "喜欢坐火车",
+                "text": "喜欢坐火车"
+              },
+              {
+                "key": "C",
+                "label": "可以开车旅游",
+                "text": "可以开车旅游"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "没有那么多钱",
+              "text": "没有那么多钱"
+            },
+            {
+              "key": "B",
+              "label": "喜欢坐火车",
+              "text": "喜欢坐火车"
+            },
+            {
+              "key": "C",
+              "label": "可以开车旅游",
+              "text": "可以开车旅游"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-READING-Q35",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "选择正确答案 (Chọn đáp án đúng)",
+            "questionText": "35. 南方我去过很多次，但是妻子一次也没去过。我说过很多次“明年带你去”，但是因为工作忙，一直到现在也没带她去，我觉得很对不起妻子。\n＊ 妻子：",
+            "options": [
+              {
+                "key": "A",
+                "label": "工作很忙",
+                "text": "工作很忙"
+              },
+              {
+                "key": "B",
+                "label": "没去过南方",
+                "text": "没去过南方"
+              },
+              {
+                "key": "C",
+                "label": "觉得很对不起",
+                "text": "觉得很对不起"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "工作很忙",
+              "text": "工作很忙"
+            },
+            {
+              "key": "B",
+              "label": "没去过南方",
+              "text": "没去过南方"
+            },
+            {
+              "key": "C",
+              "label": "觉得很对不起",
+              "text": "觉得很对不起"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "code": "HSK3-L01-WRITING",
+      "titleZh": "三、书写",
+      "titleVi": "Phần 3: Viết",
+      "skill": "WRITING",
+      "orderIndex": 3,
+      "sourcePageRange": "10",
+      "questions": [
+        {
+          "code": "HSK3-L01-WRITING-Q36",
+          "type": "TEXT_INPUT",
+          "prompt": {
+            "instruction": "连词成句 (Sắp xếp từ thành câu hoàn chỉnh)",
+            "questionText": "36. 面包   一个   商店里   没有   也"
+          },
+          "answer": {
+            "value": "商店里一个面包也没有。"
+          },
+          "score": 1,
+          "sourcePage": 10,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-WRITING-Q37",
+          "type": "TEXT_INPUT",
+          "prompt": {
+            "instruction": "连词成句 (Sắp xếp từ thành câu hoàn chỉnh)",
+            "questionText": "37. 想   好   吃什么   还没   我"
+          },
+          "answer": {
+            "value": "我还没想好吃什么。"
+          },
+          "score": 1,
+          "sourcePage": 10,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-WRITING-Q38",
+          "type": "TEXT_INPUT",
+          "prompt": {
+            "instruction": "连词成句 (Sắp xếp từ thành câu hoàn chỉnh)",
+            "questionText": "38. 没下   雪   一点儿   都   今年"
+          },
+          "answer": {
+            "value": "今年一点儿雪都没下。"
+          },
+          "score": 1,
+          "sourcePage": 10,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-WRITING-Q39",
+          "type": "TEXT_INPUT",
+          "prompt": {
+            "instruction": "连词成句 (Sắp xếp từ thành câu hoàn chỉnh)",
+            "questionText": "39. 也   咖啡   一杯   没喝   今天下午   我"
+          },
+          "answer": {
+            "value": "今天下午我一杯咖啡也没喝。"
+          },
+          "score": 1,
+          "sourcePage": 10,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK3-L01-WRITING-Q40",
+          "type": "TEXT_INPUT",
+          "prompt": {
+            "instruction": "连词成句 (Sắp xếp từ thành câu hoàn chỉnh)",
+            "questionText": "40. 好   水果   吗   洗   你   了"
+          },
+          "answer": {
+            "value": "你洗好水果了吗？"
+          },
+          "score": 1,
+          "sourcePage": 10,
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    }
+  ]
+}

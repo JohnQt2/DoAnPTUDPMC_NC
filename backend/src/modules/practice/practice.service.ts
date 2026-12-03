@@ -1272,6 +1272,7 @@ export class PracticeService {
     query: {
       levelCode?: string;
       category?: string;
+      skill?: string;
       search?: string;
       page?: number;
       limit?: number;
@@ -1280,7 +1281,7 @@ export class PracticeService {
   ) {
     const page = Math.max(1, Number(query.page) || 1);
     const limit = Math.max(1, Math.min(100, Number(query.limit) || 20));
-    const { levelCode, category, search } = query;
+    const { levelCode, category, skill, search } = query;
     const skip = (page - 1) * limit;
 
     const where: any = {
@@ -1288,6 +1289,17 @@ export class PracticeService {
       currentVersionId: { not: null },
       currentVersion: {
         status: 'PUBLISHED',
+        ...(skill
+          ? {
+              exerciseSets: {
+                some: {
+                  isPublished: true,
+                  status: 'PUBLISHED',
+                  skill: skill.toUpperCase(),
+                },
+              },
+            }
+          : {}),
       },
     };
 
@@ -1310,7 +1322,7 @@ export class PracticeService {
         where,
         skip,
         take: limit,
-        orderBy: [{ orderIndex: 'asc' }, { updatedAt: 'desc' }],
+        orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }, { updatedAt: 'desc' }],
         include: {
           level: { select: { id: true, code: true, name: true } },
           currentVersion: {
@@ -1352,8 +1364,15 @@ export class PracticeService {
             status: true,
             totalScore: true,
             earnedScore: true,
+            totalQuestions: true,
             startedAt: true,
             submittedAt: true,
+            _count: { select: { answers: true } },
+            answers: {
+              select: { answeredAt: true },
+              orderBy: { answeredAt: 'desc' },
+              take: 1,
+            },
           },
           orderBy: { startedAt: 'desc' },
         });
@@ -1388,7 +1407,8 @@ export class PracticeService {
 
       // User status calculation
       const versionAttempts = ver.id ? userAttemptsMap[ver.id] || [] : [];
-      const hasInProgress = versionAttempts.some((a: any) => a.status === 'IN_PROGRESS');
+      const inProgressAttempt = versionAttempts.find((a: any) => a.status === 'IN_PROGRESS');
+      const hasInProgress = Boolean(inProgressAttempt);
       const completedAttempts = versionAttempts.filter((a: any) =>
         a.status === 'SUBMITTED' || a.status === 'COMPLETED'
       );
@@ -1402,6 +1422,41 @@ export class PracticeService {
         userStatus = 'IN_PROGRESS';
       } else if (completedAttempts.length > 0) {
         userStatus = 'COMPLETED';
+      }
+
+      let activeAttemptProgress: {
+        attemptId: number;
+        exerciseSetId: number;
+        exerciseSetTitle: string;
+        answeredCount: number;
+        totalQuestions: number;
+        currentQuestionIndex: number;
+        percentage: number;
+        updatedAt: string;
+      } | null = null;
+
+      if (inProgressAttempt) {
+        const activeSet = sets.find((s) => s.id === inProgressAttempt.exerciseSetId);
+        const answeredCount = Number(inProgressAttempt._count?.answers ?? 0);
+        const attemptTotalQ =
+          Number(inProgressAttempt.totalQuestions) || activeSet?.questions.length || totalQuestions;
+        const percentage =
+          attemptTotalQ > 0 ? Math.min(100, Math.round((answeredCount / attemptTotalQ) * 100)) : 0;
+        const currentQuestionIndex =
+          attemptTotalQ > 0 ? Math.min(answeredCount + 1, attemptTotalQ) : 1;
+        const latestAt =
+          inProgressAttempt.answers?.[0]?.answeredAt || inProgressAttempt.startedAt;
+
+        activeAttemptProgress = {
+          attemptId: inProgressAttempt.id,
+          exerciseSetId: inProgressAttempt.exerciseSetId,
+          exerciseSetTitle: activeSet?.titleVi || activeSet?.titleZh || '',
+          answeredCount,
+          totalQuestions: attemptTotalQ,
+          currentQuestionIndex,
+          percentage,
+          updatedAt: latestAt instanceof Date ? latestAt.toISOString() : String(latestAt),
+        };
       }
 
       return {
@@ -1424,11 +1479,72 @@ export class PracticeService {
         skills,
         userStatus,
         bestScore: completedAttempts.length > 0 ? bestScore : null,
+        activeAttemptProgress,
       };
+    });
+
+    const allPublishedForCounts = await prisma.practiceCollection.findMany({
+      where: {
+        status: 'PUBLISHED',
+        currentVersionId: { not: null },
+        currentVersion: { status: 'PUBLISHED' },
+      },
+      select: {
+        category: true,
+        level: { select: { code: true } },
+        currentVersion: {
+          select: {
+            exerciseSets: {
+              where: { isPublished: true, status: 'PUBLISHED' },
+              select: { skill: true },
+              orderBy: { sortOrder: 'asc' },
+            },
+          },
+        },
+      },
+    });
+
+    const counts: Record<string, number> = {
+      HSK1: 0,
+      HSK2: 0,
+      HSK3: 0,
+      HSK4: 0,
+      HSK5: 0,
+      HSK6: 0,
+    };
+    const categoryCounts: Record<string, number> = {
+      ALL: 0,
+      WORKBOOK_LESSON: 0,
+      SKILL_PRACTICE: 0,
+      MIXED_PRACTICE: 0,
+      MOCK_EXAM: 0,
+    };
+    const skillSet = new Set<string>();
+    const normalizedLevel = levelCode ? levelCode.toUpperCase() : undefined;
+
+    allPublishedForCounts.forEach((row) => {
+      const code = row.level?.code?.toUpperCase();
+      if ((!category || row.category === category) && code && counts[code] !== undefined) {
+        counts[code]++;
+      }
+      if (!normalizedLevel || code === normalizedLevel) {
+        categoryCounts.ALL++;
+        if (row.category in categoryCounts) {
+          categoryCounts[row.category]++;
+        }
+        if (!category || row.category === category) {
+          for (const s of row.currentVersion?.exerciseSets || []) {
+            if (s.skill) skillSet.add(s.skill);
+          }
+        }
+      }
     });
 
     return {
       items,
+      counts,
+      categoryCounts,
+      availableSkills: Array.from(skillSet),
       pagination: {
         page,
         limit,

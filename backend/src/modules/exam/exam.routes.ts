@@ -2,9 +2,11 @@ import { Router } from 'express';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import crypto from 'crypto';
 import { examController } from './exam.controller';
 import { authenticate, optionalAuthenticate } from '../../shared/middleware/auth.middleware';
 import { authorize } from '../../shared/middleware/rbac.middleware';
+import { AppError } from '../../shared/errors/app-error';
 
 // Đảm bảo thư mục lưu trữ uploads/exams luôn sẵn sàng
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads', 'exams');
@@ -12,93 +14,99 @@ if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
 
-// Cấu hình lưu trữ Multer
+// Cấu hình lưu trữ Multer: Tên file an toàn (hỗ trợ file âm thanh và hình ảnh)
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
     cb(null, UPLOADS_DIR);
   },
   filename: (_req, file, cb) => {
-    // Sanitize tên file
     const ext = path.extname(file.originalname);
-    const basename = path
-      .basename(file.originalname, ext)
-      .replace(/[^a-zA-Z0-9_\u00C0-\u024F\u1EA0-\u1EF9-]/g, '_');
-    const uniqueSuffix = `${Date.now()}_${Math.round(Math.random() * 1e4)}`;
-    cb(null, `${basename}_${uniqueSuffix}${ext}`);
+    const safeName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+    cb(null, safeName);
   },
 });
+
+const ALLOWED_UPLOAD_EXTS = ['.mp3', '.m4a', '.wav', '.ogg', '.aac', '.png', '.jpg', '.jpeg', '.webp', '.gif'];
+const ALLOWED_UPLOAD_MIMES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'audio/mpeg',
+  'audio/mp3',
+  'audio/wav',
+  'audio/x-wav',
+  'audio/ogg',
+  'audio/mp4',
+  'audio/x-m4a',
+  'audio/m4a',
+  'audio/aac',
+]);
 
 const upload = multer({
   storage,
   limits: {
-    fileSize: 80 * 1024 * 1024, // 80MB cho audio/pdf chất lượng cao
+    fileSize: 50 * 1024 * 1024, // 50MB cho audio HSK toàn phần dài 15–40 phút
   },
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
-    const allowed = ['.pdf', '.mp3', '.m4a', '.wav', '.ogg', '.aac', '.png', '.jpg', '.jpeg'];
-    if (allowed.includes(ext)) {
+    const mime = String(file.mimetype || '').toLowerCase();
+    const hasValidExt = ALLOWED_UPLOAD_EXTS.includes(ext);
+    const hasValidMime = ALLOWED_UPLOAD_MIMES.has(mime) || mime === 'application/octet-stream';
+
+    if (hasValidExt && (hasValidMime || !mime)) {
       cb(null, true);
     } else {
-      cb(new Error(`Định dạng file không hỗ trợ: ${ext}. Chỉ chấp nhận PDF, MP3/Audio và ảnh.`));
+      cb(
+        AppError.badRequest(
+          `Định dạng file không hỗ trợ (${ext || mime}). Chỉ chấp nhận Audio (.mp3, .m4a, .wav, .ogg, .aac) và Hình ảnh (.jpg, .png, .webp, .gif).`
+        )
+      );
     }
   },
 });
 
 const router = Router();
 
-// ── Public / Học viên routes (kèm optional auth để lấy best_score) ─────────────
-router.get('/', optionalAuthenticate, examController.listExams);
-router.get('/admin/all', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.listAdminExams);
+// ── Quản trị & upload media (Quản trị viên / Biên tập viên) ───────────────────
+router.post(
+  '/upload-media',
+  authenticate,
+  authorize('ADMIN', 'CONTENT_EDITOR'),
+  upload.single('file'),
+  examController.uploadMedia
+);
 
-// ── Làm bài thi (Học viên - Tuyệt đối ẩn đáp án và file PDF đáp án) ───────────
-router.get('/:examId/take', authenticate, examController.getExamForTaking);
-router.get('/:id/take', authenticate, examController.getExamForTaking);
+router.delete(
+  '/upload-media',
+  authenticate,
+  authorize('ADMIN', 'CONTENT_EDITOR'),
+  examController.deleteMedia
+);
 
-// ── Chi tiết đề thi (kèm kiểm tra đã nộp bài hay chưa) ────────────────────────
-router.get('/:examId', optionalAuthenticate, examController.getExamById);
-router.get('/:id', optionalAuthenticate, examController.getExamById);
+router.get('/manage', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.listAdminExams);
+router.get('/admin/all', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.listAdminExams);
+router.post('/', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.createExam);
+router.put('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.updateExam);
+router.patch('/:id/publish', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.publishExam);
+router.patch('/:id/status', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.publishExam);
+router.delete('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), examController.deleteExam);
 
-// ── Nộp bài & xem kết quả bài làm (Học viên đăng nhập) ─────────────────────────
-router.post('/:examId/submit', authenticate, examController.submitExam);
-router.post('/:id/submit', authenticate, examController.submitExam);
+// ── Học viên: Phòng thi & nộp bài tuần tự theo phần ──────────────────────────
+router.post('/:examId/start', authenticate, examController.startExam);
+router.post('/:id/start', authenticate, examController.startExam);
+
+router.get('/attempts/:attemptId', authenticate, examController.getAttemptState);
+router.patch('/attempts/:attemptId/answers', authenticate, examController.saveAnswer);
+router.post('/attempts/:attemptId/sections/:sectionId/audio-play', authenticate, examController.recordAudioPlay);
+router.post('/attempts/:attemptId/sections/:sectionId/submit', authenticate, examController.submitSection);
+router.get('/attempts/:attemptId/result', authenticate, examController.getAttemptResult);
+
 router.get('/:examId/my-attempts', authenticate, examController.getUserAttempts);
 router.get('/:id/my-attempts', authenticate, examController.getUserAttempts);
-router.get('/attempts/:attemptId', authenticate, examController.getAttemptDetails);
 
-// ── Quản lý đề thi (Giáo viên / Admin) ─────────────────────────────────────────
-router.post('/', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.createExam);
-router.put('/:examId', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.updateExam);
-router.put('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.updateExam);
-router.patch('/:examId/publish', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.publishExam);
-router.patch('/:id/publish', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.publishExam);
-router.patch('/attempts/:attemptId/grade', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.gradeAttempt);
-router.delete('/:examId', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.deleteExam);
-router.delete('/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'), examController.deleteExam);
-router.post(
-  '/:examId/sections',
-  authenticate,
-  authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'),
-  examController.saveSections
-);
-router.post(
-  '/:id/sections',
-  authenticate,
-  authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'),
-  examController.saveSections
-);
-
-// Upload files: file đề PDF, audio MP3, file đáp án PDF
-router.post(
-  '/upload',
-  authenticate,
-  authorize('ADMIN', 'CONTENT_EDITOR', 'TEACHER'),
-  upload.fields([
-    { name: 'exam_pdf', maxCount: 1 },
-    { name: 'audio', maxCount: 1 },
-    { name: 'answer_pdf', maxCount: 1 },
-    { name: 'file', maxCount: 1 },
-  ]),
-  examController.uploadFiles
-);
+// ── Danh sách & Chi tiết đề thi (Public / Học viên) ──────────────────────────
+router.get('/', optionalAuthenticate, examController.listExams);
+router.get('/:id', optionalAuthenticate, examController.getExamById);
 
 export const examRoutes = router;

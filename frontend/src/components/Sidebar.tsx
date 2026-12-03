@@ -36,7 +36,7 @@ export const STUDENT_SIDEBAR_ITEMS = [
   { label: 'Bảng chữ cái', hash: '#/speak-learn', icon: Languages },
   { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare },
   { label: 'Luyện tập', hash: '#/exams/workbook', icon: ClipboardList },
-  { label: 'Đề thi HSK', hash: '#/mock-exams', icon: FileText },
+  { label: 'Đề thi', hash: '#/exams', icon: FileText },
   { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy },
   { label: 'Tiến độ', hash: '#/progress', icon: TrendingUp },
 ];
@@ -343,7 +343,7 @@ export const Sidebar: React.FC<{
     return [
       { label: 'Quản lý khóa học', hash: '#/admin/courses', icon: BookOpen },
       { label: 'Ngân hàng câu hỏi', hash: '#/admin/questions', icon: FileQuestion },
-      { label: 'Đề thi thử HSK', hash: '#/teacher/exams', icon: FileText },
+      { label: 'Đề thi thử HSK', hash: '#/exams/manage', icon: FileText },
       { label: 'Quản lý bài luyện tập', hash: '#/admin/practice', icon: ClipboardList },
       ...(isSuperAdmin
         ? [{ label: 'Người dùng & Phân quyền', hash: '#/admin/users', icon: Users }]
@@ -356,7 +356,13 @@ export const Sidebar: React.FC<{
       if (basePath.startsWith('#/admin/practice')) return '#/admin/practice';
       if (basePath.startsWith('#/admin/questions')) return '#/admin/questions';
       if (basePath.startsWith('#/admin/users') && isSuperAdmin) return '#/admin/users';
-      if (basePath.startsWith('#/teacher/exams') || basePath.startsWith('#/admin/exams')) return '#/teacher/exams';
+      if (
+        basePath.startsWith('#/exams/manage') ||
+        basePath.startsWith('#/teacher/exams') ||
+        basePath.startsWith('#/admin/exams')
+      ) {
+        return '#/exams/manage';
+      }
       return '#/admin/courses';
     }
     if (
@@ -393,13 +399,11 @@ export const Sidebar: React.FC<{
       return '#/exams/workbook';
     }
     if (
-      basePath === '#/mock-exams' ||
-      basePath.startsWith('#/mock-exam/') ||
-      basePath === '#/exams' ||
-      basePath.startsWith('#/test/') ||
-      basePath.startsWith('#/test-result/')
+      basePath.startsWith('#/exams') ||
+      basePath.startsWith('#/quizzes') ||
+      basePath.startsWith('#/test')
     ) {
-      return '#/mock-exams';
+      return '#/exams';
     }
     if (basePath.startsWith('#/leaderboard')) return '#/leaderboard';
     if (basePath.startsWith('#/progress')) return '#/progress';

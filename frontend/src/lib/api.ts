@@ -245,8 +245,9 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   }
 
   const controller = new AbortController();
+  const timeoutMs = isFormData ? 120_000 : 20_000;
   const timeoutId =
-    typeof window !== 'undefined' ? window.setTimeout(() => controller.abort(), 20_000) : null;
+    typeof window !== 'undefined' ? window.setTimeout(() => controller.abort(), timeoutMs) : null;
 
   const config: RequestInit = {
     ...customConfig,
@@ -295,7 +296,15 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     }
   }
 
-  const data = await response.json().catch(() => null);
+  const rawText = await response.text().catch(() => '');
+  let data: any = null;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = null;
+    }
+  }
 
   if (!response.ok) {
     const retryHeader =
@@ -303,18 +312,38 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     const retrySeconds = retryHeader ? parseInt(retryHeader, 10) : NaN;
     const validRetry = Number.isFinite(retrySeconds) && retrySeconds > 0 ? retrySeconds : undefined;
 
-    let fallbackMsg = `Yêu cầu không thành công (mã ${response.status}). Vui lòng thử lại.`;
-    if (response.status === 429) {
+    let fallbackMsg = 'Không thể xử lý yêu cầu. Vui lòng kiểm tra lại thông tin và thử lại.';
+    if (response.status === 400 || response.status === 422) {
+      fallbackMsg = 'Dữ liệu gửi lên chưa hợp lệ. Vui lòng kiểm tra lại thông tin đã nhập.';
+    } else if (response.status === 403) {
+      fallbackMsg = 'Bạn không có quyền thực hiện thao tác này.';
+    } else if (response.status === 404) {
+      fallbackMsg = 'Không tìm thấy dữ liệu hoặc tài nguyên yêu cầu.';
+    } else if (response.status === 413) {
+      fallbackMsg = 'Dung lượng tệp hoặc dữ liệu tải lên vượt quá giới hạn cho phép. Vui lòng nén nhỏ hơn rồi thử lại.';
+    } else if (response.status === 415) {
+      fallbackMsg = 'Định dạng tệp tải lên không được hệ thống hỗ trợ.';
+    } else if (response.status === 429) {
       fallbackMsg = validRetry
         ? `Bạn vừa thao tác quá nhiều lần liên tiếp. Vui lòng chờ ${validRetry} giây trước khi thử lại.`
         : 'Bạn vừa gửi yêu cầu quá nhiều lần liên tiếp. Vui lòng chờ 1 phút trước khi thử lại.';
     } else if (response.status === 502 || response.status === 503 || response.status === 504) {
       fallbackMsg = 'Máy chủ Hanzi4U tạm thời quá tải hoặc đang bảo trì. Vui lòng thử lại sau vài giây.';
     } else if (response.status >= 500) {
-      fallbackMsg = 'Hệ thống đang gặp sự cố tạm thời. Vui lòng thử lại sau ít phút.';
+      fallbackMsg = 'Máy chủ gặp sự cố khi xử lý yêu cầu. Vui lòng thử lại sau ít phút.';
     }
 
-    const errorMsg = data?.error?.message || data?.message || fallbackMsg;
+    const plainTextError =
+      !data && rawText.trim() && !/^<!doctype|^<html/i.test(rawText.trim()) && rawText.trim().length <= 300
+        ? rawText.trim()
+        : '';
+
+    const errorMsg =
+      (typeof data?.message === 'string' && data.message.trim()) ||
+      (typeof data?.error?.message === 'string' && data.error.message.trim()) ||
+      (typeof data?.error === 'string' && data.error.trim()) ||
+      plainTextError ||
+      fallbackMsg;
     const error = new Error(errorMsg);
     (error as any).status = response.status;
     (error as any).retryAfterSeconds =
@@ -346,3 +375,41 @@ export const api = {
   upload: <T>(endpoint: string, formData: FormData, options?: RequestOptions) =>
     request<T>(endpoint, { ...options, method: 'POST', body: formData }),
 };
+
+/**
+ * Chuẩn hóa URL tài nguyên tĩnh (Audio MP3, hình ảnh minh họa, media đề thi).
+ * Đảm bảo các đường dẫn tương đối `/uploads/...` được ghép chính xác origin của Backend
+ * thay vì trỏ nhầm vào Vite dev server (gây lỗi SPA load nhầm index.html vào iframe và audio player).
+ */
+export function resolveMediaUrl(url?: string | null): string {
+  if (!url) return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('blob:') ||
+    trimmed.startsWith('data:')
+  ) {
+    return trimmed;
+  }
+
+  // Lấy Backend origin từ biến môi trường VITE_API_URL hoặc fallback về server Backend
+  const envApiUrl = (import.meta as any).env?.VITE_API_URL as string | undefined;
+  let backendOrigin = '';
+  if (envApiUrl && envApiUrl.startsWith('http')) {
+    backendOrigin = envApiUrl.replace(/\/api(\/v\d+)?\/?$/, '');
+  } else if (typeof window !== 'undefined') {
+    // Khi đang chạy Vite dev server ở port 5173, backend đang chạy ở port 5000
+    if (window.location.port === '5173') {
+      backendOrigin = `${window.location.protocol}//${window.location.hostname}:5000`;
+    } else {
+      backendOrigin = window.location.origin;
+    }
+  } else {
+    backendOrigin = 'http://localhost:5000';
+  }
+
+  const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return `${backendOrigin}${normalizedPath}`;
+}

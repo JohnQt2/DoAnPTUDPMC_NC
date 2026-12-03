@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
+import { mediaStorageService } from '../../shared/storage/media-storage.service';
 import {
   SaveExamDto,
   ExamSectionDto,
@@ -248,48 +249,24 @@ export class ExamService {
   }
 
   /**
-   * Thu thập danh sách URL media (/uploads/exams/...) đang gắn trên danh sách section/question
+   * Thu thập danh sách URL media (/uploads/exams/... hoặc Cloudflare R2) đang gắn trên danh sách section/question
    */
   private collectExamMediaUrls(sections: Array<{ audio_url?: string | null; questions?: Array<{ audio_url?: string | null; image_url?: string | null }> }>): string[] {
     const urls = new Set<string>();
     for (const sec of sections || []) {
-      if (typeof sec.audio_url === 'string' && sec.audio_url.trim().startsWith('/uploads/exams/')) {
-        urls.add(sec.audio_url.trim().split('?')[0]);
+      if (mediaStorageService.isManagedExamMediaUrl(sec.audio_url)) {
+        urls.add(sec.audio_url!.trim().split('?')[0]);
       }
       for (const q of sec.questions || []) {
-        if (typeof q.audio_url === 'string' && q.audio_url.trim().startsWith('/uploads/exams/')) {
-          urls.add(q.audio_url.trim().split('?')[0]);
+        if (mediaStorageService.isManagedExamMediaUrl(q.audio_url)) {
+          urls.add(q.audio_url!.trim().split('?')[0]);
         }
-        if (typeof q.image_url === 'string' && q.image_url.trim().startsWith('/uploads/exams/')) {
-          urls.add(q.image_url.trim().split('?')[0]);
+        if (mediaStorageService.isManagedExamMediaUrl(q.image_url)) {
+          urls.add(q.image_url!.trim().split('?')[0]);
         }
       }
     }
     return Array.from(urls);
-  }
-
-  /**
-   * Giải quyết đường dẫn file an toàn nằm chặt trong uploads/exams/ (chống Path Traversal)
-   */
-  private resolveSafeExamMediaPath(rawUrl: string): { cleanUrl: string; safeFilename: string; targetPath: string } {
-    const cleanUrl = rawUrl.trim().split('?')[0];
-    if (!cleanUrl.startsWith('/uploads/exams/') || cleanUrl.includes('..') || cleanUrl.includes('\\')) {
-      throw AppError.forbidden('Chỉ chấp nhận xóa tệp tin nằm trong thư mục /uploads/exams/.');
-    }
-
-    const relativePart = cleanUrl.slice('/uploads/exams/'.length);
-    const safeFilename = path.basename(relativePart);
-    if (!safeFilename || safeFilename !== relativePart || safeFilename === '.' || safeFilename === '..') {
-      throw AppError.forbidden('Đường dẫn tệp tin không hợp lệ.');
-    }
-
-    const examsDir = path.resolve(process.cwd(), 'uploads', 'exams');
-    const targetPath = path.resolve(examsDir, safeFilename);
-    if (!targetPath.startsWith(examsDir + path.sep)) {
-      throw AppError.forbidden('Đường dẫn tệp tin không hợp lệ.');
-    }
-
-    return { cleanUrl, safeFilename, targetPath };
   }
 
   /**
@@ -312,17 +289,15 @@ export class ExamService {
   }
 
   /**
-   * Xóa vật lý an toàn (bỏ qua ENOENT) những file cũ không còn được DB tham chiếu
+   * Xóa vật lý an toàn (local disk hoặc Cloudflare R2) những file cũ không còn được DB tham chiếu
    */
   private async cleanupUnreferencedMediaUrls(candidateUrls: string[]) {
     for (const raw of candidateUrls) {
       try {
-        const { cleanUrl, targetPath } = this.resolveSafeExamMediaPath(raw);
-        const stillReferenced = await this.isExamMediaReferenced(cleanUrl);
+        const resolved = mediaStorageService.resolveSafeExamMedia(raw);
+        const stillReferenced = await this.isExamMediaReferenced(resolved.cleanUrl);
         if (!stillReferenced) {
-          await fs.promises.unlink(targetPath).catch((err: any) => {
-            if (err?.code !== 'ENOENT') throw err;
-          });
+          await mediaStorageService.deleteExamMediaObject(resolved);
         }
       } catch {
         // Bỏ qua lỗi best-effort cleanup
@@ -594,30 +569,27 @@ export class ExamService {
       throw AppError.badRequest('Vui lòng cung cấp đường dẫn file media cần xóa.');
     }
 
-    const { cleanUrl, safeFilename, targetPath } = this.resolveSafeExamMediaPath(fileUrlOrName);
+    const resolved = mediaStorageService.resolveSafeExamMedia(fileUrlOrName);
 
-    const isReferenced = await this.isExamMediaReferenced(cleanUrl);
+    const isReferenced = await this.isExamMediaReferenced(resolved.cleanUrl);
     if (isReferenced) {
       return {
         success: true,
         deletedFromDisk: false,
         message: 'Tệp đang được đề thi đã lưu tham chiếu nên sẽ được dọn khi bạn bấm Lưu thay đổi.',
-        fileUrl: cleanUrl,
+        fileUrl: resolved.cleanUrl,
       };
     }
 
-    await fs.promises.unlink(targetPath).catch((err: any) => {
-      if (err?.code !== 'ENOENT') {
-        throw AppError.internal(`Không thể xóa file: ${err.message}`);
-      }
-    });
+    await mediaStorageService.deleteExamMediaObject(resolved);
 
     return {
       success: true,
       deletedFromDisk: true,
+      storage: resolved.storage,
       message: 'Đã xóa file media thành công.',
-      deletedFile: safeFilename,
-      fileUrl: cleanUrl,
+      deletedFile: resolved.safeFilename,
+      fileUrl: resolved.cleanUrl,
     };
   }
 

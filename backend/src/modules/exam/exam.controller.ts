@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { examService } from './exam.service';
 import { AppError } from '../../shared/errors/app-error';
+import { mediaStorageService } from '../../shared/storage/media-storage.service';
 
 export class ExamController {
   /**
@@ -177,7 +178,7 @@ export class ExamController {
         throw AppError.badRequest('Vui lòng chọn file âm thanh (.mp3, .wav, .m4a) hoặc hình ảnh (.jpg, .png, .webp).');
       }
 
-      const publicUrl = `/uploads/exams/${file.filename}`;
+      const { url: publicUrl, storage } = await mediaStorageService.uploadExamMedia(file);
       const isAudio =
         ['.mp3', '.m4a', '.wav', '.ogg', '.aac'].some((ext) => file.originalname.toLowerCase().endsWith(ext)) ||
         file.mimetype.startsWith('audio/');
@@ -187,6 +188,7 @@ export class ExamController {
         success: true,
         url: publicUrl,
         file_url: publicUrl,
+        storage,
         file_name: file.filename,
         filename: file.filename,
         original_name: file.originalname,

@@ -1,0 +1,65 @@
+[
+  {
+    "dialogue_id": "hsk1_unit3_dialogue01",
+    "title": "Ở trường - Hỏi tên",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit3_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "你叫什么名字？",
+        "pinyin": "Nǐ jiào shénme míngzi?",
+        "meaning": "Cô tên gì?"
+      },
+      {
+        "turn_id": "hsk1_unit3_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "我叫李月。",
+        "pinyin": "Wǒ jiào Lǐ Yuè.",
+        "meaning": "Tôi tên là Lý Nguyệt."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit3_dialogue02",
+    "title": "Trong lớp học - Hỏi nghề nghiệp",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit3_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "你是老师吗？",
+        "pinyin": "Nǐ shì lǎoshī ma?",
+        "meaning": "Cô là cô giáo phải không?"
+      },
+      {
+        "turn_id": "hsk1_unit3_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "我不是老师，我是学生。",
+        "pinyin": "Wǒ bú shì lǎoshī, wǒ shì xuésheng.",
+        "meaning": "Không phải, tôi là học sinh."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit3_dialogue03",
+    "title": "Ở trường - Hỏi quốc tịch",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit3_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "你是中国人吗？",
+        "pinyin": "Nǐ shì Zhōngguó rén ma?",
+        "meaning": "Bạn là người Trung Quốc phải không?"
+      },
+      {
+        "turn_id": "hsk1_unit3_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "我不是中国人，我是美国人。",
+        "pinyin": "Wǒ bú shì Zhōngguó rén, wǒ shì Měiguó rén.",
+        "meaning": "Không phải, mình là người Mỹ."
+      }
+    ]
+  }
+]

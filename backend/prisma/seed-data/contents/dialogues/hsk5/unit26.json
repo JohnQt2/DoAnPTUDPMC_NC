@@ -1,0 +1,65 @@
+[
+  {
+    "dialogue_id": "hsk5_unit26_dialogue01",
+    "title": "Bạn thuộc kiểu “bận rộn” nào",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "工作中的忙碌大概可以分为三种：第一种忙，忙得很被动，总是被事情追着、赶着，人几乎成了工作的奴隶；第二种忙，忙得很主动，忙而不乱，人是工作的主人；第三种忙，忙得有些虚伪，因为在他们的思想中，已经把忙与成功、闲与失败联系到一起，所以，这样的人总是想办法让自己忙。",
+        "pinyin": "Gōngzuò zhōng de mánglù dàgài kěyǐ fēnwéi sān zhǒng: dì-yī zhǒng máng, máng de hěn bèidòng, zǒngshì bèi shìqing zhuīzhe, gǎnzhe, rén jīhū chéng le gōngzuò de núlì; dì-èr zhǒng máng, máng de hěn zhǔdòng, máng ér bú luàn, rén shì gōngzuò de zhǔrén; dì-sān zhǒng máng, máng de yǒuxiē xūwěi, yīnwèi zài tāmen de sīxiǎng zhōng, yǐjīng bǎ máng yǔ chénggōng, xián yǔ shībài liánxì dào yìqǐ, suǒyǐ, zhèyàng de rén zǒngshì xiǎng bànfǎ ràng zìjǐ máng.",
+        "meaning": "Sự bận rộn trong công việc đại khái có thể chia làm ba kiểu: kiểu bận thứ nhất là bận một cách rất bị động, luôn bị công việc đuổi theo, thúc ép, con người gần như trở thành nô lệ của công việc; kiểu bận thứ hai là bận một cách rất chủ động, bận rộn mà không rối loạn, con người là chủ nhân của công việc; kiểu bận thứ ba là bận có phần giả tạo, bởi vì trong tư tưởng của họ đã gắn liền sự bận rộn với thành công và sự nhàn rỗi với thất bại, cho nên những người như vậy luôn tìm cách khiến bản thân bận rộn."
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "你属于哪种忙呢？",
+        "pinyin": "Nǐ shǔyú nǎ zhǒng máng ne?",
+        "meaning": "Bạn thuộc kiểu bận rộn nào?"
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "我有一个体会：现实中，我们不一定知道正确的道路是什么，但时时反省、总结，却可以使我们不会在错误的道路上走得太远。",
+        "pinyin": "Wǒ yǒu yí ge tǐhuì: xiànshí zhōng, wǒmen bù yídìng zhīdào zhèngquè de dàolù shì shénme, dàn shíshí fǎnxǐng, zǒngjié, què kěyǐ shǐ wǒmen bú huì zài cuòwù de dàolù shang zǒu de tài yuǎn.",
+        "meaning": "Tôi có một trải nghiệm thế này: trong thực tế, chúng ta không nhất định biết con đường đúng đắn là gì, nhưng thường xuyên tự kiểm điểm và tổng kết lại có thể giúp chúng ta không đi quá xa trên con đường sai lầm."
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "据说，曾经有一位很有个性、极爱冒险的大导演到南美丛林拍有关古代印加文明的纪录片。他雇了20来个当地人为他带路和搬运行李。这批当地人个个都表现出色，尽管他们背着重重的行李，但他们的脚力过人，健步如飞。一连三天，他们都很顺利地实现了原定的计划。到了第四天，大导演一早醒来就催着大家上路。然而，当地人却拒绝行动。大导演非常着急，一来，耽误了时间，日程就得重新安排；二来，会因为费用增加而让投资人不高兴，至于这部影片的投资人，可是一位大人物，他可不敢得罪。经过沟通，大导演总算搞明白了，当地人自古就有一种习俗：在赶路时，用尽全力地向前冲，但每走上三天，便要休息一天。当大导演进一步询问原因时，当地人的回答令他受益终生。",
+        "pinyin": "Jùshuō, céngjīng yǒu yí wèi hěn yǒu gèxìng, jí ài màoxiǎn de dà dǎoyǎn dào Nánměi cónglín pāi yǒuguān gǔdài Yìnjiā wénmíng de jìlùpiàn. Tā gù le èrshí lái ge dāngdìrén wèi tā dàilù hé bānyùn xíngli. Zhè pī dāngdìrén gègè dōu biǎoxiàn chūsè, jǐnguǎn tāmen bēizhe zhòngzhòng de xíngli, dàn tāmen de jiǎolì guòrén, jiànbù-rúfēi. Yìlián sān tiān, tāmen dōu hěn shùnlì de shíxiàn le yuándìng de jìhuà. Dàole dì-sì tiān, dà dǎoyǎn yì zǎo xǐnglái jiù cuīzhe dàjiā shànglù. Rán'ér, dāngdìrén què jùjué xíngdòng. Dà dǎoyǎn fēicháng zháojí, yīlái, dānwu le shíjiān, rìchéng jiù děi chóngxīn ānpái; èrlái, huì yīnwèi fèiyòng zēngjiā ér ràng tóuzīrén bù gāoxìng, zhìyú zhè bù yǐngpiàn de tóuzīrén, kě shì yí wèi dà rénwù, tā kě bù gǎn dézui. Jīngguò gōutōng, dà dǎoyǎn zǒngsuàn gǎomíngbai le, dāngdìrén zìgǔ jiù yǒu yì zhǒng xísú: zài gǎnlù shí, yòngjìn quánlì de xiàng qián chōng, dàn měi zǒushàng sān tiān, biàn yào xiūxi yì tiān. Dāng dà dǎoyǎn jìnyíbù xúnwèn yuányīn shí, dāngdìrén de huídá lìng tā shòuyì zhōngshēng.",
+        "meaning": "Nghe nói, từng có một vị đạo diễn lớn rất có cá tính và cực kỳ yêu thích mạo hiểm đến rừng rậm Nam Mỹ để quay phim tài liệu về nền văn minh Inca cổ đại. Ông thuê khoảng 20 người dân địa phương dẫn đường và khuân vác hành lý cho mình. Nhóm người địa phương này ai nấy đều thể hiện rất xuất sắc, mặc dù mang vác hành lý nặng nề trên lưng nhưng sức chân của họ hơn người, bước đi thoăn thoắt như bay. Suốt ba ngày liền, họ đều thực hiện rất suôn sẻ kế hoạch đã định sẵn. Sang ngày thứ tư, vị đạo diễn lớn vừa thức dậy vào sáng sớm đã thúc giục mọi người lên đường. Tuy nhiên, người dân địa phương lại từ chối di chuyển. Đạo diễn vô cùng sốt ruột, thứ nhất là làm chậm trễ thời gian thì lịch trình sẽ phải sắp xếp lại; thứ hai là sẽ khiến nhà đầu tư không vui vì chi phí tăng thêm, mà nhà đầu tư của bộ phim này lại là một nhân vật có máu mặt, ông tuyệt đối không dám làm phật lòng. Sau khi trao đổi, vị đạo diễn cuối cùng cũng hiểu ra rằng người dân địa phương từ xa xưa đã có một tập tục: lúc lên đường thì dốc hết toàn lực lao về phía trước, nhưng cứ đi được ba ngày thì phải nghỉ ngơi một ngày. Khi vị đạo diễn hỏi sâu thêm về nguyên nhân, câu trả lời của người địa phương đã khiến ông tâm đắc suốt đời."
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "“那是为了让我们的灵魂，能够追得上我们赶了三天路的疲劳的身体。”",
+        "pinyin": "“Nà shì wèile ràng wǒmen de línghún, nénggòu zhuīdeshàng wǒmen gǎn le sān tiān lù de píláo de shēntǐ.”",
+        "meaning": "“Đó là để cho linh hồn của chúng tôi có thể đuổi kịp cơ thể mệt mỏi đã vội vã lên đường suốt ba ngày qua.”"
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "多么富有哲理的话！在这个提倡和鼓励竞争的时代，我们常常只顾低头拉车，却少了抬头看路，少了思考、总结这一重要的步骤。",
+        "pinyin": "Duōme fùyǒu zhélǐ de huà! Zài zhège tíchàng hé gǔlì jìngzhēng de shídài, wǒmen chángcháng zhǐ gù dītóu lāchē, què shǎo le táitóu kànlù, shǎo le sīkǎo, zǒngjié zhè yí zhòngyào de bùzhòu.",
+        "meaning": "Lời nói thật giàu triết lý biết bao! Trong thời đại đề xướng và khuyến khích sự cạnh tranh này, chúng ta thường chỉ mải mê cúi đầu kéo xe mà thiếu đi việc ngẩng đầu nhìn đường, thiếu đi bước quan trọng là suy ngẫm và tổng kết."
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "从20世纪80年代起，比尔·盖茨每年都要进行两次为期一周的“闭关”。在这一周的时间里，他会把自己关在一所房子里，包括家人在内的任何人都一律不见，使自己完全不受日常工作的打扰。盖茨的这种令人寂寞难耐的“闭关”不只是一种休息方式，更是一种高效率的工作方式。",
+        "pinyin": "Cóng èrshí shìjì bāshí niándài qǐ, Bǐ'ěr · Gàicí měinián dōu yào jìnxíng liǎng cì wéiqī yì zhōu de “bìguān”. Zài zhè yì zhōu de shíjiān lǐ, tā huì bǎ zìjǐ guān zài yì suǒ fángzi lǐ, bāokuò jiārén zàinèi de rènhé rén tā dōu yílǜ bú jiàn, shǐ zìjǐ wánquán bú shòu rìcháng gōngzuò de dǎrǎo. Gàicí de zhè zhǒng lìng rén jìmò nánnài de “bìguān” bù zhǐ shì yì zhǒng xiūxi fāngshì, gèng shì yì zhǒng gāo xiàolǜ de gōngzuò fāngshì.",
+        "meaning": "Từ những năm 80 của thế kỷ XX, mỗi năm Bill Gates đều thực hiện hai lần “bế quan” kéo dài một tuần. Trong khoảng thời gian một tuần này, ông tự nhốt mình trong một ngôi nhà, nhất loạt không gặp bất cứ ai kể cả người thân trong gia đình, để bản thân hoàn toàn không bị công việc thường ngày quấy rầy. Kiểu “bế quan” cô độc khó chịu này của Gates không chỉ là một phương thức nghỉ ngơi, mà còn là một phương thức làm việc đạt hiệu suất cao."
+      },
+      {
+        "turn_id": "hsk5_unit26_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "忙碌的人们，请多给自己一点思考的时间吧。",
+        "pinyin": "Mánglù de rénmen, qǐng duō gěi zìjǐ yìdiǎn sīkǎo de shíjiān ba.",
+        "meaning": "Những con người bận rộn ơi, hãy dành cho bản thân thêm một chút thời gian để suy ngẫm nhé."
+      }
+    ]
+  }
+]

@@ -66,10 +66,8 @@ export class CurriculumService {
         { meaning: { contains: query.search } },
       ];
     }
-    const limit = Math.min(300, Math.max(1, query.limit || 200));
     const items = await prisma.vocabulary.findMany({
       where,
-      take: limit,
       orderBy: [{ hsk_level: 'asc' }, { vocabulary_id: 'asc' }],
     });
 

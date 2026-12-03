@@ -1,0 +1,156 @@
+[
+  {
+    "dialogue_id": "hsk4_unit16_dialogue01",
+    "title": "Tiểu Hạ gặp vấn đề khi đi du học nước ngoài",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn01",
+        "speaker": "小雨",
+        "hanzi": "你马上就要硕士毕业了吧？将来有什么打算？",
+        "pinyin": "Nǐ mǎshàng jiù yào shuòshì bìyè le ba? Jiānglái yǒu shénme dǎsuàn?",
+        "meaning": "Cậu sắp tốt nghiệp thạc sĩ rồi nhỉ? Tương lai có dự định gì không?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn02",
+        "speaker": "小夏",
+        "hanzi": "我想出国读博士，一直在准备办签证需要的材料。",
+        "pinyin": "Wǒ xiǎng chūguó dú bóshì, yìzhí zài zhǔnbèi bàn qiānzhèng xūyào de cáiliào.",
+        "meaning": "Tớ muốn ra nước ngoài học tiến sĩ, vẫn luôn chuẩn bị các tài liệu cần thiết để làm thị thực."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn03",
+        "speaker": "小雨",
+        "hanzi": "现在材料准备得怎么样了？",
+        "pinyin": "Xiànzài cáiliào zhǔnbèi de zěnmeyàng le?",
+        "meaning": "Bây giờ tài liệu chuẩn bị thế nào rồi?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn04",
+        "speaker": "小夏",
+        "hanzi": "成绩证明和护照已经准备好了，另外，还跟国外的大学取得了联系，填写了报名表格。",
+        "pinyin": "Chéngjì zhèngmíng hé hùzhào yǐjīng zhǔnbèihǎo le, lìngwài, hái gēn guówài de dàxué qǔdé le liánxì, tiánxiě le bàomíng biǎogé.",
+        "meaning": "Bảng điểm và hộ chiếu đã chuẩn bị xong rồi, ngoài ra còn liên hệ được với trường đại học ở nước ngoài và điền xong mẫu đơn đăng ký rồi."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn05",
+        "speaker": "小雨",
+        "hanzi": "还应该有国外大学给你的邀请信吧？他们把邀请信传真给你了吗？",
+        "pinyin": "Hái yīnggāi yǒu guówài dàxué gěi nǐ de yāoqǐngxìn ba? Tāmen bǎ yāoqǐngxìn chuánzhēn gěi nǐ le ma?",
+        "meaning": "Còn phải có thư mời của trường đại học nước ngoài gửi cho cậu nữa chứ? Họ đã gửi fax thư mời cho cậu chưa?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn06",
+        "speaker": "小夏",
+        "hanzi": "没有啊，下个星期我就要去使馆办签证了，这可怎么办？",
+        "pinyin": "Méiyǒu a, xià ge xīngqī wǒ jiù yào qù shǐguǎn bàn qiānzhèng le, zhè kě zěnme bàn?",
+        "meaning": "Chưa có mà, tuần sau tớ phải đến đại sứ quán làm thị thực rồi, việc này biết làm sao đây?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue01_turn07",
+        "speaker": "小雨",
+        "hanzi": "这可是个大问题，我也不太清楚。我帮你查一下学校的电话号码，你打电话问一下吧。",
+        "pinyin": "Zhè kě shì ge dà wèntí, wǒ yě bú tài qīngchu. Wǒ bāng nǐ chá yíxià xuéxiào de diànhuà hàomǎ, nǐ dǎ diànhuà wèn yíxià ba.",
+        "meaning": "Đây đúng là một vấn đề lớn đấy, tớ cũng không rõ lắm. Để tớ tra giúp cậu số điện thoại của trường, cậu gọi điện hỏi thử một chút đi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit16_dialogue02",
+    "title": "Ông chủ Vương chia sẻ kinh nghiệm thành công của mình với Lý Tiến",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit16_dialogue02_turn01",
+        "speaker": "李进",
+        "hanzi": "谢谢您带我参观您的公司。在参观过程中我很激动，有个问题一直想问您。",
+        "pinyin": "Xièxie nín dài wǒ cānguān nín de gōngsī. Zài cānguān guòchéng zhōng wǒ hěn jīdòng, yǒu ge wèntí yìzhí xiǎng wèn nín.",
+        "meaning": "Cảm ơn ngài đã dẫn tôi đi tham quan công ty của ngài. Trong quá trình tham quan tôi rất xúc động, có một câu hỏi tôi luôn muốn hỏi ngài."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue02_turn02",
+        "speaker": "王老板",
+        "hanzi": "好啊！小伙子，咱们一边吃西瓜，一边聊。",
+        "pinyin": "Hǎo a! Xiǎohuǒzi, zánmen yìbiān chī xīguā, yìbiān liáo.",
+        "meaning": "Được thôi! Chàng trai trẻ, chúng ta vừa ăn dưa hấu vừa trò chuyện nhé."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue02_turn03",
+        "speaker": "李进",
+        "hanzi": "您从大学毕业开始工作，到现在才十年时间，怎么给公司赚了这么多钱？这让我非常吃惊。我想向您学习一下成功的经验。",
+        "pinyin": "Nín cóng dàxué bìyè kāishǐ gōngzuò, dào xiànzài cái shí nián shíjiān, zěnme gěi gōngsī zhuàn le zhème duō qián? Zhè ràng wǒ fēicháng chījīng. Wǒ xiǎng xiàng nín xuéxí yíxià chénggōng de jīngyàn.",
+        "meaning": "Ngài từ lúc tốt nghiệp đại học bắt đầu đi làm đến nay mới có mười năm thời gian, làm thế nào mà kiếm được nhiều tiền cho công ty đến vậy? Điều này khiến tôi vô cùng kinh ngạc. Tôi muốn học hỏi một chút kinh nghiệm thành công từ ngài."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue02_turn04",
+        "speaker": "王老板",
+        "hanzi": "这个问题以前一个记者也问过我。做生意时虽然会遇到各种压力和困难，但是大家的机会都是相同的。你看，这里有三块大小不同的西瓜，我们用西瓜的大小代表钱的多少，要是我们一起开始吃，你会先选哪块？",
+        "pinyin": "Zhège wèntí yǐqián yí ge jìzhě yě wènguo wǒ. Zuò shēngyi shí suīrán huì yùdào gè zhǒng yālì hé kùnnan, dànshì dàjiā de jīhuì dōu shì xiāngtóng de. Nǐ kàn, zhèlǐ yǒu sān kuài dàxiǎo bù tóng de xīguā, wǒmen yòng xīguā de dàxiǎo dàibiǎo qián de duōshao, yàoshi wǒmen yìqǐ kāishǐ chī, nǐ huì xiān xuǎn nǎ kuài?",
+        "meaning": "Câu hỏi này trước đây một phóng viên cũng từng hỏi tôi rồi. Khi làm ăn kinh doanh tuy sẽ gặp phải đủ loại áp lực và khó khăn, nhưng cơ hội của mọi người đều giống nhau. Cậu xem, ở đây có ba miếng dưa hấu to nhỏ khác nhau, chúng ta dùng kích thước của dưa hấu để đại diện cho số tiền ít hay nhiều, nếu chúng ta cùng bắt đầu ăn, cậu sẽ chọn miếng nào trước?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue02_turn05",
+        "speaker": "李进",
+        "hanzi": "我肯定先吃最大的一块了，难道您会先吃小的，放弃吃大块的机会吗？",
+        "pinyin": "Wǒ kěndìng xiān chī zuì dà de yí kuài le, nándào nín huì xiān chī xiǎo de, fàngqì chī dà kuài de jīhuì ma?",
+        "meaning": "Tôi chắc chắn sẽ ăn miếng to nhất trước rồi, lẽ nào ngài lại ăn miếng nhỏ trước, từ bỏ cơ hội ăn miếng to sao?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue02_turn06",
+        "speaker": "王老板",
+        "hanzi": "我会先吃最小的一块，因为在你没吃完最大的那块时，我还有时间再多吃一块，最后一定比你吃的西瓜多。听完我的回答，恐怕你已经知道我的答案了吧。",
+        "pinyin": "Wǒ huì xiān chī zuì xiǎo de yí kuài, yīnwèi zài nǐ méi chīwán zuì dà de nà kuài shí, wǒ hái yǒu shíjiān zài duō chī yí kuài, zuìhòu yídìng bǐ nǐ chī de xīguā duō. Tīngwán wǒ de huídá, kǒngpà nǐ yǐjīng zhīdào wǒ de dá'àn le ba.",
+        "meaning": "Tôi sẽ ăn miếng nhỏ nhất trước, bởi vì trong lúc cậu chưa ăn xong miếng to nhất đó thì tôi vẫn còn thời gian để ăn thêm một miếng nữa, cuối cùng nhất định sẽ ăn được nhiều dưa hấu hơn cậu. Nghe xong câu trả lời của tôi, e rằng cậu đã biết đáp án của tôi rồi nhỉ."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit16_dialogue03",
+    "title": "Tiểu Lâm ngại từ chối bạn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit16_dialogue03_turn01",
+        "speaker": "小林",
+        "hanzi": "今年放假我又回不了家了，这次我父母又要失望了。你有什么计划？",
+        "pinyin": "Jīnnián fàngjià wǒ yòu huí bu liǎo jiā le, zhè cì wǒ fùmǔ yòu yào shīwàng le. Nǐ yǒu shénme jìhuà?",
+        "meaning": "Kỳ nghỉ năm nay tớ lại không về nhà được rồi, lần này bố mẹ tớ lại sắp thất vọng nữa rồi. Cậu có kế hoạch gì chưa?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue03_turn02",
+        "speaker": "小李",
+        "hanzi": "我计划去郊区住一个月。你不是已经买好火车票了吗？你到底怎么打算的呀？",
+        "pinyin": "Wǒ jìhuà qù jiāoqū zhù yí ge yuè. Nǐ bú shì yǐjīng mǎihǎo huǒchēpiào le ma? Nǐ dàodǐ zěnme dǎsuàn de ya?",
+        "meaning": "Tớ dự định đến vùng ngoại ô ở một tháng. Chẳng phải cậu đã mua xong vé tàu hỏa rồi sao? Rốt cuộc là cậu tính toán thế nào vậy?"
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue03_turn03",
+        "speaker": "小林",
+        "hanzi": "昨天一个外地的好朋友打电话说要来旅游，让我当导游，我实在不好意思拒绝。",
+        "pinyin": "Zuótiān yí ge wàidì de hǎo péngyou dǎ diànhuà shuō yào lái lǚyóu, ràng wǒ dāng dǎoyóu, wǒ shízài bù hǎoyìsi jùjué.",
+        "meaning": "Hôm qua một người bạn thân ở tỉnh khác gọi điện thoại nói muốn tới đây du lịch, bảo tớ làm hướng dẫn viên du lịch, tớ thật sự ngại từ chối."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue03_turn04",
+        "speaker": "小李",
+        "hanzi": "其实拒绝并不表示不愿意帮忙。遇到解决不了的问题或者无法完成的任务时，拒绝正好说明你对朋友负责。这也是对你父母负责的态度。",
+        "pinyin": "Qíshí jùjué bìng bù biǎoshì bú yuànyì bāngmáng. Yùdào jiějué bu liǎo de wèntí huòzhě wúfǎ wánchéng de rènwu shí, jùjué zhènghǎo shuōmíng nǐ duì péngyou fùzé. Zhè yě shì duì nǐ fùmǔ fùzé de tàidù.",
+        "meaning": "Thực ra từ chối hoàn toàn không biểu thị là không sẵn lòng giúp đỡ. Khi gặp phải vấn đề không thể giải quyết hoặc nhiệm vụ không có cách nào hoàn thành, việc từ chối vừa hay chứng tỏ cậu có trách nhiệm với bạn bè. Đây cũng là thái độ có trách nhiệm với bố mẹ cậu nữa."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue03_turn05",
+        "speaker": "小林",
+        "hanzi": "既然别人找我帮忙，说明他真的很需要我的帮助。我担心要是说“不”的话，会让他误会和伤心。",
+        "pinyin": "Jìrán biérén zhǎo wǒ bāngmáng, shuōmíng tā zhēn de hěn xūyào wǒ de bāngzhù. Wǒ dānxīn yàoshi shuō “bù” de huà, huì ràng tā wùhuì hé shāngxīn.",
+        "meaning": "Một khi người khác đã tìm tớ nhờ giúp đỡ, điều đó chứng tỏ cậu ấy thật sự rất cần sự giúp đỡ của tớ. Tớ lo rằng nếu nói “không” thì sẽ khiến cậu ấy hiểu lầm và đau lòng."
+      },
+      {
+        "turn_id": "hsk4_unit16_dialogue03_turn06",
+        "speaker": "小李",
+        "hanzi": "别担心！如果你用一个既合适又礼貌的方法告诉朋友，他一定会原谅你的。",
+        "pinyin": "Bié dānxīn! Rúguǒ nǐ yòng yí ge jì héshì yòu lǐmào de fāngfǎ gàosu péngyou, tā yídìng huì yuánliàng nǐ de.",
+        "meaning": "Đừng lo lắng! Nếu cậu dùng một cách vừa hợp lý vừa lịch sự để nói với bạn thì cậu ấy nhất định sẽ tha thứ cho cậu thôi."
+      }
+    ]
+  }
+]

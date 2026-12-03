@@ -1,0 +1,37 @@
+[
+  {
+    "dialogue_id": "hsk5_unit5_dialogue01",
+    "title": "Nước suối ở Tế Nam",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit5_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "济南的泉水，历史悠久，最早的文字记载可以推到3000多年前。许多文人都对它的声音、颜色、形状、味道进行过描写，留下了许多赞美泉水的诗文。而济南的老百姓住在泉边，喝着这甜美的泉水，自然对它充满感激之情，从而也产生了许多关于泉水的美丽传说。",
+        "pinyin": "Jǐ'nán de quánshuǐ, lìshǐ yōujiǔ, zuìzǎo de wénzì jìzǎi kěyǐ tuīdào sānqiān duō nián qián. Xǔduō wénrén dōu duì tā de shēngyīn, yánsè, xíngzhuàng, wèidào jìnxíngguo miáoxiě, liúxià le xǔduō zànměi quánshuǐ de shīwén. Ér Jǐ'nán de lǎobǎixìng zhù zài quán biān, hēzhe zhè tiánměi de quánshuǐ, zìrán duì tā chōngmǎn gǎnjī zhī qíng, cóng'ér yě chǎnshēng le xǔduō guānyú quánshuǐ de měilì chuánshuō.",
+        "meaning": "Nước suối ở Tế Nam có lịch sử lâu đời, những ghi chép bằng văn tự sớm nhất có thể truy ngược về hơn 3.000 năm trước. Nhiều văn nhân đều từng miêu tả âm thanh, màu sắc, hình dáng, hương vị của nó, để lại rất nhiều thơ văn ca ngợi nước suối. Còn người dân Tế Nam sống bên bờ suối, uống dòng nước suối ngọt lành này, tự nhiên đối với nó tràn đầy lòng biết ơn, từ đó cũng sản sinh ra nhiều truyền thuyết đẹp đẽ về nước suối."
+      },
+      {
+        "turn_id": "hsk5_unit5_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "相传很久以前，济南城里有个善良的青年，名叫鲍全，他学习医术，救了很多人。一次，他在路边救了一位晕倒的老人，并把老人接回家照顾。这老人其实是东海龙王的哥哥。通过老人的介绍，鲍全从龙王那儿求到了治病救人的白玉壶。为了不被坏人抢走，他把壶埋入地下藏了起来，于是就变成了今天有“天下第一泉”美名的趵突泉。",
+        "pinyin": "Xiāngchuán hěn jiǔ yǐqián, Jǐ'nán chéng lǐ yǒu ge shànliáng de qīngnián, míngjiào Bào Quán, tā xuéxí yīshù, jiù le hěn duō rén. Yí cì, tā zài lùbiān jiù le yí wèi yūndǎo de lǎorén, bìng bǎ lǎorén jiē huíjiā zhàogù. Zhè lǎorén qíshí shì Dōnghǎi Lóngwáng de gēge. Tōngguò lǎorén de jièshào, Bào Quán cóng Lóngwáng nàr qiúdào le zhìbìng jiùrén de báiyùhú. Wèile bú bèi huàirén qiǎngzǒu, tā bǎ hú máirù dìxià cáng le qǐlái, yúshì jiù biànchéng le jīntiān yǒu “Tiānxià dì-yī quán” měimíng de Bàotūquán.",
+        "meaning": "Tương truyền từ rất lâu về trước, trong thành Tế Nam có một chàng thanh niên lương thiện tên là Bảo Toàn, anh học y thuật và đã cứu sống rất nhiều người. Một lần, anh cứu được một ông lão bị ngất xỉu bên đường và đưa ông về nhà chăm sóc. Ông lão này thực ra là anh trai của Đông Hải Long Vương. Qua sự giới thiệu của ông lão, Bảo Toàn đã xin được từ chỗ Long Vương chiếc bình bạch ngọc dùng để chữa bệnh cứu người. Để không bị kẻ xấu cướp mất, anh đem chôn chiếc bình xuống dưới lòng đất giấu đi, thế là nó đã biến thành suối Báo Đột có mỹ danh “Thiên hạ đệ nhất tuyền” ngày nay."
+      },
+      {
+        "turn_id": "hsk5_unit5_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "如今的济南市区内，分布着大大小小七百多个天然泉，这在国内外城市中是极为少有的。有如此之多的泉，名字当然也少不了。济南泉水的优美，还可从那独特的名字上反映出来，如：以人名命名的舜泉，以动物命名的黑虎泉，以形状命名的珍珠泉，等等。",
+        "pinyin": "Rújīn de Jǐ'nán shìqū nèi, fēnbùzhe dàdà-xiǎoxiǎo qībǎi duō ge tiānrán quán, zhè zài guónèi-wài chéngshì zhōng shì jíwéi shǎoyǒu de. Yǒu rúcǐ zhī duō de quán, míngzi dāngrán yě shǎobuliǎo. Jǐ'nán quánshuǐ de yōuměi, hái kě cóng nà dútè de míngzi shang fǎnyìng chūlái, rú: yǐ rénmíng mìngmíng de Shùnquán, yǐ dòngwù mìngmíng de Hēihǔquán, yǐ xíngzhuàng mìngmíng de Zhēnzhūquán, děngděng.",
+        "meaning": "Trong khu vực nội thành Tế Nam ngày nay phân bố hơn bảy trăm con suối tự nhiên lớn nhỏ, điều này vô cùng hiếm thấy ở các thành phố trong và ngoài nước. Có nhiều suối đến như vậy thì tên gọi đương nhiên cũng không thể thiếu. Vẻ đẹp của nước suối Tế Nam còn có thể phản ánh qua những cái tên độc đáo ấy, chẳng hạn như: suối Thuấn đặt theo tên người, suối Hắc Hổ đặt theo tên động vật, suối Trân Châu đặt theo hình dáng, v.v."
+      },
+      {
+        "turn_id": "hsk5_unit5_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "说到这里，您也许要问，这么多、这么好的泉水是如何形成的呢？济南的泉水，来自于济南市以南的广大山区，这些山区的岩石是大约四亿年前形成的一层厚厚的石灰岩。在这种石灰岩地区，陆地表面的水很容易进入地下。山区的石灰岩层，以大约三十度的角度，由南向北斜，因此大量的地下水向济南运动。而济南市区的地下岩石变为了火成岩，地下水流到这里，碰到火成岩挡住了路，就积蓄起来，越积越多。它无处可流，就得另找出路。济南旧城一带，地势低，有的地方甚至低过了地下水的水面，地下水就冲出地表，形成了众多的泉水。这就是济南“泉城”美名得来的原因。",
+        "pinyin": "Shuōdào zhèlǐ, nín yěxǔ yào wèn, zhème duō, zhème hǎo de quánshuǐ shì rúhé xíngchéng de ne? Jǐ'nán de quánshuǐ, láizì yú Jǐ'nán shì yǐnán de guǎngdà shānqū, zhèxiē shānqū de yánshí shì dàyuē sì yì nián qián xíngchéng de yì céng hòuhòu de shíhuīyán. Zài zhè zhǒng shíhuīyán dìqū, lùdì biǎomiàn de shuǐ hěn róngyì jìnrù dìxià. Shānqū de shíhuīyáncéng, yǐ dàyuē sānshí dù de jiǎodù, yóu nán xiàng běi xié, yīncǐ dàliàng de dìxiàshuǐ xiàng Jǐ'nán yùndòng. Ér Jǐ'nán shìqū de dìxià yánshí biànwéi le huǒchéngyán, dìxiàshuǐ liúdào zhèlǐ, pèngdào huǒchéngyán dǎngzhù le lù, jiù jīxù qǐlái, yuè jī yuè duō. Tā wú chù kě liú, jiù děi lìng zhǎo chūlù. Jǐ'nán jiùchéng yídài, dìshì dī, yǒude dìfang shènzhì dīguò le dìxiàshuǐ de shuǐmiàn, dìxiàshuǐ jiù chōngchū dìbiǎo, xíngchéng le zhòngduō de quánshuǐ. Zhè jiùshì Jǐ'nán “Quánchéng” měimíng délái de yuányīn.",
+        "meaning": "Nói đến đây, có lẽ bạn sẽ muốn hỏi, nhiều nước suối và chất lượng tốt như vậy được hình thành như thế nào? Nước suối ở Tế Nam bắt nguồn từ vùng núi rộng lớn ở phía nam thành phố Tế Nam, nham thạch ở những vùng núi này là một lớp đá vôi dày hình thành từ khoảng bốn trăm triệu năm trước. Ở khu vực đá vôi như vậy, nước trên bề mặt lục địa rất dễ thấm xuống lòng đất. Tầng đá vôi ở vùng núi nghiêng từ nam ra bắc với góc khoảng ba mươi độ, do đó một lượng lớn nước ngầm di chuyển về phía Tế Nam. Trong khi đó, đá ngầm ở khu vực nội thành Tế Nam lại biến thành đá macma, nước ngầm chảy đến đây gặp phải đá macma chặn đường liền tích tụ lại, càng tích càng nhiều. Nó không còn chỗ nào để chảy nên đành phải tìm lối thoát khác. Khu vực thành cổ Tế Nam có địa thế thấp, có nơi thậm chí còn thấp hơn mực nước ngầm, nước ngầm liền phun trào lên khỏi bề mặt đất, hình thành nên vô số dòng suối. Đây chính là nguyên nhân làm nên mỹ danh “Tuyền Thành” (Thành phố suối) của Tế Nam."
+      }
+    ]
+  }
+]

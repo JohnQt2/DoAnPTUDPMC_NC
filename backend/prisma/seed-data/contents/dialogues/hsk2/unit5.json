@@ -1,0 +1,142 @@
+[
+  {
+    "dialogue_id": "hsk2_unit5_dialogue01",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit5_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "晚上我们去饭馆吃饭，怎么样？",
+        "pinyin": "Wǎnshang wǒmen qù fànguǎn chī fàn, zěnmeyàng?",
+        "meaning": "Chúng ta đến quán ăn dùng cơm tối, được không em?"
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "我不想去外面吃，我想在家吃。",
+        "pinyin": "Wǒ bù xiǎng qù wàimiàn chī, wǒ xiǎng zài jiā chī.",
+        "meaning": "Em không muốn ăn ngoài, em muốn ăn ở nhà."
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "那你准备做什么呢？",
+        "pinyin": "Nà nǐ zhǔnbèi zuò shénme ne?",
+        "meaning": "Vậy em định nấu món gì?"
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "就做你爱吃的鱼吧。",
+        "pinyin": "Jiù zuò nǐ ài chī de yú ba.",
+        "meaning": "Thì nấu món cá mà anh thích ăn thôi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit5_dialogue02",
+    "title": "Ở cửa hàng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit5_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "帮我看一下这件衣服怎么样。",
+        "pinyin": "Bāng wǒ kàn yíxià zhè jiàn yīfu zěnmeyàng.",
+        "meaning": "Xem giúp mình chiếc áo này thế nào."
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "颜色还可以，就是有点儿大。",
+        "pinyin": "Yánsè hái kěyǐ, jiùshì yǒudiǎnr dà.",
+        "meaning": "Màu sắc cũng tạm được nhưng hơi rộng."
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "这件小的怎么样？",
+        "pinyin": "Zhè jiàn xiǎo de zěnmeyàng?",
+        "meaning": "Còn chiếc áo nhỏ này thì sao?"
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "这件不错，就买这件吧。",
+        "pinyin": "Zhè jiàn búcuò, jiù mǎi zhè jiàn ba.",
+        "meaning": "Khá đẹp đấy. Mua chiếc áo này đi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit5_dialogue03",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit5_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "今天去不去打球？",
+        "pinyin": "Jīntiān qù bu qù dǎ qiú?",
+        "meaning": "Hôm nay bạn đi chơi bóng không?"
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "这两天有点儿累，不去打球了。",
+        "pinyin": "Zhè liǎng tiān yǒudiǎnr lèi, bú qù dǎ qiú le.",
+        "meaning": "Mình không đi đâu, mấy ngày nay mình hơi mệt."
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "你在做什么呢？是在想昨天的考试吗？",
+        "pinyin": "Nǐ zài zuò shénme ne? Shì zài xiǎng zuótiān de kǎoshì ma?",
+        "meaning": "Bạn đang làm gì thế? Có phải đang nghĩ về bài kiểm tra hôm qua không?"
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "是啊，我觉得听和说还可以，读和写不好，很多字我都不知道是什么意思。",
+        "pinyin": "Shì a, wǒ juéde tīng hé shuō hái kěyǐ, dú hé xiě bù hǎo, hěn duō zì wǒ dōu bù zhīdào shì shénme yìsi.",
+        "meaning": "Đúng vậy, mình thấy rằng mình làm bài nghe và nói cũng tạm được, nhưng làm bài đọc và viết không được tốt, có rất nhiều chữ mình không biết nghĩa."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit5_dialogue04",
+    "title": "Trong công ty",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit5_dialogue04_turn01",
+        "speaker": "A",
+        "hanzi": "休息一下吧，喝咖啡吗？",
+        "pinyin": "Xiūxi yíxià ba, hē kāfēi ma?",
+        "meaning": "Nghỉ một chút đi, anh uống cà phê không?"
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue04_turn02",
+        "speaker": "B",
+        "hanzi": "不喝了，我已经喝两杯了。",
+        "pinyin": "Bù hē le, wǒ yǐjīng hē liǎng bēi le.",
+        "meaning": "Không. Tôi đã uống hai ly rồi."
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue04_turn03",
+        "speaker": "A",
+        "hanzi": "是啊，咖啡喝多了对身体不好。",
+        "pinyin": "Shì a, kāfēi hē duō le duì shēntǐ bù hǎo.",
+        "meaning": "Đúng đấy. Uống nhiều cà phê không tốt cho sức khỏe đâu."
+      },
+      {
+        "turn_id": "hsk2_unit5_dialogue04_turn04",
+        "speaker": "B",
+        "hanzi": "以后我少喝一点儿，每天喝一杯。",
+        "pinyin": "Yǐhòu wǒ shǎo hē yìdiǎnr, měi tiān hē yì bēi.",
+        "meaning": "Sau này tôi sẽ uống ít một chút, mỗi ngày chỉ một ly thôi."
+      }
+    ]
+  }
+]

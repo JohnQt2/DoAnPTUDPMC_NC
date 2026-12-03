@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit10_dialogue01",
+    "title": "Tôn Nguyệt và Vương Tĩnh nói chuyện về tình hình cuộc sống của Vương Tĩnh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit10_dialogue01_turn01",
+        "speaker": "孙月",
+        "hanzi": "礼拜天有空儿吗？陪我去逛街怎么样？我想去给丈夫买个生日礼物。",
+        "pinyin": "Lǐbàitiān yǒu kòngr ma? Péi wǒ qù guàng jiē zěnmeyàng? Wǒ xiǎng qù gěi zhàngfu mǎi ge shēngrì lǐwù.",
+        "meaning": "Chủ nhật cậu có thời gian rảnh không? Đi dạo phố cùng tớ nhé? Tớ muốn đi mua một món quà sinh nhật cho chồng."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue01_turn02",
+        "speaker": "王静",
+        "hanzi": "我可能去不了，最近事情多。",
+        "pinyin": "Wǒ kěnéng qù bu liǎo, zuìjìn shìqing duō.",
+        "meaning": "Tớ có lẽ không đi được rồi, dạo này nhiều việc quá."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue01_turn03",
+        "speaker": "孙月",
+        "hanzi": "你最近是不是工作特别忙？",
+        "pinyin": "Nǐ zuìjìn shì bu shì gōngzuò tèbié máng?",
+        "meaning": "Dạo này có phải công việc của cậu đặc biệt bận rộn không?"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue01_turn04",
+        "speaker": "王静",
+        "hanzi": "我现在上有老，下有小。除了工作以外，家里还有母亲和儿子需要照顾。",
+        "pinyin": "Wǒ xiànzài shàng yǒu lǎo, xià yǒu xiǎo. Chúle gōngzuò yǐwài, jiā lǐ hái yǒu mǔqin hé érzi xūyào zhàogù.",
+        "meaning": "Bây giờ tớ trên có già, dưới có trẻ. Ngoài công việc ra, ở nhà còn có mẹ và con trai cần phải chăm sóc."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue01_turn05",
+        "speaker": "孙月",
+        "hanzi": "真是辛苦啊！你最近脸色不太好，是不是哪儿不舒服？要注意身体啊。",
+        "pinyin": "Zhēn shì xīnkǔ a! Nǐ zuìjìn liǎnsè bú tài hǎo, shì bu shì nǎr bù shūfu? Yào zhùyì shēntǐ a.",
+        "meaning": "Thật sự vất vả quá! Dạo này sắc mặt cậu không được tốt lắm, có phải không khỏe ở đâu không? Phải chú ý giữ gìn sức khỏe nhé."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue01_turn06",
+        "speaker": "王静",
+        "hanzi": "没事儿，谢谢！不过现在我很幸福，因为在母亲面前我可以做一个永远长不大的孩子；在孩子面前我又是个能照顾他的母亲，这让我有了努力的方向。",
+        "pinyin": "Méi shìr, xièxie! Búguò xiànzài wǒ hěn xìngfú, yīnwèi zài mǔqin miànqián wǒ kěyǐ zuò yí ge yǒngyuǎn zhǎng bu dà de háizi; zài háizi miànqián wǒ yòu shì ge néng zhàogù tā de mǔqin, zhè ràng wǒ yǒu le nǔlì de fāngxiàng.",
+        "meaning": "Không sao đâu, cảm ơn cậu! Nhưng hiện tại tớ thấy rất hạnh phúc, bởi vì trước mặt mẹ tớ có thể làm một đứa trẻ mãi mãi không lớn; còn trước mặt con trai tớ lại là một người mẹ có thể chăm sóc cho con, điều này giúp tớ có được phương hướng để nỗ lực."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit10_dialogue02",
+    "title": "Cô Cao và thầy Lý đang nói về hạnh phúc",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit10_dialogue02_turn01",
+        "speaker": "高老师",
+        "hanzi": "你看人家王老师，刚来这儿工作三年就当了教授，还有个好妻子，真让人羡慕！",
+        "pinyin": "Nǐ kàn rénjia Wáng lǎoshī, gāng lái zhèr gōngzuò sān nián jiù dāng le jiàoshòu, hái yǒu ge hǎo qīzi, zhēn ràng rén xiànmù!",
+        "meaning": "Thầy nhìn thầy Vương nhà người ta kìa, mới đến đây làm việc ba năm đã làm giáo sư rồi, lại còn có một người vợ hiền, thật khiến người ta ngưỡng mộ!"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue02_turn02",
+        "speaker": "李老师",
+        "hanzi": "其实，你在别人眼中也是很幸福的，只是你自己没有发现。",
+        "pinyin": "Qíshí, nǐ zài biérén yǎn zhōng yě shì hěn xìngfú de, zhǐshì nǐ zìjǐ méiyǒu fāxiàn.",
+        "meaning": "Thực ra, cô trong mắt người khác cũng rất hạnh phúc đấy, chỉ là bản thân cô không nhận ra thôi."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue02_turn03",
+        "speaker": "高老师",
+        "hanzi": "是吗？我哪能跟王老师比啊？",
+        "pinyin": "Shì ma? Wǒ nǎ néng gēn Wáng lǎoshī bǐ a?",
+        "meaning": "Thật sao? Tôi sao có thể so sánh với thầy Vương được chứ?"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue02_turn04",
+        "speaker": "李老师",
+        "hanzi": "你有一个漂亮的女儿，还那么优秀，硕士毕业后就当了翻译。",
+        "pinyin": "Nǐ yǒu yí ge piàoliang de nǚ'ér, hái nàme yōuxiù, shuòshì bìyè hòu jiù dāng le fānyì.",
+        "meaning": "Cô có một cô con gái xinh đẹp, lại còn ưu tú như vậy, tốt nghiệp thạc sĩ xong là làm phiên dịch viên luôn."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue02_turn05",
+        "speaker": "高老师",
+        "hanzi": "我女儿确实不错，记得她刚拿到第一个月工资时，就兴奋地拉着我和她爸俩去商场，给我们买礼物，那时我和她爸心里别提多美了！",
+        "pinyin": "Wǒ nǚ'ér quèshí búcuò, jìde tā gāng nádào dì-yī ge yuè gōngzī shí, jiù xīngfèn de lāzhe wǒ hé tā bà liǎ qù shāngchǎng, gěi wǒmen mǎi lǐwù, nà shí wǒ hé tā bà xīn lǐ biétí duō měi le!",
+        "meaning": "Con gái tôi đúng là rất tuyệt, nhớ hồi con bé vừa nhận được tháng lương đầu tiên, liền phấn khởi kéo cả hai vợ chồng tôi đi trung tâm thương mại mua quà cho chúng tôi, lúc đó trong lòng tôi và bố con bé vui sướng không sao tả xiết!"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue02_turn06",
+        "speaker": "李老师",
+        "hanzi": "所以说每个人有每个人的生活，不用羡慕别人。你羡慕别人的时候，他们可能也正在羡慕你呢。",
+        "pinyin": "Suǒyǐ shuō měi ge rén yǒu měi ge rén de shēnghuó, bú yòng xiànmù biérén. Nǐ xiànmù biérén de shíhou, tāmen kěnéng yě zhèngzài xiànmù nǐ ne.",
+        "meaning": "Cho nên mới nói mỗi người có một cuộc sống riêng, không cần phải ngưỡng mộ người khác. Khi cô đang ngưỡng mộ người khác thì có lẽ họ cũng đang ngưỡng mộ cô đấy."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit10_dialogue03",
+    "title": "Tiểu Vũ và Tiểu Hạ nói chuyện về việc tìm việc làm",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit10_dialogue03_turn01",
+        "speaker": "小雨",
+        "hanzi": "时间过得真快，马上就要毕业了。毕业后你打算做什么？",
+        "pinyin": "Shíjiān guò de zhēn kuài, mǎshàng jiù yào bìyè le. Bìyè hòu nǐ dǎsuàn zuò shénme?",
+        "meaning": "Thời gian trôi nhanh thật đấy, sắp tốt nghiệp đến nơi rồi. Sau khi tốt nghiệp cậu dự định làm gì?"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue03_turn02",
+        "speaker": "小夏",
+        "hanzi": "我还没想好呢，正想听听你的建议。你觉得在选择职业时，收入重要吗？",
+        "pinyin": "Wǒ hái méi xiǎnghǎo ne, zhèng xiǎng tīngting nǐ de jiànyì. Nǐ juéde zài xuǎnzé zhíyè shí, shōurù zhòngyào ma?",
+        "meaning": "Tớ vẫn chưa nghĩ kỹ nữa, đang định nghe thử lời khuyên của cậu đây. Cậu cảm thấy khi lựa chọn nghề nghiệp thì thu nhập có quan trọng không?"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue03_turn03",
+        "speaker": "小雨",
+        "hanzi": "在我看来，赚钱多少不是最重要的，兴趣才是关键。只有做自己喜欢的事，才会觉得幸福，将来也会有更好的发展。",
+        "pinyin": "Zài wǒ kànlái, zhuàn qián duōshao bú shì zuì zhòngyào de, xìngqù cái shì guānjiàn. Zhǐyǒu zuò zìjǐ xǐhuan de shì, cái huì juéde xìngfú, jiānglái yě huì yǒu gèng hǎo de fāzhǎn.",
+        "meaning": "Theo quan điểm của tớ, kiếm được bao nhiêu tiền không phải là điều quan trọng nhất, hứng thú mới là điểm mấu chốt. Chỉ có làm việc mình thích thì mới cảm thấy hạnh phúc, tương lai cũng sẽ có sự phát triển tốt hơn."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue03_turn04",
+        "speaker": "小夏",
+        "hanzi": "我也这么想。如果我带着热情去做自己喜欢的工作，就不会感到累。不过，现在什么东西都那么贵，生活压力太大了，没有钱也不会过得幸福啊！",
+        "pinyin": "Wǒ yě zhème xiǎng. Rúguǒ wǒ dàizhe rèqíng qù zuò zìjǐ xǐhuan de gōngzuò, jiù bú huì gǎndào lèi. Búguò, xiànzài shénme dōngxi dōu nàme guì, shēnghuó yālì tài dà le, méiyǒu qián yě bú huì guò de xìngfú a!",
+        "meaning": "Tớ cũng nghĩ vậy. Nếu tớ mang theo nhiệt huyết để làm công việc mình yêu thích thì sẽ không cảm thấy mệt mỏi. Tuy nhiên, bây giờ cái gì cũng đắt đỏ như thế, áp lực cuộc sống quá lớn, không có tiền thì cũng chẳng thể sống hạnh phúc được!"
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue03_turn05",
+        "speaker": "小雨",
+        "hanzi": "幸福其实很简单，它不是只要有钱就能买到的。我觉得工作结束回家后，洗个热水澡，然后躺在床上看看书、听听音乐，困了睡睡觉，就很幸福。",
+        "pinyin": "Xìngfú qíshí hěn jiǎndān, tā bú shì zhǐyào yǒu qián jiù néng mǎidào de. Wǒ juéde gōngzuò jiéshù huí jiā hòu, xǐ ge rèshuǐzǎo, ránhòu tǎng zài chuáng shang kànkan shū, tīngting yīnyuè, kùn le shuìshui jiào, jiù hěn xìngfú.",
+        "meaning": "Hạnh phúc thực ra rất đơn giản, nó không phải cứ có tiền là mua được. Tớ thấy sau khi tan làm về nhà, tắm một trận nước nóng, rồi nằm trên giường đọc chút sách, nghe chút nhạc, buồn ngủ thì đi ngủ, thế là đã rất hạnh phúc rồi."
+      },
+      {
+        "turn_id": "hsk4_unit10_dialogue03_turn06",
+        "speaker": "小夏",
+        "hanzi": "你说的也对。如果能找到一份自己既感兴趣，收入又不错的工作，那就最好了。",
+        "pinyin": "Nǐ shuō de yě duì. Rúguǒ néng zhǎodào yí fèn zìjǐ jì gǎn xìngqù, shōurù yòu búcuò de gōngzuò, nà jiù zuì hǎo le.",
+        "meaning": "Cậu nói cũng đúng. Nếu có thể tìm được một công việc mà bản thân vừa có hứng thú, thu nhập lại vừa khá thì đó là điều tuyệt vời nhất rồi."
+      }
+    ]
+  }
+]

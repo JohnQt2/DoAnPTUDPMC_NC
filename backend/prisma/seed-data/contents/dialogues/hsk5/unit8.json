@@ -1,0 +1,86 @@
+[
+  {
+    "dialogue_id": "hsk5_unit8_dialogue01",
+    "title": "Sáng ba chiều bốn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "成语是汉语中非常有特点的一部分词汇。成语有固定的结构，不能随便更改；意义是整体性的，不是每个字意思的简单相加，而是综合起来表达一个完整的意思。",
+        "pinyin": "Chéngyǔ shì Hànyǔ zhōng fēicháng yǒu tèdiǎn de yí bùfen cíhuì. Chéngyǔ yǒu gùdìng de jiégòu, bù néng suíbiàn gēnggǎi; yìyì shì zhěngtǐxìng de, bú shì měi ge zì yìsi de jiǎndān xiāngjiā, ér shì zōnghé qǐlái biǎodá yí ge wánzhěng de yìsi.",
+        "meaning": "Thành ngữ là một bộ phận từ vựng vô cùng đặc sắc trong tiếng Hán. Thành ngữ có kết cấu cố định, không thể tùy tiện thay đổi; ý nghĩa mang tính chỉnh thể, không phải là sự cộng gộp đơn giản ý nghĩa của từng chữ, mà là tổng hợp lại để biểu đạt một ý nghĩa hoàn chỉnh."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "一般来说，成语的意义也是稳定的，很少发生变化，比如我们学过的“盲人摸象”和“精诚所至，金石为开”。但也有古今不同的，像我们今天要学习的“朝三暮四”。",
+        "pinyin": "Yìbān lái shuō, chéngyǔ de yìyì yě shì wěndìng de, hěn shǎo fāshēng biànhuà, bǐrú wǒmen xuéguo de “mángrén mōxiàng” hé “jīngchéng suǒzhì, jīnshí wéikāi”. Dàn yě yǒu gǔ-jīn bùtóng de, xiàng wǒmen jīntiān yào xuéxí de “zhāosān-mùsì”.",
+        "meaning": "Nói chung, ý nghĩa của thành ngữ cũng mang tính ổn định, rất ít khi xảy ra thay đổi, ví dụ như những câu chúng ta đã học là “Thầy bói xem voi” và “Lòng thành cảm động đất trời, đá vàng cũng phải vỡ”. Nhưng cũng có những thành ngữ mang nghĩa xưa và nay khác nhau, giống như câu “Sáng ba chiều bốn” mà hôm nay chúng ta sẽ học."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "中国古代有一位哲学家，在他的书中讲了这样一个寓言故事：",
+        "pinyin": "Zhōngguó gǔdài yǒu yí wèi zhéxuéjiā, zài tā de shū zhōng jiǎng le zhèyàng yí ge yùyán gùshi:",
+        "meaning": "Thời cổ đại Trung Quốc có một nhà triết học, trong cuốn sách của mình ông đã kể một câu chuyện ngụ ngôn như thế này:"
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "从前有位老人，喂养了一群猴子当宠物。相处久了，彼此居然可以从表情、声音和行为举止中了解对方的意思。",
+        "pinyin": "Cóngqián yǒu wèi lǎorén, wèiyǎng le yì qún hóuzi dāng chǒngwù. Xiāngchǔ jiǔ le, bǐcǐ jūrán kěyǐ cóng biǎoqíng, shēngyīn hé xíngwéi jǔzhǐ zhōng liǎojiě duìfāng de yìsi.",
+        "meaning": "Ngày xưa có một ông lão nuôi một bầy khỉ làm thú cưng. Chung sống lâu ngày, hai bên lại có thể hiểu được ý của đối phương thông qua nét mặt, âm thanh và hành vi cử chỉ."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "猴子太多，每天要吃大量的瓜果、蔬菜和粮食。然而，一个普通的家庭，财产不多，哪有那么大的财力满足一群猴子对食物的长期需要呢？老人甚至必须减少家人的消费，好节省些食物拿去喂养猴子。他注意到该限制猴子的食量了。",
+        "pinyin": "Hóuzi tài duō, měitiān yào chī dàliàng de guāguǒ, shūcài hé liángshi. Rán'ér, yí ge pǔtōng de jiātíng, cáichǎn bù duō, nǎ yǒu nàme dà de cáilì mǎnzú yì qún hóuzi duì shíwù de chángqī xūyào ne? Lǎorén shènzhì bìxū jiǎnshǎo jiārén de xiāofèi, hǎo jiéshěng xiē shíwù náqù wèiyǎng hóuzi. Tā zhùyìdào gāi xiànzhì hóuzi de shíliàng le.",
+        "meaning": "Khỉ nhiều quá, mỗi ngày phải ăn một lượng lớn hoa quả, rau xanh và lương thực. Tuy nhiên, một gia đình bình thường, tài sản không nhiều, làm sao có đủ tiềm lực tài chính lớn đến vậy để đáp ứng nhu cầu thức ăn lâu dài của cả một bầy khỉ chứ? Ông lão thậm chí phải cắt giảm chi tiêu của người nhà để tiết kiệm chút thức ăn mang đi nuôi khỉ. Ông nhận thấy đã đến lúc phải hạn chế lượng ăn của bầy khỉ rồi."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "问题是，猴子不像猪、狗，吃不饱时仅仅只是叫叫，它们如果得不到好的待遇，就会像一群调皮的孩子，经常跟人淘气。",
+        "pinyin": "Wèntí shì, hóuzi bú xiàng zhū, gǒu, chībùbǎo shí jǐnjǐn zhǐshì jiàojiào, tāmen rúguǒ débúdào hǎo de dàiyù, jiù huì xiàng yì qún tiáopí de háizi, jīngcháng gēn rén táoqì.",
+        "meaning": "Vấn đề là, khỉ không giống như lợn hay chó, khi ăn không no chỉ kêu vài tiếng là xong, chúng nếu không nhận được sự đãi ngộ tốt thì sẽ giống như một đám trẻ nghịch ngợm, thường xuyên quấy phá con người."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "老人的朋友送给他很多橡子，这是一种猴子爱吃的果实。在其他粮食不足的情况下，用橡子喂猴子倒是个办法。于是老人对猴子们说：“今后你们除了吃馒头，还可以再吃一些橡子。我早上给你们三颗，晚上给四颗。”",
+        "pinyin": "Lǎorén de péngyou sònggěi tā hěn duō xiàngzi, zhè shì yì zhǒng hóuzi ài chī de guǒshí. Zài qítā liángshi bùzú de qíngkuàng xià, yòng xiàngzi wèi hóuzi dào shì ge bànfǎ. Yúshì lǎorén duì hóuzimen shuō: “Jīnhòu nǐmen chúle chī mántou, hái kěyǐ zài chī yìxiē xiàngzi. Wǒ zǎoshang gěi nǐmen sān kē, wǎnshang gěi sì kē.”",
+        "meaning": "Người bạn của ông lão tặng cho ông rất nhiều quả sồi, đây là một loại quả mà loài khỉ rất thích ăn. Trong hoàn cảnh các loại lương thực khác không đủ, dùng quả sồi cho khỉ ăn quả là một cách hay. Thế là ông lão nói với bầy khỉ: “Từ nay về sau các ngươi ngoài ăn màn thầu ra, còn có thể ăn thêm một ít quả sồi nữa. Buổi sáng ta cho các ngươi ba quả, buổi tối cho bốn quả.”"
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "猴子们似乎只弄懂了主人前面说的一个“三”，觉得自己吃了亏，一个个立起身子跳来跳去，对着老人大喊大叫地发脾气。",
+        "pinyin": "Hóuzimen sìhū zhǐ nòngdǒng le zhǔrén qiánmiàn shuō de yí ge “sān”, juéde zìjǐ chī le kuī, yí gège lìqǐ shēnzi tiàolái-tiàoqù, duìzhe lǎorén dàhǎn-dàjiào de fā píqi.",
+        "meaning": "Bầy khỉ dường như chỉ hiểu được mỗi chữ “ba” mà chủ nhân nói ở phía trước, cảm thấy bản thân bị thiệt thòi, con nào con nấy đứng thẳng dậy nhảy nhót lung tung, hướng về phía ông lão la hét ầm ĩ nổi cáu."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "老人见猴子们不接受，就换了一种方式，安慰它们说道：“要不这样吧，既然你们觉得少，那就改成每天早上四颗，晚上三颗，这样总够了吧？”",
+        "pinyin": "Lǎorén jiàn hóuzimen bù jiēshòu, jiù huàn le yì zhǒng fāngshì, ānwèi tāmen shuōdào: “Yàobu zhèyàng ba, jìrán nǐmen juéde shǎo, nà jiù gǎichéng měitiān zǎoshang sì kē, wǎnshang sān kē, zhèyàng zǒng gòu le ba?”",
+        "meaning": "Ông lão thấy bầy khỉ không chấp nhận, liền đổi sang một cách nói khác, dỗ dành chúng rằng: “Hay là thế này nhé, đã vậy các ngươi thấy ít thì đổi thành mỗi ngày buổi sáng bốn quả, buổi tối ba quả, như thế này chắc là đủ rồi chứ?”"
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn10",
+        "speaker": "Narrator",
+        "hanzi": "猴子把主人前面说的一个“四”当成全天多得了的橡子，所以马上安静下来，显得格外开心。老人看着这情景，哈哈地笑了。",
+        "pinyin": "Hóuzi bǎ zhǔrén qiánmiàn shuō de yí ge “sì” dāngchéng quán tiān duō dé le de xiàngzi, suǒyǐ mǎshàng ānjìng xiàlái, xiǎnde géwài kāixīn. Lǎorén kànzhe zhè qíngjǐng, hāhā de xiào le.",
+        "meaning": "Bầy khỉ coi chữ “bốn” mà chủ nhân nói ở phía trước là số quả sồi cả ngày nhận được nhiều hơn, cho nên lập tức im lặng trở lại, tỏ ra vô cùng vui vẻ. Ông lão nhìn cảnh tượng này liền bật cười ha hả."
+      },
+      {
+        "turn_id": "hsk5_unit8_dialogue01_turn11",
+        "speaker": "Narrator",
+        "hanzi": "哲学家用这个故事告诉人们，不要太关心生死、得失，因为到最后我们会发现没有失去什么，也没有得到什么。不过，发展到今天，“朝三暮四”这个成语的意义已经完全改变了。你知道它现在是什么意思吗？",
+        "pinyin": "Zhéxuéjiā yòng zhège gùshi gàosu rénmen, búyào tài guānxīn shēngsǐ, déshī, yīnwèi dào zuìhòu wǒmen huì fāxiàn méiyǒu shīqù shénme, yě méiyǒu dédào shénme. Búguò, fāzhǎn dào jīntiān, “zhāosān-mùsì” zhège chéngyǔ de yìyì yǐjīng wánquán gǎibiàn le. Nǐ zhīdào tā xiànzài shì shénme yìsi ma?",
+        "meaning": "Nhà triết học dùng câu chuyện này để nhắn nhủ mọi người rằng đừng quá bận tâm đến chuyện sống chết, được mất, bởi vì đến cuối cùng chúng ta sẽ nhận ra mình chẳng mất đi thứ gì, cũng chẳng đạt được thứ gì. Tuy nhiên, phát triển đến ngày nay, ý nghĩa của thành ngữ “sáng ba chiều bốn” đã hoàn toàn thay đổi rồi. Bạn có biết hiện nay nó mang ý nghĩa gì không?"
+      }
+    ]
+  }
+]

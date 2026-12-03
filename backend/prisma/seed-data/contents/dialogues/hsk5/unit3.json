@@ -1,0 +1,58 @@
+[
+  {
+    "dialogue_id": "hsk5_unit3_dialogue01",
+    "title": "Đời người có quyền lựa chọn, mọi thứ đều có thể thay đổi",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "翟峰和妻子都是铁路工人，工作稳定、待遇不错。他们有房有车，从不用为生活发愁。可翟峰却不想一辈子过这样平静的生活。通过电视，翟峰迷上了帆船，他觉得帆船能带他撞开“世界之门”：只要有一艘船，就能航行在无边无际的海上，到任何自己想去的地方。",
+        "pinyin": "Zhái Fēng hé qīzi dōu shì tiělù gōngrén, gōngzuò wěndìng, dàiyù búcuò. Tāmen yǒu fáng yǒu chē, cóng búyòng wèi shēnghuó fāchóu. Kě Zhái Fēng què bù xiǎng yíbèizi guò zhèyàng píngjìng de shēnghuó. Tōngguò diànshì, Zhái Fēng míshàng le fānchuán, tā juéde fānchuán néng dài tā zhuàngkāi “shìjiè zhī mén”: zhǐyào yǒu yì sōu chuán, jiù néng hángxíng zài wúbiān-wújì de hǎi shang, dào rènhé zìjǐ xiǎng qù de dìfang.",
+        "meaning": "Trác Phong và vợ đều là công nhân đường sắt, công việc ổn định, đãi ngộ khá tốt. Họ có nhà có xe, chưa bao giờ phải lo âu về cuộc sống. Thế nhưng Trác Phong lại không muốn cả đời sống một cuộc sống yên ổn như vậy. Thông qua truyền hình, Trác Phong đã mê mẩn thuyền buồm, anh cảm thấy thuyền buồm có thể đưa mình húc mở “cánh cửa thế giới”: chỉ cần có một chiếc thuyền, là có thể giương buồm lướt đi trên biển cả mênh mông không bến bờ, đến bất cứ nơi nào mình muốn tới."
+      },
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "由于翟峰和妻子没有积蓄，于是卖房卖车，买下了一艘二手船，翟峰叫它“彩虹号”。出发前，翟峰自学了航海知识。然而，包括翟峰的父母，所有人都觉得，翟峰“疯了”。",
+        "pinyin": "Yóuyú Zhái Fēng hé qīzi méiyǒu jīxù, yúshì mài fáng mài chē, mǎixià le yì sōu èrshǒu chuán, Zhái Fēng jiào tā “Cǎihóng Hào”. Chūfā qián, Zhái Fēng zìxué le hánghǎi zhīshi. Rán'ér, bāokuò Zhái Fēng de fùmǔ, suǒyǒu rén dōu juéde, Zhái Fēng “fēng le”.",
+        "meaning": "Do Trác Phong và vợ không có tiền tiết kiệm, thế nên họ đã bán nhà bán xe, mua lại một chiếc thuyền đã qua sử dụng, Trác Phong đặt tên cho nó là “Tàu Cầu Vồng”. Trước khi xuất phát, Trác Phong đã tự học kiến thức hàng hải. Tuy nhiên, bao gồm cả bố mẹ của Trác Phong, tất cả mọi người đều cảm thấy Trác Phong “điên rồi”."
+      },
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "2012年11月24日，辞了职的翟峰和妻子带着休学的女儿，第一次驾驶帆船出海了。白天，翟峰和妻子轮流驾船。女儿在船上看书、学习、画画儿。下午海面平静时，翟峰会和妻子下海游泳或者钓鱼。该吃饭时，妻子会给全家人做一顿美味的海鲜。",
+        "pinyin": "Èr líng yī èr nián shíyī yuè èrshísì rì, cí le zhí de Zhái Fēng hé qīzi dàizhe xiūxué de nǚ'ér, dì-yī cì jiàshǐ fānchuán chūhǎi le. Báitiān, Zhái Fēng hé qīzi lúnliú jiàchuán. Nǚ'ér zài chuán shang kànshū, xuéxí, huàhuàr. Xiàwǔ hǎimiàn píngjìng shí, Zhái Fēng huì hé qīzi xiàhǎi yóuyǒng huòzhě diàoyú. Gāi chīfàn shí, qīzi huì gěi quán jiārén zuò yí dùn měiwèi de hǎixiān.",
+        "meaning": "Ngày 24 tháng 11 năm 2012, Trác Phong sau khi từ chức đã cùng vợ đưa theo cô con gái đang tạm nghỉ học, lần đầu tiên điều khiển thuyền buồm ra khơi. Ban ngày, Trác Phong và vợ luân phiên nhau lái thuyền. Con gái ở trên thuyền đọc sách, học tập, vẽ tranh. Buổi chiều khi mặt biển êm ả, Trác Phong sẽ cùng vợ xuống biển bơi lội hoặc câu cá. Đến giờ ăn cơm, người vợ sẽ nấu cho cả nhà một bữa hải sản thơm ngon."
+      },
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "傍晚是一家人最舒适的时候。干完活儿，一家人坐在一起，用电脑看看电影，或者聊聊天儿。这样的生活，是翟峰盼望已久的。以前陆地上的夜晚，他们在各自的房间，一家人没有更多的交流。",
+        "pinyin": "Bàngwǎn shì yì jiārén zuì shūshì de shíhou. Gànwán huór, yì jiārén zuò zài yìqǐ, yòng diànnǎo kànkan diànyǐng, huòzhě liáoliao tiānr. Zhèyàng de shēnghuó, shì Zhái Fēng pànwàng yǐjiǔ de. Yǐqián lùdì shang de yèwǎn, tāmen zài gèzì de fángjiān, yì jiārén méiyǒu gèng duō de jiāoliú.",
+        "meaning": "Lúc chạng vạng tối là khoảng thời gian thoải mái nhất của cả gia đình. Làm xong việc, cả nhà ngồi quây quần bên nhau, dùng máy tính xem phim hoặc trò chuyện phiếm. Cuộc sống như thế này chính là điều mà Trác Phong đã mong mỏi bấy lâu nay. Trước đây vào những buổi tối trên đất liền, họ ở trong phòng riêng của mỗi người, cả nhà không có nhiều sự giao lưu."
+      },
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "中国有句老话，可上山，勿下海。美好的时刻过去后是一个个紧张的夜晚。一路上，翟峰一家经历了船身着火、漏水等大大小小十多次险情。他们最怕雷电交加的时刻，因为小船随时有可能被下一道闪电击到，一家三口只能紧紧拥抱在一起，希望闪电快快过去。",
+        "pinyin": "Zhōngguó yǒu jù lǎohuà, kě shàngshān, wù xiàhǎi. Měihǎo de shíkè guòqù hòu shì yí gè ge jǐnzhāng de yèwǎn. Yílù shang, Zhái Fēng yì jiā jīnglì le chuánshēn zháohuǒ, lòushuǐ děng dàdà-xiǎoxiǎo shí duō cì xiǎnqíng. Tāmen zuì pà léidiàn jiāojiā de shíkè, yīnwèi xiǎochuán suíshí yǒu kěnéng bèi xià yí dào shǎndiàn jīdào, yì jiā sānkǒu zhǐnéng jǐnjǐn yōngbào zài yìqǐ, xīwàng shǎndiàn kuàikuài guòqù.",
+        "meaning": "Trung Quốc có câu ngạn ngữ, thà lên núi, chớ xuống biển. Sau khi những khoảnh khắc tươi đẹp trôi qua là từng đêm dài căng thẳng. Trên suốt chặng đường, gia đình Trác Phong đã trải qua hơn mười lần hiểm nguy lớn nhỏ như thân tàu bốc cháy, rò rỉ nước. Họ sợ nhất là những lúc sấm chớp đan xen, bởi vì con thuyền nhỏ có thể bị tia chớp tiếp theo đánh trúng bất cứ lúc nào, cả gia đình ba người chỉ biết ôm chặt lấy nhau, hy vọng sấm chớp mau chóng qua đi."
+      },
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "在经历了八个月、航行了4000多海里之后，翟峰一家终于回到了家。",
+        "pinyin": "Zài jīnglì le bā ge yuè, hángxíng le sìqiān duō hǎilǐ zhīhòu, Zhái Fēng yì jiā zhōngyú huídào le jiā.",
+        "meaning": "Sau khi trải qua tám tháng và hải hành hơn 4.000 hải lý, gia đình Trác Phong cuối cùng cũng đã trở về nhà."
+      },
+      {
+        "turn_id": "hsk5_unit3_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "翟峰相信，一切只是开始，航海就是他人生道路上一段长长的台阶，通向他想要的未来。“我和太太想要看看这个时代、这个世界到底是什么样子。人生有选择，一切可改变”。下一站，他们想去澳洲和新西兰。等待今年11月的北风，北风南下之时，他们将再次出发。",
+        "pinyin": "Zhái Fēng xiāngxìn, yíqiè zhǐshì kāishǐ, hánghǎi jiùshì tā rénshēng dàolù shang yí duàn chángcháng de táijiē, tōngxiàng tā xiǎngyào de wèilái. “Wǒ hé tàitai xiǎngyào kànkan zhège shídài, zhège shìjiè dàodǐ shì shénme yàngzi. Rénshēng yǒu xuǎnzé, yíqiè kě gǎibiàn”. Xià yí zhàn, tāmen xiǎng qù Àozhōu hé Xīnxīlán. Děngdài jīnnián shíyī yuè de běifēng, běifēng nánxià zhī shí, tāmen jiāng zàicì chūfā.",
+        "meaning": "Trác Phong tin rằng, mọi thứ mới chỉ là sự khởi đầu, hành trình vượt biển chính là một đoạn bậc thềm dài trên con đường đời của anh, dẫn tới tương lai mà anh mong muốn. “Tôi và vợ muốn ngắm nhìn xem thời đại này, thế giới này rốt cuộc có hình dáng ra sao. Đời người có quyền lựa chọn, mọi thứ đều có thể thay đổi”. Trạm dừng chân tiếp theo, họ muốn đến Úc và New Zealand. Chờ đợi cơn gió bắc vào tháng 11 năm nay, khi gió bắc thổi về phương nam, họ sẽ lại một lần nữa lên đường."
+      }
+    ]
+  }
+]

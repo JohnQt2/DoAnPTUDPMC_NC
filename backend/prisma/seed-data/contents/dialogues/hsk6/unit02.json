@@ -1,0 +1,58 @@
+[
+  {
+    "dialogue_id": "hsk6_unit2_dialogue01",
+    "title": "Tình yêu của ba mẹ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "我从小生活在一个有爱的家庭，父母感情和睦，很少吵架，他们对我态度和蔼，说话和气，目光中都充满着慈祥。他们和我身边所有父母一样，给我很多宠爱，我也和身边所有的孩子一样，在跨进大学校门之前，从没有离开过家，独立自主的能力就更甭提了。脱离父母，独立生活对我具有巨大的诱惑，让我无比向往。",
+        "pinyin": "Wǒ cóngxiǎo shēnghuó zài yí ge yǒu ài de jiātíng, fùmǔ gǎnqíng hémù, hěn shǎo chǎojià, tāmen duì wǒ tàidu hé'ǎi, shuōhuà héqi, mùguāng zhōng dōu chōngmǎnzhe cíxiáng. Tāmen hé wǒ shēnbiān suǒyǒu fùmǔ yíyàng, gěi wǒ hěn duō chǒng'ài, wǒ yě hé shēnbiān suǒyǒu de háizi yíyàng, zài kuàjìn dàxué xiàomén zhīqián, cóng méiyǒu líkāiguo jiā, dúlì zìzhǔ de nénglì jiù gèng béng tí le. Tuōlí fùmǔ, dúlì shēnghuó duì wǒ jùyǒu jùdà de yòuhuò, ràng wǒ wúbǐ xiàngwǎng.",
+        "meaning": "Từ nhỏ tôi đã sống trong một gia đình đầy ắp tình yêu thương, tình cảm bố mẹ hòa thuận, rất ít khi cãi vã, họ đối xử với tôi rất hòa nhã, ăn nói nhẹ nhàng, trong ánh mắt luôn tràn đầy sự hiền từ. Họ cũng giống như bao bậc cha mẹ xung quanh tôi, dành cho tôi rất nhiều sự nuông chiều, và tôi cũng giống như bao đứa trẻ khác, trước khi bước chân vào cánh cổng đại học, chưa từng rời xa gia đình bao giờ, năng lực độc lập tự chủ lại càng khỏi phải nhắc tới. Rời xa bố mẹ, sống tự lập đối với tôi có một sức hấp dẫn vô cùng lớn, khiến tôi khao khát khôn nguôi."
+      },
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "几年以后，我终于在别的城市上了大学。第一次离开家，心里的孤独感一下子跑了出来。记得刚开学的时候，宿舍里的同学一给家里打电话就哭鼻子，每到节假日，大家更是片刻不停地往家赶。有同学回趟家要坐一夜的火车，这也阻挡不了大家回家的步伐。回家的快乐和被亲情包围的幸福感染了我，我也恨不得马上飞到父母跟前，与他们团圆。",
+        "pinyin": "Jǐ nián yǐhòu, wǒ zhōngyú zài biéde chéngshì shàng le dàxué. Dì-yī cì líkāi jiā, xīnli de gūdúgǎn yíxiàzi pǎo le chūlái. Jìde gāng kāixué de shíhou, sùshè lǐ de tóngxué yì gěi jiāli dǎ diànhuà jiù kū bízi, měi dào jiéjiàrì, dàjiā gèng shì piànkè bù tíng de wǎng jiā gǎn. Yǒu tóngxué huí tàng jiā yào zuò yí yè de huǒchē, zhè yě zǔdǎng bùliǎo dàjiā huí jiā de bùfá. Huí jiā de kuàilè hé bèi qīnqíng bāowéi de xìngfú gǎnrǎn le wǒ, wǒ yě hènbude mǎshàng fēidào fùmǔ gēnqián, yǔ tāmen tuányuán.",
+        "meaning": "Vài năm sau, cuối cùng tôi cũng đi học đại học ở một thành phố khác. Lần đầu tiên xa nhà, cảm giác cô đơn trong lòng bỗng chốc trỗi dậy. Nhớ hồi mới khai giảng, các bạn cùng phòng ký túc xá cứ gọi điện về nhà là lại khóc nhè, mỗi dịp lễ Tết, mọi người càng hối hả về nhà không ngừng nghỉ một giây phút nào. Có bạn về nhà một chuyến phải ngồi tàu hỏa suốt một đêm, điều đó cũng chẳng ngăn nổi bước chân về nhà của mọi người. Niềm vui được về nhà và hạnh phúc được bao bọc bởi tình thân đã lan sang tôi, tôi cũng nóng lòng muốn bay ngay đến bên cạnh bố mẹ để đoàn tụ với họ."
+      },
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "假期终于要到了，我给父母打电话，告诉他们我准备回家。母亲却说，近来他们比较忙，要没什么事，就甭回来了，在学校看看书，或找份兼职做做。母亲的话使我酝酿已久的恋家情绪刹那间就没有了，我无法理解父母的反常，心中暗暗埋怨父母不体谅我。无精打采了几天之后，我不得不开始规划怎样熬过漫长的假期。",
+        "pinyin": "Jiàqī zhōngyú yào dào le, wǒ gěi fùmǔ dǎ diànhuà, gàosu tāmen wǒ zhǔnbèi huí jiā. Mǔqīn què shuō, jìnlái tāmen bǐjiào máng, yào méi shénme shì, jiù béng huílái le, zài xuéxiào kànkan shū, huò zhǎo fèn jiānzhí zuòzuo. Mǔqīn de huà shǐ wǒ yùnniàng yǐjiǔ de liànjiā qíngxù chànàjiān jiù méiyǒu le, wǒ wúfǎ lǐjiě fùmǔ de fǎncháng, xīnzhōng àn'àn mányuàn fùmǔ bù tǐliàng wǒ. Wújīng-dǎcǎi le jǐ tiān zhīhòu, wǒ bùdébù kāishǐ guīhuà zěnyàng áoguò màncháng de jiàqī.",
+        "meaning": "Kỳ nghỉ cuối cùng cũng sắp đến, tôi gọi điện cho bố mẹ, báo với họ rằng tôi chuẩn bị về nhà. Thế nhưng mẹ lại nói dạo này bố mẹ khá bận, nếu không có việc gì thì khỏi cần về đâu, cứ ở trường đọc sách hoặc tìm việc làm thêm nào đó mà làm. Lời nói của mẹ khiến nỗi nhớ nhà tôi ấp ủ bấy lâu bỗng chốc tan biến, tôi không thể hiểu nổi sự khác thường của bố mẹ, trong lòng thầm oán trách bố mẹ không thông cảm cho mình. Sau vài ngày ủ rũ phờ phạc, tôi đành phải bắt đầu lên kế hoạch làm sao để trải qua kỳ nghỉ dài đằng đẵng này."
+      },
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "假期的校园寂静得很，我在图书馆看书，给杂志社写稿件，发现在难得的寂静中工作是那么美好。",
+        "pinyin": "Jiàqī de xiàoyuán jìjìng de hěn, wǒ zài túshūguǎn kànshū, gěi zázhìshè xiě gǎojiàn, fāxiàn zài nándé de jìjìng zhōng gōngzuò shì nàme měihǎo.",
+        "meaning": "Khuôn viên trường ngày nghỉ yên tĩnh vô cùng, tôi đọc sách trong thư viện, viết bài gửi cho tòa soạn tạp chí, và nhận ra rằng làm việc trong sự tĩnh lặng hiếm có ấy thật đẹp đẽ biết bao."
+      },
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "大学三年级，我回了趟家。母亲第一眼看到我时，脸上满是心疼，但瞬间那情绪就被她掩饰起来，我心中飞快地闪过一丝疑惑：他们在隐瞒什么呢？",
+        "pinyin": "Dàxué sān niánjí, wǒ huí le tàng jiā. Mǔqīn dì-yī yǎn kàndào wǒ shí, liǎnshang mǎn shì xīnténg, dàn shùnjiān nà qíngxù jiù bèi tā yǎnshì qǐlái, wǒ xīnzhōng fēikuài de shǎnguò yì sī yíhuò: tāmen zài yǐnmán shénme ne?",
+        "meaning": "Năm thứ ba đại học, tôi về thăm nhà một chuyến. Ánh mắt đầu tiên khi mẹ nhìn thấy tôi, trên khuôn mặt đầy vẻ xót xa, nhưng chỉ trong thoáng chốc cảm xúc ấy đã được mẹ che giấu đi, trong lòng tôi lóe lên một tia nghi hoặc: bố mẹ đang giấu giếm điều gì vậy nhỉ?"
+      },
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "那晚，我躺下怎么也睡不着，半夜听到母亲还在跟父亲唠叨：“孩子比在家时瘦多了，肯定是吃苦了，可她的变化还是挺让咱们欣慰的。”接着是父亲的声音：“总有一天她会明白的，不吃苦，怎么长本事？社会不需要只会享福的人。”",
+        "pinyin": "Nà wǎn, wǒ tǎngxià zěnme yě shuì bu zháo, bànyè tīngdào mǔqīn hái zài gēn fùqīn láodao: “Háizi bǐ zài jiā shí shòu duō le, kěndìng shì chīkǔ le, kě tā de biànhuà háishi tǐng ràng zánmen xīnwèi de.” Jiēzhe shì fùqīn de shēngyīn: “Zǒng yǒu yì tiān tā huì míngbai de, bù chīkǔ, zěnme zhǎng běnshi? Shèhuì bù xūyào zhǐ huì xiǎngfú de rén.”",
+        "meaning": "Tối hôm đó, tôi nằm xuống nhưng trằn trọc mãi không ngủ được, nửa đêm nghe thấy mẹ vẫn đang trò chuyện thủ thỉ với bố: “Con bé gầy đi nhiều so với hồi ở nhà, chắc chắn là đã chịu khổ rồi, nhưng sự thay đổi của con bé cũng khiến vợ chồng mình thấy yên tâm phần nào.” Tiếp đó là giọng của bố: “Rồi sẽ có ngày con bé hiểu ra thôi, không chịu khổ thì làm sao trưởng thành, có bản lĩnh được? Xã hội không cần những người chỉ biết hưởng phúc.”"
+      },
+      {
+        "turn_id": "hsk6_unit2_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "我悄悄走出卧室，看到灯光下父母不舍的目光、头上新增的白发和眼角越来越深的皱纹，顿时什么都明白了，不由得热泪盈眶。",
+        "pinyin": "Wǒ qiāoqiāo zǒuchū wòshì, kàndào dēngguāng xià fùmǔ bùshě de mùguāng, tóushang xīnzēng de báifà hé yǎnjiǎo yuèláiyuè shēn de zhòuwén, dùnshí shénme dōu míngbai le, bùyóude rèlèi-yíngkuàng.",
+        "meaning": "Tôi lặng lẽ bước ra khỏi phòng ngủ, nhìn thấy ánh mắt lưu luyến không nỡ của bố mẹ dưới ánh đèn, những sợi tóc bạc mọc thêm trên đầu và những nếp nhăn ngày càng hằn sâu nơi khóe mắt, ngay lập tức tôi đã hiểu ra tất cả, bất giác nước mắt lưng tròng."
+      }
+    ]
+  }
+]

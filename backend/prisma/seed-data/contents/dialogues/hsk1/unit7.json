@@ -1,0 +1,107 @@
+[
+  {
+    "dialogue_id": "hsk1_unit7_dialogue01",
+    "title": "Ở ngân hàng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit7_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "请问，今天几号？",
+        "pinyin": "Qǐngwèn, jīntiān jǐ hào?",
+        "meaning": "Xin hỏi hôm nay là ngày mấy?"
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "今天9月1号。",
+        "pinyin": "Jīntiān jiǔ yuè yī hào.",
+        "meaning": "Ngày 1 tháng 9."
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "今天星期几？",
+        "pinyin": "Jīntiān xīngqī jǐ?",
+        "meaning": "Hôm nay là thứ mấy?"
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "星期三。",
+        "pinyin": "Xīngqī sān.",
+        "meaning": "Thứ tư."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit7_dialogue02",
+    "title": "Xem lịch",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit7_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "昨天是几月几号？",
+        "pinyin": "Zuótiān shì jǐ yuè jǐ hào?",
+        "meaning": "Hôm qua là ngày mấy tháng mấy?"
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "昨天是8月31号，星期二。",
+        "pinyin": "Zuótiān shì bā yuè sānshíyī hào, xīngqī èr.",
+        "meaning": "Hôm qua là thứ ba, ngày 31 tháng 8."
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "明天呢？",
+        "pinyin": "Míngtiān ne?",
+        "meaning": "Còn ngày mai?"
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "明天是9月2号，星期四。",
+        "pinyin": "Míngtiān shì jiǔ yuè èr hào, xīngqī sì.",
+        "meaning": "Ngày mai là thứ năm, ngày 2 tháng 9."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit7_dialogue03",
+    "title": "Ở quán cà phê",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit7_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "明天星期六，你去学校吗？",
+        "pinyin": "Míngtiān xīngqī liù, nǐ qù xuéxiào ma?",
+        "meaning": "Ngày mai là thứ bảy, bạn có đến trường không?"
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "我去学校。",
+        "pinyin": "Wǒ qù xuéxiào.",
+        "meaning": "Có, tôi đến trường."
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "你去学校做什么？",
+        "pinyin": "Nǐ qù xuéxiào zuò shénme?",
+        "meaning": "Bạn đến trường để làm gì?"
+      },
+      {
+        "turn_id": "hsk1_unit7_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "我去学校看书。",
+        "pinyin": "Wǒ qù xuéxiào kàn shū.",
+        "meaning": "Để đọc sách."
+      }
+    ]
+  }
+]

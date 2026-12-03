@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit5_dialogue01",
+    "title": "Vương Tĩnh mua ghế sô-pha ở cửa hàng đồ nội thất",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit5_dialogue01_turn01",
+        "speaker": "售货员",
+        "hanzi": "小姐，您好！您想买什么家具？需要我为您介绍一下吗？",
+        "pinyin": "Xiǎojiě, nín hǎo! Nín xiǎng mǎi shénme jiājù? Xūyào wǒ wèi nín jièshào yíxià ma?",
+        "meaning": "Chào quý khách! Cô muốn mua đồ nội thất gì ạ? Có cần tôi giới thiệu qua cho cô không?"
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue01_turn02",
+        "speaker": "王静",
+        "hanzi": "谢谢，我想买沙发。",
+        "pinyin": "Xièxie, wǒ xiǎng mǎi shāfā.",
+        "meaning": "Cảm ơn, tôi muốn mua ghế sô-pha."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue01_turn03",
+        "speaker": "售货员",
+        "hanzi": "您看这个沙发怎么样？现在正在打折，比平时便宜了一千块。",
+        "pinyin": "Nín kàn zhège shāfā zěnmeyàng? Xiànzài zhèngzài dǎzhé, bǐ píngshí piányi le yìqiān kuài.",
+        "meaning": "Cô xem chiếc ghế sô-pha này thế nào? Hiện tại đang được giảm giá, rẻ hơn ngày thường một nghìn tệ đấy ạ."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue01_turn04",
+        "speaker": "王静",
+        "hanzi": "价格还可以，就是不知道质量有没有保证。",
+        "pinyin": "Jiàgé hái kěyǐ, jiùshì bù zhīdào zhìliàng yǒu méiyǒu bǎozhèng.",
+        "meaning": "Giá cả cũng tạm được, chỉ là không biết chất lượng có được đảm bảo hay không."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue01_turn05",
+        "speaker": "售货员",
+        "hanzi": "您放心，质量肯定不“打折”，这种沙发是今年最流行的。有很多种颜色可以选择，您可以看一下。",
+        "pinyin": "Nín fàngxīn, zhìliàng kěndìng bù “dǎzhé”, zhè zhǒng shāfā shì jīnnián zuì liúxíng de. Yǒu hěn duō zhǒng yánsè kěyǐ xuǎnzé, nín kěyǐ kàn yíxià.",
+        "meaning": "Cô cứ yên tâm, chất lượng chắc chắn không hề “giảm giá” đâu, loại sô-pha này đang thịnh hành nhất năm nay đấy. Có rất nhiều màu sắc để lựa chọn, cô có thể xem qua ạ."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue01_turn06",
+        "speaker": "王静",
+        "hanzi": "这个蓝色的看上去不错，就要这个吧。",
+        "pinyin": "Zhège lánsè de kàn shàngqù búcuò, jiù yào zhège ba.",
+        "meaning": "Chiếc màu xanh dương này trông khá đẹp, lấy chiếc này vậy."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit5_dialogue02",
+    "title": "Vương Tĩnh và Lý Tiến mua đồ ở trung tâm thương mại",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit5_dialogue02_turn01",
+        "speaker": "王静",
+        "hanzi": "咱家的冰箱太旧了，商场正好打折，我们顺便也买一台吧。",
+        "pinyin": "Zán jiā de bīngxiāng tài jiù le, shāngchǎng zhènghǎo dǎzhé, wǒmen shùnbiàn yě mǎi yì tái ba.",
+        "meaning": "Tủ lạnh nhà mình cũ quá rồi, trung tâm thương mại đúng dịp đang giảm giá, nhân tiện chúng ta mua một chiếc luôn đi."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue02_turn02",
+        "speaker": "李进",
+        "hanzi": "今天买的东西太多了。再说，这个月家里已经花了五千多了。",
+        "pinyin": "Jīntiān mǎi de dōngxi tài duō le. Zàishuō, zhège yuè jiā lǐ yǐjīng huā le wǔqiān duō le.",
+        "meaning": "Hôm nay mua nhiều đồ quá rồi. Hơn nữa, tháng này nhà mình đã tiêu hơn năm nghìn tệ rồi đấy."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue02_turn03",
+        "speaker": "王静",
+        "hanzi": "这么多？你不会是记错了吧？",
+        "pinyin": "Zhème duō? Nǐ bú huì shì jìcuò le ba?",
+        "meaning": "Nhiều thế cơ á? Anh không phải là nhớ nhầm đấy chứ?"
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue02_turn04",
+        "speaker": "李进",
+        "hanzi": "没错。上个星期光买沙发就花了两千多。",
+        "pinyin": "Méi cuò. Shàng ge xīngqī guāng mǎi shāfā jiù huā le liǎngqiān duō.",
+        "meaning": "Không sai đâu. Tuần trước riêng tiền mua ghế sô-pha đã tốn hơn hai nghìn tệ rồi."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue02_turn05",
+        "speaker": "王静",
+        "hanzi": "但是咱家的冰箱实在太旧了，制冷效果也不太好了，还是买个新的吧。",
+        "pinyin": "Dànshì zán jiā de bīngxiāng shízài tài jiù le, zhìlěng xiàoguǒ yě bú tài hǎo le, háishi mǎi ge xīn de ba.",
+        "meaning": "Nhưng tủ lạnh nhà mình thật sự cũ quá rồi, hiệu quả làm lạnh cũng không còn tốt nữa, vẫn nên mua một chiếc mới đi anh."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue02_turn06",
+        "speaker": "李进",
+        "hanzi": "那好吧，我带的现金不够，用你的信用卡吧。",
+        "pinyin": "Nà hǎo ba, wǒ dài de xiànjīn bú gòu, yòng nǐ de xìnyòngkǎ ba.",
+        "meaning": "Thế được rồi, tiền mặt anh mang theo không đủ, dùng thẻ tín dụng của em nhé."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit5_dialogue03",
+    "title": "Lý Tiến và Vương Tĩnh mua quà ở siêu thị",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit5_dialogue03_turn01",
+        "speaker": "李进",
+        "hanzi": "李老师邀请咱们去他家做客，给他带点儿什么礼物好呢？",
+        "pinyin": "Lǐ lǎoshī yāoqǐng zánmen qù tā jiā zuòkè, gěi tā dài diǎnr shénme lǐwù hǎo ne?",
+        "meaning": "Thầy Lý mời bọn mình đến nhà thầy chơi, mang theo chút quà gì tặng thầy thì tốt nhỉ?"
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue03_turn02",
+        "speaker": "王静",
+        "hanzi": "他很喜欢葡萄酒，我们就给他买两瓶葡萄酒吧。",
+        "pinyin": "Tā hěn xǐhuan pútaojiǔ, wǒmen jiù gěi tā mǎi liǎng píng pútaojiǔ ba.",
+        "meaning": "Thầy rất thích rượu vang, chúng ta mua tặng thầy hai chai rượu vang đi."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue03_turn03",
+        "speaker": "李进",
+        "hanzi": "可是这里有这么多种，你知道哪种好吗？",
+        "pinyin": "Kěshì zhèlǐ yǒu zhème duō zhǒng, nǐ zhīdào nǎ zhǒng hǎo ma?",
+        "meaning": "Nhưng ở đây có nhiều loại như vậy, em có biết loại nào ngon không?"
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue03_turn04",
+        "speaker": "王静",
+        "hanzi": "我觉得这种不错，你看它酒瓶做得都这么艺术。而且电视上经常有它的广告，我想味道应该不错。",
+        "pinyin": "Wǒ juéde zhè zhǒng búcuò, nǐ kàn tā jiǔpíng zuò de dōu zhème yìshù. Érqiě diànshì shang jīngcháng yǒu tā de guǎnggào, wǒ xiǎng wèidào yīnggāi búcuò.",
+        "meaning": "Em thấy loại này khá ổn, anh nhìn chai rượu của nó làm nghệ thuật thế kia cơ mà. Hơn nữa trên tivi cũng thường xuyên có quảng cáo của loại này, em nghĩ hương vị chắc là ngon đấy."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue03_turn05",
+        "speaker": "李进",
+        "hanzi": "广告只会介绍优点，却不会说它的缺点。实际上，很多东西并不像广告上说的那么好，所以不能完全相信广告。",
+        "pinyin": "Guǎnggào zhǐ huì jièshào yōudiǎn, què bú huì shuō tā de quēdiǎn. Shíjì shang, hěn duō dōngxi bìng bú xiàng guǎnggào shang shuō de nàme hǎo, suǒyǐ bù néng wánquán xiāngxìn guǎnggào.",
+        "meaning": "Quảng cáo chỉ giới thiệu ưu điểm chứ không bao giờ nói ra khuyết điểm của nó. Trên thực tế, rất nhiều thứ hoàn toàn không tốt như trên quảng cáo nói, vì vậy không thể tin hoàn toàn vào quảng cáo được."
+      },
+      {
+        "turn_id": "hsk4_unit5_dialogue03_turn06",
+        "speaker": "王静",
+        "hanzi": "你说的也对。",
+        "pinyin": "Nǐ shuō de yě duì.",
+        "meaning": "Anh nói cũng đúng."
+      }
+    ]
+  }
+]

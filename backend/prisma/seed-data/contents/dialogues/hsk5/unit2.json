@@ -1,0 +1,44 @@
+[
+  {
+    "dialogue_id": "hsk5_unit2_dialogue01",
+    "title": "Để lại chùm chìa khóa cho bố mẹ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit2_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "父母一辈子住在农村老家，对老屋的感情，就像没断奶的孩子对母亲一样。因此长年以来，父母很少离开老屋，尽管姥姥、舅舅和姑姑都在城里，父母也坚决不在城里住。",
+        "pinyin": "Fùmǔ yíbèizi zhù zài nóngcūn lǎojiā, duì lǎowū de gǎnqíng, jiù xiàng méi duànnǎi de háizi duì mǔqīn yíyàng. Yīncǐ chángnián yǐlái, fùmǔ hěn shǎo líkāi lǎowū, jǐnguǎn lǎolao, jiùjiu hé gūgu dōu zài chénglǐ, fùmǔ yě jiānjué bú zài chénglǐ zhù.",
+        "meaning": "Bố mẹ cả đời sống ở quê nhà nông thôn, tình cảm dành cho ngôi nhà cũ cũng giống như đứa trẻ chưa cai sữa đối với mẹ vậy. Vì thế bao năm qua, bố mẹ rất ít khi rời khỏi nhà cũ, cho dù bà ngoại, cậu và cô đều ở trên thành phố, bố mẹ cũng kiên quyết không sống ở thành phố."
+      },
+      {
+        "turn_id": "hsk5_unit2_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "去年，在我和妻子的努力下，我们终于用打工挣的钱，在县里买了一套新房。新房装修完，父母第一次走进新房时，高兴得不得了。妻子提出留一串钥匙给父母，可他们拒绝了。那天，父亲喝醉了，等他醒时，天色已晚。我和妻子强烈留父母在新房住一夜，第二天再回，但他们仍坚持坐上了最后一趟回老家的车。",
+        "pinyin": "Qùnián, zài wǒ hé qīzi de nǔlì xià, wǒmen zhōngyú yòng dǎgōng zhèng de qián, zài xiànlǐ mǎi le yí tào xīnfáng. Xīnfáng zhuāngxiū wán, fùmǔ dì-yī cì zǒujìn xīnfáng shí, gāoxìng de bùdéliǎo. Qīzi tíchū liú yí chuàn yàoshi gěi fùmǔ, kě tāmen jùjué le. Nà tiān, fùqīn hēzuì le, děng tā xǐng shí, tiānsè yǐ wǎn. Wǒ hé qīzi qiángliè liú fùmǔ zài xīnfáng zhù yí yè, dì-èr tiān zài huí, dàn tāmen réng jiānchí zuòshàng le zuìhòu yí tàng huí lǎojiā de chē.",
+        "meaning": "Năm ngoái, dưới sự nỗ lực của tôi và vợ, cuối cùng chúng tôi cũng dùng số tiền làm thuê kiếm được mua một căn nhà mới ở huyện. Nhà mới sửa sang xong, khi bố mẹ lần đầu tiên bước vào nhà mới, họ vui mừng khôn xiết. Vợ tôi đề nghị để lại một chùm chìa khóa cho bố mẹ, nhưng ông bà đã từ chối. Hôm đó, bố tôi uống say, đến lúc bố tỉnh dậy thì trời đã tối. Tôi và vợ hết mực giữ bố mẹ ở lại nhà mới một đêm, hôm sau hãy về, nhưng ông bà vẫn kiên quyết bắt chuyến xe cuối cùng để về quê."
+      },
+      {
+        "turn_id": "hsk5_unit2_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "一段时间后，我和妻子又准备去外地打工，新房只能上锁空着。临走那天，父亲从老家赶来送我们。父亲悄悄把我拉到一边说：“你妈说了，你还是留一串新房的钥匙给我们，要是我和你妈什么时候想来了，就来住上几天，顺便给你们晒晒被子，打扫打扫卫生。”父亲说这话时，轻声细语，还红着脸，像个害羞的孩子。",
+        "pinyin": "Yí duàn shíjiān hòu, wǒ hé qīzi yòu zhǔnbèi qù wàidì dǎgōng, xīnfáng zhǐnéng shàngsuǒ kōngzhe. Lín zǒu nà tiān, fùqīn cóng lǎojiā gǎnlái sòng wǒmen. Fùqīn qiāoqiāo bǎ wǒ lā dào yìbiān shuō: “Nǐ mā shuō le, nǐ háishi liú yí chuàn xīnfáng de yàoshi gěi wǒmen, yàoshi wǒ hé nǐ mā shénme shíhou xiǎng lái le, jiù lái zhù shàng jǐ tiān, shùnbiàn gěi nǐmen shàishai bèizi, dǎsǎo dǎsǎo wèishēng.” Fùqīn shuō zhè huà shí, qīngshēng-xìyǔ, hái hóngzhe liǎn, xiàng ge hàixiū de háizi.",
+        "meaning": "Một thời gian sau, tôi và vợ lại chuẩn bị đi làm thuê ở nơi khác, căn nhà mới đành phải khóa cửa để trống. Ngày sắp đi, bố từ quê vội vã lên tiễn chúng tôi. Bố lặng lẽ kéo tôi sang một bên nói: “Mẹ con bảo, con cứ để lại một chùm chìa khóa nhà mới cho bố mẹ, nhỡ lúc nào bố với mẹ con muốn lên thì lên ở vài hôm, tiện thể phơi chăn, dọn dẹp vệ sinh giúp các con.” Khi bố nói những lời này, giọng nhẹ nhàng nhỏ nhẹ, mặt còn đỏ lên, trông giống hệt một đứa trẻ đang ngượng ngùng."
+      },
+      {
+        "turn_id": "hsk5_unit2_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "转眼又是半年，我们回家时是一个深冬的夜里。下了长途车，儿子被冻得大哭。我和妻子想象着打开家门满是灰尘、冷冷清清的景象，觉得心里发寒。来到楼下，抬头一看，却发现自家亮着灯光。上了楼，开门的竟是微笑着的父母，温暖的气息立刻扑面而来：室内打扫得干干净净，暖气开着，水已温热，卧室床上的被子已铺好，厨房里飘来阵阵饭菜香……",
+        "pinyin": "Zhuǎnyǎn yòu shì bàn nián, wǒmen huíjiā shí shì yí ge shēndōng de yèlǐ. Xià le chángtúchē, érzi bèi dòng de dà kū. Wǒ hé qīzi xiǎngxiàngzhe dǎkāi jiāmén mǎn shì huīchén, lěnglěng-qīngqīng de jǐngxiàng, juéde xīnlǐ fāhán. Láidào lóuxià, táitóu yí kàn, què fāxiàn zìjiā liàngzhe dēngguāng. Shàng le lóu, kāimén de jìng shì wēixiàozhe de fùmǔ, wēnnuǎn de qìxī lìkè pūmiàn ér lái: shìnèi dǎsǎo de gāngān-jìngjìng, nuǎnqì kāizhe, shuǐ yǐ wēnrè, wòshì chuáng shang de bèizi yǐ pūhǎo, chúfáng lǐ piāolái zhènzhèn fàncài xiāng……",
+        "meaning": "Chớp mắt đã lại nửa năm trôi qua, lúc chúng tôi về nhà là vào một đêm giữa mùa đông giá rét. Xuống khỏi xe đường dài, con trai tôi bị lạnh đến mức khóc òa lên. Tôi và vợ tưởng tượng ra cảnh mở cửa nhà đầy bụi bặm, lạnh lẽo vắng tanh mà thấy lòng lạnh buốt. Về đến dưới tòa nhà, ngẩng đầu nhìn lên, lại phát hiện nhà mình đang sáng đèn. Lên tới lầu, người mở cửa hóa ra lại là bố mẹ đang mỉm cười, hơi ấm lập tức phả thẳng vào mặt: trong nhà được dọn dẹp sạch sẽ tinh tươm, máy sưởi đang bật, nước đã đun ấm, chăn trên giường phòng ngủ đã trải sẵn, từ trong bếp thoảng ra từng làn hương thức ăn thơm phức……"
+      },
+      {
+        "turn_id": "hsk5_unit2_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "父亲说：“你妈昨天接到电话，知道你们今晚回来，今天来新房忙了一天了。”原来父母要我留下串钥匙，只是为了让我们回来时，能立刻感受到家的温暖！我鼻子一酸，流下了热泪……",
+        "pinyin": "Fùqīn shuō: “Nǐ mā zuótiān jiēdào diànhuà, zhīdào nǐmen jīnwǎn huílái, jīntiān lái xīnfáng máng le yì tiān le.” Yuánlái fùmǔ yào wǒ liúxià chuàn yàoshi, zhǐshì wèile ràng wǒmen huílái shí, néng lìkè gǎnshòudào jiā de wēnnuǎn! Wǒ bízi yì suān, liúxià le rèlèi……",
+        "meaning": "Bố nói: “Hôm qua mẹ con nhận được điện thoại, biết tối nay các con về nên hôm nay đã sang nhà mới bận rộn cả ngày rồi.” Hóa ra bố mẹ bảo tôi để lại chùm chìa khóa chỉ là để khi chúng tôi trở về, có thể lập tức cảm nhận được sự ấm áp của gia đình! Sống mũi tôi cay cay, những giọt nước mắt nóng hổi tuôn rơi……"
+      }
+    ]
+  }
+]

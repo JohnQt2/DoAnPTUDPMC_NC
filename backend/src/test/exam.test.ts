@@ -451,6 +451,20 @@ async function runExamTests() {
               explanation: 'Ví dụ minh họa cách chọn đáp án Đúng.',
             },
             {
+              question_number: 0,
+              is_example: true,
+              sub_part_label: 'Phần 1 · chọn tranh mẫu',
+              question_type: 'MCQ',
+              prompt_text: '',
+              options: [
+                { key: 'A', text: '', imageUrl: '/uploads/exams/ex-opt-a.png' },
+                { key: 'B', text: '', imageUrl: '/uploads/exams/ex-opt-b.png' },
+                { key: 'C', text: '', imageUrl: '/uploads/exams/ex-opt-c.png' },
+              ],
+              correct_answer: 'B',
+              points: 0,
+            },
+            {
               question_number: 1,
               is_example: false,
               sub_part_label: 'Phần 1 · câu 1',
@@ -512,6 +526,9 @@ async function runExamTests() {
     assert.strictEqual(createDraftJson.data.status, 'DRAFT');
     assert.strictEqual(createDraftJson.data.sections[0].order_index, 1);
     assert.strictEqual(createDraftJson.data.sections[1].order_index, 2);
+    assert.strictEqual(createDraftJson.data.sections[0].questions[1].is_example, true);
+    assert.strictEqual(createDraftJson.data.sections[0].questions[1].prompt_text, '');
+    assert.strictEqual(createDraftJson.data.sections[0].questions[1].points, 0);
     assert.strictEqual(createDraftJson.data.sections[1].questions[0].points, 0, 'Câu mẫu phải bị ép points = 0');
 
     // Cập nhật gắn audio_url và chuyển sang PUBLISHED (không gặp lỗi P2002)

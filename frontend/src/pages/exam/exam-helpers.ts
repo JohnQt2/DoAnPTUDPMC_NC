@@ -70,7 +70,11 @@ export function normalizeMcqOptions(rawOptions?: any[] | null): OptionItem[] {
     cleaned.push({
       key: MCQ_KEYS[i],
       text: typeof opt?.text === 'string' ? opt.text : (opt?.text ? String(opt.text) : ''),
-      imageUrl: opt?.imageUrl ? String(opt.imageUrl) : undefined,
+      imageUrl: opt?.imageUrl
+        ? String(opt.imageUrl)
+        : opt?.image_url
+        ? String(opt.image_url)
+        : undefined,
     });
   }
 

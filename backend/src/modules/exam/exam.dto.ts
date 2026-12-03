@@ -211,7 +211,7 @@ export function validateSaveExamDto(input: any): SaveExamDto {
 
       const promptText = typeof q.prompt_text === 'string' ? q.prompt_text.trim() : '';
       const qAudioUrl = secType === 'LISTENING' && q.audio_url ? String(q.audio_url).trim() : null;
-      if (!promptText && !q.image_url && !qAudioUrl) {
+      if (!isExample && !promptText && !q.image_url && !qAudioUrl) {
         throw AppError.badRequest(`Nội dung ${qDisplayLabel} phải có chữ Hán/Pinyin hoặc hình ảnh/audio.`);
       }
 
@@ -234,22 +234,24 @@ export function validateSaveExamDto(input: any): SaveExamDto {
       }
 
       // Chuẩn hóa options
+      const mapRawOption = (opt: any): QuestionOptionItem => ({
+        key: String(opt?.key || '').trim().toUpperCase(),
+        text: opt?.text ? String(opt.text).trim() : '',
+        imageUrl: opt?.imageUrl
+          ? String(opt.imageUrl).trim()
+          : opt?.image_url
+          ? String(opt.image_url).trim()
+          : null,
+      });
+
       let parsedOptions: QuestionOptionItem[] = [];
       if (Array.isArray(q.options)) {
-        parsedOptions = q.options.map((opt: any) => ({
-          key: String(opt.key || '').trim().toUpperCase(),
-          text: opt.text ? String(opt.text).trim() : '',
-          imageUrl: opt.imageUrl ? String(opt.imageUrl).trim() : null,
-        }));
+        parsedOptions = q.options.map(mapRawOption);
       } else if (typeof q.options === 'string') {
         try {
           const parsed = JSON.parse(q.options);
           if (Array.isArray(parsed)) {
-            parsedOptions = parsed.map((opt: any) => ({
-              key: String(opt.key || '').trim().toUpperCase(),
-              text: opt.text ? String(opt.text).trim() : '',
-              imageUrl: opt.imageUrl ? String(opt.imageUrl).trim() : null,
-            }));
+            parsedOptions = parsed.map(mapRawOption);
           }
         } catch {
           parsedOptions = [];

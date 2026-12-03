@@ -1100,7 +1100,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
               is_example: isExample,
               sub_part_label: q.sub_part_label || `Phần ${secIdx + 1}`,
               question_type: nextType,
-              prompt_text: q.prompt_text,
+              prompt_text: q.prompt_text || '',
               image_url: q.image_url || undefined,
               audio_url: sec.section_type === 'LISTENING' ? q.audio_url || undefined : undefined,
               options: normOptions,

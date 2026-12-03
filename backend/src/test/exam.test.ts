@@ -11,6 +11,7 @@ async function runExamTests() {
 
   let server: http.Server | null = null;
   let createdExamId: number | null = null;
+  let draftExamId: number | null = null;
   const createdUserIds: number[] = [];
   try {
     server = http.createServer(app);
@@ -421,12 +422,139 @@ async function runExamTests() {
     assert.ok(resultData.sections[0].questions[0].explanation);
     console.log('  ✔ Màn hình kết quả hiển thị đầy đủ điểm từng phần và giải thích đáp án chi tiết.');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 8: TẠO BẢN NHÁP (2 PHẦN, CÓ CÂU MẪU + CÂU THẬT) -> GẮN AUDIO_URL & XUẤT BẢN (CHỐNG P2002)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 8] TẠO BẢN NHÁP (CÂU MẪU + CÂU THẬT) -> CẬP NHẬT AUDIO_URL & XUẤT BẢN');
+
+    const draftPayload = {
+      code: `DRAFT_EX_${timestamp}`,
+      title: 'Đề nháp có câu mẫu & cập nhật audio',
+      hsk_level: 1,
+      pass_score: 120,
+      status: 'DRAFT',
+      sections: [
+        {
+          section_type: 'LISTENING',
+          title: 'Phần 1: Nghe hiểu',
+          order_index: 1,
+          duration_minutes: 15,
+          questions: [
+            {
+              question_number: 0,
+              is_example: true,
+              sub_part_label: 'Phần 1 · câu 1',
+              question_type: 'TRUE_FALSE',
+              prompt_text: 'Câu mẫu nghe: 你好！',
+              correct_answer: 'TRUE',
+              points: 0,
+              explanation: 'Ví dụ minh họa cách chọn đáp án Đúng.',
+            },
+            {
+              question_number: 1,
+              is_example: false,
+              sub_part_label: 'Phần 1 · câu 1',
+              question_type: 'TRUE_FALSE',
+              prompt_text: 'Câu thật 1: 谢谢！',
+              correct_answer: 'FALSE',
+              points: 50,
+            },
+          ],
+        },
+        {
+          section_type: 'READING',
+          title: 'Phần 2: Đọc hiểu',
+          order_index: 1, // Cố tình gửi trùng order_index từ client để kiểm tra server tự chuẩn hóa
+          duration_minutes: 15,
+          questions: [
+            {
+              question_number: 0,
+              is_example: true,
+              sub_part_label: 'Phần 2 · câu 2',
+              question_type: 'MCQ',
+              prompt_text: 'Câu mẫu đọc: 他是____。',
+              options: [
+                { key: 'A', text: '老师' },
+                { key: 'B', text: '苹果' },
+              ],
+              correct_answer: 'A',
+              points: 10, // Cố tình gửi > 0, server phải ép về 0
+            },
+            {
+              question_number: 2,
+              is_example: false,
+              sub_part_label: 'Phần 2 · câu 2',
+              question_type: 'MCQ',
+              prompt_text: 'Câu thật 2: 我吃____。',
+              options: [
+                { key: 'A', text: '桌子' },
+                { key: 'B', text: '米饭' },
+              ],
+              correct_answer: 'B',
+              points: 50,
+            },
+          ],
+        },
+      ],
+    };
+
+    const createDraftRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(draftPayload),
+    });
+    assert.strictEqual(createDraftRes.status, 201, 'Tạo bản nháp 2 phần có câu mẫu phải trả về 201');
+    const createDraftJson: any = await createDraftRes.json();
+    draftExamId = createDraftJson.data.id;
+    assert.strictEqual(createDraftJson.data.status, 'DRAFT');
+    assert.strictEqual(createDraftJson.data.sections[0].order_index, 1);
+    assert.strictEqual(createDraftJson.data.sections[1].order_index, 2);
+    assert.strictEqual(createDraftJson.data.sections[1].questions[0].points, 0, 'Câu mẫu phải bị ép points = 0');
+
+    // Cập nhật gắn audio_url và chuyển sang PUBLISHED (không gặp lỗi P2002)
+    const updatePublishPayload = {
+      ...draftPayload,
+      status: 'PUBLISHED',
+      sections: [
+        {
+          ...draftPayload.sections[0],
+          audio_url: '/uploads/exams/sample-listening-test.mp3',
+        },
+        draftPayload.sections[1],
+      ],
+    };
+
+    const updatePublishRes = await fetch(`${baseUrl}/api/exams/${draftExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(updatePublishPayload),
+    });
+    assert.strictEqual(updatePublishRes.status, 200, 'Cập nhật audio_url và Xuất bản không được lỗi P2002');
+    const updatePublishJson: any = await updatePublishRes.json();
+    assert.strictEqual(updatePublishJson.data.status, 'PUBLISHED');
+    assert.strictEqual(
+      updatePublishJson.data.sections[0].audio_url,
+      '/uploads/exams/sample-listening-test.mp3'
+    );
+    assert.strictEqual(updatePublishJson.data.sections[0].order_index, 1);
+    assert.strictEqual(updatePublishJson.data.sections[1].order_index, 2);
+    console.log('  ✔ Tạo bản nháp (2 phần, câu mẫu + câu thật) -> cập nhật audio_url & Xuất bản thành công (không P2002).');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');
   } finally {
     if (createdExamId !== null) {
       await prisma.exam.deleteMany({ where: { id: createdExamId } });
+    }
+    if (draftExamId !== null) {
+      await prisma.exam.deleteMany({ where: { id: draftExamId } });
     }
     if (createdUserIds.length > 0) {
       await prisma.users.deleteMany({ where: { user_id: { in: createdUserIds } } });

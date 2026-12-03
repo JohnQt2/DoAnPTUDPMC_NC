@@ -91,6 +91,26 @@ function renumberExamSections(rawSections: SectionDraft[]): SectionDraft[] {
   }));
 }
 
+function getDisplayMediaName(url: string, uploadedNames?: Record<string, string>): string {
+  if (!url) return '';
+  if (uploadedNames?.[url]) return uploadedNames[url];
+  const cleanUrl = url.trim().split('?')[0];
+  if (cleanUrl.startsWith('/uploads/exams/')) {
+    const fileName = cleanUrl.slice(cleanUrl.lastIndexOf('/') + 1);
+    const sepIdx = fileName.indexOf('__');
+    if (sepIdx !== -1 && sepIdx + 2 < fileName.length) {
+      return fileName.slice(sepIdx + 2);
+    }
+    return fileName;
+  }
+  return url;
+}
+
+function isServerExamMediaUrl(url?: string | null): boolean {
+  if (!url) return false;
+  return url.trim().split('?')[0].startsWith('/uploads/exams/');
+}
+
 export interface SectionDraft {
   id?: number;
   section_type: 'LISTENING' | 'READING' | 'WRITING';
@@ -140,7 +160,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
   const [activeSectionTab, setActiveSectionTab] = useState<number>(0);
   const [saving, setSaving] = useState(false);
-  const [uploadingMedia, setUploadingMedia] = useState<string | null>(null);
+  const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
+  const [uploadedMediaNames, setUploadedMediaNames] = useState<Record<string, string>>({});
+  const uploadAbortControllersRef = useRef<Record<string, AbortController>>({});
+  const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
   const messageTimerRef = useRef<number | null>(null);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
@@ -558,7 +581,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     }
   };
 
-  // Upload Media (audio hoặc hình ảnh) lên backend qua FormData (có kiểm tra dung lượng trước khi gửi)
+  // Upload Media (audio hoặc hình ảnh) lên backend qua FormData kèm tiến độ % và hỗ trợ Hủy
   const handleUploadFile = async (
     file: File,
     onSuccess: (url: string) => void,
@@ -586,21 +609,148 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       return;
     }
 
+    // Nếu ô này đang có upload trước đó thì hủy trước khi chạy upload mới
+    uploadAbortControllersRef.current[fieldKey]?.abort();
+    const controller = new AbortController();
+    uploadAbortControllersRef.current[fieldKey] = controller;
+
     try {
-      setUploadingMedia(fieldKey);
+      setUploadProgress((prev) => ({ ...prev, [fieldKey]: 0 }));
+
       const formData = new FormData();
       formData.append('file', file);
-      const res = await api.upload<any>('/exams/upload-media', formData);
+      const res = await api.upload<any>('/exams/upload-media', formData, {
+        signal: controller.signal,
+        onProgress: (percent) => {
+          setUploadProgress((prev) => ({ ...prev, [fieldKey]: percent }));
+        },
+      });
       if (res && res.file_url) {
+        const displayOrigName = res.original_name || res.originalName || file.name;
+        if (displayOrigName) {
+          setUploadedMediaNames((prev) => ({ ...prev, [res.file_url]: displayOrigName }));
+        }
         onSuccess(res.file_url);
         setMessage({ text: 'Tải file lên máy chủ thành công!', type: 'success' });
       }
     } catch (err: any) {
+      if (err?.name === 'AbortError') {
+        return;
+      }
       console.error('Lỗi tải file:', err);
       setMessage({ text: err.message || 'Tải file thất bại.', type: 'error' });
     } finally {
-      setUploadingMedia(null);
+      if (uploadAbortControllersRef.current[fieldKey] === controller) {
+        delete uploadAbortControllersRef.current[fieldKey];
+        setUploadProgress((prev) => {
+          if (!(fieldKey in prev)) return prev;
+          const next = { ...prev };
+          delete next[fieldKey];
+          return next;
+        });
+      }
     }
+  };
+
+  const handleCancelUpload = (fieldKey: string) => {
+    const controller = uploadAbortControllersRef.current[fieldKey];
+    if (controller) {
+      controller.abort();
+      delete uploadAbortControllersRef.current[fieldKey];
+    }
+    setUploadProgress((prev) => {
+      if (!(fieldKey in prev)) return prev;
+      const next = { ...prev };
+      delete next[fieldKey];
+      return next;
+    });
+  };
+
+  const handleRemoveMedia = (url: string, clearUrl: () => void, fieldKey: string) => {
+    if (playingAudioUrl === url) {
+      audioPlayerRef.current?.pause();
+      setPlayingAudioUrl(null);
+    }
+    clearUrl();
+    const inputEl = fileInputRefs.current[fieldKey];
+    if (inputEl) {
+      inputEl.value = '';
+    }
+    const cleanUrl = url.trim();
+    if (cleanUrl.startsWith('/uploads/exams/')) {
+      void api
+        .delete('/exams/upload-media', { body: JSON.stringify({ url: cleanUrl }) })
+        .catch(() => {});
+    }
+    setMessage({ text: 'Đã gỡ file', type: 'success' });
+  };
+
+  const renderUploadProgressBar = (fieldKey: string) => {
+    const progress = uploadProgress[fieldKey];
+    if (progress === undefined) return null;
+    return (
+      <div className="mt-1.5 space-y-1">
+        <div className="flex items-center justify-between text-[11px] font-medium text-rose-700">
+          <span>Đang tải {progress}%...</span>
+          <button
+            type="button"
+            onClick={() => handleCancelUpload(fieldKey)}
+            className="px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold transition-colors"
+          >
+            Hủy
+          </button>
+        </div>
+        <div className="h-1.5 w-full rounded-full bg-stone-200 overflow-hidden">
+          <div
+            className="h-full bg-rose-600 transition-all duration-150"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+    );
+  };
+
+  const renderMediaInputOrBadge = (
+    value: string,
+    onChangeUrl: (nextUrl: string) => void,
+    placeholder: string,
+    mediaKind: 'audio' | 'image',
+    variant: 'section' | 'question'
+  ) => {
+    if (isServerExamMediaUrl(value)) {
+      const displayName = getDisplayMediaName(value, uploadedMediaNames);
+      return (
+        <div
+          title={displayName}
+          className={`flex-1 min-w-0 flex items-center gap-2 border border-stone-200 bg-white ${
+            variant === 'section'
+              ? 'px-3 py-1.5 rounded-xl'
+              : 'px-2.5 py-1 rounded-lg'
+          }`}
+        >
+          {mediaKind === 'audio' ? (
+            <Volume2 className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+          ) : (
+            <ImageIcon className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+          )}
+          <span className="truncate text-xs font-medium text-stone-800">{displayName}</span>
+        </div>
+      );
+    }
+
+    return (
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChangeUrl(e.target.value)}
+        placeholder={placeholder}
+        className={
+          variant === 'section'
+            ? 'flex-1 px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-mono'
+            : 'flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-rose-500'
+        }
+      />
+    );
   };
 
   // Helper quản lý Phần thi (Sections)
@@ -898,6 +1048,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
         pass_score: normalizedPassScore,
         status: saveStatus,
         sections: normalizedSections.map((sec, secIdx) => ({
+          id: sec.id,
           section_type: sec.section_type,
           title: sec.title.trim() || `Phần ${secIdx + 1}`,
           order_index: secIdx + 1,
@@ -1527,26 +1678,37 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   </div>
 
                   {/* File Audio chung toàn phần (chỉ hiển thị cho Phần Nghe) */}
-                  {currentSection.section_type === 'LISTENING' && (
+                  {currentSection.section_type === 'LISTENING' && (() => {
+                    const secAudioKey = `section-audio-${activeSectionTab}`;
+                    const isUploadingSecAudio = uploadProgress[secAudioKey] !== undefined;
+                    return (
                     <div>
                       <label className="block text-xs font-semibold text-stone-700 mb-1">
                         File Audio toàn phần (Khuyên dùng)
                       </label>
                       <div className="flex items-center gap-2">
-                        <input
-                          type="text"
-                          value={currentSection.audio_url || ''}
-                          onChange={(e) =>
-                            handleUpdateCurrentSection({ audio_url: e.target.value })
-                          }
-                          placeholder="Link file audio hoặc tải lên..."
-                          className="flex-1 px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-mono"
-                        />
-                        <label className="cursor-pointer px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium flex items-center gap-1 transition-colors">
+                        {renderMediaInputOrBadge(
+                          currentSection.audio_url || '',
+                          (url) => handleUpdateCurrentSection({ audio_url: url }),
+                          'Link file audio hoặc tải lên...',
+                          'audio',
+                          'section'
+                        )}
+                        <label
+                          className={`px-2.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1 transition-colors ${
+                            isUploadingSecAudio
+                              ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                              : 'cursor-pointer bg-stone-100 hover:bg-stone-200 text-stone-700'
+                          }`}
+                        >
                           <Upload className="w-3.5 h-3.5" />
                           <span>Tải</span>
                           <input
+                            ref={(el) => {
+                              fileInputRefs.current[secAudioKey] = el;
+                            }}
                             type="file"
+                            disabled={isUploadingSecAudio}
                             accept=".mp3,.m4a,.wav,.ogg,.aac"
                             className="hidden"
                             onChange={(e) => {
@@ -1556,7 +1718,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                 handleUploadFile(
                                   file,
                                   (url) => handleUpdateCurrentSection({ audio_url: url }),
-                                  `section-audio-${activeSectionTab}`,
+                                  secAudioKey,
                                   'audio'
                                 );
                               }
@@ -1564,25 +1726,43 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           />
                         </label>
                         {currentSection.audio_url && (
-                          <button
-                            type="button"
-                            onClick={() => toggleAudioPreview(currentSection.audio_url!)}
-                            className="p-1.5 rounded-lg text-stone-600 hover:text-rose-600 hover:bg-rose-50"
-                            title="Nghe thử audio"
-                          >
-                            {playingAudioUrl === currentSection.audio_url ? (
-                              <Pause className="w-4 h-4 text-rose-600" />
-                            ) : (
-                              <Play className="w-4 h-4" />
-                            )}
-                          </button>
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => toggleAudioPreview(currentSection.audio_url!)}
+                              className="p-1.5 rounded-lg text-stone-600 hover:text-rose-600 hover:bg-rose-50"
+                              title="Nghe thử audio"
+                            >
+                              {playingAudioUrl === currentSection.audio_url ? (
+                                <Pause className="w-4 h-4 text-rose-600" />
+                              ) : (
+                                <Play className="w-4 h-4" />
+                              )}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleRemoveMedia(
+                                  currentSection.audio_url!,
+                                  () => handleUpdateCurrentSection({ audio_url: '' }),
+                                  secAudioKey
+                                )
+                              }
+                              className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              title="Xóa file audio toàn phần"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </>
                         )}
                       </div>
+                      {renderUploadProgressBar(secAudioKey)}
                       <p className="text-[11px] text-stone-400 mt-1">
                         Hỗ trợ MP3, M4A, WAV, OGG, AAC (tối đa 50MB)
                       </p>
                     </div>
-                  )}
+                    );
+                  })()}
                 </div>
               </div>
 
@@ -1822,74 +2002,116 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                           } gap-3 bg-stone-50/70 p-2.5 rounded-xl border border-stone-100`}
                         >
                           {/* Hình ảnh câu hỏi */}
-                          <div className="w-full">
-                            <label className="block text-[11px] font-semibold text-stone-600 mb-1 flex items-center gap-1">
-                              <ImageIcon className="w-3 h-3 text-stone-400" />
-                              <span>Hình ảnh minh họa (rất quan trọng cho HSK 1–2)</span>
-                            </label>
-                            <div className="flex items-center gap-2">
-                              <input
-                                type="text"
-                                value={q.image_url || ''}
-                                onChange={(e) =>
-                                  handleUpdateQuestion(qIdx, { image_url: e.target.value })
-                                }
-                                placeholder="Link hình ảnh hoặc tải lên..."
-                                className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-rose-500"
-                              />
-                              <label className="cursor-pointer px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 flex items-center gap-1 transition-colors">
-                                <Upload className="w-3 h-3" />
-                                <span>Tải</span>
-                                <input
-                                  type="file"
-                                  accept=".jpg,.jpeg,.png,.webp,.gif"
-                                  className="hidden"
-                                  onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    e.target.value = '';
-                                    if (file) {
-                                      handleUploadFile(
-                                        file,
-                                        (url) => handleUpdateQuestion(qIdx, { image_url: url }),
-                                        `q-img-${qIdx}`,
-                                        'image'
-                                      );
-                                    }
-                                  }}
-                                />
+                          {(() => {
+                            const qImgKey = `q-img-${activeSectionTab}-${qIdx}`;
+                            const isUploadingQImg = uploadProgress[qImgKey] !== undefined;
+                            return (
+                            <div className="w-full">
+                              <label className="block text-[11px] font-semibold text-stone-600 mb-1 flex items-center gap-1">
+                                <ImageIcon className="w-3 h-3 text-stone-400" />
+                                <span>Hình ảnh minh họa (rất quan trọng cho HSK 1–2)</span>
                               </label>
-                              {q.image_url && (
-                                <img
-                                  src={resolveMediaUrl(q.image_url)}
-                                  alt="Preview"
-                                  className="w-8 h-8 rounded object-cover border border-stone-200"
-                                />
-                              )}
+                              <div className="flex items-center gap-2">
+                                {renderMediaInputOrBadge(
+                                  q.image_url || '',
+                                  (url) => handleUpdateQuestion(qIdx, { image_url: url }),
+                                  'Link hình ảnh hoặc tải lên...',
+                                  'image',
+                                  'question'
+                                )}
+                                <label
+                                  className={`px-2 py-1 rounded-lg border border-stone-200 text-xs font-medium flex items-center gap-1 transition-colors ${
+                                    isUploadingQImg
+                                      ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                                      : 'cursor-pointer bg-white text-stone-700 hover:bg-stone-100'
+                                  }`}
+                                >
+                                  <Upload className="w-3 h-3" />
+                                  <span>Tải</span>
+                                  <input
+                                    ref={(el) => {
+                                      fileInputRefs.current[qImgKey] = el;
+                                    }}
+                                    type="file"
+                                    disabled={isUploadingQImg}
+                                    accept=".jpg,.jpeg,.png,.webp,.gif"
+                                    className="hidden"
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0];
+                                      e.target.value = '';
+                                      if (file) {
+                                        handleUploadFile(
+                                          file,
+                                          (url) => handleUpdateQuestion(qIdx, { image_url: url }),
+                                          qImgKey,
+                                          'image'
+                                        );
+                                      }
+                                    }}
+                                  />
+                                </label>
+                                {q.image_url && (
+                                  <>
+                                    <img
+                                      src={resolveMediaUrl(q.image_url)}
+                                      alt="Preview"
+                                      className="w-8 h-8 rounded object-cover border border-stone-200"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleRemoveMedia(
+                                          q.image_url!,
+                                          () => handleUpdateQuestion(qIdx, { image_url: '' }),
+                                          qImgKey
+                                        )
+                                      }
+                                      className="p-1 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                      title="Xóa hình ảnh"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                              {renderUploadProgressBar(qImgKey)}
                             </div>
-                          </div>
+                            );
+                          })()}
 
                           {/* Audio riêng của câu hỏi (chỉ hiển thị cho Phần Nghe) */}
-                          {currentSection.section_type === 'LISTENING' && (
+                          {currentSection.section_type === 'LISTENING' && (() => {
+                            const qAudioKey = `q-audio-${activeSectionTab}-${qIdx}`;
+                            const isUploadingQAudio = uploadProgress[qAudioKey] !== undefined;
+                            return (
                             <div>
                               <label className="block text-[11px] font-semibold text-stone-600 mb-1 flex items-center gap-1">
                                 <Volume2 className="w-3 h-3 text-stone-400" />
                                 <span>Audio riêng câu hỏi (tùy chọn)</span>
                               </label>
                               <div className="flex items-center gap-2">
-                                <input
-                                  type="text"
-                                  value={q.audio_url || ''}
-                                  onChange={(e) =>
-                                    handleUpdateQuestion(qIdx, { audio_url: e.target.value })
-                                  }
-                                  placeholder="Link file audio riêng của câu..."
-                                  className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-rose-500"
-                                />
-                                <label className="cursor-pointer px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 flex items-center gap-1 transition-colors">
+                                {renderMediaInputOrBadge(
+                                  q.audio_url || '',
+                                  (url) => handleUpdateQuestion(qIdx, { audio_url: url }),
+                                  'Link file audio riêng của câu...',
+                                  'audio',
+                                  'question'
+                                )}
+                                <label
+                                  className={`px-2 py-1 rounded-lg border border-stone-200 text-xs font-medium flex items-center gap-1 transition-colors ${
+                                    isUploadingQAudio
+                                      ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
+                                      : 'cursor-pointer bg-white text-stone-700 hover:bg-stone-100'
+                                  }`}
+                                >
                                   <Upload className="w-3 h-3" />
                                   <span>Tải</span>
                                   <input
+                                    ref={(el) => {
+                                      fileInputRefs.current[qAudioKey] = el;
+                                    }}
                                     type="file"
+                                    disabled={isUploadingQAudio}
                                     accept=".mp3,.m4a,.wav,.ogg,.aac"
                                     className="hidden"
                                     onChange={(e) => {
@@ -1899,7 +2121,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                         handleUploadFile(
                                           file,
                                           (url) => handleUpdateQuestion(qIdx, { audio_url: url }),
-                                          `q-audio-${qIdx}`,
+                                          qAudioKey,
                                           'audio'
                                         );
                                       }
@@ -1907,21 +2129,40 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   />
                                 </label>
                                 {q.audio_url && (
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleAudioPreview(q.audio_url!)}
-                                    className="p-1 rounded text-stone-500 hover:text-rose-600"
-                                  >
-                                    {playingAudioUrl === q.audio_url ? (
-                                      <Pause className="w-4 h-4 text-rose-600" />
-                                    ) : (
-                                      <Play className="w-4 h-4" />
-                                    )}
-                                  </button>
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleAudioPreview(q.audio_url!)}
+                                      className="p-1 rounded text-stone-500 hover:text-rose-600"
+                                      title="Nghe thử audio"
+                                    >
+                                      {playingAudioUrl === q.audio_url ? (
+                                        <Pause className="w-4 h-4 text-rose-600" />
+                                      ) : (
+                                        <Play className="w-4 h-4" />
+                                      )}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleRemoveMedia(
+                                          q.audio_url!,
+                                          () => handleUpdateQuestion(qIdx, { audio_url: '' }),
+                                          qAudioKey
+                                        )
+                                      }
+                                      className="p-1 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                      title="Xóa audio câu hỏi"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </>
                                 )}
                               </div>
+                              {renderUploadProgressBar(qAudioKey)}
                             </div>
-                          )}
+                            );
+                          })()}
                         </div>
 
                         {/* Danh sách lựa chọn và đáp án đúng (Options & Correct Answer) */}

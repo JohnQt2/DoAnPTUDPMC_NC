@@ -14,14 +14,29 @@ if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
 
-// Cấu hình lưu trữ Multer: Tên file an toàn (hỗ trợ file âm thanh và hình ảnh)
+function buildSafeBaseName(originalName: string, ext: string): string {
+  const rawBase = path.basename(originalName, path.extname(originalName));
+  const ascii = rawBase
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .replace(/[^a-zA-Z0-9._-]+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[_\.]+|[_\.]+$/g, '')
+    .slice(0, 60);
+  return ascii || `media_${ext.replace('.', '') || 'file'}`;
+}
+
+// Cấu hình lưu trữ Multer: Tên file an toàn theo cấu trúc <timestamp>-<shortId>__<safeBaseName><ext>
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
     cb(null, UPLOADS_DIR);
   },
   filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname);
-    const safeName = `${Date.now()}-${crypto.randomUUID()}${ext}`;
+    const ext = path.extname(file.originalname).toLowerCase();
+    const shortId = crypto.randomBytes(4).toString('hex');
+    const safeBaseName = buildSafeBaseName(file.originalname, ext);
+    const safeName = `${Date.now()}-${shortId}__${safeBaseName}${ext}`;
     cb(null, safeName);
   },
 });

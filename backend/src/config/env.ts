@@ -61,6 +61,12 @@ const envSchema = z.object({
     .default('BLmqwm52lA6xZWyp7WxNYRXDfmHsEjTh5f-JwC3QJpDxHfHtu6PWiQ9S0bhKIIuKEfdxadViQXrzsfffHSpsryg'),
   VAPID_PRIVATE_KEY: z.string().default('cOlOhSiSVwi5z7VyYHhemkhRWWGJbIfRxR-pWrfM1k8'),
   VAPID_SUBJECT: z.string().default('mailto:hieuhoanghuu436@gmail.com'),
+  // Cloudflare R2 Object Storage (optional: nếu để trống sẽ tự động lưu local disk uploads/)
+  R2_ACCOUNT_ID: z.string().optional(),
+  R2_ACCESS_KEY_ID: z.string().optional(),
+  R2_SECRET_ACCESS_KEY: z.string().optional(),
+  R2_BUCKET_NAME: z.string().optional(),
+  R2_PUBLIC_URL: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(

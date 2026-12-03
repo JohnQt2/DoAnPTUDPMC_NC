@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
+import { mediaStorageService } from '../../shared/storage/media-storage.service';
 import {
   SaveExamDto,
   ExamSectionDto,
@@ -248,6 +249,63 @@ export class ExamService {
   }
 
   /**
+   * Thu thập danh sách URL media (/uploads/exams/... hoặc Cloudflare R2) đang gắn trên danh sách section/question
+   */
+  private collectExamMediaUrls(sections: Array<{ audio_url?: string | null; questions?: Array<{ audio_url?: string | null; image_url?: string | null }> }>): string[] {
+    const urls = new Set<string>();
+    for (const sec of sections || []) {
+      if (mediaStorageService.isManagedExamMediaUrl(sec.audio_url)) {
+        urls.add(sec.audio_url!.trim().split('?')[0]);
+      }
+      for (const q of sec.questions || []) {
+        if (mediaStorageService.isManagedExamMediaUrl(q.audio_url)) {
+          urls.add(q.audio_url!.trim().split('?')[0]);
+        }
+        if (mediaStorageService.isManagedExamMediaUrl(q.image_url)) {
+          urls.add(q.image_url!.trim().split('?')[0]);
+        }
+      }
+    }
+    return Array.from(urls);
+  }
+
+  /**
+   * Kiểm tra URL media còn được đề thi nào tham chiếu trong DB hay không
+   */
+  private async isExamMediaReferenced(cleanUrl: string): Promise<boolean> {
+    const refSec = await prisma.examSection.findFirst({
+      where: { audio_url: cleanUrl },
+      select: { id: true },
+    });
+    if (refSec) return true;
+
+    const refQ = await prisma.examQuestion.findFirst({
+      where: {
+        OR: [{ audio_url: cleanUrl }, { image_url: cleanUrl }],
+      },
+      select: { id: true },
+    });
+    return Boolean(refQ);
+  }
+
+  /**
+   * Xóa vật lý an toàn (local disk hoặc Cloudflare R2) những file cũ không còn được DB tham chiếu
+   */
+  private async cleanupUnreferencedMediaUrls(candidateUrls: string[]) {
+    for (const raw of candidateUrls) {
+      try {
+        const resolved = mediaStorageService.resolveSafeExamMedia(raw);
+        const stillReferenced = await this.isExamMediaReferenced(resolved.cleanUrl);
+        if (!stillReferenced) {
+          await mediaStorageService.deleteExamMediaObject(resolved);
+        }
+      } catch {
+        // Bỏ qua lỗi best-effort cleanup
+      }
+    }
+  }
+
+  /**
    * Lưu trọn bộ thông tin đề thi của Quản trị viên / Biên tập viên (tạo mới hoặc cập nhật)
    */
   async saveExam(data: SaveExamDto, creatorId?: number, examId?: number) {
@@ -261,8 +319,19 @@ export class ExamService {
       throw AppError.badRequest(`Mã đề thi "${validated.code}" đã tồn tại trên hệ thống.`);
     }
 
+    let previousMediaUrls: string[] = [];
+    if (examId) {
+      const oldSections = await prisma.examSection.findMany({
+        where: { exam_id: examId },
+        include: { questions: true },
+      });
+      previousMediaUrls = this.collectExamMediaUrls(oldSections);
+    }
+
     const savedId = await prisma.$transaction(async (tx) => {
       let savedExamId = examId;
+      let existingSectionIds = new Set<number>();
+      let preserveExistingSections = false;
 
       if (examId) {
         // Cập nhật thông tin chung
@@ -278,10 +347,57 @@ export class ExamService {
           },
         });
 
-        // Xóa các section và question cũ để ghi đè sạch sẽ cấu trúc mới
-        await tx.examSection.deleteMany({
+        const existingSections = await tx.examSection.findMany({
+          where: { exam_id: examId },
+          orderBy: { order_index: 'desc' },
+        });
+        existingSectionIds = new Set(existingSections.map((s) => s.id));
+
+        const attemptsCount = await tx.examAttempt.count({
           where: { exam_id: examId },
         });
+        const hasMatchedIds = validated.sections.some(
+          (s) => s.id && existingSectionIds.has(Number(s.id))
+        );
+        preserveExistingSections = attemptsCount > 0 && hasMatchedIds;
+
+        if (preserveExistingSections) {
+          const keptIds = new Set(
+            validated.sections
+              .map((s) => (s.id ? Number(s.id) : 0))
+              .filter((id) => id > 0 && existingSectionIds.has(id))
+          );
+          const removedIds = existingSections
+            .filter((s) => !keptIds.has(s.id))
+            .map((s) => s.id);
+
+          if (removedIds.length > 0) {
+            await tx.examQuestion.deleteMany({
+              where: { section_id: { in: removedIds } },
+            });
+            await tx.examSection.deleteMany({
+              where: { id: { in: removedIds } },
+            });
+          }
+
+          // Dịch tạm order_index sang vùng +10000 để tránh P2002 (exam_id, order_index) khi đổi thứ tự
+          for (const sec of existingSections) {
+            if (keptIds.has(sec.id)) {
+              await tx.examSection.update({
+                where: { id: sec.id },
+                data: { order_index: sec.order_index + 10000 },
+              });
+            }
+          }
+        } else {
+          // Xóa sạch question trước rồi mới xóa section để tránh va chạm ràng buộc khi tạo lại
+          await tx.examQuestion.deleteMany({
+            where: { section: { exam_id: examId } },
+          });
+          await tx.examSection.deleteMany({
+            where: { exam_id: examId },
+          });
+        }
       } else {
         // Tạo mới
         const created = await tx.exam.create({
@@ -298,20 +414,43 @@ export class ExamService {
         savedExamId = created.id;
       }
 
-      // Tạo các phần thi và câu hỏi theo thứ tự tuần tự
-      for (const sec of validated.sections) {
-        // Chỉ lưu audio_url cho Phần Nghe (LISTENING); Phần Đọc & Viết luôn đặt null
+      // Luôn tự đánh lại order_index tuần tự 1..N trên server cho sections & questions
+      for (let secIdx = 0; secIdx < validated.sections.length; secIdx++) {
+        const sec = validated.sections[secIdx];
         const isListening = sec.section_type === 'LISTENING';
-        const createdSec = await tx.examSection.create({
-          data: {
-            exam_id: savedExamId!,
-            section_type: sec.section_type,
-            title: sec.title,
-            order_index: sec.order_index,
-            duration_minutes: sec.duration_minutes,
-            audio_url: isListening ? sec.audio_url || null : null,
-          },
-        });
+        const serverSectionOrder = secIdx + 1;
+        const canUpdateSection =
+          preserveExistingSections && sec.id && existingSectionIds.has(Number(sec.id));
+
+        let targetSectionId: number;
+        if (canUpdateSection) {
+          const updatedSec = await tx.examSection.update({
+            where: { id: Number(sec.id) },
+            data: {
+              section_type: sec.section_type,
+              title: sec.title,
+              order_index: serverSectionOrder,
+              duration_minutes: sec.duration_minutes,
+              audio_url: isListening ? sec.audio_url || null : null,
+            },
+          });
+          targetSectionId = updatedSec.id;
+          await tx.examQuestion.deleteMany({
+            where: { section_id: targetSectionId },
+          });
+        } else {
+          const createdSec = await tx.examSection.create({
+            data: {
+              exam_id: savedExamId!,
+              section_type: sec.section_type,
+              title: sec.title,
+              order_index: serverSectionOrder,
+              duration_minutes: sec.duration_minutes,
+              audio_url: isListening ? sec.audio_url || null : null,
+            },
+          });
+          targetSectionId = createdSec.id;
+        }
 
         if (Array.isArray(sec.questions) && sec.questions.length > 0) {
           for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
@@ -323,9 +462,9 @@ export class ExamService {
 
             await tx.examQuestion.create({
               data: {
-                section_id: createdSec.id,
+                section_id: targetSectionId,
                 question_number: q.question_number,
-                order_index: q.order_index ?? qIdx + 1,
+                order_index: qIdx + 1,
                 is_example: isExample,
                 sub_part_label: q.sub_part_label,
                 question_type: q.question_type,
@@ -344,6 +483,15 @@ export class ExamService {
 
       return savedExamId!;
     });
+
+    // Dọn các file cũ không còn được tham chiếu sau khi update đề thi thành công
+    if (previousMediaUrls.length > 0) {
+      const nextUrls = new Set(this.collectExamMediaUrls(validated.sections));
+      const orphanCandidates = previousMediaUrls.filter((u) => !nextUrls.has(u));
+      if (orphanCandidates.length > 0) {
+        await this.cleanupUnreferencedMediaUrls(orphanCandidates);
+      }
+    }
 
     return this.getExamById(savedId, { isAdmin: true });
   }
@@ -384,51 +532,64 @@ export class ExamService {
   }
 
   /**
-   * Xóa đề thi
+   * Xóa đề thi (và dọn các file media không còn được đề nào sử dụng)
    */
   async deleteExam(examId: number) {
-    const exam = await prisma.exam.findUnique({ where: { id: examId } });
+    const exam = await prisma.exam.findUnique({
+      where: { id: examId },
+      include: {
+        sections: {
+          include: { questions: true },
+        },
+      },
+    });
     if (!exam) throw AppError.notFound('Không tìm thấy đề thi này.');
 
-    return prisma.exam.delete({
+    const candidateMedia = this.collectExamMediaUrls(exam.sections);
+
+    const deleted = await prisma.exam.delete({
       where: { id: examId },
     });
+
+    if (candidateMedia.length > 0) {
+      await this.cleanupUnreferencedMediaUrls(candidateMedia);
+    }
+
+    return deleted;
   }
 
   /**
    * Xóa tệp tin media (audio, image) trong uploads/exams/
-   * Ngăn chặn hoàn toàn Path Traversal (chỉ cho phép xóa trong uploads/exams/)
+   * - Chỉ chấp nhận đường dẫn bắt đầu bằng /uploads/exams/, chống Path Traversal tuyệt đối
+   * - Nếu file đang được đề thi đã lưu trong DB tham chiếu: không xóa vật lý ngay để tránh gãy link nếu giáo viên thoát trang mà chưa bấm Lưu
+   * - Nếu chưa được lưu trong DB: xóa vật lý ngay (bỏ qua ENOENT)
    */
   async deleteMedia(fileUrlOrName?: string) {
     if (!fileUrlOrName || typeof fileUrlOrName !== 'string' || !fileUrlOrName.trim()) {
-      throw AppError.badRequest('Vui lòng cung cấp đường dẫn hoặc tên file media cần xóa.');
+      throw AppError.badRequest('Vui lòng cung cấp đường dẫn file media cần xóa.');
     }
 
-    const safeFilename = path.basename(fileUrlOrName.trim().split('?')[0]);
-    if (!safeFilename || safeFilename === '.' || safeFilename === '..') {
-      throw AppError.badRequest('Tên file không hợp lệ.');
+    const resolved = mediaStorageService.resolveSafeExamMedia(fileUrlOrName);
+
+    const isReferenced = await this.isExamMediaReferenced(resolved.cleanUrl);
+    if (isReferenced) {
+      return {
+        success: true,
+        deletedFromDisk: false,
+        message: 'Tệp đang được đề thi đã lưu tham chiếu nên sẽ được dọn khi bạn bấm Lưu thay đổi.',
+        fileUrl: resolved.cleanUrl,
+      };
     }
 
-    const examsDir = path.resolve(process.cwd(), 'uploads', 'exams');
-    const targetPath = path.resolve(examsDir, safeFilename);
-
-    // Kiểm tra bảo mật chống Directory Traversal
-    if (!targetPath.startsWith(examsDir)) {
-      throw AppError.forbidden('Đường dẫn tệp tin không hợp lệ.');
-    }
-
-    if (fs.existsSync(targetPath)) {
-      try {
-        fs.unlinkSync(targetPath);
-      } catch (err: any) {
-        throw AppError.internal(`Không thể xóa file: ${err.message}`);
-      }
-    }
+    await mediaStorageService.deleteExamMediaObject(resolved);
 
     return {
       success: true,
+      deletedFromDisk: true,
+      storage: resolved.storage,
       message: 'Đã xóa file media thành công.',
-      deletedFile: safeFilename,
+      deletedFile: resolved.safeFilename,
+      fileUrl: resolved.cleanUrl,
     };
   }
 

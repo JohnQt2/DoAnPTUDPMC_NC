@@ -119,6 +119,12 @@ export function errorHandler(
 
   // Handle Prisma Known Request Error
   if (err?.code === 'P2002') {
+    console.error('[Prisma P2002]', {
+      method: req.method,
+      url: req.originalUrl,
+      model: err.meta?.modelName,
+      target: err.meta?.target,
+    });
     const target = Array.isArray(err.meta?.target)
       ? err.meta.target.join(', ')
       : String(err.meta?.target || '').trim();

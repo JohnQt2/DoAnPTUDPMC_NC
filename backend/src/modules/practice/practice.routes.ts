@@ -20,8 +20,10 @@ router.get('/exercise-sets/:exerciseSetId', practiceController.getExerciseSet);
 
 // Practice Session & Submission (Authenticated)
 router.post('/attempts', authenticate, practiceController.startAttempt);
+// REVIEW: PRACTICE_NOT_USED_BY_FRONTEND — current UI resumes through POST /attempts; retain for tests and other clients.
 router.get('/attempts/:attemptId', authenticate, practiceController.getAttemptDetail);
 router.put('/attempts/:attemptId/answers/:questionId', authenticate, practiceController.saveAnswer);
+// REVIEW: PRACTICE_NOT_USED_BY_FRONTEND — current UI saves answers with PUT; retain this route for other clients.
 router.post('/attempts/:attemptId/answers/:questionId', authenticate, practiceController.saveAnswer);
 router.post('/attempts/:attemptId/submit', authenticate, practiceController.submitAttempt);
 router.get('/attempts/:attemptId/result', authenticate, practiceController.getAttemptResult);
@@ -29,6 +31,7 @@ router.get('/attempts/:attemptId/result', authenticate, practiceController.getAt
 // Progress Tracking (Authenticated)
 router.get('/progress', authenticate, practiceController.getOverallProgress);
 router.get('/progress/levels/:levelCode', authenticate, practiceController.getLevelProgress);
+// REVIEW: PRACTICE_NOT_USED_BY_FRONTEND — current UI reads lesson progress from the level summary; retain for other clients.
 router.get('/progress/lessons/:lessonId', authenticate, practiceController.getLessonProgress);
 
 export const practiceRoutes = router;

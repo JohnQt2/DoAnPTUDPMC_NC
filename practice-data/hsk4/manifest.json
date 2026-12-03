@@ -1,0 +1,26 @@
+{
+  "levelCode": "HSK4",
+  "levelName": "HSK Cấp độ 4",
+  "level": {
+    "code": "HSK4",
+    "title": "HSK Cấp độ 4",
+    "description": "Giáo trình chuẩn HSK 4 (Tập 1) - Sách bài tập",
+    "orderIndex": 4
+  },
+  "lessons": [
+    {
+      "lessonNumber": 1,
+      "file": "lessons/lesson-01.json",
+      "collectionCode": "HSK4-WORKBOOK-L01",
+      "titleZh": "简单的爱情",
+      "titleVi": "Bài 1: Tình yêu giản đơn"
+    },
+    {
+      "lessonNumber": 2,
+      "file": "lessons/lesson-02.json",
+      "collectionCode": "HSK4-WORKBOOK-L02",
+      "titleZh": "真正的朋友",
+      "titleVi": "Bài 2: Người bạn thực sự"
+    }
+  ]
+}

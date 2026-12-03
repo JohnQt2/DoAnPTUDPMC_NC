@@ -1,37 +1,62 @@
+import fs from 'fs';
+import path from 'path';
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
 import {
-  CreateExamDto,
-  UpdateExamDto,
-  CreateSectionDto,
-  SubmitExamDto,
-  HskLevel,
-  ExamStatus,
-  GradeQuestionItemDto,
+  SaveExamDto,
+  ExamSectionDto,
+  ExamQuestionDto,
+  SaveAnswerDto,
+  validateSaveExamDto,
+  SectionType,
+  QuestionType,
 } from './exam.dto';
 
-function normalizeTrueFalse(val?: string | null): 'TRUE' | 'FALSE' | null {
-  if (!val) return null;
-  const s = val.trim().toUpperCase();
-  if (['TRUE', 'T', '✓', 'V', '1', 'ĐÚNG', 'DUNG', 'YES', 'Y'].includes(s)) return 'TRUE';
-  if (['FALSE', 'F', '✗', 'X', '0', 'SAI', 'NO', 'N'].includes(s)) return 'FALSE';
-  return null;
-}
+/**
+ * Chuẩn hóa đáp án để so khớp chính xác:
+ * - Hỗ trợ TRUE_FALSE (TRUE/FALSE, T/F, 对/错, ĐÚNG/SAI)
+ * - Hỗ trợ Trắc nghiệm A, B, C, D, E, F
+ * - Hỗ trợ phần viết điền từ với nhiều đáp án phân cách bằng '|' hoặc '/'
+ */
+function isAnswerCorrect(userAns: string | null | undefined, correctAns: string | null | undefined, qType: string): boolean {
+  if (!userAns || !correctAns) return false;
+  const user = userAns.trim();
+  const correct = correctAns.trim();
 
-function normalizeWritingText(text: string): string {
-  return text
-    .trim()
-    .replace(/\s+/g, ' ')
-    .replace(/[.。!！?？]+$/, '')
-    .toLowerCase();
+  if (qType === 'TRUE_FALSE') {
+    const toBool = (val: string) => {
+      const v = val.toUpperCase();
+      if (['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(v)) return 'TRUE';
+      if (['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(v)) return 'FALSE';
+      return v;
+    };
+    return toBool(user) === toBool(correct);
+  }
+
+  if (['MCQ', 'MCQ_ABC', 'MCQ_ABCD', 'MCQ_ABCDEF'].includes(qType) || qType.startsWith('MCQ')) {
+    // Lấy ký tự đầu nếu user truyền "A. Nội dung" hoặc "A" (hỗ trợ A đến J)
+    const userKeyMatch = user.match(/^([A-Ja-j])[\.\:\)\-\s]?/);
+    const correctKeyMatch = correct.match(/^([A-Ja-j])[\.\:\)\-\s]?/);
+    const uKey = (userKeyMatch ? userKeyMatch[1] : user).toUpperCase();
+    const cKey = (correctKeyMatch ? correctKeyMatch[1] : correct).toUpperCase();
+    return uKey === cKey;
+  }
+
+  // WRITING_FILL & WRITING_ESSAY
+  const normalize = (t: string) =>
+    t.replace(/\s+/g, ' ').replace(/[.。!！?？,，]+$/, '').trim().toLowerCase();
+
+  const userNorm = normalize(user);
+  const acceptedAnswers = correct.split(/[|/]/).map(normalize);
+  return acceptedAnswers.includes(userNorm);
 }
 
 export class ExamService {
   /**
-   * Danh sách đề thi cho học viên hoặc giáo viên
+   * Danh sách đề thi cho học sinh hoặc Quản trị viên / Biên tập viên
    */
   async listExams(options: {
-    hsk_level?: string;
+    hsk_level?: number | string;
     status?: string;
     userId?: number;
     isAdmin?: boolean;
@@ -39,22 +64,30 @@ export class ExamService {
     const where: any = {};
 
     if (options.hsk_level && options.hsk_level !== 'ALL') {
-      where.hsk_level = options.hsk_level;
+      const lvlNum = typeof options.hsk_level === 'string'
+        ? parseInt(options.hsk_level.replace(/\D/g, ''), 10)
+        : options.hsk_level;
+      if (Number.isFinite(lvlNum) && lvlNum > 0) {
+        where.hsk_level = lvlNum;
+      }
     }
 
     if (!options.isAdmin) {
       where.status = 'PUBLISHED';
-    } else if (options.status) {
+    } else if (options.status && options.status !== 'ALL') {
       where.status = options.status;
     }
 
-    const exams = await prisma.mockExam.findMany({
+    const exams = await prisma.exam.findMany({
       where,
       orderBy: [{ hsk_level: 'asc' }, { created_at: 'desc' }],
       include: {
         sections: {
           orderBy: { order_index: 'asc' },
           include: {
+            questions: {
+              select: { points: true },
+            },
             _count: {
               select: { questions: true },
             },
@@ -63,77 +96,82 @@ export class ExamService {
       },
     });
 
-    // Nếu có userId, truy vấn lịch sử thi để hiển thị điểm cao nhất và trạng thái đạt
+    // Lấy lịch sử làm bài nếu có userId (chỉ tính các lượt đã hoàn tất cho điểm cao nhất)
     let attemptsMap: Record<number, { bestScore: number; attemptsCount: number; passed: boolean }> = {};
     if (options.userId) {
       const attempts = await prisma.examAttempt.findMany({
-        where: { user_id: options.userId },
+        where: { user_id: options.userId, status: 'COMPLETED' },
         select: {
           exam_id: true,
           total_score: true,
-          is_passed: true,
+          status: true,
         },
       });
 
       for (const att of attempts) {
         if (!attemptsMap[att.exam_id]) {
-          attemptsMap[att.exam_id] = {
-            bestScore: att.total_score,
-            attemptsCount: 1,
-            passed: att.is_passed,
-          };
-        } else {
-          attemptsMap[att.exam_id].attemptsCount += 1;
-          if (att.total_score > attemptsMap[att.exam_id].bestScore) {
-            attemptsMap[att.exam_id].bestScore = att.total_score;
-          }
-          if (att.is_passed) {
-            attemptsMap[att.exam_id].passed = true;
-          }
+          attemptsMap[att.exam_id] = { bestScore: 0, attemptsCount: 0, passed: false };
+        }
+        attemptsMap[att.exam_id].attemptsCount += 1;
+        if (att.total_score > attemptsMap[att.exam_id].bestScore) {
+          attemptsMap[att.exam_id].bestScore = att.total_score;
         }
       }
     }
 
-    return exams.map((exam) => {
-      const totalQuestions = exam.sections.reduce((acc, s) => acc + s._count.questions, 0);
-      const sectionTypes = exam.sections.map((s) => s.section_type);
-      const userStats = attemptsMap[exam.id] || {
-        bestScore: null,
-        attemptsCount: 0,
-        passed: false,
-      };
+    return exams.map((ex) => {
+      const totalMinutes = ex.sections.reduce((sum, sec) => sum + (sec.duration_minutes || 0), 0);
+      const totalQuestions = ex.sections.reduce((sum, sec) => sum + (sec._count?.questions || 0), 0);
+      const totalScore = ex.sections.reduce(
+        (sum, sec) => sum + sec.questions.reduce((qSum, q) => qSum + (q.points || 0), 0),
+        0
+      );
+      const sectionTypes = ex.sections.map((s) => s.section_type);
+      const userStat = attemptsMap[ex.id];
+      const userPassed = userStat ? userStat.bestScore >= ex.pass_score : false;
 
       return {
-        id: exam.id,
-        code: exam.code,
-        title: exam.title,
-        description: exam.description,
-        hsk_level: exam.hsk_level,
-        exam_pdf_url: exam.exam_pdf_url,
-        audio_url: exam.audio_url,
-        has_answer_pdf: Boolean(exam.answer_pdf_url),
-        duration_minutes: exam.duration_minutes,
-        total_score: exam.total_score,
-        pass_score: exam.pass_score,
-        status: exam.status,
-        created_at: exam.created_at,
-        sections_count: exam.sections.length,
+        id: ex.id,
+        code: ex.code,
+        title: ex.title,
+        hsk_level: ex.hsk_level,
+        description: ex.description,
+        pass_score: ex.pass_score,
+        total_score: totalScore,
+        status: ex.status,
+        duration_minutes: totalMinutes,
+        total_duration: totalMinutes,
+        total_questions: totalQuestions,
         questions_count: totalQuestions,
+        sections_count: ex.sections.length,
         section_types: sectionTypes,
-        user_best_score: userStats.bestScore,
-        user_attempts_count: userStats.attemptsCount,
-        user_passed: userStats.passed,
+        created_at: ex.created_at,
+        updated_at: ex.updated_at,
+        best_score: userStat ? userStat.bestScore : null,
+        attempts_count: userStat ? userStat.attemptsCount : 0,
+        is_passed: userPassed,
+        user_best_score: userStat ? userStat.bestScore : null,
+        user_attempts_count: userStat ? userStat.attemptsCount : 0,
+        user_passed: userPassed,
+        sections: ex.sections.map((s) => ({
+          id: s.id,
+          section_type: s.section_type,
+          title: s.title,
+          order_index: s.order_index,
+          duration_minutes: s.duration_minutes,
+          question_count: s._count?.questions || 0,
+          audio_url: s.audio_url,
+        })),
       };
     });
   }
 
   /**
-   * Lấy chi tiết đề thi kèm câu hỏi
-   * - Nếu là học viên chưa nộp bài: Ẩn đáp án đúng, giải thích và answer_pdf_url để chống gian lận
+   * Lấy chi tiết đề thi đầy đủ (dành cho Quản trị viên / Biên tập viên hoặc đề đã xuất bản)
    */
-  async getExamById(id: number, userId?: number, isAdmin?: boolean) {
-    const exam = await prisma.mockExam.findUnique({
-      where: { id },
+  async getExamById(examId: number, options?: { isAdmin?: boolean }) {
+    const exam = await prisma.exam.findUnique({
+      where: { id: examId },
       include: {
         sections: {
           orderBy: { order_index: 'asc' },
@@ -147,737 +185,856 @@ export class ExamService {
     });
 
     if (!exam) {
-      throw AppError.notFound('Không tìm thấy đề thi thử này.');
+      throw AppError.notFound('Không tìm thấy đề thi này.');
     }
 
-    if (!isAdmin && exam.status !== 'PUBLISHED') {
-      throw AppError.forbidden('Đề thi này chưa được công khai.');
+    if (!options?.isAdmin && exam.status !== 'PUBLISHED') {
+      throw AppError.forbidden('Đề thi này chưa được xuất bản.');
     }
 
-    // Kiểm tra xem học viên đã từng nộp bài làm đề này chưa
-    let hasCompletedAttempt = false;
-    if (userId && !isAdmin) {
-      const pastAttempt = await prisma.examAttempt.findFirst({
-        where: { exam_id: id, user_id: userId, submitted_at: { not: null } },
-      });
-      hasCompletedAttempt = Boolean(pastAttempt);
-    }
-
-    const canSeeAnswers = isAdmin || hasCompletedAttempt;
-
-    // Sanitize câu hỏi nếu học viên đang làm bài (chưa nộp)
-    const sanitizedSections = exam.sections.map((section) => ({
-      ...section,
-      questions: section.questions.map((q) => {
-        let parsedOptions: any = q.options;
-        if (typeof q.options === 'string') {
-          try {
-            parsedOptions = JSON.parse(q.options);
-          } catch {
-            parsedOptions = q.options;
-          }
-        }
-
-        return {
-          id: q.id,
-          section_id: q.section_id,
-          question_number: q.question_number,
-          question_type: q.question_type,
-          prompt_text: q.prompt_text,
-          options: parsedOptions,
-          points: q.points,
-          order_index: q.order_index,
-          ...(canSeeAnswers
-            ? {
-                correct_answer: q.correct_answer,
-                sample_answer: q.sample_answer,
-                explanation: q.explanation,
-              }
-            : {}),
-        };
-      }),
-    }));
+    const totalMinutes = exam.sections.reduce((sum, sec) => sum + (sec.duration_minutes || 0), 0);
+    const totalPoints = exam.sections.reduce(
+      (secSum, sec) => secSum + sec.questions.reduce((qSum, q) => qSum + q.points, 0),
+      0
+    );
 
     return {
       id: exam.id,
       code: exam.code,
       title: exam.title,
-      description: exam.description,
       hsk_level: exam.hsk_level,
-      exam_pdf_url: exam.exam_pdf_url,
-      audio_url: exam.audio_url,
-      answer_pdf_url: canSeeAnswers ? exam.answer_pdf_url : null,
-      duration_minutes: exam.duration_minutes,
-      total_score: exam.total_score,
+      description: exam.description,
       pass_score: exam.pass_score,
       status: exam.status,
+      duration_minutes: totalMinutes,
+      total_duration: totalMinutes,
+      total_points: totalPoints,
+      created_by: exam.created_by,
       created_at: exam.created_at,
-      has_answer_pdf: Boolean(exam.answer_pdf_url),
-      can_see_answers: canSeeAnswers,
-      sections: sanitizedSections,
+      updated_at: exam.updated_at,
+      sections: exam.sections.map((s) => ({
+        id: s.id,
+        section_type: s.section_type,
+        title: s.title,
+        order_index: s.order_index,
+        duration_minutes: s.duration_minutes,
+        audio_url: s.audio_url,
+        questions: s.questions.map((q) => ({
+          id: q.id,
+          section_id: q.section_id,
+          question_number: q.question_number,
+          sub_part_label: q.sub_part_label,
+          question_type: q.question_type,
+          prompt_text: q.prompt_text,
+          image_url: q.image_url,
+          audio_url: q.audio_url,
+          options: q.options ? (typeof q.options === 'string' ? JSON.parse(q.options) : q.options) : null,
+          correct_answer: q.correct_answer,
+          explanation: q.explanation,
+          points: q.points,
+        })),
+      })),
     };
   }
 
   /**
-   * Tạo đề thi mới (Giáo viên / Admin)
+   * Lưu trọn bộ thông tin đề thi của Quản trị viên / Biên tập viên (tạo mới hoặc cập nhật)
    */
-  async createExam(data: CreateExamDto, userId: number) {
-    const existing = await prisma.mockExam.findUnique({
-      where: { code: data.code.trim().toUpperCase() },
-    });
+  async saveExam(data: SaveExamDto, creatorId?: number, examId?: number) {
+    const validated = validateSaveExamDto(data);
 
-    if (existing) {
-      throw AppError.badRequest(`Mã đề thi "${data.code}" đã tồn tại. Vui lòng chọn mã khác.`);
+    // Kiểm tra trùng mã đề
+    const existing = await prisma.exam.findUnique({
+      where: { code: validated.code },
+    });
+    if (existing && (!examId || existing.id !== examId)) {
+      throw AppError.badRequest(`Mã đề thi "${validated.code}" đã tồn tại trên hệ thống.`);
     }
 
-    // Tính tổng điểm từ danh sách câu hỏi nếu có
-    let totalScore = data.total_score || 0;
-    if (data.sections && data.sections.length > 0) {
-      let calculatedSum = 0;
-      for (const sec of data.sections) {
-        if (sec.questions) {
+    const savedId = await prisma.$transaction(async (tx) => {
+      let savedExamId = examId;
+
+      if (examId) {
+        // Cập nhật thông tin chung
+        await tx.exam.update({
+          where: { id: examId },
+          data: {
+            code: validated.code,
+            title: validated.title,
+            description: validated.description || null,
+            hsk_level: validated.hsk_level,
+            pass_score: validated.pass_score,
+            status: validated.status,
+          },
+        });
+
+        // Xóa các section và question cũ để ghi đè sạch sẽ cấu trúc mới
+        await tx.examSection.deleteMany({
+          where: { exam_id: examId },
+        });
+      } else {
+        // Tạo mới
+        const created = await tx.exam.create({
+          data: {
+            code: validated.code,
+            title: validated.title,
+            description: validated.description || null,
+            hsk_level: validated.hsk_level,
+            pass_score: validated.pass_score,
+            status: validated.status,
+            created_by: creatorId || null,
+          },
+        });
+        savedExamId = created.id;
+      }
+
+      // Tạo các phần thi và câu hỏi theo thứ tự tuần tự
+      for (const sec of validated.sections) {
+        // Chỉ lưu audio_url cho Phần Nghe (LISTENING); Phần Đọc & Viết luôn đặt null
+        const isListening = sec.section_type === 'LISTENING';
+        const createdSec = await tx.examSection.create({
+          data: {
+            exam_id: savedExamId!,
+            section_type: sec.section_type,
+            title: sec.title,
+            order_index: sec.order_index,
+            duration_minutes: sec.duration_minutes,
+            audio_url: isListening ? sec.audio_url || null : null,
+          },
+        });
+
+        if (Array.isArray(sec.questions) && sec.questions.length > 0) {
           for (const q of sec.questions) {
-            calculatedSum += Number(q.points) || 0;
-          }
-        }
-      }
-      if (calculatedSum > 0) {
-        totalScore = calculatedSum;
-      }
-    }
+            const optionsStr = q.options
+              ? (typeof q.options === 'string' ? q.options : JSON.stringify(q.options))
+              : null;
 
-    if (totalScore <= 0) {
-      totalScore = 100;
-    }
-
-    const created = await prisma.$transaction(async (tx) => {
-      const exam = await tx.mockExam.create({
-        data: {
-          code: data.code.trim().toUpperCase(),
-          title: data.title.trim(),
-          description: data.description?.trim() || null,
-          hsk_level: data.hsk_level,
-          exam_pdf_url: data.exam_pdf_url.trim(),
-          audio_url: data.audio_url?.trim() || null,
-          answer_pdf_url: data.answer_pdf_url?.trim() || null,
-          duration_minutes: data.duration_minutes || 35,
-          total_score: totalScore,
-          pass_score: data.pass_score || Math.round(totalScore * 0.6),
-          status: data.status || 'PUBLISHED',
-          created_by: userId,
-        },
-      });
-
-      if (data.sections && data.sections.length > 0) {
-        for (let sIdx = 0; sIdx < data.sections.length; sIdx++) {
-          const sec = data.sections[sIdx];
-          const createdSec = await tx.examSection.create({
-            data: {
-              exam_id: exam.id,
-              section_type: sec.section_type,
-              title: sec.title.trim(),
-              instructions: sec.instructions?.trim() || null,
-              audio_url: sec.audio_url?.trim() || null,
-              order_index: sec.order_index ?? sIdx,
-            },
-          });
-
-          if (sec.questions && sec.questions.length > 0) {
-            for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
-              const q = sec.questions[qIdx];
-              let optionsStr: string | null = null;
-              if (q.options) {
-                optionsStr = typeof q.options === 'string' ? q.options : JSON.stringify(q.options);
-              }
-
-              await tx.examQuestion.create({
-                data: {
-                  section_id: createdSec.id,
-                  question_number: q.question_number || qIdx + 1,
-                  question_type: q.question_type || 'MCQ_ABCD',
-                  prompt_text: q.prompt_text?.trim() || null,
-                  options: optionsStr,
-                  correct_answer: q.correct_answer ? String(q.correct_answer).trim() : null,
-                  sample_answer: q.sample_answer?.trim() || null,
-                  points: Number(q.points) || 2.5,
-                  explanation: q.explanation?.trim() || null,
-                  order_index: q.order_index ?? qIdx,
-                },
-              });
-            }
+            await tx.examQuestion.create({
+              data: {
+                section_id: createdSec.id,
+                question_number: q.question_number,
+                sub_part_label: q.sub_part_label,
+                question_type: q.question_type,
+                prompt_text: q.prompt_text,
+                image_url: q.image_url || null,
+                audio_url: isListening ? q.audio_url || null : null,
+                options: optionsStr,
+                correct_answer: q.correct_answer,
+                explanation: q.explanation || null,
+                points: q.points ?? 5,
+              },
+            });
           }
         }
       }
 
-      return exam;
+      return savedExamId!;
     });
 
-    return this.getExamById(created.id, userId, true);
+    return this.getExamById(savedId, { isAdmin: true });
   }
 
   /**
-   * Cập nhật thông tin đề thi (Giáo viên / Admin)
+   * Đổi trạng thái xuất bản
    */
-  async updateExam(id: number, data: UpdateExamDto, userId: number) {
-    const existing = await prisma.mockExam.findUnique({ where: { id } });
-    if (!existing) {
-      throw AppError.notFound('Không tìm thấy đề thi cần cập nhật.');
-    }
-
-    if (data.code && data.code.trim().toUpperCase() !== existing.code) {
-      const codeCheck = await prisma.mockExam.findUnique({
-        where: { code: data.code.trim().toUpperCase() },
-      });
-      if (codeCheck) {
-        throw AppError.badRequest(`Mã đề "${data.code}" đã được sử dụng.`);
-      }
-    }
-
-    const updated = await prisma.$transaction(async (tx) => {
-      // Cập nhật thông tin chung
-      const exam = await tx.mockExam.update({
-        where: { id },
-        data: {
-          ...(data.code ? { code: data.code.trim().toUpperCase() } : {}),
-          ...(data.title ? { title: data.title.trim() } : {}),
-          ...(data.description !== undefined ? { description: data.description } : {}),
-          ...(data.hsk_level ? { hsk_level: data.hsk_level } : {}),
-          ...(data.exam_pdf_url ? { exam_pdf_url: data.exam_pdf_url.trim() } : {}),
-          ...(data.audio_url !== undefined ? { audio_url: data.audio_url } : {}),
-          ...(data.answer_pdf_url !== undefined ? { answer_pdf_url: data.answer_pdf_url } : {}),
-          ...(data.duration_minutes ? { duration_minutes: data.duration_minutes } : {}),
-          ...(data.pass_score !== undefined ? { pass_score: data.pass_score } : {}),
-          ...(data.status ? { status: data.status } : {}),
-        },
-      });
-
-      // Nếu có cập nhật cấu trúc section & câu hỏi
-      if (data.sections) {
-        await this.syncSectionsAndQuestions(tx, id, data.sections);
-      }
-
-      return exam;
-    });
-
-    return this.getExamById(updated.id, userId, true);
-  }
-
-  /**
-   * Lưu nhanh cấu trúc Phần thi & Câu hỏi kèm thang điểm
-   */
-  async saveExamStructure(id: number, sections: CreateSectionDto[], userId: number) {
-    const existing = await prisma.mockExam.findUnique({ where: { id } });
-    if (!existing) {
-      throw AppError.notFound('Không tìm thấy đề thi.');
-    }
-
-    await prisma.$transaction(async (tx) => {
-      await this.syncSectionsAndQuestions(tx, id, sections);
-    });
-
-    return this.getExamById(id, userId, true);
-  }
-
-  /**
-   * Helper đồng bộ sections & câu hỏi trong transaction
-   */
-  private async syncSectionsAndQuestions(tx: any, examId: number, sections: CreateSectionDto[]) {
-    // Xóa toàn bộ section cũ của đề thi (cascade xóa questions cũ)
-    await tx.examSection.deleteMany({
-      where: { exam_id: examId },
-    });
-
-    let totalScore = 0;
-
-    for (let sIdx = 0; sIdx < sections.length; sIdx++) {
-      const sec = sections[sIdx];
-      const createdSec = await tx.examSection.create({
-        data: {
-          exam_id: examId,
-          section_type: sec.section_type,
-          title: sec.title.trim(),
-          instructions: sec.instructions?.trim() || null,
-          audio_url: sec.audio_url?.trim() || null,
-          order_index: sec.order_index ?? sIdx,
-        },
-      });
-
-      if (sec.questions && sec.questions.length > 0) {
-        for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
-          const q = sec.questions[qIdx];
-          const pts = Number(q.points) || 2.5;
-          totalScore += pts;
-
-          let optionsStr: string | null = null;
-          if (q.options) {
-            optionsStr = typeof q.options === 'string' ? q.options : JSON.stringify(q.options);
-          }
-
-          await tx.examQuestion.create({
-            data: {
-              section_id: createdSec.id,
-              question_number: q.question_number || qIdx + 1,
-              question_type: q.question_type || 'MCQ_ABCD',
-              prompt_text: q.prompt_text?.trim() || null,
-              options: optionsStr,
-              correct_answer: q.correct_answer ? String(q.correct_answer).trim() : null,
-              sample_answer: q.sample_answer?.trim() || null,
-              points: pts,
-              explanation: q.explanation?.trim() || null,
-              order_index: q.order_index ?? qIdx,
-            },
-          });
-        }
-      }
-    }
-
-    if (totalScore > 0) {
-      await tx.mockExam.update({
-        where: { id: examId },
-        data: {
-          total_score: totalScore,
-          pass_score: Math.round(totalScore * 0.6),
-        },
-      });
-    }
-  }
-
-  /**
-   * Chuyển đổi trạng thái DRAFT <-> PUBLISHED (Giáo viên / Admin)
-   */
-  async publishExam(examId: number, targetStatus?: ExamStatus) {
-    const existing = await prisma.mockExam.findUnique({ where: { id: examId } });
-    if (!existing) {
-      throw AppError.notFound('Không tìm thấy đề thi.');
-    }
-
-    const nextStatus = targetStatus || (existing.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED');
-
-    const updated = await prisma.mockExam.update({
+  async publishExam(examId: number, status?: 'DRAFT' | 'PUBLISHED') {
+    const exam = await prisma.exam.findUnique({
       where: { id: examId },
-      data: { status: nextStatus },
+      include: {
+        sections: {
+          include: { questions: true },
+        },
+      },
     });
+
+    if (!exam) throw AppError.notFound('Không tìm thấy đề thi này.');
+
+    const newStatus = status || (exam.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED');
+
+    if (newStatus === 'PUBLISHED') {
+      const totalQuestions = exam.sections.reduce((acc, s) => acc + s.questions.length, 0);
+      if (exam.sections.length === 0 || totalQuestions < 1) {
+        throw AppError.badRequest(
+          'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi trước khi xuất bản.'
+        );
+      }
+    }
+
+    return prisma.exam.update({
+      where: { id: examId },
+      data: { status: newStatus },
+    });
+  }
+
+  /**
+   * Xóa đề thi
+   */
+  async deleteExam(examId: number) {
+    const exam = await prisma.exam.findUnique({ where: { id: examId } });
+    if (!exam) throw AppError.notFound('Không tìm thấy đề thi này.');
+
+    return prisma.exam.delete({
+      where: { id: examId },
+    });
+  }
+
+  /**
+   * Xóa tệp tin media (audio, image) trong uploads/exams/
+   * Ngăn chặn hoàn toàn Path Traversal (chỉ cho phép xóa trong uploads/exams/)
+   */
+  async deleteMedia(fileUrlOrName?: string) {
+    if (!fileUrlOrName || typeof fileUrlOrName !== 'string' || !fileUrlOrName.trim()) {
+      throw AppError.badRequest('Vui lòng cung cấp đường dẫn hoặc tên file media cần xóa.');
+    }
+
+    const safeFilename = path.basename(fileUrlOrName.trim().split('?')[0]);
+    if (!safeFilename || safeFilename === '.' || safeFilename === '..') {
+      throw AppError.badRequest('Tên file không hợp lệ.');
+    }
+
+    const examsDir = path.resolve(process.cwd(), 'uploads', 'exams');
+    const targetPath = path.resolve(examsDir, safeFilename);
+
+    // Kiểm tra bảo mật chống Directory Traversal
+    if (!targetPath.startsWith(examsDir)) {
+      throw AppError.forbidden('Đường dẫn tệp tin không hợp lệ.');
+    }
+
+    if (fs.existsSync(targetPath)) {
+      try {
+        fs.unlinkSync(targetPath);
+      } catch (err: any) {
+        throw AppError.internal(`Không thể xóa file: ${err.message}`);
+      }
+    }
 
     return {
       success: true,
-      id: updated.id,
-      code: updated.code,
-      status: updated.status,
-      message: `Đề thi ${updated.code} hiện ở trạng thái ${updated.status}.`,
+      message: 'Đã xóa file media thành công.',
+      deletedFile: safeFilename,
     };
   }
 
+
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // HỌC VIÊN: BẮT ĐẦU VÀ LÀM BÀI THI TUẦN TỰ TỪNG PHẦN
+  // ════════════════════════════════════════════════════════════════════════════
+
   /**
-   * Cho phép giáo viên chấm điểm hoặc điều chỉnh điểm các câu hỏi (WRITING_ESSAY, v.v.)
+   * Khởi tạo hoặc tiếp tục lượt thi (bảo đảm phần 1 là IN_PROGRESS, các phần sau LOCKED)
    */
-  async gradeAttempt(attemptId: number, grades: GradeQuestionItemDto[]) {
+  async startExam(userId: number, examId: number) {
+    const exam = await prisma.exam.findUnique({
+      where: { id: examId },
+      include: {
+        sections: {
+          orderBy: { order_index: 'asc' },
+        },
+      },
+    });
+
+    if (!exam) throw AppError.notFound('Không tìm thấy đề thi.');
+    if (exam.status !== 'PUBLISHED') {
+      throw AppError.forbidden('Đề thi này chưa được phát hành.');
+    }
+    if (exam.sections.length === 0) {
+      throw AppError.badRequest('Đề thi chưa có cấu trúc phần thi.');
+    }
+
+    // Kiểm tra xem học viên có lượt thi nào đang IN_PROGRESS hay không
+    let attempt = await prisma.examAttempt.findFirst({
+      where: {
+        user_id: userId,
+        exam_id: examId,
+        status: 'IN_PROGRESS',
+      },
+      include: {
+        sections: true,
+      },
+    });
+
+    if (!attempt) {
+      // Khởi tạo attempt mới trong transaction
+      attempt = await prisma.$transaction(async (tx) => {
+        const newAttempt = await tx.examAttempt.create({
+          data: {
+            user_id: userId,
+            exam_id: examId,
+            status: 'IN_PROGRESS',
+            current_section_order: 1,
+            total_score: 0,
+            started_at: new Date(),
+          },
+        });
+
+        // Tạo trạng thái khóa cho từng phần: chỉ phần 1 mở (IN_PROGRESS), các phần sau LOCKED
+        for (const sec of exam.sections) {
+          const isFirst = sec.order_index === 1;
+          await tx.examAttemptSection.create({
+            data: {
+              attempt_id: newAttempt.id,
+              section_id: sec.id,
+              status: isFirst ? 'IN_PROGRESS' : 'LOCKED',
+              started_at: isFirst ? new Date() : null,
+              score: 0,
+            },
+          });
+        }
+
+        return tx.examAttempt.findUnique({
+          where: { id: newAttempt.id },
+          include: { sections: true },
+        })!;
+      });
+    }
+
+    if (!attempt) {
+      throw AppError.internal('Không thể khởi tạo lượt thi.');
+    }
+
+    return this.getAttemptState(attempt.id, userId);
+  }
+
+  /**
+   * Lấy trạng thái phòng thi an toàn tuyệt đối:
+   * - Chỉ gửi câu hỏi của phần đang IN_PROGRESS (và đã ẩn correct_answer)
+   * - Các phần LOCKED hoặc SUBMITTED chỉ trả về metadata
+   */
+  async getAttemptState(attemptId: number, userId: number): Promise<any> {
     const attempt = await prisma.examAttempt.findUnique({
       where: { id: attemptId },
       include: {
         exam: {
           include: {
             sections: {
+              orderBy: { order_index: 'asc' },
               include: {
-                questions: true,
+                questions: {
+                  orderBy: { question_number: 'asc' },
+                  select: {
+                    id: true,
+                    section_id: true,
+                    question_number: true,
+                    sub_part_label: true,
+                    question_type: true,
+                    prompt_text: true,
+                    image_url: true,
+                    audio_url: true,
+                    options: true,
+                    points: true,
+                    // correct_answer & explanation TUYỆT ĐỐI KHÔNG LẤY Ở ĐÂY
+                  },
+                },
               },
             },
+          },
+        },
+        sections: {
+          include: {
+            section: true,
           },
         },
         answers: true,
       },
     });
 
-    if (!attempt) {
-      throw AppError.notFound('Không tìm thấy bài làm cần chấm.');
+    if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+    if (attempt.user_id !== userId) throw AppError.forbidden('Bạn không có quyền truy cập bài thi này.');
+
+    // Map các câu trả lời học viên đã lưu
+    const savedAnswersMap = new Map<number, { user_answer: string | null; is_flagged: boolean }>();
+    for (const ans of attempt.answers) {
+      savedAnswersMap.set(ans.question_id, {
+        user_answer: ans.user_answer,
+        is_flagged: ans.is_flagged,
+      });
     }
 
-    const questionSectionMap = new Map<number, string>();
-    for (const sec of attempt.exam.sections) {
-      for (const q of sec.questions) {
-        questionSectionMap.set(q.id, sec.section_type);
+    // Map trạng thái từng section
+    const attemptSectionMap = new Map<number, typeof attempt.sections[0]>();
+    for (const as of attempt.sections) {
+      attemptSectionMap.set(as.section_id, as);
+    }
+
+    // Tìm section đang IN_PROGRESS
+    let activeSectionOrder = attempt.current_section_order;
+    let activeExamSection = attempt.exam.sections.find((s) => s.order_index === activeSectionOrder)
+      || attempt.exam.sections[0];
+    let activeAttemptSection = attemptSectionMap.get(activeExamSection.id);
+
+    // Tính thời gian chuẩn của section đang làm theo server_now (nguồn chân lý duy nhất)
+    const serverNow = new Date();
+    const serverNowMs = serverNow.getTime();
+    const sectionDurationSeconds = (activeExamSection.duration_minutes || 0) * 60;
+    let sectionRemainingSeconds = sectionDurationSeconds;
+    let sectionStartedAtIso: string | null = null;
+    let sectionExpiresAtIso: string | null = null;
+
+    if (activeAttemptSection?.started_at && activeAttemptSection.status === 'IN_PROGRESS') {
+      const startedMs = new Date(activeAttemptSection.started_at).getTime();
+      const expiresMs = startedMs + sectionDurationSeconds * 1000;
+      sectionStartedAtIso = new Date(startedMs).toISOString();
+      sectionExpiresAtIso = new Date(expiresMs).toISOString();
+      sectionRemainingSeconds = Math.max(0, Math.floor((expiresMs - serverNowMs) / 1000));
+
+      // Nếu hết giờ phần hiện tại -> Tự động nộp phần này và chuyển phần tiếp theo!
+      if (sectionRemainingSeconds <= 0 && attempt.status === 'IN_PROGRESS') {
+        const nextState = await this.submitSection(attempt.id, activeExamSection.id, userId);
+        if (nextState.isCompleted) {
+          return this.getAttemptResult(attempt.id, userId);
+        }
+        // Gọi lại để lấy trạng thái section mới
+        return this.getAttemptState(attempt.id, userId);
       }
     }
 
-    await prisma.$transaction(async (tx) => {
-      for (const g of grades || []) {
-        const qId = g.question_id !== undefined ? Number(g.question_id) : Number(g.questionId);
-        const score = g.earned_score !== undefined ? Number(g.earned_score) : Number(g.earnedScore ?? 0);
-        const feedback = g.teacher_feedback || g.teacherFeedback || null;
+    // Tính tổng thời gian còn lại của toàn bài thi:
+    // remaining_total_seconds = remaining_section_seconds + tổng thời gian các phần chưa mở (LOCKED / NOT_STARTED)
+    const unstartedSectionsSeconds = attempt.exam.sections.reduce((sum, sec) => {
+      const attSec = attemptSectionMap.get(sec.id);
+      const secStatus = attSec?.status || 'LOCKED';
+      if (secStatus === 'LOCKED' || secStatus === 'NOT_STARTED') {
+        return sum + (sec.duration_minutes || 0) * 60;
+      }
+      return sum;
+    }, 0);
+    const totalExamRemainingSeconds = sectionRemainingSeconds + unstartedSectionsSeconds;
 
-        if (!qId) continue;
+    // Xây dựng danh sách sections an toàn
+    const safeSections = attempt.exam.sections.map((sec) => {
+      const attSec = attemptSectionMap.get(sec.id);
+      const isCurrent = sec.id === activeExamSection.id && attSec?.status === 'IN_PROGRESS';
+      const questionCount = sec.questions.length;
+      const minQ = questionCount > 0 ? sec.questions[0].question_number : 1;
+      const maxQ = questionCount > 0 ? sec.questions[questionCount - 1].question_number : questionCount;
 
-        const existingAns = attempt.answers.find((a) => a.question_id === qId);
-        if (existingAns) {
-          await tx.examAttemptAnswer.update({
-            where: { id: existingAns.id },
+      let parsedAudioPlayCounts: Record<string, number> = {};
+      try {
+        parsedAudioPlayCounts = attSec?.audio_play_counts ? JSON.parse(attSec.audio_play_counts) : {};
+      } catch {
+        parsedAudioPlayCounts = {};
+      }
+
+      return {
+        id: sec.id,
+        section_type: sec.section_type,
+        sectionType: sec.section_type,
+        title: sec.title,
+        order_index: sec.order_index,
+        orderIndex: sec.order_index,
+        duration_minutes: sec.duration_minutes,
+        durationMinutes: sec.duration_minutes,
+        started_at: attSec?.started_at ? new Date(attSec.started_at).toISOString() : null,
+        expires_at: attSec?.started_at
+          ? new Date(
+              new Date(attSec.started_at).getTime() + (sec.duration_minutes || 0) * 60 * 1000
+            ).toISOString()
+          : null,
+        audio_url: isCurrent && sec.section_type === 'LISTENING' ? sec.audio_url : null, // Chỉ trả audio của phần Nghe đang làm
+        audioUrl: isCurrent && sec.section_type === 'LISTENING' ? sec.audio_url : null,
+        audio_play_counts: parsedAudioPlayCounts,
+        audioPlayCounts: parsedAudioPlayCounts,
+        status: attSec?.status || 'LOCKED',
+        question_count: questionCount,
+        questionsCount: questionCount,
+        question_range: `${minQ}–${maxQ}`,
+        questionRange: `${minQ}–${maxQ}`,
+        // BẢO MẬT: Chỉ trả câu hỏi nếu phần này đang IN_PROGRESS
+        questions: isCurrent
+          ? sec.questions.map((q) => {
+              const saved = savedAnswersMap.get(q.id);
+              let parsedOptions = null;
+              try {
+                parsedOptions = q.options ? JSON.parse(q.options) : null;
+              } catch {
+                parsedOptions = null;
+              }
+
+              return {
+                id: q.id,
+                section_id: q.section_id,
+                sectionId: q.section_id,
+                question_number: q.question_number,
+                questionNumber: q.question_number,
+                sub_part_label: q.sub_part_label,
+                subPartLabel: q.sub_part_label,
+                question_type: q.question_type,
+                questionType: q.question_type,
+                prompt_text: q.prompt_text,
+                promptText: q.prompt_text,
+                image_url: q.image_url,
+                imageUrl: q.image_url,
+                audio_url: sec.section_type === 'LISTENING' ? q.audio_url : null,
+                audioUrl: sec.section_type === 'LISTENING' ? q.audio_url : null,
+                options: parsedOptions,
+                points: q.points,
+                user_answer: saved?.user_answer ?? null,
+                userAnswer: saved?.user_answer ?? null,
+                is_flagged: saved?.is_flagged ?? false,
+                isFlagged: saved?.is_flagged ?? false,
+              };
+            })
+          : [],
+      };
+    });
+
+    const totalQuestions = attempt.exam.sections.reduce((acc, s) => acc + s.questions.length, 0);
+
+    let activeAudioPlayCounts: Record<string, number> = {};
+    try {
+      activeAudioPlayCounts = activeAttemptSection?.audio_play_counts ? JSON.parse(activeAttemptSection.audio_play_counts) : {};
+    } catch {
+      activeAudioPlayCounts = {};
+    }
+
+    return {
+      attemptId: attempt.id,
+      examId: attempt.exam.id,
+      examCode: attempt.exam.code,
+      examTitle: attempt.exam.title,
+      hskLevel: attempt.exam.hsk_level,
+      passScore: attempt.exam.pass_score,
+      status: attempt.status,
+      currentSectionOrder: activeSectionOrder,
+      currentSectionId: activeExamSection.id,
+      currentSectionTitle: activeExamSection.title,
+      currentSectionType: activeExamSection.section_type,
+      currentSectionAudioUrl: activeExamSection.section_type === 'LISTENING' ? activeExamSection.audio_url : null,
+      currentSectionAudioPlayCounts: activeAudioPlayCounts,
+      server_now: serverNow.toISOString(),
+      serverNow: serverNow.toISOString(),
+      remaining_section_seconds: sectionRemainingSeconds,
+      remaining_total_seconds: totalExamRemainingSeconds,
+      currentSectionRemainingSeconds: sectionRemainingSeconds,
+      totalExamRemainingSeconds: totalExamRemainingSeconds,
+      activeSectionDurationMinutes: activeExamSection.duration_minutes,
+      activeSectionStartedAt: sectionStartedAtIso,
+      activeSectionExpiresAt: sectionExpiresAtIso,
+      totalQuestions,
+      answeredCount: attempt.answers.filter((a) => a.user_answer !== null && a.user_answer !== '').length,
+      sections: safeSections,
+    };
+  }
+
+  /**
+   * Lưu nháp câu trả lời hoặc cắm cờ câu hỏi
+   */
+  async saveAnswer(attemptId: number, userId: number, data: SaveAnswerDto) {
+    const attempt = await prisma.examAttempt.findUnique({
+      where: { id: attemptId },
+      include: {
+        sections: {
+          include: { section: true },
+        },
+      },
+    });
+
+    if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+    if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền thao tác.');
+    if (attempt.status !== 'IN_PROGRESS') throw AppError.badRequest('Bài thi đã kết thúc.');
+
+    // Tìm câu hỏi để kiểm tra xem câu hỏi có thuộc phần đang IN_PROGRESS hay không
+    const question = await prisma.examQuestion.findUnique({
+      where: { id: data.question_id },
+      include: { section: true },
+    });
+
+    if (!question) throw AppError.notFound('Không tìm thấy câu hỏi này.');
+
+    const attemptSec = attempt.sections.find((s) => s.section_id === question.section_id);
+    if (!attemptSec || attemptSec.status !== 'IN_PROGRESS') {
+      throw AppError.forbidden('Phần thi này chưa được mở hoặc đã nộp (đã khóa vĩnh viễn).');
+    }
+
+    // Kiểm tra thời gian phần thi (cho phép 15s trễ mạng)
+    const durationSec = (attemptSec.section.duration_minutes || 15) * 60;
+    if (attemptSec.started_at) {
+      const elapsed = (Date.now() - new Date(attemptSec.started_at).getTime()) / 1000;
+      if (elapsed > durationSec + 15) {
+        throw AppError.forbidden('Thời gian làm bài của phần thi này đã kết thúc.');
+      }
+    }
+
+    // Lưu đáp án an toàn
+    const answer = await prisma.examAttemptAnswer.upsert({
+      where: {
+        attempt_id_question_id: {
+          attempt_id: attemptId,
+          question_id: data.question_id,
+        },
+      },
+      create: {
+        attempt_id: attemptId,
+        question_id: data.question_id,
+        user_answer: data.user_answer !== undefined ? data.user_answer : null,
+        is_flagged: data.is_flagged ?? false,
+      },
+      update: {
+        ...(data.user_answer !== undefined ? { user_answer: data.user_answer } : {}),
+        ...(data.is_flagged !== undefined ? { is_flagged: data.is_flagged } : {}),
+      },
+    });
+
+    return {
+      success: true,
+      questionId: answer.question_id,
+      userAnswer: answer.user_answer,
+      isFlagged: answer.is_flagged,
+    };
+  }
+
+  /**
+   * Ghi nhận 1 lượt nghe audio (tối đa 2 lượt)
+   * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play
+   */
+  async recordAudioPlay(attemptId: number, sectionId: number, userId: number, target: string) {
+    if (!target || typeof target !== 'string' || !target.trim()) {
+      throw AppError.badRequest('Vui lòng chỉ định đối tượng audio cần nghe (target).');
+    }
+    const cleanTarget = target.trim();
+
+    const attempt = await prisma.examAttempt.findUnique({
+      where: { id: attemptId },
+      include: {
+        sections: true,
+      },
+    });
+
+    if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+    if (attempt.user_id !== userId) throw AppError.forbidden('Bạn không có quyền truy cập lượt thi này.');
+    if (attempt.status !== 'IN_PROGRESS') throw AppError.forbidden('Bài thi đã kết thúc.');
+
+    const attemptSec = attempt.sections.find((s) => s.section_id === sectionId);
+    if (!attemptSec) throw AppError.notFound('Không tìm thấy phần thi này trong lượt làm bài.');
+
+    if (attemptSec.status !== 'IN_PROGRESS') {
+      throw AppError.forbidden(
+        attemptSec.status === 'SUBMITTED'
+          ? 'Phần thi này đã nộp và bị khóa vĩnh viễn, không thể phát lại âm thanh.'
+          : 'Phần thi này chưa được mở khóa.'
+      );
+    }
+
+    let playCounts: Record<string, number> = {};
+    try {
+      playCounts = attemptSec.audio_play_counts ? JSON.parse(attemptSec.audio_play_counts) : {};
+    } catch {
+      playCounts = {};
+    }
+
+    const currentCount = playCounts[cleanTarget] || 0;
+    if (currentCount >= 2) {
+      throw AppError.forbidden('Bạn đã sử dụng hết 2/2 lượt nghe cho đoạn âm thanh này.');
+    }
+
+    const newCount = currentCount + 1;
+    playCounts[cleanTarget] = newCount;
+
+    await prisma.examAttemptSection.update({
+      where: { id: attemptSec.id },
+      data: {
+        audio_play_counts: JSON.stringify(playCounts),
+      },
+    });
+
+    return {
+      target: cleanTarget,
+      playCount: newCount,
+      maxPlays: 2,
+      remainingPlays: Math.max(0, 2 - newCount),
+      audioPlayCounts: playCounts,
+    };
+  }
+
+  /**
+   * Nộp 1 phần thi (chấm điểm phần đó, khóa phần vĩnh viễn, mở khóa phần tiếp theo)
+   */
+  async submitSection(attemptId: number, sectionId: number, userId: number, payloadAnswers?: SaveAnswerDto[]) {
+    const attempt = await prisma.examAttempt.findUnique({
+      where: { id: attemptId },
+      include: {
+        exam: {
+          include: {
+            sections: {
+              orderBy: { order_index: 'asc' },
+              include: { questions: true },
+            },
+          },
+        },
+        sections: true,
+        answers: true,
+      },
+    });
+
+    if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+    if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền nộp bài.');
+    if (attempt.status !== 'IN_PROGRESS') throw AppError.badRequest('Bài thi đã hoàn thành trước đó.');
+
+    const attemptSec = attempt.sections.find((s) => s.section_id === sectionId);
+    if (!attemptSec) throw AppError.notFound('Không tìm thấy phần thi này trong lượt làm bài.');
+
+    if (attemptSec.status === 'SUBMITTED') {
+      throw AppError.badRequest('Phần thi này đã nộp trước đó và đã bị khóa vĩnh viễn.');
+    }
+    if (attemptSec.status === 'LOCKED') {
+      throw AppError.forbidden('Phần thi này chưa được mở khóa.');
+    }
+
+    const currentExamSec = attempt.exam.sections.find((s) => s.id === sectionId);
+    if (!currentExamSec) throw AppError.notFound('Phần thi không hợp lệ.');
+
+    return await prisma.$transaction(async (tx) => {
+      // 1. Lưu các đáp án gửi kèm nếu có
+      if (Array.isArray(payloadAnswers)) {
+        for (const ans of payloadAnswers) {
+          if (ans.question_id) {
+            await tx.examAttemptAnswer.upsert({
+              where: {
+                attempt_id_question_id: {
+                  attempt_id: attemptId,
+                  question_id: ans.question_id,
+                },
+              },
+              create: {
+                attempt_id: attemptId,
+                question_id: ans.question_id,
+                user_answer: ans.user_answer ?? null,
+                is_flagged: ans.is_flagged ?? false,
+              },
+              update: {
+                ...(ans.user_answer !== undefined ? { user_answer: ans.user_answer } : {}),
+                ...(ans.is_flagged !== undefined ? { is_flagged: ans.is_flagged } : {}),
+              },
+            });
+          }
+        }
+      }
+
+      // 2. Chấm điểm các câu hỏi trong phần này
+      const allAnswers = await tx.examAttemptAnswer.findMany({
+        where: { attempt_id: attemptId },
+      });
+      const ansMap = new Map<number, string | null>();
+      for (const a of allAnswers) {
+        ansMap.set(a.question_id, a.user_answer);
+      }
+
+      let sectionScore = 0;
+      for (const q of currentExamSec.questions) {
+        const userAns = ansMap.get(q.id);
+        const correct = isAnswerCorrect(userAns, q.correct_answer, q.question_type);
+        const earned = correct ? q.points : 0;
+        sectionScore += earned;
+
+        await tx.examAttemptAnswer.upsert({
+          where: {
+            attempt_id_question_id: {
+              attempt_id: attemptId,
+              question_id: q.id,
+            },
+          },
+          create: {
+            attempt_id: attemptId,
+            question_id: q.id,
+            user_answer: userAns ?? null,
+            is_correct: correct,
+            earned_points: earned,
+          },
+          update: {
+            is_correct: correct,
+            earned_points: earned,
+          },
+        });
+      }
+
+      // 3. Khóa vĩnh viễn phần hiện tại
+      await tx.examAttemptSection.update({
+        where: { id: attemptSec.id },
+        data: {
+          status: 'SUBMITTED',
+          submitted_at: new Date(),
+          score: sectionScore,
+        },
+      });
+
+      // 4. Tìm phần tiếp theo theo order_index
+      const nextSection = attempt.exam.sections.find((s) => s.order_index === currentExamSec.order_index + 1);
+
+      if (nextSection) {
+        const nextStartedAt = new Date();
+        // Mở khóa phần tiếp theo
+        const nextAttemptSec = attempt.sections.find((s) => s.section_id === nextSection.id);
+        if (nextAttemptSec) {
+          await tx.examAttemptSection.update({
+            where: { id: nextAttemptSec.id },
             data: {
-              earned_score: score,
-              is_correct: score > 0,
-              ...(feedback ? { teacher_feedback: feedback } : {}),
+              status: 'IN_PROGRESS',
+              started_at: nextStartedAt,
             },
           });
         }
-      }
 
-      const updatedAnswers = await tx.examAttemptAnswer.findMany({
-        where: { attempt_id: attemptId },
-      });
-
-      let listeningScore = 0;
-      let readingScore = 0;
-      let writingScore = 0;
-      let totalScore = 0;
-      let correctCount = 0;
-      let wrongCount = 0;
-
-      for (const ans of updatedAnswers) {
-        const sType = questionSectionMap.get(ans.question_id);
-        const s = ans.earned_score || 0;
-        if (sType === 'LISTENING') listeningScore += s;
-        else if (sType === 'READING') readingScore += s;
-        else if (sType === 'WRITING') writingScore += s;
-
-        totalScore += s;
-        if (ans.is_correct) correctCount++;
-        else wrongCount++;
-      }
-
-      const isPassed = totalScore >= attempt.exam.pass_score;
-
-      await tx.examAttempt.update({
-        where: { id: attemptId },
-        data: {
-          listening_score: Math.round(listeningScore * 10) / 10,
-          reading_score: Math.round(readingScore * 10) / 10,
-          writing_score: Math.round(writingScore * 10) / 10,
-          total_score: Math.round(totalScore * 10) / 10,
-          correct_count: correctCount,
-          wrong_count: wrongCount,
-          is_passed: isPassed,
-        },
-      });
-    });
-
-    return this.getAttemptDetails(attemptId, attempt.user_id, true);
-  }
-
-  /**
-   * Lấy đề thi cho học viên làm bài (GET /api/exams/:examId/take)
-   * Tuyệt đối ẩn answer_pdf_url, correct_answer và sample_answer
-   */
-  async getExamForTaking(examId: number, userId?: number) {
-    const exam = await prisma.mockExam.findUnique({
-      where: { id: examId },
-      include: {
-        sections: {
-          orderBy: { order_index: 'asc' },
-          include: {
-            questions: {
-              orderBy: { question_number: 'asc' },
-            },
+        await tx.examAttempt.update({
+          where: { id: attemptId },
+          data: {
+            current_section_order: nextSection.order_index,
           },
-        },
-      },
-    });
+        });
 
-    if (!exam) {
-      throw AppError.notFound('Không tìm thấy đề thi.');
-    }
-
-    if (exam.status !== 'PUBLISHED') {
-      throw AppError.forbidden('Đề thi này chưa được công khai.');
-    }
-
-    const sanitizedSections = exam.sections.map((section) => ({
-      id: section.id,
-      section_type: section.section_type,
-      title: section.title,
-      instructions: section.instructions,
-      audio_url: section.audio_url,
-      questions: section.questions.map((q) => {
-        let parsedOptions: any = q.options;
-        if (typeof q.options === 'string') {
-          try {
-            parsedOptions = JSON.parse(q.options);
-          } catch {
-            parsedOptions = q.options;
-          }
-        }
+        const nextRemainingSectionSeconds = (nextSection.duration_minutes || 0) * 60;
+        const unstartedAfterNextSeconds = attempt.exam.sections
+          .filter((s) => s.order_index > nextSection.order_index)
+          .reduce((sum, s) => sum + (s.duration_minutes || 0) * 60, 0);
+        const nextRemainingTotalSeconds = nextRemainingSectionSeconds + unstartedAfterNextSeconds;
 
         return {
-          id: q.id,
-          section_id: q.section_id,
-          question_number: q.question_number,
-          question_type: q.question_type,
-          prompt_text: q.prompt_text,
-          options: parsedOptions,
-          points: q.points,
-          order_index: q.order_index,
+          isCompleted: false,
+          submittedSectionId: sectionId,
+          submittedSectionTitle: currentExamSec.title,
+          submittedSectionScore: sectionScore,
+          nextSectionOrder: nextSection.order_index,
+          nextSectionTitle: nextSection.title,
+          server_now: nextStartedAt.toISOString(),
+          remaining_section_seconds: nextRemainingSectionSeconds,
+          remaining_total_seconds: nextRemainingTotalSeconds,
         };
-      }),
-    }));
+      } else {
+        // Đây là phần cuối cùng -> Kết thúc bài thi
+        const allAttemptSecs = await tx.examAttemptSection.findMany({
+          where: { attempt_id: attemptId },
+        });
+        const totalExamScore = allAttemptSecs.reduce((acc, s) => acc + (s.score || 0), 0);
+        const completedAt = new Date();
 
-    return {
-      id: exam.id,
-      code: exam.code,
-      title: exam.title,
-      description: exam.description,
-      hsk_level: exam.hsk_level,
-      exam_pdf_url: exam.exam_pdf_url,
-      audio_url: exam.audio_url,
-      answer_pdf_url: null, // Bảo mật chống lộ file đáp án
-      duration_minutes: exam.duration_minutes,
-      total_score: exam.total_score,
-      pass_score: exam.pass_score,
-      sections: sanitizedSections,
-    };
-  }
-
-  /**
-   * Xóa đề thi (Giáo viên / Admin)
-   */
-  async deleteExam(id: number) {
-    const existing = await prisma.mockExam.findUnique({ where: { id } });
-    if (!existing) {
-      throw AppError.notFound('Không tìm thấy đề thi để xóa.');
-    }
-
-    await prisma.mockExam.delete({ where: { id } });
-    return { success: true, message: `Đã xóa thành công đề thi ${existing.code}` };
-  }
-
-  /**
-   * Nộp bài thi thử & Hệ thống tự động chấm điểm chi tiết từng câu
-   */
-  async submitExam(examId: number, userId: number, dto: SubmitExamDto) {
-    const exam = await prisma.mockExam.findUnique({
-      where: { id: examId },
-      include: {
-        sections: {
-          orderBy: { order_index: 'asc' },
-          include: {
-            questions: {
-              orderBy: { question_number: 'asc' },
-            },
+        await tx.examAttempt.update({
+          where: { id: attemptId },
+          data: {
+            status: 'COMPLETED',
+            completed_at: completedAt,
+            total_score: totalExamScore,
           },
-        },
-      },
+        });
+
+        return {
+          isCompleted: true,
+          submittedSectionId: sectionId,
+          submittedSectionTitle: currentExamSec.title,
+          submittedSectionScore: sectionScore,
+          totalScore: totalExamScore,
+          isPassed: totalExamScore >= attempt.exam.pass_score,
+          server_now: completedAt.toISOString(),
+          remaining_section_seconds: 0,
+          remaining_total_seconds: 0,
+        };
+      }
     });
-
-    if (!exam) {
-      throw AppError.notFound('Không tìm thấy đề thi.');
-    }
-
-    // Bản đồ câu trả lời của thí sinh theo question_id (hỗ trợ cả questionId / question_id, answer / user_answer)
-    const userAnswersMap = new Map<number, string>();
-    for (const item of dto.answers || []) {
-      const qId = item.questionId !== undefined ? Number(item.questionId) : Number(item.question_id);
-      const ans = item.answer !== undefined ? String(item.answer) : String(item.user_answer ?? '');
-      if (qId) {
-        userAnswersMap.set(qId, ans.trim());
-      }
-    }
-
-    let listeningScore = 0;
-    let readingScore = 0;
-    let writingScore = 0;
-    let totalScore = 0;
-    let correctCount = 0;
-    let wrongCount = 0;
-
-    const answerRecordsToCreate: Array<{
-      question_id: number;
-      user_answer: string | null;
-      is_correct: boolean;
-      earned_score: number;
-      teacher_feedback: string | null;
-    }> = [];
-
-    const detailedFeedbackList: any[] = [];
-
-    // Chấm từng câu hỏi
-    for (const sec of exam.sections) {
-      for (const q of sec.questions) {
-        const uAns = userAnswersMap.get(q.id) || '';
-        let isCorrect = false;
-        let earnedScore = 0;
-        let teacherFeedback: string | null = null;
-
-        const maxPoints = Number(q.points) || 2.5;
-        const cAns = q.correct_answer ? q.correct_answer.trim() : '';
-
-        if (q.question_type === 'TRUE_FALSE') {
-          const normUser = normalizeTrueFalse(uAns);
-          const normCorrect = normalizeTrueFalse(cAns);
-          if (normUser !== null && normCorrect !== null && normUser === normCorrect) {
-            isCorrect = true;
-          }
-        } else if (q.question_type === 'MCQ_ABCD' || q.question_type === 'MCQ_ABCDEF') {
-          if (uAns && cAns && uAns.toUpperCase() === cAns.toUpperCase()) {
-            isCorrect = true;
-          }
-        } else if (q.question_type === 'WRITING_FILL') {
-          // Chuẩn hóa chuỗi (bỏ khoảng trắng thừa, chuẩn hóa dấu câu cuối) và so khớp với danh sách đáp án trong correct_answer (phân cách bởi |)
-          if (uAns && cAns) {
-            const acceptedVariants = cAns.split('|').map((v) => normalizeWritingText(v));
-            const userNormalized = normalizeWritingText(uAns);
-            if (acceptedVariants.includes(userNormalized)) {
-              isCorrect = true;
-            }
-          }
-        } else if (q.question_type === 'WRITING_ESSAY') {
-          // WRITING_ESSAY: Kiểm tra không bỏ trống và đối chiếu từ khóa bắt buộc (nếu giáo viên cấu hình trong correct_answer) để tính điểm sơ bộ; nếu bỏ trống/không đạt -> is_correct = false, earned_score = 0 và đính kèm sample_answer để đối chiếu.
-          if (!uAns || uAns.trim().length === 0) {
-            isCorrect = false;
-            earnedScore = 0;
-            teacherFeedback = 'Chưa làm bài viết. Vui lòng đối chiếu với đáp án mẫu.';
-          } else if (cAns) {
-            const requiredKeywords = cAns
-              .split(/[|,]/)
-              .map((k) => k.trim().toLowerCase())
-              .filter(Boolean);
-            const userNormalized = uAns.toLowerCase();
-            const matchedKeywords = requiredKeywords.filter((kw) => userNormalized.includes(kw));
-
-            if (requiredKeywords.length > 0) {
-              const matchRatio = matchedKeywords.length / requiredKeywords.length;
-              if (matchRatio >= 0.5) {
-                isCorrect = true;
-                earnedScore = Math.round(maxPoints * matchRatio * 10) / 10;
-                teacherFeedback = `Đạt sơ bộ (${matchedKeywords.length}/${requiredKeywords.length} từ khóa bắt buộc). Giáo viên có thể chấm thẩm định thêm.`;
-              } else {
-                isCorrect = false;
-                earnedScore = 0;
-                teacherFeedback = `Chưa đủ từ khóa bắt buộc (${matchedKeywords.length}/${requiredKeywords.length} từ khóa). Vui lòng xem đáp án mẫu.`;
-              }
-            } else {
-              if (uAns.trim().length >= 10) {
-                isCorrect = true;
-                earnedScore = maxPoints;
-                teacherFeedback = 'Đã ghi nhận bài viết đầy đủ. Chờ giáo viên chấm thẩm định nếu cần.';
-              } else {
-                isCorrect = false;
-                earnedScore = 0;
-                teacherFeedback = 'Bài viết quá ngắn. Vui lòng xem câu văn mẫu.';
-              }
-            }
-          } else {
-            if (uAns.trim().length >= 10) {
-              isCorrect = true;
-              earnedScore = maxPoints;
-              teacherFeedback = 'Đã ghi nhận bài viết.';
-            } else {
-              isCorrect = false;
-              earnedScore = 0;
-              teacherFeedback = 'Bài viết quá ngắn.';
-            }
-          }
-        }
-
-        if (isCorrect) {
-          earnedScore = maxPoints;
-          correctCount++;
-        } else {
-          earnedScore = 0;
-          wrongCount++;
-        }
-
-        if (sec.section_type === 'LISTENING') {
-          listeningScore += earnedScore;
-        } else if (sec.section_type === 'READING') {
-          readingScore += earnedScore;
-        } else if (sec.section_type === 'WRITING') {
-          writingScore += earnedScore;
-        }
-
-        totalScore += earnedScore;
-
-        answerRecordsToCreate.push({
-          question_id: q.id,
-          user_answer: uAns || null,
-          is_correct: isCorrect,
-          earned_score: earnedScore,
-          teacher_feedback: teacherFeedback,
-        });
-
-        detailedFeedbackList.push({
-          question_id: q.id,
-          question_number: q.question_number,
-          section_id: sec.id,
-          section_type: sec.section_type,
-          question_type: q.question_type,
-          prompt_text: q.prompt_text,
-          user_answer: uAns || null,
-          correct_answer: q.correct_answer,
-          sample_answer: q.sample_answer,
-          explanation: q.explanation,
-          is_correct: isCorrect,
-          earned_score: earnedScore,
-          max_points: maxPoints,
-          teacher_feedback: teacherFeedback,
-        });
-      }
-    }
-
-    const isPassed = totalScore >= exam.pass_score;
-
-    // Lưu kết quả vào DB
-    const attempt = await prisma.$transaction(async (tx) => {
-      const createdAttempt = await tx.examAttempt.create({
-        data: {
-          user_id: userId,
-          exam_id: exam.id,
-          listening_score: Math.round(listeningScore * 10) / 10,
-          reading_score: Math.round(readingScore * 10) / 10,
-          writing_score: Math.round(writingScore * 10) / 10,
-          total_score: Math.round(totalScore * 10) / 10,
-          correct_count: correctCount,
-          wrong_count: wrongCount,
-          is_passed: isPassed,
-          submitted_at: new Date(),
-        },
-      });
-
-      if (answerRecordsToCreate.length > 0) {
-        await tx.examAttemptAnswer.createMany({
-          data: answerRecordsToCreate.map((ans) => ({
-            ...ans,
-            attempt_id: createdAttempt.id,
-          })),
-        });
-      }
-
-      return createdAttempt;
-    });
-
-    return {
-      attempt_id: attempt.id,
-      exam_id: exam.id,
-      exam_code: exam.code,
-      exam_title: exam.title,
-      hsk_level: exam.hsk_level,
-      // Mở khóa file đáp án PDF gốc sau khi nộp bài
-      answer_pdf_url: exam.answer_pdf_url,
-      exam_pdf_url: exam.exam_pdf_url,
-      audio_url: exam.audio_url,
-      listening_score: attempt.listening_score,
-      reading_score: attempt.reading_score,
-      writing_score: attempt.writing_score,
-      total_score: attempt.total_score,
-      max_score: exam.total_score,
-      pass_score: exam.pass_score,
-      is_passed: attempt.is_passed,
-      correct_count: attempt.correct_count,
-      wrong_count: attempt.wrong_count,
-      submitted_at: attempt.submitted_at,
-      answers: detailedFeedbackList,
-    };
   }
 
   /**
-   * Lấy chi tiết kết quả bài làm của một lượt thi
+   * Xem kết quả bài thi sau khi nộp toàn bài
    */
-  async getAttemptDetails(attemptId: number, userId: number, isAdmin?: boolean) {
+  async getAttemptResult(attemptId: number, userId: number) {
     const attempt = await prisma.examAttempt.findUnique({
       where: { id: attemptId },
       include: {
@@ -893,253 +1050,480 @@ export class ExamService {
             },
           },
         },
+        sections: {
+          include: { section: true },
+          orderBy: { section: { order_index: 'asc' } },
+        },
         answers: true,
       },
     });
 
-    if (!attempt) {
-      throw AppError.notFound('Không tìm thấy kết quả bài thi này.');
-    }
+    if (!attempt) throw AppError.notFound('Không tìm thấy kết quả lượt thi.');
+    if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền xem kết quả.');
 
-    if (!isAdmin && attempt.user_id !== userId) {
-      throw AppError.forbidden('Bạn không có quyền xem kết quả của học viên khác.');
-    }
-
-    const answersMap = new Map<number, any>();
+    const answersMap = new Map<number, typeof attempt.answers[0]>();
     for (const a of attempt.answers) {
       answersMap.set(a.question_id, a);
     }
 
-    const detailedQuestions: any[] = [];
-    for (const sec of attempt.exam.sections) {
-      for (const q of sec.questions) {
-        const ans = answersMap.get(q.id);
-        detailedQuestions.push({
-          question_id: q.id,
+    const durationSeconds = attempt.completed_at && attempt.started_at
+      ? Math.floor((new Date(attempt.completed_at).getTime() - new Date(attempt.started_at).getTime()) / 1000)
+      : 0;
+
+    let totalPossibleScore = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+
+    const sectionsResult = attempt.exam.sections.map((sec) => {
+      const attSec = attempt.sections.find((s) => s.section_id === sec.id);
+      const secPossiblePoints = sec.questions.reduce((sum, q) => sum + q.points, 0);
+      totalPossibleScore += secPossiblePoints;
+
+      const questionsResult = sec.questions.map((q) => {
+        const userAns = answersMap.get(q.id);
+        const isCorrect = userAns?.is_correct ?? false;
+        if (isCorrect) totalCorrect++;
+        else totalWrong++;
+
+        let parsedOptions = null;
+        try {
+          parsedOptions = q.options ? JSON.parse(q.options) : null;
+        } catch {
+          parsedOptions = null;
+        }
+
+        return {
+          id: q.id,
           question_number: q.question_number,
-          section_id: sec.id,
-          section_type: sec.section_type,
+          questionNumber: q.question_number,
+          sub_part_label: q.sub_part_label,
+          subPartLabel: q.sub_part_label,
           question_type: q.question_type,
+          questionType: q.question_type,
           prompt_text: q.prompt_text,
-          user_answer: ans ? ans.user_answer : null,
+          promptText: q.prompt_text,
+          image_url: q.image_url,
+          imageUrl: q.image_url,
+          audio_url: q.audio_url,
+          audioUrl: q.audio_url,
+          options: parsedOptions,
+          user_answer: userAns?.user_answer ?? null,
+          userAnswer: userAns?.user_answer ?? null,
           correct_answer: q.correct_answer,
-          sample_answer: q.sample_answer,
+          correctAnswer: q.correct_answer,
+          is_correct: isCorrect,
+          isCorrect: isCorrect,
+          earned_points: userAns?.earned_points ?? 0,
+          earnedPoints: userAns?.earned_points ?? 0,
+          points: q.points,
           explanation: q.explanation,
-          is_correct: ans ? ans.is_correct : false,
-          earned_score: ans ? ans.earned_score : 0,
-          max_points: q.points,
-          teacher_feedback: ans ? ans.teacher_feedback : null,
-        });
-      }
-    }
+        };
+      });
+
+      return {
+        id: sec.id,
+        section_type: sec.section_type,
+        sectionType: sec.section_type,
+        title: sec.title,
+        order_index: sec.order_index,
+        orderIndex: sec.order_index,
+        duration_minutes: sec.duration_minutes,
+        durationMinutes: sec.duration_minutes,
+        score: attSec?.score || 0,
+        possible_points: secPossiblePoints,
+        possiblePoints: secPossiblePoints,
+        questions: questionsResult,
+      };
+    });
 
     return {
-      attempt_id: attempt.id,
-      exam_id: attempt.exam.id,
-      exam_code: attempt.exam.code,
-      exam_title: attempt.exam.title,
-      hsk_level: attempt.exam.hsk_level,
-      exam_pdf_url: attempt.exam.exam_pdf_url,
-      audio_url: attempt.exam.audio_url,
-      // Mở khóa file đáp án PDF gốc
-      answer_pdf_url: attempt.exam.answer_pdf_url,
-      listening_score: attempt.listening_score,
-      reading_score: attempt.reading_score,
-      writing_score: attempt.writing_score,
-      total_score: attempt.total_score,
-      max_score: attempt.exam.total_score,
-      pass_score: attempt.exam.pass_score,
-      is_passed: attempt.is_passed,
-      correct_count: attempt.correct_count,
-      wrong_count: attempt.wrong_count,
-      started_at: attempt.started_at,
-      submitted_at: attempt.submitted_at,
-      answers: detailedQuestions,
+      attemptId: attempt.id,
+      examId: attempt.exam.id,
+      examCode: attempt.exam.code,
+      examTitle: attempt.exam.title,
+      hskLevel: attempt.exam.hsk_level,
+      passScore: attempt.exam.pass_score,
+      totalScore: attempt.total_score,
+      totalPossibleScore,
+      isPassed: attempt.total_score >= attempt.exam.pass_score,
+      durationSeconds,
+      startedAt: attempt.started_at,
+      completedAt: attempt.completed_at,
+      totalCorrect,
+      totalWrong,
+      sections: sectionsResult,
     };
   }
 
   /**
-   * Lấy lịch sử các lần thi của học viên cho 1 đề
+   * Lịch sử các lần thi của học viên cho 1 đề
    */
   async getUserAttempts(examId: number, userId: number) {
     const attempts = await prisma.examAttempt.findMany({
-      where: { exam_id: examId, user_id: userId },
-      orderBy: { submitted_at: 'desc' },
-      select: {
-        id: true,
-        listening_score: true,
-        reading_score: true,
-        writing_score: true,
-        total_score: true,
-        correct_count: true,
-        wrong_count: true,
-        is_passed: true,
-        started_at: true,
-        submitted_at: true,
+      where: {
+        exam_id: examId,
+        user_id: userId,
+      },
+      orderBy: { started_at: 'desc' },
+      include: {
+        sections: {
+          include: { section: true },
+        },
       },
     });
 
-    return attempts;
+    return attempts.map((a) => ({
+      id: a.id,
+      exam_id: a.exam_id,
+      status: a.status,
+      total_score: a.total_score,
+      started_at: a.started_at,
+      completed_at: a.completed_at,
+      sections: a.sections.map((s) => ({
+        section_id: s.section_id,
+        title: s.section.title,
+        section_type: s.section.section_type,
+        status: s.status,
+        score: s.score,
+      })),
+    }));
   }
 
   /**
-   * Tự động khởi tạo đề mẫu HSK 1 (H11332) nếu database chưa có đề nào
+   * Khởi tạo đề thi Test Demo chuẩn (HSK1-DEMO) tự động nếu hệ thống chưa có đề thi nào
    */
   async ensureSeedExam() {
-    const count = await prisma.mockExam.count();
-    if (count > 0) return;
-
-    console.log('🌱 Seeding initial HSK 1 Mock Exam (H11332)...');
-
-    // Mẫu 40 câu hỏi chuẩn cấu trúc đề thi HSK 1
-    const listeningQuestions: any[] = [];
-    // Phần 1 Nghe: Câu 1 - 5 (Đúng/Sai)
-    for (let i = 1; i <= 5; i++) {
-      listeningQuestions.push({
-        question_number: i,
-        question_type: 'TRUE_FALSE',
-        prompt_text: `Câu ${i}`,
-        options: ['✓', '✗'],
-        correct_answer: i % 2 === 1 ? 'TRUE' : 'FALSE',
-        points: 2.5,
-        explanation: `Đáp án nghe câu ${i}`,
-        order_index: i - 1,
-      });
-    }
-    // Phần 2 Nghe: Câu 6 - 10 (Ghép tranh A - F)
-    for (let i = 6; i <= 10; i++) {
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-      listeningQuestions.push({
-        question_number: i,
-        question_type: 'MCQ_ABCDEF',
-        prompt_text: `Câu ${i}`,
-        options: letters,
-        correct_answer: letters[(i - 6) % letters.length],
-        points: 2.5,
-        explanation: `Tranh nối cho câu ${i}`,
-        order_index: i - 1,
-      });
-    }
-    // Phần 3 Nghe: Câu 11 - 15 (Ghép tranh A - F)
-    for (let i = 11; i <= 15; i++) {
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-      listeningQuestions.push({
-        question_number: i,
-        question_type: 'MCQ_ABCDEF',
-        prompt_text: `Câu ${i}`,
-        options: letters,
-        correct_answer: letters[(i - 11) % letters.length],
-        points: 2.5,
-        explanation: `Đối thoại câu ${i}`,
-        order_index: i - 1,
-      });
-    }
-    // Phần 4 Nghe: Câu 16 - 20 (Chọn A / B / C)
-    for (let i = 16; i <= 20; i++) {
-      const choices = ['A', 'B', 'C'];
-      listeningQuestions.push({
-        question_number: i,
-        question_type: 'MCQ_ABCD',
-        prompt_text: `Câu ${i}`,
-        options: choices,
-        correct_answer: choices[(i - 16) % choices.length],
-        points: 2.5,
-        explanation: `Đáp án câu hỏi đối thoại ${i}`,
-        order_index: i - 1,
+    const existingCount = await prisma.exam.count();
+    if (existingCount > 0) {
+      return prisma.exam.findFirst({
+        orderBy: { id: 'asc' },
+        include: { sections: { include: { questions: true } } },
       });
     }
 
-    const readingQuestions: any[] = [];
-    // Phần 1 Đọc: Câu 21 - 25 (Đúng/Sai)
-    for (let i = 21; i <= 25; i++) {
-      readingQuestions.push({
-        question_number: i,
-        question_type: 'TRUE_FALSE',
-        prompt_text: `Câu ${i}`,
-        options: ['✓', '✗'],
-        correct_answer: i % 2 === 0 ? 'TRUE' : 'FALSE',
-        points: 2.5,
-        explanation: `Đọc hiểu câu ${i}`,
-        order_index: i - 21,
-      });
-    }
-    // Phần 2 Đọc: Câu 26 - 30 (Ghép tranh A - F)
-    for (let i = 26; i <= 30; i++) {
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-      readingQuestions.push({
-        question_number: i,
-        question_type: 'MCQ_ABCDEF',
-        prompt_text: `Câu ${i}`,
-        options: letters,
-        correct_answer: letters[(i - 26) % letters.length],
-        points: 2.5,
-        explanation: `Đọc hiểu câu ${i}`,
-        order_index: i - 21,
-      });
-    }
-    // Phần 3 Đọc: Câu 31 - 35 (Nối câu hỏi - câu trả lời A - F)
-    for (let i = 31; i <= 35; i++) {
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-      readingQuestions.push({
-        question_number: i,
-        question_type: 'MCQ_ABCDEF',
-        prompt_text: `Câu ${i}`,
-        options: letters,
-        correct_answer: letters[(i - 31) % letters.length],
-        points: 2.5,
-        explanation: `Hỏi đáp câu ${i}`,
-        order_index: i - 21,
-      });
-    }
-    // Phần 4 Đọc: Câu 36 - 40 (Điền từ vào câu A - F)
-    for (let i = 36; i <= 40; i++) {
-      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-      readingQuestions.push({
-        question_number: i,
-        question_type: 'MCQ_ABCDEF',
-        prompt_text: `Câu ${i}`,
-        options: letters,
-        correct_answer: letters[(i - 36) % letters.length],
-        points: 2.5,
-        explanation: `Điền từ câu ${i}`,
-        order_index: i - 21,
-      });
+    // Kiểm tra thư mục backend/uploads/exams để tái sử dụng 1 file .mp3 có sẵn (nếu có)
+    let sampleAudioUrl: string | null = null;
+    try {
+      const uploadsDir = path.join(process.cwd(), 'uploads', 'exams');
+      if (fs.existsSync(uploadsDir)) {
+        const files = fs.readdirSync(uploadsDir);
+        const mp3File = files.find((f) => f.toLowerCase().endsWith('.mp3'));
+        if (mp3File) {
+          sampleAudioUrl = `/uploads/exams/${mp3File}`;
+        }
+      }
+    } catch {
+      sampleAudioUrl = null;
     }
 
-    await this.createExam(
+    console.log('  → Seeding mock exam HSK1-DEMO (Nghe 10 câu + Đọc 10 câu)...');
+
+    const tfOptions = [
+      { key: 'TRUE', text: 'Đúng (对)' },
+      { key: 'FALSE', text: 'Sai (错)' },
+    ];
+
+    const listeningQuestions: ExamQuestionDto[] = [
+      // Phần 1 · câu 1–5 (TRUE_FALSE)
       {
-        code: 'H11332',
-        title: 'Đề thi thử HSK 1 - Mã H11332',
-        description: 'Đề thi thử chuẩn HSK Cấp độ 1 gồm 2 phần: Nghe hiểu (20 câu) và Đọc hiểu (20 câu). Tổng điểm 100.',
-        hsk_level: 'HSK1',
-        exam_pdf_url: '/uploads/exams/H11332_exam.pdf',
-        audio_url: '/uploads/exams/H11332_audio.mp3',
-        answer_pdf_url: '/uploads/exams/H11332_answer.pdf',
-        duration_minutes: 35,
-        total_score: 100,
-        pass_score: 60,
-        status: 'PUBLISHED',
-        sections: [
-          {
-            section_type: 'LISTENING',
-            title: 'Phần 1: Nghe hiểu (听力)',
-            instructions: 'Gồm 20 câu, thí sinh nghe và chọn câu trả lời đúng trên phiếu đáp án.',
-            order_index: 0,
-            questions: listeningQuestions,
-          },
-          {
-            section_type: 'READING',
-            title: 'Phần 2: Đọc hiểu (阅读)',
-            instructions: 'Gồm 20 câu, thí sinh đọc đề và chọn đáp án tương ứng.',
-            order_index: 1,
-            questions: readingQuestions,
-          },
-        ],
+        question_number: 1,
+        sub_part_label: 'Phần 1 · câu 1–5',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '他很喜欢喝茶。(Tā hěn xǐhuan hē chá.) — Anh ấy rất thích uống trà.',
+        options: tfOptions,
+        correct_answer: 'TRUE',
+        points: 5,
+        explanation: 'Câu nghe được là "他很喜欢喝中国茶" (Anh ấy rất thích uống trà Trung Quốc) → Đúng (对).',
       },
-      1
-    );
+      {
+        question_number: 2,
+        sub_part_label: 'Phần 1 · câu 1–5',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '现在是上午八点。(Xiànzài shì shàngwǔ bā diǎn.) — Bây giờ là 8 giờ sáng.',
+        options: tfOptions,
+        correct_answer: 'FALSE',
+        points: 5,
+        explanation: 'Trong băng ghi âm nói "现在是下午三点" (Bây giờ là 3 giờ chiều), không khớp → Sai (错).',
+      },
+      {
+        question_number: 3,
+        sub_part_label: 'Phần 1 · câu 1–5',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '桌子上有一本书。(Zhuōzi shàng yǒu yì běn shū.) — Trên bàn có một quyển sách.',
+        options: tfOptions,
+        correct_answer: 'TRUE',
+        points: 5,
+        explanation: 'Nội dung nghe mô tả đúng vật thể trên bàn là một quyển sách → Đúng (对).',
+      },
+      {
+        question_number: 4,
+        sub_part_label: 'Phần 1 · câu 1–5',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '她今天不去学校。(Tā jīntiān bú qù xuéxiào.) — Hôm nay cô ấy không đi học.',
+        options: tfOptions,
+        correct_answer: 'FALSE',
+        points: 5,
+        explanation: 'Người nói cho biết "我早上八点去学校上课" (8 giờ sáng tôi đến trường học) → Sai (错).',
+      },
+      {
+        question_number: 5,
+        sub_part_label: 'Phần 1 · câu 1–5',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '这只小猫很漂亮。(Zhè zhī xiǎo māo hěn piàoliang.) — Chú mèo con này rất xinh đẹp.',
+        options: tfOptions,
+        correct_answer: 'TRUE',
+        points: 5,
+        explanation: 'Câu miêu tả trong audio khớp với nội dung về chú mèo con → Đúng (对).',
+      },
+      // Phần 2 · câu 6–10 (MCQ 4 lựa chọn A, B, C, D)
+      {
+        question_number: 6,
+        sub_part_label: 'Phần 2 · câu 6–10',
+        question_type: 'MCQ',
+        prompt_text: '女：请问，去北京火车站怎么走？(Nǚ: Qǐngwèn, qù Běijīng huǒchēzhàn zěnme zǒu?) — Người phụ nữ muốn đi đâu?',
+        options: [
+          { key: 'A', text: '医院 (yīyuàn - Bệnh viện)' },
+          { key: 'B', text: '火车站 (huǒchēzhàn - Ga tàu hỏa)' },
+          { key: 'C', text: '机场 (jīchǎng - Sân bay)' },
+          { key: 'D', text: '商店 (shāngdiàn - Cửa hàng)' },
+        ],
+        correct_answer: 'B',
+        points: 5,
+        explanation: 'Người phụ nữ hỏi đường đi "北京火车站" (Ga tàu hỏa Bắc Kinh).',
+      },
+      {
+        question_number: 7,
+        sub_part_label: 'Phần 2 · câu 6–10',
+        question_type: 'MCQ',
+        prompt_text: '男：我买了三个苹果和一杯咖啡。(Nán: Wǒ mǎile sān gè píngguǒ hé yì bēi kāfēi.) — Người đàn ông đã mua gì?',
+        options: [
+          { key: 'A', text: '苹果 và 咖啡 (Táo và cà phê)' },
+          { key: 'B', text: '西瓜 và 茶 (Dưa hấu và trà)' },
+          { key: 'C', text: '米饭 và 水 (Cơm và nước)' },
+          { key: 'D', text: '面条 và 牛奶 (Mì và sữa)' },
+        ],
+        correct_answer: 'A',
+        points: 5,
+        explanation: 'Từ khóa nghe được: 三个苹果 (3 quả táo) và 一杯咖啡 (1 ly cà phê).',
+      },
+      {
+        question_number: 8,
+        sub_part_label: 'Phần 2 · câu 6–10',
+        question_type: 'MCQ',
+        prompt_text: '女：明天天气怎么样？男：明天可能会下雨。(Míngtiān kěnéng huì xiàyǔ.) — Thời tiết ngày mai thế nào?',
+        options: [
+          { key: 'A', text: '很热 (Rất nóng)' },
+          { key: 'B', text: '很冷 (Rất lạnh)' },
+          { key: 'C', text: '会下雨 (Có thể sẽ mưa)' },
+          { key: 'D', text: '下雪 (Tuyết rơi)' },
+        ],
+        correct_answer: 'C',
+        points: 5,
+        explanation: 'Người nam trả lời "明天可能会下雨" (Ngày mai có thể sẽ mưa).',
+      },
+      {
+        question_number: 9,
+        sub_part_label: 'Phần 2 · câu 6–10',
+        question_type: 'MCQ',
+        prompt_text: '男：王老师今年多大？女：她今年三十五岁。(Tā jīnnián sānshíwǔ suì.) — Cô Vương năm nay bao nhiêu tuổi?',
+        options: [
+          { key: 'A', text: '25 tuổi (二十五岁)' },
+          { key: 'B', text: '30 tuổi (三十岁)' },
+          { key: 'C', text: '45 tuổi (四十五岁)' },
+          { key: 'D', text: '35 tuổi (三十五岁)' },
+        ],
+        correct_answer: 'D',
+        points: 5,
+        explanation: '三十五 (sānshíwǔ) nghĩa là 35 tuổi.',
+      },
+      {
+        question_number: 10,
+        sub_part_label: 'Phần 2 · câu 6–10',
+        question_type: 'MCQ',
+        prompt_text: '女：你认识大卫吗？男：认识，他是我的汉语同学。(Tā shì wǒ de Hànyǔ tóngxué.) — David là ai của người nam?',
+        options: [
+          { key: 'A', text: '医生 (Bác sĩ)' },
+          { key: 'B', text: '汉语同学 (Bạn cùng lớp tiếng Hán)' },
+          { key: 'C', text: '出租车司机 (Tài xế taxi)' },
+          { key: 'D', text: '哥哥 (Anh trai)' },
+        ],
+        correct_answer: 'B',
+        points: 5,
+        explanation: 'Người nam nói "他是我的汉语同学" (Anh ấy là bạn học tiếng Hán của tôi).',
+      },
+    ];
 
-    console.log('✅ Seeded default HSK 1 Mock Exam successfully.');
+    const readingQuestions: ExamQuestionDto[] = [
+      // Phần 1 · câu 11–15 (TRUE_FALSE)
+      {
+        question_number: 11,
+        sub_part_label: 'Phần 1 · câu 11–15',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '“爸爸在医院工作。” (Bàba zài yīyuàn gōngzuò.) — Câu này có nghĩa là: Bố làm việc ở bệnh viện.',
+        audio_url: null,
+        options: tfOptions,
+        correct_answer: 'TRUE',
+        points: 5,
+        explanation: '在医院工作 = làm việc tại bệnh viện. Nghĩa hoàn toàn chính xác.',
+      },
+      {
+        question_number: 12,
+        sub_part_label: 'Phần 1 · câu 11–15',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '“我能坐这儿吗？” (Wǒ néng zuò zhèr ma?) — Câu này có nghĩa là: Bạn ăn cơm chưa?',
+        audio_url: null,
+        options: tfOptions,
+        correct_answer: 'FALSE',
+        points: 5,
+        explanation: '“我能坐这儿吗？” có nghĩa là "Tôi có thể ngồi đây không?", không phải hỏi ăn cơm.',
+      },
+      {
+        question_number: 13,
+        sub_part_label: 'Phần 1 · câu 11–15',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '“谢谢你，不客气。” (Xièxie nǐ, bú kèqi.) — Đây là cặp câu cảm ơn và đáp lại lịch sự.',
+        audio_url: null,
+        options: tfOptions,
+        correct_answer: 'TRUE',
+        points: 5,
+        explanation: '谢谢你 (Cảm ơn bạn) và 不客气 (Không có gì) là cặp giao tiếp chuẩn xác.',
+      },
+      {
+        question_number: 14,
+        sub_part_label: 'Phần 1 · câu 11–15',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '“今天星期六，明天星期五。” (Jīntiān xīngqīliù, míngtiān xīngqīwǔ.) — Thứ tự ngày trong câu này hợp lý.',
+        audio_url: null,
+        options: tfOptions,
+        correct_answer: 'FALSE',
+        points: 5,
+        explanation: 'Nếu hôm nay là thứ Bảy (星期六) thì ngày mai phải là Chủ nhật (星期日/星期天), không thể là thứ Sáu.',
+      },
+      {
+        question_number: 15,
+        sub_part_label: 'Phần 1 · câu 11–15',
+        question_type: 'TRUE_FALSE',
+        prompt_text: '“他会说一点儿汉语。” (Tā huì shuō yìdiǎnr Hànyǔ.) — Anh ấy biết nói một chút tiếng Hán.',
+        audio_url: null,
+        options: tfOptions,
+        correct_answer: 'TRUE',
+        points: 5,
+        explanation: '会说一点儿汉语 nghĩa là biết nói một chút tiếng Hán → Đúng (对).',
+      },
+      // Phần 2 · câu 16–18 (MCQ 4 lựa chọn A, B, C, D)
+      {
+        question_number: 16,
+        sub_part_label: 'Phần 2 · câu 16–18',
+        question_type: 'MCQ',
+        prompt_text: 'Chọn từ thích hợp điền vào chỗ trống: “我想去商店____水果。” (Wǒ xiǎng qù shāngdiàn ____ shuǐguǒ.)',
+        audio_url: null,
+        options: [
+          { key: 'A', text: '看 (kàn - xem)' },
+          { key: 'B', text: '买 (mǎi - mua)' },
+          { key: 'C', text: '读 (dú - đọc)' },
+          { key: 'D', text: '写 (xiě - viết)' },
+        ],
+        correct_answer: 'B',
+        points: 5,
+        explanation: 'Đi cửa hàng mua hoa quả dùng động từ 买 (mǎi - mua).',
+      },
+      {
+        question_number: 17,
+        sub_part_label: 'Phần 2 · câu 16–18',
+        question_type: 'MCQ',
+        prompt_text: 'Chọn câu trả lời phù hợp nhất cho câu hỏi: “你家有几口人？” (Nǐ jiā yǒu jǐ kǒu rén?)',
+        audio_url: null,
+        options: [
+          { key: 'A', text: '我很好，谢谢。(Tôi rất khỏe, cảm ơn.)' },
+          { key: 'B', text: '现在十一点了。(Bây giờ là 11 giờ rồi.)' },
+          { key: 'C', text: '我家有四口人。(Nhà tôi có 4 người.)' },
+          { key: 'D', text: '我叫李明。(Tôi tên là Lý Minh.)' },
+        ],
+        correct_answer: 'C',
+        points: 5,
+        explanation: 'Câu hỏi về số thành viên trong gia đình (几口人) cần trả lời bằng số lượng người trong nhà.',
+      },
+      {
+        question_number: 18,
+        sub_part_label: 'Phần 2 · câu 16–18',
+        question_type: 'MCQ',
+        prompt_text: 'Chọn nghĩa đúng của từ “天气” (tiānqì):',
+        audio_url: null,
+        options: [
+          { key: 'A', text: 'Thời tiết' },
+          { key: 'B', text: 'Máy tính' },
+          { key: 'C', text: 'Quần áo' },
+          { key: 'D', text: 'Trường học' },
+        ],
+        correct_answer: 'A',
+        points: 5,
+        explanation: '天气 (tiānqì) có nghĩa là Thời tiết.',
+      },
+      // Phần 3 · câu 19–20 (MCQ 6 lựa chọn A..F để kiểm thử lưới lựa chọn động)
+      {
+        question_number: 19,
+        sub_part_label: 'Phần 3 · câu 19–20',
+        question_type: 'MCQ',
+        prompt_text: 'Chọn từ thích hợp điền vào chỗ trống: “这是我妈妈，她是一名____。” (Zhè shì wǒ māma, tā shì yì míng ____.)',
+        audio_url: null,
+        options: [
+          { key: 'A', text: '水果 (shuǐguǒ - hoa quả)' },
+          { key: 'B', text: '杯子 (bēizi - cái cốc)' },
+          { key: 'C', text: '老师 (lǎoshī - giáo viên)' },
+          { key: 'D', text: '桌子 (zhuōzi - cái bàn)' },
+          { key: 'E', text: '电视 (diànshì - tivi)' },
+          { key: 'F', text: '电影 (diànyǐng - phim ảnh)' },
+        ],
+        correct_answer: 'C',
+        points: 5,
+        explanation: 'Cần một danh từ chỉ nghề nghiệp đi sau lượng từ 一名 → 老师 (giáo viên).',
+      },
+      {
+        question_number: 20,
+        sub_part_label: 'Phần 3 · câu 19–20',
+        question_type: 'MCQ',
+        prompt_text: 'Chọn phương tiện phù hợp để hoàn thành câu: “他每天坐____去北京工作。” (Tā měitiān zuò ____ qù Běijīng gōngzuò.)',
+        audio_url: null,
+        options: [
+          { key: 'A', text: '米饭 (mǐfàn - cơm)' },
+          { key: 'B', text: '汉语 (Hànyǔ - tiếng Hán)' },
+          { key: 'C', text: '朋友 (péngyou - bạn bè)' },
+          { key: 'D', text: '苹果 (píngguǒ - quả táo)' },
+          { key: 'E', text: '飞机 (fēijī - máy bay)' },
+          { key: 'F', text: '书本 (shūběn - sách vở)' },
+        ],
+        correct_answer: 'E',
+        points: 5,
+        explanation: 'Động từ 坐 (ngồi/đi bằng phương tiện) kết hợp với 飞机 (máy bay) tạo thành cụm 坐飞机 (đi máy bay).',
+      },
+    ];
+
+    return this.saveExam({
+      code: 'HSK1-DEMO',
+      title: 'Đề thi thử HSK 1 – Bài Test Demo',
+      hsk_level: 1,
+      description: 'Đề thi thử HSK 1 chuẩn gồm 2 phần tuần tự: Nghe hiểu (nghe tối đa 2 lượt) và Đọc hiểu.',
+      pass_score: 60,
+      status: 'PUBLISHED',
+      sections: [
+        {
+          section_type: 'LISTENING',
+          title: 'Nghe · 听力理解',
+          order_index: 1,
+          duration_minutes: 10,
+          audio_url: sampleAudioUrl,
+          questions: listeningQuestions,
+        },
+        {
+          section_type: 'READING',
+          title: 'Đọc · 阅读理解',
+          order_index: 2,
+          duration_minutes: 10,
+          audio_url: null,
+          questions: readingQuestions,
+        },
+      ],
+    });
   }
 }
 

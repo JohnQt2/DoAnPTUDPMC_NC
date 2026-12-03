@@ -1,0 +1,2167 @@
+{
+  "levelCode": "HSK6",
+  "lessonNumber": 2,
+  "collectionCode": "HSK6-WORKBOOK-L02",
+  "titleZh": "父母之爱",
+  "titleVi": "Bài 2: Tình yêu của cha mẹ",
+  "sortOrder": 2,
+  "exerciseSets": [
+    {
+      "code": "HSK6-L02-LISTENING",
+      "titleZh": "一、听力",
+      "titleVi": "Phần 1: Nghe hiểu (AUDIO_MISSING)",
+      "skill": "LISTENING",
+      "orderIndex": 1,
+      "audioUrl": null,
+      "questions": [
+        {
+          "code": "HSK6-L02-LISTENING-Q01",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "1.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q02",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "2.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q03",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "3.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q04",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "4.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q05",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "5.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q06",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "6.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q07",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "7.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q08",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "8.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q09",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "9.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q10",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "10.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q11",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "11.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q12",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "12.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q13",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "13.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q14",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "14.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q15",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "15.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q16",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "16.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-LISTENING-Q17",
+          "type": "LISTEN_AND_CHOOSE",
+          "prompt": {
+            "instruction": "听录音，选择正确答案 (Nghe và chọn đáp án đúng - AUDIO_MISSING)",
+            "questionText": "17.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 9,
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "code": "HSK6-L02-READING",
+      "titleZh": "二、阅读",
+      "titleVi": "Phần 2: Đọc hiểu",
+      "skill": "READING",
+      "orderIndex": 2,
+      "questions": [
+        {
+          "code": "HSK6-L02-READING-Q18",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "18.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q19",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "19.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q20",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "20.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q21",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "21.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q22",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "22.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q23",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "23.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q24",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "24.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              },
+              {
+                "key": "E",
+                "label": "E",
+                "text": "E"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            },
+            {
+              "key": "E",
+              "label": "E",
+              "text": "E"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q25",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "25.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              },
+              {
+                "key": "E",
+                "label": "E",
+                "text": "E"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            },
+            {
+              "key": "E",
+              "label": "E",
+              "text": "E"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q26",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "26.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              },
+              {
+                "key": "E",
+                "label": "E",
+                "text": "E"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            },
+            {
+              "key": "E",
+              "label": "E",
+              "text": "E"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q27",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "27.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              },
+              {
+                "key": "E",
+                "label": "E",
+                "text": "E"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            },
+            {
+              "key": "E",
+              "label": "E",
+              "text": "E"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q28",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "28.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              },
+              {
+                "key": "E",
+                "label": "E",
+                "text": "E"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            },
+            {
+              "key": "E",
+              "label": "E",
+              "text": "E"
+            }
+          ],
+          "answer": {
+            "value": "E"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q29",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "29.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q30",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "30.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q31",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "31.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q32",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "32.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q33",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "33.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "D"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q34",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "34.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "A"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q35",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "35.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "C"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        },
+        {
+          "code": "HSK6-L02-READING-Q36",
+          "type": "SINGLE_CHOICE",
+          "prompt": {
+            "instruction": "阅读理解，选择正确答案 (Đọc hiểu và chọn đáp án đúng)",
+            "questionText": "36.",
+            "options": [
+              {
+                "key": "A",
+                "label": "A",
+                "text": "A"
+              },
+              {
+                "key": "B",
+                "label": "B",
+                "text": "B"
+              },
+              {
+                "key": "C",
+                "label": "C",
+                "text": "C"
+              },
+              {
+                "key": "D",
+                "label": "D",
+                "text": "D"
+              }
+            ]
+          },
+          "options": [
+            {
+              "key": "A",
+              "label": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "label": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "label": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "text": "D"
+            }
+          ],
+          "answer": {
+            "value": "B"
+          },
+          "score": 1,
+          "sourcePage": 12,
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    }
+  ]
+}

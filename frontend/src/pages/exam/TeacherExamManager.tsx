@@ -1,114 +1,182 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { api } from '../../lib/api';
+import { api, resolveMediaUrl } from '../../lib/api';
+import { useAuth } from '../../context/AuthContext';
+import { TeacherDemoModal } from './TeacherDemoModal';
+import {
+  MCQ_KEYS,
+  createDefaultMcqOptions,
+  createDefaultTrueFalseOptions,
+  normalizeMcqOptions,
+  normalizeCorrectAnswer,
+  formatQuestionTypeLabel,
+  OptionItem,
+} from './exam-helpers';
+
+export { MCQ_KEYS, createDefaultMcqOptions, createDefaultTrueFalseOptions, normalizeMcqOptions };
+export const OPTION_KEYS = MCQ_KEYS;
+export type { OptionItem };
 import {
   FileText,
   Headphones,
+  BookOpen,
+  PenTool,
   Upload,
   Plus,
   Trash2,
+  Copy,
   Save,
   CheckCircle2,
   AlertCircle,
+  AlertTriangle,
   ArrowLeft,
   Clock,
   Layers,
-  Sparkles,
   Eye,
   RefreshCw,
   Play,
   Pause,
-  ExternalLink,
+  Send,
   X,
   Volume2,
+  Image as ImageIcon,
+  Check,
+  ChevronRight,
+  Sparkles,
+  Lock,
+  RotateCcw,
+  ShieldAlert,
 } from 'lucide-react';
 
-interface QuestionConfig {
+export type QuestionType =
+  | 'TRUE_FALSE'
+  | 'MCQ'
+  | 'MCQ_ABC'
+  | 'MCQ_ABCD'
+  | 'MCQ_ABCDEF'
+  | 'WRITING_FILL'
+  | 'WRITING_ESSAY';
+
+export interface QuestionDraft {
   id?: number;
   question_number: number;
-  question_type: 'MCQ_ABCD' | 'TRUE_FALSE' | 'MCQ_ABCDEF' | 'WRITING_FILL' | 'WRITING_ESSAY';
-  prompt_text?: string;
-  options?: string[];
-  correct_answer?: string;
-  sample_answer?: string;
-  points: number;
+  sub_part_label: string;
+  question_type: QuestionType;
+  prompt_text: string;
+  image_url?: string;
+  audio_url?: string;
+  options: OptionItem[];
+  correct_answer: string;
   explanation?: string;
+  points: number;
 }
 
-interface SectionConfig {
+export interface SectionDraft {
   id?: number;
   section_type: 'LISTENING' | 'READING' | 'WRITING';
   title: string;
-  instructions?: string;
+  order_index: number;
+  duration_minutes: number;
   audio_url?: string;
-  questions: QuestionConfig[];
+  questions: QuestionDraft[];
 }
 
 export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
+  const { user } = useAuth();
+  const canManageExams = user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
+
   const [exams, setExams] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [viewMode, setViewMode] = useState<'LIST' | 'EDITOR'>('LIST');
   const [editingExamId, setEditingExamId] = useState<number | null>(null);
 
   // Form State
-  const [code, setCode] = useState('');
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [hskLevel, setHskLevel] = useState<string>('HSK1');
-  const [durationMinutes, setDurationMinutes] = useState<number>(35);
-  const [passScore, setPassScore] = useState<number>(60);
+  const [code, setCode] = useState('H11332');
+  const [title, setTitle] = useState('Đề thi thử HSK 1 – Mã H11332');
+  const [description, setDescription] = useState('Đề thi mô phỏng định dạng chuẩn HSK quốc tế mới.');
+  const [hskLevel, setHskLevel] = useState<number>(1);
+  const [passScore, setPassScore] = useState<number>(120);
   const [status, setStatus] = useState<'DRAFT' | 'PUBLISHED'>('PUBLISHED');
 
-  // File URLs
-  const [examPdfUrl, setExamPdfUrl] = useState('');
-  const [audioUrl, setAudioUrl] = useState('');
-  const [answerPdfUrl, setAnswerPdfUrl] = useState('');
-
-  // Uploading state
-  const [uploadingPdf, setUploadingPdf] = useState(false);
-  const [uploadingAudio, setUploadingAudio] = useState(false);
-  const [uploadingAnswerPdf, setUploadingAnswerPdf] = useState(false);
-
-  // Preview modal state
-  const [previewPdfUrl, setPreviewPdfUrl] = useState<string | null>(null);
-  const [previewPdfTitle, setPreviewPdfTitle] = useState<string>('');
-
-  // Audio test player in teacher view
-  const audioPreviewRef = useRef<HTMLAudioElement | null>(null);
-  const [isPreviewAudioPlaying, setIsPreviewAudioPlaying] = useState(false);
-
   // Sections State
-  const [sections, setSections] = useState<SectionConfig[]>([
+  const [sections, setSections] = useState<SectionDraft[]>([
     {
       section_type: 'LISTENING',
-      title: 'Phần 1: Nghe hiểu (听力)',
-      instructions: 'Thí sinh nghe đoạn âm thanh và làm theo hướng dẫn trong đề PDF.',
+      title: 'Phần 1: Nghe hiểu (听力理解)',
+      order_index: 1,
+      duration_minutes: 15,
+      audio_url: '',
       questions: [],
     },
     {
       section_type: 'READING',
-      title: 'Phần 2: Đọc hiểu (阅读)',
-      instructions: 'Thí sinh đọc đề thi PDF và điền đáp án tương ứng.',
+      title: 'Phần 2: Đọc hiểu (阅读理解)',
+      order_index: 2,
+      duration_minutes: 15,
+      audio_url: '',
       questions: [],
     },
   ]);
 
   const [activeSectionTab, setActiveSectionTab] = useState<number>(0);
   const [saving, setSaving] = useState(false);
+  const [uploadingMedia, setUploadingMedia] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+  const messageTimerRef = useRef<number | null>(null);
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
+  const [loadingDemoExamId, setLoadingDemoExamId] = useState<number | null>(null);
+  const [demoExamData, setDemoExamData] = useState<{
+    title: string;
+    code: string;
+    hskLevel: number;
+    sections: SectionDraft[];
+  } | null>(null);
 
-  // Batch Generator State
-  const [batchMode, setBatchMode] = useState<'range' | 'count'>('range');
-  const [batchFromQuestion, setBatchFromQuestion] = useState<number>(1);
-  const [batchToQuestion, setBatchToQuestion] = useState<number>(20);
-  const [batchCount, setBatchCount] = useState<number>(10);
-  const [batchType, setBatchType] = useState<
-    'MCQ_ABCD' | 'TRUE_FALSE' | 'MCQ_ABCDEF' | 'WRITING_FILL' | 'WRITING_ESSAY'
-  >('MCQ_ABCD');
-  const [batchPoints, setBatchPoints] = useState<number>(2.5);
+  const dismissMessage = () => {
+    if (messageTimerRef.current !== null) {
+      window.clearTimeout(messageTimerRef.current);
+      messageTimerRef.current = null;
+    }
+    setMessage(null);
+  };
+
+  useEffect(() => {
+    if (messageTimerRef.current !== null) {
+      window.clearTimeout(messageTimerRef.current);
+      messageTimerRef.current = null;
+    }
+    if (!message) return;
+
+    const delayMs = message.type === 'error' ? 4000 : 3000;
+    messageTimerRef.current = window.setTimeout(() => {
+      setMessage(null);
+      messageTimerRef.current = null;
+    }, delayMs);
+
+    return () => {
+      if (messageTimerRef.current !== null) {
+        window.clearTimeout(messageTimerRef.current);
+        messageTimerRef.current = null;
+      }
+    };
+  }, [message]);
+
+  const [confirmModal, setConfirmModal] = useState<{
+    title: string;
+    message: React.ReactNode;
+    confirmText?: string;
+    variant?: 'danger' | 'publish' | 'neutral';
+    onConfirm: () => Promise<void> | void;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
+
+  // Audio testing preview
+  const [playingAudioUrl, setPlayingAudioUrl] = useState<string | null>(null);
+  const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
 
   const fetchExams = async () => {
     try {
       setLoading(true);
-      const res = await api.get<any[]>('/exams/admin/all');
+      const res = await api.get<any[]>('/exams/manage');
       setExams(Array.isArray(res) ? res : []);
     } catch (err: any) {
       console.error('Lỗi tải danh sách đề thi:', err);
@@ -119,1086 +187,1674 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   };
 
   useEffect(() => {
-    fetchExams();
-  }, []);
-
-  // Update batch from question when switching sections
-  useEffect(() => {
-    const currentSec = sections[activeSectionTab];
-    if (currentSec && currentSec.questions.length > 0) {
-      const maxInSec = Math.max(...currentSec.questions.map((q) => q.question_number));
-      setBatchFromQuestion(maxInSec + 1);
-      setBatchToQuestion(maxInSec + 10);
+    if (canManageExams) {
+      fetchExams();
     } else {
-      let maxOverall = 0;
-      for (const s of sections) {
-        for (const q of s.questions) {
-          if (q.question_number > maxOverall) maxOverall = q.question_number;
-        }
-      }
-      setBatchFromQuestion(maxOverall + 1);
-      setBatchToQuestion(maxOverall + 10);
+      setLoading(false);
     }
-  }, [activeSectionTab, sections.length]);
+  }, [canManageExams]);
 
-  // Audio Play/Pause helper
-  const togglePlayAudioPreview = () => {
-    const audio = audioPreviewRef.current;
-    if (!audio) return;
-    if (isPreviewAudioPlaying) {
-      audio.pause();
-      setIsPreviewAudioPlaying(false);
-    } else {
-      audio.play().then(() => setIsPreviewAudioPlaying(true)).catch(console.error);
-    }
-  };
-
-  // Tính tổng điểm từng phần và toàn bộ đề thi
-  const sectionScores = sections.map((sec) =>
-    sec.questions.reduce((sum, q) => sum + Number(q.points || 0), 0)
+  // Tính tổng thời gian toàn bài (tổng các phần)
+  const totalDurationMinutes = sections.reduce(
+    (sum, sec) => sum + (Number(sec.duration_minutes) || 0),
+    0
   );
 
-  const totalCalculatedScore = sectionScores.reduce((sum, s) => sum + s, 0);
-  const totalQuestionsCount = sections.reduce((sum, sec) => sum + sec.questions.length, 0);
+  // Tính tổng điểm toàn bài (tổng các câu hỏi của tất cả các phần)
+  const totalExamScore = sections.reduce(
+    (sum, sec) =>
+      sum + sec.questions.reduce((qSum, q) => qSum + (Number(q.points) || 0), 0),
+    0
+  );
 
-  // Upload file helper
-  const handleFileUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>,
-    type: 'exam_pdf' | 'audio' | 'answer_pdf'
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const totalQuestionsCount = sections.reduce(
+    (sum, sec) => sum + sec.questions.length,
+    0
+  );
 
-    const formData = new FormData();
-    formData.append(type, file);
-
-    try {
-      if (type === 'exam_pdf') setUploadingPdf(true);
-      if (type === 'audio') setUploadingAudio(true);
-      if (type === 'answer_pdf') setUploadingAnswerPdf(true);
-
-      const res = await api.upload<any>('/exams/upload', formData);
-      if (res && res.urls) {
-        const uploadedUrl = res.urls[type] || res.urls['file'] || '';
-        if (type === 'exam_pdf') setExamPdfUrl(uploadedUrl);
-        if (type === 'audio') setAudioUrl(uploadedUrl);
-        if (type === 'answer_pdf') setAnswerPdfUrl(uploadedUrl);
-        setMessage({ text: `Tải lên file "${file.name}" thành công!`, type: 'success' });
-      }
-    } catch (err: any) {
-      setMessage({ text: err.message || 'Lỗi khi tải file lên máy chủ.', type: 'error' });
-    } finally {
-      if (type === 'exam_pdf') setUploadingPdf(false);
-      if (type === 'audio') setUploadingAudio(false);
-      if (type === 'answer_pdf') setUploadingAnswerPdf(false);
-    }
-  };
-
-  // Tạo nhanh hàng loạt câu hỏi cho phần đang chọn
-  const handleBatchGenerate = () => {
-    const currentSec = sections[activeSectionTab];
-    if (!currentSec) return;
-
-    let startNum = 1;
-    let endNum = 1;
-
-    if (batchMode === 'range') {
-      startNum = Math.min(batchFromQuestion, batchToQuestion);
-      endNum = Math.max(batchFromQuestion, batchToQuestion);
-    } else {
-      let maxNum = 0;
-      for (const sec of sections) {
-        for (const q of sec.questions) {
-          if (q.question_number > maxNum) maxNum = q.question_number;
-        }
-      }
-      startNum = maxNum + 1;
-      endNum = maxNum + batchCount;
-    }
-
-    const newQuestions: QuestionConfig[] = [];
-    for (let qNum = startNum; qNum <= endNum; qNum++) {
-      let defaultOptions: string[] = ['A', 'B', 'C', 'D'];
-      let defaultAns = 'A';
-
-      if (batchType === 'TRUE_FALSE') {
-        defaultOptions = ['✓', '✗'];
-        defaultAns = 'TRUE';
-      } else if (batchType === 'MCQ_ABCDEF') {
-        defaultOptions = ['A', 'B', 'C', 'D', 'E', 'F'];
-        defaultAns = 'A';
-      } else if (batchType === 'WRITING_FILL' || batchType === 'WRITING_ESSAY') {
-        defaultOptions = [];
-        defaultAns = '';
-      }
-
-      newQuestions.push({
-        question_number: qNum,
-        question_type: batchType,
-        prompt_text: `Câu ${qNum}`,
-        options: defaultOptions,
-        correct_answer: defaultAns,
-        points: batchPoints,
-      });
-    }
-
-    const updatedSections = [...sections];
-    // Loại bỏ các câu đã có trùng question_number trong section này để tránh duplicate
-    const existingNumbers = new Set(newQuestions.map((q) => q.question_number));
-    const keptQuestions = updatedSections[activeSectionTab].questions.filter(
-      (q) => !existingNumbers.has(q.question_number)
-    );
-
-    const merged = [...keptQuestions, ...newQuestions].sort(
-      (a, b) => a.question_number - b.question_number
-    );
-
-    updatedSections[activeSectionTab].questions = merged;
-    setSections(updatedSections);
-
-    setMessage({
-      text: `Đã tự động thêm nhanh các câu ${startNum} → ${endNum} (${batchType}, ${batchPoints}đ/câu) vào "${currentSec.title}"!`,
-      type: 'success',
-    });
-  };
-
-  // Thêm phần Viết (书写) nếu chưa có
-  const handleAddWritingSection = () => {
-    if (sections.some((s) => s.section_type === 'WRITING')) {
-      alert('Đề thi đã có Phần 3: Viết (书写).');
-      return;
-    }
+  const resetEditorForm = () => {
+    setEditingExamId(null);
+    setCode('');
+    setTitle('');
+    setDescription('');
+    setHskLevel(1);
+    setPassScore(120);
+    setStatus('DRAFT');
     setSections([
-      ...sections,
       {
-        section_type: 'WRITING',
-        title: 'Phần 3: Viết (书写)',
-        instructions: 'Thí sinh sắp xếp câu hoặc viết chữ Hán theo đề thi PDF.',
+        section_type: 'LISTENING',
+        title: 'Phần 1: Nghe hiểu (听力理解)',
+        order_index: 1,
+        duration_minutes: 15,
+        audio_url: '',
+        questions: [],
+      },
+      {
+        section_type: 'READING',
+        title: 'Phần 2: Đọc hiểu (阅读理解)',
+        order_index: 2,
+        duration_minutes: 15,
+        audio_url: '',
         questions: [],
       },
     ]);
-    setActiveSectionTab(sections.length);
+    setActiveSectionTab(0);
+    setPlayingAudioUrl(null);
   };
 
-  // Xóa phần thi
-  const handleRemoveSection = (index: number) => {
-    if (sections.length <= 1) {
-      alert('Đề thi phải có ít nhất 1 phần thi.');
-      return;
-    }
-    if (confirm(`Bạn có chắc chắn muốn xóa "${sections[index].title}"?`)) {
-      const updated = sections.filter((_, idx) => idx !== index);
-      setSections(updated);
-      setActiveSectionTab(Math.max(0, index - 1));
-    }
+  const handleOpenCreateNew = () => {
+    setEditingExamId(null);
+    setCode(`HSK${hskLevel}-${Date.now().toString().slice(-4)}`);
+    setTitle(`Đề thi thử HSK ${hskLevel} – Chuẩn quốc tế`);
+    setDescription('Đề thi gồm các phần thi kỹ năng tuần tự có tính giờ độc lập.');
+    setHskLevel(1);
+    setPassScore(120);
+    setStatus('DRAFT');
+    setSections([
+      {
+        section_type: 'LISTENING',
+        title: 'Phần 1: Nghe hiểu (听力理解)',
+        order_index: 1,
+        duration_minutes: 15,
+        audio_url: '',
+        questions: [
+          {
+            question_number: 1,
+            sub_part_label: 'Phần 1 · câu 1–5',
+            question_type: 'TRUE_FALSE',
+            prompt_text: '很高兴 (Hěn gāoxìng)',
+            image_url: '',
+            audio_url: '',
+            options: [
+              { key: 'TRUE', text: 'Đúng (对)' },
+              { key: 'FALSE', text: 'Sai (错)' },
+            ],
+            correct_answer: 'TRUE',
+            explanation: 'Hình ảnh thể hiện tâm trạng vui mừng, khớp với từ 很高兴.',
+            points: 5,
+          },
+        ],
+      },
+      {
+        section_type: 'READING',
+        title: 'Phần 2: Đọc hiểu (阅读理解)',
+        order_index: 2,
+        duration_minutes: 15,
+        audio_url: '',
+        questions: [
+          {
+            question_number: 21,
+            sub_part_label: 'Phần 1 · câu 21–25',
+            question_type: 'MCQ_ABC',
+            prompt_text: '他是我的______。(Tā shì wǒ de______.)',
+            image_url: '',
+            audio_url: '',
+            options: [
+              { key: 'A', text: '老师 (Thầy giáo)' },
+              { key: 'B', text: '苹果 (Quả táo)' },
+              { key: 'C', text: '飞机 (Máy bay)' },
+            ],
+            correct_answer: 'A',
+            explanation: 'Trong ngữ cảnh này, chỉ có danh từ chỉ người 老师 mới phù hợp.',
+            points: 5,
+          },
+        ],
+      },
+    ]);
+    setActiveSectionTab(0);
+    setViewMode('EDITOR');
   };
 
-  // Lưu đề thi vào database
-  const handleSaveExam = async () => {
-    if (!code.trim()) {
-      setMessage({ text: 'Vui lòng nhập Mã đề thi (VD: H11332).', type: 'error' });
-      return;
-    }
-    if (!title.trim()) {
-      setMessage({ text: 'Vui lòng nhập Tiêu đề đề thi.', type: 'error' });
-      return;
-    }
-    if (!examPdfUrl.trim()) {
-      setMessage({ text: 'Vui lòng tải lên File đề PDF.', type: 'error' });
-      return;
-    }
+  const mapExamSectionsFromApi = (rawSections: any[]): SectionDraft[] => {
+    return (rawSections || []).map((s: any) => ({
+      id: s.id,
+      section_type: s.section_type,
+      title: s.title,
+      order_index: s.order_index,
+      duration_minutes: s.duration_minutes || 15,
+      audio_url: s.section_type === 'LISTENING' ? s.audio_url || '' : '',
+      questions: (s.questions || []).map((q: any) => {
+        let opts: OptionItem[] = [];
+        if (Array.isArray(q.options)) {
+          opts = q.options;
+        } else if (typeof q.options === 'string') {
+          try {
+            opts = JSON.parse(q.options);
+          } catch {
+            opts = [];
+          }
+        }
 
+        const rawType = q.question_type || 'MCQ';
+        const isMcq = rawType.startsWith('MCQ') || rawType === 'MCQ';
+        const normType: QuestionType = isMcq ? 'MCQ' : rawType;
+        let cleanOptions: OptionItem[] = [];
+
+        if (normType === 'MCQ') {
+          cleanOptions = normalizeMcqOptions(opts);
+        } else if (normType === 'TRUE_FALSE') {
+          cleanOptions = createDefaultTrueFalseOptions();
+        } else {
+          cleanOptions = [];
+        }
+
+        const cleanAnswer = normalizeCorrectAnswer(normType, cleanOptions, q.correct_answer);
+
+        return {
+          id: q.id,
+          question_number: q.question_number,
+          sub_part_label: q.sub_part_label || `Phần ${s.order_index}`,
+          question_type: normType,
+          prompt_text: q.prompt_text || '',
+          image_url: q.image_url || '',
+          audio_url: s.section_type === 'LISTENING' ? q.audio_url || '' : '',
+          options: cleanOptions,
+          correct_answer: cleanAnswer,
+          explanation: q.explanation || '',
+          points: q.points || 5,
+        };
+      }),
+    }));
+  };
+
+  const handleOpenListDemo = async (examId: number) => {
+    if (loadingDemoExamId !== null) return;
     try {
-      setSaving(true);
-      setMessage(null);
+      setLoadingDemoExamId(examId);
+      const res = await api.get<any>(`/exams/${examId}`);
+      if (!res) throw new Error('Không tìm thấy thông tin đề thi.');
 
-      const payload = {
-        code: code.trim().toUpperCase(),
-        title: title.trim(),
-        description: description.trim(),
-        hsk_level: hskLevel,
-        exam_pdf_url: examPdfUrl.trim(),
-        audio_url: audioUrl.trim() || undefined,
-        answer_pdf_url: answerPdfUrl.trim() || undefined,
-        duration_minutes: Number(durationMinutes) || 35,
-        total_score: totalCalculatedScore > 0 ? totalCalculatedScore : 100,
-        pass_score: Number(passScore) || 60,
-        status,
-        sections: sections.map((s, sIdx) => ({
-          section_type: s.section_type,
-          title: s.title,
-          instructions: s.instructions,
-          audio_url: s.audio_url || undefined,
-          order_index: sIdx,
-          questions: s.questions.map((q, qIdx) => ({
-            question_number: q.question_number,
-            question_type: q.question_type,
-            prompt_text: q.prompt_text,
-            options: q.options,
-            correct_answer: q.correct_answer,
-            sample_answer: q.sample_answer,
-            points: Number(q.points) || 2.5,
-            explanation: q.explanation,
-            order_index: qIdx,
-          })),
-        })),
-      };
+      const mappedSections = mapExamSectionsFromApi(res.sections || []);
+      const totalQuestions = mappedSections.reduce(
+        (sum, sec) => sum + sec.questions.length,
+        0
+      );
 
-      if (editingExamId) {
-        await api.put(`/exams/${editingExamId}`, payload);
-        setMessage({ text: 'Cập nhật đề thi thành công!', type: 'success' });
-      } else {
-        await api.post('/exams', payload);
-        setMessage({ text: 'Tạo đề thi mới thành công!', type: 'success' });
+      if (mappedSections.length === 0 || totalQuestions === 0) {
+        setMessage({
+          text: 'Đề thi này chưa có câu hỏi để xem demo.',
+          type: 'error',
+        });
+        return;
       }
 
-      await fetchExams();
-      handleResetForm();
+      setDemoExamData({
+        title: res.title || 'Đề thi thử HSK',
+        code: res.code || '',
+        hskLevel: Number(res.hsk_level) || 1,
+        sections: mappedSections,
+      });
     } catch (err: any) {
-      setMessage({ text: err.message || 'Lỗi khi lưu đề thi.', type: 'error' });
+      console.error('Lỗi tải đề thi để xem demo:', err);
+      setMessage({
+        text: err.message || 'Không thể mở xem demo đề thi.',
+        type: 'error',
+      });
     } finally {
-      setSaving(false);
+      setLoadingDemoExamId(null);
     }
   };
 
-  // Nạp đề để sửa
   const handleEditExam = async (examId: number) => {
     try {
       setLoading(true);
-      const data = await api.get<any>(`/exams/${examId}`);
-      if (!data) return;
+      const res = await api.get<any>(`/exams/${examId}`);
+      if (!res) throw new Error('Không tìm thấy thông tin đề thi.');
+      setEditingExamId(res.id);
+      setCode(res.code || '');
+      setTitle(res.title || '');
+      setDescription(res.description || '');
+      setHskLevel(res.hsk_level || 1);
+      setPassScore(res.pass_score || 120);
+      setStatus(res.status || 'DRAFT');
 
-      setEditingExamId(data.id);
-      setCode(data.code || '');
-      setTitle(data.title || '');
-      setDescription(data.description || '');
-      setHskLevel(data.hsk_level || 'HSK1');
-      setDurationMinutes(data.duration_minutes || 35);
-      setPassScore(data.pass_score || 60);
-      setStatus(data.status || 'PUBLISHED');
-      setExamPdfUrl(data.exam_pdf_url || '');
-      setAudioUrl(data.audio_url || '');
-      setAnswerPdfUrl(data.answer_pdf_url || '');
+      const loadedSections = mapExamSectionsFromApi(res.sections || []);
 
-      if (data.sections && data.sections.length > 0) {
-        setSections(
-          data.sections.map((s: any) => ({
-            id: s.id,
-            section_type: s.section_type,
-            title: s.title,
-            instructions: s.instructions,
-            audio_url: s.audio_url,
-            questions: s.questions || [],
-          }))
+      // Nếu không có phần nào, khởi tạo mặc định Nghe và Đọc
+      if (loadedSections.length === 0) {
+        loadedSections.push(
+          {
+            section_type: 'LISTENING',
+            title: 'Phần 1: Nghe hiểu (听力理解)',
+            order_index: 1,
+            duration_minutes: 15,
+            audio_url: '',
+            questions: [],
+          },
+          {
+            section_type: 'READING',
+            title: 'Phần 2: Đọc hiểu (阅读理解)',
+            order_index: 2,
+            duration_minutes: 15,
+            audio_url: '',
+            questions: [],
+          }
         );
       }
+
+      setSections(loadedSections);
       setActiveSectionTab(0);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setViewMode('EDITOR');
     } catch (err: any) {
-      alert(err.message || 'Không thể tải đề thi.');
+      console.error('Lỗi tải đề thi để sửa:', err);
+      setMessage({ text: err.message || 'Không thể mở đề thi.', type: 'error' });
     } finally {
       setLoading(false);
     }
   };
 
-  // Xóa đề thi
-  const handleDeleteExam = async (examId: number, examCode: string) => {
-    if (!confirm(`Bạn có chắc chắn muốn xóa đề thi ${examCode}? Toàn bộ bài làm của đề này cũng sẽ bị xóa.`)) {
+  const handleDeleteExam = (examId: number, examTitle: string) => {
+    setConfirmModal({
+      title: 'Xóa đề thi',
+      message: `Bạn có chắc chắn muốn xóa đề thi "${examTitle}"? Tất cả câu hỏi và lượt thi liên quan sẽ bị xóa vĩnh viễn.`,
+      confirmText: 'Xóa đề thi',
+      variant: 'danger',
+      onConfirm: async () => {
+        try {
+          setConfirmLoading(true);
+          await api.delete(`/exams/${examId}`);
+          setMessage({ text: 'Đã xóa đề thi thành công.', type: 'success' });
+          await fetchExams();
+        } catch (err: any) {
+          setMessage({ text: err.message || 'Không thể xóa đề thi.', type: 'error' });
+        } finally {
+          setConfirmLoading(false);
+          setConfirmModal(null);
+        }
+      },
+    });
+  };
+
+  const handleToggleExamStatus = (ex: any, targetStatus: 'PUBLISHED' | 'DRAFT') => {
+    if (targetStatus === 'PUBLISHED') {
+      setConfirmModal({
+        title: 'Xuất bản đề thi?',
+        message: (
+          <>
+            Đề thi <strong className="text-stone-900">{ex.title} - {ex.code}</strong> sẽ được công khai để học viên có thể nhìn thấy và tham gia thi.
+          </>
+        ),
+        confirmText: 'Xác nhận xuất bản',
+        variant: 'publish',
+        onConfirm: async () => {
+          try {
+            setConfirmLoading(true);
+            await api.patch(`/exams/${ex.id}/status`, { status: 'PUBLISHED' });
+            setMessage({ text: 'Đã xuất bản đề thi thành công!', type: 'success' });
+            await fetchExams();
+          } catch (err: any) {
+            setMessage({
+              text:
+                err.message ||
+                'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi trước khi xuất bản.',
+              type: 'error',
+            });
+          } finally {
+            setConfirmLoading(false);
+            setConfirmModal(null);
+          }
+        },
+      });
+    } else {
+      setConfirmModal({
+        title: 'Chuyển đề thi về bản nháp?',
+        message: (
+          <>
+            Đề thi <strong className="text-stone-900">{ex.title} - {ex.code}</strong> sẽ tạm ẩn khỏi danh sách làm bài của học viên.
+          </>
+        ),
+        confirmText: 'Chuyển về nháp',
+        variant: 'neutral',
+        onConfirm: async () => {
+          try {
+            setConfirmLoading(true);
+            await api.patch(`/exams/${ex.id}/status`, { status: 'DRAFT' });
+            setMessage({ text: 'Đã chuyển đề thi về trạng thái Bản nháp.', type: 'success' });
+            await fetchExams();
+          } catch (err: any) {
+            setMessage({
+              text: err.message || 'Không thể cập nhật trạng thái đề thi.',
+              type: 'error',
+            });
+          } finally {
+            setConfirmLoading(false);
+            setConfirmModal(null);
+          }
+        },
+      });
+    }
+  };
+
+  // Upload Media (audio hoặc hình ảnh) lên backend qua FormData (có kiểm tra dung lượng trước khi gửi)
+  const handleUploadFile = async (
+    file: File,
+    onSuccess: (url: string) => void,
+    fieldKey: string,
+    kind?: 'audio' | 'image'
+  ) => {
+    const detectedIsAudio =
+      kind === 'audio' ||
+      file.type.startsWith('audio/') ||
+      /\.(mp3|m4a|wav|ogg|aac)$/i.test(file.name);
+
+    if (detectedIsAudio && file.size > 50 * 1024 * 1024) {
+      setMessage({
+        text: 'File audio vượt quá 50MB, vui lòng nén nhẹ hơn (khuyên dùng MP3 128kbps).',
+        type: 'error',
+      });
       return;
     }
+
+    if (!detectedIsAudio && file.size > 10 * 1024 * 1024) {
+      setMessage({
+        text: 'Ảnh minh họa vượt quá 10MB, vui lòng chọn ảnh nhẹ hơn.',
+        type: 'error',
+      });
+      return;
+    }
+
     try {
-      await api.delete(`/exams/${examId}`);
-      setMessage({ text: `Đã xóa đề thi ${examCode} thành công.`, type: 'success' });
-      await fetchExams();
-      if (editingExamId === examId) {
-        handleResetForm();
+      setUploadingMedia(fieldKey);
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await api.upload<any>('/exams/upload-media', formData);
+      if (res && res.file_url) {
+        onSuccess(res.file_url);
+        setMessage({ text: 'Tải file lên máy chủ thành công!', type: 'success' });
       }
     } catch (err: any) {
-      alert(err.message || 'Lỗi khi xóa đề thi.');
+      console.error('Lỗi tải file:', err);
+      setMessage({ text: err.message || 'Tải file thất bại.', type: 'error' });
+    } finally {
+      setUploadingMedia(null);
     }
   };
 
-  const handleResetForm = () => {
-    setEditingExamId(null);
-    setCode('');
-    setTitle('');
-    setDescription('');
-    setHskLevel('HSK1');
-    setDurationMinutes(35);
-    setPassScore(60);
-    setStatus('PUBLISHED');
-    setExamPdfUrl('');
-    setAudioUrl('');
-    setAnswerPdfUrl('');
-    setSections([
-      {
-        section_type: 'LISTENING',
-        title: 'Phần 1: Nghe hiểu (听力)',
-        instructions: 'Thí sinh nghe đoạn âm thanh và làm theo hướng dẫn trong đề PDF.',
-        questions: [],
-      },
-      {
-        section_type: 'READING',
-        title: 'Phần 2: Đọc hiểu (阅读)',
-        instructions: 'Thí sinh đọc đề thi PDF và điền đáp án tương ứng.',
-        questions: [],
-      },
-    ]);
-    setActiveSectionTab(0);
+  // Helper quản lý Phần thi (Sections)
+  const handleAddWritingSection = () => {
+    if (sections.some((s) => s.section_type === 'WRITING')) return;
+    const newSection: SectionDraft = {
+      section_type: 'WRITING',
+      title: 'Phần 3: Viết (书写)',
+      order_index: 3,
+      duration_minutes: 10,
+      audio_url: '',
+      questions: [
+        {
+          question_number: (sections[sections.length - 1]?.questions.slice(-1)[0]?.question_number || 40) + 1,
+          sub_part_label: 'Phần 3 · Viết câu',
+          question_type: 'WRITING_FILL',
+          prompt_text: 'Sắp xếp các từ thành câu hoàn chỉnh: 呢 / 爸爸 / 哪儿 / 去',
+          options: [],
+          correct_answer: '爸爸去哪儿呢？',
+          explanation: 'Cấu trúc câu hỏi vị trí với trợ từ nghi vấn 呢.',
+          points: 10,
+        },
+      ],
+    };
+    setSections([...sections, newSection]);
+    setActiveSectionTab(sections.length);
   };
 
-  return (
-    <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 space-y-8 font-sans">
-      {/* Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/10">
-        <div className="flex items-center gap-3">
+  const handleRemoveSection = (index: number) => {
+    if (sections.length <= 1) {
+      setMessage({ text: 'Đề thi phải có ít nhất 1 phần thi!', type: 'error' });
+      return;
+    }
+    setConfirmModal({
+      title: 'Xóa phần thi',
+      message: `Bạn có chắc muốn xóa phần thi "${sections[index].title}"? Các câu hỏi trong phần này cũng sẽ bị xóa.`,
+      confirmText: 'Xóa phần này',
+      onConfirm: () => {
+        const updated = sections.filter((_, i) => i !== index).map((sec, idx) => ({
+          ...sec,
+          order_index: idx + 1,
+        }));
+        setSections(updated);
+        setActiveSectionTab(Math.max(0, activeSectionTab - 1));
+        setConfirmModal(null);
+      },
+    });
+  };
+
+  // Helper quản lý Câu hỏi (Questions)
+  const currentSection = sections[activeSectionTab] || sections[0];
+
+  const handleUpdateCurrentSection = (patch: Partial<SectionDraft>) => {
+    setSections((prev) =>
+      prev.map((sec, idx) => (idx === activeSectionTab ? { ...sec, ...patch } : sec))
+    );
+  };
+
+  const handleAddQuestion = () => {
+    const questions = currentSection.questions;
+    const lastQ = questions[questions.length - 1];
+    const nextNum = lastQ ? lastQ.question_number + 1 : (activeSectionTab * 20) + 1;
+
+    let defaultType: QuestionType = 'MCQ';
+    let defaultOptions: OptionItem[] = createDefaultMcqOptions();
+    let defaultCorrect = 'A';
+
+    if (currentSection.section_type === 'LISTENING') {
+      defaultType = 'TRUE_FALSE';
+      defaultOptions = createDefaultTrueFalseOptions();
+      defaultCorrect = 'TRUE';
+    } else if (currentSection.section_type === 'WRITING') {
+      defaultType = 'WRITING_FILL';
+      defaultOptions = [];
+      defaultCorrect = '';
+    }
+
+    const newQ: QuestionDraft = {
+      question_number: nextNum,
+      sub_part_label: lastQ ? lastQ.sub_part_label : `Phần ${activeSectionTab + 1} · câu ${nextNum}–${nextNum + 4}`,
+      question_type: defaultType,
+      prompt_text: '',
+      image_url: '',
+      audio_url: '',
+      options: defaultOptions,
+      correct_answer: defaultCorrect,
+      explanation: '',
+      points: 5,
+    };
+
+    handleUpdateCurrentSection({
+      questions: [...questions, newQ],
+    });
+  };
+
+  // Nút tiện ích: Nhân bản câu trước (Clone previous question)
+  const handleClonePreviousQuestion = (qIndex: number) => {
+    const questions = currentSection.questions;
+    const sourceQ = questions[qIndex];
+    if (!sourceQ) return;
+
+    const normType = sourceQ.question_type.startsWith('MCQ') ? 'MCQ' : sourceQ.question_type;
+    let clonedOptions: OptionItem[] = [];
+    if (normType === 'MCQ') {
+      clonedOptions = normalizeMcqOptions(sourceQ.options.map((opt) => ({ ...opt })));
+    } else if (normType === 'TRUE_FALSE') {
+      clonedOptions = createDefaultTrueFalseOptions();
+    } else {
+      clonedOptions = [];
+    }
+    const clonedCorrect = normalizeCorrectAnswer(normType, clonedOptions, sourceQ.correct_answer);
+
+    const cloned: QuestionDraft = {
+      ...sourceQ,
+      id: undefined,
+      question_number: sourceQ.question_number + 1,
+      question_type: normType,
+      prompt_text: `${sourceQ.prompt_text} (Bản sao)`,
+      options: clonedOptions,
+      correct_answer: clonedCorrect,
+    };
+
+    const newQuestions = [
+      ...questions.slice(0, qIndex + 1),
+      cloned,
+      ...questions.slice(qIndex + 1).map((q) => ({
+        ...q,
+        question_number: q.question_number + 1,
+      })),
+    ];
+
+    handleUpdateCurrentSection({ questions: newQuestions });
+  };
+
+  const handleUpdateQuestion = (qIndex: number, patch: Partial<QuestionDraft>) => {
+    const updated = currentSection.questions.map((q, idx) => {
+      if (idx !== qIndex) return q;
+
+      const merged = { ...q, ...patch };
+
+      // Nếu loại câu hỏi thay đổi, tự động chuẩn hóa danh sách options
+      if (patch.question_type && patch.question_type !== q.question_type) {
+        const nextType = patch.question_type.startsWith('MCQ') ? 'MCQ' : patch.question_type;
+        merged.question_type = nextType;
+
+        if (nextType === 'TRUE_FALSE') {
+          merged.options = createDefaultTrueFalseOptions();
+          merged.correct_answer = 'TRUE';
+        } else if (nextType === 'MCQ') {
+          // Bắt buộc làm sạch hoàn toàn tàn dư TRUE/FALSE, ép theo [A, B, C, D]
+          merged.options = normalizeMcqOptions(q.options);
+          merged.correct_answer = normalizeCorrectAnswer(nextType, merged.options, 'A');
+        } else if (nextType === 'WRITING_FILL' || nextType === 'WRITING_ESSAY') {
+          merged.options = [];
+          merged.correct_answer = '';
+        }
+      }
+
+      return merged;
+    });
+
+    handleUpdateCurrentSection({ questions: updated });
+  };
+
+  const handleAddOptionToQuestion = (qIndex: number) => {
+    const q = currentSection.questions[qIndex];
+    if (!q || q.options.length >= MCQ_KEYS.length) return;
+    const nextKey = MCQ_KEYS[q.options.length];
+    const newOptions = [...q.options, { key: nextKey, text: '', imageUrl: undefined }];
+    handleUpdateQuestion(qIndex, { options: newOptions });
+  };
+
+  const handleRemoveOptionFromQuestion = (qIndex: number) => {
+    const q = currentSection.questions[qIndex];
+    if (!q || q.options.length <= 2) return;
+    const newOptions = q.options.slice(0, -1);
+    const cleanCorrect = normalizeCorrectAnswer(q.question_type, newOptions, q.correct_answer);
+    handleUpdateQuestion(qIndex, { options: newOptions, correct_answer: cleanCorrect });
+  };
+
+  const handleDeleteQuestion = (qIndex: number) => {
+    const updated = currentSection.questions.filter((_, idx) => idx !== qIndex);
+    handleUpdateCurrentSection({ questions: updated });
+  };
+
+  // Lưu đề thi (DRAFT hoặc PUBLISHED)
+  const handleSaveExam = async (targetStatus?: 'DRAFT' | 'PUBLISHED') => {
+    const saveStatus = targetStatus || status;
+
+    if (!code.trim()) {
+      setMessage({ text: 'Vui lòng nhập Mã đề thi (VD: H11332)!', type: 'error' });
+      return;
+    }
+    if (!title.trim()) {
+      setMessage({ text: 'Vui lòng nhập Tiêu đề đề thi!', type: 'error' });
+      return;
+    }
+    if (sections.length === 0) {
+      setMessage({ text: 'Đề thi phải có ít nhất một phần thi!', type: 'error' });
+      return;
+    }
+
+    try {
+      setSaving(true);
+      const payload = {
+        code: code.trim(),
+        title: title.trim(),
+        description: description.trim(),
+        hsk_level: Number(hskLevel),
+        pass_score: Number(passScore),
+        status: saveStatus,
+        sections: sections.map((sec, secIdx) => ({
+          section_type: sec.section_type,
+          title: sec.title.trim() || `Phần ${secIdx + 1}`,
+          order_index: secIdx + 1,
+          duration_minutes: Number(sec.duration_minutes) || 15,
+          audio_url: sec.section_type === 'LISTENING' ? sec.audio_url || undefined : undefined,
+          questions: sec.questions.map((q, qIdx) => {
+            const nextType = q.question_type?.startsWith('MCQ') ? 'MCQ' : q.question_type;
+            const normOptions =
+              nextType === 'MCQ'
+                ? normalizeMcqOptions(q.options)
+                : nextType === 'TRUE_FALSE'
+                ? q.options?.length
+                  ? q.options
+                  : createDefaultTrueFalseOptions()
+                : [];
+            const normCorrect = normalizeCorrectAnswer(nextType, normOptions, q.correct_answer);
+
+            return {
+              question_number: q.question_number || qIdx + 1,
+              sub_part_label: q.sub_part_label || `Phần ${secIdx + 1}`,
+              question_type: nextType,
+              prompt_text: q.prompt_text,
+              image_url: q.image_url || undefined,
+              audio_url: sec.section_type === 'LISTENING' ? q.audio_url || undefined : undefined,
+              options: normOptions,
+              correct_answer: normCorrect,
+              explanation: q.explanation || undefined,
+              points: Number(q.points) || 5,
+            };
+          }),
+        })),
+      };
+
+      if (editingExamId) {
+        await api.put(`/exams/${editingExamId}`, payload);
+      } else {
+        await api.post<any>('/exams', payload);
+      }
+
+      const successText =
+        saveStatus === 'PUBLISHED'
+          ? editingExamId
+            ? 'Đã cập nhật & xuất bản đề thi thành công!'
+            : 'Đã tạo mới & xuất bản đề thi thành công!'
+          : editingExamId
+          ? 'Đã cập nhật bản nháp đề thi thành công!'
+          : 'Đã lưu bản nháp đề thi thành công!';
+
+      setMessage({ text: successText, type: 'success' });
+      await fetchExams();
+      resetEditorForm();
+      setViewMode('LIST');
+    } catch (err: any) {
+      console.error('Lỗi lưu đề thi:', err);
+      setMessage({ text: err.message || 'Không thể lưu đề thi.', type: 'error' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const toggleAudioPreview = (url: string) => {
+    if (playingAudioUrl === url) {
+      audioPlayerRef.current?.pause();
+      setPlayingAudioUrl(null);
+    } else {
+      setPlayingAudioUrl(url);
+      setTimeout(() => {
+        audioPlayerRef.current?.play().catch(console.error);
+      }, 50);
+    }
+  };
+
+  if (!canManageExams) {
+    return (
+      <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-stone-200 p-8 text-center shadow-sm space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 mx-auto flex items-center justify-center">
+            <ShieldAlert className="w-7 h-7" />
+          </div>
+          <h2 className="text-xl font-bold text-stone-900">403 - Không có quyền truy cập</h2>
+          <p className="text-sm text-stone-600">
+            Chức năng tạo và quản lý đề thi thử HSK chỉ dành riêng cho <strong>Quản trị viên</strong> và <strong>Biên tập viên</strong>.
+          </p>
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-700 text-white text-sm font-semibold hover:bg-rose-800 transition-colors"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4" />
+              <span>Quay lại</span>
             </button>
           )}
-          <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#C41E3A]/10 text-[#C41E3A] text-xs font-bold uppercase tracking-wider">
-              Dành Cho Giáo Viên & Quản Trị
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-display font-black text-slate-900 dark:text-white tracking-tight">
-              Quản Lý Đề Thi Thử HSK (PDF + Audio)
-            </h1>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          {editingExamId && (
-            <button
-              type="button"
-              onClick={handleResetForm}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-white/10 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 cursor-pointer"
-            >
-              Tạo đề mới
-            </button>
-          )}
-          <button
-            type="button"
-            disabled={saving}
-            onClick={handleSaveExam}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#C41E3A] hover:bg-[#A81830] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
-          >
-            {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            <span>{editingExamId ? 'Lưu cập nhật đề thi' : 'Tạo & Xuất bản đề thi'}</span>
-          </button>
         </div>
       </div>
+    );
+  }
 
+  return (
+    <div className="min-h-screen bg-[#FDFBF7] text-stone-900 font-sans pb-24">
+      {/* Audio player ẩn phục vụ nghe thử */}
+      <audio
+        ref={audioPlayerRef}
+        src={resolveMediaUrl(playingAudioUrl || '')}
+        onEnded={() => setPlayingAudioUrl(null)}
+        onError={() => setPlayingAudioUrl(null)}
+      />
+
+      {/* Thông báo dạng Toast */}
       {message && (
         <div
-          className={`p-4 rounded-2xl flex items-center gap-3 text-sm font-medium ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-200 animate-in fade-in slide-in-from-bottom-2 ${
             message.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300'
-              : 'bg-red-50 text-red-800 border border-red-200 dark:bg-red-950/40 dark:text-red-300'
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              : 'bg-rose-50 text-rose-800 border-rose-200'
           }`}
         >
           {message.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           )}
           <span>{message.text}</span>
+          <button
+            type="button"
+            onClick={dismissMessage}
+            aria-label="Đóng thông báo"
+            className="ml-2 text-stone-400 hover:text-stone-600"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 
-      {/* Form Editor */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column: General Info & File Uploads */}
-        <div className="space-y-6">
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#141a22] border border-slate-200 dark:border-white/10 shadow-sm space-y-5">
-            <h2 className="text-lg font-display font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#C41E3A]" />
-              <span>1. Thông tin chung đề thi</span>
-            </h2>
+      {/* HEADER QUẢN TRỊ */}
+      <header className="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80 px-6 py-3.5">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {onBack && (
+              <button
+                onClick={onBack}
+                className="p-2 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-200/50 transition-colors"
+                title="Quay lại"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
+            )}
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded text-xs font-semibold bg-rose-100 text-rose-700">
+                  QUẢN TRỊ VIÊN / BIÊN TẬP VIÊN
+                </span>
+                <h1 className="text-lg font-bold tracking-tight text-stone-900">
+                  Quản lý Đề thi Thử HSK Trực tiếp
+                </h1>
+              </div>
+              <p className="text-xs text-stone-500 mt-0.5">
+                Nhập liệu câu hỏi, audio, hình ảnh & thiết lập thời gian độc lập cho từng kỹ năng
+              </p>
+            </div>
+          </div>
 
-            <div className="space-y-4 text-sm">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Cấp độ HSK *
-                </label>
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                  {(['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'] as const).map((lvl) => (
-                    <button
-                      key={lvl}
-                      type="button"
-                      onClick={() => setHskLevel(lvl)}
-                      className={`py-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
-                        hskLevel === lvl
-                          ? 'bg-[#C41E3A] border-[#C41E3A] text-white shadow-sm'
-                          : 'border-slate-200 dark:border-white/10 hover:border-slate-400 text-slate-700 dark:text-slate-300'
-                      }`}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {viewMode === 'EDITOR' ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('LIST')}
+                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl border border-stone-300 text-stone-700 bg-white hover:bg-stone-50 transition-colors shadow-sm"
+                >
+                  <Layers className="w-4 h-4 text-stone-500" />
+                  <span>Danh sách đề</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewModalOpen(true)}
+                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl border border-rose-300 text-rose-700 bg-rose-50/70 hover:bg-rose-100 transition-colors shadow-sm"
+                >
+                  <Eye className="w-4 h-4 text-rose-600" />
+                  <span>Xem Demo</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => handleSaveExam('DRAFT')}
+                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl border border-stone-300 text-stone-700 bg-white hover:bg-stone-50 shadow-sm transition-colors disabled:opacity-50"
+                >
+                  <Save className="w-4 h-4 text-stone-500" />
+                  <span>Lưu nháp</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => handleSaveExam('PUBLISHED')}
+                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-rose-700 text-white hover:bg-rose-800 shadow-sm transition-all disabled:opacity-50"
+                >
+                  {saving ? (
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="w-4 h-4" />
+                  )}
+                  <span>Xuất bản đề thi</span>
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={handleOpenCreateNew}
+                className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-xl bg-rose-700 text-white hover:bg-rose-800 shadow-sm transition-all"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Tạo Đề Thi Mới</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* NỘI DUNG CHÍNH */}
+      <main className="max-w-7xl mx-auto px-6 pt-6">
+        {viewMode === 'LIST' ? (
+          /* DANH SÁCH ĐỀ THI */
+          <div className="space-y-6">
+            <div className="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h2 className="text-base font-bold text-stone-900">
+                    Danh Sách Đề Thi Thử Hệ Thống
+                  </h2>
+                  <p className="text-xs text-stone-500">
+                    Tổng cộng {exams.length} đề thi đang được lưu trữ trên máy chủ
+                  </p>
+                </div>
+                <button
+                  onClick={fetchExams}
+                  className="p-2 text-stone-500 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition-colors"
+                  title="Làm mới"
+                >
+                  <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+                </button>
+              </div>
+
+              {loading && exams.length === 0 ? (
+                <div className="py-12 text-center text-sm text-stone-500">
+                  <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-rose-600" />
+                  Đang tải danh sách đề thi...
+                </div>
+              ) : exams.length === 0 ? (
+                <div className="py-12 text-center text-stone-500">
+                  <FileText className="w-12 h-12 stroke-[1.2] mx-auto mb-3 text-stone-300" />
+                  <p className="text-sm font-medium">Chưa có đề thi nào trong hệ thống</p>
+                  <p className="text-xs text-stone-400 mt-1 mb-4">
+                    Bắt đầu bằng cách tạo một đề thi thử HSK với các kỹ năng Nghe và Đọc
+                  </p>
+                  <button
+                    onClick={handleOpenCreateNew}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Tạo Đề Thi Mới Ngay</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  {exams.map((ex) => {
+                    const isOpeningDemo = loadingDemoExamId === ex.id;
+                    return (
+                    <div
+                      key={ex.id}
+                      onClick={() => handleOpenListDemo(ex.id)}
+                      title="Bấm để xem demo phòng thi"
+                      className="py-4 px-3.5 rounded-xl border border-stone-100 flex items-center justify-between gap-4 cursor-pointer transition hover:bg-rose-50/30 hover:border-rose-200"
                     >
-                      {lvl}
-                    </button>
-                  ))}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/60 flex items-center justify-center font-bold text-rose-800 text-sm shrink-0">
+                          H{ex.hsk_level}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-semibold text-stone-900 text-sm truncate">
+                              {ex.title}
+                            </span>
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-mono">
+                              {ex.code}
+                            </span>
+                            <span
+                              className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${
+                                ex.status === 'PUBLISHED'
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-amber-100 text-amber-800'
+                              }`}
+                            >
+                              {ex.status === 'PUBLISHED' ? 'Đã xuất bản' : 'Bản nháp'}
+                            </span>
+                            {isOpeningDemo && (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-rose-700 font-medium">
+                                <RefreshCw className="w-3 h-3 animate-spin" />
+                                <span>Đang mở demo...</span>
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-4 text-xs text-stone-500 mt-1">
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-stone-400" />
+                              {Array.isArray(ex.sections) && ex.sections.length > 0
+                                ? ex.sections.reduce(
+                                    (sum: number, s: any) => sum + Number(s?.duration_minutes || 0),
+                                    0
+                                  )
+                                : Number(ex.duration_minutes || 0)}{' '}
+                              phút
+                            </span>
+                            <span>•</span>
+                            <span className="flex items-center gap-1">
+                              <Layers className="w-3 h-3 text-stone-400" />
+                              {ex.sections?.length || 2} kỹ năng
+                            </span>
+                            <span>•</span>
+                            <span>Điểm đạt: {ex.pass_score || 120} điểm</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div
+                        className="flex items-center gap-2 shrink-0"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {ex.status === 'DRAFT' ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleExamStatus(ex, 'PUBLISHED');
+                            }}
+                            className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors"
+                          >
+                            <Send className="w-3.5 h-3.5" />
+                            <span>Xuất bản</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleToggleExamStatus(ex, 'DRAFT');
+                            }}
+                            className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 transition-colors"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            <span>Chuyển về nháp</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleEditExam(ex.id);
+                          }}
+                          className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
+                        >
+                          Chỉnh sửa
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteExam(ex.id, ex.title);
+                          }}
+                          className="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          title="Xóa đề thi"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          /* TRÌNH SOẠN THẢO ĐỀ THI (EDITOR) */
+          <div className="space-y-6">
+            {/* KHU VỰC 1: THÔNG TIN CHUNG ĐỀ THI */}
+            <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-stone-100">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-rose-600" />
+                  <h2 className="text-sm font-bold text-stone-900 uppercase tracking-wide">
+                    1. Thông tin chung Đề thi
+                  </h2>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="text-xs text-stone-500 flex items-center gap-2">
+                    <span>
+                      Tổng thời gian:{' '}
+                      <strong className="text-rose-700 font-bold">{totalDurationMinutes} phút</strong>
+                    </span>
+                    <span>•</span>
+                    <span>
+                      Tổng số câu:{' '}
+                      <strong className="text-stone-800">{totalQuestionsCount} câu</strong>
+                    </span>
+                    <span>•</span>
+                    <span>
+                      Tổng điểm:{' '}
+                      <strong className="text-emerald-700 font-bold">{totalExamScore} điểm</strong>
+                    </span>
+                  </div>
+                  <span
+                    className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
+                      status === 'PUBLISHED'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {status === 'PUBLISHED' ? 'Đã xuất bản' : 'Bản nháp'}
+                  </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Mã đề thi *
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    Mã đề thi <span className="text-rose-600">*</span>
                   </label>
                   <input
                     type="text"
                     value={code}
                     onChange={(e) => setCode(e.target.value.toUpperCase())}
                     placeholder="VD: H11332"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 font-mono text-sm uppercase focus:ring-2 focus:ring-[#C41E3A]/30 focus:border-[#C41E3A] outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 font-mono"
                   />
                 </div>
+
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Thời gian (phút) *
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    Cấp độ HSK
+                  </label>
+                  <select
+                    value={hskLevel}
+                    onChange={(e) => setHskLevel(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white"
+                  >
+                    <option value={1}>HSK 1 (150 từ)</option>
+                    <option value={2}>HSK 2 (300 từ)</option>
+                    <option value={3}>HSK 3 (600 từ)</option>
+                    <option value={4}>HSK 4 (1200 từ)</option>
+                    <option value={5}>HSK 5 (2500 từ)</option>
+                    <option value={6}>HSK 6 (5000+ từ)</option>
+                  </select>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    Tiêu đề đề thi <span className="text-rose-600">*</span>
                   </label>
                   <input
-                    type="number"
-                    value={durationMinutes}
-                    onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                    min={10}
-                    max={180}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:ring-2 focus:ring-[#C41E3A]/30 focus:border-[#C41E3A] outline-none"
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="VD: Đề thi thử HSK 1 – Mã H11332"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Tiêu đề đề thi *
-                </label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="VD: Đề thi thử HSK 1 - Mã H11332"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:ring-2 focus:ring-[#C41E3A]/30 focus:border-[#C41E3A] outline-none"
-                />
-              </div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-1">
+                <div className="md:col-span-3">
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    Mô tả / Hướng dẫn chung
+                  </label>
+                  <input
+                    type="text"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="VD: Đề thi chuẩn hóa định dạng quốc tế gồm 2 phần Nghe và Đọc."
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  />
+                </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Mô tả / Lưu ý
-                </label>
-                <textarea
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  rows={2}
-                  placeholder="VD: Đề gồm 40 câu hỏi (20 câu Nghe, 20 câu Đọc), thời gian 35 phút..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:ring-2 focus:ring-[#C41E3A]/30 focus:border-[#C41E3A] outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Điểm đạt (Pass)
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">
+                    Điểm đạt (Pass Score)
                   </label>
                   <input
                     type="number"
                     value={passScore}
                     onChange={(e) => setPassScore(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:ring-2 focus:ring-[#C41E3A]/30 focus:border-[#C41E3A] outline-none"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                    Trạng thái
-                  </label>
-                  <select
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value as any)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-sm focus:ring-2 focus:ring-[#C41E3A]/30 focus:border-[#C41E3A] outline-none"
-                  >
-                    <option value="PUBLISHED">Công khai (PUBLISHED)</option>
-                    <option value="DRAFT">Bản nháp (DRAFT)</option>
-                  </select>
-                </div>
               </div>
             </div>
-          </div>
 
-          {/* Upload Files Box */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#141a22] border border-slate-200 dark:border-white/10 shadow-sm space-y-5">
-            <h2 className="text-lg font-display font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Upload className="w-5 h-5 text-[#C41E3A]" />
-              <span>2. Bộ File Đề Thi & Audio</span>
-            </h2>
-
-            {/* 1. File Đề PDF */}
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-white">
-                <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400">
-                  <FileText className="w-4 h-4" />
-                  1. File Đề PDF chính *
-                </span>
-                {examPdfUrl ? (
-                  <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-bold">✓ Đã có file</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPreviewPdfUrl(examPdfUrl);
-                        setPreviewPdfTitle('Xem trước File Đề Thi PDF');
-                      }}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C41E3A] hover:underline cursor-pointer"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Xem trước PDF</span>
-                    </button>
-                  </div>
-                ) : null}
-              </div>
-
-              <input
-                type="file"
-                accept=".pdf"
-                onChange={(e) => handleFileUpload(e, 'exam_pdf')}
-                disabled={uploadingPdf}
-                className="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#C41E3A] file:text-white hover:file:bg-[#A81830] cursor-pointer"
-              />
-              <input
-                type="text"
-                value={examPdfUrl}
-                onChange={(e) => setExamPdfUrl(e.target.value)}
-                placeholder="Hoặc dán URL: /uploads/exams/H11332.pdf"
-                className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 outline-none font-mono"
-              />
-            </div>
-
-            {/* 2. File Nghe Audio MP3 */}
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-white">
-                <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-                  <Headphones className="w-4 h-4" />
-                  2. File Nghe Audio MP3 (Tùy chọn)
-                </span>
-                {audioUrl && <span className="text-emerald-600 font-bold">✓ Đã có file</span>}
-              </div>
-
-              <input
-                type="file"
-                accept="audio/*,.mp3,.m4a,.wav"
-                onChange={(e) => handleFileUpload(e, 'audio')}
-                disabled={uploadingAudio}
-                className="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
-              />
-              <input
-                type="text"
-                value={audioUrl}
-                onChange={(e) => setAudioUrl(e.target.value)}
-                placeholder="Hoặc dán URL: /uploads/exams/H11332.mp3"
-                className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 outline-none font-mono"
-              />
-
-              {/* Nghe thử Audio ngay sau khi tải */}
-              {audioUrl && (
-                <div className="mt-2 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1.5">
-                      <Volume2 className="w-3.5 h-3.5 text-blue-600" />
-                      <span>Trình nghe thử Audio đề thi:</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={togglePlayAudioPreview}
-                      className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-all"
-                    >
-                      {isPreviewAudioPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
-                      <span>{isPreviewAudioPlaying ? 'Dừng phát' : 'Nghe thử'}</span>
-                    </button>
-                  </div>
-                  <audio
-                    ref={audioPreviewRef}
-                    src={audioUrl}
-                    controls
-                    onEnded={() => setIsPreviewAudioPlaying(false)}
-                    onPause={() => setIsPreviewAudioPlaying(false)}
-                    onPlay={() => setIsPreviewAudioPlaying(true)}
-                    className="w-full h-8"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* 3. File Đáp Án PDF */}
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/5 space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-white">
-                <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-                  <FileText className="w-4 h-4" />
-                  3. File Đáp Án & Transcript PDF (Tùy chọn)
-                </span>
-                {answerPdfUrl ? (
-                  <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-bold">✓ Đã có file</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPreviewPdfUrl(answerPdfUrl);
-                        setPreviewPdfTitle('Xem trước File Đáp Án & Transcript PDF');
-                      }}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 hover:underline cursor-pointer"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Xem trước PDF</span>
-                    </button>
-                  </div>
-                ) : null}
-              </div>
-
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                Chỉ hiển thị và tự động mở khóa cho học viên sau khi hoàn tất nộp bài thi.
-              </p>
-              <input
-                type="file"
-                accept=".pdf"
-                onChange={(e) => handleFileUpload(e, 'answer_pdf')}
-                disabled={uploadingAnswerPdf}
-                className="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer"
-              />
-              <input
-                type="text"
-                value={answerPdfUrl}
-                onChange={(e) => setAnswerPdfUrl(e.target.value)}
-                placeholder="Hoặc dán URL: /uploads/exams/H11332_answer.pdf"
-                className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 outline-none font-mono"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column (2 cols): Sections & Question Builder */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#141a22] border border-slate-200 dark:border-white/10 shadow-sm space-y-6">
-            {/* Header with Section Score Summary */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-white/10">
-              <div className="space-y-1">
+            {/* KHU VỰC 2: SECTION TABS (CÁC PHẦN THI KỸ NĂNG) */}
+            <div className="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3 border-b border-stone-100 bg-white">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-display font-extrabold text-slate-900 dark:text-white">
-                    3. Cấu hình Phiếu Trả Lời & Thang Điểm
+                  <Layers className="w-4 h-4 text-rose-600" />
+                  <h2 className="text-sm font-bold text-stone-900 uppercase tracking-wide">
+                    2. Cấu hình phần thi &amp; câu hỏi
                   </h2>
-                  <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#C41E3A]/10 text-[#C41E3A]">
-                    {totalQuestionsCount} câu | Tổng: {totalCalculatedScore}đ
-                  </span>
-                </div>
-                {/* Realtime section breakdown */}
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  {sections.map((sec, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-semibold"
-                    >
-                      {sec.title.split(':')[0]}: <b>{sec.questions.length} câu</b> ({sectionScores[idx]}đ)
-                    </span>
-                  ))}
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleAddWritingSection}
-                className="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border border-purple-200 transition-colors cursor-pointer"
-              >
-                + Thêm Phần 3: Viết (书写)
-              </button>
-            </div>
+              <div className="flex items-center justify-between border-b border-stone-200 px-5 pt-3 bg-stone-50/60">
+                <div className="flex items-center gap-1.5 overflow-x-auto">
+                  {sections.map((sec, idx) => {
+                    const isActive = activeSectionTab === idx;
+                    const Icon =
+                      sec.section_type === 'LISTENING'
+                        ? Headphones
+                        : sec.section_type === 'READING'
+                        ? BookOpen
+                        : PenTool;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => setActiveSectionTab(idx)}
+                        className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 ${
+                          isActive
+                            ? 'bg-white text-rose-700 border-rose-600 shadow-sm'
+                            : 'text-stone-500 hover:text-stone-800 border-transparent hover:bg-stone-100/60'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span>{sec.title}</span>
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-stone-100 text-stone-600 font-normal">
+                          {sec.questions.length} câu • {sec.duration_minutes}p
+                        </span>
+                      </button>
+                    );
+                  })}
 
-            {/* Section Tabs */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
-              {sections.map((sec, idx) => (
-                <div key={idx} className="flex items-center">
+                  {!sections.some((s) => s.section_type === 'WRITING') && (
+                    <button
+                      onClick={handleAddWritingSection}
+                      className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-rose-600 hover:text-rose-800 hover:bg-rose-50/50 rounded-lg transition-colors ml-2"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Thêm Phần 3: Viết (HSK 3–6)</span>
+                    </button>
+                  )}
+                </div>
+
+                {sections.length > 1 && (
                   <button
-                    type="button"
-                    onClick={() => setActiveSectionTab(idx)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                      activeSectionTab === idx
-                        ? 'bg-[#C41E3A] text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
-                    }`}
+                    onClick={() => handleRemoveSection(activeSectionTab)}
+                    className="text-xs text-stone-400 hover:text-rose-600 flex items-center gap-1 transition-colors px-2 py-1"
+                    title="Xóa phần này"
                   >
-                    <span>{sec.title}</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
-                      {sec.questions.length} câu ({sectionScores[idx]}đ)
-                    </span>
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Xóa phần này</span>
                   </button>
-                  {sections.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveSection(idx)}
-                      title="Xóa phần này"
-                      className="ml-1 p-1 text-slate-400 hover:text-red-600 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
+                )}
+              </div>
 
-            {/* Quick Bulk Generator Tool */}
-            {sections[activeSectionTab] && (
-              <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/50 space-y-3.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-300">
-                    <Sparkles className="w-4 h-4 text-amber-600" />
-                    <span>Bộ tạo nhanh hàng loạt vào "{sections[activeSectionTab].title}"</span>
-                  </div>
-
-                  {/* Mode Selector */}
-                  <div className="flex items-center gap-1 text-[11px] font-bold">
-                    <button
-                      type="button"
-                      onClick={() => setBatchMode('range')}
-                      className={`px-2 py-0.5 rounded-md cursor-pointer ${
-                        batchMode === 'range'
-                          ? 'bg-amber-600 text-white'
-                          : 'bg-white/60 text-amber-800 hover:bg-white'
-                      }`}
-                    >
-                      Từ câu X đến câu Y
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setBatchMode('count')}
-                      className={`px-2 py-0.5 rounded-md cursor-pointer ${
-                        batchMode === 'count'
-                          ? 'bg-amber-600 text-white'
-                          : 'bg-white/60 text-amber-800 hover:bg-white'
-                      }`}
-                    >
-                      Theo số lượng
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-                  {batchMode === 'range' ? (
-                    <>
-                      <div>
-                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                          Từ câu số:
-                        </label>
-                        <input
-                          type="number"
-                          value={batchFromQuestion}
-                          onChange={(e) => setBatchFromQuestion(Math.max(1, Number(e.target.value)))}
-                          min={1}
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-white/5 font-bold"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                          Đến câu số:
-                        </label>
-                        <input
-                          type="number"
-                          value={batchToQuestion}
-                          onChange={(e) => setBatchToQuestion(Math.max(1, Number(e.target.value)))}
-                          min={1}
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-white/5 font-bold"
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                        Số lượng câu cần thêm:
-                      </label>
-                      <input
-                        type="number"
-                        value={batchCount}
-                        onChange={(e) => setBatchCount(Math.max(1, Number(e.target.value)))}
-                        min={1}
-                        max={60}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-white/5 font-bold"
-                      />
-                    </div>
-                  )}
-
+              {/* Cấu hình chi tiết của Phần đang chọn */}
+              <div className="p-5 border-b border-stone-100 bg-[#FCFBF8]">
+                <div
+                  className={`grid grid-cols-1 ${
+                    currentSection.section_type === 'LISTENING' ? 'md:grid-cols-3' : 'md:grid-cols-2'
+                  } gap-4`}
+                >
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                      Dạng câu hỏi:
-                    </label>
-                    <select
-                      value={batchType}
-                      onChange={(e) => setBatchType(e.target.value as any)}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-white/5 font-bold"
-                    >
-                      <option value="MCQ_ABCD">Trắc nghiệm A/B/C/D</option>
-                      <option value="TRUE_FALSE">Đúng / Sai (✓ / ✗)</option>
-                      <option value="MCQ_ABCDEF">Ghép tranh A–F</option>
-                      <option value="WRITING_FILL">Viết điền từ / sắp xếp</option>
-                      <option value="WRITING_ESSAY">Viết câu / đoạn văn</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
-                      Điểm mỗi câu:
+                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                      Tiêu đề phần thi
                     </label>
                     <input
-                      type="number"
-                      step={0.5}
-                      value={batchPoints}
-                      onChange={(e) => setBatchPoints(Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-white dark:bg-white/5 font-bold"
+                      type="text"
+                      value={currentSection.title}
+                      onChange={(e) => handleUpdateCurrentSection({ title: e.target.value })}
+                      className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500"
                     />
                   </div>
 
-                  <div className="flex items-end col-span-2 sm:col-span-1">
-                    <button
-                      type="button"
-                      onClick={handleBatchGenerate}
-                      className="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm cursor-pointer transition-colors"
-                    >
-                      {batchMode === 'range'
-                        ? `+ Tạo ${Math.max(0, batchToQuestion - batchFromQuestion + 1)} câu`
-                        : `+ Tạo ${batchCount} câu`}
-                    </button>
+                  <div>
+                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                      Thời gian làm bài riêng (Phút) <span className="text-rose-600">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="number"
+                        min={1}
+                        max={120}
+                        value={currentSection.duration_minutes}
+                        onChange={(e) =>
+                          handleUpdateCurrentSection({
+                            duration_minutes: Math.max(1, Number(e.target.value)),
+                          })
+                        }
+                        className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 pr-12 font-medium"
+                      />
+                      <span className="absolute right-3 top-2 text-[11px] text-stone-400">phút</span>
+                    </div>
                   </div>
+
+                  {/* File Audio chung toàn phần (chỉ hiển thị cho Phần Nghe) */}
+                  {currentSection.section_type === 'LISTENING' && (
+                    <div>
+                      <label className="block text-xs font-semibold text-stone-700 mb-1">
+                        File Audio toàn phần (Khuyên dùng)
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={currentSection.audio_url || ''}
+                          onChange={(e) =>
+                            handleUpdateCurrentSection({ audio_url: e.target.value })
+                          }
+                          placeholder="Link file audio hoặc tải lên..."
+                          className="flex-1 px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-mono"
+                        />
+                        <label className="cursor-pointer px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium flex items-center gap-1 transition-colors">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Tải</span>
+                          <input
+                            type="file"
+                            accept=".mp3,.m4a,.wav,.ogg,.aac"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = '';
+                              if (file) {
+                                handleUploadFile(
+                                  file,
+                                  (url) => handleUpdateCurrentSection({ audio_url: url }),
+                                  `section-audio-${activeSectionTab}`,
+                                  'audio'
+                                );
+                              }
+                            }}
+                          />
+                        </label>
+                        {currentSection.audio_url && (
+                          <button
+                            type="button"
+                            onClick={() => toggleAudioPreview(currentSection.audio_url!)}
+                            className="p-1.5 rounded-lg text-stone-600 hover:text-rose-600 hover:bg-rose-50"
+                            title="Nghe thử audio"
+                          >
+                            {playingAudioUrl === currentSection.audio_url ? (
+                              <Pause className="w-4 h-4 text-rose-600" />
+                            ) : (
+                              <Play className="w-4 h-4" />
+                            )}
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-stone-400 mt-1">
+                        Hỗ trợ MP3, M4A, WAV, OGG, AAC (tối đa 50MB)
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
-            )}
 
-            {/* Questions Table */}
-            {sections[activeSectionTab] && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span>
-                    Danh sách câu hỏi của <b>{sections[activeSectionTab].title}</b> (
-                    {sections[activeSectionTab].questions.length} câu)
-                  </span>
+              {/* KHU VỰC 3: TRÌNH SOẠN THẢO DANH SÁCH CÂU HỎI TRỰC TIẾP */}
+              <div className="p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-rose-600" />
+                    <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wide">
+                      Danh sách câu hỏi: {currentSection.title} ({currentSection.questions.length} câu)
+                    </h3>
+                  </div>
                   <button
-                    type="button"
-                    onClick={() => {
-                      const updated = [...sections];
-                      const currentQ = updated[activeSectionTab].questions;
-                      const nextNum =
-                        currentQ.length > 0
-                          ? Math.max(...currentQ.map((q) => q.question_number)) + 1
-                          : 1;
-                      currentQ.push({
-                        question_number: nextNum,
-                        question_type: 'MCQ_ABCD',
-                        prompt_text: `Câu ${nextNum}`,
-                        options: ['A', 'B', 'C', 'D'],
-                        correct_answer: 'A',
-                        points: 2.5,
-                      });
-                      setSections(updated);
-                    }}
-                    className="inline-flex items-center gap-1 font-bold text-[#C41E3A] hover:underline cursor-pointer"
+                    onClick={handleAddQuestion}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    <span>Thêm 1 câu lẻ</span>
+                    <span>Thêm câu hỏi</span>
                   </button>
                 </div>
 
-                {sections[activeSectionTab].questions.length === 0 ? (
-                  <div className="p-8 text-center border-2 border-dashed border-slate-200 dark:border-white/10 rounded-2xl text-slate-400 text-sm space-y-2">
-                    <p>Phần này chưa có câu hỏi nào.</p>
-                    <p className="text-xs text-slate-500">
-                      Sử dụng công cụ "Bộ tạo nhanh" ở trên để sinh hàng loạt câu hỏi trong vài giây!
+                {currentSection.questions.length === 0 ? (
+                  <div className="py-10 text-center border-2 border-dashed border-stone-200 rounded-2xl">
+                    <p className="text-xs text-stone-500 font-medium">
+                      Phần thi này chưa có câu hỏi nào.
                     </p>
+                    <button
+                      onClick={handleAddQuestion}
+                      className="mt-3 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Thêm câu hỏi đầu tiên</span>
+                    </button>
                   </div>
                 ) : (
-                  <div className="space-y-3 max-h-[550px] overflow-y-auto pr-1">
-                    {sections[activeSectionTab].questions.map((q, qIndex) => (
+                  <div className="space-y-4">
+                    {currentSection.questions.map((q, qIdx) => (
                       <div
-                        key={qIndex}
-                        className="p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-white/5 hover:border-[#C41E3A]/40 transition-all space-y-2 text-xs"
+                        key={q.id || `q-${qIdx}`}
+                        className="bg-white border border-stone-200 rounded-2xl p-4 shadow-sm hover:border-stone-300 transition-colors space-y-3"
                       >
-                        <div className="flex flex-wrap items-center gap-3">
-                          {/* Question Number */}
-                          <div className="w-16">
-                            <label className="block text-[10px] font-bold text-slate-500">Số câu</label>
-                            <input
-                              type="number"
-                              value={q.question_number}
-                              onChange={(e) => {
-                                const updated = [...sections];
-                                updated[activeSectionTab].questions[qIndex].question_number = Number(
-                                  e.target.value
-                                );
-                                setSections(updated);
-                              }}
-                              className="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white dark:bg-white/5 font-bold text-center"
-                            />
-                          </div>
-
-                          {/* Question Type */}
-                          <div className="w-36">
-                            <label className="block text-[10px] font-bold text-slate-500">
-                              Dạng câu hỏi
-                            </label>
-                            <select
-                              value={q.question_type}
-                              onChange={(e) => {
-                                const updated = [...sections];
-                                const newType = e.target.value as any;
-                                updated[activeSectionTab].questions[qIndex].question_type = newType;
-                                if (newType === 'TRUE_FALSE') {
-                                  updated[activeSectionTab].questions[qIndex].options = ['✓', '✗'];
-                                  updated[activeSectionTab].questions[qIndex].correct_answer = 'TRUE';
-                                } else if (newType === 'MCQ_ABCDEF') {
-                                  updated[activeSectionTab].questions[qIndex].options = [
-                                    'A',
-                                    'B',
-                                    'C',
-                                    'D',
-                                    'E',
-                                    'F',
-                                  ];
-                                  updated[activeSectionTab].questions[qIndex].correct_answer = 'A';
-                                } else if (newType === 'MCQ_ABCD') {
-                                  updated[activeSectionTab].questions[qIndex].options = [
-                                    'A',
-                                    'B',
-                                    'C',
-                                    'D',
-                                  ];
-                                  updated[activeSectionTab].questions[qIndex].correct_answer = 'A';
-                                }
-                                setSections(updated);
-                              }}
-                              className="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white dark:bg-white/5 font-semibold text-[11px]"
-                            >
-                              <option value="MCQ_ABCD">A / B / C / D</option>
-                              <option value="TRUE_FALSE">Đúng / Sai (✓ / ✗)</option>
-                              <option value="MCQ_ABCDEF">Ghép A – F</option>
-                              <option value="WRITING_FILL">Viết điền từ</option>
-                              <option value="WRITING_ESSAY">Viết câu / đoạn</option>
-                            </select>
-                          </div>
-
-                          {/* Correct Answer */}
-                          <div className="flex-1 min-w-[160px]">
-                            <label className="block text-[10px] font-bold text-slate-500">
-                              Đáp án đúng * (Click chọn nhanh hoặc nhập)
-                            </label>
-                            {q.question_type === 'TRUE_FALSE' ? (
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const updated = [...sections];
-                                    updated[activeSectionTab].questions[qIndex].correct_answer = 'TRUE';
-                                    setSections(updated);
-                                  }}
-                                  className={`px-3 py-1 rounded-lg font-bold border transition-all cursor-pointer ${
-                                    q.correct_answer === 'TRUE'
-                                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                                      : 'border-slate-200 bg-white text-slate-600 hover:border-emerald-500'
-                                  }`}
-                                >
-                                  ✓ Đúng
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const updated = [...sections];
-                                    updated[activeSectionTab].questions[qIndex].correct_answer = 'FALSE';
-                                    setSections(updated);
-                                  }}
-                                  className={`px-3 py-1 rounded-lg font-bold border transition-all cursor-pointer ${
-                                    q.correct_answer === 'FALSE'
-                                      ? 'bg-red-600 text-white border-red-600 shadow-xs'
-                                      : 'border-slate-200 bg-white text-slate-600 hover:border-red-500'
-                                  }`}
-                                >
-                                  ✗ Sai
-                                </button>
-                              </div>
-                            ) : q.question_type === 'MCQ_ABCD' || q.question_type === 'MCQ_ABCDEF' ? (
-                              <div className="flex items-center gap-1">
-                                {(q.options || ['A', 'B', 'C', 'D']).map((opt) => (
-                                  <button
-                                    key={opt}
-                                    type="button"
-                                    onClick={() => {
-                                      const updated = [...sections];
-                                      updated[activeSectionTab].questions[qIndex].correct_answer = opt;
-                                      setSections(updated);
-                                    }}
-                                    className={`w-7 h-7 rounded-lg font-bold border flex items-center justify-center transition-all cursor-pointer ${
-                                      q.correct_answer === opt
-                                        ? 'bg-[#C41E3A] text-white border-[#C41E3A] shadow-xs'
-                                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
-                                    }`}
-                                  >
-                                    {opt}
-                                  </button>
-                                ))}
-                              </div>
-                            ) : (
+                        {/* Tiêu đề & Công cụ câu hỏi */}
+                        <div className="flex items-center justify-between pb-2 border-b border-stone-100">
+                          <div className="flex items-center gap-3">
+                            <span className="w-7 h-7 rounded-lg bg-stone-900 text-white font-bold text-xs flex items-center justify-center">
+                              {q.question_number}
+                            </span>
+                            <div className="flex items-center gap-2">
                               <input
                                 type="text"
-                                value={q.correct_answer || ''}
-                                onChange={(e) => {
-                                  const updated = [...sections];
-                                  updated[activeSectionTab].questions[qIndex].correct_answer =
-                                    e.target.value;
-                                  setSections(updated);
-                                }}
-                                placeholder="VD: 苹果 | 苹果汁"
-                                className="w-full px-2.5 py-1 rounded-lg border border-slate-200 bg-white dark:bg-white/5 font-medium"
+                                value={q.sub_part_label}
+                                onChange={(e) =>
+                                  handleUpdateQuestion(qIdx, { sub_part_label: e.target.value })
+                                }
+                                placeholder="Nhãn nhóm (VD: Phần 1 · câu 1–5)"
+                                className="px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-medium text-stone-700 w-48 focus:outline-none focus:ring-1 focus:ring-rose-500"
                               />
-                            )}
+                              <select
+                                value={q.question_type.startsWith('MCQ') ? 'MCQ' : q.question_type}
+                                onChange={(e) =>
+                                  handleUpdateQuestion(qIdx, {
+                                    question_type: e.target.value as QuestionType,
+                                  })
+                                }
+                                className="px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-medium bg-stone-50 text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500"
+                              >
+                                <option value="TRUE_FALSE">{formatQuestionTypeLabel('TRUE_FALSE')}</option>
+                                <option value="MCQ">{formatQuestionTypeLabel('MCQ')}</option>
+                                <option value="WRITING_FILL">{formatQuestionTypeLabel('WRITING_FILL')}</option>
+                                <option value="WRITING_ESSAY">{formatQuestionTypeLabel('WRITING_ESSAY')}</option>
+                              </select>
+                            </div>
                           </div>
 
-                          {/* Points */}
-                          <div className="w-20">
-                            <label className="block text-[10px] font-bold text-slate-500">Điểm</label>
-                            <input
-                              type="number"
-                              step={0.5}
-                              value={q.points}
-                              onChange={(e) => {
-                                const updated = [...sections];
-                                updated[activeSectionTab].questions[qIndex].points = Number(
-                                  e.target.value
-                                );
-                                setSections(updated);
-                              }}
-                              className="w-full px-2 py-1 rounded-lg border border-slate-200 bg-white dark:bg-white/5 font-bold text-center text-[#C41E3A]"
-                            />
+                          <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1 text-xs text-stone-500">
+                              <span>Điểm:</span>
+                              <input
+                                type="number"
+                                min={1}
+                                max={50}
+                                value={q.points}
+                                onChange={(e) =>
+                                  handleUpdateQuestion(qIdx, { points: Number(e.target.value) })
+                                }
+                                className="w-14 px-1.5 py-0.5 rounded border border-stone-200 text-xs font-semibold text-center focus:outline-none focus:ring-1 focus:ring-rose-500"
+                              />
+                            </div>
+                            <button
+                              onClick={() => handleClonePreviousQuestion(qIdx)}
+                              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 transition-colors"
+                              title="Tạo nhanh câu tiếp theo với định dạng tương tự"
+                            >
+                              <Copy className="w-3 h-3 text-stone-500" />
+                              <span>Nhân bản câu</span>
+                            </button>
+                            <button
+                              onClick={() => handleDeleteQuestion(qIdx)}
+                              className="p-1 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              title="Xóa câu hỏi"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
                           </div>
-
-                          {/* Delete Question */}
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const updated = [...sections];
-                              updated[activeSectionTab].questions.splice(qIndex, 1);
-                              setSections(updated);
-                            }}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer self-end mb-0.5"
-                            title="Xóa câu này"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
                         </div>
 
-                        {/* Optional Explanation Field */}
+                        {/* Nội dung câu hỏi (Prompt Text) */}
+                        <div>
+                          <label className="block text-[11px] font-semibold text-stone-600 mb-1">
+                            Nội dung câu hỏi / Chữ Hán / Pinyin
+                          </label>
+                          <textarea
+                            rows={2}
+                            value={q.prompt_text}
+                            onChange={(e) =>
+                              handleUpdateQuestion(qIdx, { prompt_text: e.target.value })
+                            }
+                            placeholder="Nhập nội dung đề bài, chữ Hán, Pinyin hoặc câu chứa chỗ trống..."
+                            className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-sans"
+                          />
+                        </div>
+
+                        {/* File Đính kèm của câu: Hình ảnh minh họa & Audio riêng (chỉ Phần Nghe) */}
+                        <div
+                          className={`grid grid-cols-1 ${
+                            currentSection.section_type === 'LISTENING' ? 'md:grid-cols-2' : ''
+                          } gap-3 bg-stone-50/70 p-2.5 rounded-xl border border-stone-100`}
+                        >
+                          {/* Hình ảnh câu hỏi */}
+                          <div className="w-full">
+                            <label className="block text-[11px] font-semibold text-stone-600 mb-1 flex items-center gap-1">
+                              <ImageIcon className="w-3 h-3 text-stone-400" />
+                              <span>Hình ảnh minh họa (rất quan trọng cho HSK 1–2)</span>
+                            </label>
+                            <div className="flex items-center gap-2">
+                              <input
+                                type="text"
+                                value={q.image_url || ''}
+                                onChange={(e) =>
+                                  handleUpdateQuestion(qIdx, { image_url: e.target.value })
+                                }
+                                placeholder="Link hình ảnh hoặc tải lên..."
+                                className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-rose-500"
+                              />
+                              <label className="cursor-pointer px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 flex items-center gap-1 transition-colors">
+                                <Upload className="w-3 h-3" />
+                                <span>Tải</span>
+                                <input
+                                  type="file"
+                                  accept=".jpg,.jpeg,.png,.webp,.gif"
+                                  className="hidden"
+                                  onChange={(e) => {
+                                    const file = e.target.files?.[0];
+                                    e.target.value = '';
+                                    if (file) {
+                                      handleUploadFile(
+                                        file,
+                                        (url) => handleUpdateQuestion(qIdx, { image_url: url }),
+                                        `q-img-${qIdx}`,
+                                        'image'
+                                      );
+                                    }
+                                  }}
+                                />
+                              </label>
+                              {q.image_url && (
+                                <img
+                                  src={resolveMediaUrl(q.image_url)}
+                                  alt="Preview"
+                                  className="w-8 h-8 rounded object-cover border border-stone-200"
+                                />
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Audio riêng của câu hỏi (chỉ hiển thị cho Phần Nghe) */}
+                          {currentSection.section_type === 'LISTENING' && (
+                            <div>
+                              <label className="block text-[11px] font-semibold text-stone-600 mb-1 flex items-center gap-1">
+                                <Volume2 className="w-3 h-3 text-stone-400" />
+                                <span>Audio riêng câu hỏi (tùy chọn)</span>
+                              </label>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="text"
+                                  value={q.audio_url || ''}
+                                  onChange={(e) =>
+                                    handleUpdateQuestion(qIdx, { audio_url: e.target.value })
+                                  }
+                                  placeholder="Link file audio riêng của câu..."
+                                  className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                />
+                                <label className="cursor-pointer px-2 py-1 rounded-lg bg-white border border-stone-200 text-xs font-medium text-stone-700 hover:bg-stone-100 flex items-center gap-1 transition-colors">
+                                  <Upload className="w-3 h-3" />
+                                  <span>Tải</span>
+                                  <input
+                                    type="file"
+                                    accept=".mp3,.m4a,.wav,.ogg,.aac"
+                                    className="hidden"
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0];
+                                      e.target.value = '';
+                                      if (file) {
+                                        handleUploadFile(
+                                          file,
+                                          (url) => handleUpdateQuestion(qIdx, { audio_url: url }),
+                                          `q-audio-${qIdx}`,
+                                          'audio'
+                                        );
+                                      }
+                                    }}
+                                  />
+                                </label>
+                                {q.audio_url && (
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleAudioPreview(q.audio_url!)}
+                                    className="p-1 rounded text-stone-500 hover:text-rose-600"
+                                  >
+                                    {playingAudioUrl === q.audio_url ? (
+                                      <Pause className="w-4 h-4 text-rose-600" />
+                                    ) : (
+                                      <Play className="w-4 h-4" />
+                                    )}
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Danh sách lựa chọn và đáp án đúng (Options & Correct Answer) */}
+                        <div className="space-y-2 pt-1">
+                          <label className="block text-[11px] font-semibold text-stone-700">
+                            Lựa chọn & Đáp án đúng <span className="text-rose-600">*</span>
+                          </label>
+
+                          {q.question_type === 'TRUE_FALSE' ? (
+                            <div className="flex items-center gap-4">
+                              <label
+                                className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
+                                  q.correct_answer === 'TRUE'
+                                    ? 'bg-emerald-50 border-emerald-500 text-emerald-800 ring-2 ring-emerald-500/20'
+                                    : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name={`correct-${qIdx}`}
+                                  checked={q.correct_answer === 'TRUE'}
+                                  onChange={() =>
+                                    handleUpdateQuestion(qIdx, { correct_answer: 'TRUE' })
+                                  }
+                                  className="text-emerald-600 focus:ring-emerald-500"
+                                />
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span className="font-bold text-emerald-600">✓</span>
+                                  <span>Đúng (对)</span>
+                                </span>
+                              </label>
+
+                              <label
+                                className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
+                                  q.correct_answer === 'FALSE'
+                                    ? 'bg-rose-50 border-rose-500 text-rose-800 ring-2 ring-rose-500/20'
+                                    : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50'
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name={`correct-${qIdx}`}
+                                  checked={q.correct_answer === 'FALSE'}
+                                  onChange={() =>
+                                    handleUpdateQuestion(qIdx, { correct_answer: 'FALSE' })
+                                  }
+                                  className="text-rose-600 focus:ring-rose-500"
+                                />
+                                <span className="inline-flex items-center gap-1.5">
+                                  <span className="font-bold text-rose-600">✗</span>
+                                  <span>Sai (错)</span>
+                                </span>
+                              </label>
+                            </div>
+                          ) : q.question_type === 'WRITING_FILL' ||
+                            q.question_type === 'WRITING_ESSAY' ? (
+                            <div>
+                              <input
+                                type="text"
+                                value={q.correct_answer}
+                                onChange={(e) =>
+                                  handleUpdateQuestion(qIdx, { correct_answer: e.target.value })
+                                }
+                                placeholder="Nhập đáp án chuẩn hoặc từ cần điền..."
+                                className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium"
+                              />
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                              {q.options.map((opt, optIdx) => (
+                                <div
+                                  key={opt.key}
+                                  className={`flex items-center gap-2 p-2 rounded-xl border transition-all ${
+                                    q.correct_answer === opt.key
+                                      ? 'bg-emerald-50/60 border-emerald-400 ring-1 ring-emerald-400'
+                                      : 'bg-stone-50/50 border-stone-200'
+                                  }`}
+                                >
+                                  <label
+                                    className="cursor-pointer flex items-center justify-center w-6 h-6 rounded-full font-bold text-xs"
+                                    title="Chọn làm đáp án đúng"
+                                  >
+                                    <input
+                                      type="radio"
+                                      name={`correct-${qIdx}`}
+                                      checked={q.correct_answer === opt.key}
+                                      onChange={() =>
+                                        handleUpdateQuestion(qIdx, { correct_answer: opt.key })
+                                      }
+                                      className="text-emerald-600 focus:ring-emerald-500"
+                                    />
+                                  </label>
+
+                                  <span className="font-bold text-xs text-stone-800 w-4">
+                                    {opt.key}.
+                                  </span>
+
+                                  <input
+                                    type="text"
+                                    value={opt.text}
+                                    onChange={(e) => {
+                                      const updatedOpts = [...q.options];
+                                      updatedOpts[optIdx] = { ...opt, text: e.target.value };
+                                      handleUpdateQuestion(qIdx, { options: updatedOpts });
+                                    }}
+                                    placeholder={`Nội dung lựa chọn ${opt.key}...`}
+                                    className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                  />
+
+                                  {/* Upload hình ảnh cho từng lựa chọn (HSK 1-2 thường có hình ảnh cho đáp án) */}
+                                  <label className="cursor-pointer p-1 rounded hover:bg-stone-200 text-stone-500" title="Tải ảnh cho lựa chọn này">
+                                    <ImageIcon className="w-3.5 h-3.5" />
+                                    <input
+                                      type="file"
+                                      accept=".jpg,.jpeg,.png,.webp,.gif"
+                                      className="hidden"
+                                      onChange={(e) => {
+                                        const file = e.target.files?.[0];
+                                        e.target.value = '';
+                                        if (file) {
+                                          handleUploadFile(
+                                            file,
+                                            (url) => {
+                                              const updatedOpts = [...q.options];
+                                              updatedOpts[optIdx] = { ...opt, imageUrl: url };
+                                              handleUpdateQuestion(qIdx, { options: updatedOpts });
+                                            },
+                                            `opt-${qIdx}-${optIdx}`,
+                                            'image'
+                                          );
+                                        }
+                                      }}
+                                    />
+                                  </label>
+
+                                  {opt.imageUrl && (
+                                    <img
+                                      src={resolveMediaUrl(opt.imageUrl)}
+                                      alt="Option Preview"
+                                      className="w-6 h-6 rounded object-cover border border-stone-200"
+                                    />
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Nút thêm / bớt lựa chọn động cho MCQ */}
+                          {q.question_type.startsWith('MCQ') && (
+                            <div className="flex items-center gap-2 pt-1">
+                              {q.options.length < 10 && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleAddOptionToQuestion(qIdx)}
+                                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium transition-colors"
+                                >
+                                  <Plus className="w-3 h-3 text-emerald-600" />
+                                  <span>Thêm lựa chọn ({OPTION_KEYS[q.options.length]})</span>
+                                </button>
+                              )}
+                              {q.options.length > 2 && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveOptionFromQuestion(qIdx)}
+                                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-rose-50 text-stone-600 hover:text-rose-600 text-xs font-medium transition-colors"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                  <span>Bớt lựa chọn cuối</span>
+                                </button>
+                              )}
+                              <span className="text-[11px] text-stone-400">
+                                ({q.options.length}/10 lựa chọn)
+                              </span>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Giải thích / Lời dịch chi tiết */}
                         <div className="pt-1">
-                          <input
-                            type="text"
+                          <label className="block text-[11px] font-semibold text-stone-600 mb-1">
+                            Lời giải thích / Bản dịch chi tiết (học sinh xem sau khi nộp bài)
+                          </label>
+                          <textarea
+                            rows={1}
                             value={q.explanation || ''}
-                            onChange={(e) => {
-                              const updated = [...sections];
-                              updated[activeSectionTab].questions[qIndex].explanation = e.target.value;
-                              setSections(updated);
-                            }}
-                            placeholder="Giải thích / transcript đáp án cho câu này (hiển thị khi học viên xem kết quả)..."
-                            className="w-full px-2.5 py-1 text-[11px] rounded-lg border border-slate-200/80 dark:border-white/5 bg-white/70 dark:bg-white/5 text-slate-600 dark:text-slate-300 outline-none focus:border-[#C41E3A]"
+                            onChange={(e) =>
+                              handleUpdateQuestion(qIdx, { explanation: e.target.value })
+                            }
+                            placeholder="Giải thích ngữ pháp, từ vựng hoặc bản dịch câu hỏi..."
+                            className="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-sans"
                           />
                         </div>
                       </div>
@@ -1206,140 +1862,77 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   </div>
                 )}
               </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Existing Exams Table */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-[#141a22] border border-slate-200 dark:border-white/10 shadow-sm space-y-4">
-        <h2 className="text-lg font-display font-extrabold text-slate-900 dark:text-white flex items-center justify-between">
-          <span>Danh sách đề thi đã tạo ({exams.length} đề)</span>
-          <button
-            type="button"
-            onClick={fetchExams}
-            className="p-1.5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 text-xs font-bold text-slate-600 cursor-pointer"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
-        </h2>
-
-        {loading ? (
-          <div className="py-12 text-center text-slate-400">Đang tải danh sách đề thi...</div>
-        ) : exams.length === 0 ? (
-          <div className="py-12 text-center text-slate-400">Chưa có đề thi nào trong hệ thống.</div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 dark:bg-white/5 text-xs font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-white/10">
-                <tr>
-                  <th className="px-4 py-3">Mã đề</th>
-                  <th className="px-4 py-3">Cấp độ</th>
-                  <th className="px-4 py-3">Tiêu đề</th>
-                  <th className="px-4 py-3 text-center">Thời gian</th>
-                  <th className="px-4 py-3 text-center">Câu hỏi</th>
-                  <th className="px-4 py-3 text-center">Tổng điểm</th>
-                  <th className="px-4 py-3 text-center">Trạng thái</th>
-                  <th className="px-4 py-3 text-right">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
-                {exams.map((ex) => (
-                  <tr key={ex.id} className="hover:bg-slate-50/50 dark:hover:bg-white/5 transition-colors">
-                    <td className="px-4 py-3 font-mono font-bold text-[#C41E3A]">{ex.code}</td>
-                    <td className="px-4 py-3">
-                      <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
-                        {ex.hsk_level}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 font-bold text-slate-800 dark:text-white">{ex.title}</td>
-                    <td className="px-4 py-3 text-center">{ex.duration_minutes}p</td>
-                    <td className="px-4 py-3 text-center font-bold">{ex.questions_count || 40} câu</td>
-                    <td className="px-4 py-3 text-center font-bold text-emerald-600">{ex.total_score}đ</td>
-                    <td className="px-4 py-3 text-center">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                          ex.status === 'PUBLISHED'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-slate-100 text-slate-600'
-                        }`}
-                      >
-                        {ex.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right space-x-2">
-                      <a
-                        href={`#/mock-exam/${ex.id}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Thi thử</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => handleEditExam(ex.id)}
-                        className="text-xs font-bold text-[#C41E3A] hover:underline cursor-pointer"
-                      >
-                        Sửa
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteExam(ex.id, ex.code)}
-                        className="text-xs font-bold text-red-600 hover:underline cursor-pointer"
-                      >
-                        Xóa
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            </div>
           </div>
         )}
-      </div>
+      </main>
 
-      {/* PDF Preview Modal */}
-      {previewPdfUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
-          <div className="w-full max-w-4xl h-[85vh] rounded-3xl bg-white dark:bg-[#141a22] border border-slate-200 dark:border-white/10 shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#C41E3A]" />
-                <h3 className="font-display font-extrabold text-base text-slate-900 dark:text-white">
-                  {previewPdfTitle}
-                </h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href={previewPdfUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer"
-                  title="Mở tab mới"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setPreviewPdfUrl(null)}
-                  className="p-2 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+      {/* MODAL XÁC NHẬN (THAY THẾ WINDOW.CONFIRM) */}
+      {confirmModal && (
+        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border border-stone-200 space-y-4">
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
+                confirmModal.variant === 'publish'
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : confirmModal.variant === 'neutral'
+                  ? 'bg-stone-100 text-stone-700'
+                  : 'bg-rose-100 text-rose-700'
+              }`}
+            >
+              {confirmModal.variant === 'publish' ? (
+                <Send className="w-5 h-5" />
+              ) : confirmModal.variant === 'neutral' ? (
+                <RotateCcw className="w-5 h-5" />
+              ) : (
+                <AlertTriangle className="w-6 h-6" />
+              )}
             </div>
-            <div className="flex-1 w-full h-full bg-slate-100 dark:bg-black relative">
-              <iframe
-                src={previewPdfUrl}
-                title="Xem trước PDF"
-                className="w-full h-full border-0 absolute inset-0"
-              />
+            <div className="space-y-1.5">
+              <h3 className="text-base font-bold text-stone-900">{confirmModal.title}</h3>
+              <p className="text-xs text-stone-500 leading-relaxed">{confirmModal.message}</p>
+            </div>
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                disabled={confirmLoading}
+                onClick={() => setConfirmModal(null)}
+                className="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50 disabled:opacity-50"
+              >
+                Hủy
+              </button>
+              <button
+                type="button"
+                disabled={confirmLoading}
+                onClick={confirmModal.onConfirm}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-semibold shadow disabled:opacity-50 ${
+                  confirmModal.variant === 'publish'
+                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    : confirmModal.variant === 'neutral'
+                    ? 'bg-stone-800 hover:bg-stone-900'
+                    : 'bg-rose-700 hover:bg-rose-800'
+                }`}
+              >
+                {confirmLoading && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
+                <span>{confirmModal.confirmText || 'Xác nhận'}</span>
+              </button>
             </div>
           </div>
         </div>
       )}
+
+      {/* MODAL XEM DEMO ĐỀ THI & MÔ PHỎNG THI TUẦN TỰ */}
+      <TeacherDemoModal
+        open={previewModalOpen || demoExamData !== null}
+        onClose={() => {
+          setPreviewModalOpen(false);
+          setDemoExamData(null);
+        }}
+        title={demoExamData ? demoExamData.title : title}
+        code={demoExamData ? demoExamData.code : code}
+        hskLevel={demoExamData ? demoExamData.hskLevel : hskLevel}
+        sections={demoExamData ? demoExamData.sections : sections}
+      />
     </div>
   );
 };

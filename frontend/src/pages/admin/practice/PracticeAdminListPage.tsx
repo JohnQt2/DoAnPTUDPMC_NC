@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Archive,
@@ -20,6 +20,7 @@ import { practiceAdminApi } from './practice-admin.api';
 import {
   PracticeAdminCollectionSummary,
   PracticeAssignableUser,
+  PracticeCollectionFacetedSummary,
   PracticeCollectionSummaryCounts,
   PracticeCollectionStatus,
 } from './practice-admin.types';
@@ -29,7 +30,6 @@ import { appConfirm, appNotice } from '../../../lib/dialog';
 import { HskLevelSelector } from '../../../components/practice-admin/HskLevelSelector';
 import { HskContentOverview } from '../../../components/practice-admin/HskContentOverview';
 import { WorkbookCurriculumGrid } from '../../../components/practice-admin/WorkbookCurriculumGrid';
-import { PracticeWorkQueue } from '../../../components/practice-admin/PracticeWorkQueue';
 import { PracticeContentTable } from '../../../components/practice-admin/PracticeContentTable';
 import { PracticeContentCardGrid } from '../../../components/practice-admin/PracticeContentCardGrid';
 import { PracticeWorkflowBoard } from '../../../components/practice-admin/PracticeWorkflowBoard';
@@ -43,12 +43,30 @@ const HIDE_TEST_KEY = 'practice-admin-hide-test-data';
 const TEST_CODE = /^(?:TEST-|TEST-E2E-|TEST-DRAFT-|PHASE1-)/i;
 const IS_DEVELOPMENT = (import.meta as ImportMeta & { readonly env: { readonly DEV: boolean } }).env.DEV;
 
-const EMPTY_SUMMARY: PracticeCollectionSummaryCounts = {
-  draft: 0,
-  inReview: 0,
-  revisionRequired: 0,
-  published: 0,
-  archived: 0,
+const EMPTY_FACETED_SUMMARY: PracticeCollectionFacetedSummary = {
+  total: 0,
+  byStatus: {
+    DRAFT: 0,
+    IN_REVIEW: 0,
+    REVISION_REQUIRED: 0,
+    PUBLISHED: 0,
+    ARCHIVED: 0,
+  },
+  byLevel: {
+    HSK1: 0,
+    HSK2: 0,
+    HSK3: 0,
+    HSK4: 0,
+    HSK5: 0,
+    HSK6: 0,
+  },
+  byCategory: {
+    WORKBOOK_LESSON: 0,
+    SKILL_PRACTICE: 0,
+    MIXED_PRACTICE: 0,
+    MOCK_EXAM: 0,
+    REAL_EXAM_SIMULATION: 0,
+  },
 };
 
 const CATEGORY_TABS = [
@@ -252,12 +270,11 @@ export const PracticeAdminListPage: React.FC = () => {
   const { user } = useAuth();
   const isAdmin = user?.role === 'ADMIN';
 
-  // HSK Selector là trục chính: HSK1 - HSK6
-  const [selectedLevel, setSelectedLevel] = useState<string>('HSK1');
-  const [hsk1TotalCount, setHsk1TotalCount] = useState<number>(0);
+  // HSK Selector là trục chính: ALL | HSK1 - HSK6
+  const [selectedLevel, setSelectedLevel] = useState<string>('ALL');
 
   // Category filter: Tất cả | Sách bài tập (WORKBOOK_LESSON) | Luyện kỹ năng | ...
-  const [selectedCategory, setSelectedCategory] = useState<string>('WORKBOOK_LESSON');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
 
   // Status Filter
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
@@ -266,12 +283,16 @@ export const PracticeAdminListPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  // Data state
+  // List state (filtered) vs Summary state (faceted, independent of statusFilter)
   const [items, setItems] = useState<PracticeAdminCollectionSummary[]>([]);
-  const [summary, setSummary] = useState(EMPTY_SUMMARY);
+  const [filteredTotal, setFilteredTotal] = useState<number>(0);
+  const [summaryData, setSummaryData] = useState<PracticeCollectionFacetedSummary>(EMPTY_FACETED_SUMMARY);
   const [pagination, setPagination] = useState({ page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1 });
   const [loading, setLoading] = useState(false);
+  const [summaryLoading, setSummaryLoading] = useState(false);
   const [error, setError] = useState<{ message: string; status?: number } | null>(null);
+  const listRequestIdRef = useRef(0);
+  const summaryRequestIdRef = useRef(0);
 
   // View state & preferences
   const [view, setView] = useState<ViewMode>(() => {
@@ -320,94 +341,117 @@ export const PracticeAdminListPage: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [search]);
 
-  // Query HSK1 Total (bất biến từ pagination.total của HSK1 khi không status filter)
+  // Query Summary độc lập (faceted counts: không phụ thuộc statusFilter hay pagination.page)
   useEffect(() => {
+    const requestId = ++summaryRequestIdRef.current;
     const controller = new AbortController();
+    setSummaryLoading(true);
+
+    const summaryParams: Record<string, string | undefined> = {
+      levelCode: selectedLevel === 'ALL' ? undefined : selectedLevel,
+      category: selectedCategory === 'ALL' ? undefined : selectedCategory,
+      search: debouncedSearch || undefined,
+    };
+
     practiceAdminApi
-      .listCollections({ levelCode: 'HSK1', page: 1, limit: 1 }, { signal: controller.signal })
+      .getCollectionsSummary(summaryParams, { signal: controller.signal })
       .then((res) => {
-        setHsk1TotalCount(res.pagination.total);
+        if (requestId !== summaryRequestIdRef.current) return;
+        setSummaryData(res);
       })
-      .catch(() => {});
-    return () => controller.abort();
-  }, [refreshToken]);
+      .catch(() => {})
+      .finally(() => {
+        if (requestId === summaryRequestIdRef.current) {
+          setSummaryLoading(false);
+        }
+      });
 
-  // Query chính theo Level, Category, Status, Search
+    return () => {
+      controller.abort();
+    };
+  }, [debouncedSearch, refreshToken, selectedCategory, selectedLevel]);
+
+  // Query danh sách theo Level, Category, Status, Search (chỉ cập nhật items & filteredTotal)
   useEffect(() => {
-    // Với HSK2-HSK6: Chưa khởi tạo trong DB, không gửi request API
-    if (selectedLevel !== 'HSK1') {
-      setItems([]);
-      setSummary(EMPTY_SUMMARY);
-      setPagination({ page: 1, limit: PAGE_SIZE, total: 0, totalPages: 1 });
-      setLoading(false);
-      setError(null);
-      return;
-    }
-
-    let cancelled = false;
+    const requestId = ++listRequestIdRef.current;
     const controller = new AbortController();
     setLoading(true);
     setError(null);
 
-    const baseParams: Record<string, any> = {
-      levelCode: selectedLevel,
+    const listParams: Record<string, string | number | undefined> = {
+      levelCode: selectedLevel === 'ALL' ? undefined : selectedLevel,
+      category: selectedCategory === 'ALL' ? undefined : selectedCategory,
+      status: statusFilter === 'ALL' ? undefined : statusFilter,
       search: debouncedSearch || undefined,
-    };
-    if (selectedCategory !== 'ALL') {
-      baseParams.category = selectedCategory;
-    }
-
-    const listParams = {
-      ...baseParams,
       page: pagination.page,
       limit: PAGE_SIZE,
-      status: statusFilter === 'ALL' ? undefined : statusFilter,
     };
 
-    const listPromise = practiceAdminApi.listCollections(listParams, { signal: controller.signal });
-    const summaryPromise =
-      statusFilter === 'ALL'
-        ? listPromise
-        : practiceAdminApi.listCollections({ ...baseParams, page: 1, limit: 1 }, { signal: controller.signal });
-
-    Promise.all([listPromise, summaryPromise])
-      .then(([listResponse, summaryResponse]) => {
-        if (cancelled) return;
+    practiceAdminApi
+      .listCollections(listParams, { signal: controller.signal })
+      .then((listResponse) => {
+        if (requestId !== listRequestIdRef.current) return;
         setItems(listResponse.items);
+        setFilteredTotal(listResponse.pagination.total);
         setPagination(listResponse.pagination);
-        setSummary(summaryResponse.summary);
         setSelectedIds([]);
       })
       .catch((requestError) => {
-        if (cancelled || (requestError as Error)?.name === 'AbortError') return;
+        if (requestId !== listRequestIdRef.current || (requestError as Error)?.name === 'AbortError') return;
         setError({
           message: extractErrorMessage(requestError).message,
           status: (requestError as { status?: number })?.status,
         });
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (requestId === listRequestIdRef.current) {
+          setLoading(false);
+        }
       });
 
     return () => {
-      cancelled = true;
       controller.abort();
     };
   }, [debouncedSearch, pagination.page, refreshToken, selectedCategory, selectedLevel, statusFilter]);
+
+  const summary: PracticeCollectionSummaryCounts = useMemo(
+    () => ({
+      draft: summaryData.byStatus.DRAFT ?? 0,
+      inReview: summaryData.byStatus.IN_REVIEW ?? 0,
+      revisionRequired: summaryData.byStatus.REVISION_REQUIRED ?? 0,
+      published: summaryData.byStatus.PUBLISHED ?? 0,
+      archived: summaryData.byStatus.ARCHIVED ?? 0,
+    }),
+    [summaryData.byStatus]
+  );
+
+  const allLevelsTotal = useMemo(
+    () => Object.values(summaryData.byLevel).reduce((sum, count) => sum + count, 0),
+    [summaryData.byLevel]
+  );
+
+  const allCategoriesTotal = useMemo(
+    () => Object.values(summaryData.byCategory).reduce((sum, count) => sum + count, 0),
+    [summaryData.byCategory]
+  );
 
   const visibleItems = useMemo(
     () => (isAdmin && hideTestData ? items.filter((item) => !isTestCollection(item)) : items),
     [hideTestData, isAdmin, items]
   );
   const selectedItems = visibleItems.filter((item) => selectedIds.includes(item.id));
-  const hasFilters = Boolean(search || selectedCategory !== 'WORKBOOK_LESSON' || statusFilter !== 'ALL');
+  const hasFilters = Boolean(
+    search || selectedLevel !== 'ALL' || selectedCategory !== 'ALL' || statusFilter !== 'ALL'
+  );
   const displayedView: ViewMode = isMobile && view === 'table' ? 'cards' : view;
 
   const refresh = () => setRefreshToken((v) => v + 1);
 
   const clearFilters = () => {
     setSearch('');
-    setSelectedCategory('WORKBOOK_LESSON');
+    setDebouncedSearch('');
+    setSelectedLevel('ALL');
+    setSelectedCategory('ALL');
     setStatusFilter('ALL');
     setPagination((curr) => ({ ...curr, page: 1 }));
   };
@@ -541,13 +585,13 @@ export const PracticeAdminListPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1600px] min-w-0 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="w-full min-w-0 max-w-none space-y-6 px-6 py-6 2xl:px-8">
       {/* 1. Header & Actions */}
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
+        <div className="min-w-0">
           <div className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-            <FolderKanban className="h-4 w-4" />
-            Quản trị nội dung
+            <FolderKanban className="h-4 w-4 shrink-0" />
+            <span>Quản trị nội dung</span>
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 sm:text-3xl">
             Nội dung luyện tập
@@ -556,24 +600,24 @@ export const PracticeAdminListPage: React.FC = () => {
             Quản lý bài luyện theo sách, luyện kỹ năng, bài tổng hợp và đề mô phỏng HSK.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           <button
             type="button"
             aria-label="Làm mới danh sách"
             title="Làm mới"
             onClick={refresh}
             disabled={loading}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">Làm mới</span>
+            <span>Làm mới</span>
           </button>
 
           {isAdmin && summary.inReview > 0 && (
             <button
               type="button"
               onClick={() => setStatusFilter('IN_REVIEW')}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 text-sm font-bold text-amber-800 hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
+              className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-bold text-amber-800 hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
             >
               <ShieldCheck className="h-4 w-4" />
               Kiểm tra nội dung ({summary.inReview})
@@ -581,8 +625,8 @@ export const PracticeAdminListPage: React.FC = () => {
           )}
 
           <ShimmerButton
-            href={`#/admin/practice/new?levelCode=${selectedLevel}`}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-4 text-sm"
+            href={`#/admin/practice/new?levelCode=${selectedLevel === 'ALL' ? 'HSK1' : selectedLevel}`}
+            className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm"
           >
             <Plus className="h-4 w-4" />
             <span>Tạo nội dung</span>
@@ -597,42 +641,21 @@ export const PracticeAdminListPage: React.FC = () => {
           setSelectedLevel(lvl);
           setPagination((curr) => ({ ...curr, page: 1 }));
         }}
-        hsk1Total={hsk1TotalCount}
-        loading={loading}
+        levelCounts={summaryData.byLevel}
+        totalCount={allLevelsTotal}
+        loading={summaryLoading}
       />
 
-      {/* Trường hợp HSK2–HSK6 chưa khởi tạo trong DB */}
-      {selectedLevel !== 'HSK1' ? (
-        <GlassCard className="p-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
-            <FileQuestion className="h-7 w-7" />
-          </div>
-          <h2 className="mt-4 text-lg font-extrabold text-slate-900 dark:text-slate-100">
-            Cấp độ này chưa được khởi tạo trong Practice CMS
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
-            Hệ thống hiện đang tập trung toàn bộ cấu trúc nội dung và bài tập cho cấp độ HSK 1. Vui lòng chuyển sang HSK 1 để quản trị.
-          </p>
-          <div className="mt-5">
-            <button
-              type="button"
-              onClick={() => setSelectedLevel('HSK1')}
-              className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
-            >
-              Chuyển về HSK 1
-            </button>
-          </div>
-        </GlassCard>
-      ) : (
-        <>
+      <>
           {/* 3. Tổng quan độ phủ HSK đang chọn */}
           <HskContentOverview
             levelCode={selectedLevel}
             summary={summary}
-            totalFiltered={pagination.total}
-            workbookRealCount={15}
-            publishedWorkbookCount={2}
-            draftWorkbookCount={13}
+            summaryTotal={summaryData.total}
+            totalFiltered={filteredTotal}
+            workbookRealCount={summaryData.total}
+            publishedWorkbookCount={summary.published}
+            draftWorkbookCount={summary.draft}
             statusFilter={statusFilter}
             onSelectStatusFilter={(status) => {
               setStatusFilter(status as StatusFilter);
@@ -642,24 +665,18 @@ export const PracticeAdminListPage: React.FC = () => {
             visibleCount={visibleItems.length}
           />
 
-          {/* 4. Công việc cần xử lý theo vai trò */}
-          <PracticeWorkQueue
-            items={visibleItems}
-            isAdmin={isAdmin}
-            userId={user?.userId || 0}
-            onAssignEditor={(item) => setAssigning(item)}
-          />
-
-          {/* 5. Bộ lọc Thể loại (Category Pills) & Toolbar tìm kiếm */}
-          <GlassCard className="space-y-4 p-4 sm:p-5">
+          {/* 4. Bộ lọc Thể loại (Category Pills) & Toolbar tìm kiếm */}
+          <GlassCard className="w-full space-y-4 rounded-[20px] p-4 sm:p-5">
             {/* Category Pills */}
             <div
               role="tablist"
               aria-label="Lọc theo thể loại nội dung"
-              className="flex w-full items-center gap-1.5 overflow-x-auto pb-1"
+              className="flex w-full flex-wrap items-center gap-2"
             >
               {CATEGORY_TABS.map((cat) => {
                 const isActive = selectedCategory === cat.key;
+                const catCount =
+                  cat.key === 'ALL' ? allCategoriesTotal : (summaryData.byCategory[cat.key] ?? 0);
                 return (
                   <button
                     key={cat.key}
@@ -671,13 +688,13 @@ export const PracticeAdminListPage: React.FC = () => {
                       setSelectedCategory(cat.key);
                       setPagination((curr) => ({ ...curr, page: 1 }));
                     }}
-                    className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 ${
+                    className={`inline-flex h-10 shrink-0 items-center rounded-xl px-3.5 text-xs font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 ${
                       isActive
                         ? 'bg-rose-600 text-white shadow-sm'
                         : 'border border-slate-200 bg-white/70 text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:bg-slate-800'
                     }`}
                   >
-                    {cat.label}
+                    {cat.label} ({summaryLoading ? '…' : catCount})
                   </button>
                 );
               })}
@@ -689,7 +706,7 @@ export const PracticeAdminListPage: React.FC = () => {
                 <label htmlFor="practice-search" className="sr-only">
                   Tìm theo mã, tiêu đề Việt hoặc Trung
                 </label>
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
                   id="practice-search"
                   type="search"
@@ -699,16 +716,16 @@ export const PracticeAdminListPage: React.FC = () => {
                     setPagination((curr) => ({ ...curr, page: 1 }));
                   }}
                   placeholder="Tìm theo mã, tiêu đề Việt hoặc Trung…"
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="h-[42px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 {/* View Mode Switcher */}
                 <div
                   role="group"
                   aria-label="Chế độ hiển thị"
-                  className="inline-flex rounded-xl border border-slate-200 p-1 dark:border-slate-700"
+                  className="inline-flex h-[42px] items-center rounded-xl border border-slate-200 p-1 dark:border-slate-700"
                 >
                   {([
                     ['table', 'Dạng bảng', List],
@@ -754,7 +771,7 @@ export const PracticeAdminListPage: React.FC = () => {
                 <span aria-live="polite">
                   {loading
                     ? 'Đang tải dữ liệu…'
-                    : `Hiển thị: ${visibleItems.length} nội dung · Tổng từ API: ${pagination.total} trong HSK1`}
+                    : `Tìm thấy ${filteredTotal} kết quả (hiển thị ${visibleItems.length} nội dung)`}
                 </span>
                 {isAdmin && IS_DEVELOPMENT && (
                   <label className="inline-flex cursor-pointer items-center gap-2">
@@ -915,7 +932,6 @@ export const PracticeAdminListPage: React.FC = () => {
             </GlassCard>
           )}
         </>
-      )}
 
       {/* Dialog phân công Editor */}
       {assigning && (

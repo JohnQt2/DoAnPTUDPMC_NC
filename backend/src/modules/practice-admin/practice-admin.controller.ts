@@ -6,6 +6,7 @@ import {
   AssignPracticeEditorSchema,
   DuplicatePracticeCollectionSchema,
   ListPracticeCollectionsQuerySchema,
+  SummaryPracticeCollectionsQuerySchema,
   CreatePracticeVersionSchema,
   UpdatePracticeVersionSchema,
   CreatePracticeExerciseSetSchema,
@@ -41,6 +42,17 @@ export class PracticeAdminController {
       const actor = this.getActor(req);
       const query = ListPracticeCollectionsQuerySchema.parse(req.query);
       const result = await practiceAdminService.listCollections(query, actor);
+      res.json({ success: true, data: result });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getCollectionsSummary = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const actor = this.getActor(req);
+      const query = SummaryPracticeCollectionsQuerySchema.parse(req.query);
+      const result = await practiceAdminService.getCollectionsSummary(query, actor);
       res.json({ success: true, data: result });
     } catch (err) {
       next(err);

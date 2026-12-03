@@ -256,6 +256,112 @@ export class PracticeAdminService {
     };
   }
 
+  async getCollectionsSummary(
+    query: {
+      levelCode?: string;
+      category?: string;
+      status?: string;
+      createdBy?: number;
+      search?: string;
+    },
+    actor: { userId: number; role: string }
+  ) {
+    const { levelCode, category, createdBy, search } = query;
+    const where: Prisma.PracticeCollectionWhereInput = {};
+    const andConditions: Prisma.PracticeCollectionWhereInput[] = [];
+
+    if (actor.role !== 'ADMIN') {
+      andConditions.push(this.collectionAccessWhere(actor));
+    }
+    if (createdBy) {
+      andConditions.push({ createdById: createdBy });
+    }
+    if (search) {
+      andConditions.push({
+        OR: [
+          { code: { contains: search } },
+          { titleZh: { contains: search } },
+          { titleVi: { contains: search } },
+        ],
+      });
+    }
+    if (andConditions.length > 0) {
+      where.AND = andConditions;
+    }
+
+    const rows = await prisma.practiceCollection.findMany({
+      where,
+      select: {
+        id: true,
+        status: true,
+        category: true,
+        level: { select: { code: true } },
+        currentVersion: { select: { status: true } },
+      },
+    });
+
+    const byStatus: Record<string, number> = {
+      DRAFT: 0,
+      IN_REVIEW: 0,
+      REVISION_REQUIRED: 0,
+      PUBLISHED: 0,
+      ARCHIVED: 0,
+    };
+    const byLevel: Record<string, number> = {
+      HSK1: 0,
+      HSK2: 0,
+      HSK3: 0,
+      HSK4: 0,
+      HSK5: 0,
+      HSK6: 0,
+    };
+    const byCategory: Record<string, number> = {
+      WORKBOOK_LESSON: 0,
+      SKILL_PRACTICE: 0,
+      MIXED_PRACTICE: 0,
+      MOCK_EXAM: 0,
+      REAL_EXAM_SIMULATION: 0,
+    };
+
+    let total = 0;
+
+    for (const row of rows) {
+      const rowLevel = row.level?.code;
+      const matchesLevel = !levelCode || rowLevel === levelCode;
+      const matchesCategory = !category || row.category === category;
+
+      if (matchesLevel && matchesCategory) {
+        const versionStatus = row.currentVersion?.status;
+        const effectiveStatus =
+          row.status === 'ARCHIVED'
+            ? 'ARCHIVED'
+            : versionStatus && versionStatus !== 'RETIRED'
+              ? versionStatus
+              : row.status;
+
+        if (effectiveStatus in byStatus) {
+          byStatus[effectiveStatus] += 1;
+        }
+        total += 1;
+      }
+
+      if (matchesCategory && rowLevel && rowLevel in byLevel) {
+        byLevel[rowLevel] += 1;
+      }
+
+      if (matchesLevel && row.category in byCategory) {
+        byCategory[row.category] += 1;
+      }
+    }
+
+    return {
+      total,
+      byStatus,
+      byLevel,
+      byCategory,
+    };
+  }
+
   async getCollectionById(
     collectionId: number,
     actor: { userId: number; role: string }

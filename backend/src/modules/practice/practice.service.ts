@@ -1,165 +1,7 @@
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
-import { LegacyReadAloudAnswerSchema, ReadAloudAnswerSchema } from './practice.dto';
-
-function parsePracticePrompt(rawPrompt: string): Record<string, any> {
-  try {
-    const parsed = JSON.parse(rawPrompt);
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-function isStructuredAnswer(rawAnswer: string): boolean {
-  try {
-    const parsed = JSON.parse(rawAnswer);
-    return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed);
-  } catch {
-    return false;
-  }
-}
-
-function isLegacyHsk1ReadAloudQuestion(
-  question: { code: string; type: string; prompt: string },
-  exerciseSet: { code: string; skill: string }
-): boolean {
-  if (
-    exerciseSet.code !== 'HSK1-L01-PRONUNCIATION' ||
-    exerciseSet.skill !== 'PHONETICS' ||
-    question.type !== 'TEXT_INPUT'
-  ) {
-    return false;
-  }
-
-  const prompt = parsePracticePrompt(question.prompt);
-  return (
-    typeof prompt.instruction === 'string' &&
-    prompt.instruction.includes('朗读') &&
-    typeof prompt.content === 'string' &&
-    prompt.content.includes('·')
-  );
-}
-
-function normalizeLegacyReadAloudPrompt(prompt: Record<string, any>) {
-  const instruction = typeof prompt.instruction === 'string' ? prompt.instruction : '';
-  const instructionParts = instruction.match(/^(.+?)\s*\(([^()]*)\)\s*$/);
-  const contentItems = typeof prompt.content === 'string'
-    ? prompt.content.split(/\s*·\s*/).map((text: string) => text.trim()).filter(Boolean)
-    : [];
-
-  return {
-    ...prompt,
-    instructionZh: instructionParts?.[1] || instruction || '朗读下列音节/词语',
-    instructionVi: instructionParts?.[2] || 'Đọc thành tiếng các âm tiết/từ dưới đây',
-    items: contentItems.map((text: string) => ({ text, pinyin: text })),
-    showPinyin: true,
-  };
-}
-
-function getReadAloudItemCount(rawPrompt: string): number {
-  const prompt = parsePracticePrompt(rawPrompt);
-  if (Array.isArray(prompt.items)) return prompt.items.length;
-  if (typeof prompt.content === 'string') {
-    return prompt.content.split(/\s*·\s*/).filter((item: string) => item.trim()).length;
-  }
-  return 0;
-}
 
 export class PracticeService {
-  private isSelfPracticeQuestion(
-    question: { code: string; type: string; prompt: string },
-    exerciseSet: { code: string; skill: string }
-  ) {
-    return question.type === 'READ_ALOUD' || isLegacyHsk1ReadAloudQuestion(question, exerciseSet);
-  }
-
-  private getEffectiveTotalScore(
-    questions: Array<{ code: string; type: string; prompt: string; score: number }>,
-    exerciseSet: { code: string; skill: string }
-  ) {
-    return questions.reduce(
-      (total, question) => total + (this.isSelfPracticeQuestion(question, exerciseSet) ? 0 : question.score),
-      0
-    );
-  }
-
-  private validateReadAloudAnswer(
-    answer: any,
-    question: { code: string; type: string; prompt: string },
-    exerciseSet: { code: string; skill: string },
-    allowLegacyShape = false
-  ) {
-    if (isLegacyHsk1ReadAloudQuestion(question, exerciseSet) && typeof answer === 'string') {
-      if (answer.length <= 500 && !/<\/?[a-z][^>]*>/i.test(answer)) return answer;
-      throw AppError.badRequest('Câu trả lời luyện đọc không hợp lệ.');
-    }
-
-    const currentResult = ReadAloudAnswerSchema.safeParse(answer);
-    let normalizedAnswer: unknown;
-    if (currentResult.success) {
-      normalizedAnswer = currentResult.data;
-    } else if (allowLegacyShape) {
-      const legacyResult = LegacyReadAloudAnswerSchema.safeParse(answer);
-      if (!legacyResult.success) {
-        throw AppError.badRequest('Câu trả lời luyện đọc không hợp lệ.');
-      }
-
-      const legacy = legacyResult.data;
-      const completedIndexes = legacy.completedItemIndexes ?? [];
-      const lastAnsweredItem = [...completedIndexes]
-        .sort((left, right) => right - left)
-        .map((index) => legacy.items?.[String(index)])
-        .find((item) => item !== undefined);
-      const flattened = {
-        completed: legacy.completed,
-        ...(legacy.transcript || lastAnsweredItem?.transcript
-          ? { transcript: legacy.transcript || lastAnsweredItem?.transcript }
-          : {}),
-        ...(legacy.recordingDurationMs !== undefined || lastAnsweredItem?.recordingDurationMs !== undefined
-          ? { recordingDurationMs: legacy.recordingDurationMs ?? lastAnsweredItem?.recordingDurationMs }
-          : {}),
-        ...(legacy.recognitionLanguage || lastAnsweredItem?.recognitionLanguage
-          ? { recognitionLanguage: legacy.recognitionLanguage || lastAnsweredItem?.recognitionLanguage }
-          : {}),
-        ...(legacy.recognitionSupported !== undefined || lastAnsweredItem?.recognitionSupported !== undefined
-          ? { recognitionSupported: legacy.recognitionSupported ?? lastAnsweredItem?.recognitionSupported }
-          : {}),
-        ...(legacy.completedItemIndexes !== undefined
-          ? { completedItemIndexes: legacy.completedItemIndexes }
-          : {}),
-        ...(legacy.currentItemIndex !== undefined
-          ? { currentItemIndex: legacy.currentItemIndex }
-          : {}),
-      };
-      const flattenedResult = ReadAloudAnswerSchema.safeParse(flattened);
-      if (!flattenedResult.success) {
-        throw AppError.badRequest('Câu trả lời luyện đọc không hợp lệ.');
-      }
-      normalizedAnswer = flattenedResult.data;
-    } else {
-      throw AppError.badRequest('Câu trả lời luyện đọc không hợp lệ.');
-    }
-
-    const itemCount = getReadAloudItemCount(question.prompt);
-    const parsedAnswer = normalizedAnswer as {
-      completed: boolean;
-      completedItemIndexes?: number[];
-      currentItemIndex?: number;
-    };
-    const completedIndexes = parsedAnswer.completedItemIndexes ?? [];
-    if (
-      itemCount > 0 &&
-      (completedIndexes.some((index) => index >= itemCount) ||
-        (parsedAnswer.currentItemIndex !== undefined && parsedAnswer.currentItemIndex >= itemCount) ||
-        (parsedAnswer.completed && completedIndexes.length !== itemCount))
-    ) {
-      throw AppError.badRequest('Tiến độ luyện đọc không hợp lệ.');
-    }
-
-    return normalizedAnswer;
-  }
-
   private isCurrentPublishedVersion(version: {
     id: number;
     status: string;
@@ -261,11 +103,6 @@ export class PracticeService {
         // Self-practice/guided writing: if user completed or wrote strokes, count as valid
         if (!userAnswer || typeof userAnswer !== 'object') return false;
         return userAnswer.completed === true;
-      }
-
-      case 'READ_ALOUD': {
-        // Hoạt động tự luyện đọc thành tiếng, không đánh giá đúng/sai hay chất lượng phát âm
-        return false;
       }
 
       case 'TEXT_INPUT': {
@@ -510,15 +347,9 @@ export class PracticeService {
       } catch {
         promptParsed = { text: q.prompt };
       }
-      const compatibilityMode = isLegacyHsk1ReadAloudQuestion(q, set);
       return {
         ...q,
-        type: compatibilityMode ? 'READ_ALOUD' : q.type,
-        score: compatibilityMode ? 0 : q.score,
-        compatibilityMode,
-        prompt: compatibilityMode
-          ? normalizeLegacyReadAloudPrompt(promptParsed)
-          : promptParsed,
+        prompt: promptParsed,
       };
     });
 
@@ -582,22 +413,6 @@ export class PracticeService {
         } catch {
           answersMap[ans.questionId] = ans.answer;
         }
-        const question = exerciseSet.questions.find((item) => item.id === ans.questionId);
-        const savedAnswer = answersMap[ans.questionId];
-        if (
-          question &&
-          (question.type === 'READ_ALOUD' || isLegacyHsk1ReadAloudQuestion(question, exerciseSet)) &&
-          typeof savedAnswer === 'object' &&
-          savedAnswer !== null &&
-          !Array.isArray(savedAnswer)
-        ) {
-          answersMap[ans.questionId] = this.validateReadAloudAnswer(
-            savedAnswer,
-            question,
-            exerciseSet,
-            true
-          );
-        }
       });
       return {
         attemptId: existing.id,
@@ -655,7 +470,7 @@ export class PracticeService {
         snapshotData: JSON.stringify(snapshotPayload),
         status: 'IN_PROGRESS',
         totalQuestions: exerciseSet.questions.length,
-        totalScore: this.getEffectiveTotalScore(exerciseSet.questions, exerciseSet),
+        totalScore: exerciseSet.questions.reduce((sum, q) => sum + q.score, 0),
       },
     });
 
@@ -740,17 +555,6 @@ export class PracticeService {
       throw AppError.badRequest('Câu hỏi không thuộc bộ bài tập này.');
     }
 
-    const exerciseSet = await prisma.practiceExerciseSet.findUnique({
-      where: { id: attempt.exerciseSetId },
-      select: { code: true, skill: true },
-    });
-    if (
-      exerciseSet &&
-      (question.type === 'READ_ALOUD' || isLegacyHsk1ReadAloudQuestion(question, exerciseSet))
-    ) {
-      answerPayload = this.validateReadAloudAnswer(answerPayload, question, exerciseSet);
-    }
-
     const answerStr = typeof answerPayload === 'string' ? answerPayload : JSON.stringify(answerPayload);
 
     await prisma.practiceAttemptAnswer.upsert({
@@ -811,38 +615,11 @@ export class PracticeService {
       } catch {
         existingAnswersMap[ans.questionId] = ans.answer;
       }
-      const question = attempt.exerciseSet.questions.find((item) => item.id === ans.questionId);
-      const savedAnswer = existingAnswersMap[ans.questionId];
-      if (
-        question &&
-        (question.type === 'READ_ALOUD' || isLegacyHsk1ReadAloudQuestion(question, attempt.exerciseSet)) &&
-        typeof savedAnswer === 'object' &&
-        savedAnswer !== null &&
-        !Array.isArray(savedAnswer)
-      ) {
-        existingAnswersMap[ans.questionId] = this.validateReadAloudAnswer(
-          savedAnswer,
-          question,
-          attempt.exerciseSet,
-          true
-        );
-      }
     });
 
     if (bulkAnswers) {
-      Object.entries(bulkAnswers).forEach(([qId, value]) => {
-        const question = questions.find((item) => item.id === Number(qId));
-        if (
-          question &&
-          (question.type === 'READ_ALOUD' || isLegacyHsk1ReadAloudQuestion(question, attempt.exerciseSet))
-        ) {
-          existingAnswersMap[Number(qId)] =
-            value === undefined || value === null
-              ? value
-              : this.validateReadAloudAnswer(value, question, attempt.exerciseSet);
-        } else {
-          existingAnswersMap[Number(qId)] = value;
-        }
+      Object.entries(bulkAnswers).forEach(([qId, val]) => {
+        existingAnswersMap[Number(qId)] = val;
       });
     }
 
@@ -857,27 +634,7 @@ export class PracticeService {
     }> = [];
 
     for (const q of questions) {
-      let userAns = existingAnswersMap[q.id];
-      const isLegacyReadAloud = isLegacyHsk1ReadAloudQuestion(q, attempt.exerciseSet);
-      if (isLegacyReadAloud && (userAns === undefined || userAns === null)) {
-        userAns = {
-          completed: false,
-          completedItemIndexes: [],
-          currentItemIndex: 0,
-        };
-        existingAnswersMap[q.id] = userAns;
-      }
-      const isStructuredLegacyAnswer =
-        isLegacyReadAloud && typeof userAns === 'object' && userAns !== null && !Array.isArray(userAns);
-      const isSelfPractice = q.type === 'READ_ALOUD' || isStructuredLegacyAnswer;
-      if (isSelfPractice && userAns !== undefined && userAns !== null) {
-        userAns = this.validateReadAloudAnswer(userAns, q, attempt.exerciseSet);
-        existingAnswersMap[q.id] = userAns;
-      } else if (isLegacyReadAloud && typeof userAns === 'string') {
-        userAns = this.validateReadAloudAnswer(userAns, q, attempt.exerciseSet);
-        existingAnswersMap[q.id] = userAns;
-      }
-
+      const userAns = existingAnswersMap[q.id];
       let correctDef: any = null;
       try {
         correctDef = JSON.parse(q.answer);
@@ -885,8 +642,8 @@ export class PracticeService {
         correctDef = q.answer;
       }
 
-      const isCorrect = isSelfPractice ? false : this.evaluateAnswer(q.type, userAns, correctDef);
-      const qScore = isSelfPractice ? 0 : isCorrect ? q.score : 0;
+      const isCorrect = this.evaluateAnswer(q.type, userAns, correctDef);
+      const qScore = isCorrect ? q.score : 0;
 
       if (isCorrect) {
         correctCount += 1;
@@ -902,7 +659,7 @@ export class PracticeService {
     }
 
     const totalQuestions = questions.length;
-    const totalScore = attempt.totalScore;
+    const totalScore = questions.reduce((sum, q) => sum + q.score, 0);
 
     // Execute transaction: update answers, attempt status, and lesson progress
     await prisma.$transaction(async (tx) => {
@@ -1037,6 +794,7 @@ export class PracticeService {
     }
 
     const answersMap = new Map(attempt.answers.map((a) => [a.questionId, a]));
+
     const detailedQuestions = attempt.exerciseSet.questions.map((q) => {
       const studentAns = answersMap.get(q.id);
       let parsedUserAns: any = null;
@@ -1047,12 +805,6 @@ export class PracticeService {
           parsedUserAns = studentAns.answer;
         }
       }
-      const isCompatibilityReadAloud =
-        isLegacyHsk1ReadAloudQuestion(q, attempt.exerciseSet) &&
-        typeof parsedUserAns === 'object' &&
-        parsedUserAns !== null &&
-        !Array.isArray(parsedUserAns);
-      const isReadAloud = q.type === 'READ_ALOUD' || isCompatibilityReadAloud;
 
       let parsedPrompt: any = null;
       try {
@@ -1080,28 +832,25 @@ export class PracticeService {
       return {
         id: q.id,
         code: q.code,
-        type: isReadAloud ? 'READ_ALOUD' : q.type,
-        score: isReadAloud ? 0 : q.score,
+        type: q.type,
+        score: q.score,
         sortOrder: q.sortOrder,
         prompt: parsedPrompt,
         userAnswer: parsedUserAns,
         isCorrect: studentAns?.isCorrect ?? false,
         earnedScore: studentAns?.earnedScore ?? 0,
-        correctAnswer: isReadAloud ? null : parsedAnswer,
+        correctAnswer: parsedAnswer,
         explanation: parsedExplanation,
       };
     });
 
     const totalQuestions = attempt.totalQuestions || detailedQuestions.length;
     const correctCount = attempt.correctCount || detailedQuestions.filter((q) => q.isCorrect).length;
-    const gradedQuestionCount = detailedQuestions.filter((q) => q.type !== 'READ_ALOUD').length;
-    const wrongCount = Math.max(0, gradedQuestionCount - correctCount);
-    const accuracyRate = gradedQuestionCount > 0
-      ? Math.round((correctCount / gradedQuestionCount) * 100)
-      : 0;
+    const wrongCount = Math.max(0, totalQuestions - correctCount);
+    const accuracyRate = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
     const score100 = attempt.totalScore > 0
       ? Math.round((attempt.earnedScore / attempt.totalScore) * 100)
-      : 0;
+      : (totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0);
 
     // Calculate duration in seconds
     let durationSeconds = 0;
@@ -1318,10 +1067,7 @@ export class PracticeService {
               exerciseSets: {
                 where: { isPublished: true, status: 'PUBLISHED' },
                 include: {
-                  questions: {
-                    where: { status: 'PUBLISHED' },
-                    select: { id: true, code: true, type: true, prompt: true, score: true },
-                  },
+                  questions: { where: { status: 'PUBLISHED' }, select: { id: true, score: true } },
                 },
                 orderBy: { sortOrder: 'asc' },
               },
@@ -1375,12 +1121,7 @@ export class PracticeService {
       const sets = ver.exerciseSets || [];
       const totalQuestions = sets.reduce((sum, s) => sum + s.questions.length, 0);
       const totalScore = sets.reduce(
-        (sum, s) =>
-          sum +
-          s.questions.reduce(
-            (qSum, q) => qSum + (this.isSelfPracticeQuestion(q, s) ? 0 : q.score),
-            0
-          ),
+        (sum, s) => sum + s.questions.reduce((qSum, q) => qSum + q.score, 0),
         0
       );
       const estimatedMinutes = sets.reduce((sum, s) => sum + s.estimatedMinutes, 0) || 15;
@@ -1455,10 +1196,7 @@ export class PracticeService {
             exerciseSets: {
               where: { isPublished: true, status: 'PUBLISHED' },
               include: {
-                questions: {
-                  where: { status: 'PUBLISHED' },
-                  select: { id: true, code: true, type: true, prompt: true, score: true },
-                },
+                questions: { where: { status: 'PUBLISHED' }, select: { id: true, score: true } },
               },
               orderBy: { sortOrder: 'asc' },
             },
@@ -1492,12 +1230,6 @@ export class PracticeService {
           totalQuestions: true,
           startedAt: true,
           submittedAt: true,
-          answers: {
-            select: {
-              questionId: true,
-              answer: true,
-            },
-          },
         },
         orderBy: { startedAt: 'desc' },
       });
@@ -1511,26 +1243,6 @@ export class PracticeService {
 
     const setsSummary = sets.map((s) => {
       const latestAttempt = userAttemptsMap[s.id];
-      const hasCompatibilityAnswers = Boolean(
-        latestAttempt?.answers.some((answer: { questionId: number; answer: string }) => {
-          const question = s.questions.find((item) => item.id === answer.questionId);
-          return (
-            question &&
-            isLegacyHsk1ReadAloudQuestion(question, s) &&
-            isStructuredAnswer(answer.answer)
-          );
-        })
-      );
-      const compatibilityScoringApplied = Boolean(
-        latestAttempt &&
-        (latestAttempt.totalScore === this.getEffectiveTotalScore(s.questions, s) ||
-          hasCompatibilityAnswers)
-      );
-      const gradedQuestionCount = s.questions.filter(
-        (question) =>
-          question.type !== 'READ_ALOUD' &&
-          !(compatibilityScoringApplied && isLegacyHsk1ReadAloudQuestion(question, s))
-      ).length;
       return {
         id: s.id,
         code: s.code,
@@ -1541,7 +1253,7 @@ export class PracticeService {
         estimatedMinutes: s.estimatedMinutes,
         sortOrder: s.sortOrder,
         questionsCount: s.questions.length,
-        totalScore: this.getEffectiveTotalScore(s.questions, s),
+        totalScore: s.questions.reduce((sum, q) => sum + q.score, 0),
         latestAttempt: latestAttempt
           ? {
               id: latestAttempt.id,
@@ -1550,7 +1262,7 @@ export class PracticeService {
               totalScore: latestAttempt.totalScore,
               correctCount: latestAttempt.correctCount ?? 0,
               totalQuestions: latestAttempt.totalQuestions ?? s.questions.length,
-              wrongCount: Math.max(0, gradedQuestionCount - (latestAttempt.correctCount ?? 0)),
+              wrongCount: Math.max(0, (latestAttempt.totalQuestions ?? s.questions.length) - (latestAttempt.correctCount ?? 0)),
               startedAt: latestAttempt.startedAt,
               submittedAt: latestAttempt.submittedAt,
             }
@@ -1635,13 +1347,6 @@ export class PracticeService {
 
     const where: any = {
       userId,
-      exerciseSet: {
-        version: {
-          collection: {
-            status: { not: 'ARCHIVED' },
-          },
-        },
-      },
     };
 
     if (status) {
@@ -1649,11 +1354,17 @@ export class PracticeService {
     }
 
     if (levelCode || category) {
+      where.exerciseSet = {};
       if (category) {
-        where.exerciseSet.version.collection.category = category;
+        where.exerciseSet.version = {
+          collection: { category },
+        };
       }
       if (levelCode) {
-        where.exerciseSet.version.collection.level = { code: levelCode.toUpperCase() };
+        where.exerciseSet.OR = [
+          { version: { collection: { level: { code: levelCode.toUpperCase() } } } },
+          { lesson: { level: { code: levelCode.toUpperCase() } } },
+        ];
       }
     }
 
@@ -1697,8 +1408,6 @@ export class PracticeService {
         exerciseSetTitle: att.exerciseSet.titleZh,
         skill: att.exerciseSet.skill,
         collectionId: col?.id || null,
-        collectionCode: col?.code || null,
-        collectionStatus: col?.status || null,
         collectionTitle,
         levelCode: levelCodeResult,
         category: col?.category || 'WORKBOOK_LESSON',

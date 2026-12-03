@@ -17,7 +17,6 @@ import {
   SubmitPracticeReviewSchema,
   RequestPracticeChangesSchema,
   PublishPracticeVersionSchema,
-  UploadPracticeImageSchema,
 } from './practice-admin.dto';
 import { AppError } from '../../shared/errors/app-error';
 
@@ -412,22 +411,6 @@ export class PracticeAdminController {
       const ipAddress = req.ip || req.socket.remoteAddress;
       const result = await practiceAdminService.reorderQuestions(exerciseSetId, dto, actor, ipAddress);
       res.json({ success: true, data: result });
-    } catch (err) {
-      next(err);
-    }
-  };
-
-  // ==========================================
-  // 5. Media Upload
-  // ==========================================
-
-  uploadImage = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const actor = this.getActor(req);
-      const dto = UploadPracticeImageSchema.parse(req.body);
-      const ipAddress = req.ip || req.socket.remoteAddress;
-      const result = await practiceAdminService.uploadImage(req.file, dto, actor, ipAddress);
-      res.status(201).json({ success: true, data: result });
     } catch (err) {
       next(err);
     }

@@ -2,12 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../../lib/api';
 import {
-  exitPracticeFullscreen,
-  getPracticeCollectionRoute,
-  getPracticeExerciseRoute,
-  requestPracticeFullscreen,
-} from './practice-navigation';
-import {
   ArrowLeft,
   BookOpen,
   Clock,
@@ -110,7 +104,6 @@ export const PracticeCollectionStudentDetailPage: React.FC<Props> = ({ collectio
   }, [collectionId]);
 
   const handleStartSet = async (exerciseSetId: number) => {
-    const fullscreenRequest = requestPracticeFullscreen();
     try {
       setStartingSetId(exerciseSetId);
       const res = await api.post<{ attemptId: number; exerciseSetId: number }>(
@@ -119,22 +112,18 @@ export const PracticeCollectionStudentDetailPage: React.FC<Props> = ({ collectio
       );
       const data = (res as any)?.data !== undefined ? (res as any).data : res;
       if (data && data.exerciseSetId) {
-        const collectionRoute = getPracticeCollectionRoute(collectionId);
-        const targetHash = getPracticeExerciseRoute({
-          exerciseSetId: data.exerciseSetId,
-          collectionId,
-          returnTo: collectionRoute,
-        });
-        await fullscreenRequest;
-        window.location.hash = targetHash;
-      } else {
-        await fullscreenRequest;
-        await exitPracticeFullscreen();
-        alert('Không thể mở phần bài tập đã chọn. Vui lòng thử lại.');
+        const targetHash = `#/practice/exercise/${data.exerciseSetId}?collectionId=${collectionId}`;
+        window.history.pushState(
+          {
+            collectionId,
+            exerciseId: data.exerciseSetId,
+          },
+          '',
+          targetHash
+        );
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
       }
     } catch (err: any) {
-      await fullscreenRequest;
-      await exitPracticeFullscreen();
       alert(err.message || 'Không thể bắt đầu làm bài. Vui lòng thử lại.');
     } finally {
       setStartingSetId(null);

@@ -41,59 +41,6 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
   const [selectedSetId, setSelectedSetId] = useState<number | null>(null);
   const [selectedQuestionId, setSelectedQuestionId] = useState<number | null>(null);
 
-  // Accordion expanded state for exercise sets (persisted in sessionStorage per version)
-  const [expandedSetIds, setExpandedSetIds] = useState<Set<number>>(() => {
-    try {
-      const saved = sessionStorage.getItem(`practice-editor-expanded-sets-${versionId}`);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          return new Set(parsed.filter((id) => typeof id === 'number'));
-        }
-      }
-    } catch {
-      // Ignore sessionStorage parsing errors
-    }
-    return new Set<number>();
-  });
-
-  // Save expanded sets to sessionStorage
-  const updateExpandedSets = (updater: (prev: Set<number>) => Set<number>) => {
-    setExpandedSetIds((prev) => {
-      const next = updater(new Set(prev));
-      try {
-        sessionStorage.setItem(
-          `practice-editor-expanded-sets-${versionId}`,
-          JSON.stringify(Array.from(next))
-        );
-      } catch {
-        // Ignore quota/sessionStorage errors
-      }
-      return next;
-    });
-  };
-
-  const handleToggleSet = (setId: number) => {
-    updateExpandedSets((prev) => {
-      if (prev.has(setId)) {
-        prev.delete(setId);
-      } else {
-        prev.add(setId);
-      }
-      return prev;
-    });
-  };
-
-  const handleExpandAll = () => {
-    if (!version) return;
-    const allIds = version.exerciseSets.map((s) => s.id);
-    updateExpandedSets(() => new Set(allIds));
-  };
-
-  const handleCollapseAll = () => {
-    updateExpandedSets(() => new Set<number>());
-  };
-
   // Validation state
   const [validation, setValidation] = useState<PracticeValidationResult | null>(null);
   const [isValidating, setIsValidating] = useState(false);
@@ -120,20 +67,6 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
         if (data.exerciseSets[0].questions.length > 0) {
           setSelectedQuestionId((prev) => (prev ? prev : data.exerciseSets[0].questions[0].id));
         }
-
-        // Prune invalid IDs from expandedSetIds and ensure active set is expanded
-        const validSetIds = new Set(data.exerciseSets.map((s) => s.id));
-        updateExpandedSets((prev) => {
-          const next = new Set<number>();
-          for (const id of prev) {
-            if (validSetIds.has(id)) next.add(id);
-          }
-          // If no set expanded, expand the first set
-          if (next.size === 0 && data.exerciseSets.length > 0) {
-            next.add(data.exerciseSets[0].id);
-          }
-          return next;
-        });
       }
     } catch (err: any) {
       const error = extractErrorMessage(err);
@@ -501,33 +434,19 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
               exerciseSets={version.exerciseSets}
               selectedSetId={selectedSetId}
               selectedQuestionId={selectedQuestionId}
-              expandedSetIds={expandedSetIds}
               isEditable={isEditable}
               onSelectSet={(sId) => {
                 setSelectedSetId(sId);
                 setSelectedQuestionId(null);
-                updateExpandedSets((prev) => prev.add(sId));
                 setMobileTab('editor');
               }}
               onSelectQuestion={(sId, qId) => {
                 setSelectedSetId(sId);
                 setSelectedQuestionId(qId);
-                updateExpandedSets((prev) => prev.add(sId));
                 setMobileTab('editor');
-                // Smooth scroll into view
-                setTimeout(() => {
-                  const el = document.getElementById(`tree-question-${qId}`);
-                  el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                }, 50);
               }}
-              onToggleSet={handleToggleSet}
-              onExpandAll={handleExpandAll}
-              onCollapseAll={handleCollapseAll}
               onAddSet={handleAddSet}
-              onAddQuestion={(sId) => {
-                updateExpandedSets((prev) => prev.add(sId));
-                handleAddQuestion(sId);
-              }}
+              onAddQuestion={handleAddQuestion}
               onMoveSet={handleMoveSet}
               onMoveQuestion={handleMoveQuestion}
             />
@@ -541,8 +460,6 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
               <QuestionEditor
                 key={activeQuestion.id}
                 question={activeQuestion}
-                collectionId={version.collectionId}
-                versionId={version.id}
                 isEditable={isEditable}
                 onSave={handleSaveQuestion}
                 onDelete={handleDeleteQuestion}
@@ -591,18 +508,10 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
                   if (set) {
                     setSelectedSetId(set.id);
                     setSelectedQuestionId(issue.entityId);
-                    updateExpandedSets((prev) => prev.add(set.id));
-                    setMobileTab('editor');
-                    setTimeout(() => {
-                      const el = document.getElementById(`tree-question-${issue.entityId}`);
-                      el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                    }, 50);
                   }
                 } else if (issue.entityType === 'EXERCISE_SET') {
                   setSelectedSetId(issue.entityId);
                   setSelectedQuestionId(null);
-                  updateExpandedSets((prev) => prev.add(issue.entityId));
-                  setMobileTab('editor');
                 }
               }}
             />

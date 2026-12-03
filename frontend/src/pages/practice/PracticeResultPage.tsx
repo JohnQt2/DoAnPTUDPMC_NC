@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
 import { QuestionRenderer } from '../../components/practice/QuestionRenderer';
-import { enterPracticeExercise, getPracticeExerciseRoute } from './practice-navigation';
 import {
   Trophy,
   CheckCircle2,
@@ -150,10 +149,8 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
     return true;
   });
 
-  // Tổng hợp kiến thức cần ghi nhớ từ các câu hỏi (loại trừ hoạt động tự luyện READ_ALOUD)
-  const wrongQuestions = (result.questions || []).filter(
-    (q: any) => !q.isCorrect && q.type !== 'READ_ALOUD'
-  );
+  // Tổng hợp kiến thức cần ghi nhớ từ các câu hỏi
+  const wrongQuestions = (result.questions || []).filter((q: any) => !q.isCorrect);
 
   const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
   const stateCollectionId =
@@ -165,13 +162,7 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
 
   const backUrl = stateCollectionId
     ? `#/practice/collections/${stateCollectionId}`
-    : '#/exams/workbook';
-  const retryReturnTo = stateCollectionId ? backUrl : '#/exams/workbook';
-  const retryRoute = getPracticeExerciseRoute({
-    exerciseSetId: result.exerciseSetId,
-    collectionId: stateCollectionId,
-    returnTo: retryReturnTo,
-  });
+    : '#/practice';
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-24">
@@ -266,12 +257,7 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
         {/* Action Buttons */}
         <div className="flex items-center gap-3 pt-4 border-t border-[#F3E8D6] flex-wrap">
           <a
-            href={retryRoute}
-            onClick={(event) => {
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              void enterPracticeExercise(retryRoute);
-            }}
+            href={`#/practice/exercise/${result.exerciseSetId}`}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F59E0B] hover:bg-[#D97706] text-white transition-all shadow-sm"
           >
             <RotateCcw className="w-4 h-4" />
@@ -400,11 +386,7 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                 </div>
 
                 <div className="flex items-center gap-3">
-                  {q.type === 'READ_ALOUD' ? (
-                    <span className="flex items-center gap-1 text-xs font-bold text-amber-600 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300/40">
-                      Tự luyện (0đ)
-                    </span>
-                  ) : q.isCorrect ? (
+                  {q.isCorrect ? (
                     <span className="flex items-center gap-1 text-xs font-bold text-[#22C55E] px-2.5 py-1 rounded-lg bg-[#ECFDF5] border border-[#22C55E]/30">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Đúng (+{q.earnedScore}đ)
                     </span>
@@ -437,8 +419,8 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                     explanation={q.explanation}
                   />
 
-                  {/* Nút yêu cầu AI giải thích tự động cho các câu sai (Chuẩn bị kiến trúc AI, không áp dụng READ_ALOUD) */}
-                  {!q.isCorrect && q.type !== 'READ_ALOUD' && (
+                  {/* Nút yêu cầu AI giải thích tự động cho các câu sai (Chuẩn bị kiến trúc AI) */}
+                  {!q.isCorrect && (
                     <div className="pt-3 border-t border-[#F3E8D6]">
                       {!hasAiExp ? (
                         <button

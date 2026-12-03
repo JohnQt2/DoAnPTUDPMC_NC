@@ -1,15 +1,10 @@
 import assert from 'node:assert/strict';
+import { prisma } from '../shared/database/prisma.client';
+import { practiceAdminService } from '../modules/practice-admin/practice-admin.service';
 import { AppError } from '../shared/errors/app-error';
-import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 async function run() {
   console.log('--- STARTING PRACTICE ASSIGNMENT & OWNERSHIP TESTS ---');
-
-  const { cleanup } = setupIsolatedTestDb('assignment');
-  const { prisma } = await import('../shared/database/prisma.client');
-  const { practiceAdminService } = await import('../modules/practice-admin/practice-admin.service');
-
-  try {
 
   const timestamp = Date.now();
 
@@ -307,13 +302,11 @@ async function run() {
   });
 
   console.log('--- ALL 10 TESTS IN PRACTICE ASSIGNMENT PASSED SUCCESSFULLY ---');
-  } finally {
-    await cleanup(prisma);
-  }
 }
 
 run()
   .catch((err) => {
     console.error('Test execution failed:', err);
     process.exit(1);
-  });
+  })
+  .finally(() => prisma.$disconnect());

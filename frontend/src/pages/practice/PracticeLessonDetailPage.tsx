@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
 import { GlassCard, ShimmerButton } from '../../components/ui';
-import {
-  enterPracticeExercise,
-  getPracticeExerciseRoute,
-} from './practice-navigation';
 import { ArrowLeft, Clock, Headphones, BookOpen, Volume2, PenTool, CheckCircle2, ChevronRight, Award } from 'lucide-react';
 
 interface PracticeLessonDetailPageProps {
@@ -39,46 +35,24 @@ export const PracticeLessonDetailPage: React.FC<PracticeLessonDetailPageProps> =
     }
   };
 
-  if (loading) {
-    return (
-      <div className="max-w-4xl mx-auto space-y-6 pb-16">
-        <div className="h-40 rounded-3xl bg-slate-900/50 animate-pulse border border-slate-800" />
-      </div>
-    );
-  }
-
-  if (!lesson) {
-    return (
-      <div className="max-w-4xl mx-auto space-y-6 pb-16">
-        <div className="p-8 text-center rounded-3xl bg-slate-900/60 border border-slate-800 space-y-4">
-          <div className="text-slate-300 font-semibold">Không tìm thấy bài học này.</div>
-          <a
-            href="#/exams/workbook"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Quay lại danh sách luyện tập
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-16">
       {/* Navigation back */}
       <div className="flex items-center gap-3">
         <a
-          href="#/exams/workbook"
+          href={`#/practice/${levelCode}`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Danh sách luyện tập
+          Danh sách bài học {levelCode}
         </a>
       </div>
 
       {/* Lesson Header Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-500/20 space-y-3">
+      {loading ? (
+        <div className="h-40 rounded-3xl bg-slate-900/50 animate-pulse border border-slate-800" />
+      ) : lesson ? (
+        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-transparent border border-amber-500/20 space-y-3">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-400 text-slate-950">
               Bài {lesson.lessonNumber}
@@ -95,6 +69,9 @@ export const PracticeLessonDetailPage: React.FC<PracticeLessonDetailPageProps> =
             {lesson.titleVi && <span className="text-slate-400">• {lesson.titleVi}</span>}
           </div>
         </div>
+      ) : (
+        <div className="p-8 text-center text-slate-400">Không tìm thấy bài học này.</div>
+      )}
 
       {/* Exercise Sets List */}
       <div className="space-y-4">
@@ -102,12 +79,7 @@ export const PracticeLessonDetailPage: React.FC<PracticeLessonDetailPageProps> =
           Các phần bài tập trong bài
         </h2>
 
-        {lesson?.exerciseSets?.map((set: any) => {
-          const targetRoute = getPracticeExerciseRoute({
-            exerciseSetId: set.id,
-            returnTo: window.location.hash.split('?')[0] || '#/exams/workbook',
-          });
-          return (
+        {lesson?.exerciseSets?.map((set: any) => (
           <GlassCard
             key={set.id}
             className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-amber-500/40 transition-all"
@@ -152,12 +124,7 @@ export const PracticeLessonDetailPage: React.FC<PracticeLessonDetailPageProps> =
 
             <div className="flex-shrink-0 self-end sm:self-center">
               <a
-                href={targetRoute}
-                onClick={(event) => {
-                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  event.preventDefault();
-                  void enterPracticeExercise(targetRoute);
-                }}
+                href={`#/practice/exercise/${set.id}`}
                 className="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all flex items-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95"
               >
                 <span>Bắt đầu làm</span>
@@ -165,8 +132,7 @@ export const PracticeLessonDetailPage: React.FC<PracticeLessonDetailPageProps> =
               </a>
             </div>
           </GlassCard>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

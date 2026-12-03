@@ -1,7 +1,8 @@
 import http from 'http';
 import assert from 'assert';
+import { app } from '../app';
+import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
-import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 interface ApiResponse<T> {
   success: boolean;
@@ -99,10 +100,6 @@ function readApiResponse<T>(value: unknown): ApiResponse<T> {
 
 async function runPracticeTests() {
   console.log('🧪 Starting Practice Workbook Module Integration Tests...\n');
-
-  const { cleanup } = setupIsolatedTestDb('workbook');
-  const { app } = await import('../app');
-  const { prisma } = await import('../shared/database/prisma.client');
 
   let server: http.Server | null = null;
   try {
@@ -292,7 +289,6 @@ async function runPracticeTests() {
     if (server) {
       server.close();
     }
-    await cleanup(prisma);
   }
 }
 

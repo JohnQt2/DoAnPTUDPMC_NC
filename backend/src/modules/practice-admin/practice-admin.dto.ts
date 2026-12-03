@@ -27,7 +27,6 @@ export const SUPPORTED_QUESTION_TYPES = [
   'TONE_SELECTION',
   'CHARACTER_WRITING',
   'TEXT_INPUT',
-  'READ_ALOUD',
 ] as const;
 
 // 1. Collections
@@ -184,7 +183,7 @@ export const CreatePracticeQuestionSchema = z.object({
   prompt: z.record(z.unknown()),
   answer: z.record(z.unknown()),
   explanation: z.union([z.string(), z.record(z.unknown())]).optional().nullable(),
-  score: z.number().int().min(0, 'score phải >= 0').max(100, 'score tối đa 100').default(1),
+  score: z.number().int().min(1, 'score phải >= 1').max(100, 'score tối đa 100').default(1),
   sortOrder: z.number().int().min(1).optional(),
   sourcePage: z.number().int().positive().optional().nullable(),
   sourceAudio: z.string().trim().max(1000).optional().nullable(),
@@ -197,7 +196,7 @@ export const UpdatePracticeQuestionSchema = z.object({
   prompt: z.record(z.unknown()).optional(),
   answer: z.record(z.unknown()).optional(),
   explanation: z.union([z.string(), z.record(z.unknown())]).optional().nullable(),
-  score: z.number().int().min(0, 'score phải >= 0').max(100).optional(),
+  score: z.number().int().min(1).max(100).optional(),
   sortOrder: z.number().int().min(1).optional(),
   sourcePage: z.number().int().positive().optional().nullable(),
   sourceAudio: z.string().trim().max(1000).optional().nullable(),
@@ -216,20 +215,3 @@ export const DuplicatePracticeQuestionSchema = z.object({
 });
 
 export type DuplicatePracticeQuestionDto = z.infer<typeof DuplicatePracticeQuestionSchema>;
-
-// 5. Media Upload
-export const PracticeMediaUploadPurposeSchema = z.enum([
-  'IMAGE_CHOICE',
-  'QUESTION_PROMPT',
-  'THUMBNAIL',
-]);
-
-export const UploadPracticeImageSchema = z.object({
-  collectionId: z.coerce.number().int().positive('collectionId phải là số nguyên dương'),
-  versionId: z.coerce.number().int().positive('versionId phải là số nguyên dương'),
-  exerciseSetId: z.coerce.number().int().positive().optional(),
-  questionId: z.coerce.number().int().positive().optional(),
-  purpose: PracticeMediaUploadPurposeSchema.default('IMAGE_CHOICE'),
-});
-
-export type UploadPracticeImageDto = z.infer<typeof UploadPracticeImageSchema>;

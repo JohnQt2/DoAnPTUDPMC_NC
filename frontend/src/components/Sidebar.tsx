@@ -231,7 +231,6 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
               onClick={onSelect}
               title={collapsed ? item.label : undefined}
               aria-label={item.label}
-              aria-current={active ? 'page' : undefined}
               onMouseEnter={() => setHoveredHash(item.hash)}
               className={`group/nav relative z-10 flex items-center ${collapsed ? 'justify-center px-0' : 'justify-between px-3.5'
                 } h-11 rounded-[22px] text-[14px] leading-none transition-colors duration-200 ${active
@@ -335,8 +334,7 @@ export const Sidebar: React.FC<{
 
   const isAdmin = user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
   const isSuperAdmin = user?.role === 'ADMIN';
-  const rawBasePath = currentPath.split('?')[0] || (isAdmin ? '#/admin/courses' : '#/today');
-  const basePath = rawBasePath.length > 2 ? rawBasePath.replace(/\/+$/, '') : rawBasePath;
+  const basePath = currentPath.split('?')[0] || (isAdmin ? '#/admin/courses' : '#/today');
 
   const menuItems = useMemo(() => {
     if (!isAdmin) return STUDENT_SIDEBAR_ITEMS;
@@ -387,17 +385,14 @@ export const Sidebar: React.FC<{
     if (basePath.startsWith('#/speak-practice')) return '#/speak-practice';
     if (
       basePath === '#/exams/workbook' ||
-      basePath === '#/practice' ||
-      basePath.startsWith('#/practice/')
+      basePath.startsWith('#/practice')
     ) {
       return '#/exams/workbook';
     }
     if (
-      basePath === '#/mock-exams' ||
-      basePath.startsWith('#/mock-exam/') ||
+      basePath.startsWith('#/mock-exams') ||
       basePath === '#/exams' ||
-      basePath.startsWith('#/test/') ||
-      basePath.startsWith('#/test-result/')
+      basePath.startsWith('#/test')
     ) {
       return '#/mock-exams';
     }

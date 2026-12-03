@@ -1,14 +1,11 @@
 import http from 'http';
 import assert from 'assert';
+import { app } from '../app';
+import { prisma } from '../shared/database/prisma.client';
 import { signAccessToken } from '../shared/utils/crypto';
-import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 async function runPhase1TextInputTests() {
   console.log('🧪 Starting Phase 1: TEXT_INPUT, Autosave, Resume & Grading Integration Tests...\n');
-
-  const { cleanup } = setupIsolatedTestDb('l01-text-input');
-  const { app } = await import('../app');
-  const { prisma } = await import('../shared/database/prisma.client');
 
   let server: http.Server | null = null;
 
@@ -176,7 +173,7 @@ async function runPhase1TextInputTests() {
       body: JSON.stringify({
         code: `${testCode}-Q02`,
         type: 'TEXT_INPUT',
-        prompt: { instruction: 'Gõ pinyin', text: '你', placeholder: 'nǐ' },
+        prompt: { instruction: 'Gõ pinyin', placeholder: 'nǐ' },
         answer: { value: 'nǐ' },
         explanation: 'Pinyin chuẩn có dấu là nǐ',
         score: 10,
@@ -193,7 +190,7 @@ async function runPhase1TextInputTests() {
       body: JSON.stringify({
         code: `${testCode}-Q03`,
         type: 'TEXT_INPUT',
-        prompt: { instruction: 'Gõ nghĩa hoặc pinyin', hanzi: '好' },
+        prompt: { instruction: 'Gõ nghĩa hoặc pinyin' },
         answer: { value: 'hǎo', acceptedValues: ['hao3', 'tốt'] },
         explanation: 'Chấp nhận hǎo, hao3 hoặc tốt',
         score: 10,
@@ -421,7 +418,6 @@ async function runPhase1TextInputTests() {
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
     }
-    await cleanup(prisma);
   }
 }
 
@@ -429,4 +425,7 @@ runPhase1TextInputTests()
   .catch((err) => {
     console.error('❌ Phase 1 Test Failed:', err);
     process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
   });

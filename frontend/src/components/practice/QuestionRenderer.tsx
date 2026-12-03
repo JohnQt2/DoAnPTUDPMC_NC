@@ -1,19 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import {
-  Check,
-  X,
-  Volume2,
-  ImageOff,
-  AlertCircle,
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-  Sparkles,
-  BookOpen,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, X, Volume2, ImageOff, AlertCircle } from 'lucide-react';
 import { CharacterWritingQuestion } from './CharacterWritingQuestion';
-import { AudioPlayer } from './AudioPlayer';
-import { ReadAloudRecorder } from './ReadAloudRecorder';
 
 // Component hiển thị hình ảnh an toàn có fallback
 export const SafeImage: React.FC<{
@@ -111,554 +98,7 @@ export const cleanVocab = (zh: any, py: any) => {
   };
 };
 
-// ========================================================
-// READ_ALOUD Sequential Practice Player
-// ========================================================
-interface ReadAloudPlayerProps {
-  questionId: number;
-  prompt: any;
-  userAnswer: any;
-  onChangeAnswer: (val: any) => void;
-  compatibilityMode?: boolean;
-  readOnly?: boolean;
-  showResult?: boolean;
-  explanation?: any;
-  showAllItems?: boolean;
-}
-
-export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
-  questionId,
-  prompt,
-  userAnswer,
-  onChangeAnswer,
-  compatibilityMode = false,
-  readOnly = false,
-  showResult = false,
-  explanation,
-  showAllItems = false,
-}) => {
-  const instructionZh = prompt?.instructionZh || prompt?.instruction || '朗读下列音节/词语';
-  const instructionVi = prompt?.instructionVi || 'Đọc thành tiếng các âm tiết/từ dưới đây';
-  const items: Array<{ text?: string; pinyin?: string; hanzi?: string; audioUrl?: string }> =
-    prompt?.items || [];
-  const showPinyin = prompt?.showPinyin !== false;
-  const total = items.length;
-
-  // Initialize from userAnswer (supporting both legacy boolean and new detailed object)
-  const isLegacyCompleted = userAnswer === true || userAnswer?.completed === true;
-  const initialCompletedIndexes: number[] = (() => {
-    if (Array.isArray(userAnswer?.completedItemIndexes)) {
-      return userAnswer.completedItemIndexes.filter((idx: any) => typeof idx === 'number' && idx >= 0 && idx < total);
-    }
-    if (isLegacyCompleted && total > 0) {
-      return items.map((_, i) => i);
-    }
-    return [];
-  })();
-
-  const [completedIndexes, setCompletedIndexes] = useState<Set<number>>(
-    () => new Set(initialCompletedIndexes)
-  );
-
-  const initialIndex = (() => {
-    if (typeof userAnswer?.currentItemIndex === 'number' && userAnswer.currentItemIndex >= 0 && userAnswer.currentItemIndex < total) {
-      return userAnswer.currentItemIndex;
-    }
-    // If some completed, find first uncompleted
-    for (let i = 0; i < total; i++) {
-      if (!initialCompletedIndexes.includes(i)) return i;
-    }
-    return Math.max(0, total - 1);
-  })();
-
-  const [currentIndex, setCurrentIndex] = useState<number>(initialIndex);
-  const [showSummary, setShowSummary] = useState<boolean>(() => {
-    if (showResult) return true;
-    return isLegacyCompleted && initialCompletedIndexes.length === total && total > 0;
-  });
-
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [isRecording, setIsRecording] = useState(false);
-  const [recordingAudioNotice, setRecordingAudioNotice] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  // Sync state if external userAnswer changes (e.g. initial fetch or page reset)
-  useEffect(() => {
-    if (Array.isArray(userAnswer?.completedItemIndexes)) {
-      setCompletedIndexes(new Set(userAnswer.completedItemIndexes));
-      if (typeof userAnswer.currentItemIndex === 'number' && userAnswer.currentItemIndex >= 0 && userAnswer.currentItemIndex < total) {
-        setCurrentIndex(userAnswer.currentItemIndex);
-      }
-    } else if (userAnswer?.completed === true || userAnswer === true) {
-      setCompletedIndexes(new Set(items.map((_, i) => i)));
-    }
-  }, [userAnswer, total]);
-
-  // Stop audio on index change or unmount
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsPlayingAudio(false);
-    }
-  }, [currentIndex, showSummary]);
-
-  useEffect(() => {
-    const stopSampleAudio = () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
-      setIsPlayingAudio(false);
-    };
-    window.addEventListener('practice-exercise-exit', stopSampleAudio);
-    return () => window.removeEventListener('practice-exercise-exit', stopSampleAudio);
-  }, []);
-
-  useEffect(() => {
-    if (isRecording && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsPlayingAudio(false);
-    }
-  }, [isRecording]);
-
-  const currentItem = items[currentIndex] || {};
-  const hanziText = currentItem.text || currentItem.hanzi || '';
-  const pinyinText = currentItem.pinyin || '';
-  const audioSource = currentItem.audioUrl || prompt?.sampleAudioUrl || null;
-  const isCurrentItemCompleted = completedIndexes.has(currentIndex);
-  const savedItemAnswer = userAnswer?.items?.[String(currentIndex)] || null;
-  const latestSavedTranscript =
-    userAnswer?.transcript ||
-    Object.keys(userAnswer?.items || {})
-      .map(Number)
-      .sort((left, right) => right - left)
-      .map((index) => userAnswer.items[String(index)]?.transcript)
-      .find((transcript: unknown) => typeof transcript === 'string' && transcript.length > 0) ||
-    '';
-  const completedCount = completedIndexes.size;
-  const allCompleted = total > 0 && completedCount === total;
-  const progressPercent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
-
-  const playSampleAudio = () => {
-    if (!audioSource) return;
-    if (isRecording) {
-      setRecordingAudioNotice(true);
-      return;
-    }
-    setRecordingAudioNotice(false);
-    if (audioRef.current) {
-      if (isPlayingAudio) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-        setIsPlayingAudio(false);
-      } else {
-        audioRef.current.play().catch(() => setIsPlayingAudio(false));
-        setIsPlayingAudio(true);
-      }
-    }
-  };
-
-  const saveItemProgress = (
-    nextSet: Set<number>,
-    nextIndex: number,
-    itemAnswer: Record<string, any>
-  ) => {
-    const isFullyDone = nextSet.size === total;
-    onChangeAnswer({
-      completed: isFullyDone,
-      completedItemIndexes: Array.from(nextSet).sort((a, b) => a - b),
-      currentItemIndex: nextIndex,
-      ...(typeof itemAnswer.transcript === 'string' ? { transcript: itemAnswer.transcript } : {}),
-      ...(typeof itemAnswer.recordingDurationMs === 'number'
-        ? { recordingDurationMs: itemAnswer.recordingDurationMs }
-        : {}),
-      ...(typeof itemAnswer.recognitionLanguage === 'string'
-        ? { recognitionLanguage: itemAnswer.recognitionLanguage }
-        : {}),
-      ...(typeof itemAnswer.recognitionSupported === 'boolean'
-        ? { recognitionSupported: itemAnswer.recognitionSupported }
-        : {}),
-    });
-
-    if (currentIndex < total - 1) {
-      setCurrentIndex(nextIndex);
-    } else {
-      setShowSummary(true);
-    }
-  };
-
-  const handleUseTranscript = (itemAnswer: Record<string, any>) => {
-    if (readOnly) return;
-    const nextSet = new Set(completedIndexes);
-    nextSet.add(currentIndex);
-    setCompletedIndexes(nextSet);
-    const nextIndex = currentIndex < total - 1 ? currentIndex + 1 : currentIndex;
-    saveItemProgress(nextSet, nextIndex, itemAnswer);
-  };
-
-  const handleUnmarkCurrentItem = () => {
-    if (readOnly) return;
-    const nextSet = new Set(completedIndexes);
-    nextSet.delete(currentIndex);
-    setCompletedIndexes(nextSet);
-    saveItemProgress(nextSet, currentIndex, { completed: false });
-  };
-
-  const handleResetAll = () => {
-    if (readOnly) return;
-    setCompletedIndexes(new Set());
-    setCurrentIndex(0);
-    setShowSummary(false);
-    onChangeAnswer({
-      completed: false,
-      completedItemIndexes: [],
-      currentItemIndex: 0,
-    });
-  };
-
-  // If editor requested "Xem toàn bộ nội dung" (Grid proofing view)
-  if (showAllItems) {
-    return (
-      <div className="space-y-4">
-        <div className="space-y-1">
-          <div className="text-sm font-bold font-chinese text-[#1F2937] dark:text-slate-100">
-            {instructionZh}
-          </div>
-          {instructionVi && (
-            <div className="text-xs text-[#6B7280] dark:text-slate-400">
-              {instructionVi}
-            </div>
-          )}
-        </div>
-
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
-          <span>Xem toàn bộ nội dung ({total} mục) - Dành cho biên tập viên kiểm tra</span>
-          <span className="text-[11px] font-semibold opacity-80">(0 điểm)</span>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
-          {items.map((item, idx) => {
-            const h = item.text || item.hanzi || '';
-            const p = item.pinyin || '';
-            const isDone = completedIndexes.has(idx);
-            return (
-              <div
-                key={idx}
-                className={`p-3 rounded-xl border flex flex-col items-center justify-center text-center transition-all ${isDone
-                  ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/20'
-                  : 'border-[#F3E8D6] dark:border-slate-800 bg-[#FAF7F2] dark:bg-slate-800/50'
-                  }`}
-              >
-                <span className="text-[10px] text-slate-400 font-mono mb-1">{idx + 1}</span>
-                {showPinyin && p && (
-                  <span className="text-sm font-mono font-medium text-[#D97706] dark:text-amber-400 leading-tight">
-                    {p}
-                  </span>
-                )}
-                {h && (
-                  <span className="text-base font-bold font-chinese text-[#1F2937] dark:text-slate-100 mt-0.5">
-                    {h}
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
-
-  // Fallback if no items configured
-  if (total === 0) {
-    return (
-      <div className="p-6 rounded-2xl bg-[#FAF7F2] dark:bg-slate-800/50 border border-[#F3E8D6] dark:border-slate-800 text-center text-slate-500">
-        Hoạt động luyện đọc chưa có nội dung.
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      {/* Hidden audio element */}
-      {audioSource && (
-        <audio
-          ref={audioRef}
-          src={audioSource}
-          onEnded={() => setIsPlayingAudio(false)}
-          onError={() => setIsPlayingAudio(false)}
-          preload="none"
-        />
-      )}
-
-      {/* Instruction Header */}
-      <div className="space-y-1">
-        <div className="text-sm font-bold font-chinese text-[#1F2937] dark:text-slate-100">
-          {instructionZh}
-        </div>
-        {instructionVi && (
-          <div className="text-xs text-[#6B7280] dark:text-slate-400">
-            {instructionVi}
-          </div>
-        )}
-      </div>
-
-      {/* Read-Aloud Notice Banner */}
-      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 font-medium">
-          <BookOpen className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-          <span>Tự luyện đọc thành tiếng, không chấm phát âm tự động</span>
-        </span>
-        <span className="text-[11px] font-semibold opacity-80">(0 điểm)</span>
-      </div>
-      {compatibilityMode && (
-        <p className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
-          Chế độ tương thích cho nội dung Version 1; dữ liệu đã xuất bản và snapshot attempt không bị sửa. Hoạt động này không được chấm phát âm.
-        </p>
-      )}
-      {latestSavedTranscript && (
-        <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200" aria-live="polite">
-          Hệ thống nhận dạng được (kết quả gần nhất đã lưu): <strong>{latestSavedTranscript}</strong>
-        </p>
-      )}
-
-      {/* Progress Bar & Counter Header */}
-      <div className="space-y-1.5" aria-live="polite">
-        <div className="flex items-center justify-between text-xs font-medium">
-          <span className="text-slate-600 dark:text-slate-300">
-            Đã luyện: <strong className="text-emerald-600 dark:text-emerald-400">{completedCount}</strong> / {total} mục
-          </span>
-          <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
-            {progressPercent}%
-          </span>
-        </div>
-        <div
-          role="progressbar"
-          aria-valuenow={completedCount}
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-label={`Tiến độ luyện đọc ${completedCount} trên ${total} mục`}
-          className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"
-        >
-          <div
-            className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300 ease-out"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Main Container: Summary Screen OR Sequential Item Card */}
-      {showSummary ? (
-        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-[#F3E8D6] dark:border-slate-800 shadow-sm text-center space-y-5">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-sm">
-            <Sparkles className="w-8 h-8" />
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-lg font-bold text-[#1F2937] dark:text-slate-100">
-              {allCompleted
-                ? 'Tuyệt vời! Bạn đã hoàn thành tất cả các mục'
-                : `Bạn đã luyện ${completedCount} / ${total} mục`}
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-              {allCompleted
-                ? 'Bạn đã đọc thành tiếng đầy đủ các âm tiết trong bài tập này. Hãy nhấn nút bên dưới để hoàn tất hoạt động.'
-                : 'Bạn có thể xem lại các mục chưa luyện hoặc bấm hoàn thành ngay.'}
-            </p>
-          </div>
-
-          {/* Action buttons on summary */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setShowSummary(false);
-                setCurrentIndex(0);
-              }}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-[#F3E8D6] dark:border-slate-700 hover:border-amber-500 transition-all cursor-pointer min-h-[44px]"
-            >
-              <span>Xem lại các mục</span>
-            </button>
-
-            {!readOnly && (
-              <button
-                type="button"
-                onClick={handleResetAll}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 transition-colors cursor-pointer min-h-[44px]"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Luyện lại từ đầu</span>
-              </button>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-col items-center">
-          {/* Card luyện đọc: Focus item duy nhất, căn giữa, kích thước tối ưu */}
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-[#F3E8D6] dark:border-slate-800 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-4 min-h-[260px] relative">
-            {/* Header mục: Chỉ số và trạng thái */}
-            <div className="w-full flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 text-xs">
-              <span className="font-mono font-bold text-slate-500 dark:text-slate-400">
-                Mục {currentIndex + 1} / {total}
-              </span>
-
-              <span
-                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${isCurrentItemCompleted
-                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                  : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                  }`}
-              >
-                {isCurrentItemCompleted ? (
-                  <>
-                    <Check className="w-3 h-3" />
-                    Đã luyện
-                  </>
-                ) : (
-                  'Chưa luyện'
-                )}
-              </span>
-            </div>
-
-            {/* Pinyin to, rõ ràng */}
-            {showPinyin && pinyinText && (
-              <div className="text-xl sm:text-2xl font-mono font-medium text-[#D97706] dark:text-amber-400 select-all tracking-wide">
-                {pinyinText}
-              </div>
-            )}
-
-            {/* Chữ Hán to, chuẩn font tiếng Trung */}
-            {hanziText ? (
-              <div className="text-3xl sm:text-4xl font-chinese font-bold text-[#1F2937] dark:text-slate-100 select-all leading-tight">
-                {hanziText}
-              </div>
-            ) : (
-              <div className="text-3xl sm:text-4xl font-chinese font-bold text-[#1F2937] dark:text-slate-100 select-all leading-tight">
-                {pinyinText}
-              </div>
-            )}
-
-            {/* Audio sample button (nếu có audioUrl hoặc sampleAudioUrl) */}
-            {audioSource && (
-              <button
-                type="button"
-                onClick={playSampleAudio}
-                aria-label="Nghe mẫu phát âm"
-                aria-disabled={isRecording}
-                title={isRecording ? 'Dừng ghi âm trước khi phát audio mẫu' : 'Nghe mẫu phát âm'}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[44px] ${isPlayingAudio
-                  ? 'bg-amber-500 text-white border-amber-600 animate-pulse'
-                  : 'bg-[#FAF7F2] dark:bg-slate-800 border-[#F3E8D6] dark:border-slate-700 text-[#D97706] dark:text-amber-400 hover:border-amber-500'
-                  } ${isRecording ? 'opacity-50 cursor-not-allowed' : ''}`}
-              >
-                <Volume2 className="w-4 h-4" />
-                <span>{isPlayingAudio ? 'Đang phát mẫu...' : 'Nghe mẫu'}</span>
-              </button>
-            )}
-            {recordingAudioNotice && (
-              <p className="text-xs text-amber-800" role="status">
-                Dừng ghi âm trước khi phát audio mẫu.
-              </p>
-            )}
-
-            {!readOnly && (
-              <ReadAloudRecorder
-                key={`${questionId}-${currentIndex}`}
-                questionId={questionId}
-                language="zh-CN"
-                existingAnswer={savedItemAnswer}
-                disabled={readOnly}
-                onAnswerChange={handleUseTranscript}
-                onRecordingStateChange={setIsRecording}
-              />
-            )}
-            {readOnly && savedItemAnswer?.transcript && (
-              <p className="text-sm text-emerald-800 dark:text-emerald-300">
-                Transcript: {savedItemAnswer.transcript}
-              </p>
-            )}
-          </div>
-
-          {/* Navigation and Action Toolbar */}
-          <div className="w-full max-w-md pt-4 flex flex-col gap-3">
-            {!readOnly && isCurrentItemCompleted && (
-              <button
-                type="button"
-                onClick={handleUnmarkCurrentItem}
-                aria-pressed={true}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100 px-5 py-3 text-sm font-bold text-slate-700 transition-all hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-              >
-                <Check className="h-4 w-4" />
-                <span>Bỏ đánh dấu mục này</span>
-              </button>
-            )}
-
-            {/* Prev / Next controls */}
-            <div className="w-full flex items-center justify-between gap-2">
-              <button
-                type="button"
-                disabled={currentIndex === 0}
-                onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-                aria-label="Quay lại mục trước"
-                className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-[#F3E8D6] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all min-h-[44px]"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Quay lại</span>
-              </button>
-
-              {/* View summary / all button */}
-              <button
-                type="button"
-                onClick={() => setShowSummary(true)}
-                className="text-xs text-slate-500 hover:text-amber-600 font-medium px-2 py-1 transition-colors"
-              >
-                Tổng kết ({completedCount}/{total})
-              </button>
-
-              <button
-                type="button"
-                disabled={currentIndex >= total - 1 || !isCurrentItemCompleted}
-                onClick={() => setCurrentIndex((prev) => Math.min(total - 1, prev + 1))}
-                aria-label="Chuyển đến mục tiếp theo"
-                className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-[#F3E8D6] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-amber-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all min-h-[44px]"
-              >
-                <span>Tiếp theo</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Result feedback */}
-      {showResult && (
-        <div className="p-4 rounded-xl bg-[#FAF7F2] dark:bg-slate-900/60 border border-[#F3E8D6] dark:border-slate-800 text-xs space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#6B7280]">Trạng thái:</span>
-            <span className={`font-bold ${allCompleted ? 'text-emerald-600' : 'text-slate-500'}`}>
-              {allCompleted
-                ? `Đã hoàn thành hoạt động luyện đọc (${completedCount}/${total} mục)`
-                : `Đang luyện tập (${completedCount}/${total} mục đã hoàn thành)`}
-            </span>
-          </div>
-          {explanation && (
-            <div className="pt-2 border-t border-[#F3E8D6] dark:border-slate-800 text-[#6B7280] leading-relaxed">
-              <span className="font-semibold text-[#1F2937] dark:text-slate-200">Hướng dẫn: </span>
-              <span>
-                {typeof explanation === 'object'
-                  ? explanation.vi || JSON.stringify(explanation)
-                  : explanation}
-              </span>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
-
-
-export interface QuestionRendererProps {
+interface QuestionRendererProps {
   question: any;
   userAnswer: any;
   onChangeAnswer: (val: any) => void;
@@ -666,26 +106,7 @@ export interface QuestionRendererProps {
   showResult?: boolean;
   correctAnswer?: any;
   explanation?: any;
-  showAllItems?: boolean;
-  exerciseSetAudioUrl?: string | null;
-  exerciseSetSkill?: string;
 }
-
-const resolveQuestionAudioUrl = (source: string | null, exerciseSetAudioUrl: string | null) => {
-  if (!source) return null;
-  const trimmedSource = source.trim();
-  if (
-    !trimmedSource ||
-    trimmedSource.startsWith('/') ||
-    /^[a-z][a-z\d+.-]*:/i.test(trimmedSource)
-  ) {
-    return trimmedSource || null;
-  }
-
-  if (!exerciseSetAudioUrl) return trimmedSource;
-  const basePath = exerciseSetAudioUrl.slice(0, exerciseSetAudioUrl.lastIndexOf('/') + 1);
-  return basePath ? `${basePath}${trimmedSource}` : trimmedSource;
-};
 
 export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   question,
@@ -695,9 +116,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   showResult = false,
   correctAnswer,
   explanation,
-  showAllItems = false,
-  exerciseSetAudioUrl = null,
-  exerciseSetSkill,
 }) => {
   if (!question) {
     return (
@@ -709,29 +127,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
   const type = question?.type;
   const prompt = question?.prompt ?? {};
-  const promptTextAll = [
-    prompt?.instruction,
-    prompt?.instructionZh,
-    prompt?.instructionVi,
-    prompt?.text,
-    prompt?.question,
-    prompt?.content,
-  ]
-    .filter((v) => typeof v === 'string' && v.trim().length > 0)
-    .join(' ');
-  const questionAudioRaw = question?.sourceAudio || prompt?.audioUrl || null;
-  const resolvedQuestionAudio = resolveQuestionAudioUrl(questionAudioRaw, exerciseSetAudioUrl);
-  const isSameAsSetAudio = Boolean(
-    resolvedQuestionAudio && exerciseSetAudioUrl &&
-    resolvedQuestionAudio === exerciseSetAudioUrl
-  );
-  const questionAudioUrl = isSameAsSetAudio ? null : resolvedQuestionAudio;
-  const resolvedAudioUrl = questionAudioUrl || exerciseSetAudioUrl || null;
-  const requiresAudio =
-    type === 'LISTEN_AND_CHOOSE' ||
-    exerciseSetSkill === 'LISTENING' ||
-    /nghe|听|listen/i.test(promptTextAll);
-  const isMissingAudio = requiresAudio && !resolvedAudioUrl;
 
   // True/False Question
   if (type === 'TRUE_FALSE') {
@@ -747,17 +142,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
         {instructionText && (
           <div className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">
             {instructionText}
-          </div>
-        )}
-
-        {questionAudioUrl && questionAudioUrl !== exerciseSetAudioUrl && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
-
-        {isMissingAudio && !showResult && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>Bài nghe chưa có tệp âm thanh. Vui lòng quay lại sau.</span>
           </div>
         )}
 
@@ -799,10 +183,11 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                   type="button"
                   disabled={readOnly}
                   onClick={() => onChangeAnswer(true)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 border ${isCheckedTrue
-                    ? 'bg-[#ECFDF5] text-[#22C55E] border-[#22C55E] shadow-sm'
-                    : 'bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 text-[#1F2937] border-[#F3E8D6] shadow-sm'
-                    }`}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 border ${
+                    isCheckedTrue
+                      ? 'bg-[#ECFDF5] text-[#22C55E] border-[#22C55E] shadow-sm'
+                      : 'bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 text-[#1F2937] border-[#F3E8D6] shadow-sm'
+                  }`}
                 >
                   <Check className="w-4 h-4 text-[#22C55E]" />
                   Đúng (√)
@@ -812,10 +197,11 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                   type="button"
                   disabled={readOnly}
                   onClick={() => onChangeAnswer(false)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 border ${isCheckedFalse
-                    ? 'bg-[#FEF2F2] text-[#EF4444] border-[#EF4444] shadow-sm'
-                    : 'bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 text-[#1F2937] border-[#F3E8D6] shadow-sm'
-                    }`}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 border ${
+                    isCheckedFalse
+                      ? 'bg-[#FEF2F2] text-[#EF4444] border-[#EF4444] shadow-sm'
+                      : 'bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 text-[#1F2937] border-[#F3E8D6] shadow-sm'
+                  }`}
                 >
                   <X className="w-4 h-4 text-[#EF4444]" />
                   Sai (×)
@@ -863,17 +249,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
-        {questionAudioUrl && questionAudioUrl !== exerciseSetAudioUrl && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
-
-        {isMissingAudio && !showResult && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>Bài nghe chưa có tệp âm thanh. Vui lòng quay lại sau.</span>
-          </div>
-        )}
-
         {dialogueText && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-sm text-[#1F2937] whitespace-pre-line leading-relaxed font-chinese font-semibold">
             {dialogueText}
@@ -889,12 +264,13 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
               <button
                 key={opt.key}
                 type="button"
-                disabled={readOnly || (!showResult && isMissingAudio)}
-                onClick={() => !readOnly && !(!showResult && isMissingAudio) && onChangeAnswer(opt.key)}
-                className={`relative flex flex-col items-center p-2 rounded-2xl border transition-all duration-200 overflow-hidden ${isSelected
-                  ? 'border-[#F59E0B] bg-[#FFF7E6] shadow-md -translate-y-0.5'
-                  : 'border-[#F3E8D6] bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 shadow-sm'
-                  }`}
+                disabled={readOnly}
+                onClick={() => onChangeAnswer(opt.key)}
+                className={`relative flex flex-col items-center p-2 rounded-2xl border transition-all duration-200 overflow-hidden ${
+                  isSelected
+                    ? 'border-[#F59E0B] bg-[#FFF7E6] shadow-md -translate-y-0.5'
+                    : 'border-[#F3E8D6] bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 shadow-sm'
+                }`}
               >
                 <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FAF7F2] flex items-center justify-center mb-2 border border-[#F3E8D6]">
                   <SafeImage
@@ -904,10 +280,11 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                   />
                 </div>
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${isSelected
-                    ? 'bg-[#F59E0B] text-white'
-                    : 'bg-[#FAF7F2] text-[#1F2937] border border-[#F3E8D6]'
-                    }`}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${
+                    isSelected
+                      ? 'bg-[#F59E0B] text-white'
+                      : 'bg-[#FAF7F2] text-[#1F2937] border border-[#F3E8D6]'
+                  }`}
                 >
                   {opt.key}
                 </div>
@@ -946,11 +323,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const selectedKey = String(userAnswer || '').trim();
     const correctKey = showResult && correctAnswer?.value ? String(correctAnswer.value).trim() : null;
 
-    const defaultInstruction =
-      type === 'LISTEN_AND_CHOOSE' || exerciseSetSkill === 'LISTENING'
-        ? 'Nghe và chọn đáp án đúng'
-        : 'Chọn đáp án đúng';
-    const instructionText = cleanText(prompt.instruction, defaultInstruction);
+    const instructionText = cleanText(prompt.instruction, 'Nghe và chọn đáp án đúng');
     const vocab = cleanVocab(prompt.wordZh, prompt.wordPinyinBase || prompt.wordPinyin);
 
     return (
@@ -958,17 +331,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
         {instructionText && (
           <div className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">
             {instructionText}
-          </div>
-        )}
-
-        {questionAudioUrl && questionAudioUrl !== exerciseSetAudioUrl && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
-
-        {isMissingAudio && !showResult && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>Bài nghe chưa có tệp âm thanh. Vui lòng quay lại sau.</span>
           </div>
         )}
 
@@ -1014,19 +376,20 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
               <button
                 key={opt.key}
                 type="button"
-                disabled={readOnly || (!showResult && isMissingAudio)}
-                onClick={() => !readOnly && !(!showResult && isMissingAudio) && onChangeAnswer(opt.key)}
+                disabled={readOnly}
+                onClick={() => onChangeAnswer(opt.key)}
                 className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all duration-200 ${cardStyles}`}
               >
                 <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${showResult && isTarget
-                    ? 'bg-[#22C55E] text-white'
-                    : isWrong
+                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${
+                    showResult && isTarget
+                      ? 'bg-[#22C55E] text-white'
+                      : isWrong
                       ? 'bg-[#EF4444] text-white'
                       : isSelected
-                        ? 'bg-[#F59E0B] text-white'
-                        : 'bg-[#FAF7F2] text-[#6B7280] border border-[#F3E8D6]'
-                    }`}
+                      ? 'bg-[#F59E0B] text-white'
+                      : 'bg-[#FAF7F2] text-[#6B7280] border border-[#F3E8D6]'
+                  }`}
                 >
                   {opt.key}
                 </div>
@@ -1108,19 +471,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const instructionText = cleanText(prompt.instruction, 'Nhập câu trả lời chính xác');
     const contentText = prompt.content ? cleanText(prompt.content, 'Nội dung câu hỏi đang được cập nhật') : null;
     const promptTextVal = prompt.promptText ? cleanText(prompt.promptText, 'Nội dung câu hỏi đang được cập nhật') : null;
-    const stemText =
-      prompt.questionText ||
-      prompt.text ||
-      prompt.sentence ||
-      prompt.character ||
-      prompt.hanzi ||
-      prompt.word ||
-      prompt.wordZh ||
-      null;
-    const hasRealPromptContent = Boolean(
-      contentText || promptTextVal || textBefore || textAfter || stemText
-    );
-    const isInputDisabled = readOnly || (!showResult && (!hasRealPromptContent || isMissingAudio));
 
     let correctText = '';
     if (showResult && correctAnswer) {
@@ -1144,17 +494,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
-        {questionAudioUrl && questionAudioUrl !== exerciseSetAudioUrl && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
-
-        {isMissingAudio && !showResult && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>Bài nghe chưa có tệp âm thanh. Vui lòng quay lại sau.</span>
-          </div>
-        )}
-
         {contentText && (
           <div className="text-sm font-medium text-[#1F2937] leading-relaxed">
             {contentText}
@@ -1164,19 +503,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
         {promptTextVal && (
           <div className="text-base font-semibold text-[#1F2937]">
             {promptTextVal}
-          </div>
-        )}
-
-        {stemText && !contentText && !promptTextVal && (
-          <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-lg font-chinese font-semibold text-[#1F2937]">
-            {cleanText(stemText, 'Nội dung câu hỏi đang được cập nhật')}
-          </div>
-        )}
-
-        {!hasRealPromptContent && !showResult && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>Câu hỏi chưa có đủ nội dung.</span>
           </div>
         )}
 
@@ -1193,7 +519,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                 type="text"
                 aria-label={prompt.instruction || prompt.promptText || 'Câu trả lời của bạn'}
                 value={rawVal}
-                disabled={isInputDisabled}
+                disabled={readOnly}
                 maxLength={maxLength}
                 placeholder={placeholder}
                 onKeyDown={(e) => {
@@ -1205,10 +531,11 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                 onChange={(e) => {
                   onChangeAnswer(e.target.value);
                 }}
-                className={`w-full px-4 py-2.5 rounded-xl text-base font-medium transition-all outline-none border ${readOnly
-                  ? 'bg-[#FAF7F2] border-[#F3E8D6] text-[#6B7280] cursor-not-allowed opacity-90'
-                  : 'bg-[#FAF7F2] border-[#F3E8D6] text-[#1F2937] focus:bg-white focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B]/20'
-                  }`}
+                className={`w-full px-4 py-2.5 rounded-xl text-base font-medium transition-all outline-none border ${
+                  readOnly
+                    ? 'bg-[#FAF7F2] border-[#F3E8D6] text-[#6B7280] cursor-not-allowed opacity-90'
+                    : 'bg-[#FAF7F2] border-[#F3E8D6] text-[#1F2937] focus:bg-white focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B]/20'
+                }`}
               />
             </div>
 
@@ -1229,19 +556,17 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs space-y-2">
             <div className="flex items-start gap-2">
               <span className="font-semibold text-[#6B7280] shrink-0">Đáp án chuẩn:</span>
-              <span className="font-bold text-[#22C55E] break-words overflow-wrap-anywhere" style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
-                {correctText}
-              </span>
+              <span className="font-bold text-[#22C55E]">{correctText}</span>
             </div>
 
             <div className="flex items-start gap-2">
               <span className="font-semibold text-[#6B7280] shrink-0">Bạn đã nhập:</span>
-              <span className={`font-semibold break-words overflow-wrap-anywhere ${rawVal ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`} style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
+              <span className={`font-semibold ${rawVal ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`}>
                 {rawVal || '(Bỏ trống)'}
               </span>
             </div>
 
-            <div className="pt-2 border-t border-[#F3E8D6] text-[#6B7280] leading-relaxed break-words" style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>
+            <div className="pt-2 border-t border-[#F3E8D6] text-[#6B7280] leading-relaxed">
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
               <span>
                 {explanation
@@ -1251,29 +576,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
             </div>
           </div>
         )}
-      </div>
-    );
-  }
-
-  // Read Aloud Question (Tự luyện đọc từng mục tuần tự, không chấm điểm phát âm)
-  if (type === 'READ_ALOUD') {
-    return (
-      <div className="space-y-4">
-        {questionAudioUrl && !showResult && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
-        <ReadAloudPlayer
-          key={question.id}
-          questionId={question.id}
-          prompt={prompt}
-          userAnswer={userAnswer}
-          onChangeAnswer={onChangeAnswer}
-          compatibilityMode={question.compatibilityMode === true}
-          readOnly={readOnly}
-          showResult={showResult}
-          explanation={explanation}
-          showAllItems={showAllItems}
-        />
       </div>
     );
   }

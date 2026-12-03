@@ -1,96 +1,23 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { api } from '../../lib/api';
 import { appConfirm, appNotice } from '../../lib/dialog';
+import { GlassCard, ShimmerButton } from '../../components/ui';
 import { AudioPlayer } from '../../components/practice/AudioPlayer';
 import { QuestionRenderer } from '../../components/practice/QuestionRenderer';
-import {
-  exitPracticeFullscreen,
-  getPracticeAttemptReturnRoute,
-  requestPracticeFullscreen,
-} from './practice-navigation';
 import {
   ArrowLeft,
   ArrowRight,
   Send,
+  RotateCcw,
+  Clock,
+  CheckCircle2,
   AlertCircle,
   HelpCircle,
-  Maximize2,
-  Minimize2,
 } from 'lucide-react';
 
 interface PracticeExercisePageProps {
   exerciseSetId: number;
 }
-
-const normalizeReadAloudAnswer = (answer: any) => {
-  if (!answer || typeof answer !== 'object' || Array.isArray(answer)) return answer;
-
-  const completedItemIndexes = Array.isArray(answer.completedItemIndexes)
-    ? answer.completedItemIndexes.filter(
-        (index: unknown) => Number.isInteger(index) && (index as number) >= 0
-      )
-    : [];
-  const items = answer.items && typeof answer.items === 'object' ? answer.items : {};
-  const latestItem = [...completedItemIndexes]
-    .sort((left: number, right: number) => right - left)
-    .map((index: number) => items[String(index)])
-    .find((item: any) => item !== undefined);
-  return {
-    completed: answer.completed === true,
-    ...(typeof answer.transcript === 'string'
-      ? { transcript: answer.transcript }
-      : typeof latestItem?.transcript === 'string'
-        ? { transcript: latestItem.transcript }
-        : {}),
-    ...(Number.isInteger(answer.recordingDurationMs)
-      ? { recordingDurationMs: answer.recordingDurationMs }
-      : Number.isInteger(latestItem?.recordingDurationMs)
-        ? { recordingDurationMs: latestItem.recordingDurationMs }
-        : {}),
-    ...(answer.recognitionLanguage === 'zh-CN'
-      ? { recognitionLanguage: answer.recognitionLanguage }
-      : latestItem?.recognitionLanguage === 'zh-CN'
-        ? { recognitionLanguage: latestItem.recognitionLanguage }
-        : {}),
-    ...(typeof answer.recognitionSupported === 'boolean'
-      ? { recognitionSupported: answer.recognitionSupported }
-      : typeof latestItem?.recognitionSupported === 'boolean'
-        ? { recognitionSupported: latestItem.recognitionSupported }
-        : {}),
-    ...(Array.isArray(answer.completedItemIndexes) ? { completedItemIndexes } : {}),
-    ...(Number.isInteger(answer.currentItemIndex) && answer.currentItemIndex >= 0
-      ? { currentItemIndex: answer.currentItemIndex }
-      : {}),
-  };
-};
-
-const hasPracticeAnswer = (question: any, answer: any): boolean => {
-  if (answer === undefined || answer === null) return false;
-  if (question?.type === 'READ_ALOUD') {
-    return answer === true || answer?.completed === true;
-  }
-  if (typeof answer === 'string') return answer.trim().length > 0;
-  if (question?.type === 'CHARACTER_WRITING') return answer.completed === true;
-  if (Array.isArray(answer)) return answer.length > 0;
-  if (typeof answer === 'object') return Object.keys(answer).length > 0;
-  return true;
-};
-
-const getResumeQuestionIndex = (
-  questions: any[],
-  answers: Record<number, any>,
-  storedIndex: string | null
-): number => {
-  if (storedIndex !== null && /^\d+$/.test(storedIndex)) {
-    const parsedIndex = Number(storedIndex);
-    if (parsedIndex >= 0 && parsedIndex < questions.length) return parsedIndex;
-  }
-
-  const firstUnanswered = questions.findIndex(
-    (question) => !hasPracticeAnswer(question, answers[question.id])
-  );
-  return firstUnanswered >= 0 ? firstUnanswered : Math.max(questions.length - 1, 0);
-};
 
 export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exerciseSetId }) => {
   const [exerciseSet, setExerciseSet] = useState<any>(null);
@@ -101,42 +28,11 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
   const [saveError, setSaveError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [fullscreenNotice, setFullscreenNotice] = useState('');
-  const [fullscreenAnnouncement, setFullscreenAnnouncement] = useState('');
-  const exerciseHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   // Debounce refs cho autosave text
   const pendingSaveRef = useRef<{ qId: number; value: any } | null>(null);
   const debounceTimerRef = useRef<any>(null);
   const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
-
-  useEffect(() => {
-    exerciseHeadingRef.current?.focus();
-    setIsFullscreen(Boolean(document.fullscreenElement));
-
-    const handleFullscreenChange = () => {
-      const active = Boolean(document.fullscreenElement);
-      setIsFullscreen(active);
-      setFullscreenNotice('');
-      setFullscreenAnnouncement(
-        active ? 'Đã bật toàn màn hình' : 'Đã thoát toàn màn hình'
-      );
-    };
-    const handleRouteChange = () => {
-      const nextPath = window.location.hash.split('?')[0].replace(/\/+$/, '');
-      if (/^#\/practice\/exercise\/\d+$/.test(nextPath)) return;
-      window.dispatchEvent(new Event('practice-exercise-exit'));
-      void exitPracticeFullscreen();
-    };
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    window.addEventListener('hashchange', handleRouteChange);
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      window.removeEventListener('hashchange', handleRouteChange);
-    };
-  }, []);
 
   // Load Exercise Set metadata & Questions (without answers) + initialize or resume attempt
   useEffect(() => {
@@ -149,6 +45,9 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
         const setData = setRes?.data !== undefined ? setRes.data : setRes;
         const attData = attemptRes?.data !== undefined ? attemptRes.data : attemptRes;
 
+        console.log("Exercise:", setData);
+        console.log("Questions:", setData?.questions);
+
         setExerciseSet(setData);
         setAttempt(attData);
 
@@ -159,19 +58,7 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
           if (draft) {
             const parsedDraft = JSON.parse(draft);
             if (parsedDraft && typeof parsedDraft === 'object' && !Array.isArray(parsedDraft)) {
-              restoredDraft = Object.fromEntries(
-                Object.entries(parsedDraft).map(([questionId, answer]) => {
-                  const question = setData?.questions?.find(
-                    (item: any) => String(item.id) === questionId
-                  );
-                  return [
-                    questionId,
-                    question?.type === 'READ_ALOUD'
-                      ? normalizeReadAloudAnswer(answer)
-                      : answer,
-                  ];
-                })
-              );
+              restoredDraft = parsedDraft;
               initialAnswers = { ...initialAnswers, ...restoredDraft };
             }
           }
@@ -179,17 +66,6 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
           appNotice('Không thể khôi phục câu trả lời đã lưu tạm trong phiên này.', 'error');
         }
         setAnswers(initialAnswers);
-        let storedQuestionIndex: string | null = null;
-        try {
-          storedQuestionIndex = window.sessionStorage.getItem(
-            `practice-attempt-current-question-${attData.attemptId}`
-          );
-        } catch {
-          storedQuestionIndex = null;
-        }
-        setCurrentIdx(
-          getResumeQuestionIndex(setData?.questions ?? [], initialAnswers, storedQuestionIndex)
-        );
         const unsyncedAnswers = Object.entries(restoredDraft).filter(
           ([qId, answer]) => JSON.stringify(attData?.answers?.[qId]) !== JSON.stringify(answer)
         );
@@ -214,33 +90,11 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
 
   const questions = exerciseSet?.questions ?? [];
   const currentQuestion = questions?.[currentIdx];
-  const currentPrompt = currentQuestion?.prompt ?? {};
-  const currentResolvedAudio = currentQuestion?.sourceAudio || currentPrompt?.audioUrl || exerciseSet?.audioUrl || null;
-  const currentRequiresAudio =
-    currentQuestion?.type === 'LISTEN_AND_CHOOSE' ||
-    exerciseSet?.skill === 'LISTENING' ||
-    /nghe|听|listen/i.test(String(currentPrompt?.instruction || ''));
-  const isCurrentMissingAudio = Boolean(currentQuestion && currentRequiresAudio && !currentResolvedAudio);
-  const isCurrentMissingTextPrompt = Boolean(
-    currentQuestion?.type === 'TEXT_INPUT' &&
-      !(
-        currentPrompt.content ||
-        currentPrompt.promptText ||
-        currentPrompt.textBefore ||
-        currentPrompt.prefix ||
-        currentPrompt.textAfter ||
-        currentPrompt.suffix ||
-        currentPrompt.questionText ||
-        currentPrompt.text ||
-        currentPrompt.sentence ||
-        currentPrompt.character ||
-        currentPrompt.hanzi ||
-        currentPrompt.word ||
-        currentPrompt.wordZh
-      )
-  );
-  const isCurrentQuestionBlocked = isCurrentMissingAudio || isCurrentMissingTextPrompt;
   const totalQuestions = questions?.length ?? 0;
+
+  useEffect(() => {
+    console.log("Current Question:", currentQuestion);
+  }, [currentQuestion]);
 
   const saveAnswer = useCallback(
     (qId: number, value: any) => {
@@ -275,79 +129,19 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
       clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = null;
     }
-    if (!attempt) return;
-    if (pendingSaveRef.current) {
-      const { qId, value } = pendingSaveRef.current;
-      pendingSaveRef.current = null;
+    if (!pendingSaveRef.current || !attempt) return;
+    const { qId, value } = pendingSaveRef.current;
+    pendingSaveRef.current = null;
 
-      try {
-        await saveAnswer(qId, value);
-      } catch (err) {
-        pendingSaveRef.current = { qId, value };
-        throw err;
-      }
+    try {
+      await saveAnswer(qId, value);
+    } catch (err) {
+      pendingSaveRef.current = { qId, value };
+      throw err;
     }
 
     await saveQueueRef.current;
   }, [saveAnswer]);
-
-  useEffect(() => {
-    if (!attempt) return;
-    try {
-      window.sessionStorage.setItem(
-        `practice-attempt-current-question-${attempt.attemptId}`,
-        String(currentIdx)
-      );
-    } catch {
-      // Answer persistence remains available through the existing autosave flow.
-    }
-  }, [attempt, currentIdx]);
-
-  const handleExitPractice = async () => {
-    let saveFailed = false;
-    try {
-      await flushPendingSave();
-    } catch {
-      saveFailed = true;
-    }
-
-    if (saveFailed) {
-      const shouldExit = await appConfirm({
-        title: 'Chưa lưu xong câu trả lời',
-        message: 'Câu trả lời chưa được lưu. Bạn vẫn muốn thoát?',
-        confirmLabel: 'Vẫn thoát',
-        cancelLabel: 'Ở lại',
-      });
-      if (!shouldExit) return;
-    }
-
-    const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
-    const collectionId =
-      params.get('collectionId') ||
-      attempt?.collectionId ||
-      exerciseSet?.version?.collectionId ||
-      exerciseSet?.collectionId ||
-      null;
-    const returnTo = params.get('returnTo');
-
-    window.dispatchEvent(new Event('practice-exercise-exit'));
-    await exitPracticeFullscreen();
-    window.location.hash = getPracticeAttemptReturnRoute({ collectionId, returnTo });
-  };
-
-  const handleToggleFullscreen = async () => {
-    if (document.fullscreenElement) {
-      await exitPracticeFullscreen();
-      return;
-    }
-
-    const entered = await requestPracticeFullscreen();
-    if (!entered) {
-      setFullscreenNotice(
-        'Không thể bật toàn màn hình. Chế độ tập trung vẫn hoạt động; bạn có thể thử lại.'
-      );
-    }
-  };
 
   // Cleanup timer khi unmount
   useEffect(() => {
@@ -415,6 +209,15 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
     }
   };
 
+  const hasAnswer = (question: any, answer: any) => {
+    if (answer === undefined || answer === null) return false;
+    if (typeof answer === 'string') return answer.trim().length > 0;
+    if (question?.type === 'CHARACTER_WRITING') return answer.completed === true;
+    if (Array.isArray(answer)) return answer.length > 0;
+    if (typeof answer === 'object') return Object.keys(answer).length > 0;
+    return true;
+  };
+
   const handleSubmit = async () => {
     if (!attempt) return;
     try {
@@ -424,7 +227,7 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
     }
 
     const validAnsweredCount = questions.filter((question: any) =>
-      hasPracticeAnswer(question, answers[question.id])
+      hasAnswer(question, answers[question.id])
     ).length;
 
     const isFull = validAnsweredCount >= totalQuestions;
@@ -449,9 +252,6 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
       });
       try {
         window.sessionStorage.removeItem(`practice-attempt-${attempt.attemptId}`);
-        window.sessionStorage.removeItem(
-          `practice-attempt-current-question-${attempt.attemptId}`
-        );
       } catch {
         appNotice('Không thể xóa bản lưu tạm sau khi nộp bài.', 'error');
       }
@@ -470,8 +270,6 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
         ? `#/practice/results/${attempt.attemptId}?collectionId=${collectionId}`
         : `#/practice/results/${attempt.attemptId}`;
 
-      window.dispatchEvent(new Event('practice-exercise-exit'));
-      await exitPracticeFullscreen();
       window.history.pushState(
         {
           collectionId,
@@ -488,133 +286,70 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
     }
   };
 
-  const title = exerciseSet?.titleZh || 'Bài luyện tập';
-  const renderFocusShell = (content: React.ReactNode) => (
-    <section className="flex min-h-[100dvh] w-full min-w-0 flex-col overflow-x-hidden">
-      <header className="sticky top-0 z-30 w-full border-b border-[#F3E8D6] bg-[#FAF8F6]/95 px-3 py-2.5 shadow-sm backdrop-blur sm:px-4">
-        <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleExitPractice}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-[#F3E8D6] bg-white px-3 text-sm font-semibold text-[#1F2937] transition-colors hover:bg-[#FAF7F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
-            aria-label="Thoát bài"
-            title="Thoát bài"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Thoát bài</span>
-          </button>
-
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#D97706]">
-              Chế độ tập trung
-            </p>
-            <h1
-              id="practice-exercise-title"
-              ref={exerciseHeadingRef}
-              tabIndex={-1}
-              className="truncate text-base font-bold text-[#1F2937] focus:outline-none sm:text-lg"
-            >
-              {title}
-            </h1>
-          </div>
-
-          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
-            <span
-              className={`min-w-0 truncate text-xs font-medium ${
-                saveError ? 'text-rose-700' : 'text-[#6B7280]'
-              }`}
-              role="status"
-            >
-              {isSaving ? 'Đang lưu...' : saveError ? 'Lưu chưa thành công' : 'Đã tự động lưu'}
-            </span>
-            {totalQuestions > 0 && (
-              <span className="shrink-0 rounded-xl border border-[#F59E0B]/30 bg-[#FFF7E6] px-3 py-2 text-xs font-bold text-[#D97706]">
-                Câu {currentIdx + 1} / {totalQuestions}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={handleToggleFullscreen}
-              aria-label={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-              aria-pressed={isFullscreen}
-              title={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#F3E8D6] bg-white px-3 text-xs font-semibold text-[#1F2937] transition-colors hover:bg-[#FAF7F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span className="text-[11px] sm:text-xs">
-                {isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-              </span>
-            </button>
-          </div>
-        </div>
-        {fullscreenNotice && (
-          <p className="mx-auto mt-2 w-full max-w-[1100px] text-xs text-amber-800" role="status">
-            {fullscreenNotice}
-          </p>
-        )}
-        <span className="sr-only" aria-live="polite">
-          {fullscreenAnnouncement}
-        </span>
-      </header>
-      <div
-        className="mx-auto flex w-full max-w-[1100px] min-w-0 flex-1 flex-col gap-4 px-3 py-4 sm:px-4 sm:py-6"
-        aria-labelledby="practice-exercise-title"
-      >
-        {content}
-      </div>
-    </section>
-  );
-
   if (loading) {
-    return renderFocusShell(
-      <div
-        className="h-64 w-full animate-pulse rounded-2xl border border-[#F3E8D6] bg-white shadow-sm"
-        role="status"
-        aria-label="Đang tải bài luyện"
-      />
-    );
-  }
-
-  if (!exerciseSet) {
-    return renderFocusShell(
-      <div className="mx-auto my-auto w-full max-w-md space-y-4 rounded-2xl border border-[#F3E8D6] bg-white p-8 text-center shadow-sm">
-        <AlertCircle className="mx-auto h-12 w-12 text-rose-500" aria-hidden="true" />
-        <h2 className="text-xl font-bold text-[#1F2937]">Bài luyện này không còn khả dụng.</h2>
-        <p className="text-sm text-[#6B7280]">
-          Nội dung có thể đã được lưu trữ hoặc không còn xuất bản.
-        </p>
-        <a
-          href="#/exams/workbook"
-          className="inline-block rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#D97706] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
-        >
-          Quay lại danh sách luyện tập
-        </a>
+    return (
+      <div className="max-w-4xl mx-auto space-y-6 pb-16">
+        <div className="h-64 rounded-2xl bg-white border border-[#F3E8D6] shadow-sm animate-pulse" />
       </div>
     );
   }
 
-  if (totalQuestions === 0) {
-    return renderFocusShell(
-      <div className="mx-auto my-auto w-full max-w-md space-y-4 rounded-2xl border border-[#F3E8D6] bg-white p-8 text-center shadow-sm">
-        <AlertCircle className="mx-auto h-12 w-12 text-[#F59E0B]" aria-hidden="true" />
+  if (!exerciseSet || totalQuestions === 0) {
+    return (
+      <div className="max-w-md mx-auto p-8 text-center space-y-4 bg-white rounded-2xl border border-[#F3E8D6] shadow-sm">
+        <AlertCircle className="w-12 h-12 text-[#F59E0B] mx-auto" />
         <h2 className="text-xl font-bold text-[#1F2937]">Chưa có câu hỏi</h2>
         <p className="text-sm text-[#6B7280]">Bộ bài tập này đang được cập nhật nội dung.</p>
         <a
-          href="#/exams/workbook"
-          className="inline-block rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#D97706] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
+          href="#/practice"
+          className="inline-block px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#F59E0B] hover:bg-[#D97706] text-white transition-all shadow-sm"
         >
-          Quay lại danh sách luyện tập
+          Quay lại
         </a>
       </div>
     );
   }
 
-  return renderFocusShell(
-    <>
+  return (
+    <div className="max-w-4xl mx-auto space-y-6 pb-24">
+      {/* Top Bar: Header nền trắng, border #F3E8D6 */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#F3E8D6] shadow-sm">
+        <div className="flex items-center gap-3">
+          <a
+            href={`#/practice/${exerciseSet.lesson?.level?.code || 'HSK1'}/lessons/${exerciseSet.lesson?.id || ''}`}
+            className="p-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3E8D6]/60 text-[#1F2937] transition-colors border border-[#F3E8D6]"
+            title="Quay lại bài học"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </a>
+
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-[#F59E0B] px-2 py-0.5 rounded-lg bg-[#FFF7E6] border border-[#F59E0B]/30">
+                {exerciseSet.skill}
+              </span>
+              <h1 className="text-base sm:text-lg font-bold text-[#1F2937] font-chinese truncate">
+                {exerciseSet.titleZh}
+              </h1>
+            </div>
+            <div className="text-xs text-[#6B7280] truncate mt-0.5">
+              {exerciseSet.lesson?.titleZh} • {exerciseSet.instructions || 'Luyện tập'}
+            </div>
+          </div>
+        </div>
+
+        {/* Question Counter & Save status */}
+        <div className="flex items-center gap-3 self-end sm:self-center">
+          <span className="text-xs font-medium text-[#6B7280]">
+            {isSaving ? 'Đang lưu...' : saveError ? 'Lưu chưa thành công' : 'Đã tự động lưu'}
+          </span>
+          <div className="px-3.5 py-1.5 rounded-xl bg-[#FFF7E6] border border-[#F59E0B]/30 text-xs font-bold text-[#D97706]">
+            Câu {currentIdx + 1} / {totalQuestions}
+          </div>
+        </div>
+      </div>
+
+      {/* Audio Player if Exercise Set has audio */}
       {exerciseSet.audioUrl && (
         <AudioPlayer
           src={exerciseSet.audioUrl}
@@ -622,92 +357,84 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
         />
       )}
 
-      <div className="flex w-full items-center gap-2 overflow-x-auto rounded-2xl border border-[#F3E8D6] bg-white p-2.5 shadow-sm">
-        {questions.map((question: any, index: number) => {
-          if (!question) return null;
-          const answered = hasPracticeAnswer(question, answers?.[question.id]);
-          const current = index === currentIdx;
+      {/* Progress Dots / Bar: nền trắng, border cam nhạt */}
+      <div className="w-full bg-white p-2.5 rounded-2xl border border-[#F3E8D6] shadow-sm flex items-center gap-2 overflow-x-auto">
+        {questions?.map((q: any, idx: number) => {
+          if (!q) return null;
+          const isAnswered = hasAnswer(q, answers?.[q.id]);
+          const isCurrent = idx === currentIdx;
+
           return (
             <button
-              key={question.id || index}
+              key={q.id || idx}
               type="button"
-              onClick={async () => {
-                try {
-                  await flushPendingSave();
-                  setCurrentIdx(index);
-                } catch {
-                  // Keep the learner on the current question until its answer is saved.
-                }
-              }}
-              aria-label={`Đi đến câu ${index + 1}${current ? ', hiện tại' : ''}`}
-              aria-current={current ? 'step' : undefined}
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706] ${
-                current
-                  ? 'scale-105 bg-[#F59E0B] text-white shadow-md shadow-amber-500/20'
-                  : answered
-                    ? 'border border-[#22C55E]/40 bg-[#ECFDF5] text-[#22C55E]'
-                    : 'border border-[#F3E8D6] bg-white text-[#6B7280] hover:border-[#F59E0B]/60 hover:text-[#1F2937]'
+              onClick={() => setCurrentIdx(idx)}
+              className={`flex-shrink-0 w-8 h-8 rounded-xl font-bold text-xs transition-all duration-200 flex items-center justify-center ${
+                isCurrent
+                  ? 'bg-[#F59E0B] text-white shadow-md shadow-amber-500/20 scale-105'
+                  : isAnswered
+                  ? 'bg-[#ECFDF5] text-[#22C55E] border border-[#22C55E]/40 font-semibold'
+                  : 'bg-white text-[#6B7280] border border-[#F3E8D6] hover:border-[#F59E0B]/60 hover:text-[#1F2937]'
               }`}
             >
-              {index + 1}
+              {idx + 1}
             </button>
           );
         })}
       </div>
 
-      <div className="w-full min-w-0 rounded-2xl border border-[#F3E8D6] bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+      {/* Main Question Card: Card trắng bo góc 16px, border #F3E8D6, shadow nhẹ */}
+      <div className="bg-white rounded-2xl border border-[#F3E8D6] shadow-sm p-6 sm:p-8 space-y-6">
         {currentQuestion ? (
           <QuestionRenderer
             question={currentQuestion}
             userAnswer={answers?.[currentQuestion.id]}
             onChangeAnswer={handleAnswerChange}
-            exerciseSetAudioUrl={exerciseSet.audioUrl}
-            exerciseSetSkill={exerciseSet.skill}
           />
         ) : (
-          <div className="space-y-3 p-8 text-center">
-            <HelpCircle className="mx-auto h-10 w-10 text-[#6B7280]" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#1F2937]">Không tìm thấy câu hỏi</h2>
-            <p className="text-xs text-[#6B7280]">
-              Vui lòng chọn câu hỏi khác trong danh sách.
-            </p>
+          <div className="p-8 text-center space-y-3">
+            <HelpCircle className="w-10 h-10 text-[#6B7280] mx-auto" />
+            <h3 className="text-base font-bold text-[#1F2937]">Không tìm thấy câu hỏi</h3>
+            <p className="text-xs text-[#6B7280]">Vui lòng chọn câu hỏi khác trong danh sách.</p>
           </div>
         )}
       </div>
 
-      <div className="sticky bottom-2 mt-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-[#F3E8D6] bg-white/95 p-3 shadow-md backdrop-blur sm:gap-4 sm:p-4">
+      {/* Bottom Navigation & Submit Bar: Nền trắng, border trên #F3E8D6, shadow nhẹ */}
+      <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#F3E8D6] sticky bottom-4 backdrop-blur-xl shadow-md">
         <button
           type="button"
           onClick={handlePrev}
           disabled={currentIdx === 0}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#F3E8D6] bg-[#FAF7F2] px-3 text-xs font-semibold text-[#1F2937] transition-all hover:bg-[#F3E8D6]/60 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706] sm:px-4 sm:text-sm"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FAF7F2] hover:bg-[#F3E8D6]/60 disabled:opacity-40 disabled:cursor-not-allowed text-[#1F2937] transition-all border border-[#F3E8D6]"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="w-4 h-4" />
           <span>Câu trước</span>
         </button>
 
-        {currentIdx < totalQuestions - 1 ? (
-          <button
-            type="button"
-            onClick={handleNext}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#F59E0B] px-4 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#D97706] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706] sm:px-5 sm:text-sm"
-          >
-            <span>Câu tiếp theo</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={handleSubmit}
-            disabled={isSubmitting || isCurrentQuestionBlocked}
-            title={isCurrentQuestionBlocked ? 'Câu hỏi hiện tại chưa có đủ dữ liệu để nộp bài' : undefined}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#E11D48] px-4 text-xs font-bold text-white shadow-md shadow-rose-500/20 transition-all hover:bg-[#BE123C] active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 sm:px-6 sm:text-sm"
-          >
-            <Send className="h-4 w-4" aria-hidden="true" />
-            <span>{isSubmitting ? 'Đang nộp...' : 'Nộp bài'}</span>
-          </button>
-        )}
+        <div className="flex items-center gap-2.5">
+          {currentIdx < totalQuestions - 1 ? (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F59E0B] hover:bg-[#D97706] text-white transition-all duration-200 shadow-sm hover:shadow"
+            >
+              <span>Câu tiếp theo</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#E11D48] hover:bg-[#BE123C] text-white transition-all duration-200 shadow-md shadow-rose-500/20 active:scale-95 disabled:opacity-60"
+            >
+              <Send className="w-4 h-4" />
+              <span>{isSubmitting ? 'Đang nộp...' : 'Nộp bài'}</span>
+            </button>
+          )}
+        </div>
       </div>
-    </>
+    </div>
   );
 };

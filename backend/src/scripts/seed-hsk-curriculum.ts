@@ -1184,7 +1184,8 @@ function buildCourseUnitPlans(
 // ─────────────────────────────────────────────────────────────────────────────
 
 async function main() {
-  console.log('\n🌱 Bắt đầu nạp dữ liệu giáo trình HSK 1–6 từ prisma/seed-data/...\n');
+  const resetUnits = process.argv.includes('--reset-units') || process.argv.includes('--force');
+  console.log(`\n🌱 Bắt đầu nạp dữ liệu giáo trình HSK 1–6 từ prisma/seed-data/${resetUnits ? ' (chế độ --reset-units: cập nhật lại Lessons/LessonBlocks)' : ''}...\n`);
 
   const stats: SeedStats = {
     courses: 0,
@@ -1416,7 +1417,7 @@ async function main() {
           stats.sentencePatterns++;
         }
 
-        // 2.3 Xử lý từng Unit (Chapter): nếu slug đã tồn tại -> bỏ qua không ghi đè Lessons/LessonBlocks
+        // 2.3 Xử lý từng Unit (Chapter): nếu slug đã tồn tại & không có --reset-units -> bỏ qua ghi đè Lessons/LessonBlocks
         const unitChapterIdMap = new Map<number, number>();
         for (const plan of unitPlans) {
           const existingChapter = await tx.chapters.findFirst({
@@ -1424,39 +1425,80 @@ async function main() {
           });
 
           let chapterId: number;
-          if (existingChapter) {
+          if (existingChapter && !resetUnits) {
             chapterId = existingChapter.chapter_id;
             stats.chaptersSkipped++;
           } else {
-            const createdChapter = await tx.chapters.create({
-              data: {
-                course_id: course.course_id,
-                title: plan.title,
-                description: plan.description,
-                order_index: plan.unitNumber,
-                unit_number: plan.unitNumber,
-                slug: plan.slug,
-              },
-            });
-            chapterId = createdChapter.chapter_id;
-            stats.chaptersCreated++;
-
-            for (const lPlan of plan.lessons) {
-              const createdLesson = await tx.lessons.create({
+            if (existingChapter) {
+              chapterId = existingChapter.chapter_id;
+              await tx.chapters.update({
+                where: { chapter_id: chapterId },
                 data: {
-                  chapter_id: chapterId,
-                  title: lPlan.title,
-                  order_index: lPlan.order_index,
-                  estimated_duration_mins: lPlan.estimated_duration_mins,
-                  status: 'PUBLISHED',
+                  title: plan.title,
+                  description: plan.description,
+                  order_index: plan.unitNumber,
+                  unit_number: plan.unitNumber,
                 },
               });
+              // Làm sạch bảng phân rã cũ (tránh lẫn dữ liệu mẫu cũ trước đó)
+              await tx.unitVocabulary.deleteMany({ where: { unit_id: chapterId } });
+              await tx.unitDialogue.deleteMany({ where: { unit_id: chapterId } });
+              await tx.unitHanzi.deleteMany({ where: { unit_id: chapterId } });
+              await tx.unitGrammar.deleteMany({ where: { unit_id: chapterId } });
+              await tx.unitPhonetic.deleteMany({ where: { unit_id: chapterId } });
+              await tx.unitSentencePattern.deleteMany({ where: { unit_id: chapterId } });
+              stats.chaptersCreated++;
+            } else {
+              const createdChapter = await tx.chapters.create({
+                data: {
+                  course_id: course.course_id,
+                  title: plan.title,
+                  description: plan.description,
+                  order_index: plan.unitNumber,
+                  unit_number: plan.unitNumber,
+                  slug: plan.slug,
+                },
+              });
+              chapterId = createdChapter.chapter_id;
+              stats.chaptersCreated++;
+            }
+
+            // Upsert từng Lesson theo (chapter_id, order_index) để giữ nguyên lesson_id & liên kết Tests/UserLessonProgress
+            for (const lPlan of plan.lessons) {
+              const existingLesson = await tx.lessons.findFirst({
+                where: { chapter_id: chapterId, order_index: lPlan.order_index },
+              });
+
+              let lessonId: number;
+              if (existingLesson) {
+                await tx.lessons.update({
+                  where: { lesson_id: existingLesson.lesson_id },
+                  data: {
+                    title: lPlan.title,
+                    estimated_duration_mins: lPlan.estimated_duration_mins,
+                    status: 'PUBLISHED',
+                  },
+                });
+                lessonId = existingLesson.lesson_id;
+                await tx.lessonBlocks.deleteMany({ where: { lesson_id: lessonId } });
+              } else {
+                const createdLesson = await tx.lessons.create({
+                  data: {
+                    chapter_id: chapterId,
+                    title: lPlan.title,
+                    order_index: lPlan.order_index,
+                    estimated_duration_mins: lPlan.estimated_duration_mins,
+                    status: 'PUBLISHED',
+                  },
+                });
+                lessonId = createdLesson.lesson_id;
+              }
               stats.lessonsCreated++;
 
               for (const bPlan of lPlan.blocks) {
                 await tx.lessonBlocks.create({
                   data: {
-                    lesson_id: createdLesson.lesson_id,
+                    lesson_id: lessonId,
                     block_type: bPlan.block_type,
                     order_index: bPlan.order_index,
                     content_json: bPlan.content_json,
@@ -1464,6 +1506,12 @@ async function main() {
                 });
                 stats.blocksCreated++;
               }
+            }
+
+            if (existingChapter) {
+              await tx.lessons.deleteMany({
+                where: { chapter_id: chapterId, order_index: { gt: plan.lessons.length } },
+              });
             }
           }
 

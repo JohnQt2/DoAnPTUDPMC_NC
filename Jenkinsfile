@@ -54,12 +54,9 @@ pipeline {
                     rsync -a --delete backend/prisma/       "$APP_ROOT/backend/prisma/"
                     cp backend/package.json "$APP_ROOT/backend/"
 
-                    echo "==> Backup & sync database schema"
-                    if [ -f "$APP_ROOT/data/prod.db" ]; then
-                        cp "$APP_ROOT/data/prod.db" "$APP_ROOT/data/prod.db.bak"
-                    fi
+                    echo "==> Sync database schema"
                     cd "$APP_ROOT/backend"
-                    npx prisma db push --skip-generate --accept-data-loss
+                    npx prisma db push --skip-generate
                     cd -
 
                     echo "==> Restart API"

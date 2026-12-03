@@ -169,13 +169,6 @@ export interface PracticeCollectionListResponse {
   summary: PracticeCollectionSummaryCounts;
 }
 
-export interface PracticeCollectionFacetedSummary {
-  total: number;
-  byStatus: Record<PracticeCollectionStatus, number>;
-  byLevel: Record<string, number>;
-  byCategory: Record<string, number>;
-}
-
 export interface PracticeLevelOption {
   id: number;
   code: string;

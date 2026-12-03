@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
-import { formatAnswerDisplay } from '../exam/exam-helpers';
 import { celebrateSuccess } from '../../lib/celebration';
 import { GlassCard, BorderBeam, NumberTicker, ShimmerButton } from '../../components/ui';
 import {
@@ -15,12 +14,8 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
   const [isLoading, setIsLoading] = useState(true);
 
   const formatAnswerText = (val: string | null | undefined, options?: any[]): string => {
-    if (!val) return 'Chưa trả lời';
+    if (!val) return '(Bỏ trống)';
     const cleanVal = val.trim();
-    const upper = cleanVal.toUpperCase();
-    if (upper === 'TRUE' || upper === 'FALSE') {
-      return formatAnswerDisplay(upper, 'TRUE_FALSE');
-    }
     if (!options || !Array.isArray(options) || options.length === 0) return cleanVal;
 
     // Nếu val là ký tự A, B, C, D đơn lẻ

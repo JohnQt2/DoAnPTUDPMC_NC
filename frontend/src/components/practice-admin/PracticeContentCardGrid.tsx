@@ -29,7 +29,7 @@ export const PracticeContentCardGrid: React.FC<PracticeContentCardGridProps> = (
   onArchive,
 }) => {
   return (
-    <div className="grid w-full grid-cols-1 gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <div className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((item) => {
         const isMine = item.createdById === userId || item.assignedEditorId === userId;
         const canEdit = isAdmin || isMine;
@@ -56,17 +56,17 @@ export const PracticeContentCardGrid: React.FC<PracticeContentCardGridProps> = (
         return (
           <article
             key={item.id}
-            className="flex h-full min-w-0 w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white/85 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
+            className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0">
                   <p className="truncate font-mono text-[11px] font-bold text-slate-500">
                     {item.code} · {item.levelCode}
                   </p>
                   <a
                     href={`#/admin/practice/${item.id}`}
-                    className="mt-1 line-clamp-2 min-h-[44px] text-base font-extrabold leading-snug text-slate-900 hover:text-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 dark:text-slate-100 dark:hover:text-rose-300"
+                    className="mt-1 block truncate text-base font-extrabold text-slate-900 hover:text-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 dark:text-slate-100 dark:hover:text-rose-300"
                     title={item.titleVi}
                   >
                     {item.titleVi}
@@ -83,7 +83,7 @@ export const PracticeContentCardGrid: React.FC<PracticeContentCardGridProps> = (
                     type="checkbox"
                     checked={selectedIds.includes(item.id)}
                     onChange={() => onToggleSelected(item.id)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-rose-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
+                    className="mt-1 h-4 w-4 accent-rose-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
                   />
                 )}
               </div>
@@ -115,7 +115,7 @@ export const PracticeContentCardGrid: React.FC<PracticeContentCardGridProps> = (
               </p>
             </div>
 
-            <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
               <a
                 href={primaryHref}
                 className="inline-flex min-h-8 items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500"

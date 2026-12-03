@@ -49,6 +49,7 @@ pipeline {
                 sh '''
                     set -e
                     echo "==> Copy backend"
+                    mkdir -p "$APP_ROOT/backend/uploads/exams"
                     rsync -a --delete backend/dist/         "$APP_ROOT/backend/dist/"
                     rsync -a --delete backend/node_modules/ "$APP_ROOT/backend/node_modules/"
                     rsync -a --delete backend/prisma/       "$APP_ROOT/backend/prisma/"

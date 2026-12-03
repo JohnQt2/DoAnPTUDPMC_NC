@@ -130,12 +130,16 @@ app.use(
         res.setHeader('Content-Type', 'audio/wav');
       } else if (ext === '.ogg') {
         res.setHeader('Content-Type', 'audio/ogg');
+      } else if (ext === '.aac') {
+        res.setHeader('Content-Type', 'audio/aac');
       } else if (ext === '.png') {
         res.setHeader('Content-Type', 'image/png');
       } else if (ext === '.jpg' || ext === '.jpeg') {
         res.setHeader('Content-Type', 'image/jpeg');
       } else if (ext === '.webp') {
         res.setHeader('Content-Type', 'image/webp');
+      } else if (ext === '.gif') {
+        res.setHeader('Content-Type', 'image/gif');
       }
     },
   })

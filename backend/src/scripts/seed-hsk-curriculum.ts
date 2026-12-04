@@ -1,11 +1,16 @@
 /**
  * seed-hsk-curriculum.ts
- * Script nạp 1 lần (idempotent) toàn bộ dữ liệu giáo trình HSK 1–6 từ prisma/seed-data/
- * vào Database (SQLite/Prisma), đồng bộ cả 2 tầng:
- *   - Tầng 1 (content): Vocabulary, Dialogue, Hanzi, Grammar, Phonetic, SentencePattern, Exercise + Unit*
- *   - Tầng 2 (curriculum): Courses -> Chapters (Unit) -> Lessons -> LessonBlocks (chuẩn AdminCMSPage & LessonPage)
+ * Script nạp toàn bộ dữ liệu giáo trình HSK 1–6 từ prisma/seed-data/ vào Database (SQLite/Prisma).
  *
- * Chạy: npm run seed:hsk  (hoặc: npx tsx src/scripts/seed-hsk-curriculum.ts)
+ * Cấu trúc thống nhất (1 Unit = 1 Bài học tổng hợp gồm 4 khối theo đúng thứ tự):
+ *   1. AUDIO      -> Bài đọc (từ contents/dialogues/hsk1..6/unit*.json)
+ *   2. VOCABULARY -> Từ vựng (từ contents/vocabularies/hsk1..6.json)
+ *   3. THEORY     -> Lý thuyết (gộp contents/lythuyet/*.json + grammars + phonetics + sentence-patterns)
+ *   4. HANZI      -> Luyện viết chữ Hán (từ contents/hanzi/hsk1..3_hanzi.json)
+ *
+ * Chạy:
+ *   - npm run seed:hsk       (idempotent: bỏ qua Chapter đã tồn tại)
+ *   - npm run seed:hsk:reset (xóa sạch nội dung giáo trình cũ và nạp lại toàn bộ từ đầu)
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -26,27 +31,27 @@ type HskLevel = (typeof HSK_LEVELS)[number];
 const COURSE_METADATA: Record<HskLevel, { title: string; description: string }> = {
   HSK1: {
     title: 'HSK 1 - Sơ cấp',
-    description: 'Tiếng Trung sơ cấp HSK cấp độ 1 (150 từ vựng cốt lõi, phát âm & giao tiếp cơ bản)',
+    description: 'Tiếng Trung sơ cấp HSK cấp độ 1 (15 bài học nền tảng, phát âm & giao tiếp cơ bản)',
   },
   HSK2: {
     title: 'HSK 2 - Sơ trung cấp',
-    description: 'Tiếng Trung HSK cấp độ 2 (300 từ vựng & giao tiếp đời sống)',
+    description: 'Tiếng Trung HSK cấp độ 2 (15 bài học giao tiếp đời sống)',
   },
   HSK3: {
     title: 'HSK 3 - Trung cấp',
-    description: 'Tiếng Trung HSK cấp độ 3 (600 từ vựng, ngữ pháp trung cấp)',
+    description: 'Tiếng Trung HSK cấp độ 3 (20 bài học ngữ pháp & đọc hiểu trung cấp)',
   },
   HSK4: {
     title: 'HSK 4 - Trung thượng cấp',
-    description: 'Tiếng Trung HSK cấp độ 4 (1.200 từ vựng & giao tiếp công sở, học thuật)',
+    description: 'Tiếng Trung HSK cấp độ 4 (20 bài học công sở & xã hội)',
   },
   HSK5: {
     title: 'HSK 5 - Thượng cấp',
-    description: 'Tiếng Trung HSK cấp độ 5 (2.500 từ vựng, đọc hiểu & phân tích)',
+    description: 'Tiếng Trung HSK cấp độ 5 (36 bài đọc hiểu & phân tích chuyên sâu)',
   },
   HSK6: {
     title: 'HSK 6 - Cao cấp',
-    description: 'Tiếng Trung HSK cấp độ 6 (5.000+ từ vựng, thành ngữ & văn phong bản xứ)',
+    description: 'Tiếng Trung HSK cấp độ 6 (40 bài học nâng cao & văn phong bản xứ)',
   },
 };
 
@@ -65,7 +70,7 @@ interface NormalizedVocab {
   word_image_path: string | null;
   word_audio_path: string | null;
   hsk_level: HskLevel;
-  unitNumber: number | null;
+  unitNumber: number;
 }
 
 interface NormalizedTurn {
@@ -82,7 +87,7 @@ interface NormalizedDialogue {
   audio_path: string | null;
   turns: NormalizedTurn[];
   hsk_level: HskLevel;
-  unitNumber: number | null;
+  unitNumber: number;
 }
 
 interface NormalizedHanzi {
@@ -97,7 +102,7 @@ interface NormalizedHanzi {
   character_audio_path: string | null;
   stroke_svg_path: string | null;
   hsk_level: HskLevel;
-  unitNumber: number | null;
+  unitNumber: number;
 }
 
 interface NormalizedGrammar {
@@ -108,6 +113,7 @@ interface NormalizedGrammar {
   notes: string | null;
   examples: string | null;
   hsk_level: HskLevel;
+  unitNumber: number | null;
 }
 
 interface NormalizedPhonetic {
@@ -115,6 +121,7 @@ interface NormalizedPhonetic {
   syllables: any[];
   rules: any[];
   hsk_level: HskLevel;
+  unitNumber: number | null;
 }
 
 interface NormalizedSentencePattern {
@@ -125,6 +132,18 @@ interface NormalizedSentencePattern {
   notes: string | null;
   examples: string | null;
   hsk_level: HskLevel;
+  unitNumber: number | null;
+}
+
+interface TheoryNoteItem {
+  id: string;
+  level: HskLevel;
+  unit: number;
+  stt: number;
+  tieu_de_trung: string;
+  tieu_de_viet: string;
+  ly_thuyet_trung: string;
+  ly_thuyet_viet: string;
 }
 
 interface NormalizedExercise {
@@ -151,15 +170,11 @@ interface CourseUnitPlan {
   slug: string;
   title: string;
   description: string | null;
-  lessons: Array<{
-    title: string;
+  lessonTitle: string;
+  blocks: Array<{
+    block_type: 'AUDIO' | 'VOCABULARY' | 'THEORY' | 'HANZI';
     order_index: number;
-    estimated_duration_mins: number;
-    blocks: Array<{
-      block_type: 'THEORY' | 'PINYIN' | 'HANZI' | 'AUDIO' | 'EXAMPLE' | 'VOCABULARY';
-      order_index: number;
-      content_json: string;
-    }>;
+    content_json: string;
   }>;
   vocabIds: string[];
   dialogueIds: string[];
@@ -180,6 +195,7 @@ interface SeedStats {
   dialogues: number;
   hanzis: number;
   grammars: number;
+  theoryNotes: number;
   phonetics: number;
   sentencePatterns: number;
   exercises: number;
@@ -212,10 +228,6 @@ function safeJsonString(value: unknown): string | null {
   return JSON.stringify(value);
 }
 
-/**
- * Kiểm tra file media có tồn tại vật lý trong backend/uploads/ hay không.
- * Nếu không tồn tại trên disk thì trả về null để tránh lỗi 404 và cho phép TTS fallback.
- */
 function resolveMediaPath(rawPath: string | null | undefined): string | null {
   if (!rawPath || typeof rawPath !== 'string') return null;
   const trimmed = rawPath.trim();
@@ -241,16 +253,14 @@ function resolveMediaPath(rawPath: string | null | undefined): string | null {
   return null;
 }
 
-function readJsonSafe<T>(filePath: string): { ok: true; data: T } | { ok: false; reason: 'EMPTY' | 'ERROR'; error?: string } {
+function readJsonSafe<T>(
+  filePath: string
+): { ok: true; data: T } | { ok: false; reason: 'EMPTY' | 'ERROR'; error?: string } {
   try {
     const stat = fs.statSync(filePath);
-    if (stat.size === 0) {
-      return { ok: false, reason: 'EMPTY' };
-    }
+    if (stat.size === 0) return { ok: false, reason: 'EMPTY' };
     const raw = fs.readFileSync(filePath, 'utf-8').trim();
-    if (!raw) {
-      return { ok: false, reason: 'EMPTY' };
-    }
+    if (!raw) return { ok: false, reason: 'EMPTY' };
     return { ok: true, data: JSON.parse(raw) as T };
   } catch (err: any) {
     return { ok: false, reason: 'ERROR', error: err?.message || String(err) };
@@ -258,7 +268,7 @@ function readJsonSafe<T>(filePath: string): { ok: true; data: T } | { ok: false;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  1. Load & Normalize Source Datasets
+//  1. Load & Normalize Canonical Datasets
 // ─────────────────────────────────────────────────────────────────────────────
 
 function loadVocabularies(): Map<string, NormalizedVocab> {
@@ -266,7 +276,11 @@ function loadVocabularies(): Map<string, NormalizedVocab> {
   const vocabDir = path.join(CONTENTS_DIR, 'vocabularies');
   if (!fs.existsSync(vocabDir)) return map;
 
-  const files = fs.readdirSync(vocabDir).filter((f) => /^hsk\d+\.json$/i.test(f)).sort();
+  const files = fs
+    .readdirSync(vocabDir)
+    .filter((f) => /^hsk\d+\.json$/i.test(f))
+    .sort();
+
   for (const file of files) {
     const level = parseHskLevel(file);
     const res = readJsonSafe<any[]>(path.join(vocabDir, file));
@@ -275,7 +289,7 @@ function loadVocabularies(): Map<string, NormalizedVocab> {
     for (const item of res.data) {
       const id = String(item.vocabulary_id);
       const unitMatch = id.match(/^hsk\d+_b(\d+)_vocab\d+$/i);
-      const unitNumber = unitMatch ? parseInt(unitMatch[1], 10) : null;
+      const unitNumber = unitMatch ? parseInt(unitMatch[1], 10) : 1;
 
       map.set(id, {
         vocabulary_id: id,
@@ -312,12 +326,12 @@ function loadDialogues(skippedEmptyFiles: string[]): Map<string, NormalizedDialo
     for (const file of files) {
       const fullPath = path.join(levelDir, file);
       const relPath = path.relative(SEED_DATA_DIR, fullPath).replace(/\\/g, '/');
-      const unitNumber = parseUnitFromFilename(file);
+      const unitNumber = parseUnitFromFilename(file) ?? 1;
 
       const res = readJsonSafe<any>(fullPath);
       if (!res.ok) {
         if (res.reason === 'EMPTY') {
-          console.warn(`⚠️  Bỏ qua file rỗng (0 bytes): ${relPath} — biên tập viên có thể bổ sung sau trên UI.`);
+          console.warn(`⚠️  Bỏ qua file rỗng (0 bytes): ${relPath}`);
           skippedEmptyFiles.push(relPath);
         } else {
           console.warn(`⚠️  Lỗi đọc file ${relPath}: ${res.error}`);
@@ -325,7 +339,6 @@ function loadDialogues(skippedEmptyFiles: string[]): Map<string, NormalizedDialo
         continue;
       }
 
-      // Chuẩn hóa: hỗ trợ cả mảng [...] và object đơn {...} (như hsk6/unit21..24.json)
       const items: any[] = Array.isArray(res.data) ? res.data : [res.data];
       for (const item of items) {
         if (!item || !item.dialogue_id) continue;
@@ -360,18 +373,24 @@ function loadDialogues(skippedEmptyFiles: string[]): Map<string, NormalizedDialo
 
 function loadHanzis(): Map<string, NormalizedHanzi> {
   const map = new Map<string, NormalizedHanzi>();
+  const hanziDir = path.join(CONTENTS_DIR, 'hanzi');
+  if (!fs.existsSync(hanziDir)) return map;
 
-  const ingestFile = (filePath: string, defaultLevel: HskLevel) => {
-    if (!fs.existsSync(filePath)) return;
-    const res = readJsonSafe<any[]>(filePath);
-    if (!res.ok) return;
+  const files = fs
+    .readdirSync(hanziDir)
+    .filter((f) => /^hsk\d+_hanzi\.json$/i.test(f))
+    .sort();
+
+  for (const file of files) {
+    const defaultLevel = parseHskLevel(file);
+    const res = readJsonSafe<any[]>(path.join(hanziDir, file));
+    if (!res.ok) continue;
 
     for (const item of res.data) {
       const id = String(item.hanzi_id);
       const unitMatch = id.match(/^hsk\d+_u(\d+)_hanzi\d+$/i);
-      const unitNumber = unitMatch ? parseInt(unitMatch[1], 10) : null;
+      const unitNumber = unitMatch ? parseInt(unitMatch[1], 10) : 1;
 
-      // Gộp char_type và radical_info vào notes JSON nếu có
       let mergedNotes: unknown = item.notes ?? [];
       if (item.char_type !== undefined || item.radical_info !== undefined) {
         mergedNotes = {
@@ -396,16 +415,6 @@ function loadHanzis(): Map<string, NormalizedHanzi> {
         unitNumber,
       });
     }
-  };
-
-  ingestFile(path.join(CONTENTS_DIR, 'hanzi.json'), 'HSK1');
-
-  const hanziDir = path.join(CONTENTS_DIR, 'hanzi');
-  if (fs.existsSync(hanziDir)) {
-    const files = fs.readdirSync(hanziDir).filter((f) => /^hsk\d+_hanzi\.json$/i.test(f)).sort();
-    for (const file of files) {
-      ingestFile(path.join(hanziDir, file), parseHskLevel(file));
-    }
   }
 
   return map;
@@ -420,6 +429,8 @@ function loadGrammars(): Map<string, NormalizedGrammar> {
   if (!res.ok) return map;
 
   for (const item of res.data) {
+    const lvl = parseHskLevel(item.grammar_id);
+    // hsk1_gram01..03 thuộc HSK1 Unit 3
     map.set(item.grammar_id, {
       grammar_id: item.grammar_id,
       title: item.title || '',
@@ -427,8 +438,58 @@ function loadGrammars(): Map<string, NormalizedGrammar> {
       explanation: item.explanation || null,
       notes: safeJsonString(item.notes ?? []),
       examples: safeJsonString(item.examples ?? []),
-      hsk_level: parseHskLevel(item.grammar_id),
+      hsk_level: lvl,
+      unitNumber: lvl === 'HSK1' ? 3 : null,
     });
+  }
+  return map;
+}
+
+function loadTheoryNotesByUnit(): Map<string, TheoryNoteItem[]> {
+  const map = new Map<string, TheoryNoteItem[]>();
+  const lythuyetDir = path.join(CONTENTS_DIR, 'lythuyet');
+  if (!fs.existsSync(lythuyetDir)) return map;
+
+  const files = fs
+    .readdirSync(lythuyetDir)
+    .filter((f) => /\.json$/i.test(f))
+    .sort();
+
+  for (const file of files) {
+    const defaultLevel = parseHskLevel(file);
+    const res = readJsonSafe<any[]>(path.join(lythuyetDir, file));
+    if (!res.ok) continue;
+
+    for (const item of res.data) {
+      if (!item?.id) continue;
+      const unitMatch = String(item.id).match(/unit(\d+)/i);
+      const unit =
+        typeof item.unit === 'number'
+          ? item.unit
+          : unitMatch
+          ? parseInt(unitMatch[1], 10)
+          : 0;
+      if (!unit) continue;
+
+      const level = parseHskLevel(String(item.id), defaultLevel);
+      const key = `${level}:${unit}`;
+      if (!map.has(key)) map.set(key, []);
+
+      map.get(key)!.push({
+        id: String(item.id),
+        level,
+        unit,
+        stt: Number(item.stt) || map.get(key)!.length + 1,
+        tieu_de_trung: item.tieu_de_trung || '',
+        tieu_de_viet: item.tieu_de_viet || '',
+        ly_thuyet_trung: item.ly_thuyet_trung || '',
+        ly_thuyet_viet: item.ly_thuyet_viet || '',
+      });
+    }
+  }
+
+  for (const list of map.values()) {
+    list.sort((a, b) => a.stt - b.stt);
   }
   return map;
 }
@@ -448,11 +509,16 @@ function loadPhonetics(): Map<string, NormalizedPhonetic> {
           audio_path: resolveMediaPath(r.audio_path),
         }))
       : [];
+    // hsk1_phonetic01 -> unit 1, phonetic02 -> unit 2, phonetic03 -> unit 3
+    const numMatch = String(item.phonetic_id).match(/phonetic(\d+)$/i);
+    const unitNumber = numMatch ? parseInt(numMatch[1], 10) : null;
+
     map.set(item.phonetic_id, {
       phonetic_id: item.phonetic_id,
       syllables: Array.isArray(item.syllables) ? item.syllables : [],
       rules,
       hsk_level: parseHskLevel(item.phonetic_id),
+      unitNumber,
     });
   }
   return map;
@@ -475,6 +541,8 @@ function loadSentencePatterns(): Map<string, NormalizedSentencePattern> {
         }))
       : item.examples;
 
+    const lvl = parseHskLevel(item.sentence_pattern_id);
+    // hsk1_pattern03..07 thuộc HSK1 Unit 2
     map.set(item.sentence_pattern_id, {
       sentence_pattern_id: item.sentence_pattern_id,
       title: item.title || null,
@@ -482,7 +550,8 @@ function loadSentencePatterns(): Map<string, NormalizedSentencePattern> {
       explanation: item.explanation || null,
       notes: safeJsonString(item.notes ?? []),
       examples: safeJsonString(examples ?? []),
-      hsk_level: parseHskLevel(item.sentence_pattern_id),
+      hsk_level: lvl,
+      unitNumber: lvl === 'HSK1' ? 2 : null,
     });
   }
   return map;
@@ -508,6 +577,13 @@ function loadExercises(): Map<string, NormalizedExercise> {
   }
 
   for (const ex of exRes.data) {
+    const numMatch = String(ex.exercise_id).match(/ex(\d+)$/i);
+    const exNum = numMatch ? parseInt(numMatch[1], 10) : 0;
+    let unitNumber: number | null = null;
+    if (exNum >= 1 && exNum <= 6) unitNumber = 1;
+    else if (exNum >= 7 && exNum <= 21) unitNumber = 2;
+    else if (exNum >= 22 && exNum <= 45) unitNumber = 3;
+
     const q = ex.question
       ? {
           ...ex.question,
@@ -542,248 +618,51 @@ function loadExercises(): Map<string, NormalizedExercise> {
           }
         : null,
       hsk_level: parseHskLevel(ex.exercise_id),
-      unitNumber: null,
+      unitNumber,
     });
   }
 
   return map;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  2. Unwrap Courses/hsk1/unit1..3.json & Merge with Auto-Discovered Units
-// ─────────────────────────────────────────────────────────────────────────────
-
-function unwrapEmbeddedUnit1Contents(
-  unit1Data: any,
-  vocabMap: Map<string, NormalizedVocab>,
-  dialogueMap: Map<string, NormalizedDialogue>,
-  phoneticMap: Map<string, NormalizedPhonetic>,
-  hanziMap: Map<string, NormalizedHanzi>,
-  exerciseMap: Map<string, NormalizedExercise>
-) {
-  const contents = unit1Data?.contents;
-  if (!contents) return;
-
-  for (const v of contents.vocabulary || []) {
-    const id = String(v.id);
-    vocabMap.set(id, {
-      vocabulary_id: id,
-      word: v.han || '',
-      pinyin: v.pinyin || '',
-      meaning: v.meaning_vi || '',
-      word_type: v.pos || null,
-      notes: safeJsonString(v.note_vi ? [v.note_vi] : []),
-      examples: safeJsonString([]),
-      word_image_path: null,
-      word_audio_path: resolveMediaPath(v.audio),
-      hsk_level: 'HSK1',
-      unitNumber: 1,
-    });
-  }
-
-  for (const d of contents.dialogues || []) {
-    const id = String(d.id);
-    const turns: NormalizedTurn[] = (d.lines || []).map((l: any, idx: number) => ({
-      turn_id: `${id}_turn${String(idx + 1).padStart(2, '0')}`,
-      speaker: l.speaker || 'A',
-      hanzi: l.han || '',
-      pinyin: l.pinyin || '',
-      meaning: l.vi || '',
-    }));
-    dialogueMap.set(id, {
-      dialogue_id: id,
-      title: d.setting_vi || d.setting_han || `Hội thoại ${id}`,
-      audio_path: resolveMediaPath(d.audio),
-      turns,
-      hsk_level: 'HSK1',
-      unitNumber: 1,
-    });
-  }
-
-  for (const p of contents.phonetics || []) {
-    const id = String(p.id);
-    const syllables = (p.examples || []).map((ex: string) => ({
-      syllable: ex,
-      tone: null,
-      category: 'SYLLABLE',
-    }));
-    const rules = [
-      {
-        rule_id: `${id}_rule01`,
-        title: p.title_vi || 'Ngữ âm',
-        explanation: p.explanation_vi || '',
-        example: (p.examples || []).join(', '),
-        audio_path: resolveMediaPath(p.audio),
-      },
-    ];
-    phoneticMap.set(id, {
-      phonetic_id: id,
-      syllables,
-      rules,
-      hsk_level: 'HSK1',
-    });
-  }
-
-  for (const h of contents.hanzi || []) {
-    const id = String(h.id);
-    hanziMap.set(id, {
-      hanzi_id: id,
-      character: h.han,
-      pinyin: h.pinyin || null,
-      meaning: h.meaning_vi || h.name_vi || null,
-      stroke_count: null,
-      radical: null,
-      notes: safeJsonString({
-        items: [],
-        char_type: h.type || null,
-        name_vi: h.name_vi || null,
-      }),
-      examples: safeJsonString(h.examples || []),
-      character_audio_path: null,
-      stroke_svg_path: null,
-      hsk_level: 'HSK1',
-      unitNumber: 1,
-    });
-  }
-
-  for (const ex of contents.exercises || []) {
-    const id = String(ex.id);
-    const firstItem = Array.isArray(ex.items) ? ex.items[0] : null;
-    const options = Array.isArray(firstItem?.options)
-      ? firstItem.options.map((opt: string, idx: number) => ({
-          option_id: String.fromCharCode(65 + idx),
-          text: opt,
-        }))
-      : null;
-
-    const leftItems = Array.isArray(ex.pairs)
-      ? ex.pairs.map((p: any, idx: number) => ({ id: `L${idx + 1}`, text: p.left }))
-      : null;
-    const rightItems = Array.isArray(ex.pairs)
-      ? ex.pairs.map((p: any, idx: number) => ({ id: `R${idx + 1}`, text: p.right }))
-      : null;
-
-    let answer: NormalizedExercise['answer'] = null;
-    if (ex.type === 'MULTIPLE_CHOICE' && typeof firstItem?.answer_index === 'number') {
-      answer = {
-        answer_type: 'SINGLE_CHOICE',
-        correct_data: JSON.stringify({
-          correct_option_id: String.fromCharCode(65 + firstItem.answer_index),
-        }),
-        explanation: null,
-      };
-    } else if (ex.type === 'MATCHING' && Array.isArray(ex.pairs)) {
-      answer = {
-        answer_type: 'MATCHING',
-        correct_data: JSON.stringify({
-          correct_pairs: ex.pairs.map((_: any, idx: number) => ({
-            left_id: `L${idx + 1}`,
-            right_id: `R${idx + 1}`,
-          })),
-        }),
-        explanation: null,
-      };
-    } else if (ex.type === 'SENTENCE_ORDERING' && firstItem?.answer) {
-      answer = {
-        answer_type: 'ORDERED_ITEMS',
-        correct_data: JSON.stringify({ correct_order: firstItem.words || [], answer: firstItem.answer }),
-        explanation: null,
-      };
+function loadExplicitUnitMeta(): Map<string, { title: string; description: string | null }> {
+  const metaMap = new Map<string, { title: string; description: string | null }>();
+  for (const level of HSK_LEVELS) {
+    const courseDir = path.join(COURSES_DIR, level.toLowerCase());
+    if (!fs.existsSync(courseDir)) continue;
+    const files = fs.readdirSync(courseDir).filter((f) => /^unit\d+\.json$/i.test(f));
+    for (const file of files) {
+      const unitNum = parseUnitFromFilename(file);
+      if (!unitNum) continue;
+      const res = readJsonSafe<any>(path.join(courseDir, file));
+      if (!res.ok) continue;
+      const ch = res.data.chapter ? res.data.chapter : res.data;
+      if (ch?.title) {
+        metaMap.set(`${level}:${unitNum}`, {
+          title: ch.title,
+          description: ch.description || null,
+        });
+      }
     }
-
-    exerciseMap.set(id, {
-      exercise_id: id,
-      exercise_type: ex.type || 'MULTIPLE_CHOICE',
-      instruction: ex.instruction_vi || null,
-      question: safeJsonString(firstItem ? { text: firstItem.question || firstItem.text || null } : null),
-      options: safeJsonString(options),
-      items: safeJsonString(ex.items || null),
-      left_items: safeJsonString(leftItems),
-      right_items: safeJsonString(rightItems),
-      answer,
-      hsk_level: 'HSK1',
-      unitNumber: 1,
-    });
   }
-}
-
-/**
- * Ánh xạ ID cũ trong Courses/hsk1/unit2.json & unit3.json sang ID thực tế trong contents/
- */
-function buildLegacyHsk1RefMapper(
-  vocabMap: Map<string, NormalizedVocab>,
-  dialogueMap: Map<string, NormalizedDialogue>
-) {
-  const b1Vocabs = Array.from(vocabMap.values()).filter((v) => v.hsk_level === 'HSK1' && v.unitNumber === 1);
-  const b2Vocabs = Array.from(vocabMap.values()).filter((v) => v.hsk_level === 'HSK1' && v.unitNumber === 2);
-  const b3Vocabs = Array.from(vocabMap.values()).filter((v) => v.hsk_level === 'HSK1' && v.unitNumber === 3);
-
-  const legacyVocabAlias = new Map<string, string>();
-  // unit2.json: hsk1_vocab01 -> hsk1_b1_vocab01; hsk1_vocab07..11 -> b2
-  if (b1Vocabs[0]) legacyVocabAlias.set('hsk1_vocab01', b1Vocabs[0].vocabulary_id);
-  const u2LegacyIds = ['hsk1_vocab07', 'hsk1_vocab08', 'hsk1_vocab09', 'hsk1_vocab10', 'hsk1_vocab11'];
-  u2LegacyIds.forEach((lid, idx) => {
-    const target = b2Vocabs[idx] || b2Vocabs[b2Vocabs.length - 1];
-    if (target) legacyVocabAlias.set(lid, target.vocabulary_id);
-  });
-  // unit3.json: hsk1_vocab12..23 -> b3
-  for (let i = 0; i < 12; i++) {
-    const lid = `hsk1_vocab${String(12 + i).padStart(2, '0')}`;
-    const target = b3Vocabs[i] || b3Vocabs[b3Vocabs.length - 1];
-    if (target) legacyVocabAlias.set(lid, target.vocabulary_id);
-  }
-
-  const legacyDialogueAlias = new Map<string, string>([
-    ['hsk1_dialogue04', 'hsk1_unit2_dialogue01'],
-    ['hsk1_dialogue05', 'hsk1_unit2_dialogue02'],
-    ['hsk1_dialogue06', 'hsk1_unit2_dialogue03'],
-    ['hsk1_dialogue07', 'hsk1_unit3_dialogue01'],
-    ['hsk1_dialogue08', 'hsk1_unit3_dialogue02'],
-    ['hsk1_dialogue09', 'hsk1_unit3_dialogue03'],
-    ['hsk1_dialogue10', 'hsk1_unit3_dialogue03'],
-  ]);
-
-  return {
-    resolveVocabId: (rawId: string): string | null => {
-      if (vocabMap.has(rawId)) return rawId;
-      const mapped = legacyVocabAlias.get(rawId);
-      return mapped && vocabMap.has(mapped) ? mapped : null;
-    },
-    resolveDialogueId: (rawId: string): string | null => {
-      if (dialogueMap.has(rawId)) return rawId;
-      const mapped = legacyDialogueAlias.get(rawId);
-      return mapped && dialogueMap.has(mapped) ? mapped : null;
-    },
-  };
+  return metaMap;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  3. Build LessonBlocks Compatible 100% with AdminCMSPage & LessonPage
+//  2. Block Payload Builders (Thứ tự chuẩn: AUDIO -> VOCABULARY -> THEORY -> HANZI)
 // ─────────────────────────────────────────────────────────────────────────────
 
-function buildVocabBlockPayload(unitTitle: string, vocabs: NormalizedVocab[]): string {
-  return JSON.stringify({
-    title: `Từ vựng — ${unitTitle}`,
-    summary: `Tổng hợp ${vocabs.length} từ vựng trọng tâm.`,
-    points: vocabs.slice(0, 10).map((v) => `${v.word} (${v.pinyin}) — ${v.meaning}`),
-    content: vocabs.map((v) => `${v.word} (${v.pinyin}) — ${v.meaning}`).join('\n'),
-    vocabularies: vocabs.map((v) => ({
-      vocabularyId: v.vocabulary_id,
-      word: v.word,
-      pinyin: v.pinyin,
-      meaning: v.meaning,
-      wordType: v.word_type,
-      audioUrl: v.word_audio_path,
-    })),
-  });
-}
-
-function buildAudioBlockPayload(dialogues: NormalizedDialogue[]): string {
+function buildReadingBlockPayload(dialogues: NormalizedDialogue[]): string {
   const allTurns = dialogues.flatMap((d) => d.turns);
-  const title = dialogues.map((d) => d.title).filter(Boolean).join(' • ') || 'Hội thoại thực hành';
+  const title = dialogues.map((d) => d.title).filter(Boolean).join(' • ') || 'Bài đọc';
   return JSON.stringify({
     title,
     dialogueTitles: dialogues.map((d) => d.title).filter(Boolean),
+    articles: dialogues.map((d) => ({
+      dialogueId: d.dialogue_id,
+      title: d.title || 'Bài đọc',
+      turns: d.turns,
+    })),
     dialogue: allTurns.map((t) => ({
       speaker: t.speaker,
       hanzi: t.hanzi,
@@ -800,10 +679,94 @@ function buildAudioBlockPayload(dialogues: NormalizedDialogue[]): string {
   });
 }
 
+function buildVocabBlockPayload(unitTitle: string, vocabs: NormalizedVocab[]): string {
+  return JSON.stringify({
+    title: `Từ vựng — ${unitTitle}`,
+    summary: `Tổng hợp ${vocabs.length} từ vựng trong bài.`,
+    points: vocabs.map((v) => `${v.word} (${v.pinyin}) — ${v.meaning}`),
+    content: vocabs.map((v) => `${v.word} (${v.pinyin}) — ${v.meaning}`).join('\n'),
+    vocabularies: vocabs.map((v) => ({
+      vocabularyId: v.vocabulary_id,
+      word: v.word,
+      pinyin: v.pinyin,
+      meaning: v.meaning,
+      wordType: v.word_type,
+      audioUrl: v.word_audio_path,
+    })),
+  });
+}
+
+function buildUnifiedTheoryBlockPayload(params: {
+  theoryNotes: TheoryNoteItem[];
+  grammars: NormalizedGrammar[];
+  phonetics: NormalizedPhonetic[];
+  sentencePatterns: NormalizedSentencePattern[];
+}): string {
+  const { theoryNotes, grammars, phonetics, sentencePatterns } = params;
+  const syllables = phonetics.flatMap((p) =>
+    p.syllables.map((s: any) => (typeof s === 'string' ? s : s.syllable || String(s)))
+  );
+  const phoneticRules = phonetics.flatMap((p) => p.rules || []);
+
+  const points: string[] = [];
+  theoryNotes.forEach((n) => {
+    points.push(`${n.stt}. ${n.tieu_de_viet} (${n.tieu_de_trung}): ${n.ly_thuyet_viet}`);
+  });
+  grammars.forEach((g) => {
+    points.push(`${g.title}${g.structure ? ` (${g.structure})` : ''}: ${g.explanation || ''}`);
+  });
+  phoneticRules.forEach((r: any) => {
+    points.push(`${r.title || 'Ngữ âm'}: ${r.explanation || ''}`);
+  });
+  sentencePatterns.forEach((sp) => {
+    points.push(`${sp.pattern} — ${sp.explanation || ''}`);
+  });
+
+  return JSON.stringify({
+    title: 'Lý thuyết bài học',
+    summary:
+      theoryNotes.length > 0
+        ? `${theoryNotes.length} phần lý thuyết chú thích`
+        : grammars.length > 0
+        ? `${grammars.length} điểm ngữ pháp`
+        : phoneticRules.length > 0
+        ? 'Ngữ âm Pinyin & thanh điệu'
+        : 'Kiến thức trọng tâm bài học',
+    points,
+    content: points.join('\n\n'),
+    theoryNotes: theoryNotes.map((n) => ({
+      id: n.id,
+      stt: n.stt,
+      unit: n.unit,
+      tieu_de_trung: n.tieu_de_trung,
+      tieu_de_viet: n.tieu_de_viet,
+      ly_thuyet_trung: n.ly_thuyet_trung,
+      ly_thuyet_viet: n.ly_thuyet_viet,
+    })),
+    grammars: grammars.map((g) => ({
+      grammarId: g.grammar_id,
+      title: g.title,
+      structure: g.structure,
+      explanation: g.explanation,
+      examples: g.examples ? JSON.parse(g.examples) : [],
+    })),
+    phonetics: {
+      syllables,
+      rules: phoneticRules,
+    },
+    sentencePatterns: sentencePatterns.map((sp) => ({
+      sentencePatternId: sp.sentence_pattern_id,
+      title: sp.title,
+      pattern: sp.pattern,
+      explanation: sp.explanation,
+    })),
+  });
+}
+
 function buildHanziBlockPayload(hanzis: NormalizedHanzi[]): string {
   const first = hanzis[0];
   return JSON.stringify({
-    title: `Tập viết chữ Hán (${hanzis.length} chữ)`,
+    title: `Luyện viết chữ Hán (${hanzis.length} chữ)`,
     character: first?.character || '',
     pinyin: first?.pinyin || '',
     meaning: first?.meaning || '',
@@ -818,53 +781,8 @@ function buildHanziBlockPayload(hanzis: NormalizedHanzi[]): string {
   });
 }
 
-function buildPinyinBlockPayload(phonetics: NormalizedPhonetic[]): string {
-  const syllables = phonetics.flatMap((p) =>
-    p.syllables.map((s: any) => (typeof s === 'string' ? s : s.syllable || String(s)))
-  );
-  const rules = phonetics.flatMap((p) => p.rules || []);
-  const firstRule = rules[0];
-  return JSON.stringify({
-    title: firstRule?.title || 'Ngữ âm & Thanh điệu',
-    rule: firstRule ? `${firstRule.title ? firstRule.title + ': ' : ''}${firstRule.explanation || ''}` : '',
-    syllables,
-    rules,
-  });
-}
-
-function buildTheoryBlockPayload(grammars: NormalizedGrammar[]): string {
-  const points = grammars.map((g) => `${g.title}${g.structure ? ` (${g.structure})` : ''}: ${g.explanation || ''}`);
-  return JSON.stringify({
-    title: grammars[0]?.title || 'Điểm ngữ pháp trọng tâm',
-    summary: grammars.map((g) => g.title).join(' • '),
-    points,
-    content: points.join('\n\n'),
-    grammars: grammars.map((g) => ({
-      grammarId: g.grammar_id,
-      title: g.title,
-      structure: g.structure,
-      explanation: g.explanation,
-    })),
-  });
-}
-
-function buildExampleBlockPayload(patterns: NormalizedSentencePattern[]): string {
-  const points = patterns.map((p) => `${p.pattern} — ${p.explanation || ''}`);
-  return JSON.stringify({
-    title: patterns[0]?.title || 'Mẫu câu giao tiếp',
-    summary: `Thực hành ${patterns.length} mẫu câu thông dụng.`,
-    points,
-    content: points.join('\n'),
-    patterns: patterns.map((p) => ({
-      sentencePatternId: p.sentence_pattern_id,
-      pattern: p.pattern,
-      explanation: p.explanation,
-    })),
-  });
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
-//  4. Build Full Course & Unit Plans (Courses/ + Auto-discovered Contents)
+//  3. Build Unified Course & Unit Plans (1 Unit = 1 Lesson, 4 ordered blocks)
 // ─────────────────────────────────────────────────────────────────────────────
 
 function buildCourseUnitPlans(
@@ -874,9 +792,10 @@ function buildCourseUnitPlans(
   grammarMap: Map<string, NormalizedGrammar>,
   phoneticMap: Map<string, NormalizedPhonetic>,
   patternMap: Map<string, NormalizedSentencePattern>,
-  exerciseMap: Map<string, NormalizedExercise>
+  exerciseMap: Map<string, NormalizedExercise>,
+  theoryNotesByUnit: Map<string, TheoryNoteItem[]>,
+  explicitUnitMeta: Map<string, { title: string; description: string | null }>
 ): Map<HskLevel, CourseUnitPlan[]> {
-  const refMapper = buildLegacyHsk1RefMapper(vocabMap, dialogueMap);
   const plansByLevel = new Map<HskLevel, Map<number, CourseUnitPlan>>();
   for (const lvl of HSK_LEVELS) {
     plansByLevel.set(lvl, new Map());
@@ -885,13 +804,15 @@ function buildCourseUnitPlans(
   const getOrCreateUnitPlan = (level: HskLevel, unitNumber: number): CourseUnitPlan => {
     const levelMap = plansByLevel.get(level)!;
     if (!levelMap.has(unitNumber)) {
+      const explicit = explicitUnitMeta.get(`${level}:${unitNumber}`);
       levelMap.set(unitNumber, {
         level,
         unitNumber,
         slug: toSlug(level, unitNumber),
-        title: `Unit ${unitNumber}`,
-        description: null,
-        lessons: [],
+        title: explicit?.title || `Bài ${unitNumber}`,
+        description: explicit?.description || null,
+        lessonTitle: explicit?.title || `Bài ${unitNumber}`,
+        blocks: [],
         vocabIds: [],
         dialogueIds: [],
         hanziIds: [],
@@ -904,273 +825,128 @@ function buildCourseUnitPlans(
     return levelMap.get(unitNumber)!;
   };
 
-  const pushUnique = (arr: string[], val: string | null) => {
-    if (val && !arr.includes(val)) arr.push(val);
+  const pushUnique = (arr: string[], val: string) => {
+    if (!arr.includes(val)) arr.push(val);
   };
 
-  // 4A. Ingest explicit Courses/hsk*/unit*.json definitions first
-  for (const level of HSK_LEVELS) {
-    const courseDir = path.join(COURSES_DIR, level.toLowerCase());
-    if (!fs.existsSync(courseDir)) continue;
-
-    const unitFiles = fs
-      .readdirSync(courseDir)
-      .filter((f) => /^unit\d+\.json$/i.test(f))
-      .sort((a, b) => (parseUnitFromFilename(a) ?? 0) - (parseUnitFromFilename(b) ?? 0));
-
-    for (const unitFile of unitFiles) {
-      const res = readJsonSafe<any>(path.join(courseDir, unitFile));
-      if (!res.ok) continue;
-
-      const raw = res.data;
-      const ch = raw.chapter ? raw.chapter : raw;
-      const unitNumber: number = ch.order_index || parseUnitFromFilename(unitFile) || 1;
-      const plan = getOrCreateUnitPlan(level, unitNumber);
-
-      plan.title = ch.title || plan.title;
-      plan.description = ch.description || null;
-      if (ch.chapter_id) plan.slug = ch.chapter_id;
-
-      const rawLessons: any[] = ch.lessons || [];
-      rawLessons.forEach((lData, lIdx) => {
-        const blocks: CourseUnitPlan['lessons'][number]['blocks'] = [];
-        const rawBlocks: any[] = lData.lesson_blocks || [];
-
-        rawBlocks.forEach((b, bIdx) => {
-          const refs: Array<{ content_type: string; content_id: string }> = b.content_references || [];
-          const blockVocabs: NormalizedVocab[] = [];
-          const blockDialogues: NormalizedDialogue[] = [];
-          const blockHanzis: NormalizedHanzi[] = [];
-          const blockPhonetics: NormalizedPhonetic[] = [];
-          const blockGrammars: NormalizedGrammar[] = [];
-          const blockPatterns: NormalizedSentencePattern[] = [];
-          const blockExercises: NormalizedExercise[] = [];
-
-          for (const ref of refs) {
-            if (ref.content_type === 'VOCABULARY') {
-              const resolvedId = refMapper.resolveVocabId(ref.content_id);
-              if (resolvedId) {
-                pushUnique(plan.vocabIds, resolvedId);
-                const v = vocabMap.get(resolvedId);
-                if (v) blockVocabs.push(v);
-              }
-            } else if (ref.content_type === 'DIALOGUE') {
-              const resolvedId = refMapper.resolveDialogueId(ref.content_id);
-              if (resolvedId) {
-                pushUnique(plan.dialogueIds, resolvedId);
-                const d = dialogueMap.get(resolvedId);
-                if (d) blockDialogues.push(d);
-              }
-            } else if (ref.content_type === 'HANZI') {
-              if (hanziMap.has(ref.content_id)) {
-                pushUnique(plan.hanziIds, ref.content_id);
-                blockHanzis.push(hanziMap.get(ref.content_id)!);
-              }
-            } else if (ref.content_type === 'PHONETIC') {
-              if (phoneticMap.has(ref.content_id)) {
-                pushUnique(plan.phoneticIds, ref.content_id);
-                blockPhonetics.push(phoneticMap.get(ref.content_id)!);
-              }
-            } else if (ref.content_type === 'GRAMMAR') {
-              if (grammarMap.has(ref.content_id)) {
-                pushUnique(plan.grammarIds, ref.content_id);
-                blockGrammars.push(grammarMap.get(ref.content_id)!);
-              }
-            } else if (ref.content_type === 'SENTENCE_PATTERN') {
-              if (patternMap.has(ref.content_id)) {
-                pushUnique(plan.sentencePatternIds, ref.content_id);
-                blockPatterns.push(patternMap.get(ref.content_id)!);
-              }
-            } else if (ref.content_type === 'EXERCISE') {
-              if (exerciseMap.has(ref.content_id)) {
-                const ex = exerciseMap.get(ref.content_id)!;
-                ex.unitNumber = unitNumber;
-                pushUnique(plan.exerciseIds, ref.content_id);
-                blockExercises.push(ex);
-              }
-            }
-          }
-
-          // Map sang đúng 6 block_type hợp lệ của curriculum.dto.ts & AdminCMSPage.tsx
-          const orderIdx = Math.max(1, Number(b.order_index) || bIdx + 1);
-          const rawType = String(b.block_type || '').toUpperCase();
-
-          if (rawType === 'VOCABULARY_PRESENTATION' || rawType === 'VOCABULARY') {
-            blocks.push({
-              block_type: 'VOCABULARY',
-              order_index: orderIdx,
-              content_json: buildVocabBlockPayload(plan.title, blockVocabs),
-            });
-          } else if (rawType === 'PHONETIC_PRESENTATION' || rawType === 'PINYIN') {
-            blocks.push({
-              block_type: 'PINYIN',
-              order_index: orderIdx,
-              content_json: buildPinyinBlockPayload(blockPhonetics),
-            });
-          } else if (rawType === 'DIALOGUE_PRESENTATION' || rawType === 'AUDIO') {
-            blocks.push({
-              block_type: 'AUDIO',
-              order_index: orderIdx,
-              content_json: buildAudioBlockPayload(blockDialogues),
-            });
-            if (blockGrammars.length > 0) {
-              blocks.push({
-                block_type: 'THEORY',
-                order_index: orderIdx + 1,
-                content_json: buildTheoryBlockPayload(blockGrammars),
-              });
-            }
-          } else if (rawType === 'HANZI_WRITING' || rawType === 'HANZI') {
-            blocks.push({
-              block_type: 'HANZI',
-              order_index: orderIdx,
-              content_json: buildHanziBlockPayload(blockHanzis),
-            });
-          } else if (rawType === 'SENTENCE_PATTERN_PRESENTATION' || rawType === 'EXAMPLE') {
-            blocks.push({
-              block_type: 'EXAMPLE',
-              order_index: orderIdx,
-              content_json: buildExampleBlockPayload(blockPatterns),
-            });
-          } else {
-            // QUIZ hoặc THEORY
-            const points = blockExercises.map((e, idx) => `${idx + 1}. ${e.instruction || e.exercise_type}`);
-            blocks.push({
-              block_type: 'THEORY',
-              order_index: orderIdx,
-              content_json: JSON.stringify({
-                title: rawType === 'QUIZ' ? 'Bài tập luyện tập Unit' : lData.title || 'Kiến thức bài học',
-                summary: `Gồm ${blockExercises.length} bài tập thực hành.`,
-                points,
-                content: points.length > 0 ? points.join('\n') : 'Hoàn thành các bài tập để củng cố kiến thức.',
-                exerciseIds: blockExercises.map((e) => e.exercise_id),
-              }),
-            });
-          }
-        });
-
-        // Đánh số lại order_index liên tục từ 1 cho blocks
-        const normalizedBlocks = blocks.map((blk, i) => ({
-          ...blk,
-          order_index: i + 1,
-        }));
-
-        plan.lessons.push({
-          title: lData.title || `Bài ${lIdx + 1}`,
-          order_index: Math.max(1, Number(lData.order_index) || lIdx + 1),
-          estimated_duration_mins: 15,
-          blocks: normalizedBlocks,
-        });
-      });
-
-      // Bổ sung đầy đủ toàn bộ từ vựng của unit vào UnitVocabulary nếu Unit 2/3 có các từ khác trong b2/b3
-      for (const v of vocabMap.values()) {
-        if (v.hsk_level === level && v.unitNumber === unitNumber) {
-          pushUnique(plan.vocabIds, v.vocabulary_id);
-        }
-      }
-      for (const d of dialogueMap.values()) {
-        if (d.hsk_level === level && d.unitNumber === unitNumber) {
-          pushUnique(plan.dialogueIds, d.dialogue_id);
-        }
-      }
-      for (const h of hanziMap.values()) {
-        if (h.hsk_level === level && h.unitNumber === unitNumber) {
-          pushUnique(plan.hanziIds, h.hanzi_id);
-        }
-      }
-    }
-  }
-
-  // 4B. Auto-discover & build Unit plans for all remaining Units from vocabularies, dialogues, hanzi
-  for (const v of vocabMap.values()) {
-    if (v.unitNumber) {
-      const plan = getOrCreateUnitPlan(v.hsk_level, v.unitNumber);
-      pushUnique(plan.vocabIds, v.vocabulary_id);
-    }
-  }
   for (const d of dialogueMap.values()) {
-    if (d.unitNumber) {
-      const plan = getOrCreateUnitPlan(d.hsk_level, d.unitNumber);
-      pushUnique(plan.dialogueIds, d.dialogue_id);
-      if (plan.title === `Unit ${d.unitNumber}` && d.title) {
-        plan.title = `Unit ${d.unitNumber}: ${d.title}`;
-      }
-    }
-  }
-  for (const h of hanziMap.values()) {
-    if (h.unitNumber) {
-      const plan = getOrCreateUnitPlan(h.hsk_level, h.unitNumber);
-      pushUnique(plan.hanziIds, h.hanzi_id);
+    const plan = getOrCreateUnitPlan(d.hsk_level, d.unitNumber);
+    pushUnique(plan.dialogueIds, d.dialogue_id);
+    if (!explicitUnitMeta.has(`${d.hsk_level}:${d.unitNumber}`) && plan.title === `Bài ${d.unitNumber}` && d.title) {
+      plan.title = `Bài ${d.unitNumber}: ${d.title}`;
+      plan.lessonTitle = plan.title;
     }
   }
 
-  // 4C. Auto-generate Lessons & LessonBlocks for Units without explicit Courses/ definition
+  for (const v of vocabMap.values()) {
+    const plan = getOrCreateUnitPlan(v.hsk_level, v.unitNumber);
+    pushUnique(plan.vocabIds, v.vocabulary_id);
+  }
+
+  for (const h of hanziMap.values()) {
+    const plan = getOrCreateUnitPlan(h.hsk_level, h.unitNumber);
+    pushUnique(plan.hanziIds, h.hanzi_id);
+  }
+
+  for (const g of grammarMap.values()) {
+    if (g.unitNumber) {
+      const plan = getOrCreateUnitPlan(g.hsk_level, g.unitNumber);
+      pushUnique(plan.grammarIds, g.grammar_id);
+    }
+  }
+
+  for (const p of phoneticMap.values()) {
+    if (p.unitNumber) {
+      const plan = getOrCreateUnitPlan(p.hsk_level, p.unitNumber);
+      pushUnique(plan.phoneticIds, p.phonetic_id);
+    }
+  }
+
+  for (const sp of patternMap.values()) {
+    if (sp.unitNumber) {
+      const plan = getOrCreateUnitPlan(sp.hsk_level, sp.unitNumber);
+      pushUnique(plan.sentencePatternIds, sp.sentence_pattern_id);
+    }
+  }
+
+  for (const ex of exerciseMap.values()) {
+    if (ex.unitNumber) {
+      const plan = getOrCreateUnitPlan(ex.hsk_level, ex.unitNumber);
+      pushUnique(plan.exerciseIds, ex.exercise_id);
+    }
+  }
+
+  for (const notesList of theoryNotesByUnit.values()) {
+    const first = notesList[0];
+    if (first) {
+      getOrCreateUnitPlan(first.level, first.unit);
+    }
+  }
+
   const result = new Map<HskLevel, CourseUnitPlan[]>();
   for (const level of HSK_LEVELS) {
     const unitPlans = Array.from(plansByLevel.get(level)!.values()).sort((a, b) => a.unitNumber - b.unitNumber);
 
     unitPlans.forEach((plan, idx) => {
-      // Đảm bảo order_index liên tục từ 1
       plan.unitNumber = idx + 1;
 
-      if (plan.lessons.length === 0) {
-        const unitVocabs = plan.vocabIds.map((id) => vocabMap.get(id)!).filter(Boolean);
-        const unitDialogues = plan.dialogueIds.map((id) => dialogueMap.get(id)!).filter(Boolean);
-        const unitHanzis = plan.hanziIds.map((id) => hanziMap.get(id)!).filter(Boolean);
+      const unitDialogues = plan.dialogueIds.map((id) => dialogueMap.get(id)!).filter(Boolean);
+      const unitVocabs = plan.vocabIds.map((id) => vocabMap.get(id)!).filter(Boolean);
+      const unitHanzis = plan.hanziIds.map((id) => hanziMap.get(id)!).filter(Boolean);
+      const unitGrammars = plan.grammarIds.map((id) => grammarMap.get(id)!).filter(Boolean);
+      const unitPhonetics = plan.phoneticIds.map((id) => phoneticMap.get(id)!).filter(Boolean);
+      const unitPatterns = plan.sentencePatternIds.map((id) => patternMap.get(id)!).filter(Boolean);
+      const unitTheoryNotes = theoryNotesByUnit.get(`${level}:${plan.unitNumber}`) || [];
 
-        // Lesson 1: Từ vựng & Ngữ âm / Chữ Hán
-        const l1Blocks: CourseUnitPlan['lessons'][number]['blocks'] = [];
-        if (unitVocabs.length > 0) {
-          l1Blocks.push({
-            block_type: 'VOCABULARY',
-            order_index: l1Blocks.length + 1,
-            content_json: buildVocabBlockPayload(plan.title, unitVocabs),
-          });
-        }
-        if (unitHanzis.length > 0) {
-          l1Blocks.push({
-            block_type: 'HANZI',
-            order_index: l1Blocks.length + 1,
-            content_json: buildHanziBlockPayload(unitHanzis),
-          });
-        }
-        if (l1Blocks.length === 0) {
-          l1Blocks.push({
-            block_type: 'THEORY',
-            order_index: 1,
-            content_json: JSON.stringify({
-              title: plan.title,
-              summary: 'Bài học đang được biên tập viên cập nhật nội dung.',
-              points: [],
-              content: 'Bài học đang được biên tập viên cập nhật nội dung.',
-            }),
-          });
-        }
+      const blocks: CourseUnitPlan['blocks'] = [];
 
-        plan.lessons.push({
-          title: unitHanzis.length > 0 ? 'Từ vựng & Chữ Hán' : 'Từ vựng trọng tâm',
-          order_index: 1,
-          estimated_duration_mins: 15,
-          blocks: l1Blocks,
+      // 1. Bài đọc (AUDIO)
+      if (unitDialogues.length > 0) {
+        blocks.push({
+          block_type: 'AUDIO',
+          order_index: blocks.length + 1,
+          content_json: buildReadingBlockPayload(unitDialogues),
         });
-
-        // Lesson 2: Hội thoại & Luyện nghe (nếu có dialogue)
-        if (unitDialogues.length > 0) {
-          plan.lessons.push({
-            title: 'Hội thoại & Luyện đọc hiểu',
-            order_index: 2,
-            estimated_duration_mins: 15,
-            blocks: [
-              {
-                block_type: 'AUDIO',
-                order_index: 1,
-                content_json: buildAudioBlockPayload(unitDialogues),
-              },
-            ],
-          });
-        }
       }
+
+      // 2. Từ vựng (VOCABULARY)
+      if (unitVocabs.length > 0) {
+        blocks.push({
+          block_type: 'VOCABULARY',
+          order_index: blocks.length + 1,
+          content_json: buildVocabBlockPayload(plan.title, unitVocabs),
+        });
+      }
+
+      // 3. Lý thuyết (THEORY — gộp lý thuyết chú thích + ngữ pháp + ngữ âm Pinyin + mẫu câu)
+      if (
+        unitTheoryNotes.length > 0 ||
+        unitGrammars.length > 0 ||
+        unitPhonetics.length > 0 ||
+        unitPatterns.length > 0
+      ) {
+        blocks.push({
+          block_type: 'THEORY',
+          order_index: blocks.length + 1,
+          content_json: buildUnifiedTheoryBlockPayload({
+            theoryNotes: unitTheoryNotes,
+            grammars: unitGrammars,
+            phonetics: unitPhonetics,
+            sentencePatterns: unitPatterns,
+          }),
+        });
+      }
+
+      // 4. Luyện viết chữ Hán (HANZI)
+      if (unitHanzis.length > 0) {
+        blocks.push({
+          block_type: 'HANZI',
+          order_index: blocks.length + 1,
+          content_json: buildHanziBlockPayload(unitHanzis),
+        });
+      }
+
+      plan.blocks = blocks;
     });
 
     result.set(level, unitPlans);
@@ -1180,12 +956,39 @@ function buildCourseUnitPlans(
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  5. Seed Execution (Idempotent + Transaction per Course)
+//  4. Database Wipe (khi --reset-units) & Seed Execution
 // ─────────────────────────────────────────────────────────────────────────────
+
+async function wipeCurriculumContent() {
+  console.log('🧹 Đang xóa sạch toàn bộ nội dung giáo trình cũ trong Database...');
+  await prisma.$transaction([
+    prisma.lessonBlocks.deleteMany(),
+    prisma.lessonVocabularies.deleteMany(),
+    prisma.unitVocabulary.deleteMany(),
+    prisma.unitDialogue.deleteMany(),
+    prisma.unitHanzi.deleteMany(),
+    prisma.unitGrammar.deleteMany(),
+    prisma.unitPhonetic.deleteMany(),
+    prisma.unitSentencePattern.deleteMany(),
+    prisma.exerciseAnswer.deleteMany(),
+    prisma.exercise.deleteMany(),
+    prisma.lessons.deleteMany(),
+    prisma.chapters.deleteMany(),
+    prisma.vocabulary.deleteMany(),
+    prisma.dialogue.deleteMany(),
+    prisma.hanzi.deleteMany(),
+    prisma.grammar.deleteMany(),
+    prisma.phonetic.deleteMany(),
+    prisma.sentencePattern.deleteMany(),
+  ]);
+  console.log('   ✓ Đã xóa sạch toàn bộ nội dung cũ.\n');
+}
 
 async function main() {
   const resetUnits = process.argv.includes('--reset-units') || process.argv.includes('--force');
-  console.log(`\n🌱 Bắt đầu nạp dữ liệu giáo trình HSK 1–6 từ prisma/seed-data/${resetUnits ? ' (chế độ --reset-units: cập nhật lại Lessons/LessonBlocks)' : ''}...\n`);
+  console.log(
+    `\n🌱 Bắt đầu nạp dữ liệu giáo trình HSK 1–6${resetUnits ? ' (chế độ xóa sạch & nạp lại toàn bộ)' : ''}...\n`
+  );
 
   const stats: SeedStats = {
     courses: 0,
@@ -1197,28 +1000,29 @@ async function main() {
     dialogues: 0,
     hanzis: 0,
     grammars: 0,
+    theoryNotes: 0,
     phonetics: 0,
     sentencePatterns: 0,
     exercises: 0,
     skippedEmptyFiles: [],
   };
 
-  // Phase 1: Đọc & chuẩn hóa toàn bộ JSON
+  if (resetUnits) {
+    await wipeCurriculumContent();
+  }
+
   const vocabMap = loadVocabularies();
   const dialogueMap = loadDialogues(stats.skippedEmptyFiles);
   const hanziMap = loadHanzis();
   const grammarMap = loadGrammars();
+  const theoryNotesByUnit = loadTheoryNotesByUnit();
+  for (const list of theoryNotesByUnit.values()) {
+    stats.theoryNotes += list.length;
+  }
   const phoneticMap = loadPhonetics();
   const patternMap = loadSentencePatterns();
   const exerciseMap = loadExercises();
-
-  const unit1Path = path.join(COURSES_DIR, 'hsk1', 'unit1.json');
-  if (fs.existsSync(unit1Path)) {
-    const u1Res = readJsonSafe<any>(unit1Path);
-    if (u1Res.ok) {
-      unwrapEmbeddedUnit1Contents(u1Res.data, vocabMap, dialogueMap, phoneticMap, hanziMap, exerciseMap);
-    }
-  }
+  const explicitUnitMeta = loadExplicitUnitMeta();
 
   const coursePlans = buildCourseUnitPlans(
     vocabMap,
@@ -1227,10 +1031,13 @@ async function main() {
     grammarMap,
     phoneticMap,
     patternMap,
-    exerciseMap
+    exerciseMap,
+    theoryNotesByUnit,
+    explicitUnitMeta
   );
 
-  // Phase 2: Nạp dữ liệu theo từng khóa học trong prisma.$transaction
+  let hsk1FirstLessonId: number | null = null;
+
   for (const level of HSK_LEVELS) {
     const meta = COURSE_METADATA[level];
     const unitPlans = coursePlans.get(level) || [];
@@ -1243,11 +1050,12 @@ async function main() {
     const levelPatterns = Array.from(patternMap.values()).filter((p) => p.hsk_level === level);
     const levelExercises = Array.from(exerciseMap.values()).filter((e) => e.hsk_level === level);
 
-    console.log(`📘 Đang xử lý ${level} (${unitPlans.length} Units, ${levelVocabs.length} từ vựng, ${levelDialogues.length} hội thoại, ${levelHanzis.length} chữ Hán)...`);
+    console.log(
+      `📘 Đang nạp ${level}: ${unitPlans.length} Units, ${levelDialogues.length} bài đọc, ${levelVocabs.length} từ vựng, ${levelHanzis.length} chữ Hán...`
+    );
 
     await prisma.$transaction(
       async (tx: Prisma.TransactionClient) => {
-        // 2.1 Upsert Course
         const course = await tx.courses.upsert({
           where: { code: level },
           create: {
@@ -1266,7 +1074,6 @@ async function main() {
         });
         stats.courses++;
 
-        // 2.2 Upsert Kho học liệu Tầng 1 của level
         const vocabIdMap = new Map<string, number>();
         for (const v of levelVocabs) {
           const rec = await tx.vocabulary.upsert({
@@ -1417,7 +1224,6 @@ async function main() {
           stats.sentencePatterns++;
         }
 
-        // 2.3 Xử lý từng Unit (Chapter): nếu slug đã tồn tại & không có --reset-units -> bỏ qua ghi đè Lessons/LessonBlocks
         const unitChapterIdMap = new Map<number, number>();
         for (const plan of unitPlans) {
           const existingChapter = await tx.chapters.findFirst({
@@ -1425,99 +1231,53 @@ async function main() {
           });
 
           let chapterId: number;
-          if (existingChapter && !resetUnits) {
+          if (existingChapter) {
             chapterId = existingChapter.chapter_id;
             stats.chaptersSkipped++;
           } else {
-            if (existingChapter) {
-              chapterId = existingChapter.chapter_id;
-              await tx.chapters.update({
-                where: { chapter_id: chapterId },
-                data: {
-                  title: plan.title,
-                  description: plan.description,
-                  order_index: plan.unitNumber,
-                  unit_number: plan.unitNumber,
-                },
-              });
-              // Làm sạch bảng phân rã cũ (tránh lẫn dữ liệu mẫu cũ trước đó)
-              await tx.unitVocabulary.deleteMany({ where: { unit_id: chapterId } });
-              await tx.unitDialogue.deleteMany({ where: { unit_id: chapterId } });
-              await tx.unitHanzi.deleteMany({ where: { unit_id: chapterId } });
-              await tx.unitGrammar.deleteMany({ where: { unit_id: chapterId } });
-              await tx.unitPhonetic.deleteMany({ where: { unit_id: chapterId } });
-              await tx.unitSentencePattern.deleteMany({ where: { unit_id: chapterId } });
-              stats.chaptersCreated++;
-            } else {
-              const createdChapter = await tx.chapters.create({
-                data: {
-                  course_id: course.course_id,
-                  title: plan.title,
-                  description: plan.description,
-                  order_index: plan.unitNumber,
-                  unit_number: plan.unitNumber,
-                  slug: plan.slug,
-                },
-              });
-              chapterId = createdChapter.chapter_id;
-              stats.chaptersCreated++;
+            const createdChapter = await tx.chapters.create({
+              data: {
+                course_id: course.course_id,
+                title: plan.title,
+                description: plan.description,
+                order_index: plan.unitNumber,
+                unit_number: plan.unitNumber,
+                slug: plan.slug,
+              },
+            });
+            chapterId = createdChapter.chapter_id;
+            stats.chaptersCreated++;
+
+            const createdLesson = await tx.lessons.create({
+              data: {
+                chapter_id: chapterId,
+                title: plan.lessonTitle,
+                order_index: 1,
+                estimated_duration_mins: 20,
+                status: 'PUBLISHED',
+              },
+            });
+            stats.lessonsCreated++;
+
+            if (level === 'HSK1' && plan.unitNumber === 1) {
+              hsk1FirstLessonId = createdLesson.lesson_id;
             }
 
-            // Upsert từng Lesson theo (chapter_id, order_index) để giữ nguyên lesson_id & liên kết Tests/UserLessonProgress
-            for (const lPlan of plan.lessons) {
-              const existingLesson = await tx.lessons.findFirst({
-                where: { chapter_id: chapterId, order_index: lPlan.order_index },
+            for (const bPlan of plan.blocks) {
+              await tx.lessonBlocks.create({
+                data: {
+                  lesson_id: createdLesson.lesson_id,
+                  block_type: bPlan.block_type,
+                  order_index: bPlan.order_index,
+                  content_json: bPlan.content_json,
+                },
               });
-
-              let lessonId: number;
-              if (existingLesson) {
-                await tx.lessons.update({
-                  where: { lesson_id: existingLesson.lesson_id },
-                  data: {
-                    title: lPlan.title,
-                    estimated_duration_mins: lPlan.estimated_duration_mins,
-                    status: 'PUBLISHED',
-                  },
-                });
-                lessonId = existingLesson.lesson_id;
-                await tx.lessonBlocks.deleteMany({ where: { lesson_id: lessonId } });
-              } else {
-                const createdLesson = await tx.lessons.create({
-                  data: {
-                    chapter_id: chapterId,
-                    title: lPlan.title,
-                    order_index: lPlan.order_index,
-                    estimated_duration_mins: lPlan.estimated_duration_mins,
-                    status: 'PUBLISHED',
-                  },
-                });
-                lessonId = createdLesson.lesson_id;
-              }
-              stats.lessonsCreated++;
-
-              for (const bPlan of lPlan.blocks) {
-                await tx.lessonBlocks.create({
-                  data: {
-                    lesson_id: lessonId,
-                    block_type: bPlan.block_type,
-                    order_index: bPlan.order_index,
-                    content_json: bPlan.content_json,
-                  },
-                });
-                stats.blocksCreated++;
-              }
-            }
-
-            if (existingChapter) {
-              await tx.lessons.deleteMany({
-                where: { chapter_id: chapterId, order_index: { gt: plan.lessons.length } },
-              });
+              stats.blocksCreated++;
             }
           }
 
           unitChapterIdMap.set(plan.unitNumber, chapterId);
 
-          // 2.4 Upsert bảng liên kết Unit* (không ghi đè Lessons/LessonBlocks đã chỉnh trên UI)
           for (let i = 0; i < plan.vocabIds.length; i++) {
             const vid = vocabIdMap.get(plan.vocabIds[i]);
             if (!vid) continue;
@@ -1563,7 +1323,7 @@ async function main() {
             if (!pid) continue;
             await tx.unitPhonetic.upsert({
               where: { unit_id_phonetic_id: { unit_id: chapterId, phonetic_id: pid } },
-              create: { unit_id: chapterId, phonetic_id: pid, order_index: i + 1, block_type: 'PINYIN' },
+              create: { unit_id: chapterId, phonetic_id: pid, order_index: i + 1, block_type: 'THEORY' },
               update: { order_index: i + 1 },
             });
           }
@@ -1573,13 +1333,12 @@ async function main() {
             if (!spid) continue;
             await tx.unitSentencePattern.upsert({
               where: { unit_id_sentence_pattern_id: { unit_id: chapterId, sentence_pattern_id: spid } },
-              create: { unit_id: chapterId, sentence_pattern_id: spid, order_index: i + 1, block_type: 'EXAMPLE' },
+              create: { unit_id: chapterId, sentence_pattern_id: spid, order_index: i + 1, block_type: 'THEORY' },
               update: { order_index: i + 1 },
             });
           }
         }
 
-        // 2.5 Upsert Exercises & Answers của level
         for (const ex of levelExercises) {
           const unitId = ex.unitNumber ? unitChapterIdMap.get(ex.unitNumber) ?? null : null;
           await tx.exercise.upsert({
@@ -1630,6 +1389,14 @@ async function main() {
     );
   }
 
+  // Giữ liên kết bài kiểm tra QUIZ cũ (test_id=1) vào Lesson 1 của HSK1 Unit 1 nếu bị SetNull khi wipe
+  if (hsk1FirstLessonId) {
+    await prisma.tests.updateMany({
+      where: { test_type: 'QUIZ', lesson_id: null },
+      data: { lesson_id: hsk1FirstLessonId },
+    });
+  }
+
   console.log('\n════════════════════════════════════════════════════════════');
   console.log('✅ BÁO CÁO NẠP DỮ LIỆU HSK 1–6 HOÀN TẤT');
   console.log('════════════════════════════════════════════════════════════');
@@ -1639,9 +1406,10 @@ async function main() {
   console.log(`  • Lessons tạo mới         : ${stats.lessonsCreated}`);
   console.log(`  • LessonBlocks tạo mới    : ${stats.blocksCreated}`);
   console.log(`  • Vocabularies            : ${stats.vocabularies}`);
-  console.log(`  • Dialogues               : ${stats.dialogues}`);
-  console.log(`  • Hanzis                  : ${stats.hanzis}`);
+  console.log(`  • Dialogues (Bài đọc)     : ${stats.dialogues}`);
+  console.log(`  • Hanzis (Chữ Hán)        : ${stats.hanzis}`);
   console.log(`  • Grammars                : ${stats.grammars}`);
+  console.log(`  • TheoryNotes (Lý thuyết) : ${stats.theoryNotes}`);
   console.log(`  • Phonetics               : ${stats.phonetics}`);
   console.log(`  • SentencePatterns        : ${stats.sentencePatterns}`);
   console.log(`  • Exercises               : ${stats.exercises}`);

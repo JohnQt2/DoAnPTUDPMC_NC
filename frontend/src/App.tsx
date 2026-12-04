@@ -237,7 +237,7 @@ const AppContent: React.FC = () => {
         <StudentExamPage
           attemptId={attemptId}
           onBack={() => {
-            window.location.hash = '#/exams';
+            window.location.hash = '#/exams?mode=mock';
           }}
         />
       );
@@ -253,7 +253,7 @@ const AppContent: React.FC = () => {
       <StudentExamPage
         examId={id || 1}
         onBack={() => {
-          window.location.hash = '#/exams';
+          window.location.hash = '#/exams?mode=mock';
         }}
       />
     );

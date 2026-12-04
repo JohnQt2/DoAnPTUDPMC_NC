@@ -810,10 +810,10 @@ model ExamAttempt {
   id                    Int       @id @default(autoincrement())
   user_id               Int
   exam_id               Int
-  status                String    @default("IN_PROGRESS") // IN_PROGRESS | COMPLETED
-  current_section_order Int       @default(1)
-  total_score           Float     @default(0)
-  started_at            DateTime  @default(now())
+  status                String               @default("IN_PROGRESS") // IN_PROGRESS | COMPLETED | CANCELLED
+  current_section_order Int                  @default(1)
+  total_score           Float                @default(0)
+  started_at            DateTime             @default(now())
   completed_at          DateTime?
 
   user     Users                @relation(fields: [user_id], references: [user_id], onDelete: Cascade)

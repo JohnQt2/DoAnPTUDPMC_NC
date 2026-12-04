@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { api, resolveMediaUrl } from '../../lib/api';
+import { invalidateCache } from '../../lib/cache';
 import { useAuth } from '../../context/AuthContext';
 import { TeacherDemoModal } from './TeacherDemoModal';
+import { EXAM_CHINESE_FONT_STYLE } from './components/ExamChineseText';
 import {
   MCQ_KEYS,
   createDefaultMcqOptions,
@@ -169,6 +171,12 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
   const [activeSectionTab, setActiveSectionTab] = useState<number>(0);
   const [saving, setSaving] = useState(false);
+  const [switchingToDraft, setSwitchingToDraft] = useState(false);
+  const [duplicatingExamId, setDuplicatingExamId] = useState<number | null>(null);
+  const [editingAttemptStats, setEditingAttemptStats] = useState<{
+    inProgressCount: number;
+    completedCount: number;
+  }>({ inProgressCount: 0, completedCount: 0 });
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
   const [uploadedMediaNames, setUploadedMediaNames] = useState<Record<string, string>>({});
   const uploadAbortControllersRef = useRef<Record<string, AbortController>>({});
@@ -278,6 +286,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
   const resetEditorForm = () => {
     setEditingExamId(null);
+    setEditingAttemptStats({ inProgressCount: 0, completedCount: 0 });
     setCode('');
     setTitle('');
     setDescription('');
@@ -308,6 +317,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
 
   const handleOpenCreateNew = () => {
     setEditingExamId(null);
+    setEditingAttemptStats({ inProgressCount: 0, completedCount: 0 });
     setCode(`HSK${hskLevel}-${Date.now().toString().slice(-4)}`);
     setTitle(`Đề thi thử HSK ${hskLevel} – Chuẩn quốc tế`);
     setDescription('Đề thi gồm các phần thi kỹ năng tuần tự có tính giờ độc lập.');
@@ -462,46 +472,54 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     }
   };
 
+  const loadExamIntoEditor = (res: any) => {
+    setEditingExamId(res.id);
+    setEditingAttemptStats({
+      inProgressCount: Number(res.inProgressCount ?? res.in_progress_count ?? 0),
+      completedCount: Number(res.completedCount ?? res.completed_count ?? 0),
+    });
+    setCode(res.code || '');
+    setTitle(res.title || '');
+    setDescription(res.description || '');
+    setHskLevel(res.hsk_level || 1);
+    setPassScore(res.pass_score || 120);
+    setStatus(res.status || 'DRAFT');
+
+    const loadedSections = mapExamSectionsFromApi(res.sections || []);
+
+    // Nếu không có phần nào, khởi tạo mặc định Nghe và Đọc
+    if (loadedSections.length === 0) {
+      loadedSections.push(
+        {
+          section_type: 'LISTENING',
+          title: 'Phần 1: Nghe hiểu (听力理解)',
+          order_index: 1,
+          duration_minutes: 15,
+          audio_url: '',
+          questions: [],
+        },
+        {
+          section_type: 'READING',
+          title: 'Phần 2: Đọc hiểu (阅读理解)',
+          order_index: 2,
+          duration_minutes: 15,
+          audio_url: '',
+          questions: [],
+        }
+      );
+    }
+
+    setSections(loadedSections);
+    setActiveSectionTab(0);
+    setViewMode('EDITOR');
+  };
+
   const handleEditExam = async (examId: number) => {
     try {
       setLoading(true);
       const res = await api.get<any>(`/exams/${examId}`);
       if (!res) throw new Error('Không tìm thấy thông tin đề thi.');
-      setEditingExamId(res.id);
-      setCode(res.code || '');
-      setTitle(res.title || '');
-      setDescription(res.description || '');
-      setHskLevel(res.hsk_level || 1);
-      setPassScore(res.pass_score || 120);
-      setStatus(res.status || 'DRAFT');
-
-      const loadedSections = mapExamSectionsFromApi(res.sections || []);
-
-      // Nếu không có phần nào, khởi tạo mặc định Nghe và Đọc
-      if (loadedSections.length === 0) {
-        loadedSections.push(
-          {
-            section_type: 'LISTENING',
-            title: 'Phần 1: Nghe hiểu (听力理解)',
-            order_index: 1,
-            duration_minutes: 15,
-            audio_url: '',
-            questions: [],
-          },
-          {
-            section_type: 'READING',
-            title: 'Phần 2: Đọc hiểu (阅读理解)',
-            order_index: 2,
-            duration_minutes: 15,
-            audio_url: '',
-            questions: [],
-          }
-        );
-      }
-
-      setSections(loadedSections);
-      setActiveSectionTab(0);
-      setViewMode('EDITOR');
+      loadExamIntoEditor(res);
     } catch (err: any) {
       console.error('Lỗi tải đề thi để sửa:', err);
       setMessage({ text: err.message || 'Không thể mở đề thi.', type: 'error' });
@@ -510,16 +528,48 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     }
   };
 
-  const handleDeleteExam = (examId: number, examTitle: string) => {
+  const handleDuplicateExam = async (sourceExamId: number) => {
+    if (duplicatingExamId !== null) return;
+    try {
+      setDuplicatingExamId(sourceExamId);
+      const duplicated = await api.post<any>(`/exams/${sourceExamId}/duplicate`);
+      if (!duplicated || !duplicated.id) {
+        throw new Error('Không nhận được dữ liệu đề thi nhân bản.');
+      }
+      await fetchExams();
+      loadExamIntoEditor(duplicated);
+      setMessage({
+        text: `Đã nhân bản thành công "${duplicated.title}" ở trạng thái Bản nháp!`,
+        type: 'success',
+      });
+    } catch (err: any) {
+      console.error('Lỗi nhân bản đề thi:', err);
+      setMessage({ text: err.message || 'Không thể nhân bản đề thi.', type: 'error' });
+    } finally {
+      setDuplicatingExamId(null);
+    }
+  };
+
+  const handleDeleteExam = (ex: any) => {
+    const inProgress = Number(ex.inProgressCount ?? ex.in_progress_count ?? 0);
+    const completed = Number(ex.completedCount ?? ex.completed_count ?? 0);
+    if (completed > 0 || inProgress > 0) {
+      setMessage({
+        text: `Không thể xóa vĩnh viễn đề đã có thí sinh tham gia (${completed} lượt đã nộp, ${inProgress} đang thi). Hãy chuyển về Bản nháp để ẩn đề.`,
+        type: 'error',
+      });
+      return;
+    }
+
     setConfirmModal({
       title: 'Xóa đề thi',
-      message: `Bạn có chắc chắn muốn xóa đề thi "${examTitle}"? Tất cả câu hỏi và lượt thi liên quan sẽ bị xóa vĩnh viễn.`,
+      message: `Bạn có chắc chắn muốn xóa đề thi "${ex.title}"? Tất cả câu hỏi và lượt thi liên quan sẽ bị xóa vĩnh viễn.`,
       confirmText: 'Xóa đề thi',
       variant: 'danger',
       onConfirm: async () => {
         try {
           setConfirmLoading(true);
-          await api.delete(`/exams/${examId}`);
+          await api.delete(`/exams/${ex.id}`);
           setMessage({ text: 'Đã xóa đề thi thành công.', type: 'success' });
           await fetchExams();
         } catch (err: any) {
@@ -532,7 +582,136 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     });
   };
 
+  const isReadOnlyPublished = Boolean(editingExamId && status === 'PUBLISHED');
+  const isLockedHasAttempts = Boolean(editingExamId && editingAttemptStats.completedCount > 0);
+  const isEditorReadOnly = isReadOnlyPublished || isLockedHasAttempts;
+
+  const renderDraftRevertWarningBody = (
+    examTitle: string,
+    examCode: string,
+    inProgress: number,
+    completed: number,
+    extraNote?: string
+  ) => (
+    <div className="space-y-2">
+      <p>
+        Đề thi <strong className="text-stone-900">{examTitle} - {examCode}</strong> đang ở trạng thái{' '}
+        <strong>Đã xuất bản</strong>.
+      </p>
+      {inProgress > 0 ? (
+        <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-medium">
+          Cảnh báo: Hiện có <strong>{inProgress} thí sinh đang làm bài</strong> (phiên thi sẽ bị thu hồi
+          và thoát ngay lập tức) và <strong>{completed} lượt đã nộp</strong>.
+        </div>
+      ) : completed > 0 ? (
+        <p className="text-stone-600">
+          Hiện có <strong>{completed} lượt đã nộp</strong> (lịch sử xem lại kết quả của thí sinh vẫn
+          được bảo toàn). Đề thi sẽ tạm ẩn khỏi danh sách làm bài.
+        </p>
+      ) : (
+        <p className="text-stone-600">
+          Đề thi sẽ tạm ẩn khỏi danh sách làm bài của học viên.
+        </p>
+      )}
+      {extraNote && <p className="text-stone-600">{extraNote}</p>}
+    </div>
+  );
+
+  const handleRequestEditExam = (ex: any) => {
+    const inProgress = Number(ex.inProgressCount ?? ex.in_progress_count ?? 0);
+    const completed = Number(ex.completedCount ?? ex.completed_count ?? 0);
+
+    // Đề đã có thí sinh hoàn thành -> mở thẳng ở chế độ Chỉ xem kèm gợi ý Nhân bản
+    if (completed > 0) {
+      void handleEditExam(ex.id);
+      return;
+    }
+
+    if (ex.status === 'PUBLISHED') {
+      setConfirmModal({
+        title: 'Chuyển về bản nháp để chỉnh sửa?',
+        message: renderDraftRevertWarningBody(
+          ex.title,
+          ex.code,
+          inProgress,
+          completed,
+          'Bạn cần chuyển đề về Bản nháp trước khi chỉnh sửa. Chuyển về nháp ngay?'
+        ),
+        confirmText: 'Chuyển về nháp & Sửa',
+        variant: 'neutral',
+        onConfirm: async () => {
+          try {
+            setConfirmLoading(true);
+            await api.patch(`/exams/${ex.id}/status`, { status: 'DRAFT' });
+            setConfirmModal(null);
+            await fetchExams();
+            await handleEditExam(ex.id);
+            setMessage({
+              text: 'Đã chuyển đề thi về Bản nháp. Bạn có thể chỉnh sửa ngay bây giờ.',
+              type: 'success',
+            });
+          } catch (err: any) {
+            setMessage({
+              text: err.message || 'Không thể chuyển đề thi về Bản nháp.',
+              type: 'error',
+            });
+          } finally {
+            setConfirmLoading(false);
+          }
+        },
+      });
+      return;
+    }
+    void handleEditExam(ex.id);
+  };
+
+  const handleSwitchEditorExamToDraft = () => {
+    if (!editingExamId || switchingToDraft) return;
+    setConfirmModal({
+      title: 'Chuyển đề thi về bản nháp?',
+      message: renderDraftRevertWarningBody(
+        title,
+        code,
+        editingAttemptStats.inProgressCount,
+        editingAttemptStats.completedCount,
+        editingAttemptStats.completedCount > 0
+          ? 'Lưu ý: Đề đã có lượt nộp bài nên chỉ có thể Nhân bản để tạo phiên bản chỉnh sửa mới.'
+          : undefined
+      ),
+      confirmText: 'Chuyển về nháp',
+      variant: 'neutral',
+      onConfirm: async () => {
+        try {
+          setConfirmLoading(true);
+          setSwitchingToDraft(true);
+          await api.patch(`/exams/${editingExamId}/status`, { status: 'DRAFT' });
+          setStatus('DRAFT');
+          setEditingAttemptStats((prev) => ({ ...prev, inProgressCount: 0 }));
+          setConfirmModal(null);
+          setMessage({
+            text:
+              editingAttemptStats.completedCount > 0
+                ? 'Đã chuyển đề thi về Bản nháp để tạm ẩn.'
+                : 'Đã chuyển đề thi về Bản nháp. Đã mở khóa chỉnh sửa.',
+            type: 'success',
+          });
+          await fetchExams();
+        } catch (err: any) {
+          setMessage({
+            text: err.message || 'Không thể chuyển đề thi về Bản nháp.',
+            type: 'error',
+          });
+        } finally {
+          setConfirmLoading(false);
+          setSwitchingToDraft(false);
+        }
+      },
+    });
+  };
+
   const handleToggleExamStatus = (ex: any, targetStatus: 'PUBLISHED' | 'DRAFT') => {
+    const inProgress = Number(ex.inProgressCount ?? ex.in_progress_count ?? 0);
+    const completed = Number(ex.completedCount ?? ex.completed_count ?? 0);
     if (targetStatus === 'PUBLISHED') {
       setConfirmModal({
         title: 'Xuất bản đề thi?',
@@ -547,6 +726,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
           try {
             setConfirmLoading(true);
             await api.patch(`/exams/${ex.id}/status`, { status: 'PUBLISHED' });
+            invalidateCache('exams:');
             setMessage({ text: 'Đã xuất bản đề thi thành công!', type: 'success' });
             await fetchExams();
           } catch (err: any) {
@@ -565,17 +745,14 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     } else {
       setConfirmModal({
         title: 'Chuyển đề thi về bản nháp?',
-        message: (
-          <>
-            Đề thi <strong className="text-stone-900">{ex.title} - {ex.code}</strong> sẽ tạm ẩn khỏi danh sách làm bài của học viên.
-          </>
-        ),
+        message: renderDraftRevertWarningBody(ex.title, ex.code, inProgress, completed),
         confirmText: 'Chuyển về nháp',
         variant: 'neutral',
         onConfirm: async () => {
           try {
             setConfirmLoading(true);
             await api.patch(`/exams/${ex.id}/status`, { status: 'DRAFT' });
+            invalidateCache('exams:');
             setMessage({ text: 'Đã chuyển đề thi về trạng thái Bản nháp.', type: 'success' });
             await fetchExams();
           } catch (err: any) {
@@ -1045,6 +1222,20 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   // Lưu đề thi (DRAFT hoặc PUBLISHED)
   const handleSaveExam = async (targetStatus?: 'DRAFT' | 'PUBLISHED') => {
     if (saving) return;
+    if (isLockedHasAttempts) {
+      setMessage({
+        text: 'Đề thi đã có thí sinh hoàn thành nên không thể chỉnh sửa nội dung. Vui lòng dùng tính năng Nhân bản đề.',
+        type: 'error',
+      });
+      return;
+    }
+    if (isReadOnlyPublished) {
+      setMessage({
+        text: 'Đề thi đang xuất bản. Vui lòng chuyển về bản nháp trước khi chỉnh sửa.',
+        type: 'error',
+      });
+      return;
+    }
     const saveStatus = targetStatus || status;
     const normalizedCode = code.trim().toUpperCase();
 
@@ -1100,7 +1291,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
               is_example: isExample,
               sub_part_label: q.sub_part_label || `Phần ${secIdx + 1}`,
               question_type: nextType,
-              prompt_text: q.prompt_text,
+              prompt_text: q.prompt_text || '',
               image_url: q.image_url || undefined,
               audio_url: sec.section_type === 'LISTENING' ? q.audio_url || undefined : undefined,
               options: normOptions,
@@ -1117,6 +1308,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       } else {
         await api.post<any>('/exams', payload);
       }
+      invalidateCache('exams:');
 
       const successText =
         saveStatus === 'PUBLISHED'
@@ -1260,28 +1452,76 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   <Eye className="w-4 h-4 text-rose-600" />
                   <span>Xem Demo</span>
                 </button>
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => handleSaveExam('DRAFT')}
-                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl border border-stone-300 text-stone-700 bg-white hover:bg-stone-50 shadow-sm transition-colors disabled:opacity-50"
-                >
-                  <Save className="w-4 h-4 text-stone-500" />
-                  <span>Lưu nháp</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => handleSaveExam('PUBLISHED')}
-                  className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-rose-700 text-white hover:bg-rose-800 shadow-sm transition-all disabled:opacity-50"
-                >
-                  {saving ? (
-                    <RefreshCw className="w-4 h-4 animate-spin" />
-                  ) : (
+                {editingExamId && (
+                  <button
+                    type="button"
+                    disabled={duplicatingExamId !== null}
+                    onClick={() => void handleDuplicateExam(editingExamId)}
+                    className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl border border-stone-300 text-stone-700 bg-white hover:bg-stone-50 shadow-sm transition-colors disabled:opacity-50"
+                  >
+                    <Copy className="w-4 h-4 text-stone-500" />
+                    <span>{duplicatingExamId === editingExamId ? 'Đang nhân bản...' : 'Nhân bản'}</span>
+                  </button>
+                )}
+                {isReadOnlyPublished ? (
+                  <button
+                    type="button"
+                    disabled={switchingToDraft}
+                    onClick={handleSwitchEditorExamToDraft}
+                    className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-amber-600 text-white hover:bg-amber-700 shadow-sm transition-colors disabled:opacity-50"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                    <span>Chuyển về nháp</span>
+                  </button>
+                ) : isLockedHasAttempts ? (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={async () => {
+                      if (!editingExamId) return;
+                      try {
+                        setSaving(true);
+                        await api.patch(`/exams/${editingExamId}/status`, { status: 'PUBLISHED' });
+                        setStatus('PUBLISHED');
+                        setMessage({ text: 'Đã xuất bản lại đề thi thành công!', type: 'success' });
+                        await fetchExams();
+                      } catch (err: any) {
+                        setMessage({ text: err.message || 'Không thể xuất bản đề thi.', type: 'error' });
+                      } finally {
+                        setSaving(false);
+                      }
+                    }}
+                    className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all disabled:opacity-50"
+                  >
                     <Send className="w-4 h-4" />
-                  )}
-                  <span>Xuất bản đề thi</span>
-                </button>
+                    <span>Xuất bản lại</span>
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={() => handleSaveExam('DRAFT')}
+                      className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl border border-stone-300 text-stone-700 bg-white hover:bg-stone-50 shadow-sm transition-colors disabled:opacity-50"
+                    >
+                      <Save className="w-4 h-4 text-stone-500" />
+                      <span>Lưu nháp</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={() => handleSaveExam('PUBLISHED')}
+                      className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-xl bg-rose-700 text-white hover:bg-rose-800 shadow-sm transition-all disabled:opacity-50"
+                    >
+                      {saving ? (
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Send className="w-4 h-4" />
+                      )}
+                      <span>Xuất bản đề thi</span>
+                    </button>
+                  </>
+                )}
               </>
             ) : (
               <button
@@ -1345,6 +1585,11 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                 <div className="space-y-1.5">
                   {exams.map((ex) => {
                     const isOpeningDemo = loadingDemoExamId === ex.id;
+                    const inProgressCount = Number(ex.inProgressCount ?? ex.in_progress_count ?? 0);
+                    const completedCount = Number(ex.completedCount ?? ex.completed_count ?? 0);
+                    const hasAnyAttempts = completedCount > 0 || inProgressCount > 0;
+                    const isLockedByAttempts = completedCount > 0;
+                    const isDuplicatingThis = duplicatingExamId === ex.id;
                     return (
                     <div
                       key={ex.id}
@@ -1373,6 +1618,22 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                             >
                               {ex.status === 'PUBLISHED' ? 'Đã xuất bản' : 'Bản nháp'}
                             </span>
+                            {completedCount > 0 && (
+                              <span
+                                className="text-[11px] px-2 py-0.5 rounded-full font-medium bg-sky-50 text-sky-700 border border-sky-200"
+                                title="Số lượt thí sinh đã hoàn thành nộp bài"
+                              >
+                                {completedCount} lượt đã nộp
+                              </span>
+                            )}
+                            {inProgressCount > 0 && (
+                              <span
+                                className="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-rose-50 text-rose-700 border border-rose-200"
+                                title="Số thí sinh đang làm bài trực tuyến"
+                              >
+                                {inProgressCount} đang thi
+                              </span>
+                            )}
                             {isOpeningDemo && (
                               <span className="inline-flex items-center gap-1 text-[11px] text-rose-700 font-medium">
                                 <RefreshCw className="w-3 h-3 animate-spin" />
@@ -1433,22 +1694,56 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         )}
                         <button
                           type="button"
+                          disabled={duplicatingExamId !== null}
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleEditExam(ex.id);
+                            void handleDuplicateExam(ex.id);
                           }}
-                          className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
+                          className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors disabled:opacity-50"
+                          title="Nhân bản thành đề Bản nháp mới để chỉnh sửa độc lập"
                         >
-                          Chỉnh sửa
+                          <Copy className="w-3.5 h-3.5 text-stone-500" />
+                          <span>{isDuplicatingThis ? 'Đang nhân bản...' : 'Nhân bản'}</span>
                         </button>
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleDeleteExam(ex.id, ex.title);
+                            handleRequestEditExam(ex);
                           }}
-                          className="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                          title="Xóa đề thi"
+                          className="whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
+                          title={
+                            isLockedByAttempts
+                              ? 'Đề đã có lượt nộp bài — mở ở chế độ Chỉ xem'
+                              : 'Chỉnh sửa đề thi'
+                          }
+                        >
+                          {isLockedByAttempts ? (
+                            <>
+                              <Lock className="w-3.5 h-3.5 text-stone-500" />
+                              <span>Chỉ xem</span>
+                            </>
+                          ) : (
+                            <span>Chỉnh sửa</span>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={hasAnyAttempts}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteExam(ex);
+                          }}
+                          className={`p-2 rounded-xl transition-colors ${
+                            hasAnyAttempts
+                              ? 'text-stone-300 cursor-not-allowed'
+                              : 'text-stone-400 hover:text-rose-600 hover:bg-rose-50'
+                          }`}
+                          title={
+                            hasAnyAttempts
+                              ? 'Không thể xóa đề đã có thí sinh tham gia — hãy chuyển về Bản nháp để ẩn đề'
+                              : 'Xóa đề thi'
+                          }
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1463,6 +1758,62 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
         ) : (
           /* TRÌNH SOẠN THẢO ĐỀ THI (EDITOR) */
           <div className="space-y-6">
+            {isLockedHasAttempts ? (
+              <div className="rounded-2xl border border-rose-300 bg-rose-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div className="flex items-center gap-2.5 text-xs text-rose-950">
+                  <Lock className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>
+                    Đề thi đã có <strong>{editingAttemptStats.completedCount} thí sinh hoàn thành</strong>{' '}
+                    nên đang ở chế độ <strong>Chỉ xem</strong> để bảo toàn lịch sử điểm số. Hãy dùng tính năng{' '}
+                    <strong>Nhân bản để chỉnh sửa</strong> tạo bản nháp mới.
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  {editingExamId && (
+                    <button
+                      type="button"
+                      disabled={duplicatingExamId !== null}
+                      onClick={() => void handleDuplicateExam(editingExamId)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition-colors disabled:opacity-50"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Nhân bản để chỉnh sửa</span>
+                    </button>
+                  )}
+                  {isReadOnlyPublished && (
+                    <button
+                      type="button"
+                      disabled={switchingToDraft}
+                      onClick={handleSwitchEditorExamToDraft}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors disabled:opacity-50"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Chuyển về nháp</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : isReadOnlyPublished && (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                <div className="flex items-center gap-2.5 text-xs text-amber-900">
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>
+                    Đề thi đang ở trạng thái <strong>Đã xuất bản</strong> (chế độ chỉ đọc). Vui lòng bấm{' '}
+                    <strong>Chuyển về nháp</strong> trước khi chỉnh sửa nội dung.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  disabled={switchingToDraft}
+                  onClick={handleSwitchEditorExamToDraft}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors disabled:opacity-50"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Chuyển về nháp</span>
+                </button>
+              </div>
+            )}
+
             {/* KHU VỰC 1: THÔNG TIN CHUNG ĐỀ THI */}
             <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-stone-100">
@@ -1507,6 +1858,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                 </div>
               </div>
 
+              <fieldset disabled={isEditorReadOnly} className="space-y-4 disabled:opacity-80">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-stone-700 mb-1">
@@ -1588,6 +1940,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   />
                 </div>
               </div>
+              </fieldset>
             </div>
 
             {/* KHU VỰC 2: SECTION TABS (CÁC PHẦN THI KỸ NĂNG) */}
@@ -1632,7 +1985,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                     );
                   })}
 
-                  {!sections.some((s) => s.section_type === 'WRITING') && (
+                  {!isEditorReadOnly && !sections.some((s) => s.section_type === 'WRITING') && (
                     <button
                       onClick={handleAddWritingSection}
                       className="flex items-center gap-1 px-3 py-2 text-xs font-medium text-rose-600 hover:text-rose-800 hover:bg-rose-50/50 rounded-lg transition-colors ml-2"
@@ -1643,7 +1996,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   )}
                 </div>
 
-                {sections.length > 1 && (
+                {!isEditorReadOnly && sections.length > 1 && (
                   <button
                     onClick={() => handleRemoveSection(activeSectionTab)}
                     className="text-xs text-stone-400 hover:text-rose-600 flex items-center gap-1 transition-colors px-2 py-1"
@@ -1656,6 +2009,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
               </div>
 
               {/* Cấu hình chi tiết của Phần đang chọn */}
+              <fieldset disabled={isEditorReadOnly} className="contents disabled:opacity-85">
               <div className="p-5 border-b border-stone-100 bg-[#FCFBF8]">
                 <div
                   className={`grid grid-cols-1 ${
@@ -1984,7 +2338,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                               handleUpdateQuestion(qIdx, { prompt_text: e.target.value })
                             }
                             placeholder="Nhập nội dung đề bài, chữ Hán, Pinyin hoặc câu chứa chỗ trống..."
-                            className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-sans"
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75]"
                           />
                         </div>
 
@@ -2220,7 +2575,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   handleUpdateQuestion(qIdx, { correct_answer: e.target.value })
                                 }
                                 placeholder="Nhập đáp án chuẩn hoặc từ cần điền..."
-                                className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium"
+                                style={EXAM_CHINESE_FONT_STYLE}
+                                className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium leading-[1.75]"
                               />
                             </div>
                           ) : (
@@ -2262,7 +2618,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                       handleUpdateQuestion(qIdx, { options: updatedOpts });
                                     }}
                                     placeholder={`Nội dung lựa chọn ${opt.key}...`}
-                                    className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                    style={EXAM_CHINESE_FONT_STYLE}
+                                    className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500 leading-[1.75]"
                                   />
 
                                   {/* Upload hình ảnh cho từng lựa chọn (HSK 1-2 thường có hình ảnh cho đáp án) */}
@@ -2345,7 +2702,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                               handleUpdateQuestion(qIdx, { explanation: e.target.value })
                             }
                             placeholder="Giải thích ngữ pháp, từ vựng hoặc bản dịch câu hỏi..."
-                            className="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-sans"
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75]"
                           />
                         </div>
                       </div>
@@ -2354,6 +2712,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                   </div>
                 )}
 
+                {!isEditorReadOnly && (
                 <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-2xl border border-dashed border-stone-300 bg-stone-50/80 px-4 py-3">
                   <button
                     type="button"
@@ -2373,7 +2732,9 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                     <span>Thêm câu hỏi</span>
                   </button>
                 </div>
+                )}
               </div>
+              </fieldset>
             </div>
           </div>
         )}

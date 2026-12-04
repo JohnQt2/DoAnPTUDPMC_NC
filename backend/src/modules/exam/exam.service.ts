@@ -13,6 +13,8 @@ import {
   QuestionType,
 } from './exam.dto';
 
+const COMPLETED_ATTEMPT_STATUSES = ['COMPLETED', 'SUBMITTED', 'GRADED'];
+
 /**
  * Chuẩn hóa đáp án để so khớp chính xác:
  * - Hỗ trợ TRUE_FALSE (TRUE/FALSE, T/F, 对/错, ĐÚNG/SAI)
@@ -53,6 +55,144 @@ function isAnswerCorrect(userAns: string | null | undefined, correctAns: string 
 }
 
 export class ExamService {
+  private async getExamAttemptCountsMap(
+    examIds: number[]
+  ): Promise<Record<number, { inProgressCount: number; completedCount: number }>> {
+    const map: Record<number, { inProgressCount: number; completedCount: number }> = {};
+    if (examIds.length === 0) return map;
+
+    const grouped = await prisma.examAttempt.groupBy({
+      by: ['exam_id', 'status'],
+      where: { exam_id: { in: examIds } },
+      _count: { _all: true },
+    });
+
+    for (const row of grouped) {
+      if (!map[row.exam_id]) {
+        map[row.exam_id] = { inProgressCount: 0, completedCount: 0 };
+      }
+      if (row.status === 'IN_PROGRESS') {
+        map[row.exam_id].inProgressCount += row._count._all;
+      } else if (COMPLETED_ATTEMPT_STATUSES.includes(row.status)) {
+        map[row.exam_id].completedCount += row._count._all;
+      }
+    }
+
+    return map;
+  }
+
+  private async getExamAttemptCounts(examId: number): Promise<{
+    inProgressCount: number;
+    completedCount: number;
+  }> {
+    const map = await this.getExamAttemptCountsMap([examId]);
+    return map[examId] || { inProgressCount: 0, completedCount: 0 };
+  }
+
+  private assertPublishReadiness(
+    sections: Array<{
+      section_type: string;
+      title?: string | null;
+      duration_minutes: number;
+      audio_url?: string | null;
+      questions?: Array<{
+        is_example?: boolean | null;
+        question_type: string;
+        question_number?: number | null;
+        audio_url?: string | null;
+        correct_answer?: string | null;
+        options?: any;
+      }>;
+    }>
+  ): void {
+    if (!Array.isArray(sections) || sections.length === 0) {
+      throw AppError.badRequest('Đề thi phải có ít nhất 1 phần thi trước khi xuất bản.');
+    }
+
+    let totalRealQuestions = 0;
+
+    for (let sIdx = 0; sIdx < sections.length; sIdx++) {
+      const sec = sections[sIdx];
+      const secTitle = sec.title?.trim() || `Phần ${sIdx + 1}`;
+      if (!Number.isFinite(Number(sec.duration_minutes)) || Number(sec.duration_minutes) <= 0) {
+        throw AppError.badRequest(
+          `Thời gian làm bài của "${secTitle}" phải lớn hơn 0 phút trước khi xuất bản.`
+        );
+      }
+
+      const qs = Array.isArray(sec.questions) ? sec.questions : [];
+      if (qs.length === 0) {
+        throw AppError.badRequest(
+          `Phần thi "${secTitle}" chưa có câu hỏi nào. Không thể xuất bản.`
+        );
+      }
+
+      const realQs = qs.filter((q) => !q.is_example);
+      totalRealQuestions += realQs.length;
+
+      if (String(sec.section_type || '').toUpperCase() === 'LISTENING') {
+        const hasSectionAudio = Boolean(sec.audio_url && String(sec.audio_url).trim());
+        const allQuestionsHaveAudio =
+          qs.length > 0 && qs.every((q) => Boolean(q.audio_url && String(q.audio_url).trim()));
+        if (!hasSectionAudio && !allQuestionsHaveAudio) {
+          throw AppError.badRequest(
+            `Phần Nghe "${secTitle}" chưa có file audio. Vui lòng tải file audio trước khi xuất bản.`
+          );
+        }
+      }
+
+      for (let qIdx = 0; qIdx < qs.length; qIdx++) {
+        const q = qs[qIdx];
+        const qLabel = q.is_example
+          ? `câu mẫu #${qIdx + 1}`
+          : `câu ${q.question_number || qIdx + 1}`;
+        const ans = typeof q.correct_answer === 'string' ? q.correct_answer.trim() : '';
+        if (!ans) {
+          throw AppError.badRequest(
+            `Câu hỏi (${qLabel}) trong "${secTitle}" chưa có đáp án đúng.`
+          );
+        }
+
+        const qType = String(q.question_type || '').toUpperCase();
+        if (qType === 'MCQ' || qType.startsWith('MCQ_')) {
+          let parsedOpts: Array<{ key?: string }> = [];
+          if (Array.isArray(q.options)) {
+            parsedOpts = q.options;
+          } else if (typeof q.options === 'string') {
+            try {
+              const p = JSON.parse(q.options);
+              if (Array.isArray(p)) parsedOpts = p;
+            } catch {
+              parsedOpts = [];
+            }
+          }
+          const validKeys = parsedOpts.map((o) => String(o?.key || '').trim().toUpperCase());
+          const upperAns = ans.toUpperCase();
+          const keyMatch = upperAns.match(/^([A-J])/);
+          const resolvedKey =
+            upperAns === 'TRUE'
+              ? 'A'
+              : upperAns === 'FALSE'
+              ? 'B'
+              : keyMatch
+              ? keyMatch[1]
+              : upperAns;
+          if (!validKeys.includes(resolvedKey)) {
+            throw AppError.badRequest(
+              `Đáp án đúng của ${qLabel} ("${ans}") chưa khớp với danh sách lựa chọn [${validKeys.join(', ')}].`
+            );
+          }
+        }
+      }
+    }
+
+    if (totalRealQuestions < 1) {
+      throw AppError.badRequest(
+        'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi thật trước khi xuất bản.'
+      );
+    }
+  }
+
   /**
    * Danh sách đề thi cho học sinh hoặc Quản trị viên / Biên tập viên
    */
@@ -94,11 +234,14 @@ export class ExamService {
       },
     });
 
-    // Lấy lịch sử làm bài nếu có userId (chỉ tính các lượt đã hoàn tất cho điểm cao nhất)
+    // Lấy lịch sử làm bài nếu có userId (chỉ tính các lượt đã hoàn tất, loại bỏ IN_PROGRESS và CANCELLED)
     let attemptsMap: Record<number, { bestScore: number; attemptsCount: number; passed: boolean }> = {};
     if (options.userId) {
       const attempts = await prisma.examAttempt.findMany({
-        where: { user_id: options.userId, status: 'COMPLETED' },
+        where: {
+          user_id: options.userId,
+          status: { in: COMPLETED_ATTEMPT_STATUSES },
+        },
         select: {
           exam_id: true,
           total_score: true,
@@ -117,6 +260,10 @@ export class ExamService {
       }
     }
 
+    const adminCountsMap = options.isAdmin
+      ? await this.getExamAttemptCountsMap(exams.map((ex) => ex.id))
+      : {};
+
     return exams.map((ex) => {
       const totalMinutes = ex.sections.reduce((sum, sec) => sum + (sec.duration_minutes || 0), 0);
       const totalQuestions = ex.sections.reduce(
@@ -131,6 +278,10 @@ export class ExamService {
       const sectionTypes = ex.sections.map((s) => s.section_type);
       const userStat = attemptsMap[ex.id];
       const userPassed = userStat ? userStat.bestScore >= ex.pass_score : false;
+
+      const adminCounts = options.isAdmin
+        ? adminCountsMap[ex.id] || { inProgressCount: 0, completedCount: 0 }
+        : undefined;
 
       return {
         id: ex.id,
@@ -149,6 +300,14 @@ export class ExamService {
         section_types: sectionTypes,
         created_at: ex.created_at,
         updated_at: ex.updated_at,
+        ...(adminCounts
+          ? {
+              inProgressCount: adminCounts.inProgressCount,
+              completedCount: adminCounts.completedCount,
+              in_progress_count: adminCounts.inProgressCount,
+              completed_count: adminCounts.completedCount,
+            }
+          : {}),
         best_score: userStat ? userStat.bestScore : null,
         attempts_count: userStat ? userStat.attemptsCount : 0,
         is_passed: userPassed,
@@ -207,6 +366,10 @@ export class ExamService {
       0
     );
 
+    const adminCounts = options?.isAdmin
+      ? await this.getExamAttemptCounts(examId)
+      : undefined;
+
     return {
       id: exam.id,
       code: exam.code,
@@ -221,6 +384,14 @@ export class ExamService {
       created_by: exam.created_by,
       created_at: exam.created_at,
       updated_at: exam.updated_at,
+      ...(adminCounts
+        ? {
+            inProgressCount: adminCounts.inProgressCount,
+            completedCount: adminCounts.completedCount,
+            in_progress_count: adminCounts.inProgressCount,
+            completed_count: adminCounts.completedCount,
+          }
+        : {}),
       sections: exam.sections.map((s) => ({
         id: s.id,
         section_type: s.section_type,
@@ -251,7 +422,12 @@ export class ExamService {
   /**
    * Thu thập danh sách URL media (/uploads/exams/... hoặc Cloudflare R2) đang gắn trên danh sách section/question
    */
-  private collectExamMediaUrls(sections: Array<{ audio_url?: string | null; questions?: Array<{ audio_url?: string | null; image_url?: string | null }> }>): string[] {
+  private collectExamMediaUrls(
+    sections: Array<{
+      audio_url?: string | null;
+      questions?: Array<{ audio_url?: string | null; image_url?: string | null; options?: any }>;
+    }>
+  ): string[] {
     const urls = new Set<string>();
     for (const sec of sections || []) {
       if (mediaStorageService.isManagedExamMediaUrl(sec.audio_url)) {
@@ -263,6 +439,23 @@ export class ExamService {
         }
         if (mediaStorageService.isManagedExamMediaUrl(q.image_url)) {
           urls.add(q.image_url!.trim().split('?')[0]);
+        }
+        let parsedOpts: any[] = [];
+        if (Array.isArray(q.options)) {
+          parsedOpts = q.options;
+        } else if (typeof q.options === 'string') {
+          try {
+            const p = JSON.parse(q.options);
+            if (Array.isArray(p)) parsedOpts = p;
+          } catch {
+            parsedOpts = [];
+          }
+        }
+        for (const opt of parsedOpts) {
+          const optImg = opt?.imageUrl || opt?.image_url;
+          if (mediaStorageService.isManagedExamMediaUrl(optImg)) {
+            urls.add(String(optImg).trim().split('?')[0]);
+          }
         }
       }
     }
@@ -281,7 +474,11 @@ export class ExamService {
 
     const refQ = await prisma.examQuestion.findFirst({
       where: {
-        OR: [{ audio_url: cleanUrl }, { image_url: cleanUrl }],
+        OR: [
+          { audio_url: cleanUrl },
+          { image_url: cleanUrl },
+          { options: { contains: cleanUrl } },
+        ],
       },
       select: { id: true },
     });
@@ -311,6 +508,10 @@ export class ExamService {
   async saveExam(data: SaveExamDto, creatorId?: number, examId?: number) {
     const validated = validateSaveExamDto(data);
 
+    if (validated.status === 'PUBLISHED') {
+      this.assertPublishReadiness(validated.sections);
+    }
+
     // Kiểm tra trùng mã đề
     const existing = await prisma.exam.findUnique({
       where: { code: validated.code },
@@ -321,6 +522,31 @@ export class ExamService {
 
     let previousMediaUrls: string[] = [];
     if (examId) {
+      const currentExam = await prisma.exam.findUnique({
+        where: { id: examId },
+        select: { id: true, status: true },
+      });
+      if (!currentExam) {
+        throw AppError.notFound('Không tìm thấy đề thi này.');
+      }
+
+      const { completedCount } = await this.getExamAttemptCounts(examId);
+      if (completedCount > 0) {
+        throw new AppError(
+          'Đề thi đã có thí sinh hoàn thành nên không thể chỉnh sửa nội dung. Vui lòng dùng tính năng Nhân bản đề để tạo bản mới.',
+          409,
+          'EXAM_LOCKED_HAS_ATTEMPTS'
+        );
+      }
+
+      if (currentExam.status === 'PUBLISHED') {
+        throw new AppError(
+          'Đề thi đang xuất bản. Vui lòng chuyển về bản nháp trước khi chỉnh sửa.',
+          409,
+          'EXAM_PUBLISHED_LOCKED'
+        );
+      }
+
       const oldSections = await prisma.examSection.findMany({
         where: { exam_id: examId },
         include: { questions: true },
@@ -475,7 +701,7 @@ export class ExamService {
                 is_example: isExample,
                 sub_part_label: q.sub_part_label,
                 question_type: q.question_type,
-                prompt_text: q.prompt_text,
+                prompt_text: q.prompt_text ?? '',
                 image_url: q.image_url || null,
                 audio_url: isListening ? q.audio_url || null : null,
                 options: optionsStr,
@@ -504,6 +730,18 @@ export class ExamService {
   }
 
   /**
+   * Kiểm tra phiên làm bài có bị thu hồi (đề chuyển về nháp hoặc attempt bị hủy) hay không
+   */
+  private assertAttemptNotRevoked(
+    attempt: { status: string },
+    exam?: { status: string } | null
+  ): void {
+    if (attempt.status === 'CANCELLED' || (exam && exam.status !== 'PUBLISHED')) {
+      throw new AppError('Đề thi đã bị thu hồi', 410, 'EXAM_REVOKED');
+    }
+  }
+
+  /**
    * Đổi trạng thái xuất bản
    */
   async publishExam(examId: number, status?: 'DRAFT' | 'PUBLISHED') {
@@ -521,25 +759,124 @@ export class ExamService {
     const newStatus = status || (exam.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED');
 
     if (newStatus === 'PUBLISHED') {
-      const totalQuestions = exam.sections.reduce(
-        (acc, s) => acc + s.questions.filter((q) => !q.is_example).length,
-        0
-      );
-      if (exam.sections.length === 0 || totalQuestions < 1) {
-        throw AppError.badRequest(
-          'Đề thi cần có ít nhất 1 phần thi và 1 câu hỏi thật trước khi xuất bản.'
-        );
-      }
+      this.assertPublishReadiness(exam.sections);
     }
 
-    return prisma.exam.update({
-      where: { id: examId },
-      data: { status: newStatus },
+    return prisma.$transaction(async (tx) => {
+      const updated = await tx.exam.update({
+        where: { id: examId },
+        data: { status: newStatus },
+      });
+
+      // Khi chuyển đề về DRAFT: thu hồi lập tức mọi phiên thi đang diễn ra
+      if (newStatus === 'DRAFT') {
+        await tx.examAttempt.updateMany({
+          where: {
+            exam_id: examId,
+            status: 'IN_PROGRESS',
+          },
+          data: {
+            status: 'CANCELLED',
+            completed_at: new Date(),
+          },
+        });
+      }
+
+      return updated;
     });
   }
 
   /**
-   * Xóa đề thi (và dọn các file media không còn được đề nào sử dụng)
+   * Nhân bản đề thi (clone sâu Exam -> ExamSection -> ExamQuestion ở trạng thái DRAFT)
+   */
+  async duplicateExam(examId: number, creatorId?: number) {
+    const sourceExam = await prisma.exam.findUnique({
+      where: { id: examId },
+      include: {
+        sections: {
+          orderBy: { order_index: 'asc' },
+          include: {
+            questions: {
+              orderBy: [
+                { order_index: 'asc' },
+                { question_number: 'asc' },
+                { id: 'asc' },
+              ],
+            },
+          },
+        },
+      },
+    });
+
+    if (!sourceExam) {
+      throw AppError.notFound('Không tìm thấy đề thi cần nhân bản.');
+    }
+
+    const clonedId = await prisma.$transaction(async (tx) => {
+      const basePrefix = sourceExam.code.replace(/[^A-Z0-9_-]/gi, '').toUpperCase().slice(0, 18) || 'EXAM';
+      let candidateCode = `${basePrefix}-COPY`;
+      let attemptIdx = 1;
+      while (await tx.exam.findUnique({ where: { code: candidateCode }, select: { id: true } })) {
+        attemptIdx += 1;
+        const suffix = attemptIdx <= 99 ? `-COPY${attemptIdx}` : `-${Date.now().toString().slice(-6)}`;
+        candidateCode = `${basePrefix.slice(0, 30 - suffix.length)}${suffix}`;
+      }
+
+      const clonedExam = await tx.exam.create({
+        data: {
+          code: candidateCode,
+          title: `${sourceExam.title} (Bản sao)`,
+          hsk_level: sourceExam.hsk_level,
+          description: sourceExam.description,
+          pass_score: sourceExam.pass_score,
+          status: 'DRAFT',
+          created_by: creatorId || sourceExam.created_by || null,
+        },
+      });
+
+      for (let secIdx = 0; secIdx < sourceExam.sections.length; secIdx++) {
+        const sec = sourceExam.sections[secIdx];
+        const clonedSec = await tx.examSection.create({
+          data: {
+            exam_id: clonedExam.id,
+            section_type: sec.section_type,
+            title: sec.title,
+            order_index: secIdx + 1,
+            duration_minutes: sec.duration_minutes,
+            audio_url: sec.audio_url,
+          },
+        });
+
+        for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
+          const q = sec.questions[qIdx];
+          await tx.examQuestion.create({
+            data: {
+              section_id: clonedSec.id,
+              question_number: q.question_number,
+              sub_part_label: q.sub_part_label,
+              question_type: q.question_type,
+              prompt_text: q.prompt_text ?? '',
+              image_url: q.image_url,
+              audio_url: q.audio_url,
+              options: q.options,
+              correct_answer: q.correct_answer,
+              explanation: q.explanation,
+              points: q.is_example ? 0 : q.points,
+              is_example: Boolean(q.is_example),
+              order_index: qIdx + 1,
+            },
+          });
+        }
+      }
+
+      return clonedExam.id;
+    });
+
+    return this.getExamById(clonedId, { isAdmin: true });
+  }
+
+  /**
+   * Xóa đề thi (chặn xóa cứng nếu đã có thí sinh làm bài; chỉ dọn file media khi không còn bản ghi nào dùng chung)
    */
   async deleteExam(examId: number) {
     const exam = await prisma.exam.findUnique({
@@ -551,6 +888,15 @@ export class ExamService {
       },
     });
     if (!exam) throw AppError.notFound('Không tìm thấy đề thi này.');
+
+    const { inProgressCount, completedCount } = await this.getExamAttemptCounts(examId);
+    if (completedCount > 0 || inProgressCount > 0) {
+      throw new AppError(
+        `Không thể xóa vĩnh viễn đề thi đã có thí sinh tham gia (${completedCount} lượt đã nộp, ${inProgressCount} lượt đang thi). Vui lòng chuyển đề về Bản nháp để ẩn đề.`,
+        409,
+        'EXAM_DELETE_BLOCKED_HAS_ATTEMPTS'
+      );
+    }
 
     const candidateMedia = this.collectExamMediaUrls(exam.sections);
 
@@ -642,20 +988,22 @@ export class ExamService {
     if (!attempt) {
       // Khởi tạo attempt mới trong transaction
       attempt = await prisma.$transaction(async (tx) => {
+        const firstSection = exam.sections[0];
         const newAttempt = await tx.examAttempt.create({
           data: {
             user_id: userId,
             exam_id: examId,
             status: 'IN_PROGRESS',
-            current_section_order: 1,
+            current_section_order: firstSection.order_index,
             total_score: 0,
             started_at: new Date(),
           },
         });
 
-        // Tạo trạng thái khóa cho từng phần: chỉ phần 1 mở (IN_PROGRESS), các phần sau LOCKED
-        for (const sec of exam.sections) {
-          const isFirst = sec.order_index === 1;
+        // Tạo trạng thái khóa cho từng phần: chỉ phần đầu tiên mở (IN_PROGRESS), các phần sau LOCKED
+        for (let idx = 0; idx < exam.sections.length; idx++) {
+          const sec = exam.sections[idx];
+          const isFirst = idx === 0;
           await tx.examAttemptSection.create({
             data: {
               attempt_id: newAttempt.id,
@@ -734,6 +1082,9 @@ export class ExamService {
 
     if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
     if (attempt.user_id !== userId) throw AppError.forbidden('Bạn không có quyền truy cập bài thi này.');
+    if (!COMPLETED_ATTEMPT_STATUSES.includes(attempt.status)) {
+      this.assertAttemptNotRevoked(attempt, attempt.exam);
+    }
 
     // Map các câu trả lời học viên đã lưu
     const savedAnswersMap = new Map<number, { user_answer: string | null; is_flagged: boolean }>();
@@ -750,10 +1101,79 @@ export class ExamService {
       attemptSectionMap.set(as.section_id, as);
     }
 
-    // Tìm section đang IN_PROGRESS
-    let activeSectionOrder = attempt.current_section_order;
-    let activeExamSection = attempt.exam.sections.find((s) => s.order_index === activeSectionOrder)
-      || attempt.exam.sections[0];
+    // Tự động đồng bộ / phục hồi nếu ExamSection bị cập nhật sau khi lượt thi khởi tạo hoặc chưa có phần IN_PROGRESS
+    if (attempt.status === 'IN_PROGRESS' && attempt.exam.sections.length > 0) {
+      const missingSections = attempt.exam.sections.filter((sec) => !attemptSectionMap.has(sec.id));
+      const existingInProgress = attempt.exam.sections.find(
+        (sec) => attemptSectionMap.get(sec.id)?.status === 'IN_PROGRESS'
+      );
+
+      if (missingSections.length > 0 || !existingInProgress) {
+        const targetActiveSection =
+          existingInProgress ||
+          attempt.exam.sections.find(
+            (sec) =>
+              sec.order_index === attempt.current_section_order &&
+              attemptSectionMap.get(sec.id)?.status !== 'SUBMITTED'
+          ) ||
+          attempt.exam.sections.find(
+            (sec) => attemptSectionMap.get(sec.id)?.status !== 'SUBMITTED'
+          );
+
+        if (targetActiveSection) {
+          const now = new Date();
+          await prisma.$transaction(async (tx) => {
+            for (const sec of missingSections) {
+              const isTarget = sec.id === targetActiveSection.id;
+              await tx.examAttemptSection.create({
+                data: {
+                  attempt_id: attempt.id,
+                  section_id: sec.id,
+                  status: isTarget ? 'IN_PROGRESS' : 'LOCKED',
+                  started_at: isTarget ? now : null,
+                  score: 0,
+                },
+              });
+            }
+
+            const existingTargetRow = attemptSectionMap.get(targetActiveSection.id);
+            if (existingTargetRow && existingTargetRow.status !== 'IN_PROGRESS') {
+              await tx.examAttemptSection.update({
+                where: { id: existingTargetRow.id },
+                data: {
+                  status: 'IN_PROGRESS',
+                  started_at: existingTargetRow.started_at || now,
+                },
+              });
+            }
+
+            if (attempt.current_section_order !== targetActiveSection.order_index) {
+              await tx.examAttempt.update({
+                where: { id: attempt.id },
+                data: { current_section_order: targetActiveSection.order_index },
+              });
+            }
+          });
+
+          const refreshedAttemptSections = await prisma.examAttemptSection.findMany({
+            where: { attempt_id: attempt.id },
+            include: { section: true },
+          });
+          attemptSectionMap.clear();
+          for (const as of refreshedAttemptSections) {
+            attemptSectionMap.set(as.section_id, as);
+          }
+          attempt.current_section_order = targetActiveSection.order_index;
+        }
+      }
+    }
+
+    // Tìm section đang IN_PROGRESS (ưu tiên theo status thực tế trong ExamAttemptSection)
+    let activeExamSection =
+      attempt.exam.sections.find((s) => attemptSectionMap.get(s.id)?.status === 'IN_PROGRESS') ||
+      attempt.exam.sections.find((s) => s.order_index === attempt.current_section_order) ||
+      attempt.exam.sections[0];
+    let activeSectionOrder = activeExamSection.order_index;
     let activeAttemptSection = attemptSectionMap.get(activeExamSection.id);
 
     // Tính thời gian chuẩn của section đang làm theo server_now (nguồn chân lý duy nhất)
@@ -783,8 +1203,9 @@ export class ExamService {
     }
 
     // Tính tổng thời gian còn lại của toàn bài thi:
-    // remaining_total_seconds = remaining_section_seconds + tổng thời gian các phần chưa mở (LOCKED / NOT_STARTED)
+    // remaining_total_seconds = remaining_section_seconds + tổng thời gian các phần chưa mở (không tính trùng phần đang làm)
     const unstartedSectionsSeconds = attempt.exam.sections.reduce((sum, sec) => {
+      if (sec.id === activeExamSection.id) return sum;
       const attSec = attemptSectionMap.get(sec.id);
       const secStatus = attSec?.status || 'LOCKED';
       if (secStatus === 'LOCKED' || secStatus === 'NOT_STARTED') {
@@ -867,7 +1288,7 @@ export class ExamService {
                 subPartLabel: q.sub_part_label,
                 question_type: q.question_type,
                 questionType: q.question_type,
-                prompt_text: q.prompt_text,
+                prompt_text: q.prompt_text ?? '',
                 promptText: q.prompt_text,
                 image_url: q.image_url,
                 imageUrl: q.image_url,
@@ -939,12 +1360,99 @@ export class ExamService {
   }
 
   /**
+   * Kiểm tra nhanh trạng thái phiên thi / đề thi (phục vụ polling heartbeat phát hiện thu hồi tức thì)
+   */
+  async getAttemptHeartbeat(attemptId: number, userId: number) {
+    const attempt = await prisma.examAttempt.findUnique({
+      where: { id: attemptId },
+      select: {
+        id: true,
+        user_id: true,
+        status: true,
+        exam: {
+          select: { status: true },
+        },
+      },
+    });
+
+    if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+    if (attempt.user_id !== userId) throw AppError.forbidden('Bạn không có quyền truy cập bài thi này.');
+    if (!COMPLETED_ATTEMPT_STATUSES.includes(attempt.status)) {
+      this.assertAttemptNotRevoked(attempt, attempt.exam);
+    }
+
+    return {
+      attemptId: attempt.id,
+      status: attempt.status,
+      examStatus: attempt.exam.status,
+    };
+  }
+
+  /**
+   * Học sinh chủ động hủy lần làm bài đang diễn ra (ví dụ khi thoát toàn màn hình bằng phím Esc)
+   * - Đánh dấu CANCELLED, không tính điểm và không tính vào thống kê / lịch sử hoàn thành
+   */
+  async cancelAttempt(attemptId: number, userId: number) {
+    return await prisma.$transaction(async (tx) => {
+      const attempt = await tx.examAttempt.findUnique({
+        where: { id: attemptId },
+        select: {
+          id: true,
+          user_id: true,
+          exam_id: true,
+          status: true,
+        },
+      });
+
+      if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+      if (attempt.user_id !== userId) {
+        throw AppError.forbidden('Bạn không có quyền hủy lượt thi này.');
+      }
+      if (COMPLETED_ATTEMPT_STATUSES.includes(attempt.status)) {
+        throw AppError.conflict(
+          'Bài thi đã được nộp hoàn thành, không thể hủy.',
+          'ATTEMPT_ALREADY_SUBMITTED'
+        );
+      }
+      if (attempt.status === 'CANCELLED') {
+        return {
+          attemptId: attempt.id,
+          examId: attempt.exam_id,
+          status: 'CANCELLED',
+        };
+      }
+      if (attempt.status !== 'IN_PROGRESS') {
+        throw AppError.badRequest('Chỉ có thể hủy lượt thi đang diễn ra.');
+      }
+
+      const now = new Date();
+      const updated = await tx.examAttempt.updateMany({
+        where: { id: attemptId, user_id: userId, status: 'IN_PROGRESS' },
+        data: { status: 'CANCELLED', completed_at: now },
+      });
+      if (updated.count === 0) {
+        throw AppError.conflict('Trạng thái lượt thi đã thay đổi, không thể hủy.');
+      }
+
+      return {
+        attemptId: attempt.id,
+        examId: attempt.exam_id,
+        status: 'CANCELLED',
+        cancelledAt: now.toISOString(),
+      };
+    });
+  }
+
+  /**
    * Lưu nháp câu trả lời hoặc cắm cờ câu hỏi
    */
   async saveAnswer(attemptId: number, userId: number, data: SaveAnswerDto) {
     const attempt = await prisma.examAttempt.findUnique({
       where: { id: attemptId },
       include: {
+        exam: {
+          select: { status: true },
+        },
         sections: {
           include: { section: true },
         },
@@ -953,6 +1461,7 @@ export class ExamService {
 
     if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
     if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền thao tác.');
+    this.assertAttemptNotRevoked(attempt, attempt.exam);
     if (attempt.status !== 'IN_PROGRESS') throw AppError.badRequest('Bài thi đã kết thúc.');
 
     // Tìm câu hỏi để kiểm tra xem câu hỏi có thuộc phần đang IN_PROGRESS hay không
@@ -1021,12 +1530,16 @@ export class ExamService {
     const attempt = await prisma.examAttempt.findUnique({
       where: { id: attemptId },
       include: {
+        exam: {
+          select: { status: true },
+        },
         sections: true,
       },
     });
 
     if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
     if (attempt.user_id !== userId) throw AppError.forbidden('Bạn không có quyền truy cập lượt thi này.');
+    this.assertAttemptNotRevoked(attempt, attempt.exam);
     if (attempt.status !== 'IN_PROGRESS') throw AppError.forbidden('Bài thi đã kết thúc.');
 
     const attemptSec = attempt.sections.find((s) => s.section_id === sectionId);
@@ -1072,46 +1585,47 @@ export class ExamService {
   }
 
   /**
-   * Nộp 1 phần thi (chấm điểm phần đó, khóa phần vĩnh viễn, mở khóa phần tiếp theo)
+   * Nộp 1 phần thi (kiểm tra trạng thái & chấm điểm nguyên tử trong transaction để chống race condition thu hồi đề)
    */
   async submitSection(attemptId: number, sectionId: number, userId: number, payloadAnswers?: SaveAnswerDto[]) {
-    const attempt = await prisma.examAttempt.findUnique({
-      where: { id: attemptId },
-      include: {
-        exam: {
-          include: {
-            sections: {
-              orderBy: { order_index: 'asc' },
-              include: { questions: true },
+    return await prisma.$transaction(async (tx) => {
+      const attempt = await tx.examAttempt.findUnique({
+        where: { id: attemptId },
+        include: {
+          exam: {
+            include: {
+              sections: {
+                orderBy: { order_index: 'asc' },
+                include: { questions: true },
+              },
             },
           },
+          sections: true,
+          answers: true,
         },
-        sections: true,
-        answers: true,
-      },
-    });
+      });
 
-    if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
-    if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền nộp bài.');
-    if (attempt.status !== 'IN_PROGRESS') throw AppError.badRequest('Bài thi đã hoàn thành trước đó.');
+      if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+      if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền nộp bài.');
+      this.assertAttemptNotRevoked(attempt, attempt.exam);
+      if (attempt.status !== 'IN_PROGRESS') throw AppError.badRequest('Bài thi đã hoàn thành trước đó.');
 
-    const attemptSec = attempt.sections.find((s) => s.section_id === sectionId);
-    if (!attemptSec) throw AppError.notFound('Không tìm thấy phần thi này trong lượt làm bài.');
+      const attemptSec = attempt.sections.find((s) => s.section_id === sectionId);
+      if (!attemptSec) throw AppError.notFound('Không tìm thấy phần thi này trong lượt làm bài.');
 
-    if (attemptSec.status === 'SUBMITTED') {
-      throw AppError.badRequest('Phần thi này đã nộp trước đó và đã bị khóa vĩnh viễn.');
-    }
-    if (attemptSec.status === 'LOCKED') {
-      throw AppError.forbidden('Phần thi này chưa được mở khóa.');
-    }
+      if (attemptSec.status === 'SUBMITTED') {
+        throw AppError.badRequest('Phần thi này đã nộp trước đó và đã bị khóa vĩnh viễn.');
+      }
+      if (attemptSec.status === 'LOCKED') {
+        throw AppError.forbidden('Phần thi này chưa được mở khóa.');
+      }
 
-    const currentExamSec = attempt.exam.sections.find((s) => s.id === sectionId);
-    if (!currentExamSec) throw AppError.notFound('Phần thi không hợp lệ.');
+      const currentExamSec = attempt.exam.sections.find((s) => s.id === sectionId);
+      if (!currentExamSec) throw AppError.notFound('Phần thi không hợp lệ.');
 
-    const gradableQuestions = currentExamSec.questions.filter((q) => !q.is_example);
-    const gradableQuestionIds = new Set(gradableQuestions.map((q) => q.id));
+      const gradableQuestions = currentExamSec.questions.filter((q) => !q.is_example);
+      const gradableQuestionIds = new Set(gradableQuestions.map((q) => q.id));
 
-    return await prisma.$transaction(async (tx) => {
       // 1. Lưu các đáp án gửi kèm nếu có (bỏ qua mọi câu mẫu)
       if (Array.isArray(payloadAnswers)) {
         for (const ans of payloadAnswers) {
@@ -1185,8 +1699,12 @@ export class ExamService {
         },
       });
 
-      // 4. Tìm phần tiếp theo theo order_index
-      const nextSection = attempt.exam.sections.find((s) => s.order_index === currentExamSec.order_index + 1);
+      // 4. Tìm phần tiếp theo theo thứ tự đã sắp xếp
+      const currentIdx = attempt.exam.sections.findIndex((s) => s.id === currentExamSec.id);
+      const nextSection =
+        currentIdx >= 0 && currentIdx + 1 < attempt.exam.sections.length
+          ? attempt.exam.sections[currentIdx + 1]
+          : undefined;
 
       if (nextSection) {
         const nextStartedAt = new Date();
@@ -1200,14 +1718,27 @@ export class ExamService {
               started_at: nextStartedAt,
             },
           });
+        } else {
+          await tx.examAttemptSection.create({
+            data: {
+              attempt_id: attemptId,
+              section_id: nextSection.id,
+              status: 'IN_PROGRESS',
+              started_at: nextStartedAt,
+              score: 0,
+            },
+          });
         }
 
-        await tx.examAttempt.update({
-          where: { id: attemptId },
+        const advanceRes = await tx.examAttempt.updateMany({
+          where: { id: attemptId, status: 'IN_PROGRESS' },
           data: {
             current_section_order: nextSection.order_index,
           },
         });
+        if (advanceRes.count === 0) {
+          throw new AppError('Đề thi đã bị thu hồi', 410, 'EXAM_REVOKED');
+        }
 
         const nextRemainingSectionSeconds = (nextSection.duration_minutes || 0) * 60;
         const unstartedAfterNextSeconds = attempt.exam.sections
@@ -1234,14 +1765,17 @@ export class ExamService {
         const totalExamScore = allAttemptSecs.reduce((acc, s) => acc + (s.score || 0), 0);
         const completedAt = new Date();
 
-        await tx.examAttempt.update({
-          where: { id: attemptId },
+        const finishRes = await tx.examAttempt.updateMany({
+          where: { id: attemptId, status: 'IN_PROGRESS' },
           data: {
             status: 'COMPLETED',
             completed_at: completedAt,
             total_score: totalExamScore,
           },
         });
+        if (finishRes.count === 0) {
+          throw new AppError('Đề thi đã bị thu hồi', 410, 'EXAM_REVOKED');
+        }
 
         return {
           isCompleted: true,
@@ -1291,6 +1825,12 @@ export class ExamService {
 
     if (!attempt) throw AppError.notFound('Không tìm thấy kết quả lượt thi.');
     if (attempt.user_id !== userId) throw AppError.forbidden('Không có quyền xem kết quả.');
+    if (attempt.status === 'CANCELLED') {
+      throw new AppError('Đề thi đã bị thu hồi', 410, 'EXAM_REVOKED');
+    }
+    if (!COMPLETED_ATTEMPT_STATUSES.includes(attempt.status)) {
+      throw AppError.badRequest('Bài thi chưa hoàn thành.');
+    }
 
     const answersMap = new Map<number, typeof attempt.answers[0]>();
     for (const a of attempt.answers) {
@@ -1397,13 +1937,14 @@ export class ExamService {
   }
 
   /**
-   * Lịch sử các lần thi của học viên cho 1 đề
+   * Lịch sử các lần thi của học viên cho 1 đề (loại bỏ phiên CANCELLED)
    */
   async getUserAttempts(examId: number, userId: number) {
     const attempts = await prisma.examAttempt.findMany({
       where: {
         exam_id: examId,
         user_id: userId,
+        status: { not: 'CANCELLED' },
       },
       orderBy: { started_at: 'desc' },
       include: {
@@ -1428,6 +1969,71 @@ export class ExamService {
         score: s.score,
       })),
     }));
+  }
+
+  /**
+   * Toàn bộ lịch sử bài thi đã hoàn tất của học viên (bảo toàn ngay cả khi đề chuyển về DRAFT, lọc bỏ CANCELLED)
+   */
+  async getAllUserAttempts(userId: number) {
+    const attempts = await prisma.examAttempt.findMany({
+      where: {
+        user_id: userId,
+        status: { in: COMPLETED_ATTEMPT_STATUSES },
+      },
+      orderBy: [{ completed_at: 'desc' }, { started_at: 'desc' }],
+      include: {
+        exam: {
+          select: {
+            id: true,
+            code: true,
+            title: true,
+            hsk_level: true,
+            pass_score: true,
+            status: true,
+            sections: {
+              include: {
+                questions: {
+                  select: { points: true, is_example: true },
+                },
+              },
+            },
+          },
+        },
+        sections: {
+          include: { section: true },
+        },
+      },
+    });
+
+    return attempts.map((a) => {
+      const maxScore = a.exam.sections.reduce(
+        (sum, sec) =>
+          sum + sec.questions.reduce((qSum, q) => qSum + (q.is_example ? 0 : q.points || 0), 0),
+        0
+      );
+      return {
+        id: a.id,
+        exam_id: a.exam_id,
+        exam_code: a.exam.code,
+        exam_title: a.exam.title,
+        hsk_level: a.exam.hsk_level,
+        pass_score: a.exam.pass_score,
+        max_score: maxScore || 100,
+        exam_status: a.exam.status,
+        status: a.status,
+        total_score: a.total_score,
+        is_passed: a.total_score >= a.exam.pass_score,
+        started_at: a.started_at,
+        completed_at: a.completed_at,
+        sections: a.sections.map((s) => ({
+          section_id: s.section_id,
+          title: s.section.title,
+          section_type: s.section.section_type,
+          status: s.status,
+          score: s.score,
+        })),
+      };
+    });
   }
 
   /**

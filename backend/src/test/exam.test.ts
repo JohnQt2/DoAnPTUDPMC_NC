@@ -12,6 +12,7 @@ async function runExamTests() {
   let server: http.Server | null = null;
   let createdExamId: number | null = null;
   let draftExamId: number | null = null;
+  const extraExamIds: number[] = [];
   const createdUserIds: number[] = [];
   try {
     server = http.createServer(app);
@@ -73,6 +74,7 @@ async function runExamTests() {
           title: 'Nghe · 听力理解',
           order_index: 1,
           duration_minutes: 15,
+          audio_url: '/uploads/exams/test-seq-listening.mp3',
           questions: [
             {
               question_number: 1,
@@ -451,6 +453,20 @@ async function runExamTests() {
               explanation: 'Ví dụ minh họa cách chọn đáp án Đúng.',
             },
             {
+              question_number: 0,
+              is_example: true,
+              sub_part_label: 'Phần 1 · chọn tranh mẫu',
+              question_type: 'MCQ',
+              prompt_text: '',
+              options: [
+                { key: 'A', text: '', imageUrl: '/uploads/exams/ex-opt-a.png' },
+                { key: 'B', text: '', imageUrl: '/uploads/exams/ex-opt-b.png' },
+                { key: 'C', text: '', imageUrl: '/uploads/exams/ex-opt-c.png' },
+              ],
+              correct_answer: 'B',
+              points: 0,
+            },
+            {
               question_number: 1,
               is_example: false,
               sub_part_label: 'Phần 1 · câu 1',
@@ -512,6 +528,9 @@ async function runExamTests() {
     assert.strictEqual(createDraftJson.data.status, 'DRAFT');
     assert.strictEqual(createDraftJson.data.sections[0].order_index, 1);
     assert.strictEqual(createDraftJson.data.sections[1].order_index, 2);
+    assert.strictEqual(createDraftJson.data.sections[0].questions[1].is_example, true);
+    assert.strictEqual(createDraftJson.data.sections[0].questions[1].prompt_text, '');
+    assert.strictEqual(createDraftJson.data.sections[0].questions[1].points, 0);
     assert.strictEqual(createDraftJson.data.sections[1].questions[0].points, 0, 'Câu mẫu phải bị ép points = 0');
 
     // Cập nhật gắn audio_url và chuyển sang PUBLISHED (không gặp lỗi P2002)
@@ -546,10 +565,564 @@ async function runExamTests() {
     assert.strictEqual(updatePublishJson.data.sections[1].order_index, 2);
     console.log('  ✔ Tạo bản nháp (2 phần, câu mẫu + câu thật) -> cập nhật audio_url & Xuất bản thành công (không P2002).');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 9: CHẶN SỬA ĐỀ ĐANG PUBLISHED & THU HỒI TỨC THÌ PHIÊN THI KHI CHUYỂN VỀ NHÁP
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 9] CHẶN SỬA ĐỀ PUBLISHED & THU HỒI PHIÊN THI KHI CHUYỂN VỀ DRAFT');
+
+    // 9.1 Không cho PUT trực tiếp khi đề đang PUBLISHED
+    const blockedEditRes = await fetch(`${baseUrl}/api/exams/${draftExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(updatePublishPayload),
+    });
+    assert.strictEqual(blockedEditRes.status, 409, 'Sửa trực tiếp đề PUBLISHED phải bị chặn (409)');
+    const blockedEditJson: any = await blockedEditRes.json();
+    assert.strictEqual(blockedEditJson.error?.code, 'EXAM_PUBLISHED_LOCKED');
+    console.log('  ✔ Đã chặn sửa trực tiếp đề đang PUBLISHED (409 EXAM_PUBLISHED_LOCKED).');
+
+    // 9.2 Học viên bắt đầu thi đề draftExamId (hiện đang PUBLISHED)
+    const studentStartDraftRes = await fetch(`${baseUrl}/api/exams/${draftExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(studentStartDraftRes.status, 200);
+    const studentStartDraftJson: any = await studentStartDraftRes.json();
+    const activeAttemptId = studentStartDraftJson.data.attemptId;
+    const activeSec1 = studentStartDraftJson.data.sections[0];
+    const activeRealQ = activeSec1.questions.find((q: any) => !q.is_example);
+
+    // 9.3 Biên tập viên chuyển đề về DRAFT -> thu hồi phiên thi đang IN_PROGRESS
+    const unpublishRes = await fetch(`${baseUrl}/api/exams/${draftExamId}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'DRAFT' }),
+    });
+    assert.strictEqual(unpublishRes.status, 200);
+    const unpublishJson: any = await unpublishRes.json();
+    assert.strictEqual(unpublishJson.data.status, 'DRAFT');
+
+    const dbRevokedAttempt = await prisma.examAttempt.findUnique({ where: { id: activeAttemptId } });
+    assert.strictEqual(dbRevokedAttempt?.status, 'CANCELLED', 'ExamAttempt phải bị chuyển sang CANCELLED');
+
+    // 9.4 Mọi API phòng thi của học viên đều phải trả về 410 EXAM_REVOKED
+    const heartbeatRes = await fetch(`${baseUrl}/api/exams/attempts/${activeAttemptId}/status`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(heartbeatRes.status, 410);
+    assert.strictEqual(((await heartbeatRes.json()) as any).error?.code, 'EXAM_REVOKED');
+
+    const stateRevokedRes = await fetch(`${baseUrl}/api/exams/attempts/${activeAttemptId}`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(stateRevokedRes.status, 410);
+    assert.strictEqual(((await stateRevokedRes.json()) as any).error?.code, 'EXAM_REVOKED');
+
+    const saveRevokedRes = await fetch(`${baseUrl}/api/exams/attempts/${activeAttemptId}/answers`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ question_id: activeRealQ.id, user_answer: 'TRUE' }),
+    });
+    assert.strictEqual(saveRevokedRes.status, 410);
+    assert.strictEqual(((await saveRevokedRes.json()) as any).error?.code, 'EXAM_REVOKED');
+
+    const submitRevokedRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${activeAttemptId}/sections/${activeSec1.id}/submit`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+      }
+    );
+    assert.strictEqual(submitRevokedRes.status, 410);
+    assert.strictEqual(((await submitRevokedRes.json()) as any).error?.code, 'EXAM_REVOKED');
+    console.log('  ✔ Đã thu hồi phiên thi sang CANCELLED và mọi API phòng thi trả 410 EXAM_REVOKED.');
+
+    // 9.5 Sau khi chuyển về DRAFT thì giáo viên được phép chỉnh sửa đề bình thường
+    const editAfterDraftRes = await fetch(`${baseUrl}/api/exams/${draftExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        ...updatePublishPayload,
+        status: 'DRAFT',
+        title: 'Đề nháp đã mở khóa sửa',
+      }),
+    });
+    assert.strictEqual(editAfterDraftRes.status, 200, 'Sửa đề sau khi chuyển về DRAFT phải thành công');
+    console.log('  ✔ Sửa đề thành công sau khi chuyển từ PUBLISHED về DRAFT.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 10: BẢO TOÀN VÒNG ĐỜI (KHÓA SỬA/XÓA, NHÂN BẢN + BẢO VỆ MEDIA, LỊCH SỬ & THỐNG KÊ, CHẶN XUẤT BẢN LỖI)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 10] KIỂM THỬ BẢO TOÀN DỮ LIỆU VÒNG ĐỜI ĐỀ THI');
+
+    // 10.1 Chặn xóa cứng đề đã có lượt nộp bài (createdExamId đã COMPLETED ở PHẦN 6)
+    const blockedDeleteRes = await fetch(`${baseUrl}/api/exams/${createdExamId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(blockedDeleteRes.status, 409, 'Xóa đề đã có thí sinh làm bài phải bị chặn (409)');
+    assert.strictEqual(
+      ((await blockedDeleteRes.json()) as any).error?.code,
+      'EXAM_DELETE_BLOCKED_HAS_ATTEMPTS'
+    );
+
+    // Chuyển createdExamId về DRAFT và thử sửa cấu trúc -> vẫn phải bị chặn vì đã có lượt nộp COMPLETED
+    const unpublishCompletedExamRes = await fetch(`${baseUrl}/api/exams/${createdExamId}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'DRAFT' }),
+    });
+    assert.strictEqual(unpublishCompletedExamRes.status, 200);
+
+    const blockedEditCompletedRes = await fetch(`${baseUrl}/api/exams/${createdExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        ...createPayload,
+        status: 'DRAFT',
+        title: 'Cố tình sửa đề đã thi',
+      }),
+    });
+    assert.strictEqual(
+      blockedEditCompletedRes.status,
+      409,
+      'Sửa đề đã có thí sinh hoàn thành phải bị chặn (409)'
+    );
+    assert.strictEqual(
+      ((await blockedEditCompletedRes.json()) as any).error?.code,
+      'EXAM_LOCKED_HAS_ATTEMPTS'
+    );
+    console.log('  ✔ Đã chặn xóa cứng và chặn sửa nội dung đề đã có lượt nộp bài (409).');
+
+    // 10.2 Bảo toàn lịch sử xem lại bài khi đề chuyển về DRAFT & lọc bỏ CANCELLED khỏi thống kê
+    const stateCompletedAfterDraftRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(
+      stateCompletedAfterDraftRes.status,
+      200,
+      'Lượt đã COMPLETED phải tiếp tục truy cập được dù đề đã chuyển về DRAFT'
+    );
+    const resultAfterDraftRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/result`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(resultAfterDraftRes.status, 200);
+    const resultAfterDraftJson: any = await resultAfterDraftRes.json();
+    assert.strictEqual(resultAfterDraftJson.data.totalScore, 200);
+
+    const allHistoryRes = await fetch(`${baseUrl}/api/exams/my-attempts`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(allHistoryRes.status, 200);
+    const allHistoryJson: any = await allHistoryRes.json();
+    assert(
+      allHistoryJson.data.some((a: any) => a.id === attemptId && a.exam_status === 'DRAFT'),
+      'GET /exams/my-attempts phải giữ lịch sử bài đã nộp kể cả khi đề đang ở DRAFT'
+    );
+    assert(
+      !allHistoryJson.data.some((a: any) => a.id === activeAttemptId || a.status === 'CANCELLED'),
+      'Phiên CANCELLED không được xuất hiện trong lịch sử hoàn thành'
+    );
+
+    const manageListRes = await fetch(`${baseUrl}/api/exams/manage`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(manageListRes.status, 200);
+    const manageListJson: any = await manageListRes.json();
+    const draftExamSummary = manageListJson.data.find((e: any) => e.id === draftExamId);
+    assert.strictEqual(
+      draftExamSummary?.completedCount,
+      0,
+      'Phiên CANCELLED không được tính vào completedCount'
+    );
+    assert.strictEqual(draftExamSummary?.inProgressCount, 0);
+    console.log('  ✔ Đã bảo toàn lịch sử/kết quả khi đề về DRAFT và lọc bỏ CANCELLED khỏi thống kê.');
+
+    // 10.3 Nhân bản đề tạo bản sao DRAFT độc lập & bảo vệ media dùng chung khi xóa bản sao
+    const uploadsDir = path.join(process.cwd(), 'uploads', 'exams');
+    fs.mkdirSync(uploadsDir, { recursive: true });
+    const sharedFileName = `${timestamp}-dup123__shared_audio.mp3`;
+    const sharedFilePath = path.join(uploadsDir, sharedFileName);
+    const sharedAudioUrl = `/uploads/exams/${sharedFileName}`;
+    fs.writeFileSync(sharedFilePath, Buffer.from('FAKE_MP3_SHARED'));
+
+    try {
+      const createSharedSrcRes = await fetch(`${baseUrl}/api/exams`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${teacherToken}`,
+        },
+        body: JSON.stringify({
+          code: `DUP_SRC_${timestamp}`,
+          title: 'Đề gốc dùng chung R2/Audio',
+          hsk_level: 1,
+          pass_score: 60,
+          status: 'DRAFT',
+          sections: [
+            {
+              section_type: 'LISTENING',
+              title: 'Phần 1: Nghe',
+              order_index: 1,
+              duration_minutes: 15,
+              audio_url: sharedAudioUrl,
+              questions: [
+                {
+                  question_number: 1,
+                  sub_part_label: 'Phần 1',
+                  question_type: 'TRUE_FALSE',
+                  prompt_text: 'Câu nghe dùng chung audio',
+                  correct_answer: 'TRUE',
+                  points: 100,
+                },
+              ],
+            },
+          ],
+        }),
+      });
+      assert.strictEqual(createSharedSrcRes.status, 201);
+      const srcExamId = ((await createSharedSrcRes.json()) as any).data.id;
+      extraExamIds.push(srcExamId);
+
+      const dupRes = await fetch(`${baseUrl}/api/exams/${srcExamId}/duplicate`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${teacherToken}` },
+      });
+      assert.strictEqual(dupRes.status, 201, 'Nhân bản đề phải trả về 201');
+      const dupJson: any = await dupRes.json();
+      const clonedExamId = dupJson.data.id;
+      extraExamIds.push(clonedExamId);
+      assert.strictEqual(dupJson.data.status, 'DRAFT');
+      assert(dupJson.data.title.endsWith('(Bản sao)'));
+      assert.strictEqual(dupJson.data.sections[0].audio_url, sharedAudioUrl);
+
+      // Xóa bản sao -> đề gốc vẫn dùng chung audio nên file vật lý KHÔNG được bị xóa
+      const delCloneRes = await fetch(`${baseUrl}/api/exams/${clonedExamId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${teacherToken}` },
+      });
+      assert.strictEqual(delCloneRes.status, 200);
+      assert.strictEqual(
+        fs.existsSync(sharedFilePath),
+        true,
+        'Xóa bản sao KHÔNG được xóa mất file media đang dùng chung với đề gốc'
+      );
+
+      // Xóa nốt đề gốc -> không còn bản ghi DB tham chiếu nữa mới dọn file vật lý
+      const delSrcRes = await fetch(`${baseUrl}/api/exams/${srcExamId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${teacherToken}` },
+      });
+      assert.strictEqual(delSrcRes.status, 200);
+      assert.strictEqual(
+        fs.existsSync(sharedFilePath),
+        false,
+        'Khi không còn đề nào tham chiếu, file media mới được dọn sạch'
+      );
+      console.log('  ✔ Nhân bản đề tạo DRAFT độc lập & bảo vệ media dùng chung thành công.');
+    } finally {
+      if (fs.existsSync(sharedFilePath)) {
+        fs.unlinkSync(sharedFilePath);
+      }
+    }
+
+    // 10.4 Chặn xuất bản đề thi không hợp lệ (Nghe thiếu audio, thời gian <= 0, thiếu đáp án)
+    const noAudioPublishRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `NO_AUDIO_${timestamp}`,
+        title: 'Đề Nghe thiếu audio',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Phần Nghe thiếu file',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'Phần 1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: 'Câu 1',
+                correct_answer: 'TRUE',
+                points: 100,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(noAudioPublishRes.status, 400, 'Xuất bản phần Nghe thiếu audio phải bị chặn (400)');
+
+    // Tạo bản nháp phần Nghe thiếu audio -> thử PATCH chuyển sang PUBLISHED cũng phải chặn
+    const noAudioDraftRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `NO_AUDIO_DR_${timestamp}`,
+        title: 'Bản nháp thiếu audio',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'DRAFT',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Phần Nghe',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'Phần 1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: 'Câu 1',
+                correct_answer: 'TRUE',
+                points: 100,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(noAudioDraftRes.status, 201);
+    const noAudioDraftId = ((await noAudioDraftRes.json()) as any).data.id;
+    extraExamIds.push(noAudioDraftId);
+
+    const publishNoAudioRes = await fetch(`${baseUrl}/api/exams/${noAudioDraftId}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'PUBLISHED' }),
+    });
+    assert.strictEqual(publishNoAudioRes.status, 400, 'Chuyển sang PUBLISHED khi phần Nghe thiếu audio phải trả 400');
+
+    // Chặn thời gian <= 0 và thiếu đáp án đúng
+    const zeroDurRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `ZERO_DUR_${timestamp}`,
+        title: 'Đề sai thời gian',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc',
+            order_index: 1,
+            duration_minutes: 0,
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'P1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: 'Câu 1',
+                correct_answer: 'TRUE',
+                points: 10,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(zeroDurRes.status, 400, 'Thời gian <= 0 phải bị chặn (400)');
+
+    const missingAnsRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `NO_ANS_${timestamp}`,
+        title: 'Đề thiếu đáp án',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'P1',
+                question_type: 'MCQ',
+                prompt_text: 'Câu 1',
+                options: [
+                  { key: 'A', text: 'A' },
+                  { key: 'B', text: 'B' },
+                ],
+                correct_answer: '',
+                points: 10,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(missingAnsRes.status, 400, 'Thiếu đáp án đúng phải bị chặn (400)');
+    console.log('  ✔ Đã chặn xuất bản đề Nghe thiếu audio, thời gian <= 0 và câu hỏi thiếu đáp án đúng (400).');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 11: HỌC SINH TỰ HỦY LẦN LÀM BÀI (THOÁT FULLSCREEN / BỎ BÀI THI)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 11] KIỂM THỬ HỌC SINH TỰ HỦY LẦN LÀM BÀI (CANCEL ATTEMPT)');
+
+    // 11.1 Tạo một đề PUBLISHED mới để test hủy lượt thi của học sinh
+    const createCancelExamRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `CANCEL_TEST_${timestamp}`,
+        title: 'Đề kiểm thử hủy lượt làm bài',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'P1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: '我学习汉语。',
+                correct_answer: 'TRUE',
+                points: 100,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(createCancelExamRes.status, 201);
+    const cancelExamId: number = ((await createCancelExamRes.json()) as any).data.id;
+    extraExamIds.push(cancelExamId);
+
+    // 11.2 Học sinh bắt đầu làm bài -> thu được attempt IN_PROGRESS
+    const startCancelRes = await fetch(`${baseUrl}/api/exams/${cancelExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(startCancelRes.status, 200);
+    const cancelTargetAttemptId: number = ((await startCancelRes.json()) as any).data.attemptId;
+
+    // 11.3 Người khác (teacher) cố hủy lượt làm bài của học sinh -> 403
+    const forbiddenCancelRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${cancelTargetAttemptId}/cancel`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${teacherToken}` },
+      }
+    );
+    assert.strictEqual(forbiddenCancelRes.status, 403, 'Người khác không thể hủy lượt thi của học sinh');
+
+    // 11.4 Học sinh không thể hủy lượt thi đã hoàn thành (attemptId từ PHẦN 6) -> 409
+    const completedCancelRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/cancel`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(completedCancelRes.status, 409, 'Lượt thi đã nộp không thể hủy');
+
+    // 11.5 Chính chủ học sinh hủy lượt đang IN_PROGRESS (qua alias /api/v1/exams) -> 200 CANCELLED
+    const okCancelRes = await fetch(
+      `${baseUrl}/api/v1/exams/attempts/${cancelTargetAttemptId}/cancel`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${studentToken}` },
+      }
+    );
+    assert.strictEqual(okCancelRes.status, 200);
+    const okCancelJson: any = await okCancelRes.json();
+    assert.strictEqual(okCancelJson.data?.status, 'CANCELLED');
+
+    // Kiểm tra lượt bị hủy không tính vào lịch sử hay completedCount/inProgressCount
+    const historyAfterCancelRes = await fetch(`${baseUrl}/api/exams/my-attempts`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(historyAfterCancelRes.status, 200);
+    const historyAfterCancelJson: any = await historyAfterCancelRes.json();
+    assert(
+      !historyAfterCancelJson.data.some((a: any) => a.id === cancelTargetAttemptId),
+      'Lượt thi bị hủy CANCELLED không được xuất hiện trong lịch sử hoàn thành'
+    );
+
+    const manageAfterCancelRes = await fetch(`${baseUrl}/api/exams/manage`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(manageAfterCancelRes.status, 200);
+    const manageAfterCancelJson: any = await manageAfterCancelRes.json();
+    const cancelExamSummary = manageAfterCancelJson.data.find((e: any) => e.id === cancelExamId);
+    assert.strictEqual(cancelExamSummary?.completedCount, 0);
+    assert.strictEqual(cancelExamSummary?.inProgressCount, 0);
+
+    // 11.6 Sau khi hủy, học sinh có thể vào thi lại từ đầu (tạo attempt mới)
+    const restartAfterCancelRes = await fetch(`${baseUrl}/api/exams/${cancelExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(restartAfterCancelRes.status, 200);
+    const restartedAttemptId: number = ((await restartAfterCancelRes.json()) as any).data.attemptId;
+    assert.notStrictEqual(
+      restartedAttemptId,
+      cancelTargetAttemptId,
+      'Vào thi lại sau khi hủy phải tạo phiên mới thay vì khôi phục phiên CANCELLED'
+    );
+    console.log('  ✔ Học sinh tự hủy lượt thi thành công, không tính điểm/thống kê và vào thi lại được từ đầu.');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');
   } finally {
+    if (extraExamIds.length > 0) {
+      await prisma.exam.deleteMany({ where: { id: { in: extraExamIds } } });
+    }
     if (createdExamId !== null) {
       await prisma.exam.deleteMany({ where: { id: createdExamId } });
     }

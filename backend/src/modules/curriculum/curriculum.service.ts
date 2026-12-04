@@ -66,10 +66,8 @@ export class CurriculumService {
         { meaning: { contains: query.search } },
       ];
     }
-    const limit = Math.min(300, Math.max(1, query.limit || 200));
     const items = await prisma.vocabulary.findMany({
       where,
-      take: limit,
       orderBy: [{ hsk_level: 'asc' }, { vocabulary_id: 'asc' }],
     });
 
@@ -484,29 +482,155 @@ export class CurriculumService {
       }
     }
 
-    // ── Lấy từ vựng của Unit chứa bài học này (Chapters → UnitVocabulary → Vocabulary) ──
-    // Lesson liên kết với Chapter/Unit qua lesson.chapter_id.
-    // UnitVocabulary liên kết Chapters (unit_id = chapter_id) với Vocabulary.
-    // LessonVocabularies (Lessons ↔ Characters) hiện không được seed, nên luôn rỗng.
-    const unitVocabItems = await prisma.unitVocabulary.findMany({
-      where: { unit_id: lesson.chapter_id },
-      orderBy: { order_index: 'asc' },
-      include: {
-        vocabulary: true,
-      },
+    // ── Lấy học liệu phân rã của Unit chứa bài học này từ Database ──
+    const [
+      unitVocabItems,
+      unitHanziItems,
+      unitDialogueItems,
+      unitGrammarItems,
+      unitPhoneticItems,
+      unitPatternItems,
+      unitExerciseItems,
+    ] = await Promise.all([
+      prisma.unitVocabulary.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { vocabulary: true },
+      }),
+      prisma.unitHanzi.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { hanzi: true },
+      }),
+      prisma.unitDialogue.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { dialogue: true },
+      }),
+      prisma.unitGrammar.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { grammar: true },
+      }),
+      prisma.unitPhonetic.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { phonetic: true },
+      }),
+      prisma.unitSentencePattern.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { sentencePattern: true },
+      }),
+      prisma.exercise.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { id: 'asc' },
+        include: { answer: true },
+      }),
+    ]);
+
+    const parseJsonField = <T = any>(raw: string | null | undefined, fallback: T): T => {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw) as T;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const hanziStrokeByChar = new Map<string, number>();
+    for (const uh of unitHanziItems) {
+      if (uh.hanzi.stroke_count) {
+        hanziStrokeByChar.set(uh.hanzi.character, uh.hanzi.stroke_count);
+      }
+    }
+
+    const vocabularies = unitVocabItems.map((uv) => {
+      const notesParsed = parseJsonField<any>(uv.vocabulary.notes, null);
+      const examplesParsed = parseJsonField<any[]>(uv.vocabulary.examples, []);
+      const sinoFromNotes =
+        notesParsed && !Array.isArray(notesParsed) ? notesParsed.sinoVietnamese : undefined;
+      return {
+        charId: uv.vocabulary.id,
+        vocabularyId: uv.vocabulary.vocabulary_id,
+        character: uv.vocabulary.word,
+        pinyin: uv.vocabulary.pinyin,
+        sinoVietnamese: sinoFromNotes || uv.vocabulary.meaning,
+        meaning: uv.vocabulary.meaning,
+        wordType: uv.vocabulary.word_type,
+        examples: examplesParsed,
+        strokesCount: hanziStrokeByChar.get(uv.vocabulary.word) ?? 0,
+        strokeOrderSvg: null,
+        audioUrl: uv.vocabulary.word_audio_path || null,
+      };
     });
 
-    const vocabularies = unitVocabItems.map((uv) => ({
-      // Frontend VocabularyItem interface dùng charId, character, pinyin, sinoVietnamese, meaning, strokesCount, strokeOrderSvg, audioUrl
-      // Vocabulary model có: id, word (simplified), pinyin, meaning, word_type, notes, examples, word_audio_path, hsk_level
-      charId: uv.vocabulary.id,
-      character: uv.vocabulary.word,
-      pinyin: uv.vocabulary.pinyin,
-      sinoVietnamese: uv.vocabulary.meaning, // Vocabulary không có trường riêng sino_vietnamese — dùng meaning
-      meaning: uv.vocabulary.meaning,
-      strokesCount: 0,                       // Vocabulary không có stroke_count — Hanzi model mới có
-      strokeOrderSvg: null,
-      audioUrl: uv.vocabulary.word_audio_path || null,
+    const hanzis = unitHanziItems.map((uh) => ({
+      id: uh.hanzi.id,
+      hanziId: uh.hanzi.hanzi_id,
+      character: uh.hanzi.character,
+      pinyin: uh.hanzi.pinyin || '',
+      meaning: uh.hanzi.meaning || '',
+      strokesCount: uh.hanzi.stroke_count ?? 0,
+      radical: uh.hanzi.radical || null,
+      notes: parseJsonField<any>(uh.hanzi.notes, []),
+      examples: parseJsonField<any[]>(uh.hanzi.examples, []),
+      strokeOrderSvg: uh.hanzi.svg_content || null,
+      audioUrl: uh.hanzi.character_audio_path || null,
+    }));
+
+    const dialogues = unitDialogueItems.map((ud) => ({
+      id: ud.dialogue.id,
+      dialogueId: ud.dialogue.dialogue_id,
+      title: ud.dialogue.title || '',
+      audioUrl: ud.dialogue.audio_path || null,
+      turns: parseJsonField<any[]>(ud.dialogue.turns, []),
+    }));
+
+    const grammars = unitGrammarItems.map((ug) => ({
+      id: ug.grammar.id,
+      grammarId: ug.grammar.grammar_id,
+      title: ug.grammar.title,
+      structure: ug.grammar.structure || null,
+      explanation: ug.grammar.explanation || '',
+      notes: parseJsonField<any>(ug.grammar.notes, []),
+      examples: parseJsonField<any[]>(ug.grammar.examples, []),
+    }));
+
+    const phonetics = unitPhoneticItems.map((up) => ({
+      id: up.phonetic.id,
+      phoneticId: up.phonetic.phonetic_id,
+      syllables: parseJsonField<any[]>(up.phonetic.syllables, []),
+      rules: parseJsonField<any[]>(up.phonetic.rules, []),
+    }));
+
+    const sentencePatterns = unitPatternItems.map((usp) => ({
+      id: usp.sentencePattern.id,
+      sentencePatternId: usp.sentencePattern.sentence_pattern_id,
+      title: usp.sentencePattern.title || null,
+      pattern: usp.sentencePattern.pattern,
+      explanation: usp.sentencePattern.explanation || '',
+      notes: parseJsonField<any>(usp.sentencePattern.notes, []),
+      examples: parseJsonField<any[]>(usp.sentencePattern.examples, []),
+    }));
+
+    const exercises = unitExerciseItems.map((ex) => ({
+      id: ex.id,
+      exerciseId: ex.exercise_id,
+      exerciseType: ex.exercise_type,
+      instruction: ex.instruction || '',
+      question: parseJsonField<any>(ex.question, {}),
+      options: parseJsonField<any[] | null>(ex.options, null),
+      items: parseJsonField<any[] | null>(ex.items, null),
+      leftItems: parseJsonField<any[] | null>(ex.left_items, null),
+      rightItems: parseJsonField<any[] | null>(ex.right_items, null),
+      answer: ex.answer
+        ? {
+            answerType: ex.answer.answer_type,
+            correctData: parseJsonField<any>(ex.answer.correct_data, {}),
+            explanation: ex.answer.explanation || null,
+          }
+        : null,
     }));
 
     // ── Enrich LessonBlocks: giải mã content_references → nội dung thực từ DB ──
@@ -624,6 +748,22 @@ export class CurriculumService {
             title: 'Bài kiểm tra',
             content: 'Hoàn thành các bài tập để kiểm tra kiến thức.',
           });
+        } else if (b.block_type === 'THEORY' && !rawMeta.content && (rawMeta.points || rawMeta.summary)) {
+          const pts = Array.isArray(rawMeta.points) ? rawMeta.points.join('\n') : '';
+          enrichedContentJson = JSON.stringify({
+            ...rawMeta,
+            content: [rawMeta.summary, pts].filter(Boolean).join('\n\n'),
+          });
+        } else if (b.block_type === 'AUDIO' && !Array.isArray(rawMeta.dialogue) && Array.isArray(rawMeta.lines)) {
+          enrichedContentJson = JSON.stringify({
+            ...rawMeta,
+            dialogue: rawMeta.lines.map((l: any) => ({
+              speaker: l.speaker || 'A',
+              hanzi: l.hanzi || '',
+              pinyin: l.pinyin || '',
+              meaning: l.meaning || l.vietnamese || '',
+            })),
+          });
         }
 
         return {
@@ -650,6 +790,12 @@ export class CurriculumService {
       },
       blocks: enrichedBlocks,
       vocabularies,
+      hanzis,
+      dialogues,
+      grammars,
+      phonetics,
+      sentencePatterns,
+      exercises,
       tests: lesson.tests,
     };
   }

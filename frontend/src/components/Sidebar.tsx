@@ -366,6 +366,7 @@ export const Sidebar: React.FC<{
     }
     if (
       basePath === '#/today' ||
+      basePath.startsWith('#/lessons') ||
       basePath === '#/' ||
       basePath === '' ||
       basePath === '#/landing' ||
@@ -375,7 +376,6 @@ export const Sidebar: React.FC<{
     }
     if (
       basePath.startsWith('#/courses') ||
-      basePath.startsWith('#/lessons') ||
       basePath.startsWith('#/roadmap') ||
       basePath.startsWith('#/onboarding')
     ) {

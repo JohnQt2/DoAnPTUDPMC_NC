@@ -10,6 +10,8 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "seed:hsk": "tsx src/scripts/seed-hsk-curriculum.ts",
+    "seed:hsk:reset": "tsx src/scripts/seed-hsk-curriculum.ts --reset-units",
     "seed:practice": "tsx src/scripts/seed-practice.ts",
     "check:smtp": "tsx src/scripts/check-smtp.ts",
     "test": "node --test dist/**/*.test.js"

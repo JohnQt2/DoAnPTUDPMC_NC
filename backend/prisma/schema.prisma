@@ -577,9 +577,9 @@ model Phonetic {
 
 /// Kho chữ Hán dùng chung (hanzi_id khớp với seed-data/contents/hanzi.json)
 model Hanzi {
-  id                   Int      @id @default(autoincrement())
-  hanzi_id             String   @unique // e.g. "hsk1_hanzi01"
-  character            String   @unique
+  id                   Int          @id @default(autoincrement())
+  hanzi_id             String       @unique // e.g. "hsk1_hanzi01"
+  character            String
   pinyin               String?
   meaning              String?
   stroke_count         Int?

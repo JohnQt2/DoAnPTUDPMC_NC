@@ -223,3 +223,54 @@ export function unlockExamEscapeKey(): void {
     // ignore
   }
 }
+
+function getAttemptAudioStorageKey(attemptId: number): string {
+  return `hanzi4u_exam_audio_played_${attemptId}`;
+}
+
+export function buildAudioStorageToken(
+  sectionId: number,
+  target: string,
+  audioUrl?: string | null
+): string {
+  return `${sectionId}::${target}::${(audioUrl || '').trim()}`;
+}
+
+export function loadAttemptPlayedAudioMap(attemptId: number): Record<string, number> {
+  if (typeof window === 'undefined' || !attemptId) return {};
+  try {
+    const raw = window.localStorage.getItem(getAttemptAudioStorageKey(attemptId));
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function markAttemptAudioPlayed(
+  attemptId: number,
+  sectionId: number,
+  target: string,
+  audioUrl?: string | null
+): void {
+  if (typeof window === 'undefined' || !attemptId || !target) return;
+  try {
+    const current = loadAttemptPlayedAudioMap(attemptId);
+    const token = buildAudioStorageToken(sectionId, target, audioUrl);
+    current[token] = 1;
+    current[`${sectionId}::${target}`] = 1;
+    window.localStorage.setItem(getAttemptAudioStorageKey(attemptId), JSON.stringify(current));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function clearAttemptPlayedAudio(attemptId: number): void {
+  if (typeof window === 'undefined' || !attemptId) return;
+  try {
+    window.localStorage.removeItem(getAttemptAudioStorageKey(attemptId));
+  } catch {
+    // ignore
+  }
+}

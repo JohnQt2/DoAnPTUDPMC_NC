@@ -388,7 +388,7 @@ export class ExamController {
   }
 
   /**
-   * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play - Ghi nhận lượt nghe audio (tối đa 2 lượt)
+   * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play - Ghi nhận lượt nghe audio (chỉ nghe 1 lần)
    */
   async recordAudioPlay(req: Request, res: Response, next: NextFunction) {
     try {

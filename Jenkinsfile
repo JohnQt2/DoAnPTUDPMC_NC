@@ -76,7 +76,7 @@ pipeline {
             steps {
                 sh '''
                     for i in $(seq 1 10); do
-                        if curl -fsS "$HEALTH_URL" > /dev/null; then
+                        if node -e "fetch(process.env.HEALTH_URL).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"; then
                             echo "API healthy"; exit 0
                         fi
                         sleep 3

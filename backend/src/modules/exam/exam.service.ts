@@ -9,6 +9,8 @@ import {
   ExamQuestionDto,
   SaveAnswerDto,
   validateSaveExamDto,
+  normalizeIncomingAnswerDto,
+  normalizeAnswerValueByQuestionType,
   SectionType,
   QuestionType,
 } from './exam.dto';
@@ -1444,9 +1446,14 @@ export class ExamService {
   }
 
   /**
-   * Lưu nháp câu trả lời hoặc cắm cờ câu hỏi
+   * Lưu nháp câu trả lời hoặc cắm cờ câu hỏi (hỗ trợ cả camelCase từ Frontend lẫn snake_case)
    */
-  async saveAnswer(attemptId: number, userId: number, data: SaveAnswerDto) {
+  async saveAnswer(attemptId: number, userId: number, rawData: SaveAnswerDto) {
+    const data = normalizeIncomingAnswerDto(rawData);
+    if (!data) {
+      throw AppError.badRequest('Thiếu question_id hợp lệ khi lưu đáp án.');
+    }
+
     const attempt = await prisma.examAttempt.findUnique({
       where: { id: attemptId },
       include: {
@@ -1489,6 +1496,11 @@ export class ExamService {
       }
     }
 
+    const canonicalUserAnswer = normalizeAnswerValueByQuestionType(
+      data.user_answer,
+      question.question_type
+    );
+
     // Lưu đáp án an toàn
     const answer = await prisma.examAttemptAnswer.upsert({
       where: {
@@ -1500,11 +1512,11 @@ export class ExamService {
       create: {
         attempt_id: attemptId,
         question_id: data.question_id,
-        user_answer: data.user_answer !== undefined ? data.user_answer : null,
+        user_answer: canonicalUserAnswer !== undefined ? canonicalUserAnswer : null,
         is_flagged: data.is_flagged ?? false,
       },
       update: {
-        ...(data.user_answer !== undefined ? { user_answer: data.user_answer } : {}),
+        ...(canonicalUserAnswer !== undefined ? { user_answer: canonicalUserAnswer } : {}),
         ...(data.is_flagged !== undefined ? { is_flagged: data.is_flagged } : {}),
       },
     });
@@ -1518,7 +1530,7 @@ export class ExamService {
   }
 
   /**
-   * Ghi nhận 1 lượt nghe audio (tối đa 2 lượt)
+   * Ghi nhận 1 lượt nghe audio (chỉ được phát duy nhất 1 lần / tệp âm thanh)
    * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play
    */
   async recordAudioPlay(attemptId: number, sectionId: number, userId: number, target: string) {
@@ -1560,9 +1572,10 @@ export class ExamService {
       playCounts = {};
     }
 
+    const MAX_AUDIO_PLAYS_PER_FILE = 1;
     const currentCount = playCounts[cleanTarget] || 0;
-    if (currentCount >= 2) {
-      throw AppError.forbidden('Bạn đã sử dụng hết 2/2 lượt nghe cho đoạn âm thanh này.');
+    if (currentCount >= MAX_AUDIO_PLAYS_PER_FILE) {
+      throw AppError.forbidden('Mỗi tệp âm thanh chỉ được phát duy nhất 1 lần (0 lượt còn lại).');
     }
 
     const newCount = currentCount + 1;
@@ -1578,8 +1591,8 @@ export class ExamService {
     return {
       target: cleanTarget,
       playCount: newCount,
-      maxPlays: 2,
-      remainingPlays: Math.max(0, 2 - newCount),
+      maxPlays: MAX_AUDIO_PLAYS_PER_FILE,
+      remainingPlays: Math.max(0, MAX_AUDIO_PLAYS_PER_FILE - newCount),
       audioPlayCounts: playCounts,
     };
   }
@@ -1624,31 +1637,39 @@ export class ExamService {
       if (!currentExamSec) throw AppError.notFound('Phần thi không hợp lệ.');
 
       const gradableQuestions = currentExamSec.questions.filter((q) => !q.is_example);
-      const gradableQuestionIds = new Set(gradableQuestions.map((q) => q.id));
+      const gradableQuestionById = new Map(gradableQuestions.map((q) => [q.id, q]));
 
-      // 1. Lưu các đáp án gửi kèm nếu có (bỏ qua mọi câu mẫu)
+      // 1. Lưu các đáp án gửi kèm nếu có (chấp nhận cả camelCase lẫn snake_case, bỏ qua câu mẫu)
       if (Array.isArray(payloadAnswers)) {
-        for (const ans of payloadAnswers) {
-          if (ans.question_id && gradableQuestionIds.has(ans.question_id)) {
-            await tx.examAttemptAnswer.upsert({
-              where: {
-                attempt_id_question_id: {
-                  attempt_id: attemptId,
-                  question_id: ans.question_id,
-                },
-              },
-              create: {
+        for (const rawAns of payloadAnswers) {
+          const ans = normalizeIncomingAnswerDto(rawAns);
+          if (!ans) continue;
+          const targetQ = gradableQuestionById.get(ans.question_id);
+          if (!targetQ) continue;
+
+          const canonicalUserAnswer = normalizeAnswerValueByQuestionType(
+            ans.user_answer,
+            targetQ.question_type
+          );
+
+          await tx.examAttemptAnswer.upsert({
+            where: {
+              attempt_id_question_id: {
                 attempt_id: attemptId,
                 question_id: ans.question_id,
-                user_answer: ans.user_answer ?? null,
-                is_flagged: ans.is_flagged ?? false,
               },
-              update: {
-                ...(ans.user_answer !== undefined ? { user_answer: ans.user_answer } : {}),
-                ...(ans.is_flagged !== undefined ? { is_flagged: ans.is_flagged } : {}),
-              },
-            });
-          }
+            },
+            create: {
+              attempt_id: attemptId,
+              question_id: ans.question_id,
+              user_answer: canonicalUserAnswer !== undefined ? canonicalUserAnswer : null,
+              is_flagged: ans.is_flagged ?? false,
+            },
+            update: {
+              ...(canonicalUserAnswer !== undefined ? { user_answer: canonicalUserAnswer } : {}),
+              ...(ans.is_flagged !== undefined ? { is_flagged: ans.is_flagged } : {}),
+            },
+          });
         }
       }
 
@@ -2349,7 +2370,7 @@ export class ExamService {
       code: 'HSK1-DEMO',
       title: 'Đề thi thử HSK 1 – Bài Test Demo',
       hsk_level: 1,
-      description: 'Đề thi thử HSK 1 chuẩn gồm 2 phần tuần tự: Nghe hiểu (nghe tối đa 2 lượt) và Đọc hiểu.',
+      description: 'Đề thi thử HSK 1 chuẩn gồm 2 phần tuần tự: Nghe hiểu (chỉ nghe 1 lần duy nhất) và Đọc hiểu.',
       pass_score: 60,
       status: 'PUBLISHED',
       sections: [

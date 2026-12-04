@@ -564,6 +564,15 @@ export function resolveMediaUrl(url?: string | null): string {
     return trimmed;
   }
 
+  const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+
+  // Nếu có VITE_MEDIA_BASE_URL (Cloudflare R2 / Supabase CDN), map các URL /media/... sang CDN
+  const cloudMediaBase = (import.meta as any).env?.VITE_MEDIA_BASE_URL as string | undefined;
+  if (cloudMediaBase && cloudMediaBase.startsWith('http') && normalizedPath.startsWith('/media/')) {
+    const cleanKey = normalizedPath.replace(/^\/media\//, '');
+    return `${cloudMediaBase.replace(/\/+$/, '')}/${cleanKey}`;
+  }
+
   // Lấy Backend origin từ biến môi trường VITE_API_URL hoặc fallback về server Backend
   const envApiUrl = (import.meta as any).env?.VITE_API_URL as string | undefined;
   let backendOrigin = '';
@@ -580,6 +589,5 @@ export function resolveMediaUrl(url?: string | null): string {
     backendOrigin = 'http://localhost:5000';
   }
 
-  const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
   return `${backendOrigin}${normalizedPath}`;
 }

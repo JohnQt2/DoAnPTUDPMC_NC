@@ -2,6 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --practice-primary: #D5203F;
+  --practice-primary-hover: #B91834;
+  --practice-primary-soft: #FFF1F3;
+  --practice-accent: #F59E0B;
+  --practice-accent-soft: #FFF7E6;
+  --practice-background: #F8F7F4;
+  --practice-surface: #FFFFFF;
+  --practice-border: #E8E5E1;
+  --practice-text: #192033;
+  --practice-text-secondary: #64748B;
+  --practice-text-muted: #94A3B8;
+  --practice-success: #16A36A;
+  --practice-success-soft: #ECFDF5;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+#root {
+  max-width: none;
+  padding: 0;
+  text-align: initial;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -211,6 +249,20 @@ body,
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+#root {
+  max-width: none;
+  padding: 0;
+  text-align: initial;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   width: 0;

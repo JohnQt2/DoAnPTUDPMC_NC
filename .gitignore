@@ -1,11 +1,56 @@
+# Dependencies & build/cache
 node_modules/
-.env
-*.db
-*.db-journal
 dist/
+build/
+.cache/
+.vite/
+coverage/
 .agents/
 
-# Local environment and SQLite database
-backend/.env
-backend/prisma/dev.db
-backend/prisma/dev.db-journal
+# OS junk & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment files (keep templates)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!deploy/.env.production.example
+
+# SQLite databases & backups
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+*.bak
+*.backup*
+*.db.backup*
+
+# Media, uploads & archives
+backend/public/media/
+backend/media-unused-backup/
+backend/uploads/
+frontend/public/media/
+*.zip
+*.tar.gz
+*.rar
+*.mp3
+*.wav
+*.mp4
+
+# Raw data & temporary reports (keep Practice seed JSON for VPS)
+practice-data/
+MERGE_ORIGIN_DEV_AUDIT_REPORT.md
+*.report.md
+*.csv
+*.xlsx
+!backend/prisma/data/practice-seed.json
+
+# Local report markdown files
+MERGE_INTEGRATION_REPORT.md
+PRACTICE_FRONTEND_BACKEND_AUDIT.md
+PROJECT_CODEBASE_CONTEXT.md
+PROJECT_STRUCTURE_REPORT.md

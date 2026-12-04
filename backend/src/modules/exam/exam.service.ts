@@ -1389,6 +1389,61 @@ export class ExamService {
   }
 
   /**
+   * Học sinh chủ động hủy lần làm bài đang diễn ra (ví dụ khi thoát toàn màn hình bằng phím Esc)
+   * - Đánh dấu CANCELLED, không tính điểm và không tính vào thống kê / lịch sử hoàn thành
+   */
+  async cancelAttempt(attemptId: number, userId: number) {
+    return await prisma.$transaction(async (tx) => {
+      const attempt = await tx.examAttempt.findUnique({
+        where: { id: attemptId },
+        select: {
+          id: true,
+          user_id: true,
+          exam_id: true,
+          status: true,
+        },
+      });
+
+      if (!attempt) throw AppError.notFound('Không tìm thấy lượt thi.');
+      if (attempt.user_id !== userId) {
+        throw AppError.forbidden('Bạn không có quyền hủy lượt thi này.');
+      }
+      if (COMPLETED_ATTEMPT_STATUSES.includes(attempt.status)) {
+        throw AppError.conflict(
+          'Bài thi đã được nộp hoàn thành, không thể hủy.',
+          'ATTEMPT_ALREADY_SUBMITTED'
+        );
+      }
+      if (attempt.status === 'CANCELLED') {
+        return {
+          attemptId: attempt.id,
+          examId: attempt.exam_id,
+          status: 'CANCELLED',
+        };
+      }
+      if (attempt.status !== 'IN_PROGRESS') {
+        throw AppError.badRequest('Chỉ có thể hủy lượt thi đang diễn ra.');
+      }
+
+      const now = new Date();
+      const updated = await tx.examAttempt.updateMany({
+        where: { id: attemptId, user_id: userId, status: 'IN_PROGRESS' },
+        data: { status: 'CANCELLED', completed_at: now },
+      });
+      if (updated.count === 0) {
+        throw AppError.conflict('Trạng thái lượt thi đã thay đổi, không thể hủy.');
+      }
+
+      return {
+        attemptId: attempt.id,
+        examId: attempt.exam_id,
+        status: 'CANCELLED',
+        cancelledAt: now.toISOString(),
+      };
+    });
+  }
+
+  /**
    * Lưu nháp câu trả lời hoặc cắm cờ câu hỏi
    */
   async saveAnswer(attemptId: number, userId: number, data: SaveAnswerDto) {

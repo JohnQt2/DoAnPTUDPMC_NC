@@ -114,6 +114,7 @@ router.post('/:id/start', authenticate, examController.startExam);
 
 router.get('/my-attempts', authenticate, examController.getAllUserAttempts);
 router.get('/attempts/:attemptId/status', authenticate, examController.getAttemptStatus);
+router.post('/attempts/:attemptId/cancel', authenticate, examController.cancelAttempt);
 router.get('/attempts/:attemptId', authenticate, examController.getAttemptState);
 router.patch('/attempts/:attemptId/answers', authenticate, examController.saveAnswer);
 router.post('/attempts/:attemptId/sections/:sectionId/audio-play', authenticate, examController.recordAudioPlay);

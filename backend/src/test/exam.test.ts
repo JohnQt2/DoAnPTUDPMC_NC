@@ -1003,6 +1003,119 @@ async function runExamTests() {
     assert.strictEqual(missingAnsRes.status, 400, 'Thiếu đáp án đúng phải bị chặn (400)');
     console.log('  ✔ Đã chặn xuất bản đề Nghe thiếu audio, thời gian <= 0 và câu hỏi thiếu đáp án đúng (400).');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 11: HỌC SINH TỰ HỦY LẦN LÀM BÀI (THOÁT FULLSCREEN / BỎ BÀI THI)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 11] KIỂM THỬ HỌC SINH TỰ HỦY LẦN LÀM BÀI (CANCEL ATTEMPT)');
+
+    // 11.1 Tạo một đề PUBLISHED mới để test hủy lượt thi của học sinh
+    const createCancelExamRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `CANCEL_TEST_${timestamp}`,
+        title: 'Đề kiểm thử hủy lượt làm bài',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'P1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: '我学习汉语。',
+                correct_answer: 'TRUE',
+                points: 100,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(createCancelExamRes.status, 201);
+    const cancelExamId: number = ((await createCancelExamRes.json()) as any).data.id;
+    extraExamIds.push(cancelExamId);
+
+    // 11.2 Học sinh bắt đầu làm bài -> thu được attempt IN_PROGRESS
+    const startCancelRes = await fetch(`${baseUrl}/api/exams/${cancelExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(startCancelRes.status, 200);
+    const cancelTargetAttemptId: number = ((await startCancelRes.json()) as any).data.attemptId;
+
+    // 11.3 Người khác (teacher) cố hủy lượt làm bài của học sinh -> 403
+    const forbiddenCancelRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${cancelTargetAttemptId}/cancel`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${teacherToken}` },
+      }
+    );
+    assert.strictEqual(forbiddenCancelRes.status, 403, 'Người khác không thể hủy lượt thi của học sinh');
+
+    // 11.4 Học sinh không thể hủy lượt thi đã hoàn thành (attemptId từ PHẦN 6) -> 409
+    const completedCancelRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/cancel`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(completedCancelRes.status, 409, 'Lượt thi đã nộp không thể hủy');
+
+    // 11.5 Chính chủ học sinh hủy lượt đang IN_PROGRESS (qua alias /api/v1/exams) -> 200 CANCELLED
+    const okCancelRes = await fetch(
+      `${baseUrl}/api/v1/exams/attempts/${cancelTargetAttemptId}/cancel`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${studentToken}` },
+      }
+    );
+    assert.strictEqual(okCancelRes.status, 200);
+    const okCancelJson: any = await okCancelRes.json();
+    assert.strictEqual(okCancelJson.data?.status, 'CANCELLED');
+
+    // Kiểm tra lượt bị hủy không tính vào lịch sử hay completedCount/inProgressCount
+    const historyAfterCancelRes = await fetch(`${baseUrl}/api/exams/my-attempts`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(historyAfterCancelRes.status, 200);
+    const historyAfterCancelJson: any = await historyAfterCancelRes.json();
+    assert(
+      !historyAfterCancelJson.data.some((a: any) => a.id === cancelTargetAttemptId),
+      'Lượt thi bị hủy CANCELLED không được xuất hiện trong lịch sử hoàn thành'
+    );
+
+    const manageAfterCancelRes = await fetch(`${baseUrl}/api/exams/manage`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(manageAfterCancelRes.status, 200);
+    const manageAfterCancelJson: any = await manageAfterCancelRes.json();
+    const cancelExamSummary = manageAfterCancelJson.data.find((e: any) => e.id === cancelExamId);
+    assert.strictEqual(cancelExamSummary?.completedCount, 0);
+    assert.strictEqual(cancelExamSummary?.inProgressCount, 0);
+
+    // 11.6 Sau khi hủy, học sinh có thể vào thi lại từ đầu (tạo attempt mới)
+    const restartAfterCancelRes = await fetch(`${baseUrl}/api/exams/${cancelExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(restartAfterCancelRes.status, 200);
+    const restartedAttemptId: number = ((await restartAfterCancelRes.json()) as any).data.attemptId;
+    assert.notStrictEqual(
+      restartedAttemptId,
+      cancelTargetAttemptId,
+      'Vào thi lại sau khi hủy phải tạo phiên mới thay vì khôi phục phiên CANCELLED'
+    );
+    console.log('  ✔ Học sinh tự hủy lượt thi thành công, không tính điểm/thống kê và vào thi lại được từ đầu.');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');

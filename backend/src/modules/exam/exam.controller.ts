@@ -309,6 +309,28 @@ export class ExamController {
   }
 
   /**
+   * POST /api/exams/attempts/:attemptId/cancel - Học sinh chủ động hủy lượt thi đang làm
+   */
+  async cancelAttempt(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      if (!attemptId || isNaN(attemptId)) {
+        throw AppError.badRequest('ID lượt thi không hợp lệ.');
+      }
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.cancelAttempt(attemptId, userId);
+
+      res.json({
+        success: true,
+        message: 'Đã hủy lần làm bài thi.',
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
    * GET /api/exams/attempts/:attemptId/status - Kiểm tra nhanh trạng thái phiên thi
    */
   async getAttemptStatus(req: Request, res: Response, next: NextFunction) {

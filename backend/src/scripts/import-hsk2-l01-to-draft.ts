@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { prisma } from '../shared/database/prisma.client';
-import { practiceAdminService } from '../modules/practice-admin/practice-admin.service';
+import { practiceAdminService } from '../modules/practice/services/practice-admin.service';
 
 async function main() {
   const jsonPath = path.resolve(__dirname, '../../../practice-data/hsk2/lessons/lesson-01.json');

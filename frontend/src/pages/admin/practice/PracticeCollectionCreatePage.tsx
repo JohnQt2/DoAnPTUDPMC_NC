@@ -5,12 +5,11 @@ import { CollectionForm } from '../../../components/practice-admin/CollectionFor
 import { GlassCard } from '../../../components/ui';
 import { appNotice } from '../../../lib/dialog';
 import { extractErrorMessage } from './practice-admin.utils';
-import { PracticeCategory } from './practice-admin.types';
 
 export const PracticeCollectionCreatePage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Parse query params từ window.location.hash, ví dụ: #/admin/practice/new?levelCode=HSK1&category=WORKBOOK_LESSON&code=HSK1-WORKBOOK-L05&orderIndex=5
+  // Parse query params từ window.location.hash (KHÔNG lấy category hoặc orderIndex từ query string)
   const initialValues = useMemo(() => {
     try {
       const hash = window.location.hash;
@@ -19,10 +18,7 @@ export const PracticeCollectionCreatePage: React.FC = () => {
 
       const params = new URLSearchParams(hash.substring(qIndex + 1));
       const levelCode = params.get('levelCode') || 'HSK1';
-      const category = (params.get('category') as PracticeCategory) || 'WORKBOOK_LESSON';
       const code = params.get('code') || '';
-      const orderIndexStr = params.get('orderIndex');
-      const orderIndex = orderIndexStr ? parseInt(orderIndexStr, 10) : undefined;
       const lessonNumber = params.get('lessonNumber');
 
       let titleVi = params.get('titleVi') || '';
@@ -36,9 +32,7 @@ export const PracticeCollectionCreatePage: React.FC = () => {
 
       return {
         levelCode,
-        category,
         code,
-        orderIndex,
         titleVi,
         titleZh,
       };
@@ -50,7 +44,10 @@ export const PracticeCollectionCreatePage: React.FC = () => {
   const handleSubmit = async (values: any) => {
     try {
       setIsSubmitting(true);
-      const res = await practiceAdminApi.createCollection(values);
+      const res = await practiceAdminApi.createCollection({
+        ...values,
+        category: 'WORKBOOK_LESSON',
+      });
       appNotice('Đã tạo bản nháp và khởi tạo Version 1. Hãy thêm phần bài tập đầu tiên.', 'success');
 
       // Chuyển thẳng tới trang soạn thảo phiên bản vừa tạo
@@ -82,7 +79,7 @@ export const PracticeCollectionCreatePage: React.FC = () => {
             Tạo bộ đề / Bài luyện tập mới
           </h1>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            Khởi tạo bài học mới cho Sách bài tập hoặc bộ đề thi thử HSK
+            Khởi tạo bài học mới cho Sách bài tập HSK
           </p>
         </div>
       </div>

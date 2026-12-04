@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle, ArrowLeft, RefreshCw } from 'lucide-react';
 import { api } from '../../lib/api';
 import {
   WorkbookCollectionCard,
@@ -248,13 +248,22 @@ export const PracticeWorkbookPage: React.FC = () => {
   return (
     <div className="mx-auto w-[calc(100%-32px)] max-w-[1120px] pt-6 pb-12 sm:w-[calc(100%-48px)]">
       {/* PageHeader */}
-      <header className="text-left">
-        <h1 className="font-display text-[22px] font-bold tracking-tight text-[var(--practice-text)] sm:text-[28px] dark:text-white">
-          Luyện tập Sách bài tập & Bộ đề
-        </h1>
-        <p className="mt-1 text-sm text-[var(--practice-text-secondary)] sm:text-[15px] dark:text-slate-400">
-          Chọn cấp độ và tiếp tục lộ trình luyện tập của bạn.
-        </p>
+      <header className="text-left space-y-3">
+        <a
+          href="#/exams"
+          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full glass-light border border-[#1C1917]/10 dark:border-white/12 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#C41E3A] dark:hover:text-rose-300 cursor-pointer transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Quay lại chọn chế độ</span>
+        </a>
+        <div>
+          <h1 className="font-display text-[22px] font-bold tracking-tight text-[var(--practice-text)] sm:text-[28px] dark:text-white">
+            Luyện tập Sách bài tập & Bộ đề
+          </h1>
+          <p className="mt-1 text-sm text-[var(--practice-text-secondary)] sm:text-[15px] dark:text-slate-400">
+            Chọn cấp độ và tiếp tục lộ trình luyện tập của bạn.
+          </p>
+        </div>
       </header>
 
       {/* HskLevelTabs */}

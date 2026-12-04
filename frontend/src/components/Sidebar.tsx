@@ -35,7 +35,6 @@ export const STUDENT_SIDEBAR_ITEMS = [
   { label: 'Từ vựng', hash: '#/vocab', icon: BookOpen },
   { label: 'Bảng chữ cái', hash: '#/speak-learn', icon: Languages },
   { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare },
-  { label: 'Luyện tập', hash: '#/exams/workbook', icon: ClipboardList },
   { label: 'Đề thi', hash: '#/exams', icon: FileText },
   { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy },
   { label: 'Tiến độ', hash: '#/progress', icon: TrendingUp },
@@ -392,15 +391,12 @@ export const Sidebar: React.FC<{
     if (basePath.startsWith('#/speak-learn') || basePath === '#/pinyin') return '#/speak-learn';
     if (basePath.startsWith('#/speak-practice')) return '#/speak-practice';
     if (
-      basePath === '#/exams/workbook' ||
-      basePath === '#/practice' ||
-      basePath.startsWith('#/practice/')
-    ) {
-      return '#/exams/workbook';
-    }
-    if (
       basePath.startsWith('#/exams') ||
+      basePath === '#/practice' ||
+      basePath.startsWith('#/practice/') ||
+      basePath.startsWith('#/mock-exam') ||
       basePath.startsWith('#/quizzes') ||
+      basePath.startsWith('#/old-exams') ||
       basePath.startsWith('#/test')
     ) {
       return '#/exams';

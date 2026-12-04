@@ -8,6 +8,7 @@ import bcrypt from 'bcryptjs';
 import * as fs from 'fs';
 import * as path from 'path';
 import { runComprehensiveHskSeed } from './seed-hsk-full';
+import { seedPracticeFromJson } from '../src/scripts/practice-seed.helper';
 
 const prisma = new PrismaClient();
 
@@ -865,6 +866,9 @@ async function main() {
 
   console.log('\n🌟 Phase 6: Comprehensive HSK 1–6 Enrichment (Vocab, Pinyin, Lessons, 30 Mock Exams & 18 Workbooks)');
   await runComprehensiveHskSeed(prisma);
+
+  console.log('\n📘 Phase 7: Practice CMS Content (from practice-seed.json)');
+  await seedPracticeFromJson(prisma);
 
   console.log('\n✅ Seed completed successfully!\n');
 }

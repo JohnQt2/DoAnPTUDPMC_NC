@@ -93,7 +93,7 @@ async function runPracticeAdminTests() {
     const hsk1Level = await prisma.practiceLevel.findUnique({ where: { code: 'HSK1' } });
     assert(hsk1Level, 'HSK1 Level must exist');
 
-    const testCollectionCode = `TEST-CMS-${Date.now().toString().slice(-6)}`;
+    const testCollectionCode = 'HSK1-WORKBOOK-L99';
     createdTestCollectionCodes.push(testCollectionCode);
 
     // ─── TEST 1: STUDENT GET admin collections → 403 ───
@@ -139,6 +139,71 @@ async function runPracticeAdminTests() {
     });
     assert.strictEqual(t3.status, 409);
     console.log('  ✔ Duplicate code rejected with 409.');
+
+    // ─── TEST 3b: Category khác WORKBOOK_LESSON → 400 ───
+    console.log('▶ Test 3b: Category khác WORKBOOK_LESSON → 400 (PRACTICE_CATEGORY_NOT_ALLOWED)');
+    for (const badCat of ['SKILL_PRACTICE', 'MIXED_PRACTICE', 'MOCK_EXAM', 'REAL_EXAM_SIMULATION', 'REAL_EXAM']) {
+      const tBadCat = await rawRequest('/api/v1/practice/admin/collections', {
+        method: 'POST',
+        headers: editor1Headers,
+        body: JSON.stringify({
+          levelId: hsk1Level.id,
+          code: 'HSK1-WORKBOOK-L98',
+          category: badCat,
+          titleZh: '测试类别',
+          titleVi: 'Kiểm tra loại nội dung',
+        }),
+      });
+      assert.strictEqual(tBadCat.status, 400, `Expected 400 for category=${badCat}`);
+    }
+    console.log('  ✔ Non-WORKBOOK_LESSON categories rejected with 400.');
+
+    // ─── TEST 3c: Code sai format / lệch levelCode / lệch orderIndex → 400 ───
+    console.log('▶ Test 3c: Code format, levelCode mismatch & orderIndex mismatch → 400');
+    const tBadCode = await rawRequest('/api/v1/practice/admin/collections', {
+      method: 'POST',
+      headers: editor1Headers,
+      body: JSON.stringify({
+        levelId: hsk1Level.id,
+        code: 'INVALID-CODE-01',
+        category: 'WORKBOOK_LESSON',
+        titleZh: '无效代码',
+        titleVi: 'Mã sai định dạng',
+      }),
+    });
+    assert.strictEqual(tBadCode.status, 400);
+    assert.strictEqual(tBadCode.body?.error?.code, 'PRACTICE_CODE_INVALID');
+
+    const tBadLevel = await rawRequest('/api/v1/practice/admin/collections', {
+      method: 'POST',
+      headers: editor1Headers,
+      body: JSON.stringify({
+        levelId: hsk1Level.id,
+        levelCode: 'HSK2',
+        code: 'HSK2-WORKBOOK-L98',
+        category: 'WORKBOOK_LESSON',
+        titleZh: '级别不匹配',
+        titleVi: 'Lệch cấp độ',
+      }),
+    });
+    assert.strictEqual(tBadLevel.status, 400);
+    assert.strictEqual(tBadLevel.body?.error?.code, 'PRACTICE_LEVEL_CODE_MISMATCH');
+
+    const tBadOrder = await rawRequest('/api/v1/practice/admin/collections', {
+      method: 'POST',
+      headers: editor1Headers,
+      body: JSON.stringify({
+        levelId: hsk1Level.id,
+        code: 'HSK1-WORKBOOK-L98',
+        category: 'WORKBOOK_LESSON',
+        orderIndex: 5,
+        titleZh: '顺序不匹配',
+        titleVi: 'Lệch thứ tự',
+      }),
+    });
+    assert.strictEqual(tBadOrder.status, 400);
+    assert.strictEqual(tBadOrder.body?.error?.code, 'PRACTICE_ORDER_INDEX_MISMATCH');
+    console.log('  ✔ Code format, level mismatch & orderIndex mismatch rejected with 400.');
 
     // ─── TEST 4: Editor khác không sửa draft → 403 ───
     console.log('▶ Test 4: Editor khác không sửa draft của editor 1 → 403');
@@ -226,7 +291,7 @@ async function runPracticeAdminTests() {
     });
     assert.strictEqual(t4aAdminVersion.status, 200);
 
-    const assignedCollectionCode = `TEST-CMS-ASSIGNED-${Date.now().toString().slice(-6)}`;
+    const assignedCollectionCode = 'HSK1-WORKBOOK-L97';
     createdTestCollectionCodes.push(assignedCollectionCode);
     const assignedCollectionResponse = await rawRequest('/api/v1/practice/admin/collections', {
       method: 'POST',
@@ -311,7 +376,7 @@ async function runPracticeAdminTests() {
       assert.strictEqual(response.body.data.items[0].id, expectedId);
     };
 
-    const collectionCreatorOnlyCode = `TEST-CMS-CREATOR-${Date.now().toString().slice(-6)}`;
+    const collectionCreatorOnlyCode = 'HSK1-WORKBOOK-L96';
     const collectionCreatorOnly = await createScopeFixture(collectionCreatorOnlyCode, editor2Headers);
     await prisma.practiceCollectionVersion.update({
       where: { id: collectionCreatorOnly.versionId },
@@ -319,7 +384,7 @@ async function runPracticeAdminTests() {
     });
     await assertEditor2CanFindScopeFixture(collectionCreatorOnlyCode, collectionCreatorOnly.collectionId);
 
-    const collectionAssigneeOnlyCode = `TEST-CMS-COLASSIGN-${Date.now().toString().slice(-6)}`;
+    const collectionAssigneeOnlyCode = 'HSK1-WORKBOOK-L95';
     const collectionAssigneeOnly = await createScopeFixture(collectionAssigneeOnlyCode, adminHeaders);
     await prisma.practiceCollection.update({
       where: { id: collectionAssigneeOnly.collectionId },
@@ -327,7 +392,7 @@ async function runPracticeAdminTests() {
     });
     await assertEditor2CanFindScopeFixture(collectionAssigneeOnlyCode, collectionAssigneeOnly.collectionId);
 
-    const versionCreatorOnlyCode = `TEST-CMS-VERCREATOR-${Date.now().toString().slice(-6)}`;
+    const versionCreatorOnlyCode = 'HSK1-WORKBOOK-L94';
     const versionCreatorOnly = await createScopeFixture(versionCreatorOnlyCode, adminHeaders);
     await prisma.practiceCollectionVersion.update({
       where: { id: versionCreatorOnly.versionId },
@@ -456,7 +521,7 @@ async function runPracticeAdminTests() {
     // ─── TEST 10: Submit-review version rỗng hoặc lỗi → 400 ───
     console.log('▶ Test 10: Submit-review version rỗng chưa có exercise set → 400');
     // Tạo 1 version rỗng riêng để test
-    const emptyCollectionCode = `TEST-EMPTY-${Date.now().toString().slice(-6)}`;
+    const emptyCollectionCode = 'HSK1-WORKBOOK-L93';
     createdTestCollectionCodes.push(emptyCollectionCode);
     const emptyColRes = await rawRequest('/api/v1/practice/admin/collections', {
       method: 'POST',
@@ -638,7 +703,7 @@ async function runPracticeAdminTests() {
 
     // ─── TEST 22: Student API không thấy collection DRAFT ───
     console.log('▶ Test 22: Student API không nhìn thấy collection DRAFT');
-    const draftColCode = `TEST-DRAFT-${Date.now().toString().slice(-6)}`;
+    const draftColCode = 'HSK1-WORKBOOK-L92';
     createdTestCollectionCodes.push(draftColCode);
     await rawRequest('/api/v1/practice/admin/collections', {
       method: 'POST',

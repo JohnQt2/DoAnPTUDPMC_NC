@@ -81,7 +81,7 @@ async function runPracticeVersionE2ETests() {
     // Criterion 1: Collection DRAFT bị ẩn khỏi Student catalog & detail
     // -------------------------------------------------------------
     console.log('Test 1: Collection DRAFT bị ẩn hoàn toàn khỏi Student catalog & detail');
-    const draftCode = `TEST-DRAFT-${Date.now()}`;
+    const draftCode = 'HSK1-WORKBOOK-L90';
     testCollectionCodes.push(draftCode);
     const draftCreateRes = await rawRequest('/api/v1/practice/admin/collections', {
       method: 'POST',
@@ -89,7 +89,7 @@ async function runPracticeVersionE2ETests() {
       body: JSON.stringify({
         code: draftCode,
         levelId: level.id,
-        category: 'SKILL_PRACTICE',
+        category: 'WORKBOOK_LESSON',
         titleZh: '草稿练习',
         titleVi: 'Bài luyện nháp',
       }),
@@ -175,7 +175,7 @@ async function runPracticeVersionE2ETests() {
     // Criterion 2: Collection sau khi PUBLISHED xuất hiện đúng danh mục
     // -------------------------------------------------------------
     console.log('Test 2: Collection PUBLISHED xuất hiện đúng danh mục, HSK level, search');
-    const pubCode = `TEST-E2E-${Date.now()}`;
+    const pubCode = 'HSK1-WORKBOOK-L89';
     testCollectionCodes.push(pubCode);
     const createPubRes = await rawRequest('/api/v1/practice/admin/collections', {
       method: 'POST',
@@ -183,7 +183,7 @@ async function runPracticeVersionE2ETests() {
       body: JSON.stringify({
         code: pubCode,
         levelId: level.id,
-        category: 'MIXED_PRACTICE',
+        category: 'WORKBOOK_LESSON',
         titleZh: '发布练习一',
         titleVi: 'Bộ bài tập xuất bản 1',
       }),
@@ -260,7 +260,7 @@ async function runPracticeVersionE2ETests() {
     assert.strictEqual(pubV1Res.status, 200);
 
     // Student search catalog
-    const studentCatalogRes2 = await rawRequest(`/api/v1/practice/collections?levelCode=HSK1&category=MIXED_PRACTICE&search=${pubCode}`, {
+    const studentCatalogRes2 = await rawRequest(`/api/v1/practice/collections?levelCode=HSK1&category=WORKBOOK_LESSON&search=${pubCode}`, {
       method: 'GET',
       headers: authHeaders(studentAToken),
     });

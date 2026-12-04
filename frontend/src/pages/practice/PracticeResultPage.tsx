@@ -68,7 +68,7 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
         <h2 className="text-xl font-bold text-[#1F2937]">Không tìm thấy kết quả</h2>
         <p className="text-sm text-[#6B7280]">Lượt làm bài không tồn tại hoặc chưa được nộp chấm điểm.</p>
         <a
-          href="#/practice"
+          href="#/exams/workbook"
           className="inline-block px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#F59E0B] hover:bg-[#D97706] text-white transition-all shadow-sm"
         >
           Quay lại luyện tập

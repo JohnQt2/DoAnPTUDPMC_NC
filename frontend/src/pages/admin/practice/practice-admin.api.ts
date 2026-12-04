@@ -11,6 +11,7 @@ import {
   PracticeLevelOption,
   PracticeAssignableUsersResponse,
   PracticeImageUploadResponse,
+  PracticeAudioUploadResponse,
 } from './practice-admin.types';
 
 const ADMIN_PRACTICE_BASE = '/practice/admin';
@@ -209,6 +210,13 @@ export const practiceAdminApi = {
   // Media
   uploadImage: (formData: FormData) =>
     api.post<PracticeImageUploadResponse>(`${ADMIN_PRACTICE_BASE}/media/images`, formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    }),
+
+  uploadAudio: (formData: FormData) =>
+    api.post<PracticeAudioUploadResponse>(`${ADMIN_PRACTICE_BASE}/media/audio`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },

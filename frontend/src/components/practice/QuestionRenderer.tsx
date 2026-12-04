@@ -14,6 +14,7 @@ import {
 import { CharacterWritingQuestion } from './CharacterWritingQuestion';
 import { AudioPlayer } from './AudioPlayer';
 import { ReadAloudRecorder } from './ReadAloudRecorder';
+import { resolveMediaUrl } from '../../lib/api';
 
 // Component hiển thị hình ảnh an toàn có fallback
 export const SafeImage: React.FC<{
@@ -23,18 +24,30 @@ export const SafeImage: React.FC<{
 }> = ({ src, alt, className = '' }) => {
   const [error, setError] = useState(false);
 
-  if (error || !src) {
+  useEffect(() => {
+    setError(false);
+  }, [src]);
+
+  const resolvedSrc = src
+    ? /^(blob:|data:|https?:\/\/)/i.test(src.trim())
+      ? src.trim()
+      : resolveMediaUrl(src.trim())
+    : '';
+
+  if (error || !resolvedSrc) {
     return (
       <div className="flex flex-col items-center justify-center p-3 text-center text-[#6B7280] bg-[#FAF7F2] w-full h-full min-h-[100px]">
         <ImageOff className="w-6 h-6 text-[#F59E0B] mb-1" />
-        <span className="text-[11px] font-medium">Hình ảnh đang được cập nhật</span>
+        <span className="text-[11px] font-medium">
+          {error ? 'Không thể tải hình ảnh.' : 'Hình ảnh đang được cập nhật'}
+        </span>
       </div>
     );
   }
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt || 'Hình minh họa'}
       className={className}
       loading="lazy"
@@ -763,16 +776,20 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
         <div className="flex flex-col md:flex-row items-center gap-6 p-5 rounded-2xl bg-white border border-[#F3E8D6] shadow-sm">
           {prompt.imageUrl && (
-            <div className="w-56 h-44 rounded-xl overflow-hidden bg-[#FAF7F2] flex items-center justify-center border border-[#F3E8D6] shadow-sm">
+            <div className="w-full md:w-56 h-44 rounded-xl overflow-hidden bg-[#FAF7F2] flex items-center justify-center border border-[#F3E8D6] shadow-sm shrink-0">
               <SafeImage
                 src={prompt.imageUrl}
-                alt="Hình câu hỏi"
+                alt={prompt.imageAlt || prompt.text || 'Hình câu hỏi'}
                 className="max-h-full max-w-full object-contain"
               />
             </div>
           )}
 
-          <div className="flex-1 space-y-3">
+          <div className="flex-1 space-y-3 w-full">
+            {prompt.text && !prompt.wordZh && (
+              <div className="text-base font-medium text-[#1F2937]">{cleanText(prompt.text)}</div>
+            )}
+
             {prompt.wordZh && (
               <div className="space-y-1">
                 <div className="text-xs text-[#6B7280]">Từ vựng tương ứng:</div>
@@ -874,6 +891,20 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
+        {prompt.imageUrl && (
+          <div className="w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#F3E8D6] p-2 flex items-center justify-center">
+            <SafeImage
+              src={prompt.imageUrl}
+              alt={prompt.imageAlt || prompt.text || 'Hình minh họa câu hỏi'}
+              className="max-h-64 max-w-full object-contain"
+            />
+          </div>
+        )}
+
+        {prompt.text && !dialogueText && (
+          <div className="text-base font-medium text-[#1F2937]">{cleanText(prompt.text)}</div>
+        )}
+
         {dialogueText && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-sm text-[#1F2937] whitespace-pre-line leading-relaxed font-chinese font-semibold">
             {dialogueText}
@@ -972,7 +1003,24 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
+        {/* Illustration image (optional) */}
+        {prompt.imageUrl && (
+          <div className="w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#F3E8D6] p-2 flex items-center justify-center">
+            <SafeImage
+              src={prompt.imageUrl}
+              alt={prompt.imageAlt || prompt.text || 'Hình minh họa câu hỏi'}
+              className="max-h-64 max-w-full object-contain"
+            />
+          </div>
+        )}
+
         {/* Question sentence or prompt */}
+        {prompt.text && !prompt.questionText && !prompt.sentence && (
+          <div className="text-base font-medium text-[#1F2937]">
+            {cleanText(prompt.text, 'Nội dung câu hỏi đang được cập nhật')}
+          </div>
+        )}
+
         {prompt.questionText && (
           <div className="text-lg font-bold text-[#1F2937] font-chinese">
             {cleanText(prompt.questionText, 'Nội dung câu hỏi đang được cập nhật')}

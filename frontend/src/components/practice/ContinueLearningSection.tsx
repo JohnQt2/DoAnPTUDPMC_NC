@@ -1,5 +1,6 @@
 import React from 'react';
 import { Play, Clock } from 'lucide-react';
+import { enterPracticeExercise } from '../../pages/practice/practice-navigation';
 import { WorkbookCollectionItem } from './WorkbookCollectionCard';
 
 export interface ContinueLearningSectionProps {
@@ -102,6 +103,20 @@ export const ContinueLearningSection: React.FC<ContinueLearningSectionProps> = (
               <div className="flex justify-end pt-1">
                 <a
                   href={targetHref}
+                  onClick={(event) => {
+                    if (
+                      !targetHref.startsWith('#/practice/exercise/') ||
+                      event.button !== 0 ||
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    ) {
+                      return;
+                    }
+                    event.preventDefault();
+                    void enterPracticeExercise(targetHref);
+                  }}
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--practice-primary)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[var(--practice-primary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--practice-primary)] motion-reduce:transition-none sm:w-auto"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />

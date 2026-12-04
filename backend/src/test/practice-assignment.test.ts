@@ -7,7 +7,7 @@ async function run() {
 
   const { cleanup } = setupIsolatedTestDb('assignment');
   const { prisma } = await import('../shared/database/prisma.client');
-  const { practiceAdminService } = await import('../modules/practice-admin/practice-admin.service');
+  const { practiceAdminService } = await import('../modules/practice/services/practice-admin.service');
 
   try {
 
@@ -70,7 +70,7 @@ async function run() {
   assert.ok(level, 'HSK1 level must exist');
 
   // Tạo Collection bởi Admin (createdById = adminUser.user_id)
-  const collectionCode = `ASSIGN-TEST-${timestamp}`;
+  const collectionCode = 'HSK1-WORKBOOK-L91';
   const createdRes = await practiceAdminService.createCollection(
     {
       levelId: level.id,
@@ -78,7 +78,7 @@ async function run() {
       category: 'WORKBOOK_LESSON',
       titleZh: '测试分配所有权',
       titleVi: 'Kiểm tra phân công quyền',
-      orderIndex: 99,
+      orderIndex: 91,
     },
     { userId: adminUser.user_id, role: 'ADMIN' }
   );

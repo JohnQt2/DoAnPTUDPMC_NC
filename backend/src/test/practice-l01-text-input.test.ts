@@ -121,7 +121,7 @@ async function runPhase1TextInputTests() {
     // 2. TẠO TEST COLLECTION RIÊNG ĐỂ KIỂM THỬ ĐÁNH GIÁ CHẤM ĐIỂM TEXT_INPUT
     // ─────────────────────────────────────────────────────────────
     console.log('Testing TEXT_INPUT autosave, resume, Unicode NFC & grading on independent sandbox collection...');
-    const testCode = `PHASE1-TEXTINPUT-${Date.now()}`;
+    const testCode = 'HSK1-WORKBOOK-L87';
     const createColRes = await rawRequest('/api/v1/practice/admin/collections', {
       method: 'POST',
       headers: authHeaders(editorToken),

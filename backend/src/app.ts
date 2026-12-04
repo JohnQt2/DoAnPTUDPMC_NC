@@ -19,8 +19,7 @@ import { examRoutes } from './modules/exam/exam.routes';
 import { userController } from './modules/user/user.controller';
 import { authenticate } from './shared/middleware/auth.middleware';
 
-import { practiceRoutes } from './modules/practice/practice.routes';
-import { practiceAdminRoutes } from './modules/practice-admin/practice-admin.routes';
+import { practiceRoutes, practiceAdminRoutes } from './modules/practice';
 
 export const app = express();
 

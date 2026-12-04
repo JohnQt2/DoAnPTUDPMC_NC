@@ -4,9 +4,12 @@ import { PracticeAdminExerciseSet } from '../../pages/admin/practice/practice-ad
 import { SKILL_OPTIONS } from '../../pages/admin/practice/practice-admin.constants';
 import { ShimmerButton } from '../ui';
 import { appConfirm } from '../../lib/dialog';
+import { AudioUploadField } from './AudioUploadField';
 
 interface ExerciseSetFormProps {
   exerciseSet: PracticeAdminExerciseSet;
+  collectionId?: number;
+  versionId?: number;
   isEditable: boolean;
   onSave: (data: Partial<PracticeAdminExerciseSet>) => Promise<void>;
   onDelete: () => Promise<void>;
@@ -14,6 +17,8 @@ interface ExerciseSetFormProps {
 
 export const ExerciseSetForm: React.FC<ExerciseSetFormProps> = ({
   exerciseSet,
+  collectionId,
+  versionId,
   isEditable,
   onSave,
   onDelete,
@@ -153,16 +158,15 @@ export const ExerciseSetForm: React.FC<ExerciseSetFormProps> = ({
 
         {/* Audio URL */}
         <div className="md:col-span-2">
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-            Đường dẫn file Audio chung cho phần thi (audioUrl)
-          </label>
-          <input
-            type="text"
-            disabled={!isEditable}
-            placeholder="Ví dụ: /media/practice/hsk1/audio/L03_Listening.mp3"
+          <AudioUploadField
+            label="File Audio chung cho phần thi (audioUrl)"
             value={audioUrl}
-            onChange={(e) => setAudioUrl(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
+            onChange={setAudioUrl}
+            collectionId={collectionId}
+            versionId={versionId ?? exerciseSet.versionId ?? undefined}
+            exerciseSetId={exerciseSet.id}
+            purpose="SET_AUDIO"
+            isEditable={isEditable}
           />
         </div>
 

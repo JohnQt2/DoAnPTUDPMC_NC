@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api, resolveMediaUrl } from '../../lib/api';
 import { formatAnswerDisplay, formatQuestionTypeLabel } from '../exam/exam-helpers';
@@ -614,7 +614,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
           {/* Card 2: Luyện tập */}
           <button
             type="button"
-            onClick={() => enterSection('WORKBOOK')}
+            onClick={() => {
+              window.location.hash = '#/exams/workbook';
+            }}
             className="group relative overflow-hidden rounded-[26px] p-7 sm:p-8 text-left bg-white dark:bg-[#141a22] border border-slate-200/90 dark:border-white/10 hover:border-[#C41E3A]/60 shadow-sm hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[276px]"
           >
             {/* Top-right decorative corner arc */}
@@ -721,7 +723,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
           <button
             type="button"
-            onClick={() => enterSection(isMockSection ? 'WORKBOOK' : 'MOCK_EXAM')}
+            onClick={() => {
+              if (isMockSection) {
+                window.location.hash = '#/exams/workbook';
+              } else {
+                enterSection('MOCK_EXAM');
+              }
+            }}
             className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full glass-light border border-[#C41E3A]/20 dark:border-rose-400/25 text-xs font-bold text-[#C41E3A] dark:text-rose-300 hover:bg-[#C41E3A]/8 dark:hover:bg-rose-950/35 cursor-pointer transition-colors"
           >
             <span>Chuyển sang {isMockSection ? 'Luyện tập' : 'Mô phỏng thi thật'}</span>

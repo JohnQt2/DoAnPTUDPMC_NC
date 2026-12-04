@@ -64,7 +64,7 @@ export async function runPracticeWorkflowRefreshTests() {
     assert(hskLevel, 'HSK1 level must exist');
 
     // ─── 1. Content Editor tạo collection và Version 1 DRAFT ───
-    const testCode = `TEST-WORKFLOW-REFRESH-${Date.now()}`;
+    const testCode = 'HSK1-WORKBOOK-L88';
     createdCollectionCodes.push(testCode);
 
     const createRes = await rawRequest('/api/v1/practice/admin/collections', {
@@ -76,7 +76,7 @@ export async function runPracticeWorkflowRefreshTests() {
         category: 'WORKBOOK_LESSON',
         titleZh: '测试工作流刷新',
         titleVi: 'Kiểm tra làm mới quy trình duyệt',
-        orderIndex: 50,
+        orderIndex: 88,
       }),
     });
     assert.strictEqual(createRes.status, 201);

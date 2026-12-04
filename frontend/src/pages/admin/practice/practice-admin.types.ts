@@ -204,3 +204,11 @@ export interface PracticeImageUploadResponse {
   width: number | null;
   height: number | null;
 }
+
+export interface PracticeAudioUploadResponse {
+  id: number;
+  url: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+}

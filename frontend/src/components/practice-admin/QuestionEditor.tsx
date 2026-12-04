@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Trash2, Copy, Sparkles } from 'lucide-react';
+import { Trash2, Copy, AlertTriangle, ChevronDown, ChevronRight, Volume2 } from 'lucide-react';
 import {
   PracticeAdminQuestion,
   SupportedQuestionType,
@@ -7,13 +7,16 @@ import {
 import { QUESTION_TYPE_OPTIONS } from '../../pages/admin/practice/practice-admin.constants';
 import { QuestionTypeFields } from './QuestionTypeFields';
 import { QuestionPreview } from './QuestionPreview';
+import { AudioUploadField } from './AudioUploadField';
 import { ShimmerButton } from '../ui';
-import { appConfirm } from '../../lib/dialog';
+import { appConfirm, appNotice } from '../../lib/dialog';
+import { resolveMediaUrl } from '../../lib/api';
 
 interface QuestionEditorProps {
   question: PracticeAdminQuestion;
   collectionId?: number;
   versionId?: number;
+  exerciseSetAudioUrl?: string | null;
   isEditable: boolean;
   onSave: (data: Partial<PracticeAdminQuestion>) => Promise<void>;
   onDelete: () => Promise<void>;
@@ -24,6 +27,7 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
   question,
   collectionId,
   versionId,
+  exerciseSetAudioUrl,
   isEditable,
   onSave,
   onDelete,
@@ -40,11 +44,23 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
       : ''
   );
   const [score, setScore] = useState<number>(question.score || 1);
+  const hasSetAudio = Boolean(exerciseSetAudioUrl && exerciseSetAudioUrl.trim());
+  const legacyPromptAudio = String(question.prompt?.audioUrl || '').trim();
+  const initialCustomAudio = String(question.sourceAudio || '').trim() || legacyPromptAudio;
+
   const [sourcePage, setSourcePage] = useState<number | ''>(question.sourcePage || '');
-  const [sourceAudio, setSourceAudio] = useState<string>(question.sourceAudio || '');
+  const [sourceAudio, setSourceAudio] = useState<string>(initialCustomAudio);
+  const [audioMode, setAudioMode] = useState<'shared' | 'custom'>(
+    initialCustomAudio ? 'custom' : hasSetAudio ? 'shared' : 'custom'
+  );
+  const [audioTouched, setAudioTouched] = useState(false);
+  const [showLegacyAudio, setShowLegacyAudio] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
+    const nextCustom =
+      String(question.sourceAudio || '').trim() || String(question.prompt?.audioUrl || '').trim();
+    const setHasAudio = Boolean(exerciseSetAudioUrl && exerciseSetAudioUrl.trim());
     setType(question.type);
     setPrompt(question.prompt || {});
     setAnswer(question.answer || {});
@@ -57,22 +73,113 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
     );
     setScore(question.score || 1);
     setSourcePage(question.sourcePage || '');
-    setSourceAudio(question.sourceAudio || '');
-  }, [question]);
+    setSourceAudio(nextCustom);
+    setAudioMode(nextCustom ? 'custom' : setHasAudio ? 'shared' : 'custom');
+    setAudioTouched(false);
+    setShowLegacyAudio(false);
+  }, [question, exerciseSetAudioUrl]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isEditable) return;
+
+    if (type === 'TRUE_FALSE') {
+      if (prompt?.presentation === 'IMAGE_STATEMENT' && !String(prompt?.imageUrl || '').trim()) {
+        appNotice('Vui lòng thêm hình ảnh cho câu phán đoán tranh.', 'error');
+        return;
+      }
+      if (typeof answer?.value !== 'boolean') {
+        appNotice('Vui lòng chọn Đúng hoặc Sai.', 'error');
+        return;
+      }
+    }
+
+    if (type === 'SINGLE_CHOICE' || type === 'IMAGE_CHOICE') {
+      const opts = Array.isArray(prompt?.options) ? prompt.options : [];
+      if (opts.length < 2) {
+        appNotice('Vui lòng thêm ít nhất 2 lựa chọn.', 'error');
+        return;
+      }
+      if (type === 'SINGLE_CHOICE') {
+        const hasEmpty = opts.some((o: any) => !String(o?.text ?? o?.label ?? '').trim());
+        if (hasEmpty) {
+          appNotice('Vui lòng nhập nội dung lựa chọn.', 'error');
+          return;
+        }
+      } else {
+        const missingOpt = opts.find((o: any) => !String(o?.imageUrl || '').trim());
+        if (missingOpt) {
+          appNotice(`Vui lòng tải ảnh cho lựa chọn ${missingOpt.key || ''}.`, 'error');
+          return;
+        }
+      }
+      const keys = opts.map((o: any) => String(o?.key || ''));
+      if (!answer?.value || !keys.includes(String(answer.value))) {
+        appNotice('Vui lòng chọn một đáp án đúng.', 'error');
+        return;
+      }
+    }
+
+    if (type === 'LISTEN_AND_CHOOSE') {
+      const usingSharedOk = audioMode === 'shared' && hasSetAudio;
+      const usingCustomOk = audioMode === 'custom' && Boolean(sourceAudio.trim());
+      if (!usingSharedOk && !usingCustomOk) {
+        appNotice('Câu nghe cần có âm thanh chung của phần hoặc âm thanh riêng của câu.', 'error');
+        return;
+      }
+    }
+
+    const nextPrompt = { ...prompt };
+    let nextSourceAudio: string | null = sourceAudio.trim() || null;
+
+    if (type === 'SINGLE_CHOICE' || type === 'IMAGE_CHOICE') {
+      const opts = Array.isArray(prompt?.options) ? prompt.options : [];
+      if (opts.length < 2) {
+        appNotice('Vui lòng thêm ít nhất 2 lựa chọn.', 'error');
+        return;
+      }
+      if (type === 'SINGLE_CHOICE') {
+        const hasEmpty = opts.some((o: any) => !String(o?.text ?? o?.label ?? '').trim());
+        if (hasEmpty) {
+          appNotice('Vui lòng nhập nội dung lựa chọn.', 'error');
+          return;
+        }
+      } else {
+        const missingOpt = opts.find((o: any) => !String(o?.imageUrl || '').trim());
+        if (missingOpt) {
+          appNotice(`Vui lòng tải ảnh cho lựa chọn ${missingOpt.key || ''}.`, 'error');
+          return;
+        }
+      }
+      const keys = opts.map((o: any) => String(o?.key || ''));
+      if (!answer?.value || !keys.includes(String(answer.value))) {
+        appNotice('Vui lòng chọn một đáp án đúng.', 'error');
+        return;
+      }
+    }
+
+    if (type === 'LISTEN_AND_CHOOSE') {
+      if (audioMode === 'shared') {
+        nextSourceAudio = null;
+        delete nextPrompt.audioUrl;
+      } else if (audioTouched) {
+        delete nextPrompt.audioUrl;
+      } else if (!question.sourceAudio && legacyPromptAudio) {
+        // Giữ nguyên tương thích câu cũ chỉ có prompt.audioUrl khi Admin chưa chạm phần audio
+        nextSourceAudio = null;
+      }
+    }
+
     try {
       setIsSaving(true);
       await onSave({
         type,
-        prompt,
+        prompt: nextPrompt,
         answer,
         explanation: explanation.trim() || null,
         score: Number(score) || 1,
         sourcePage: sourcePage === '' ? null : Number(sourcePage),
-        sourceAudio: sourceAudio.trim() || null,
+        sourceAudio: nextSourceAudio,
       });
     } finally {
       setIsSaving(false);
@@ -197,9 +304,135 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
           exerciseSetId={question.exerciseSetId}
           questionId={question.id}
           isEditable={isEditable}
+          onChangeType={setType}
           onChangePrompt={setPrompt}
           onChangeAnswer={setAnswer}
         />
+
+        {/* Audio của câu hỏi: chỉ hiển thị 1 khối duy nhất cho LISTEN_AND_CHOOSE */}
+        {type === 'LISTEN_AND_CHOOSE' ? (
+          <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100">
+              <Volume2 className="w-4 h-4 text-rose-500" />
+              <span>Âm thanh của câu hỏi</span>
+            </div>
+
+            {hasSetAudio && (
+              <div className="space-y-2.5">
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  Phần này đang có âm thanh chung:{' '}
+                  <span className="font-mono font-semibold text-slate-800 dark:text-slate-100">
+                    {String(exerciseSetAudioUrl).split('?')[0].split('/').pop()}
+                  </span>
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label className="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium cursor-pointer">
+                    <input
+                      type="radio"
+                      name={`question-audio-mode-${question.id}`}
+                      disabled={!isEditable}
+                      checked={audioMode === 'shared'}
+                      onChange={() => {
+                        setAudioMode('shared');
+                        setAudioTouched(true);
+                      }}
+                      className="text-rose-600 focus:ring-rose-500"
+                    />
+                    <span>Dùng âm thanh chung của phần</span>
+                  </label>
+
+                  <label className="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium cursor-pointer">
+                    <input
+                      type="radio"
+                      name={`question-audio-mode-${question.id}`}
+                      disabled={!isEditable}
+                      checked={audioMode === 'custom'}
+                      onChange={() => {
+                        setAudioMode('custom');
+                        setAudioTouched(true);
+                      }}
+                      className="text-rose-600 focus:ring-rose-500"
+                    />
+                    <span>Dùng âm thanh riêng cho câu này</span>
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {hasSetAudio && audioMode === 'shared' ? (
+              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span className="block text-[11px] font-medium text-slate-500">
+                  Nghe thử âm thanh chung của phần:
+                </span>
+                <audio
+                  controls
+                  preload="metadata"
+                  src={resolveMediaUrl(exerciseSetAudioUrl || '')}
+                  className="w-full h-9"
+                />
+              </div>
+            ) : (
+              <AudioUploadField
+                label="Âm thanh riêng của câu"
+                value={sourceAudio}
+                onChange={(url) => {
+                  setSourceAudio(url);
+                  setAudioTouched(true);
+                }}
+                collectionId={collectionId}
+                versionId={versionId}
+                exerciseSetId={question.exerciseSetId}
+                questionId={question.id}
+                purpose="QUESTION_AUDIO"
+                isEditable={isEditable}
+              />
+            )}
+          </div>
+        ) : (
+          sourceAudio.trim() !== '' && (
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 dark:bg-amber-950/30 dark:border-amber-900 p-3 text-xs">
+              <button
+                type="button"
+                onClick={() => setShowLegacyAudio((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 font-semibold text-amber-800 dark:text-amber-300"
+              >
+                {showLegacyAudio ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                <span>Thông tin nâng cao: Dữ liệu âm thanh cũ</span>
+              </button>
+              <p className="mt-1 text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <span>Câu này đang có dữ liệu âm thanh cũ nhưng loại câu hiện tại không sử dụng âm thanh.</span>
+              </p>
+              {showLegacyAudio && (
+                <div className="mt-2 pt-2 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all">
+                    {sourceAudio}
+                  </span>
+                  {isEditable && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const ok = await appConfirm({
+                          title: 'Xóa dữ liệu âm thanh cũ',
+                          message: 'Bạn có chắc muốn xóa đường dẫn âm thanh cũ khỏi câu hỏi này không?',
+                          danger: true,
+                          confirmLabel: 'Xóa âm thanh',
+                        });
+                        if (ok) {
+                          setSourceAudio('');
+                        }
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700"
+                    >
+                      Xóa âm thanh cũ
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )
+        )}
 
         {/* Explanation */}
         <div>

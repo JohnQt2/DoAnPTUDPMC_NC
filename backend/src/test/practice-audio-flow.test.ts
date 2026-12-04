@@ -8,7 +8,7 @@ async function runTests() {
 
   const { cleanup } = setupIsolatedTestDb('audio-flow');
   const { prisma } = await import('../shared/database/prisma.client');
-  const { practiceService } = await import('../modules/practice/practice.service');
+  const { practiceService } = await import('../modules/practice/services/practice.service');
 
   try {
 

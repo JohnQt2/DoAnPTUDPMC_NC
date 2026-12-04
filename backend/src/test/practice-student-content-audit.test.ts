@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { validatePracticeQuestion } from '../modules/practice-admin/practice-admin.validation';
+import { validatePracticeQuestion } from '../modules/practice/practice.validation';
 
 async function runTests() {
   console.log('🧪 Starting Practice Student Content Audit & Validation Tests...\n');

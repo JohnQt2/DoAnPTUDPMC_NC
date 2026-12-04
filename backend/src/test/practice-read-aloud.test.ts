@@ -1,7 +1,7 @@
 import http from 'http';
 import assert from 'assert';
 import { signAccessToken } from '../shared/utils/crypto';
-import { validatePracticeQuestion } from '../modules/practice-admin/practice-admin.validation';
+import { validatePracticeQuestion } from '../modules/practice/practice.validation';
 import { setupIsolatedTestDb } from './helpers/isolated-test-db';
 
 export async function runPracticeReadAloudTests() {
@@ -10,7 +10,7 @@ export async function runPracticeReadAloudTests() {
   const { cleanup } = setupIsolatedTestDb('read-aloud');
   const { app } = await import('../app');
   const { prisma } = await import('../shared/database/prisma.client');
-  const { practiceAdminService } = await import('../modules/practice-admin/practice-admin.service');
+  const { practiceAdminService } = await import('../modules/practice/services/practice-admin.service');
 
   let server: http.Server | null = null;
   const createdCollectionCodes: string[] = [];

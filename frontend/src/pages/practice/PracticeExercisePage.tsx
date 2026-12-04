@@ -6,6 +6,7 @@ import { QuestionRenderer } from '../../components/practice/QuestionRenderer';
 import {
   exitPracticeFullscreen,
   getPracticeAttemptReturnRoute,
+  isPracticeFullscreenActive,
   requestPracticeFullscreen,
 } from './practice-navigation';
 import {
@@ -113,10 +114,10 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
 
   useEffect(() => {
     exerciseHeadingRef.current?.focus();
-    setIsFullscreen(Boolean(document.fullscreenElement));
+    setIsFullscreen(isPracticeFullscreenActive());
 
     const handleFullscreenChange = () => {
-      const active = Boolean(document.fullscreenElement);
+      const active = isPracticeFullscreenActive();
       setIsFullscreen(active);
       setFullscreenNotice('');
       setFullscreenAnnouncement(
@@ -131,9 +132,11 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     window.addEventListener('hashchange', handleRouteChange);
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       window.removeEventListener('hashchange', handleRouteChange);
     };
   }, []);
@@ -336,7 +339,7 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
   };
 
   const handleToggleFullscreen = async () => {
-    if (document.fullscreenElement) {
+    if (isPracticeFullscreenActive()) {
       await exitPracticeFullscreen();
       return;
     }
@@ -489,10 +492,11 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
   };
 
   const title = exerciseSet?.titleZh || 'Bài luyện tập';
+  const containerWidthClass = isFullscreen ? 'max-w-[1440px] sm:px-6 lg:px-10' : 'max-w-[1200px]';
   const renderFocusShell = (content: React.ReactNode) => (
     <section className="flex min-h-[100dvh] w-full min-w-0 flex-col overflow-x-hidden">
       <header className="sticky top-0 z-30 w-full border-b border-[#F3E8D6] bg-[#FAF8F6]/95 px-3 py-2.5 shadow-sm backdrop-blur sm:px-4">
-        <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center gap-2.5">
+        <div className={`mx-auto flex w-full ${containerWidthClass} flex-wrap items-center gap-2.5 transition-[max-width] duration-200`}>
           <button
             type="button"
             onClick={handleExitPractice}
@@ -552,7 +556,7 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
           </div>
         </div>
         {fullscreenNotice && (
-          <p className="mx-auto mt-2 w-full max-w-[1100px] text-xs text-amber-800" role="status">
+          <p className={`mx-auto mt-2 w-full ${containerWidthClass} text-xs text-amber-800`} role="status">
             {fullscreenNotice}
           </p>
         )}
@@ -561,7 +565,7 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
         </span>
       </header>
       <div
-        className="mx-auto flex w-full max-w-[1100px] min-w-0 flex-1 flex-col gap-4 px-3 py-4 sm:px-4 sm:py-6"
+        className={`mx-auto flex w-full ${containerWidthClass} min-w-0 flex-1 flex-col gap-4 px-3 py-4 transition-[max-width] duration-200 sm:px-4 sm:py-6`}
         aria-labelledby="practice-exercise-title"
       >
         {content}

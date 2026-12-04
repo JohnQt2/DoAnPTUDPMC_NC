@@ -11,13 +11,32 @@ export function normalizePracticeHash(hash: string): string {
   return queryPart ? `${normalizedPath}?${queryPart}` : normalizedPath;
 }
 
+export function isPracticeFullscreenActive(): boolean {
+  if (typeof document === 'undefined') return false;
+  const doc = document as Document & { webkitFullscreenElement?: Element | null };
+  return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+}
+
 export async function requestPracticeFullscreen(): Promise<boolean> {
   if (typeof document === 'undefined') return false;
-  if (document.fullscreenElement) return true;
-  if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return false;
+  if (isPracticeFullscreenActive()) return true;
+
+  const doc = document as Document & { webkitFullscreenEnabled?: boolean };
+  const root = document.documentElement as HTMLElement & {
+    webkitRequestFullscreen?: () => Promise<void> | void;
+  };
+  const requestFn = root.requestFullscreen
+    ? () => root.requestFullscreen()
+    : root.webkitRequestFullscreen
+      ? () => root.webkitRequestFullscreen!()
+      : null;
+
+  if (!requestFn || (doc.fullscreenEnabled === false && doc.webkitFullscreenEnabled === false)) {
+    return false;
+  }
 
   try {
-    await document.documentElement.requestFullscreen();
+    await requestFn();
     return true;
   } catch {
     return false;
@@ -30,10 +49,15 @@ export async function enterPracticeExercise(targetRoute: string): Promise<void> 
 }
 
 export async function exitPracticeFullscreen(): Promise<void> {
-  if (typeof document === 'undefined' || !document.fullscreenElement) return;
+  if (typeof document === 'undefined' || !isPracticeFullscreenActive()) return;
+  const doc = document as Document & { webkitExitFullscreen?: () => Promise<void> | void };
 
   try {
-    await document.exitFullscreen();
+    if (doc.exitFullscreen) {
+      await doc.exitFullscreen();
+    } else if (doc.webkitExitFullscreen) {
+      await doc.webkitExitFullscreen();
+    }
   } catch {
     // Continue leaving the exercise if the browser refuses to exit fullscreen.
   }

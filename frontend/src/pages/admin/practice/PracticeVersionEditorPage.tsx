@@ -543,6 +543,7 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
                 question={activeQuestion}
                 collectionId={version.collectionId}
                 versionId={version.id}
+                exerciseSetAudioUrl={activeSet?.audioUrl}
                 isEditable={isEditable}
                 onSave={handleSaveQuestion}
                 onDelete={handleDeleteQuestion}
@@ -552,6 +553,8 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
               <ExerciseSetForm
                 key={activeSet.id}
                 exerciseSet={activeSet}
+                collectionId={version.collectionId}
+                versionId={version.id}
                 isEditable={isEditable}
                 onSave={handleSaveSet}
                 onDelete={handleDeleteSet}

@@ -2,10 +2,20 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { api, resolveMediaUrl } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { ListeningAudioPlayer } from './components/ListeningAudioPlayer';
+import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from './components/ExamChineseText';
 import {
   normalizeMcqOptions,
   formatAnswerDisplay,
   formatQuestionTypeLabel,
+  isDocumentFullscreen,
+  requestExamFullscreen,
+  exitExamFullscreen,
+  lockExamEscapeKey,
+  unlockExamEscapeKey,
+  buildAudioStorageToken,
+  loadAttemptPlayedAudioMap,
+  markAttemptAudioPlayed,
+  clearAttemptPlayedAudio,
 } from './exam-helpers';
 import {
   Clock,
@@ -122,8 +132,8 @@ function normalizeAttemptState(rawState: any): AttemptState {
       id: sec.id,
       sectionType: (sec.sectionType || sec.section_type || 'READING') as any,
       title: sec.title || '',
-      orderIndex: Number(sec.orderIndex || sec.order_index || 1),
-      durationMinutes: Number(sec.durationMinutes || sec.duration_minutes || 15),
+      orderIndex: Number(sec.orderIndex ?? sec.order_index ?? 1),
+      durationMinutes: Number(sec.durationMinutes ?? sec.duration_minutes ?? 15),
       audioUrl: sec.audioUrl || sec.audio_url || null,
       status: sec.status || 'LOCKED',
       score: Number(sec.score || 0),
@@ -255,10 +265,16 @@ export const StudentExamPage: React.FC<{
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   // Modals & Notifications
-  const [showExitModal, setShowExitModal] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [submittingSection, setSubmittingSection] = useState(false);
+  const [isExamRevoked, setIsExamRevoked] = useState(false);
   const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
+  const [showEscCancelModal, setShowEscCancelModal] = useState(false);
+  const [cancellingAttempt, setCancellingAttempt] = useState(false);
+  const isIntentionalExitRef = useRef(false);
+  const wasInFullscreenRef = useRef(isDocumentFullscreen());
+  const attemptIdRef = useRef<number | null>(null);
+  attemptIdRef.current = attemptState?.attemptId ?? null;
   const [toastMessage, setToastMessage] = useState<{
     text: string;
     type: 'info' | 'error' | 'warning' | 'success';
@@ -298,14 +314,126 @@ export const StudentExamPage: React.FC<{
     setToastMessage({ text, type });
   };
 
+  const isRevokedApiError = (err: any): boolean => {
+    const code = err?.code || err?.data?.error?.code || err?.data?.code;
+    return code === 'EXAM_REVOKED' || err?.status === 410;
+  };
+
+  const triggerExamRevoked = useCallback(() => {
+    isIntentionalExitRef.current = true;
+    unlockExamEscapeKey();
+    if (attemptIdRef.current) {
+      clearAttemptPlayedAudio(attemptIdRef.current);
+    }
+    setIsExamRevoked(true);
+    setActiveAudioTarget(null);
+    setShowSubmitModal(false);
+    setShowEscCancelModal(false);
+    setEnlargedImage(null);
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('audio').forEach((audioEl) => {
+        try {
+          audioEl.pause();
+        } catch {
+          // ignore
+        }
+      });
+      void exitExamFullscreen();
+    }
+  }, []);
+
+  const handleExitToExamList = () => {
+    isIntentionalExitRef.current = true;
+    unlockExamEscapeKey();
+    void exitExamFullscreen();
+    if (onBack) {
+      onBack();
+    } else {
+      window.location.hash = '#/exams?mode=mock';
+    }
+  };
+
+  const handleResumeFullscreen = async () => {
+    setShowEscCancelModal(false);
+    const ok = await requestExamFullscreen();
+    if (ok || isDocumentFullscreen()) {
+      wasInFullscreenRef.current = true;
+      await lockExamEscapeKey();
+    }
+  };
+
+  const handleCancelAttemptAndExit = async () => {
+    if (!attemptState?.attemptId || cancellingAttempt) return;
+    setCancellingAttempt(true);
+    try {
+      await api.post(`/exams/attempts/${attemptState.attemptId}/cancel`);
+      clearAttemptPlayedAudio(attemptState.attemptId);
+      isIntentionalExitRef.current = true;
+      unlockExamEscapeKey();
+      setActiveAudioTarget(null);
+      if (typeof document !== 'undefined') {
+        document.querySelectorAll('audio').forEach((audioEl) => {
+          try {
+            audioEl.pause();
+          } catch {
+            // ignore
+          }
+        });
+      }
+      await exitExamFullscreen();
+      setShowEscCancelModal(false);
+      if (onBack) {
+        onBack();
+      } else {
+        window.location.hash = '#/exams?mode=mock';
+      }
+    } catch (err: any) {
+      console.error('Lỗi khi hủy lần làm bài:', err);
+      showToast(err?.message || 'Không thể hủy lần làm bài. Vui lòng thử lại.', 'error');
+    } finally {
+      setCancellingAttempt(false);
+    }
+  };
+
   // Bộ đếm duy nhất: số giây còn lại của Phần hiện tại (Toàn bài được suy xuất trực tiếp)
   const [sectionTimeRemaining, setSectionTimeRemaining] = useState<number>(0);
   const sectionDeadlineRef = useRef<number>(0);
   const autoSubmittedSectionIdRef = useRef<number | null>(null);
 
-  // Audio Play Tracking (chống F5, giới hạn tối đa 2 lượt)
+  // Audio Play Tracking (chỉ nghe duy nhất 1 lần/file, đồng bộ DB + localStorage chống F5)
   const [audioPlayCounts, setAudioPlayCounts] = useState<Record<string, number>>({});
   const [activeAudioTarget, setActiveAudioTarget] = useState<string | null>(null);
+
+  const mergeAudioCountsWithLocal = useCallback(
+    (attId: number, state: AttemptState, serverCounts?: Record<string, number>): Record<string, number> => {
+      const merged: Record<string, number> = { ...(serverCounts || {}) };
+      const activeSec = state.sections.find((s) => s.status === 'IN_PROGRESS');
+      if (!attId || !activeSec) return merged;
+
+      const localMap = loadAttemptPlayedAudioMap(attId);
+      const secAudioUrl = state.activeSectionAudioUrl;
+      if (
+        localMap[buildAudioStorageToken(activeSec.id, 'section', secAudioUrl)] ||
+        localMap[`${activeSec.id}::section`]
+      ) {
+        merged['section'] = Math.max(merged['section'] || 0, 1);
+      }
+
+      activeSec.questions.forEach((q) => {
+        if (!q.audioUrl) return;
+        const tKey = `q_${q.id}`;
+        if (
+          localMap[buildAudioStorageToken(activeSec.id, tKey, q.audioUrl)] ||
+          localMap[`${activeSec.id}::${tKey}`]
+        ) {
+          merged[tKey] = Math.max(merged[tKey] || 0, 1);
+        }
+      });
+
+      return merged;
+    },
+    []
+  );
   const [highlightedQuestionId, setHighlightedQuestionId] = useState<number | null>(null);
   const questionListScrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -313,6 +441,10 @@ export const StudentExamPage: React.FC<{
   const [answersMap, setAnswersMap] = useState<
     Record<number, { userAnswer: string; isFlagged: boolean }>
   >({});
+  const answersMapRef = useRef<Record<number, { userAnswer: string; isFlagged: boolean }>>({});
+  const pendingSaveRequestsRef = useRef<Set<Promise<void>>>(new Set());
+  const activeSectionRef = useRef<StudentSection | null>(null);
+  const handleConfirmSubmitRef = useRef<() => Promise<void>>(async () => {});
 
   // ── Khởi tạo phòng thi ─────────────────────────────────────────────────────
   const initializeExam = useCallback(async () => {
@@ -335,8 +467,11 @@ export const StudentExamPage: React.FC<{
 
       const stateRes = normalizeAttemptState(rawState);
 
-      // Nếu đã hoàn tất, tự động chuyển sang trang kết quả
+      // Nếu đã hoàn tất, tự động chuyển sang trang kết quả & dọn dữ liệu lưu tạm
       if (stateRes.status === 'COMPLETED') {
+        isIntentionalExitRef.current = true;
+        clearAttemptPlayedAudio(attemptId);
+        void exitExamFullscreen();
         const rawResult = await api.get<any>(
           `/exams/attempts/${attemptId}/result`
         );
@@ -348,7 +483,9 @@ export const StudentExamPage: React.FC<{
       }
 
       setAttemptState(stateRes);
-      setAudioPlayCounts(stateRes.currentSectionAudioPlayCounts || {});
+      setAudioPlayCounts(
+        mergeAudioCountsWithLocal(attemptId, stateRes, stateRes.currentSectionAudioPlayCounts)
+      );
 
       // Đồng bộ câu trả lời hiện tại (chỉ lưu câu hỏi thật, không đưa câu mẫu vào answersMap)
       const initAnswers: Record<number, { userAnswer: string; isFlagged: boolean }> = {};
@@ -362,6 +499,7 @@ export const StudentExamPage: React.FC<{
           };
         });
       }
+      answersMapRef.current = initAnswers;
       setAnswersMap(initAnswers);
 
       // Khởi tạo bộ đếm duy nhất từ thời gian thực tế còn lại trên máy chủ (chống F5 & lệch đồng hồ)
@@ -371,12 +509,16 @@ export const StudentExamPage: React.FC<{
       setSectionTimeRemaining(initialSectionRemaining);
       setCurrentQuestionIndex(0);
     } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return;
+      }
       console.error('Lỗi khởi tạo phòng thi:', err);
       setError(err.message || 'Không thể vào phòng thi. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
-  }, [examId, propAttemptId]);
+  }, [examId, propAttemptId, triggerExamRevoked]);
 
   useEffect(() => {
     initializeExam();
@@ -385,8 +527,17 @@ export const StudentExamPage: React.FC<{
   // ── Tìm phần thi đang hoạt động (IN_PROGRESS) ──────────────────────────────
   const activeSection = useMemo(() => {
     if (!attemptState) return null;
-    return attemptState.sections.find((s) => s.status === 'IN_PROGRESS') || null;
+    return (
+      attemptState.sections.find((s) => s.status === 'IN_PROGRESS') ||
+      attemptState.sections.find(
+        (s) => s.orderIndex === attemptState.currentSectionOrder && s.status !== 'SUBMITTED'
+      ) ||
+      attemptState.sections.find((s) => s.status !== 'SUBMITTED') ||
+      null
+    );
   }, [attemptState]);
+
+  activeSectionRef.current = activeSection;
 
   const activeQuestions = useMemo(() => {
     return activeSection?.questions || [];
@@ -396,19 +547,23 @@ export const StudentExamPage: React.FC<{
     return activeQuestions.filter((q) => !q.isExample);
   }, [activeQuestions]);
 
-  // Thời gian Toàn bài được suy xuất trực tiếp từ Phần hiện tại + các phần chưa mở
+  // Thời gian Toàn bài được suy xuất trực tiếp từ Phần hiện tại + các phần chưa mở (loại trừ phần hiện tại để không cộng trùng)
   const unstartedSectionsSeconds = useMemo(() => {
     if (!attemptState) return 0;
     return attemptState.sections
-      .filter((s) => s.status === 'LOCKED' || (s.status as string) === 'NOT_STARTED')
+      .filter(
+        (s) =>
+          s.id !== activeSection?.id &&
+          (s.status === 'LOCKED' || (s.status as string) === 'NOT_STARTED')
+      )
       .reduce((sum, s) => sum + (Number(s.durationMinutes) || 0) * 60, 0);
-  }, [attemptState]);
+  }, [attemptState, activeSection?.id]);
 
   const totalTimeRemaining = sectionTimeRemaining + unstartedSectionsSeconds;
 
   // ── Duy nhất 1 interval đếm ngược phần hiện tại & tự động nộp khi hết giờ ──
   useEffect(() => {
-    if (!attemptState || attemptState.status === 'COMPLETED' || !activeSection) return;
+    if (!attemptState || attemptState.status === 'COMPLETED' || !activeSection || isExamRevoked) return;
 
     const tick = () => {
       const nextRemaining = Math.max(
@@ -426,7 +581,120 @@ export const StudentExamPage: React.FC<{
 
     const timer = setInterval(tick, 500);
     return () => clearInterval(timer);
-  }, [attemptState?.status, activeSection?.id]);
+  }, [attemptState?.status, activeSection?.id, isExamRevoked]);
+
+  // ── Kiểm tra trạng thái đề thi định kỳ mỗi 4s để phát hiện thu hồi tức thì ──
+  useEffect(() => {
+    if (!attemptState?.attemptId || attemptState.status !== 'IN_PROGRESS' || isExamRevoked) {
+      return;
+    }
+
+    const checkAttemptStatus = async () => {
+      try {
+        await api.get(`/exams/attempts/${attemptState.attemptId}/status`);
+      } catch (err: any) {
+        if (isRevokedApiError(err)) {
+          triggerExamRevoked();
+        }
+      }
+    };
+
+    const pollTimer = window.setInterval(() => {
+      void checkAttemptStatus();
+    }, 4000);
+
+    return () => window.clearInterval(pollTimer);
+  }, [attemptState?.attemptId, attemptState?.status, isExamRevoked, triggerExamRevoked]);
+
+  // ── Chặn phím ESC khi đang hiển thị modal đề thi bị thu hồi ──────────────
+  useEffect(() => {
+    if (!isExamRevoked) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isExamRevoked]);
+
+  // ── Theo dõi chế độ toàn màn hình (Fullscreen) khi đang làm bài thật ──────
+  const isExamActive = Boolean(
+    attemptState &&
+      attemptState.status === 'IN_PROGRESS' &&
+      !attemptResult &&
+      !isExamRevoked
+  );
+
+  // Giữ khóa phím Esc & bắt sự kiện Esc ngay trong chế độ toàn màn hình để mở modal xác nhận
+  useEffect(() => {
+    if (!isExamActive) {
+      unlockExamEscapeKey();
+      return;
+    }
+
+    isIntentionalExitRef.current = false;
+
+    if (isDocumentFullscreen()) {
+      void lockExamEscapeKey();
+    }
+
+    const handleEscapeKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setShowEscCancelModal(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleEscapeKeyDown, true);
+    return () => {
+      window.removeEventListener('keydown', handleEscapeKeyDown, true);
+    };
+  }, [isExamActive]);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      const nowFs = isDocumentFullscreen();
+      if (nowFs) {
+        wasInFullscreenRef.current = true;
+        if (isExamActive) {
+          void lockExamEscapeKey();
+        }
+        return;
+      }
+
+      unlockExamEscapeKey();
+      if (isExamActive && !isIntentionalExitRef.current && wasInFullscreenRef.current) {
+        setShowEscCancelModal(true);
+      }
+    };
+
+    syncFullscreen();
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen as EventListener);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen as EventListener);
+    };
+  }, [isExamActive]);
+
+  // Chỉ thoát toàn màn hình khi đổi route thực sự rời khỏi phòng thi (tránh React StrictMode double-mount cleanup)
+  useEffect(() => {
+    const handleRouteExitFullscreen = () => {
+      const hash = window.location.hash || '';
+      const stillInExamRoom = hash.includes('/exams/attempt/') || /^#\/exams\/\d+/.test(hash);
+      if (!stillInExamRoom) {
+        isIntentionalExitRef.current = true;
+        unlockExamEscapeKey();
+        void exitExamFullscreen();
+      }
+    };
+
+    window.addEventListener('hashchange', handleRouteExitFullscreen);
+    return () => window.removeEventListener('hashchange', handleRouteExitFullscreen);
+  }, []);
 
   // Format mm:ss
   const formatTime = (seconds: number) => {
@@ -436,66 +704,86 @@ export const StudentExamPage: React.FC<{
   };
 
   // ── Xử lý lưu nháp câu trả lời & Cắm cờ ─────────────────────────────────────
+  const persistAnswerDraft = (qId: number, userAnswer: string, isFlagged: boolean) => {
+    if (!attemptState) return;
+    const reqPromise = api
+      .patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
+        question_id: qId,
+        questionId: qId,
+        user_answer: userAnswer,
+        userAnswer,
+        is_flagged: isFlagged,
+        isFlagged,
+      })
+      .then(() => undefined)
+      .catch((err: any) => {
+        if (isRevokedApiError(err)) {
+          triggerExamRevoked();
+          return;
+        }
+        console.error('Lưu nháp câu trả lời thất bại:', err);
+        showToast(
+          err?.message || 'Chưa thể đồng bộ đáp án lên máy chủ. Hệ thống sẽ gửi lại khi nộp phần thi.',
+          'warning'
+        );
+      });
+
+    pendingSaveRequestsRef.current.add(reqPromise);
+    void reqPromise.finally(() => {
+      pendingSaveRequestsRef.current.delete(reqPromise);
+    });
+  };
+
   const handleSelectAnswer = async (userAnswer: string, targetQuestionId?: number) => {
+    if (isExamRevoked) return;
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
     if (!qId || !attemptState) return;
     const targetQ = activeQuestions.find((q) => q.id === qId);
     if (targetQ?.isExample) return;
 
-    const currentFlag = answersMap[qId]?.isFlagged || false;
+    const currentFlag = answersMapRef.current[qId]?.isFlagged || false;
+    const nextEntry = { userAnswer, isFlagged: currentFlag };
 
-    // Cập nhật state cục bộ ngay lập tức để giao diện mượt mà
+    // Cập nhật ref & state đồng bộ ngay lập tức (tránh race condition nếu học sinh bấm Nộp ngay sau đó)
+    answersMapRef.current = {
+      ...answersMapRef.current,
+      [qId]: nextEntry,
+    };
     setAnswersMap((prev) => ({
       ...prev,
-      [qId]: {
-        userAnswer,
-        isFlagged: currentFlag,
-      },
+      [qId]: nextEntry,
     }));
 
-    // Gửi ngầm lên máy chủ để đảm bảo không mất dữ liệu
-    try {
-      await api.patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
-        questionId: qId,
-        userAnswer,
-        isFlagged: currentFlag,
-      });
-    } catch (err) {
-      console.error('Lưu nháp câu trả lời thất bại:', err);
-    }
+    persistAnswerDraft(qId, userAnswer, currentFlag);
   };
 
   const handleToggleFlag = async (targetQuestionId?: number) => {
+    if (isExamRevoked) return;
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
     if (!qId || !attemptState) return;
     const targetQ = activeQuestions.find((q) => q.id === qId);
     if (targetQ?.isExample) return;
 
-    const currentAns = answersMap[qId]?.userAnswer || '';
-    const newFlag = !answersMap[qId]?.isFlagged;
+    const currentAns = answersMapRef.current[qId]?.userAnswer || '';
+    const newFlag = !answersMapRef.current[qId]?.isFlagged;
+    const nextEntry = { userAnswer: currentAns, isFlagged: newFlag };
 
+    answersMapRef.current = {
+      ...answersMapRef.current,
+      [qId]: nextEntry,
+    };
     setAnswersMap((prev) => ({
       ...prev,
-      [qId]: {
-        userAnswer: currentAns,
-        isFlagged: newFlag,
-      },
+      [qId]: nextEntry,
     }));
 
-    try {
-      await api.patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
-        questionId: qId,
-        userAnswer: currentAns,
-        isFlagged: newFlag,
-      });
-    } catch (err) {
-      console.error('Cập nhật trạng thái cắm cờ thất bại:', err);
-    }
+    persistAnswerDraft(qId, currentAns, newFlag);
   };
 
   // ── Xử lý nộp phần thi hiện tại & chuyển sang phần tiếp theo ────────────────
   const handleConfirmSubmitSection = async () => {
-    if (!attemptState || !activeSection) return;
+    const targetSection = activeSectionRef.current ?? activeSection;
+    if (!attemptState || !targetSection || isExamRevoked) return;
 
     try {
       setSubmittingSection(true);
@@ -503,15 +791,40 @@ export const StudentExamPage: React.FC<{
       // Dừng phát âm thanh nếu đang phát
       setActiveAudioTarget(null);
 
-      // Gửi yêu cầu nộp phần thi
+      // Đợi các request lưu nháp đang gửi dở hoàn tất trước khi nộp
+      if (pendingSaveRequestsRef.current.size > 0) {
+        await Promise.allSettled(Array.from(pendingSaveRequestsRef.current));
+      }
+
+      // Đóng gói toàn bộ đáp án mới nhất của phần đang nộp gửi thẳng trong body /submit
+      const latestMap = answersMapRef.current;
+      const answersPayload = (targetSection.questions || [])
+        .filter((q) => !q.isExample && latestMap[q.id] !== undefined)
+        .map((q) => {
+          const entry = latestMap[q.id];
+          return {
+            question_id: q.id,
+            questionId: q.id,
+            user_answer: entry.userAnswer !== '' ? entry.userAnswer : null,
+            userAnswer: entry.userAnswer !== '' ? entry.userAnswer : null,
+            is_flagged: Boolean(entry.isFlagged),
+            isFlagged: Boolean(entry.isFlagged),
+          };
+        });
+
+      // Gửi yêu cầu nộp phần thi kèm answers để Backend upsert nguyên tử trước khi chấm điểm
       const submitRes = await api.post<any>(
-        `/exams/attempts/${attemptState.attemptId}/sections/${activeSection.id}/submit`
+        `/exams/attempts/${attemptState.attemptId}/sections/${targetSection.id}/submit`,
+        { answers: answersPayload }
       );
 
       setShowSubmitModal(false);
 
       if (submitRes?.isCompleted) {
-        // Bài thi đã hoàn tất cả các phần! Lấy kết quả tổng quan
+        // Bài thi đã hoàn tất cả các phần! Dọn dữ liệu tạm, thoát fullscreen & lấy kết quả
+        isIntentionalExitRef.current = true;
+        clearAttemptPlayedAudio(attemptState.attemptId);
+        void exitExamFullscreen();
         const rawRes = await api.get<any>(
           `/exams/attempts/${attemptState.attemptId}/result`
         );
@@ -524,7 +837,13 @@ export const StudentExamPage: React.FC<{
         );
         const nextState = normalizeAttemptState(rawNextState);
         setAttemptState(nextState);
-        setAudioPlayCounts(nextState.currentSectionAudioPlayCounts || {});
+        setAudioPlayCounts(
+          mergeAudioCountsWithLocal(
+            attemptState.attemptId,
+            nextState,
+            nextState.currentSectionAudioPlayCounts
+          )
+        );
 
         // Reset câu hỏi về câu đầu tiên của phần mới
         setCurrentQuestionIndex(0);
@@ -541,6 +860,7 @@ export const StudentExamPage: React.FC<{
             };
           });
         }
+        answersMapRef.current = nextAnswers;
         setAnswersMap(nextAnswers);
 
         // Cập nhật bộ đếm sang phần mới -> Toàn bài tự động nhảy khớp ngay lập tức
@@ -550,6 +870,10 @@ export const StudentExamPage: React.FC<{
         setSectionTimeRemaining(nextRemainingSec);
       }
     } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return;
+      }
       console.error('Lỗi khi nộp phần thi:', err);
       showToast(err.message || 'Không thể nộp phần thi. Vui lòng thử lại.', 'error');
     } finally {
@@ -557,33 +881,46 @@ export const StudentExamPage: React.FC<{
     }
   };
 
+  handleConfirmSubmitRef.current = handleConfirmSubmitSection;
+
   const handleAutoSubmitSectionOnTimeout = async () => {
+    if (isExamRevoked) return;
     showToast(
-      `Đã hết thời gian làm bài của "${activeSection?.title || 'phần hiện tại'}". Hệ thống đang tự động khóa phần này và chuyển sang phần tiếp theo...`,
+      `Đã hết thời gian làm bài của "${activeSectionRef.current?.title || activeSection?.title || 'phần hiện tại'}". Hệ thống đang tự động khóa phần này và chuyển sang phần tiếp theo...`,
       'warning'
     );
-    await handleConfirmSubmitSection();
+    await handleConfirmSubmitRef.current();
   };
 
-  // ── Ghi nhận lượt nghe Audio bảo mật (tối đa 2 lượt, lưu DB chống F5) ──────
-  const handleRecordAudioPlay = async (target: string): Promise<boolean> => {
-    if (!attemptState || !activeSection) return false;
+  // ── Ghi nhận lượt nghe Audio bảo mật (chỉ 1 lần duy nhất, lưu DB + localStorage chống F5) ──
+  const handleRecordAudioPlay = async (target: string, audioUrl?: string | null): Promise<boolean> => {
+    if (!attemptState || !activeSection || isExamRevoked) return false;
     try {
       const res = await api.post<any>(
         `/exams/attempts/${attemptState.attemptId}/sections/${activeSection.id}/audio-play`,
         { target }
       );
-      const playCount = res?.data?.playCount ?? res?.playCount;
-      if (playCount !== undefined) {
-        setAudioPlayCounts((prev) => ({
-          ...prev,
-          [target]: playCount,
-        }));
-      }
+      markAttemptAudioPlayed(attemptState.attemptId, activeSection.id, target, audioUrl);
+      const playCount = res?.data?.playCount ?? res?.playCount ?? 1;
+      setAudioPlayCounts((prev) => ({
+        ...prev,
+        [target]: Math.max(prev[target] || 0, Number(playCount) || 1),
+      }));
       return true;
     } catch (err: any) {
+      if (isRevokedApiError(err)) {
+        triggerExamRevoked();
+        return false;
+      }
+      if (err?.status === 403) {
+        markAttemptAudioPlayed(attemptState.attemptId, activeSection.id, target, audioUrl);
+        setAudioPlayCounts((prev) => ({
+          ...prev,
+          [target]: Math.max(prev[target] || 0, 1),
+        }));
+      }
       console.error('Lỗi ghi nhận lượt nghe:', err);
-      showToast(err.message || 'Không thể phát đoạn âm thanh này.', 'error');
+      showToast(err.message || 'Mỗi tệp âm thanh chỉ được phát duy nhất 1 lần.', 'error');
       return false;
     }
   };
@@ -665,13 +1002,11 @@ export const StudentExamPage: React.FC<{
     const normalizedAns = String(rawAns || '').trim().toUpperCase();
 
     if (qType === 'TRUE_FALSE') {
-      const userAns = isExample
-        ? ['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(normalizedAns)
-          ? 'TRUE'
-          : ['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(normalizedAns)
-            ? 'FALSE'
-            : normalizedAns
-        : rawAns;
+      const userAns = ['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(normalizedAns)
+        ? 'TRUE'
+        : ['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(normalizedAns)
+          ? 'FALSE'
+          : normalizedAns;
 
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -741,7 +1076,7 @@ export const StudentExamPage: React.FC<{
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
               Đáp án mẫu
             </span>
-            <p className="font-serif font-semibold">{String(rawAns || '')}</p>
+            <ExamChineseText as="p" text={String(rawAns || '')} className="font-semibold" />
           </div>
         );
       }
@@ -756,7 +1091,8 @@ export const StudentExamPage: React.FC<{
             value={answersMap[q.id]?.userAnswer || ''}
             onChange={(e) => handleSelectAnswer(e.target.value, q.id)}
             placeholder="Gõ chữ Hán hoặc Pinyin..."
-            className="w-full p-4 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:border-[#BE123C] focus:ring-1 focus:ring-[#BE123C] font-serif bg-white"
+            style={EXAM_CHINESE_FONT_STYLE}
+            className="w-full p-4 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:border-[#BE123C] focus:ring-1 focus:ring-[#BE123C] bg-white leading-[1.75]"
           />
           <div className="text-right text-xs text-slate-400">
             {(answersMap[q.id]?.userAnswer || '').length} ký tự
@@ -808,14 +1144,17 @@ export const StudentExamPage: React.FC<{
                   {opt.key}
                 </span>
                 <div className="min-w-0">
-                  <span className="text-sm font-medium text-slate-900 font-serif break-words">
-                    {opt.text}
-                  </span>
+                  {opt.text && (
+                    <ExamChineseText
+                      text={opt.text}
+                      className="text-sm font-medium text-slate-900"
+                    />
+                  )}
                   {opt.imageUrl && (
                     <img
                       src={resolveMediaUrl(opt.imageUrl)}
                       alt="Option"
-                      className="w-12 h-12 rounded-lg object-cover border border-slate-200 mt-2"
+                      className={`w-12 h-12 rounded-lg object-cover border border-slate-200 ${opt.text ? 'mt-2' : ''}`}
                     />
                   )}
                 </div>
@@ -847,9 +1186,49 @@ export const StudentExamPage: React.FC<{
 
   const unansweredCount = gradableQuestions.length - answeredCount;
 
+  const renderExamRevokedModal = () => (
+    <div
+      className="fixed inset-0 z-[100] bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exam-revoked-title"
+    >
+      <div className="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border border-rose-200 space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
+          <AlertTriangle className="w-6 h-6" />
+        </div>
+        <div className="space-y-1.5">
+          <h3 id="exam-revoked-title" className="text-base font-bold text-stone-900">
+            Đề thi đã bị thu hồi
+          </h3>
+          <p className="text-xs text-stone-600 leading-relaxed">
+            Đề thi này vừa được biên tập viên thu hồi về bản nháp nên phiên làm bài hiện tại đã dừng lại. Vui lòng thoát ra ngoài và quay lại sau.
+          </p>
+        </div>
+        <div className="flex items-center justify-end pt-2">
+          <button
+            type="button"
+            onClick={handleExitToExamList}
+            className="px-5 py-2.5 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800 shadow transition-colors"
+          >
+            Thoát
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
   // ──────────────────────────────────────────────────────────────────────────
   // VIEW: LOADING / ERROR
   // ──────────────────────────────────────────────────────────────────────────
+  if (isExamRevoked && !attemptState) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5]">
+        {renderExamRevokedModal()}
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center p-6 text-stone-800">
@@ -875,7 +1254,7 @@ export const StudentExamPage: React.FC<{
           {error || 'Đề thi không tồn tại hoặc đã bị gỡ bỏ.'}
         </p>
         <button
-          onClick={onBack || (() => { window.location.hash = '#/exams'; })}
+          onClick={handleExitToExamList}
           className="mt-5 px-5 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 shadow"
         >
           Quay lại danh sách đề thi
@@ -892,30 +1271,25 @@ export const StudentExamPage: React.FC<{
       <div className="min-h-screen bg-[#FAF8F5] text-stone-900 font-sans pb-24">
         {/* Header Kết quả */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-6 py-4 shadow-sm">
-          <div className="max-w-5xl mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              {onBack && (
-                <button
-                  onClick={onBack}
-                  className="p-2 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors"
-                >
-                  <ArrowLeft className="w-5 h-5" />
-                </button>
-              )}
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">
-                  Kết Quả Thi Thử HSK
-                </span>
-                <h1 className="text-lg font-bold text-stone-900">{attemptResult.examTitle}</h1>
-              </div>
-            </div>
-
+          <div className="max-w-5xl mx-auto flex flex-wrap items-center gap-4">
             <button
-              onClick={onBack || (() => { window.location.hash = '#/exams'; })}
-              className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition-colors shadow"
+              type="button"
+              onClick={handleExitToExamList}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50/90 hover:bg-stone-100 hover:border-stone-300 text-stone-700 hover:text-stone-900 text-xs font-semibold transition-colors shrink-0"
+              title="Quay lại Mô phỏng thi thật"
             >
-              Về Danh Sách Đề Thi
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span>Về danh sách đề thi</span>
             </button>
+            <div className="h-6 w-px bg-stone-200 hidden sm:block" />
+            <div className="min-w-0">
+              <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">
+                Kết Quả Thi Thử HSK
+              </span>
+              <h1 className="text-lg font-bold text-stone-900 truncate">
+                {attemptResult.examTitle}
+              </h1>
+            </div>
           </div>
         </header>
 
@@ -1033,20 +1407,29 @@ export const StudentExamPage: React.FC<{
                             </div>
                           )}
 
-                          <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                          {q.promptText && (
+                            <ExamChineseText
+                              as="p"
+                              text={q.promptText}
+                              className="text-sm font-medium text-stone-900"
+                            />
+                          )}
 
                           <div className="p-3 rounded-xl border bg-emerald-50/60 border-emerald-300">
                             <span className="text-[11px] font-semibold text-emerald-700 block mb-1">
                               Đáp án mẫu:
                             </span>
-                            <span className="font-bold text-sm text-emerald-900">
+                            <span
+                              style={EXAM_CHINESE_FONT_STYLE}
+                              className="font-bold text-sm text-emerald-900 whitespace-pre-line break-words leading-[1.75]"
+                            >
                               {formatAnswerDisplay(q.correctAnswer, q.questionType)}
                             </span>
                           </div>
 
                           {q.explanation && (
-                            <div className="p-3 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs">
-                              <strong>💡 Giải thích mẫu:</strong> {q.explanation}
+                            <div className="p-3 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs leading-[1.75]">
+                              <strong>💡 Giải thích mẫu:</strong> <ExamChineseText text={q.explanation} />
                             </div>
                           )}
                         </div>
@@ -1093,7 +1476,13 @@ export const StudentExamPage: React.FC<{
                         </div>
                       )}
 
-                      <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                      {q.promptText && (
+                        <ExamChineseText
+                          as="p"
+                          text={q.promptText}
+                          className="text-sm font-medium text-stone-900"
+                        />
+                      )}
 
                       {/* Hiển thị câu trả lời của thí sinh vs Đáp án đúng */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
@@ -1106,7 +1495,10 @@ export const StudentExamPage: React.FC<{
                           <span className="text-[11px] font-semibold text-stone-500 block mb-1">
                             Đáp án bạn đã chọn:
                           </span>
-                          <span className="font-bold text-sm text-stone-900">
+                          <span
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="font-bold text-sm text-stone-900 whitespace-pre-line break-words leading-[1.75]"
+                          >
                             {formatAnswerDisplay(q.userAnswer, q.questionType)}
                           </span>
                         </div>
@@ -1115,7 +1507,10 @@ export const StudentExamPage: React.FC<{
                           <span className="text-[11px] font-semibold text-emerald-700 block mb-1">
                             Đáp án đúng chuẩn:
                           </span>
-                          <span className="font-bold text-sm text-emerald-900">
+                          <span
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="font-bold text-sm text-emerald-900 whitespace-pre-line break-words leading-[1.75]"
+                          >
                             {formatAnswerDisplay(q.correctAnswer, q.questionType)}
                           </span>
                         </div>
@@ -1123,8 +1518,8 @@ export const StudentExamPage: React.FC<{
 
                       {/* Lời giải thích */}
                       {q.explanation && (
-                        <div className="p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-xs mt-2">
-                          <strong>💡 Lời giải / Bản dịch:</strong> {q.explanation}
+                        <div className="p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-xs mt-2 leading-[1.75]">
+                          <strong>💡 Lời giải / Bản dịch:</strong> <ExamChineseText text={q.explanation} />
                         </div>
                       )}
                     </div>
@@ -1143,20 +1538,30 @@ export const StudentExamPage: React.FC<{
   // ──────────────────────────────────────────────────────────────────────────
   // VIEW: PHÒNG THI CHÍNH (THI TUẦN TỰ TỪNG PHẦN - GIAO DIỆN CHUẨN TỐI GIẢN)
   // ──────────────────────────────────────────────────────────────────────────
-  const isLastSection = activeSection?.orderIndex === attemptState.sections.length;
+  const activeSectionIdx = activeSection
+    ? attemptState.sections.findIndex((s) => s.id === activeSection.id)
+    : -1;
+  const isLastSection =
+    activeSectionIdx !== -1 && activeSectionIdx === attemptState.sections.length - 1;
   const sectionShortName =
     activeSection?.sectionType === 'LISTENING'
       ? 'Nghe'
       : activeSection?.sectionType === 'READING'
         ? 'Đọc'
-        : 'Viết';
-  const submitButtonLabel = isLastSection ? 'Nộp bài thi' : `Nộp phần ${sectionShortName}`;
-  const bottomSubmitLabel = isLastSection
-    ? 'Nộp bài thi'
-    : `Hoàn tất & Nộp phần ${sectionShortName}`;
+        : activeSection?.sectionType === 'WRITING'
+          ? 'Viết'
+          : '';
+  const submitButtonLabel =
+    isLastSection || !sectionShortName ? 'Nộp bài thi' : `Nộp phần ${sectionShortName}`;
+  const bottomSubmitLabel =
+    isLastSection || !sectionShortName
+      ? 'Nộp bài thi'
+      : `Hoàn tất & Nộp phần ${sectionShortName}`;
+
+  const isFullscreenBlocked = isExamActive && showEscCancelModal;
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200">
+    <div className="exam-fullscreen-root h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200 relative">
       {/* Toast thông báo in-app (thay thế window.alert) */}
       {toastMessage && (
         <div
@@ -1187,15 +1592,15 @@ export const StudentExamPage: React.FC<{
       )}
 
       {/* HEADER PHÒNG THI */}
-      <header className="shrink-0 z-40 bg-white border-b border-slate-200/80 px-6 py-3">
+      <header className={`shrink-0 z-40 bg-white border-b border-slate-200/80 px-6 py-3 transition-all duration-200 ${isFullscreenBlocked ? 'blur-md pointer-events-none select-none' : ''}`}>
         <div className="flex items-center justify-between gap-4">
           {/* Trái: Nút tròn đỏ đô mũi tên ← + Tiêu đề đề thi + Tên phần */}
           <div className="flex items-center gap-3.5 min-w-0">
             <button
               type="button"
-              onClick={() => setShowExitModal(true)}
+              onClick={() => setShowEscCancelModal(true)}
               className="w-9 h-9 rounded-full bg-[#BE123C] hover:bg-rose-800 text-white flex items-center justify-center transition-colors shrink-0 shadow-xs"
-              title="Rời phòng thi"
+              title="Thoát bài thi"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -1232,7 +1637,7 @@ export const StudentExamPage: React.FC<{
       </header>
 
       {/* NỘI DUNG CHÍNH: 2 CỘT KHÓA CHIỀU CAO */}
-      <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden w-full">
+      <main className={`flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden w-full transition-all duration-200 ${isFullscreenBlocked ? 'blur-md pointer-events-none select-none' : ''}`}>
         {/* CỘT TRÁI: FLEXBOX 2 TẦNG (AUDIO CỐ ĐỊNH + CÂU HỎI CUỘN ĐỘC LẬP) */}
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#FAF7F7]">
           {/* TẦNG 1 — THANH PHÁT AUDIO TỔNG QUÁT GHIM CỐ ĐỊNH Ở TRÊN (NGOÀI VÙNG CUỘN) */}
@@ -1243,8 +1648,9 @@ export const StudentExamPage: React.FC<{
                   audioUrl={attemptState.activeSectionAudioUrl!}
                   target="section"
                   playCount={audioPlayCounts['section'] || 0}
-                  maxPlays={2}
-                  onPlayStart={handleRecordAudioPlay}
+                  maxPlays={1}
+                  strictSinglePlay={true}
+                  onPlayStart={(t) => handleRecordAudioPlay(t, attemptState.activeSectionAudioUrl)}
                   activeAudioTarget={activeAudioTarget}
                   onActiveAudioChange={setActiveAudioTarget}
                 />
@@ -1338,8 +1744,9 @@ export const StudentExamPage: React.FC<{
                                   audioUrl={q.audioUrl}
                                   target={`q_${q.id}`}
                                   playCount={audioPlayCounts[`q_${q.id}`] || 0}
-                                  maxPlays={2}
-                                  onPlayStart={handleRecordAudioPlay}
+                                  maxPlays={1}
+                                  strictSinglePlay={true}
+                                  onPlayStart={(t) => handleRecordAudioPlay(t, q.audioUrl)}
                                   activeAudioTarget={activeAudioTarget}
                                   onActiveAudioChange={setActiveAudioTarget}
                                   compact={true}
@@ -1368,9 +1775,11 @@ export const StudentExamPage: React.FC<{
 
                               {/* Đề bài */}
                               {q.promptText && (
-                                <p className="text-base md:text-lg font-serif font-medium text-slate-900 leading-relaxed">
-                                  {q.promptText}
-                                </p>
+                                <ExamChineseText
+                                  as="p"
+                                  text={q.promptText}
+                                  className="text-base md:text-lg font-medium text-slate-900"
+                                />
                               )}
 
                               {/* Lựa chọn đáp án */}
@@ -1378,8 +1787,8 @@ export const StudentExamPage: React.FC<{
 
                               {/* Giải thích mẫu (nếu là câu mẫu có lời giải ngắn) */}
                               {isExample && q.explanation && (
-                                <div className="p-3 rounded-xl bg-amber-100/60 border border-amber-200 text-xs text-amber-950 leading-relaxed">
-                                  <strong>💡 Giải thích mẫu:</strong> {q.explanation}
+                                <div className="p-3 rounded-xl bg-amber-100/60 border border-amber-200 text-xs text-amber-950 leading-[1.75]">
+                                  <strong>💡 Giải thích mẫu:</strong> <ExamChineseText text={q.explanation} />
                                 </div>
                               )}
                             </div>
@@ -1598,36 +2007,64 @@ export const StudentExamPage: React.FC<{
         </div>
       )}
 
-      {/* MODAL XÁC NHẬN RỜI PHÒNG THI */}
-      {showExitModal && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white max-w-sm w-full rounded-3xl p-6 shadow-2xl border border-stone-200 space-y-4">
-            <h3 className="text-base font-bold text-stone-900">Rời khỏi phòng thi?</h3>
-            <p className="text-xs text-stone-500 leading-relaxed">
-              Bạn có thể quay lại sau để tiếp tục làm bài thi, nhưng{' '}
-              <strong>thời gian làm bài của phần này vẫn tiếp tục trôi</strong> và sẽ tự động nộp khi hết giờ.
-            </p>
-            <div className="flex items-center justify-end gap-2.5 pt-2">
+      {/* MODAL XÁC NHẬN RỜI KHỎI BÀI THI (KHI BẤM ESC HOẶC NÚT THOÁT) */}
+      {isExamActive && showEscCancelModal && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white max-w-md w-full rounded-3xl p-6 sm:p-7 shadow-2xl border border-rose-200 space-y-5"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                  Bạn muốn rời khỏi bài thi?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Nếu rời khỏi ngay lúc này, lần làm bài sẽ bị hủy và{' '}
+                  <strong className="text-rose-700">
+                    toàn bộ các lựa chọn bạn đã làm sẽ không được giữ lại
+                  </strong>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
               <button
-                onClick={() => setShowExitModal(false)}
-                className="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50"
+                type="button"
+                disabled={cancellingAttempt}
+                onClick={handleCancelAttemptAndExit}
+                className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition-colors disabled:opacity-50"
               >
-                Ở lại làm tiếp
+                {cancellingAttempt ? 'Đang thoát bài...' : 'Thoát bài thi'}
               </button>
               <button
-                onClick={() => {
-                  setShowExitModal(false);
-                  if (onBack) onBack();
-                  else window.location.hash = '#/exams';
-                }}
-                className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800"
+                type="button"
+                disabled={cancellingAttempt}
+                onClick={handleResumeFullscreen}
+                className="px-5 py-2.5 rounded-xl bg-[#BE123C] hover:bg-rose-800 text-white text-xs font-semibold shadow-sm transition-colors disabled:opacity-50"
               >
-                Rời phòng thi
+                Tiếp tục làm bài
               </button>
             </div>
           </div>
         </div>
       )}
+
+      {/* MODAL CẢNH BÁO THU HỒI ĐỀ THI BẮT BUỘC */}
+      {isExamRevoked && renderExamRevokedModal()}
 
       {/* MODAL PHÓNG TO HÌNH ẢNH */}
       {enlargedImage && (

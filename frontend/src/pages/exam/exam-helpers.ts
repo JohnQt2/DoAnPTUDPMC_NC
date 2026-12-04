@@ -70,7 +70,11 @@ export function normalizeMcqOptions(rawOptions?: any[] | null): OptionItem[] {
     cleaned.push({
       key: MCQ_KEYS[i],
       text: typeof opt?.text === 'string' ? opt.text : (opt?.text ? String(opt.text) : ''),
-      imageUrl: opt?.imageUrl ? String(opt.imageUrl) : undefined,
+      imageUrl: opt?.imageUrl
+        ? String(opt.imageUrl)
+        : opt?.image_url
+        ? String(opt.image_url)
+        : undefined,
     });
   }
 
@@ -149,4 +153,124 @@ export function formatAnswerDisplay(
     return 'Sai (错)';
   }
   return trimmed;
+}
+
+export function isDocumentFullscreen(): boolean {
+  if (typeof document === 'undefined') return false;
+  const doc = document as any;
+  return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+}
+
+export async function requestExamFullscreen(): Promise<boolean> {
+  if (typeof document === 'undefined') return false;
+  const doc = document as any;
+  const el = document.documentElement as any;
+  if (doc.fullscreenElement || doc.webkitFullscreenElement) return true;
+  try {
+    if (typeof el.requestFullscreen === 'function') {
+      try {
+        await el.requestFullscreen({ navigationUI: 'hide' });
+      } catch {
+        await el.requestFullscreen();
+      }
+      return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+    }
+    if (typeof el.webkitRequestFullscreen === 'function') {
+      el.webkitRequestFullscreen();
+      return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+export async function exitExamFullscreen(): Promise<void> {
+  unlockExamEscapeKey();
+  if (typeof document === 'undefined') return;
+  const doc = document as any;
+  if (!doc.fullscreenElement && !doc.webkitFullscreenElement) return;
+  try {
+    if (typeof doc.exitFullscreen === 'function') {
+      await doc.exitFullscreen();
+    } else if (typeof doc.webkitExitFullscreen === 'function') {
+      doc.webkitExitFullscreen();
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export async function lockExamEscapeKey(): Promise<boolean> {
+  if (typeof navigator === 'undefined') return false;
+  const keyboard = (navigator as any).keyboard;
+  if (!keyboard || typeof keyboard.lock !== 'function') return false;
+  try {
+    await keyboard.lock(['Escape']);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function unlockExamEscapeKey(): void {
+  if (typeof navigator === 'undefined') return;
+  const keyboard = (navigator as any).keyboard;
+  if (!keyboard || typeof keyboard.unlock !== 'function') return;
+  try {
+    keyboard.unlock();
+  } catch {
+    // ignore
+  }
+}
+
+function getAttemptAudioStorageKey(attemptId: number): string {
+  return `hanzi4u_exam_audio_played_${attemptId}`;
+}
+
+export function buildAudioStorageToken(
+  sectionId: number,
+  target: string,
+  audioUrl?: string | null
+): string {
+  return `${sectionId}::${target}::${(audioUrl || '').trim()}`;
+}
+
+export function loadAttemptPlayedAudioMap(attemptId: number): Record<string, number> {
+  if (typeof window === 'undefined' || !attemptId) return {};
+  try {
+    const raw = window.localStorage.getItem(getAttemptAudioStorageKey(attemptId));
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function markAttemptAudioPlayed(
+  attemptId: number,
+  sectionId: number,
+  target: string,
+  audioUrl?: string | null
+): void {
+  if (typeof window === 'undefined' || !attemptId || !target) return;
+  try {
+    const current = loadAttemptPlayedAudioMap(attemptId);
+    const token = buildAudioStorageToken(sectionId, target, audioUrl);
+    current[token] = 1;
+    current[`${sectionId}::${target}`] = 1;
+    window.localStorage.setItem(getAttemptAudioStorageKey(attemptId), JSON.stringify(current));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function clearAttemptPlayedAudio(attemptId: number): void {
+  if (typeof window === 'undefined' || !attemptId) return;
+  try {
+    window.localStorage.removeItem(getAttemptAudioStorageKey(attemptId));
+  } catch {
+    // ignore
+  }
 }

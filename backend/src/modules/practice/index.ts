@@ -1,0 +1,11 @@
+export { practiceRoutes } from './routes/practice.routes';
+export { practiceAdminRoutes } from './routes/practice-admin.routes';
+export { practiceController } from './controllers/practice.controller';
+export { practiceAdminController } from './controllers/practice-admin.controller';
+export { practiceService } from './services/practice.service';
+export { practiceAdminService } from './services/practice-admin.service';
+export * from './dto/practice.dto';
+export * from './dto/practice-admin.dto';
+export * from './practice.types';
+export * from './practice.mapper';
+export * from './practice.validation';

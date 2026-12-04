@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { curriculumService } from './curriculum.service';
+import { recordAdminAuditLog } from '../../shared/audit/audit-log.service';
 import {
   CreateCourseDto,
   UpdateCourseDto,
@@ -40,6 +41,13 @@ export class CurriculumController {
     try {
       const dto = CreateCourseDto.parse(req.body);
       const course = await curriculumService.createCourse(dto);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'CREATE_COURSE',
+        targetEntity: 'Courses',
+        targetId: course.courseId,
+        newValue: { title: course.title, level: course.level },
+      });
       res.status(201).json({ success: true, data: course });
     } catch (err) {
       next(err);
@@ -51,6 +59,13 @@ export class CurriculumController {
       const courseId = parseInt(req.params.id, 10);
       const dto = UpdateCourseDto.parse(req.body);
       const course = await curriculumService.updateCourse(courseId, dto);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'UPDATE_COURSE',
+        targetEntity: 'Courses',
+        targetId: course.courseId,
+        newValue: { title: course.title, level: course.level },
+      });
       res.status(200).json({ success: true, data: course });
     } catch (err) {
       next(err);
@@ -61,6 +76,13 @@ export class CurriculumController {
     try {
       const courseId = parseInt(req.params.id, 10);
       const result = await curriculumService.publishCourse(courseId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'PUBLISH_COURSE',
+        targetEntity: 'Courses',
+        targetId: courseId,
+        newValue: { isPublished: (result as any)?.is_published },
+      });
       res.status(200).json({ success: true, data: result });
     } catch (err) {
       next(err);
@@ -71,6 +93,12 @@ export class CurriculumController {
     try {
       const courseId = parseInt(req.params.id, 10);
       const result = await curriculumService.deleteCourse(courseId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'DELETE_COURSE',
+        targetEntity: 'Courses',
+        targetId: courseId,
+      });
       res.status(200).json({ success: true, data: result });
     } catch (err) {
       next(err);

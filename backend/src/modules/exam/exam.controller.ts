@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { examService } from './exam.service';
 import { AppError } from '../../shared/errors/app-error';
 import { mediaStorageService } from '../../shared/storage/media-storage.service';
+import { recordAdminAuditLog } from '../../shared/audit/audit-log.service';
 
 export class ExamController {
   /**
@@ -82,6 +83,14 @@ export class ExamController {
     try {
       const userId = (req as any).user?.user_id || (req as any).user?.userId;
       const data = await examService.saveExam(req.body, userId);
+      void recordAdminAuditLog({
+        req,
+        userId,
+        actionType: 'CREATE_EXAM',
+        targetEntity: 'Exam',
+        targetId: data.id,
+        newValue: { code: data.code, title: data.title, hskLevel: data.hsk_level, status: data.status },
+      });
 
       res.status(201).json({
         success: true,
@@ -105,6 +114,14 @@ export class ExamController {
 
       const userId = (req as any).user?.user_id || (req as any).user?.userId;
       const data = await examService.saveExam(req.body, userId, examId);
+      void recordAdminAuditLog({
+        req,
+        userId,
+        actionType: 'UPDATE_EXAM',
+        targetEntity: 'Exam',
+        targetId: data.id,
+        newValue: { code: data.code, title: data.title, hskLevel: data.hsk_level, status: data.status },
+      });
 
       res.json({
         success: true,
@@ -137,6 +154,13 @@ export class ExamController {
       }
 
       const data = await examService.publishExam(examId, status);
+      void recordAdminAuditLog({
+        req,
+        actionType: data.status === 'PUBLISHED' ? 'PUBLISH_EXAM' : 'UNPUBLISH_EXAM',
+        targetEntity: 'Exam',
+        targetId: data.id,
+        newValue: { code: data.code, title: data.title, status: data.status },
+      });
 
       res.json({
         success: true,
@@ -180,6 +204,12 @@ export class ExamController {
     try {
       const examId = parseInt(req.params.examId || req.params.id, 10);
       await examService.deleteExam(examId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'DELETE_EXAM',
+        targetEntity: 'Exam',
+        targetId: examId,
+      });
 
       res.json({
         success: true,

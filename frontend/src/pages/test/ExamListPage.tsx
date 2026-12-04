@@ -472,6 +472,26 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
   useEffect(() => {
     loadAllExamData();
+    const onFocus = () => {
+      void loadAllExamData(false);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void loadAllExamData(false);
+      }
+    };
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void loadAllExamData(false);
+      }
+    }, 15000);
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [loadAllExamData]);
 
   // Close Attempt Detail Modal on Escape
@@ -746,8 +766,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             onClick={() => loadAllExamData(true)}
             disabled={refreshing}
             className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full glass-light border text-xs font-bold transition-all cursor-pointer disabled:opacity-65 ${justRefreshed
-                ? 'border-emerald-300 text-emerald-700 dark:border-emerald-700 dark:text-emerald-300 bg-emerald-50/75 dark:bg-emerald-950/35'
-                : 'border-[#1C1917]/10 dark:border-white/12 text-slate-600 hover:text-[#1C1917] hover:bg-white'
+              ? 'border-emerald-300 text-emerald-700 dark:border-emerald-700 dark:text-emerald-300 bg-emerald-50/75 dark:bg-emerald-950/35'
+              : 'border-[#1C1917]/10 dark:border-white/12 text-slate-600 hover:text-[#1C1917] hover:bg-white'
               }`}
           >
             {justRefreshed ? (
@@ -883,8 +903,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                         {ex.user_best_score !== null && (
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${ex.user_passed
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                                : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
                               }`}
                           >
                             Cao nhất: {formatScore(ex.user_best_score)}/{formatScore(ex.total_score)}đ
@@ -968,8 +988,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       {exam.userBestScore !== null && (
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${exam.userPassed
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
                             }`}
                         >
                           Cao nhất: {Math.round(exam.userBestScore)}%
@@ -1069,8 +1089,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   </div>
                   <span
                     className={`px-3 py-1 rounded-xl text-sm font-black shrink-0 tabular-nums ${att.is_passed
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                      : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
                       }`}
                   >
                     {formatScore(att.total_score)}/{formatScore(att.max_score)}
@@ -1104,8 +1124,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   </div>
                   <span
                     className={`px-3 py-1 rounded-xl text-sm font-black shrink-0 ${passed
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                      : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
                       }`}
                   >
                     {score}%
@@ -1147,8 +1167,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                     {attemptDetail && (
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${attemptDetail.is_passed
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
                           }`}
                       >
                         {attemptDetail.is_passed ? 'Đã đạt' : 'Chưa đạt'}
@@ -1242,8 +1262,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                           type="button"
                           onClick={() => setAttemptFilter(tab.id)}
                           className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${attemptFilter === tab.id
-                              ? 'bg-[#C41E3A] text-white'
-                              : 'bg-white/75 dark:bg-slate-800 text-slate-600 hover:bg-white'
+                            ? 'bg-[#C41E3A] text-white'
+                            : 'bg-white/75 dark:bg-slate-800 text-slate-600 hover:bg-white'
                             }`}
                         >
                           {tab.label}
@@ -1262,8 +1282,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                           <div
                             key={q.question_id}
                             className={`p-3.5 rounded-2xl border space-y-1.5 ${q.is_correct
-                                ? 'bg-emerald-50/45 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/50'
-                                : 'bg-rose-50/45 dark:bg-rose-950/20 border-rose-200/70 dark:border-rose-800/50'
+                              ? 'bg-emerald-50/45 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/50'
+                              : 'bg-rose-50/45 dark:bg-rose-950/20 border-rose-200/70 dark:border-rose-800/50'
                               }`}
                           >
                             <div className="flex items-center justify-between gap-2">

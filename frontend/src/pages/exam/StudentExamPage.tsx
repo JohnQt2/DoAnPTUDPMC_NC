@@ -12,6 +12,10 @@ import {
   exitExamFullscreen,
   lockExamEscapeKey,
   unlockExamEscapeKey,
+  buildAudioStorageToken,
+  loadAttemptPlayedAudioMap,
+  markAttemptAudioPlayed,
+  clearAttemptPlayedAudio,
 } from './exam-helpers';
 import {
   Clock,
@@ -269,6 +273,8 @@ export const StudentExamPage: React.FC<{
   const [cancellingAttempt, setCancellingAttempt] = useState(false);
   const isIntentionalExitRef = useRef(false);
   const wasInFullscreenRef = useRef(isDocumentFullscreen());
+  const attemptIdRef = useRef<number | null>(null);
+  attemptIdRef.current = attemptState?.attemptId ?? null;
   const [toastMessage, setToastMessage] = useState<{
     text: string;
     type: 'info' | 'error' | 'warning' | 'success';
@@ -316,6 +322,9 @@ export const StudentExamPage: React.FC<{
   const triggerExamRevoked = useCallback(() => {
     isIntentionalExitRef.current = true;
     unlockExamEscapeKey();
+    if (attemptIdRef.current) {
+      clearAttemptPlayedAudio(attemptIdRef.current);
+    }
     setIsExamRevoked(true);
     setActiveAudioTarget(null);
     setShowSubmitModal(false);
@@ -358,6 +367,7 @@ export const StudentExamPage: React.FC<{
     setCancellingAttempt(true);
     try {
       await api.post(`/exams/attempts/${attemptState.attemptId}/cancel`);
+      clearAttemptPlayedAudio(attemptState.attemptId);
       isIntentionalExitRef.current = true;
       unlockExamEscapeKey();
       setActiveAudioTarget(null);
@@ -390,9 +400,40 @@ export const StudentExamPage: React.FC<{
   const sectionDeadlineRef = useRef<number>(0);
   const autoSubmittedSectionIdRef = useRef<number | null>(null);
 
-  // Audio Play Tracking (chống F5, giới hạn tối đa 2 lượt)
+  // Audio Play Tracking (chỉ nghe duy nhất 1 lần/file, đồng bộ DB + localStorage chống F5)
   const [audioPlayCounts, setAudioPlayCounts] = useState<Record<string, number>>({});
   const [activeAudioTarget, setActiveAudioTarget] = useState<string | null>(null);
+
+  const mergeAudioCountsWithLocal = useCallback(
+    (attId: number, state: AttemptState, serverCounts?: Record<string, number>): Record<string, number> => {
+      const merged: Record<string, number> = { ...(serverCounts || {}) };
+      const activeSec = state.sections.find((s) => s.status === 'IN_PROGRESS');
+      if (!attId || !activeSec) return merged;
+
+      const localMap = loadAttemptPlayedAudioMap(attId);
+      const secAudioUrl = state.activeSectionAudioUrl;
+      if (
+        localMap[buildAudioStorageToken(activeSec.id, 'section', secAudioUrl)] ||
+        localMap[`${activeSec.id}::section`]
+      ) {
+        merged['section'] = Math.max(merged['section'] || 0, 1);
+      }
+
+      activeSec.questions.forEach((q) => {
+        if (!q.audioUrl) return;
+        const tKey = `q_${q.id}`;
+        if (
+          localMap[buildAudioStorageToken(activeSec.id, tKey, q.audioUrl)] ||
+          localMap[`${activeSec.id}::${tKey}`]
+        ) {
+          merged[tKey] = Math.max(merged[tKey] || 0, 1);
+        }
+      });
+
+      return merged;
+    },
+    []
+  );
   const [highlightedQuestionId, setHighlightedQuestionId] = useState<number | null>(null);
   const questionListScrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -400,6 +441,10 @@ export const StudentExamPage: React.FC<{
   const [answersMap, setAnswersMap] = useState<
     Record<number, { userAnswer: string; isFlagged: boolean }>
   >({});
+  const answersMapRef = useRef<Record<number, { userAnswer: string; isFlagged: boolean }>>({});
+  const pendingSaveRequestsRef = useRef<Set<Promise<void>>>(new Set());
+  const activeSectionRef = useRef<StudentSection | null>(null);
+  const handleConfirmSubmitRef = useRef<() => Promise<void>>(async () => {});
 
   // ── Khởi tạo phòng thi ─────────────────────────────────────────────────────
   const initializeExam = useCallback(async () => {
@@ -422,9 +467,10 @@ export const StudentExamPage: React.FC<{
 
       const stateRes = normalizeAttemptState(rawState);
 
-      // Nếu đã hoàn tất, tự động chuyển sang trang kết quả
+      // Nếu đã hoàn tất, tự động chuyển sang trang kết quả & dọn dữ liệu lưu tạm
       if (stateRes.status === 'COMPLETED') {
         isIntentionalExitRef.current = true;
+        clearAttemptPlayedAudio(attemptId);
         void exitExamFullscreen();
         const rawResult = await api.get<any>(
           `/exams/attempts/${attemptId}/result`
@@ -437,7 +483,9 @@ export const StudentExamPage: React.FC<{
       }
 
       setAttemptState(stateRes);
-      setAudioPlayCounts(stateRes.currentSectionAudioPlayCounts || {});
+      setAudioPlayCounts(
+        mergeAudioCountsWithLocal(attemptId, stateRes, stateRes.currentSectionAudioPlayCounts)
+      );
 
       // Đồng bộ câu trả lời hiện tại (chỉ lưu câu hỏi thật, không đưa câu mẫu vào answersMap)
       const initAnswers: Record<number, { userAnswer: string; isFlagged: boolean }> = {};
@@ -451,6 +499,7 @@ export const StudentExamPage: React.FC<{
           };
         });
       }
+      answersMapRef.current = initAnswers;
       setAnswersMap(initAnswers);
 
       // Khởi tạo bộ đếm duy nhất từ thời gian thực tế còn lại trên máy chủ (chống F5 & lệch đồng hồ)
@@ -487,6 +536,8 @@ export const StudentExamPage: React.FC<{
       null
     );
   }, [attemptState]);
+
+  activeSectionRef.current = activeSection;
 
   const activeQuestions = useMemo(() => {
     return activeSection?.questions || [];
@@ -653,6 +704,36 @@ export const StudentExamPage: React.FC<{
   };
 
   // ── Xử lý lưu nháp câu trả lời & Cắm cờ ─────────────────────────────────────
+  const persistAnswerDraft = (qId: number, userAnswer: string, isFlagged: boolean) => {
+    if (!attemptState) return;
+    const reqPromise = api
+      .patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
+        question_id: qId,
+        questionId: qId,
+        user_answer: userAnswer,
+        userAnswer,
+        is_flagged: isFlagged,
+        isFlagged,
+      })
+      .then(() => undefined)
+      .catch((err: any) => {
+        if (isRevokedApiError(err)) {
+          triggerExamRevoked();
+          return;
+        }
+        console.error('Lưu nháp câu trả lời thất bại:', err);
+        showToast(
+          err?.message || 'Chưa thể đồng bộ đáp án lên máy chủ. Hệ thống sẽ gửi lại khi nộp phần thi.',
+          'warning'
+        );
+      });
+
+    pendingSaveRequestsRef.current.add(reqPromise);
+    void reqPromise.finally(() => {
+      pendingSaveRequestsRef.current.delete(reqPromise);
+    });
+  };
+
   const handleSelectAnswer = async (userAnswer: string, targetQuestionId?: number) => {
     if (isExamRevoked) return;
     const qId = targetQuestionId ?? activeQuestions[currentQuestionIndex]?.id;
@@ -660,31 +741,20 @@ export const StudentExamPage: React.FC<{
     const targetQ = activeQuestions.find((q) => q.id === qId);
     if (targetQ?.isExample) return;
 
-    const currentFlag = answersMap[qId]?.isFlagged || false;
+    const currentFlag = answersMapRef.current[qId]?.isFlagged || false;
+    const nextEntry = { userAnswer, isFlagged: currentFlag };
 
-    // Cập nhật state cục bộ ngay lập tức để giao diện mượt mà
+    // Cập nhật ref & state đồng bộ ngay lập tức (tránh race condition nếu học sinh bấm Nộp ngay sau đó)
+    answersMapRef.current = {
+      ...answersMapRef.current,
+      [qId]: nextEntry,
+    };
     setAnswersMap((prev) => ({
       ...prev,
-      [qId]: {
-        userAnswer,
-        isFlagged: currentFlag,
-      },
+      [qId]: nextEntry,
     }));
 
-    // Gửi ngầm lên máy chủ để đảm bảo không mất dữ liệu
-    try {
-      await api.patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
-        questionId: qId,
-        userAnswer,
-        isFlagged: currentFlag,
-      });
-    } catch (err: any) {
-      if (isRevokedApiError(err)) {
-        triggerExamRevoked();
-        return;
-      }
-      console.error('Lưu nháp câu trả lời thất bại:', err);
-    }
+    persistAnswerDraft(qId, userAnswer, currentFlag);
   };
 
   const handleToggleFlag = async (targetQuestionId?: number) => {
@@ -694,35 +764,26 @@ export const StudentExamPage: React.FC<{
     const targetQ = activeQuestions.find((q) => q.id === qId);
     if (targetQ?.isExample) return;
 
-    const currentAns = answersMap[qId]?.userAnswer || '';
-    const newFlag = !answersMap[qId]?.isFlagged;
+    const currentAns = answersMapRef.current[qId]?.userAnswer || '';
+    const newFlag = !answersMapRef.current[qId]?.isFlagged;
+    const nextEntry = { userAnswer: currentAns, isFlagged: newFlag };
 
+    answersMapRef.current = {
+      ...answersMapRef.current,
+      [qId]: nextEntry,
+    };
     setAnswersMap((prev) => ({
       ...prev,
-      [qId]: {
-        userAnswer: currentAns,
-        isFlagged: newFlag,
-      },
+      [qId]: nextEntry,
     }));
 
-    try {
-      await api.patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
-        questionId: qId,
-        userAnswer: currentAns,
-        isFlagged: newFlag,
-      });
-    } catch (err: any) {
-      if (isRevokedApiError(err)) {
-        triggerExamRevoked();
-        return;
-      }
-      console.error('Cập nhật trạng thái cắm cờ thất bại:', err);
-    }
+    persistAnswerDraft(qId, currentAns, newFlag);
   };
 
   // ── Xử lý nộp phần thi hiện tại & chuyển sang phần tiếp theo ────────────────
   const handleConfirmSubmitSection = async () => {
-    if (!attemptState || !activeSection || isExamRevoked) return;
+    const targetSection = activeSectionRef.current ?? activeSection;
+    if (!attemptState || !targetSection || isExamRevoked) return;
 
     try {
       setSubmittingSection(true);
@@ -730,16 +791,39 @@ export const StudentExamPage: React.FC<{
       // Dừng phát âm thanh nếu đang phát
       setActiveAudioTarget(null);
 
-      // Gửi yêu cầu nộp phần thi
+      // Đợi các request lưu nháp đang gửi dở hoàn tất trước khi nộp
+      if (pendingSaveRequestsRef.current.size > 0) {
+        await Promise.allSettled(Array.from(pendingSaveRequestsRef.current));
+      }
+
+      // Đóng gói toàn bộ đáp án mới nhất của phần đang nộp gửi thẳng trong body /submit
+      const latestMap = answersMapRef.current;
+      const answersPayload = (targetSection.questions || [])
+        .filter((q) => !q.isExample && latestMap[q.id] !== undefined)
+        .map((q) => {
+          const entry = latestMap[q.id];
+          return {
+            question_id: q.id,
+            questionId: q.id,
+            user_answer: entry.userAnswer !== '' ? entry.userAnswer : null,
+            userAnswer: entry.userAnswer !== '' ? entry.userAnswer : null,
+            is_flagged: Boolean(entry.isFlagged),
+            isFlagged: Boolean(entry.isFlagged),
+          };
+        });
+
+      // Gửi yêu cầu nộp phần thi kèm answers để Backend upsert nguyên tử trước khi chấm điểm
       const submitRes = await api.post<any>(
-        `/exams/attempts/${attemptState.attemptId}/sections/${activeSection.id}/submit`
+        `/exams/attempts/${attemptState.attemptId}/sections/${targetSection.id}/submit`,
+        { answers: answersPayload }
       );
 
       setShowSubmitModal(false);
 
       if (submitRes?.isCompleted) {
-        // Bài thi đã hoàn tất cả các phần! Thoát fullscreen chủ động & lấy kết quả
+        // Bài thi đã hoàn tất cả các phần! Dọn dữ liệu tạm, thoát fullscreen & lấy kết quả
         isIntentionalExitRef.current = true;
+        clearAttemptPlayedAudio(attemptState.attemptId);
         void exitExamFullscreen();
         const rawRes = await api.get<any>(
           `/exams/attempts/${attemptState.attemptId}/result`
@@ -753,7 +837,13 @@ export const StudentExamPage: React.FC<{
         );
         const nextState = normalizeAttemptState(rawNextState);
         setAttemptState(nextState);
-        setAudioPlayCounts(nextState.currentSectionAudioPlayCounts || {});
+        setAudioPlayCounts(
+          mergeAudioCountsWithLocal(
+            attemptState.attemptId,
+            nextState,
+            nextState.currentSectionAudioPlayCounts
+          )
+        );
 
         // Reset câu hỏi về câu đầu tiên của phần mới
         setCurrentQuestionIndex(0);
@@ -770,6 +860,7 @@ export const StudentExamPage: React.FC<{
             };
           });
         }
+        answersMapRef.current = nextAnswers;
         setAnswersMap(nextAnswers);
 
         // Cập nhật bộ đếm sang phần mới -> Toàn bài tự động nhảy khớp ngay lập tức
@@ -790,38 +881,46 @@ export const StudentExamPage: React.FC<{
     }
   };
 
+  handleConfirmSubmitRef.current = handleConfirmSubmitSection;
+
   const handleAutoSubmitSectionOnTimeout = async () => {
     if (isExamRevoked) return;
     showToast(
-      `Đã hết thời gian làm bài của "${activeSection?.title || 'phần hiện tại'}". Hệ thống đang tự động khóa phần này và chuyển sang phần tiếp theo...`,
+      `Đã hết thời gian làm bài của "${activeSectionRef.current?.title || activeSection?.title || 'phần hiện tại'}". Hệ thống đang tự động khóa phần này và chuyển sang phần tiếp theo...`,
       'warning'
     );
-    await handleConfirmSubmitSection();
+    await handleConfirmSubmitRef.current();
   };
 
-  // ── Ghi nhận lượt nghe Audio bảo mật (tối đa 2 lượt, lưu DB chống F5) ──────
-  const handleRecordAudioPlay = async (target: string): Promise<boolean> => {
+  // ── Ghi nhận lượt nghe Audio bảo mật (chỉ 1 lần duy nhất, lưu DB + localStorage chống F5) ──
+  const handleRecordAudioPlay = async (target: string, audioUrl?: string | null): Promise<boolean> => {
     if (!attemptState || !activeSection || isExamRevoked) return false;
     try {
       const res = await api.post<any>(
         `/exams/attempts/${attemptState.attemptId}/sections/${activeSection.id}/audio-play`,
         { target }
       );
-      const playCount = res?.data?.playCount ?? res?.playCount;
-      if (playCount !== undefined) {
-        setAudioPlayCounts((prev) => ({
-          ...prev,
-          [target]: playCount,
-        }));
-      }
+      markAttemptAudioPlayed(attemptState.attemptId, activeSection.id, target, audioUrl);
+      const playCount = res?.data?.playCount ?? res?.playCount ?? 1;
+      setAudioPlayCounts((prev) => ({
+        ...prev,
+        [target]: Math.max(prev[target] || 0, Number(playCount) || 1),
+      }));
       return true;
     } catch (err: any) {
       if (isRevokedApiError(err)) {
         triggerExamRevoked();
         return false;
       }
+      if (err?.status === 403) {
+        markAttemptAudioPlayed(attemptState.attemptId, activeSection.id, target, audioUrl);
+        setAudioPlayCounts((prev) => ({
+          ...prev,
+          [target]: Math.max(prev[target] || 0, 1),
+        }));
+      }
       console.error('Lỗi ghi nhận lượt nghe:', err);
-      showToast(err.message || 'Không thể phát đoạn âm thanh này.', 'error');
+      showToast(err.message || 'Mỗi tệp âm thanh chỉ được phát duy nhất 1 lần.', 'error');
       return false;
     }
   };
@@ -903,13 +1002,11 @@ export const StudentExamPage: React.FC<{
     const normalizedAns = String(rawAns || '').trim().toUpperCase();
 
     if (qType === 'TRUE_FALSE') {
-      const userAns = isExample
-        ? ['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(normalizedAns)
-          ? 'TRUE'
-          : ['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(normalizedAns)
-            ? 'FALSE'
-            : normalizedAns
-        : rawAns;
+      const userAns = ['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(normalizedAns)
+        ? 'TRUE'
+        : ['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(normalizedAns)
+          ? 'FALSE'
+          : normalizedAns;
 
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1551,8 +1648,9 @@ export const StudentExamPage: React.FC<{
                   audioUrl={attemptState.activeSectionAudioUrl!}
                   target="section"
                   playCount={audioPlayCounts['section'] || 0}
-                  maxPlays={2}
-                  onPlayStart={handleRecordAudioPlay}
+                  maxPlays={1}
+                  strictSinglePlay={true}
+                  onPlayStart={(t) => handleRecordAudioPlay(t, attemptState.activeSectionAudioUrl)}
                   activeAudioTarget={activeAudioTarget}
                   onActiveAudioChange={setActiveAudioTarget}
                 />
@@ -1646,8 +1744,9 @@ export const StudentExamPage: React.FC<{
                                   audioUrl={q.audioUrl}
                                   target={`q_${q.id}`}
                                   playCount={audioPlayCounts[`q_${q.id}`] || 0}
-                                  maxPlays={2}
-                                  onPlayStart={handleRecordAudioPlay}
+                                  maxPlays={1}
+                                  strictSinglePlay={true}
+                                  onPlayStart={(t) => handleRecordAudioPlay(t, q.audioUrl)}
                                   activeAudioTarget={activeAudioTarget}
                                   onActiveAudioChange={setActiveAudioTarget}
                                   compact={true}

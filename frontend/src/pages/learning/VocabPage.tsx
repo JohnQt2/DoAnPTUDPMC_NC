@@ -32,10 +32,8 @@ interface VocabEntry {
   meaning: string;
   wordType: string | null;
   hskLevel: string;
-  unitNumber?: number | null;
-  audioUrl?: string | null;
   examples: Array<{ cn?: string; py?: string; vi?: string }>;
-  notes?: string[] | { sinoVietnamese?: string; radical?: string } | null;
+  notes?: { sinoVietnamese?: string; radical?: string } | null;
 }
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -68,11 +66,7 @@ const VocabFlashcard = React.memo(
   }) => {
     const lvlGrad = LEVEL_COLORS[v.hskLevel] || LEVEL_COLORS.HSK1;
     const firstEx = Array.isArray(v.examples) ? v.examples[0] : null;
-    const sino =
-      v.notes && !Array.isArray(v.notes) ? v.notes.sinoVietnamese : undefined;
-    const noteTags = Array.isArray(v.notes)
-      ? v.notes.filter((n): n is string => typeof n === "string" && n.trim().length > 0)
-      : [];
+    const sino = v.notes?.sinoVietnamese;
 
     return (
       <div
@@ -89,17 +83,12 @@ const VocabFlashcard = React.memo(
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 flex-wrap">
+              <div className="flex items-center gap-1.5">
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white bg-gradient-to-r ${lvlGrad} shadow-sm`}
                 >
                   {v.hskLevel.replace("HSK", "HSK ")}
                 </span>
-                {v.unitNumber && (
-                  <span className="px-2 py-0.5 rounded-full bg-rose-50/90 border border-rose-200/70 text-[#C41E3A] text-[10px] font-bold">
-                    Bài {v.unitNumber}
-                  </span>
-                )}
                 {v.wordType && (
                   <span className="px-2 py-0.5 rounded-full bg-white/75 border border-white text-slate-600 text-[10px] font-semibold">
                     {v.wordType}
@@ -160,15 +149,11 @@ const VocabFlashcard = React.memo(
                   {v.pinyin}
                 </span>
               </div>
-              {sino ? (
+              {sino && (
                 <span className="px-2.5 py-0.5 rounded-full bg-amber-100/90 border border-amber-200/70 text-amber-800 font-bold text-[10px] shrink-0">
                   Hán-Việt: {sino}
                 </span>
-              ) : noteTags.length > 0 ? (
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-100/90 border border-amber-200/70 text-amber-800 font-bold text-[10px] shrink-0 truncate max-w-[130px]">
-                  {noteTags[0]}
-                </span>
-              ) : null}
+              )}
             </div>
 
             {firstEx?.cn ? (
@@ -220,10 +205,10 @@ export const VocabPage: React.FC<{
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [vocabList, setVocabList] = useState<VocabEntry[]>(
-    () => getCached<VocabEntry[]>("vocab:v3:HSK1:") || [],
+    () => getCached<VocabEntry[]>("vocab:v2:HSK1:") || [],
   );
   const [loadingBank, setLoadingBank] = useState(
-    () => !getCached<VocabEntry[]>("vocab:v3:HSK1:"),
+    () => !getCached<VocabEntry[]>("vocab:v2:HSK1:"),
   );
   const [page, setPage] = useState(1);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
@@ -238,7 +223,7 @@ export const VocabPage: React.FC<{
 
   useEffect(() => {
     if (tab !== "bank") return;
-    const cacheKey = `vocab:v3:${levelFilter}:${debouncedSearch.toLowerCase()}`;
+    const cacheKey = `vocab:v2:${levelFilter}:${debouncedSearch.toLowerCase()}`;
     const cached = getCached<VocabEntry[]>(cacheKey);
     setPage(1);
 

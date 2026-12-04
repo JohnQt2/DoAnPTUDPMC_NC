@@ -290,7 +290,6 @@ html.landing-lock body::-webkit-scrollbar {
     radial-gradient(ellipse 56% 52% at 50% 42%, rgba(255, 252, 245, 0.72) 0%, transparent 66%),
     radial-gradient(ellipse 54% 48% at 90% 92%, rgba(21, 122, 87, 0.065) 0%, transparent 62%),
     radial-gradient(ellipse 54% 48% at 10% 90%, rgba(212, 160, 23, 0.10) 0%, transparent 62%);
-  background-attachment: fixed;
 }
 
 /* ── Chinese TianZiGe Grid Pattern (Imperial Crimson #C41E3A) ── */

@@ -489,20 +489,25 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   }, []);
 
   useEffect(() => {
+    let lastLoadedAt = Date.now();
     loadAllExamData();
-    const onFocus = () => {
+    const reloadIfStale = () => {
+      if (Date.now() - lastLoadedAt < 10000) return;
+      lastLoadedAt = Date.now();
       void loadAllExamData(false);
     };
+    const onFocus = () => reloadIfStale();
     const onVisibility = () => {
       if (document.visibilityState === 'visible') {
-        void loadAllExamData(false);
+        reloadIfStale();
       }
     };
     const intervalId = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
+        lastLoadedAt = Date.now();
         void loadAllExamData(false);
       }
-    }, 15000);
+    }, 60000);
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {

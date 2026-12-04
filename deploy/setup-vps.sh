@@ -22,13 +22,30 @@ echo "==> [2/8] Cài Node.js 22 LTS"
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt-get install -y nodejs
 
-echo "==> [3/8] Cài Jenkins"
+echo "==> [3/8] Cài Jenkins & tạo Swap 2GB chống tràn RAM"
+if [ ! -f /swapfile ]; then
+    fallocate -l 2G /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+    echo '/swapfile none swap sw 0 0' >> /etc/fstab
+    sysctl -w vm.swappiness=20
+    echo 'vm.swappiness=20' > /etc/sysctl.d/99-swappiness.conf
+fi
 mkdir -p /etc/apt/keyrings
 curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key -o /etc/apt/keyrings/jenkins-keyring.asc
 echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/" \
     > /etc/apt/sources.list.d/jenkins.list
 apt-get update
 apt-get install -y jenkins
+mkdir -p /etc/systemd/system/jenkins.service.d
+cat > /etc/systemd/system/jenkins.service.d/override.conf <<'EOF'
+[Service]
+Environment="JAVA_OPTS=-Djava.awt.headless=true -Xms128m -Xmx384m -XX:+UseSerialGC -XX:MaxMetaspaceSize=192m"
+MemoryHigh=600M
+MemoryMax=768M
+EOF
+systemctl daemon-reload
 systemctl enable --now jenkins
 
 echo "==> [4/8] Tạo thư mục ứng dụng"

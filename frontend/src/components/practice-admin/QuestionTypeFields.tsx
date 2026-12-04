@@ -14,10 +14,12 @@ interface QuestionTypeFieldsProps {
   versionId?: number;
   exerciseSetId?: number;
   questionId?: number;
+  sourceAudio?: string;
   isEditable: boolean;
   onChangeType?: (newType: SupportedQuestionType) => void;
   onChangePrompt: (newPrompt: Record<string, any>) => void;
   onChangeAnswer: (newAnswer: Record<string, any>) => void;
+  onClearSourceAudio?: () => void;
 }
 
 export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
@@ -28,10 +30,12 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
   versionId,
   exerciseSetId,
   questionId,
+  sourceAudio,
   isEditable,
   onChangeType,
   onChangePrompt,
   onChangeAnswer,
+  onClearSourceAudio,
 }) => {
   const [isBatchUploading, setIsBatchUploading] = useState(false);
   const batchFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -88,8 +92,13 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
           <input
             type="text"
             disabled={!isEditable}
-            value={prompt?.text || ''}
-            onChange={(e) => onChangePrompt({ ...prompt, text: e.target.value })}
+            value={prompt?.text ?? prompt?.audioText ?? ''}
+            onChange={(e) => {
+              const val = e.target.value;
+              const next: Record<string, any> = { ...prompt, text: val };
+              if ('audioText' in next) next.audioText = val;
+              onChangePrompt(next);
+            }}
             placeholder="Ví dụ: Bạn ấy đang đi ăn cơm..."
             className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
           />
@@ -431,8 +440,15 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
           <input
             type="text"
             disabled={!isEditable}
-            value={prompt?.text || ''}
-            onChange={(e) => onChangePrompt({ ...prompt, text: e.target.value })}
+            value={prompt?.text ?? prompt?.questionText ?? prompt?.sentence ?? prompt?.dialogue ?? ''}
+            onChange={(e) => {
+              const val = e.target.value;
+              const next: Record<string, any> = { ...prompt, text: val };
+              if ('questionText' in next) next.questionText = val;
+              if ('sentence' in next) next.sentence = val;
+              if ('dialogue' in next) next.dialogue = val;
+              onChangePrompt(next);
+            }}
             placeholder="Ví dụ: Chọn đáp án hoặc hình ảnh phù hợp với câu hỏi..."
             className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
           />
@@ -745,8 +761,32 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
 
   // ─── TEXT INPUT ─────────────────────────────────────────────────────────────
   if (type === 'TEXT_INPUT') {
+    const textInputContent =
+      prompt?.text ??
+      prompt?.questionText ??
+      prompt?.promptText ??
+      prompt?.content ??
+      prompt?.sentence ??
+      prompt?.wordZh ??
+      prompt?.word ??
+      '';
+
     return (
       <div className="space-y-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
+        <div>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            Hướng dẫn làm bài (tùy chọn)
+          </label>
+          <input
+            type="text"
+            disabled={!isEditable}
+            value={prompt?.instruction ?? ''}
+            onChange={(e) => onChangePrompt({ ...prompt, instruction: e.target.value })}
+            placeholder="Ví dụ: Nghe và điền thanh mẫu còn thiếu..."
+            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
+          />
+        </div>
+
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
             Nội dung câu hỏi
@@ -754,9 +794,17 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
           <input
             type="text"
             disabled={!isEditable}
-            value={prompt?.text || ''}
-            onChange={(e) => onChangePrompt({ ...prompt, text: e.target.value })}
-            placeholder="Ví dụ: Điền từ còn thiếu vào chỗ trống..."
+            value={textInputContent}
+            onChange={(e) => {
+              const val = e.target.value;
+              const next: Record<string, any> = { ...prompt, text: val };
+              if ('questionText' in next) next.questionText = val;
+              if ('promptText' in next) next.promptText = val;
+              if ('content' in next) next.content = val;
+              if ('sentence' in next) next.sentence = val;
+              onChangePrompt(next);
+            }}
+            placeholder="Ví dụ: 1. ___āi hoặc Điền từ còn thiếu vào chỗ trống..."
             className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
           />
         </div>
@@ -770,7 +818,7 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
             required
             disabled={!isEditable}
             value={answer?.value || ''}
-            onChange={(e) => onChangeAnswer({ value: e.target.value })}
+            onChange={(e) => onChangeAnswer({ ...answer, value: e.target.value })}
             placeholder="Ví dụ: 老师"
             className="w-full px-3 py-2 text-xs font-chinese rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
           />
@@ -860,8 +908,18 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
 
         <AudioUploadField
           label="Âm thanh mẫu (tùy chọn)"
-          value={prompt?.sampleAudioUrl || ''}
-          onChange={(url) => onChangePrompt({ ...prompt, sampleAudioUrl: url })}
+          value={prompt?.sampleAudioUrl || prompt?.audioUrl || sourceAudio || ''}
+          onChange={(url) => {
+            const nextPrompt: Record<string, any> = { ...prompt, sampleAudioUrl: url };
+            if (!url) {
+              delete nextPrompt.sampleAudioUrl;
+              delete nextPrompt.audioUrl;
+              onClearSourceAudio?.();
+            } else {
+              delete nextPrompt.audioUrl;
+            }
+            onChangePrompt(nextPrompt);
+          }}
           collectionId={collectionId}
           versionId={versionId}
           exerciseSetId={exerciseSetId}
@@ -887,6 +945,13 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
             )}
           </div>
 
+          <div className="flex items-center gap-2 px-2 pb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <span className="w-6 text-center">#</span>
+            <span className="flex-1">Chữ Hán / Nội dung chính</span>
+            <span className="flex-1">Pinyin (tùy chọn)</span>
+            {isEditable && items.length > 1 && <span className="w-[22px]" aria-hidden="true" />}
+          </div>
+
           <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
             {items.map((item, idx) => (
               <div
@@ -901,7 +966,7 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
                   disabled={!isEditable}
                   value={item.text || item.hanzi || ''}
                   onChange={(e) => handleItemChange(idx, 'text', e.target.value)}
-                  placeholder="Chữ Hán / Âm tiết..."
+                  placeholder="VD: 下雨 hoặc xiàyǔ (nếu chỉ luyện đọc Pinyin)"
                   className="flex-1 px-2.5 py-1.5 text-xs font-chinese rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                 />
                 <input
@@ -909,7 +974,7 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
                   disabled={!isEditable}
                   value={item.pinyin || ''}
                   onChange={(e) => handleItemChange(idx, 'pinyin', e.target.value)}
-                  placeholder="Pinyin (mā, má...)"
+                  placeholder="VD: xiàyǔ (để trống nếu cột trái đã là Pinyin)"
                   className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                 />
                 {isEditable && items.length > 1 && (

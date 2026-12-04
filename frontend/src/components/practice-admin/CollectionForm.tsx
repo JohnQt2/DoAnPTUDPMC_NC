@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, RotateCw } from 'lucide-react';
 import { PracticeCategory, PracticeLevelOption } from '../../pages/admin/practice/practice-admin.types';
 import { CATEGORY_LABELS } from '../../pages/admin/practice/practice-admin.constants';
 import { practiceAdminApi } from '../../pages/admin/practice/practice-admin.api';
@@ -68,28 +68,52 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
   const [step, setStep] = useState<1 | 2>(1);
   const [formError, setFormError] = useState('');
 
+  const fetchLevels = useCallback(
+    async (isMounted: () => boolean = () => true) => {
+      setLevelsLoading(true);
+      setLevelsError('');
+      try {
+        const raw: any = await practiceAdminApi.listLevels();
+        if (!isMounted()) return;
+        const list: PracticeLevelOption[] = Array.isArray(raw)
+          ? raw
+          : Array.isArray(raw?.data)
+            ? raw.data
+            : Array.isArray(raw?.levels)
+              ? raw.levels
+              : [];
+        const sorted = [...list].sort((a, b) => {
+          const sortA = (a as PracticeLevelOption & { sortOrder?: number }).sortOrder;
+          const sortB = (b as PracticeLevelOption & { sortOrder?: number }).sortOrder;
+          const orderA = typeof sortA === 'number' ? sortA : Number.MAX_SAFE_INTEGER;
+          const orderB = typeof sortB === 'number' ? sortB : Number.MAX_SAFE_INTEGER;
+          if (orderA !== orderB) return orderA - orderB;
+          return a.code.localeCompare(b.code, undefined, { numeric: true });
+        });
+        setLevels(sorted);
+        setLevelCode((prev) =>
+          sorted.some((level) => level.code === prev) ? prev : sorted[0]?.code || prev
+        );
+      } catch (error) {
+        if (isMounted()) {
+          setLevels([]);
+          setLevelsError(extractErrorMessage(error).message || 'Không thể tải danh sách cấp độ HSK.');
+        }
+      } finally {
+        if (isMounted()) setLevelsLoading(false);
+      }
+    },
+    []
+  );
+
   useEffect(() => {
     if (isEdit) return;
     let active = true;
-    practiceAdminApi
-      .listLevels()
-      .then((data) => {
-        if (!active) return;
-        setLevels(data);
-        if (!data.some((level) => level.code === levelCode) && data[0]) {
-          setLevelCode(data[0].code);
-        }
-      })
-      .catch((error) => {
-        if (active) setLevelsError(extractErrorMessage(error).message);
-      })
-      .finally(() => {
-        if (active) setLevelsLoading(false);
-      });
+    void fetchLevels(() => active);
     return () => {
       active = false;
     };
-  }, [isEdit]);
+  }, [fetchLevels, isEdit]);
 
   const selectedLevel = useMemo(
     () => levels.find((level) => level.code === levelCode),
@@ -139,8 +163,9 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
     }
 
     const computedOrderIndex = parseWorkbookLessonNumber(normalizedCode);
+    const activeLevelCode = levelCode || 'HSK1';
     if (computedOrderIndex === null) {
-      setFormError('Mã bài phải có dạng HSK1-WORKBOOK-L01.');
+      setFormError(`Mã bài phải có dạng ${activeLevelCode}-WORKBOOK-L01.`);
       setStep(1);
       return;
     }
@@ -181,8 +206,9 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
         return;
       }
       const computedOrderIndex = parseWorkbookLessonNumber(normalizedCode);
+      const activeLevelCode = levelCode || 'HSK1';
       if (computedOrderIndex === null) {
-        setFormError('Mã bài phải có dạng HSK1-WORKBOOK-L01.');
+        setFormError(`Mã bài phải có dạng ${activeLevelCode}-WORKBOOK-L01.`);
         return;
       }
       if (parsedLevelFromCode && parsedLevelFromCode !== levelCode) {
@@ -217,16 +243,22 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
           <select
             id="collection-level"
             required
-            disabled={disabledLevel}
-            value={levelCode}
+            disabled={disabledLevel || levels.length === 0}
+            value={levels.length > 0 ? levelCode : ''}
             onChange={(event) => setLevelCode(event.target.value)}
             className={inputClass}
           >
-            {levels.map((level) => (
-              <option key={level.id} value={level.code}>
-                {level.code} · {level.name}
-              </option>
-            ))}
+            {levelsLoading ? (
+              <option value="">Đang tải cấp độ...</option>
+            ) : levels.length === 0 ? (
+              <option value="">Không có cấp độ khả dụng</option>
+            ) : (
+              levels.map((level) => (
+                <option key={level.id} value={level.code}>
+                  {level.code} · {level.name}
+                </option>
+              ))
+            )}
           </select>
         )}
       </div>
@@ -238,9 +270,6 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
           className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200"
         >
           <span>{isEdit ? CATEGORY_LABELS[fixedCategory]?.label || fixedCategory : 'Sách bài tập'}</span>
-          <span className="rounded-md bg-rose-100 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
-            {fixedCategory}
-          </span>
         </div>
       </div>
       <div>
@@ -253,13 +282,13 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
           disabled={isEdit}
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase())}
-          placeholder="Ví dụ: HSK1-WORKBOOK-L05"
+          placeholder={`Ví dụ: ${levelCode || 'HSK1'}-WORKBOOK-L05`}
           className={`${inputClass} font-mono`}
         />
         <p className={`mt-1 text-[11px] ${code && !codeValid ? 'text-rose-600' : 'text-slate-400'}`}>
           {isEdit
             ? 'Chỉ gồm chữ in hoa, số và dấu gạch ngang; không thể đổi sau khi tạo.'
-            : 'Mã bài phải có dạng HSK1-WORKBOOK-L01; thứ tự bài được tự động tính từ mã.'}
+            : `Mã bài phải có dạng ${levelCode || 'HSK1'}-WORKBOOK-L01; thứ tự bài được tự động tính từ mã.`}
         </p>
       </div>
       <div>
@@ -296,7 +325,7 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
           id="collection-pinyin"
           value={titlePinyin}
           onChange={(event) => setTitlePinyin(event.target.value)}
-          placeholder="Dì wǔ kè…"
+          placeholder="VD: Háizi gěi wǒmen de qǐshì"
           className={inputClass}
         />
       </div>
@@ -358,13 +387,23 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
                 Nhập cấp độ, mã bài Sách bài tập và tên bài để khởi tạo bản nháp.
               </p>
             </div>
-            {levelsError && (
-              <p
+            {(levelsError || (!levelsLoading && levels.length === 0)) && (
+              <div
                 role="alert"
-                className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/30 dark:text-rose-300"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
               >
-                {levelsError}
-              </p>
+                <span>
+                  {levelsError || 'Chưa tải được danh sách cấp độ HSK từ máy chủ.'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void fetchLevels()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-300 dark:hover:bg-rose-950/60 cursor-pointer"
+                >
+                  <RotateCw className="h-3.5 w-3.5" />
+                  <span>Thử lại</span>
+                </button>
+              </div>
             )}
             {renderFields(levelsLoading || Boolean(levelsError))}
           </>

@@ -67,9 +67,89 @@ export interface SaveExamDto {
 }
 
 export interface SaveAnswerDto {
+  question_id?: number;
+  questionId?: number;
+  user_answer?: string | null;
+  userAnswer?: string | null;
+  answer_text?: string | null;
+  answerText?: string | null;
+  is_flagged?: boolean;
+  isFlagged?: boolean;
+}
+
+export interface NormalizedSaveAnswerDto {
   question_id: number;
   user_answer?: string | null;
   is_flagged?: boolean;
+}
+
+export function normalizeIncomingAnswerDto(raw: any): NormalizedSaveAnswerDto | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const parsedQId = Number(raw.question_id ?? raw.questionId);
+  if (!Number.isInteger(parsedQId) || parsedQId <= 0) return null;
+
+  let userAnswer: string | null | undefined = undefined;
+  const rawAns =
+    raw.user_answer !== undefined
+      ? raw.user_answer
+      : raw.userAnswer !== undefined
+        ? raw.userAnswer
+        : raw.answer_text !== undefined
+          ? raw.answer_text
+          : raw.answerText !== undefined
+            ? raw.answerText
+            : raw.selectedOptionKey !== undefined
+              ? raw.selectedOptionKey
+              : raw.booleanAnswer !== undefined
+                ? raw.booleanAnswer
+                : undefined;
+
+  if (rawAns !== undefined) {
+    if (rawAns === null) {
+      userAnswer = null;
+    } else if (typeof rawAns === 'boolean') {
+      userAnswer = rawAns ? 'TRUE' : 'FALSE';
+    } else {
+      const trimmed = String(rawAns).trim();
+      userAnswer = trimmed === '' ? null : trimmed;
+    }
+  }
+
+  const rawFlag =
+    raw.is_flagged !== undefined
+      ? raw.is_flagged
+      : raw.isFlagged !== undefined
+        ? raw.isFlagged
+        : undefined;
+
+  return {
+    question_id: parsedQId,
+    user_answer: userAnswer,
+    ...(rawFlag !== undefined ? { is_flagged: Boolean(rawFlag) } : {}),
+  };
+}
+
+export function normalizeAnswerValueByQuestionType(
+  rawValue: string | null | undefined,
+  questionType: string
+): string | null | undefined {
+  if (rawValue === undefined) return undefined;
+  if (rawValue === null) return null;
+  const trimmed = String(rawValue).trim();
+  if (!trimmed) return null;
+
+  const qType = normalizeQuestionType(questionType);
+  if (qType === 'TRUE_FALSE') {
+    const upper = trimmed.toUpperCase();
+    if (['TRUE', 'T', '1', 'YES', 'Y', 'ĐÚNG', 'DUNG', '对'].includes(upper)) return 'TRUE';
+    if (['FALSE', 'F', '0', 'NO', 'N', 'SAI', '错'].includes(upper)) return 'FALSE';
+    return upper;
+  }
+  if (qType === 'MCQ') {
+    const match = trimmed.match(/^([A-Ja-j])(?:[\.\:\)\-\s]|$)/);
+    return (match ? match[1] : trimmed).toUpperCase();
+  }
+  return trimmed;
 }
 
 export interface SubmitSectionPayload {

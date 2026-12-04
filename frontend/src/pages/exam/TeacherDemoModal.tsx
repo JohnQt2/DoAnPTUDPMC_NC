@@ -36,7 +36,6 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
 }) => {
   const [demoActiveSectionIndex, setDemoActiveSectionIndex] = useState(0);
   const [demoSubmittedSections, setDemoSubmittedSections] = useState<number[]>([]);
-  const [demoAudioPlayCounts, setDemoAudioPlayCounts] = useState<Record<string, number>>({});
   const [activeAudioTarget, setActiveAudioTarget] = useState<string | null>(null);
   const questionListScrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -49,7 +48,6 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
     if (!open) return;
     setDemoActiveSectionIndex(0);
     setDemoSubmittedSections([]);
-    setDemoAudioPlayCounts({});
     setActiveAudioTarget(null);
     setDemoSectionRemaining((Number(sections[0]?.duration_minutes) || 0) * 60);
   }, [open, code, title]);
@@ -116,22 +114,8 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
   const handleResetDemo = () => {
     setDemoActiveSectionIndex(0);
     setDemoSubmittedSections([]);
-    setDemoAudioPlayCounts({});
     setActiveAudioTarget(null);
     setDemoSectionRemaining((Number(sections[0]?.duration_minutes) || 0) * 60);
-  };
-
-  const handleDemoPlayStart = async (target: string): Promise<boolean> => {
-    const currentCount = demoAudioPlayCounts[target] || 0;
-    if (currentCount >= 2) {
-      alert('Đã sử dụng hết 2/2 lượt nghe trong chế độ xem thử (Bấm "Đặt lại xem thử" để test lại).');
-      return false;
-    }
-    setDemoAudioPlayCounts((prev) => ({
-      ...prev,
-      [target]: currentCount + 1,
-    }));
-    return true;
   };
 
   const currentSection = activeDemoSection;
@@ -152,10 +136,10 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
             <button
               onClick={handleResetDemo}
               className="px-3 py-1.5 rounded-xl border border-stone-200 text-stone-700 hover:bg-stone-100 text-xs font-semibold flex items-center gap-1.5 transition-colors"
-              title="Reset toàn bộ tiến trình thi và đưa số lượt nghe về 0/2"
+              title="Đặt lại toàn bộ tiến trình xem thử (lưu ý: khi thi thật học sinh chỉ nghe 1 lần duy nhất)"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Đặt lại xem thử (Reset 0/2 lượt nghe)</span>
+              <span>Đặt lại xem thử</span>
             </button>
             <button
               onClick={onClose}
@@ -227,9 +211,8 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                 <ListeningAudioPlayer
                   audioUrl={currentSection.audio_url!}
                   target={`demo_section_${demoActiveSectionIndex}`}
-                  playCount={demoAudioPlayCounts[`demo_section_${demoActiveSectionIndex}`] || 0}
-                  maxPlays={2}
-                  onPlayStart={handleDemoPlayStart}
+                  playCount={0}
+                  strictSinglePlay={false}
                   activeAudioTarget={activeAudioTarget}
                   onActiveAudioChange={setActiveAudioTarget}
                   title={`Âm thanh phần Nghe (Demo): ${currentSection.title}`}
@@ -340,9 +323,8 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                               <ListeningAudioPlayer
                                 audioUrl={q.audio_url}
                                 target={`demo_q_${sIdx}_${qIdx}`}
-                                playCount={demoAudioPlayCounts[`demo_q_${sIdx}_${qIdx}`] || 0}
-                                maxPlays={2}
-                                onPlayStart={handleDemoPlayStart}
+                                playCount={0}
+                                strictSinglePlay={false}
                                 activeAudioTarget={activeAudioTarget}
                                 onActiveAudioChange={setActiveAudioTarget}
                                 compact={true}

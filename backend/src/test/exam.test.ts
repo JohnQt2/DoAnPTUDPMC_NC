@@ -209,11 +209,11 @@ async function runExamTests() {
     const question2Id = sec1.questions[1].id;
 
     // ────────────────────────────────────────────────────────────────────────
-    // PHẦN 2.5: GIỚI HẠN TỐI ĐA 2 LƯỢT NGHE & LƯU VẾT CHỐNG F5
+    // PHẦN 2.5: CHỈ NGHE DUY NHẤT 1 LẦN / TỆP & LƯU VẾT CHỐNG F5
     // ────────────────────────────────────────────────────────────────────────
-    console.log('\n▶ [PHẦN 2.5] KIỂM SOÁT LƯỢT NGHE AUDIO (GIỚI HẠN 2 LƯỢT, CHẶN LƯỢT 3, LƯU VẾT F5)');
+    console.log('\n▶ [PHẦN 2.5] KIỂM SOÁT LƯỢT NGHE AUDIO (CHỈ NGHE 1 LẦN, CHẶN LẦN 2, LƯU VẾT F5)');
 
-    // Lượt 1: Bắt đầu nghe lần 1
+    // Lượt 1: Bắt đầu nghe lần duy nhất (1/1)
     const play1Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/audio-play`, {
       method: 'POST',
       headers: {
@@ -222,14 +222,15 @@ async function runExamTests() {
       },
       body: JSON.stringify({ target: 'section' }),
     });
-    assert.strictEqual(play1Res.status, 200, 'Lượt nghe thứ 1 phải trả về 200 OK');
+    assert.strictEqual(play1Res.status, 200, 'Lượt nghe duy nhất phải trả về 200 OK');
     const play1Json: any = await play1Res.json();
     assert.strictEqual(play1Json.success, true);
     assert.strictEqual(play1Json.data.playCount, 1);
-    assert.strictEqual(play1Json.data.remainingPlays, 1);
-    console.log('  ✔ Ghi nhận lượt nghe 1/2 thành công (còn 1 lượt).');
+    assert.strictEqual(play1Json.data.maxPlays, 1);
+    assert.strictEqual(play1Json.data.remainingPlays, 0);
+    console.log('  ✔ Ghi nhận lượt nghe 1/1 thành công (còn 0 lượt).');
 
-    // Lượt 2: Bắt đầu nghe lần 2
+    // Lượt 2: Vượt quá giới hạn 1 lần -> Phải bị chặn 403 Forbidden
     const play2Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/audio-play`, {
       method: 'POST',
       headers: {
@@ -238,33 +239,17 @@ async function runExamTests() {
       },
       body: JSON.stringify({ target: 'section' }),
     });
-    assert.strictEqual(play2Res.status, 200, 'Lượt nghe thứ 2 phải trả về 200 OK');
-    const play2Json: any = await play2Res.json();
-    assert.strictEqual(play2Json.success, true);
-    assert.strictEqual(play2Json.data.playCount, 2);
-    assert.strictEqual(play2Json.data.remainingPlays, 0);
-    console.log('  ✔ Ghi nhận lượt nghe 2/2 thành công (còn 0 lượt).');
+    assert.strictEqual(play2Res.status, 403, 'Nghe lại lần 2 phải bị chặn 403 Forbidden');
+    console.log('  ✔ Hệ thống chặn đứng nỗ lực nghe lại lần 2 (403 Forbidden) chuẩn quy tắc thi thật.');
 
-    // Lượt 3: Vượt quá giới hạn 2 lượt -> Phải bị chặn 403 Forbidden
-    const play3Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section1Id}/audio-play`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${studentToken}`,
-      },
-      body: JSON.stringify({ target: 'section' }),
-    });
-    assert.strictEqual(play3Res.status, 403, 'Lượt nghe thứ 3 phải bị chặn 403 Forbidden');
-    console.log('  ✔ Hệ thống chặn đứng lượt nghe thứ 3 (403 Forbidden) chuẩn nghiệp vụ bảo mật.');
-
-    // Chống F5: Gọi getAttemptState kiểm tra dữ liệu lượt nghe vẫn còn nguyên
+    // Chống F5: Gọi getAttemptState kiểm tra dữ liệu lượt nghe vẫn còn nguyên (1)
     const stateAfterF5Res = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}`, {
       headers: { Authorization: `Bearer ${studentToken}` },
     });
     assert.strictEqual(stateAfterF5Res.status, 200);
     const stateAfterF5Json: any = await stateAfterF5Res.json();
-    assert.strictEqual(stateAfterF5Json.data.currentSectionAudioPlayCounts?.section, 2);
-    console.log('  ✔ Trạng thái phòng thi bảo toàn số lượt nghe khi F5 tải lại trang.');
+    assert.strictEqual(stateAfterF5Json.data.currentSectionAudioPlayCounts?.section, 1);
+    console.log('  ✔ Trạng thái phòng thi bảo toàn trạng thái đã nghe 1/1 khi F5 tải lại trang.');
 
     // Chặn phát âm thanh của phần đang LOCKED
     const illegalAudioRes = await fetch(`${baseUrl}/api/exams/attempts/${attemptId}/sections/${section2Id}/audio-play`, {
@@ -1115,6 +1100,141 @@ async function runExamTests() {
       'Vào thi lại sau khi hủy phải tạo phiên mới thay vì khôi phục phiên CANCELLED'
     );
     console.log('  ✔ Học sinh tự hủy lượt thi thành công, không tính điểm/thống kê và vào thi lại được từ đầu.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 12: ĐỒNG BỘ PAYLOAD CAMELCASE (TRUE_FALSE + MCQ) KHI LƯU NHÁP & NỘP PHẦN
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 12] KIỂM THỬ LƯU & CHẤM ĐÁP ÁN CAMELCASE (TRUE_FALSE + MCQ)');
+
+    const camelExamRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `CAMEL_${timestamp}`,
+        title: 'Đề kiểm thử camelCase TRUE_FALSE & MCQ',
+        hsk_level: 1,
+        pass_score: 50,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Nghe · Đúng/Sai & MCQ',
+            order_index: 1,
+            duration_minutes: 15,
+            audio_url: '/uploads/exams/camel-test.mp3',
+            questions: [
+              {
+                question_number: 1,
+                sub_part_label: 'Phần 1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: '他很喜欢喝茶。',
+                correct_answer: 'TRUE',
+                points: 40,
+              },
+              {
+                question_number: 2,
+                sub_part_label: 'Phần 1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: '现在八点。',
+                correct_answer: 'FALSE',
+                points: 30,
+              },
+              {
+                question_number: 3,
+                sub_part_label: 'Phần 2',
+                question_type: 'MCQ',
+                prompt_text: '你想吃什么？',
+                options: [
+                  { key: 'A', text: '苹果' },
+                  { key: 'B', text: '米饭' },
+                  { key: 'C', text: '茶' },
+                ],
+                correct_answer: 'B',
+                points: 30,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(camelExamRes.status, 201);
+    const camelExamId: number = ((await camelExamRes.json()) as any).data.id;
+    extraExamIds.push(camelExamId);
+
+    const startCamelRes = await fetch(`${baseUrl}/api/exams/${camelExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(startCamelRes.status, 200);
+    const camelAttemptId: number = ((await startCamelRes.json()) as any).data.attemptId;
+
+    const camelStateRes = await fetch(`${baseUrl}/api/exams/attempts/${camelAttemptId}`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(camelStateRes.status, 200);
+    const camelStateJson: any = await camelStateRes.json();
+    const camelSec = camelStateJson.data.sections[0];
+    const [qTfTrue, qTfFalse, qMcq] = camelSec.questions;
+
+    // 12.1 Lưu nháp bằng payload camelCase hệt như Frontend StudentExamPage (không gửi snake_case)
+    const patchCamelRes = await fetch(`${baseUrl}/api/exams/attempts/${camelAttemptId}/answers`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({
+        questionId: qTfTrue.id,
+        userAnswer: 'TRUE',
+        isFlagged: false,
+      }),
+    });
+    assert.strictEqual(patchCamelRes.status, 200, 'PATCH /answers với payload camelCase phải trả về 200 OK');
+    const patchCamelJson: any = await patchCamelRes.json();
+    assert.strictEqual(patchCamelJson.data?.userAnswer, 'TRUE');
+
+    // 12.2 Nộp phần với mảng answers camelCase (gồm câu TRUE_FALSE chưa kịp PATCH và câu MCQ)
+    const submitCamelRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${camelAttemptId}/sections/${camelSec.id}/submit`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+        body: JSON.stringify({
+          answers: [
+            { questionId: qTfFalse.id, userAnswer: 'FALSE', isFlagged: false },
+            { questionId: qMcq.id, userAnswer: 'B', isFlagged: false },
+          ],
+        }),
+      }
+    );
+    assert.strictEqual(submitCamelRes.status, 200);
+    const submitCamelJson: any = await submitCamelRes.json();
+    assert.strictEqual(submitCamelJson.data?.isCompleted, true);
+    assert.strictEqual(submitCamelJson.data?.totalScore, 100, 'Tổng điểm phải đạt đủ 100 (40 + 30 + 30)');
+
+    // 12.3 Kiểm tra màn hình kết quả nhận đủ userAnswer & điểm cho từng câu
+    const camelResultRes = await fetch(`${baseUrl}/api/exams/attempts/${camelAttemptId}/result`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(camelResultRes.status, 200);
+    const camelResultJson: any = await camelResultRes.json();
+    const resQs = camelResultJson.data.sections[0].questions;
+    assert.strictEqual(resQs[0].userAnswer, 'TRUE');
+    assert.strictEqual(resQs[0].isCorrect, true);
+    assert.strictEqual(resQs[0].earnedPoints, 40);
+    assert.strictEqual(resQs[1].userAnswer, 'FALSE');
+    assert.strictEqual(resQs[1].isCorrect, true);
+    assert.strictEqual(resQs[1].earnedPoints, 30);
+    assert.strictEqual(resQs[2].userAnswer, 'B');
+    assert.strictEqual(resQs[2].isCorrect, true);
+    assert.strictEqual(resQs[2].earnedPoints, 30);
+    console.log('  ✔ Đáp án camelCase (TRUE_FALSE + MCQ) được lưu, chấm đúng 100/100 điểm và hiển thị đầy đủ trên kết quả.');
 
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');

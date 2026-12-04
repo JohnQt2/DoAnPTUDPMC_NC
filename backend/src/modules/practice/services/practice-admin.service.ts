@@ -1,6 +1,8 @@
 import { Prisma } from '@prisma/client';
 import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
+import { env } from '../../../config/env';
 import { prisma } from '../../../shared/database/prisma.client';
 import { getMediaStorage } from '../../../shared/storage/media-storage.interface';
 import { MAX_AUDIO_BYTES, verifyAudioMagicBytes } from '../../../shared/middleware/media-upload.middleware';
@@ -1147,7 +1149,54 @@ export class PracticeAdminService {
     let totalQuestionsCount = 0;
     let totalScore = 0;
 
+    const checkMediaRef = (
+      entityType: 'EXERCISE_SET' | 'QUESTION',
+      entityId: number,
+      entityCode: string,
+      field: 'audio' | 'image',
+      rawUrl: unknown
+    ) => {
+      if (typeof rawUrl !== 'string' || !rawUrl.trim()) return;
+      const trimmed = rawUrl.trim();
+      if (/^(blob:|data:)/i.test(trimmed) || trimmed.includes('..') || /^[a-zA-Z]:[\\/]/.test(trimmed)) {
+        errors.push({
+          entityType,
+          entityId,
+          field,
+          code: 'INVALID_MEDIA_PATH',
+          message: `${entityCode}: Đường dẫn ${field} không hợp lệ ("${trimmed}").`,
+        });
+        return;
+      }
+      if (!trimmed.startsWith('/') && !/^https?:\/\//i.test(trimmed)) {
+        warnings.push({
+          entityType,
+          entityId,
+          field,
+          code: 'INVALID_MEDIA_PATH',
+          message: `${entityCode}: Đường dẫn ${field} "${trimmed}" là đường dẫn tương đối chưa chuẩn (/media/...).`,
+        });
+        return;
+      }
+      if (trimmed.startsWith('/media/') && (!env.MEDIA_BACKEND || env.MEDIA_BACKEND === 'local')) {
+        const rel = trimmed.replace(/^\/+/, '');
+        const exists =
+          fs.existsSync(path.resolve(process.cwd(), 'public', rel)) ||
+          fs.existsSync(path.resolve(process.cwd(), 'backend', 'public', rel));
+        if (!exists) {
+          warnings.push({
+            entityType,
+            entityId,
+            field,
+            code: 'MEDIA_FILE_NOT_FOUND',
+            message: `${entityCode}: Không tìm thấy tệp ${field} trên ổ đĩa (${trimmed}).`,
+          });
+        }
+      }
+    };
+
     for (const set of version.exerciseSets) {
+      checkMediaRef('EXERCISE_SET', set.id, set.code, 'audio', set.audioUrl);
       if (set.questions.length === 0) {
         errors.push({
           entityType: 'EXERCISE_SET',
@@ -1209,6 +1258,31 @@ export class PracticeAdminService {
             field: 'validation',
             code: validation.code || 'QUESTION_STRUCTURE_INVALID',
             message: `Câu hỏi ${q.code}: ${validation.error}`,
+          });
+        }
+
+        // Kiểm tra media của câu hỏi
+        checkMediaRef('QUESTION', q.id, q.code, 'audio', q.sourceAudio);
+        checkMediaRef('QUESTION', q.id, q.code, 'audio', parsedPrompt?.audioUrl);
+        checkMediaRef('QUESTION', q.id, q.code, 'audio', parsedPrompt?.sampleAudioUrl);
+        checkMediaRef('QUESTION', q.id, q.code, 'image', parsedPrompt?.imageUrl);
+        if (Array.isArray(parsedPrompt?.options)) {
+          for (const opt of parsedPrompt.options) {
+            checkMediaRef('QUESTION', q.id, q.code, 'image', opt?.imageUrl || opt?.image);
+          }
+        }
+        if (
+          q.type === 'LISTEN_AND_CHOOSE' &&
+          !String(set.audioUrl || '').trim() &&
+          !String(q.sourceAudio || '').trim() &&
+          !String(parsedPrompt?.audioUrl || '').trim()
+        ) {
+          errors.push({
+            entityType: 'QUESTION',
+            entityId: q.id,
+            field: 'audio',
+            code: 'MISSING_AUDIO',
+            message: `Câu hỏi ${q.code}: Câu nghe cần có âm thanh chung của phần hoặc âm thanh riêng của câu.`,
           });
         }
 

@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-04T05:06:13.288Z",
+  "exportedAt": "2026-12-04T16:22:59.646Z",
   "levels": [
     {
       "code": "HSK1",
@@ -666,6 +666,34 @@
       "currentVersionNumber": 2,
       "reviewedAt": "2026-12-02T18:55:25.337Z",
       "publishedAt": "2026-12-02T18:55:25.337Z"
+    },
+    {
+      "code": "HAUE",
+      "levelCode": "HSK1",
+      "category": "WORKBOOK_LESSON",
+      "titleZh": "hfauewf",
+      "titlePinyin": null,
+      "titleVi": "bai1",
+      "description": null,
+      "orderIndex": 1,
+      "status": "DRAFT",
+      "currentVersionNumber": null,
+      "reviewedAt": null,
+      "publishedAt": null
+    },
+    {
+      "code": "HSK1-WORKBOOK-L20",
+      "levelCode": "HSK1",
+      "category": "WORKBOOK_LESSON",
+      "titleZh": "ddd",
+      "titlePinyin": null,
+      "titleVi": "dd",
+      "description": null,
+      "orderIndex": 20,
+      "status": "DRAFT",
+      "currentVersionNumber": null,
+      "reviewedAt": null,
+      "publishedAt": null
     }
   ],
   "versions": [
@@ -682,6 +710,15 @@
       "collectionCode": "HSK1-WORKBOOK-L01",
       "versionNumber": 2,
       "status": "IN_REVIEW",
+      "changeSummary": "Khởi tạo phiên bản nháp mới",
+      "reviewNotes": null,
+      "reviewedAt": null,
+      "publishedAt": null
+    },
+    {
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "status": "DRAFT",
       "changeSummary": "Khởi tạo phiên bản nháp mới",
       "reviewNotes": null,
       "reviewedAt": null,
@@ -947,6 +984,24 @@
       "reviewNotes": "Published without Listening - source audio unavailable",
       "reviewedAt": "2026-12-02T18:55:25.337Z",
       "publishedAt": "2026-12-02T18:55:25.337Z"
+    },
+    {
+      "collectionCode": "HAUE",
+      "versionNumber": 1,
+      "status": "DRAFT",
+      "changeSummary": "Khởi tạo bản nháp đầu tiên",
+      "reviewNotes": null,
+      "reviewedAt": null,
+      "publishedAt": null
+    },
+    {
+      "collectionCode": "HSK1-WORKBOOK-L20",
+      "versionNumber": 1,
+      "status": "DRAFT",
+      "changeSummary": "Khởi tạo bản nháp đầu tiên",
+      "reviewNotes": null,
+      "reviewedAt": null,
+      "publishedAt": null
     }
   ],
   "exerciseSets": [
@@ -1877,6 +1932,134 @@
       "isPublished": true,
       "estimatedMinutes": 15,
       "audioUrl": null
+    },
+    {
+      "code": "HAUE-SET-3560",
+      "collectionCode": "HAUE",
+      "versionNumber": 1,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "LISTENING",
+      "titleZh": "新部分 Phần mới",
+      "titleVi": "Phần bài tập mới",
+      "instructions": null,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 15,
+      "audioUrl": null
+    },
+    {
+      "code": "HSK1-WORKBOOK-L20-SET-9707",
+      "collectionCode": "HSK1-WORKBOOK-L20",
+      "versionNumber": 1,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "LISTENING",
+      "titleZh": "新部分 Phần mới",
+      "titleVi": "Phần bài tập mới",
+      "instructions": null,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 15,
+      "audioUrl": null
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3",
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "PHONETICS",
+      "titleZh": "语音练习",
+      "titleVi": "Luyện phát âm",
+      "instructions": "朗读单音节、双音节词语并完成读图猜词练习。",
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 15,
+      "audioUrl": "/media/practice/hsk1/audio/01-1.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3",
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "LISTENING",
+      "titleZh": "一、听力 - 声母",
+      "titleVi": "Nghe và điền thanh mẫu",
+      "instructions": "听录音，写出听到的声母。",
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 10,
+      "audioUrl": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3",
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "LISTENING",
+      "titleZh": "二、听力 - 韵母",
+      "titleVi": "Nghe và điền vận mẫu",
+      "instructions": "听录音，写出听到的韵母。",
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 10,
+      "audioUrl": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3",
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "LISTENING",
+      "titleZh": "三、听力 - 声调",
+      "titleVi": "Nghe và chọn thanh điệu",
+      "instructions": "听录音，选择听到的声调。",
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 10,
+      "audioUrl": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-DIALOGUE-V3",
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "READING",
+      "titleZh": "四、阅读 - 看图选对话",
+      "titleVi": "Nhìn hình và chọn hội thoại",
+      "instructions": "看图，选择合适的问答对话。",
+      "sortOrder": 5,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 10,
+      "audioUrl": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3",
+      "collectionCode": "HSK1-WORKBOOK-L01",
+      "versionNumber": 3,
+      "lessonLevelCode": null,
+      "lessonNumber": null,
+      "skill": "HANZI",
+      "titleZh": "五、书写 - 汉字描红",
+      "titleVi": "Luyện viết chữ Hán",
+      "instructions": "观察笔顺，在米字格中练习书写汉字。",
+      "sortOrder": 6,
+      "status": "PUBLISHED",
+      "isPublished": true,
+      "estimatedMinutes": 15,
+      "audioUrl": null
     }
   ],
   "questions": [
@@ -1891,7 +2074,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 15,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P1-Q02",
@@ -1904,7 +2087,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 15,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P1-Q03",
@@ -1917,7 +2100,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 15,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P1-Q04",
@@ -1930,7 +2113,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 15,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P2-Q05",
@@ -1943,7 +2126,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 16,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P2-Q06",
@@ -1956,7 +2139,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 16,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P2-Q07",
@@ -1969,7 +2152,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 16,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P2-Q08",
@@ -1982,7 +2165,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 16,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P3-Q09",
@@ -1995,7 +2178,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 17,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P3-Q10",
@@ -2008,7 +2191,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 17,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P3-Q11",
@@ -2021,7 +2204,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 17,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-LISTENING-P3-Q12",
@@ -2034,7 +2217,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 17,
-      "sourceAudio": "03-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-1.mp3"
     },
     {
       "code": "HSK1-L03-READING-P1-Q13",
@@ -2281,7 +2464,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q02",
@@ -2294,7 +2477,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q03",
@@ -2307,7 +2490,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q04",
@@ -2320,7 +2503,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q05",
@@ -2333,7 +2516,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q06",
@@ -2346,7 +2529,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q07",
@@ -2359,7 +2542,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P1-Q08",
@@ -2372,7 +2555,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q09",
@@ -2385,7 +2568,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q10",
@@ -2398,7 +2581,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q11",
@@ -2411,7 +2594,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q12",
@@ -2424,7 +2607,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q13",
@@ -2437,7 +2620,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q14",
@@ -2450,7 +2633,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q15",
@@ -2463,7 +2646,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-PHONETICS-P2-Q16",
@@ -2476,7 +2659,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 21,
-      "sourceAudio": "03-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/03-2.mp3"
     },
     {
       "code": "HSK1-L03-HANZI-P1-Q01",
@@ -2541,7 +2724,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 7,
-      "sourceAudio": "01-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-1.mp3"
     },
     {
       "code": "HSK1-L01-PRONUNCIATION-Q02",
@@ -2554,7 +2737,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 7,
-      "sourceAudio": "01-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-2.mp3"
     },
     {
       "code": "HSK1-L01-PRONUNCIATION-Q03",
@@ -2632,7 +2815,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q02",
@@ -2645,7 +2828,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q03",
@@ -2658,7 +2841,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q04",
@@ -2671,7 +2854,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q05",
@@ -2684,7 +2867,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q06",
@@ -2697,7 +2880,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q07",
@@ -2710,7 +2893,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q08",
@@ -2723,7 +2906,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q09",
@@ -2736,7 +2919,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q10",
@@ -2749,7 +2932,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q11",
@@ -2762,7 +2945,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q12",
@@ -2775,7 +2958,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q13",
@@ -2788,7 +2971,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q14",
@@ -2801,7 +2984,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q15",
@@ -2814,7 +2997,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q16",
@@ -2827,7 +3010,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q17",
@@ -2840,7 +3023,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q18",
@@ -2853,7 +3036,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q19",
@@ -2866,7 +3049,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-Q20",
@@ -2879,7 +3062,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q01",
@@ -2892,7 +3075,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q02",
@@ -2905,7 +3088,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q03",
@@ -2918,7 +3101,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q04",
@@ -2931,7 +3114,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q05",
@@ -2944,7 +3127,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q06",
@@ -2957,7 +3140,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q07",
@@ -2970,7 +3153,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q08",
@@ -2983,7 +3166,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q09",
@@ -2996,7 +3179,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q10",
@@ -3009,7 +3192,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q11",
@@ -3022,7 +3205,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q12",
@@ -3035,7 +3218,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q13",
@@ -3048,7 +3231,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q14",
@@ -3061,7 +3244,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q15",
@@ -3074,7 +3257,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q16",
@@ -3087,7 +3270,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q17",
@@ -3100,7 +3283,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q18",
@@ -3113,7 +3296,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q19",
@@ -3126,7 +3309,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-Q20",
@@ -3139,7 +3322,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q01",
@@ -3152,7 +3335,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q02",
@@ -3165,7 +3348,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q03",
@@ -3178,7 +3361,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q04",
@@ -3191,7 +3374,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q05",
@@ -3204,7 +3387,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q06",
@@ -3217,7 +3400,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q07",
@@ -3230,7 +3413,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q08",
@@ -3243,7 +3426,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q09",
@@ -3256,7 +3439,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q10",
@@ -3269,7 +3452,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q11",
@@ -3282,7 +3465,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q12",
@@ -3295,7 +3478,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q13",
@@ -3308,7 +3491,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q14",
@@ -3321,7 +3504,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q15",
@@ -3334,7 +3517,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q16",
@@ -3347,7 +3530,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q17",
@@ -3360,7 +3543,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q19",
@@ -3373,7 +3556,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-Q20",
@@ -3386,7 +3569,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-DIALOGUE-Q01",
@@ -3594,7 +3777,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 7,
-      "sourceAudio": "01-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-1.mp3"
     },
     {
       "code": "HSK1-L01-PRONUNCIATION-V2-Q02",
@@ -3607,7 +3790,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 7,
-      "sourceAudio": "01-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-2.mp3"
     },
     {
       "code": "HSK1-L01-PRONUNCIATION-V2-Q03",
@@ -3685,7 +3868,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q02",
@@ -3698,7 +3881,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q03",
@@ -3711,7 +3894,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q04",
@@ -3724,7 +3907,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q05",
@@ -3737,7 +3920,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q06",
@@ -3750,7 +3933,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q07",
@@ -3763,7 +3946,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q08",
@@ -3776,7 +3959,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q09",
@@ -3789,7 +3972,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q10",
@@ -3802,7 +3985,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q11",
@@ -3815,7 +3998,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q12",
@@ -3828,7 +4011,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q13",
@@ -3841,7 +4024,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q14",
@@ -3854,7 +4037,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q15",
@@ -3867,7 +4050,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q16",
@@ -3880,7 +4063,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q17",
@@ -3893,7 +4076,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q18",
@@ -3906,7 +4089,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q19",
@@ -3919,7 +4102,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-INITIALS-V2-Q20",
@@ -3932,7 +4115,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q01",
@@ -3945,7 +4128,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q02",
@@ -3958,7 +4141,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q03",
@@ -3971,7 +4154,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q04",
@@ -3984,7 +4167,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q05",
@@ -3997,7 +4180,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q06",
@@ -4010,7 +4193,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q07",
@@ -4023,7 +4206,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q08",
@@ -4036,7 +4219,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q09",
@@ -4049,7 +4232,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q10",
@@ -4062,7 +4245,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q11",
@@ -4075,7 +4258,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q12",
@@ -4088,7 +4271,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q13",
@@ -4101,7 +4284,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q14",
@@ -4114,7 +4297,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q15",
@@ -4127,7 +4310,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q16",
@@ -4140,7 +4323,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q17",
@@ -4153,7 +4336,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q18",
@@ -4166,7 +4349,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q19",
@@ -4179,7 +4362,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-FINALS-V2-Q20",
@@ -4192,7 +4375,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q01",
@@ -4205,7 +4388,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q02",
@@ -4218,7 +4401,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q03",
@@ -4231,7 +4414,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q04",
@@ -4244,7 +4427,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q05",
@@ -4257,7 +4440,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q06",
@@ -4270,7 +4453,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q07",
@@ -4283,7 +4466,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q08",
@@ -4296,7 +4479,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q09",
@@ -4309,7 +4492,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q10",
@@ -4322,7 +4505,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q11",
@@ -4335,7 +4518,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q12",
@@ -4348,7 +4531,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q13",
@@ -4361,7 +4544,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q14",
@@ -4374,7 +4557,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q15",
@@ -4387,7 +4570,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q16",
@@ -4400,7 +4583,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q17",
@@ -4413,7 +4596,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q19",
@@ -4426,7 +4609,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-TONES-V2-Q20",
@@ -4439,7 +4622,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 8,
-      "sourceAudio": "01-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
     },
     {
       "code": "HSK1-L01-DIALOGUE-V2-Q01",
@@ -4647,7 +4830,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-1.mp3"
     },
     {
       "code": "HSK1-L02-PRONUNCIATION-Q02",
@@ -4660,7 +4843,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-2.mp3"
     },
     {
       "code": "HSK1-L02-PRONUNCIATION-Q03",
@@ -4738,7 +4921,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q02",
@@ -4751,7 +4934,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q03",
@@ -4764,7 +4947,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q04",
@@ -4777,7 +4960,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q05",
@@ -4790,7 +4973,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q06",
@@ -4803,7 +4986,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q07",
@@ -4816,7 +4999,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q08",
@@ -4829,7 +5012,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q09",
@@ -4842,7 +5025,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q10",
@@ -4855,7 +5038,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q11",
@@ -4868,7 +5051,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q12",
@@ -4881,7 +5064,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q13",
@@ -4894,7 +5077,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q14",
@@ -4907,7 +5090,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q15",
@@ -4920,7 +5103,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q16",
@@ -4933,7 +5116,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q17",
@@ -4946,7 +5129,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q18",
@@ -4959,7 +5142,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q19",
@@ -4972,7 +5155,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-INITIALS-Q20",
@@ -4985,7 +5168,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 11,
-      "sourceAudio": "02-3.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-3.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q01",
@@ -4998,7 +5181,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q02",
@@ -5011,7 +5194,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q03",
@@ -5024,7 +5207,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q04",
@@ -5037,7 +5220,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q05",
@@ -5050,7 +5233,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q06",
@@ -5063,7 +5246,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q07",
@@ -5076,7 +5259,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q08",
@@ -5089,7 +5272,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q09",
@@ -5102,7 +5285,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q10",
@@ -5115,7 +5298,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q11",
@@ -5128,7 +5311,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q12",
@@ -5141,7 +5324,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q13",
@@ -5154,7 +5337,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q14",
@@ -5167,7 +5350,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q15",
@@ -5180,7 +5363,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q16",
@@ -5193,7 +5376,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q17",
@@ -5206,7 +5389,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q18",
@@ -5219,7 +5402,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q19",
@@ -5232,7 +5415,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-FINALS-Q20",
@@ -5245,7 +5428,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-4.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-4.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q01",
@@ -5258,7 +5441,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q02",
@@ -5271,7 +5454,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q03",
@@ -5284,7 +5467,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q04",
@@ -5297,7 +5480,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q05",
@@ -5310,7 +5493,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q06",
@@ -5323,7 +5506,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q07",
@@ -5336,7 +5519,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q08",
@@ -5349,7 +5532,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q09",
@@ -5362,7 +5545,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q10",
@@ -5375,7 +5558,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q11",
@@ -5388,7 +5571,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q12",
@@ -5401,7 +5584,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q13",
@@ -5414,7 +5597,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q14",
@@ -5427,7 +5610,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q15",
@@ -5440,7 +5623,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q16",
@@ -5453,7 +5636,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q17",
@@ -5466,7 +5649,7 @@
       "sortOrder": 17,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q18",
@@ -5479,7 +5662,7 @@
       "sortOrder": 18,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q19",
@@ -5492,7 +5675,7 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-TONES-Q20",
@@ -5505,7 +5688,7 @@
       "sortOrder": 20,
       "status": "PUBLISHED",
       "sourcePage": 12,
-      "sourceAudio": "02-5.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/02-5.mp3"
     },
     {
       "code": "HSK1-L02-DIALOGUE-Q01",
@@ -5713,7 +5896,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 23,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P1-Q02",
@@ -5726,7 +5909,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 23,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P1-Q03",
@@ -5739,7 +5922,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 23,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P1-Q04",
@@ -5752,7 +5935,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 23,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P2-Q05",
@@ -5765,7 +5948,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 24,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P2-Q06",
@@ -5778,7 +5961,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 24,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P2-Q07",
@@ -5791,7 +5974,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 24,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P2-Q08",
@@ -5804,7 +5987,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 24,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P3-Q09",
@@ -5817,7 +6000,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 25,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P3-Q10",
@@ -5830,7 +6013,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 25,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P3-Q11",
@@ -5843,7 +6026,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 25,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-LISTENING-P3-Q12",
@@ -5856,7 +6039,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 25,
-      "sourceAudio": "04-1.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-1.mp3"
     },
     {
       "code": "HSK1-L04-READING-P1-Q13",
@@ -6103,7 +6286,7 @@
       "sortOrder": 1,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q02",
@@ -6116,7 +6299,7 @@
       "sortOrder": 2,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q03",
@@ -6129,7 +6312,7 @@
       "sortOrder": 3,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q04",
@@ -6142,7 +6325,7 @@
       "sortOrder": 4,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q05",
@@ -6155,7 +6338,7 @@
       "sortOrder": 5,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q06",
@@ -6168,7 +6351,7 @@
       "sortOrder": 6,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q07",
@@ -6181,7 +6364,7 @@
       "sortOrder": 7,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P1-Q08",
@@ -6194,7 +6377,7 @@
       "sortOrder": 8,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q09",
@@ -6207,7 +6390,7 @@
       "sortOrder": 9,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q10",
@@ -6220,7 +6403,7 @@
       "sortOrder": 10,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q11",
@@ -6233,7 +6416,7 @@
       "sortOrder": 11,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q12",
@@ -6246,7 +6429,7 @@
       "sortOrder": 12,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q13",
@@ -6259,7 +6442,7 @@
       "sortOrder": 13,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q14",
@@ -6272,7 +6455,7 @@
       "sortOrder": 14,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q15",
@@ -6285,7 +6468,7 @@
       "sortOrder": 15,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-PHONETICS-P2-Q16",
@@ -6298,7 +6481,7 @@
       "sortOrder": 16,
       "status": "PUBLISHED",
       "sourcePage": 29,
-      "sourceAudio": "04-2.mp3"
+      "sourceAudio": "/media/practice/hsk1/audio/04-2.mp3"
     },
     {
       "code": "HSK1-L04-HANZI-P1-Q01",
@@ -12161,6 +12344,1098 @@
       "sortOrder": 19,
       "status": "PUBLISHED",
       "sourcePage": 12,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-WORKBOOK-L20-SET-9707-Q01-098",
+      "exerciseSetCode": "HSK1-WORKBOOK-L20-SET-9707",
+      "type": "SINGLE_CHOICE",
+      "prompt": "{\"text\":\"Chọn câu trả lời đúng...\",\"options\":[{\"key\":\"A\",\"text\":\"Lựa chọn A\"},{\"key\":\"B\",\"text\":\"Lựa chọn B\"}]}",
+      "answer": "{\"value\":\"A\"}",
+      "explanation": "\"Giải thích chi tiết...\"",
+      "score": 1,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": null,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-WORKBOOK-L20-SET-9707-Q02-225",
+      "exerciseSetCode": "HSK1-WORKBOOK-L20-SET-9707",
+      "type": "SINGLE_CHOICE",
+      "prompt": "{\"text\":\"Chọn câu trả lời đúng...\",\"options\":[{\"key\":\"A\",\"text\":\"Lựa chọn A\"},{\"key\":\"B\",\"text\":\"Lựa chọn B\"}]}",
+      "answer": "{\"value\":\"A\"}",
+      "explanation": "\"Giải thích chi tiết...\"",
+      "score": 1,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": null,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-WORKBOOK-L20-SET-9707-Q03-308",
+      "exerciseSetCode": "HSK1-WORKBOOK-L20-SET-9707",
+      "type": "SINGLE_CHOICE",
+      "prompt": "{\"text\":\"Chọn câu trả lời đúng...\",\"options\":[{\"key\":\"A\",\"text\":\"Lựa chọn A\"},{\"key\":\"B\",\"text\":\"Lựa chọn B\"}]}",
+      "answer": "{\"value\":\"A\"}",
+      "explanation": "\"Giải thích chi tiết...\"",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": null,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q01",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "READ_ALOUD",
+      "prompt": "{\"instructionZh\":\"朗读下列单音节词语\",\"instructionVi\":\"Đọc to các từ có một âm tiết dưới đây\",\"instruction\":\"朗读下列单音节词语 (Đọc to các từ có một âm tiết dưới đây)\",\"showPinyin\":true,\"items\":[{\"text\":\"mā\",\"pinyin\":\"mā\"},{\"text\":\"má\",\"pinyin\":\"má\"},{\"text\":\"mǎ\",\"pinyin\":\"mǎ\"},{\"text\":\"mà\",\"pinyin\":\"mà\"},{\"text\":\"bō\",\"pinyin\":\"bō\"},{\"text\":\"bó\",\"pinyin\":\"bó\"},{\"text\":\"bǒ\",\"pinyin\":\"bǒ\"},{\"text\":\"bò\",\"pinyin\":\"bò\"},{\"text\":\"fēi\",\"pinyin\":\"fēi\"},{\"text\":\"féi\",\"pinyin\":\"féi\"},{\"text\":\"fěi\",\"pinyin\":\"fěi\"},{\"text\":\"fèi\",\"pinyin\":\"fèi\"},{\"text\":\"qī\",\"pinyin\":\"qī\"},{\"text\":\"qí\",\"pinyin\":\"qí\"},{\"text\":\"qǐ\",\"pinyin\":\"qǐ\"},{\"text\":\"qì\",\"pinyin\":\"qì\"},{\"text\":\"xiē\",\"pinyin\":\"xiē\"},{\"text\":\"xié\",\"pinyin\":\"xié\"},{\"text\":\"xiě\",\"pinyin\":\"xiě\"},{\"text\":\"xiè\",\"pinyin\":\"xiè\"},{\"text\":\"tiāo\",\"pinyin\":\"tiāo\"},{\"text\":\"tiáo\",\"pinyin\":\"tiáo\"},{\"text\":\"tiǎo\",\"pinyin\":\"tiǎo\"},{\"text\":\"tiào\",\"pinyin\":\"tiào\"},{\"text\":\"huā\",\"pinyin\":\"huā\"},{\"text\":\"huá\",\"pinyin\":\"huá\"},{\"text\":\"huǎ\",\"pinyin\":\"huǎ\"},{\"text\":\"huà\",\"pinyin\":\"huà\"},{\"text\":\"māo\",\"pinyin\":\"māo\"},{\"text\":\"máo\",\"pinyin\":\"máo\"},{\"text\":\"mǎo\",\"pinyin\":\"mǎo\"},{\"text\":\"mào\",\"pinyin\":\"mào\"}],\"sampleAudioUrl\":\"/media/practice/hsk1/audio/01-1.mp3\"}",
+      "answer": "{\"mode\":\"SELF_PRACTICE\"}",
+      "explanation": "Luyện đọc các âm tiết đơn và thanh điệu tương ứng trong bài học 1.",
+      "score": 0,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": "/media/practice/hsk1/audio/01-1.mp3"
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q02",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "READ_ALOUD",
+      "prompt": "{\"instructionZh\":\"朗读下列双音节词语\",\"instructionVi\":\"Đọc to các từ có hai âm tiết dưới đây\",\"instruction\":\"朗读下列双音节词语 (Đọc to các từ có hai âm tiết dưới đây)\",\"showPinyin\":true,\"items\":[{\"text\":\"xiàyǔ\",\"pinyin\":\"xiàyǔ\"},{\"text\":\"xiàwǔ\",\"pinyin\":\"xiàwǔ\"},{\"text\":\"tèbié\",\"pinyin\":\"tèbié\"},{\"text\":\"dàyú\",\"pinyin\":\"dàyú\"},{\"text\":\"yīxué\",\"pinyin\":\"yīxué\"},{\"text\":\"pǎobù\",\"pinyin\":\"pǎobù\"},{\"text\":\"huídá\",\"pinyin\":\"huídá\"},{\"text\":\"jiànkāng\",\"pinyin\":\"jiànkāng\"},{\"text\":\"dìtú\",\"pinyin\":\"dìtú\"},{\"text\":\"fēijī\",\"pinyin\":\"fēijī\"},{\"text\":\"tóngxué\",\"pinyin\":\"tóngxué\"},{\"text\":\"tóngshì\",\"pinyin\":\"tóngshì\"},{\"text\":\"dǎsǎo\",\"pinyin\":\"dǎsǎo\"},{\"text\":\"gǎnxè\",\"pinyin\":\"gǎnxè\"},{\"text\":\"kāishǐ\",\"pinyin\":\"kāishǐ\"},{\"text\":\"zhōngguó\",\"pinyin\":\"zhōngguó\"}],\"sampleAudioUrl\":\"/media/practice/hsk1/audio/01-2.mp3\"}",
+      "answer": "{\"mode\":\"SELF_PRACTICE\"}",
+      "explanation": "Luyện đọc các từ ngữ song âm tiết kết hợp biến điệu thanh điệu trong bài học 1.",
+      "score": 0,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": "/media/practice/hsk1/audio/01-2.mp3"
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q03",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)\",\"dialogue\":\"咖啡 (kāfēi)\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-pie.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-ballet.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-coffee.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-guitar.png\"},{\"key\":\"5\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-cola.png\"}],\"wordZh\":\"咖啡\",\"wordPinyin\":\"kāfēi\"}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Từ \"咖啡\" (kāfēi - cà phê) tương ứng với hình tách cà phê (Lựa chọn 3).",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q04",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)\",\"dialogue\":\"可乐 (kělè)\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-pie.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-ballet.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-coffee.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-guitar.png\"},{\"key\":\"5\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-cola.png\"}],\"wordZh\":\"可乐\",\"wordPinyin\":\"kělè\"}",
+      "answer": "{\"value\":\"5\"}",
+      "explanation": "Từ \"可乐\" (kělè - coca-cola) tương ứng với hình ly nước ngọt cola (Lựa chọn 5).",
+      "score": 1,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q05",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)\",\"dialogue\":\"芭蕾 (bālěi)\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-pie.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-ballet.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-coffee.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-guitar.png\"},{\"key\":\"5\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-cola.png\"}],\"wordZh\":\"芭蕾\",\"wordPinyin\":\"bālěi\"}",
+      "answer": "{\"value\":\"2\"}",
+      "explanation": "Từ \"芭蕾\" (bālěi - múa ba-lê) tương ứng với hình cô gái múa ba-lê (Lựa chọn 2).",
+      "score": 1,
+      "sortOrder": 5,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q06",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)\",\"dialogue\":\"派 (pài)\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-pie.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-ballet.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-coffee.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-guitar.png\"},{\"key\":\"5\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-cola.png\"}],\"wordZh\":\"派\",\"wordPinyin\":\"pài\"}",
+      "answer": "{\"value\":\"1\"}",
+      "explanation": "Từ \"派\" (pài - bánh pie) tương ứng với hình chiếc bánh pie (Lựa chọn 1).",
+      "score": 1,
+      "sortOrder": 6,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-PRONUNCIATION-V3-Q07",
+      "exerciseSetCode": "HSK1-L01-PRONUNCIATION-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)\",\"dialogue\":\"吉他 (jítā)\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-pie.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-ballet.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-coffee.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-guitar.png\"},{\"key\":\"5\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/vocab-cola.png\"}],\"wordZh\":\"吉他\",\"wordPinyin\":\"jítā\"}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Từ \"吉他\" (jítā - đàn ghi-ta) tương ứng với hình cây đàn ghi-ta (Lựa chọn 4).",
+      "score": 1,
+      "sortOrder": 7,
+      "status": "PUBLISHED",
+      "sourcePage": 7,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q01",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"1. ___āi\",\"itemNumber\":1}",
+      "answer": "{\"value\":\"b\"}",
+      "explanation": "Đáp án: b. Âm hoàn chỉnh: bāi (掰). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q02",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"2. ___uài\",\"itemNumber\":2}",
+      "answer": "{\"value\":\"h\"}",
+      "explanation": "Đáp án: h. Âm hoàn chỉnh: huài (坏). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q03",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"3. ___iào\",\"itemNumber\":3}",
+      "answer": "{\"value\":\"j\"}",
+      "explanation": "Đáp án: j. Âm hoàn chỉnh: jiào (叫). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q04",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"4. ___í\",\"itemNumber\":4}",
+      "answer": "{\"value\":\"p\"}",
+      "explanation": "Đáp án: p. Âm hoàn chỉnh: pí (皮). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q05",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"5. ___ǎn\",\"itemNumber\":5}",
+      "answer": "{\"value\":\"m\"}",
+      "explanation": "Đáp án: m. Âm hoàn chỉnh: mǎn (满). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 5,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q06",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"6. ___uǒ\",\"itemNumber\":6}",
+      "answer": "{\"value\":\"h\"}",
+      "explanation": "Đáp án: h. Âm hoàn chỉnh: huǒ (火). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 6,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q07",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"7. ___ù\",\"itemNumber\":7}",
+      "answer": "{\"value\":\"q\"}",
+      "explanation": "Đáp án: q. Âm hoàn chỉnh: qù (去). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 7,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q08",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"8. ___iǎo\",\"itemNumber\":8}",
+      "answer": "{\"value\":\"x\"}",
+      "explanation": "Đáp án: x. Âm hoàn chỉnh: xiǎo (小). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 8,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q09",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"9. ___uè\",\"itemNumber\":9}",
+      "answer": "{\"value\":\"q\"}",
+      "explanation": "Đáp án: q. Âm hoàn chỉnh: què (却). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 9,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q10",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"10. ___ià\",\"itemNumber\":10}",
+      "answer": "{\"value\":\"x\"}",
+      "explanation": "Đáp án: x. Âm hoàn chỉnh: xià (下). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 10,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q11",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"11. ___ǎo\",\"itemNumber\":11}",
+      "answer": "{\"value\":\"k\"}",
+      "explanation": "Đáp án: k. Âm hoàn chỉnh: kǎo (考). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 11,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q12",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"12. ___āo\",\"itemNumber\":12}",
+      "answer": "{\"value\":\"d\"}",
+      "explanation": "Đáp án: d. Âm hoàn chỉnh: dāo (刀). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 12,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q13",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"13. ___ǎi\",\"itemNumber\":13}",
+      "answer": "{\"value\":\"n\"}",
+      "explanation": "Đáp án: n. Âm hoàn chỉnh: nǎi (奶). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 13,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q14",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"14. ___ǎi\",\"itemNumber\":14}",
+      "answer": "{\"value\":\"m\"}",
+      "explanation": "Đáp án: m. Âm hoàn chỉnh: mǎi (买). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 14,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q15",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"15. ___è\",\"itemNumber\":15}",
+      "answer": "{\"value\":\"g\"}",
+      "explanation": "Đáp án: g. Âm hoàn chỉnh: gè (个). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 15,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q16",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"16. ___ǎo\",\"itemNumber\":16}",
+      "answer": "{\"value\":\"k\"}",
+      "explanation": "Đáp án: k. Âm hoàn chỉnh: kǎo (考). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 16,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q17",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"17. ___ái\",\"itemNumber\":17}",
+      "answer": "{\"value\":\"l\"}",
+      "explanation": "Đáp án: l. Âm hoàn chỉnh: lái (来). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 17,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q18",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"18. ___ǎi\",\"itemNumber\":18}",
+      "answer": "{\"value\":\"h\"}",
+      "explanation": "Đáp án: h. Âm hoàn chỉnh: hǎi (海). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 18,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q19",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"19. ___ào\",\"itemNumber\":19}",
+      "answer": "{\"value\":\"p\"}",
+      "explanation": "Đáp án: p. Âm hoàn chỉnh: pào (炮). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 19,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-INITIALS-V3-Q20",
+      "exerciseSetCode": "HSK1-L01-INITIALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền thanh mẫu còn thiếu)\",\"questionText\":\"20. ___ēi\",\"itemNumber\":20}",
+      "answer": "{\"value\":\"f\"}",
+      "explanation": "Đáp án: f. Âm hoàn chỉnh: fēi (飞). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-3.",
+      "score": 1,
+      "sortOrder": 20,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-3.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q01",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"1. h___\",\"itemNumber\":1}",
+      "answer": "{\"value\":\"uā\"}",
+      "explanation": "Đáp án: uā. Âm hoàn chỉnh: huā (花). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q02",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"2. h___\",\"itemNumber\":2}",
+      "answer": "{\"value\":\"uǒ\"}",
+      "explanation": "Đáp án: uǒ. Âm hoàn chỉnh: huǒ (火). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q03",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"3. h___\",\"itemNumber\":3}",
+      "answer": "{\"value\":\"uí\"}",
+      "explanation": "Đáp án: uí. Âm hoàn chỉnh: huí (回). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q04",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"4. m___\",\"itemNumber\":4}",
+      "answer": "{\"value\":\"éi\"}",
+      "explanation": "Đáp án: éi. Âm hoàn chỉnh: méi (没). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q05",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"5. f___\",\"itemNumber\":5}",
+      "answer": "{\"value\":\"ú\"}",
+      "explanation": "Đáp án: ú. Âm hoàn chỉnh: fú (服). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 5,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q06",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"6. h___\",\"itemNumber\":6}",
+      "answer": "{\"value\":\"ǎo\"}",
+      "explanation": "Đáp án: ǎo. Âm hoàn chỉnh: hǎo (好). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 6,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q07",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"7. n___\",\"itemNumber\":7}",
+      "answer": "{\"value\":\"ǐ\"}",
+      "explanation": "Đáp án: ǐ. Âm hoàn chỉnh: nǐ (你). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 7,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q08",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"8. w___\",\"itemNumber\":8}",
+      "answer": "{\"value\":\"èi\"}",
+      "explanation": "Đáp án: èi. Âm hoàn chỉnh: wèi (喂). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 8,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q09",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"9. b___\",\"itemNumber\":9}",
+      "answer": "{\"value\":\"āo\"}",
+      "explanation": "Đáp án: āo. Âm hoàn chỉnh: bāo (包). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 9,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q10",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"10. j___\",\"itemNumber\":10}",
+      "answer": "{\"value\":\"iào\"}",
+      "explanation": "Đáp án: iào. Âm hoàn chỉnh: jiào (叫). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 10,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q11",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"11. j___\",\"itemNumber\":11}",
+      "answer": "{\"value\":\"iě\"}",
+      "explanation": "Đáp án: iě. Âm hoàn chỉnh: jiě (姐). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 11,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q12",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"12. d___\",\"itemNumber\":12}",
+      "answer": "{\"value\":\"ì\"}",
+      "explanation": "Đáp án: ì. Âm hoàn chỉnh: dì (第). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 12,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q13",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"13. g___\",\"itemNumber\":13}",
+      "answer": "{\"value\":\"ē\"}",
+      "explanation": "Đáp án: ē. Âm hoàn chỉnh: gē (哥). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 13,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q14",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"14. g___\",\"itemNumber\":14}",
+      "answer": "{\"value\":\"āi\"}",
+      "explanation": "Đáp án: āi. Âm hoàn chỉnh: gāi (该). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 14,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q15",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"15. p___\",\"itemNumber\":15}",
+      "answer": "{\"value\":\"iě\"}",
+      "explanation": "Đáp án: iě. Âm hoàn chỉnh: piě (撇). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 15,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q16",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"16. h___\",\"itemNumber\":16}",
+      "answer": "{\"value\":\"uài\"}",
+      "explanation": "Đáp án: uài. Âm hoàn chỉnh: huài (坏). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 16,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q17",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"17. y___\",\"itemNumber\":17}",
+      "answer": "{\"value\":\"uè\"}",
+      "explanation": "Đáp án: uè. Âm hoàn chỉnh: yuè (月). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 17,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q18",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"18. h___\",\"itemNumber\":18}",
+      "answer": "{\"value\":\"ēi\"}",
+      "explanation": "Đáp án: ēi. Âm hoàn chỉnh: hēi (黑). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 18,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q19",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"19. g___\",\"itemNumber\":19}",
+      "answer": "{\"value\":\"uó\"}",
+      "explanation": "Đáp án: uó. Âm hoàn chỉnh: guó (国). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 19,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-FINALS-V3-Q20",
+      "exerciseSetCode": "HSK1-L01-FINALS-V3",
+      "type": "TEXT_INPUT",
+      "prompt": "{\"instruction\":\"根据录音或题目输入正确答案 (Nghe và điền vận mẫu còn thiếu)\",\"questionText\":\"20. l___\",\"itemNumber\":20}",
+      "answer": "{\"value\":\"ǜ\"}",
+      "explanation": "Đáp án: ǜ. Âm hoàn chỉnh: lǜ (绿). Đối chiếu sách bài tập HSK 1 trang 8, audio 01-4.",
+      "score": 1,
+      "sortOrder": 20,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-4.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q01",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"yī\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 1.",
+      "score": 1,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q02",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"yí\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 2.",
+      "score": 1,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q03",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"yǐ\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q04",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"yì\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"1\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 4.",
+      "score": 1,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q05",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"bā\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"2\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 1.",
+      "score": 1,
+      "sortOrder": 5,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q06",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"bá\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 2.",
+      "score": 1,
+      "sortOrder": 6,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q07",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"bǎ\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"1\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 7,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q08",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"bà\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 4.",
+      "score": 1,
+      "sortOrder": 8,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q09",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"nǐ\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 9,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q10",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"hǎo\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"1\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 10,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q11",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"dà\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 4.",
+      "score": 1,
+      "sortOrder": 11,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q12",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"mā\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 1.",
+      "score": 1,
+      "sortOrder": 12,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q13",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"mǎ\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"2\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 13,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q14",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"bù\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 4.",
+      "score": 1,
+      "sortOrder": 14,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q15",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"kǒu\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"1\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 15,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q16",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"bái\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 2.",
+      "score": 1,
+      "sortOrder": 16,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q17",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"nǚ\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 17,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q19",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"tā\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 1.",
+      "score": 1,
+      "sortOrder": 19,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-TONES-V3-Q20",
+      "exerciseSetCode": "HSK1-L01-TONES-V3",
+      "type": "TONE_SELECTION",
+      "prompt": "{\"part\":3,\"instruction\":\"听录音，给下列音节标上声调 (Nghe và chọn thanh điệu đúng)\",\"audioText\":\"wǒ\",\"options\":[{\"key\":\"1\",\"text\":\"Thanh 1 (阴平: ¯)\"},{\"key\":\"2\",\"text\":\"Thanh 2 (阳平: ˊ)\"},{\"key\":\"3\",\"text\":\"Thanh 3 (上声: ˇ)\"},{\"key\":\"4\",\"text\":\"Thanh 4 (去声: ˋ)\"}]}",
+      "answer": "{\"value\":\"2\"}",
+      "explanation": "Âm nghe được trong file nghe mang thanh điệu 3.",
+      "score": 1,
+      "sortOrder": 20,
+      "status": "PUBLISHED",
+      "sourcePage": 8,
+      "sourceAudio": "/media/practice/hsk1/audio/01-5.mp3"
+    },
+    {
+      "code": "HSK1-L01-DIALOGUE-V3-Q01",
+      "exerciseSetCode": "HSK1-L01-DIALOGUE-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看图选出合适的一组对话 (Nhìn hình và chọn hội thoại phù hợp)\",\"dialogue\":\"（1）Nǐ hǎo!\\nA：你好！\\nB：你好！\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-01.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-02.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-03.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-04.png\"}],\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-01.png\"}",
+      "answer": "{\"value\":\"3\"}",
+      "explanation": "Hội thoại (1): Nǐ hǎo! - Chào bạn! phù hợp với hình 3 (hai cô bé chào nhau).",
+      "score": 1,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": 9,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-DIALOGUE-V3-Q02",
+      "exerciseSetCode": "HSK1-L01-DIALOGUE-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看图选出合适的一组对话 (Nhìn hình và chọn hội thoại phù hợp)\",\"dialogue\":\"（2）Nín hǎo!\\nA：您好！\\nB：您好！\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-01.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-02.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-03.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-04.png\"}],\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-02.png\"}",
+      "answer": "{\"value\":\"2\"}",
+      "explanation": "Hội thoại (2): Nín hǎo! - Chào ngài/bác! phù hợp với hình 2 (chào người lớn tuổi).",
+      "score": 1,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": 9,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-DIALOGUE-V3-Q03",
+      "exerciseSetCode": "HSK1-L01-DIALOGUE-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看图选出合适的一组对话 (Nhìn hình và chọn hội thoại phù hợp)\",\"dialogue\":\"（3）Nǐmen hǎo!\\nA：你们好！\\nB：老师好！\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-01.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-02.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-03.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-04.png\"}],\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-03.png\"}",
+      "answer": "{\"value\":\"4\"}",
+      "explanation": "Hội thoại (3): Nǐmen hǎo! - Chào các bạn! phù hợp với hình 4 (chào nhóm người/lớp học).",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": 9,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-DIALOGUE-V3-Q04",
+      "exerciseSetCode": "HSK1-L01-DIALOGUE-V3",
+      "type": "IMAGE_CHOICE",
+      "prompt": "{\"instruction\":\"看图选出合适的一组对话 (Nhìn hình và chọn hội thoại phù hợp)\",\"dialogue\":\"（4）Duìbuqǐ!\\nA：对不起！\\nB：没关系！\",\"options\":[{\"key\":\"1\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-01.png\"},{\"key\":\"2\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-02.png\"},{\"key\":\"3\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-03.png\"},{\"key\":\"4\",\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-04.png\"}],\"imageUrl\":\"/media/practice/hsk1/images/lesson-01/dialogue-04.png\"}",
+      "answer": "{\"value\":\"1\"}",
+      "explanation": "Hội thoại (4): Duìbuqǐ! Méi guānxi! - Xin lỗi! Không sao đâu! phù hợp với hình 1 (bắt tay làm hòa).",
+      "score": 1,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "sourcePage": 9,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q01",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔顺，在米字格中练习书写汉字笔画 (Tập viết nét chữ Hán: Nét ngang)\",\"character\":\"一\",\"strokeName\":\"横\",\"pinyin\":\"héng\"}",
+      "answer": "{\"value\":\"一\"}",
+      "explanation": "Nét ngang (横 héng): viết từ trái sang phải. Chữ mẫu minh họa: 一 (yī).",
+      "score": 1,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "sourcePage": 9,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q02",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔顺，在米字格中练习书写汉字笔画 (Tập viết nét chữ Hán: Nét sổ)\",\"character\":\"十\",\"strokeName\":\"竖\",\"pinyin\":\"shù\"}",
+      "answer": "{\"value\":\"十\"}",
+      "explanation": "Nét sổ (竖 shù): viết thẳng từ trên xuống dưới. Chữ mẫu minh họa: 十 (shí).",
+      "score": 1,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q03",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔顺，在米字格中练习书写汉字笔画 (Tập viết nét chữ Hán: Nét phẩy)\",\"character\":\"人\",\"strokeName\":\"撇\",\"pinyin\":\"piě\"}",
+      "answer": "{\"value\":\"人\"}",
+      "explanation": "Nét phẩy (撇 piě): cong nhẹ từ trên hướng sang trái dưới. Chữ mẫu minh họa: 人 (rén).",
+      "score": 1,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q04",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔顺，在米字格中练习书写汉字笔画 (Tập viết nét chữ Hán: Nét chấm)\",\"character\":\"不\",\"strokeName\":\"点\",\"pinyin\":\"diǎn\"}",
+      "answer": "{\"value\":\"不\"}",
+      "explanation": "Nét chấm (点 diǎn): chấm một nét nhỏ từ trên xuống chếch sang phải. Chữ mẫu minh họa: 不 (bù).",
+      "score": 1,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q05",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔顺，在米字格中练习书写汉字笔画 (Tập viết nét chữ Hán: Nét mác)\",\"character\":\"大\",\"strokeName\":\"捺\",\"pinyin\":\"nà\"}",
+      "answer": "{\"value\":\"大\"}",
+      "explanation": "Nét mác (捺 nà): nghiêng từ trên trái sang dưới phải, đậm dần. Chữ mẫu minh họa: 大 (dà).",
+      "score": 1,
+      "sortOrder": 5,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q06",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔画顺序，在米字格中练习书写独体字 (Tập viết chữ Hán)\",\"character\":\"一\",\"hanzi\":\"一\",\"pinyin\":\"yī\"}",
+      "answer": "{\"value\":\"一\"}",
+      "explanation": "Chữ 一 (yī - số 1): gồm 1 nét ngang (横).",
+      "score": 1,
+      "sortOrder": 6,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q07",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔画顺序，在米字格中练习书写独体字 (Tập viết chữ Hán)\",\"character\":\"二\",\"hanzi\":\"二\",\"pinyin\":\"èr\"}",
+      "answer": "{\"value\":\"二\"}",
+      "explanation": "Chữ 二 (èr - số 2): gồm 2 nét ngang, nét trên ngắn nét dưới dài.",
+      "score": 1,
+      "sortOrder": 7,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q08",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔画顺序，在米字格中练习书写独体字 (Tập viết chữ Hán)\",\"character\":\"三\",\"hanzi\":\"三\",\"pinyin\":\"sān\"}",
+      "answer": "{\"value\":\"三\"}",
+      "explanation": "Chữ 三 (sān - số 3): gồm 3 nét ngang, nét giữa ngắn nhất, nét dưới cùng dài nhất.",
+      "score": 1,
+      "sortOrder": 8,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q09",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔画顺序，在米字格中练习书写独体字 (Tập viết chữ Hán)\",\"character\":\"十\",\"hanzi\":\"十\",\"pinyin\":\"shí\"}",
+      "answer": "{\"value\":\"十\"}",
+      "explanation": "Chữ 十 (shí - số 10): gồm nét ngang trước, nét sổ sau.",
+      "score": 1,
+      "sortOrder": 9,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q10",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔画顺序，在米字格中练习书写独体字 (Tập viết chữ Hán)\",\"character\":\"八\",\"hanzi\":\"八\",\"pinyin\":\"bā\"}",
+      "answer": "{\"value\":\"八\"}",
+      "explanation": "Chữ 八 (bā - số 8): gồm nét phẩy trước bên trái, nét mác sau bên phải.",
+      "score": 1,
+      "sortOrder": 10,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
+      "sourceAudio": null
+    },
+    {
+      "code": "HSK1-L01-HANZI-V3-Q11",
+      "exerciseSetCode": "HSK1-L01-HANZI-V3",
+      "type": "CHARACTER_WRITING",
+      "prompt": "{\"instruction\":\"观察笔画顺序，在米字格中练习书写独体字 (Tập viết chữ Hán)\",\"character\":\"六\",\"hanzi\":\"六\",\"pinyin\":\"liù\"}",
+      "answer": "{\"value\":\"六\"}",
+      "explanation": "Chữ 六 (liù - số 6): gồm nét chấm, ngang, phẩy và chấm dài.",
+      "score": 1,
+      "sortOrder": 11,
+      "status": "PUBLISHED",
+      "sourcePage": 10,
       "sourceAudio": null
     }
   ]

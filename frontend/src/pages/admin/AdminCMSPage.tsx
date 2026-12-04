@@ -30,6 +30,7 @@ import {
   ArrowLeft,
   Sparkles,
   FileText,
+  RefreshCw,
 } from 'lucide-react';
 
 interface OptionItem {
@@ -83,6 +84,59 @@ function parseOptionsForEditor(raw: string): OptionItem[] {
   ];
 }
 
+const AUDIT_ACTION_META: Record<string, { label: string; tone: string }> = {
+  CREATE_QUESTION: { label: 'Tạo câu hỏi', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  UPDATE_QUESTION: { label: 'Cập nhật câu hỏi', tone: 'bg-sky-50 text-sky-700 border-sky-200' },
+  DELETE_QUESTION: { label: 'Xóa câu hỏi', tone: 'bg-rose-50 text-rose-700 border-rose-200' },
+  CREATE_EXAM: { label: 'Tạo đề thi HSK', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  UPDATE_EXAM: { label: 'Cập nhật đề thi', tone: 'bg-sky-50 text-sky-700 border-sky-200' },
+  PUBLISH_EXAM: { label: 'Xuất bản đề thi', tone: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  UNPUBLISH_EXAM: { label: 'Gỡ xuất bản đề thi', tone: 'bg-amber-50 text-amber-700 border-amber-200' },
+  DELETE_EXAM: { label: 'Xóa đề thi', tone: 'bg-rose-50 text-rose-700 border-rose-200' },
+  CREATE_COURSE: { label: 'Tạo khóa học', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  UPDATE_COURSE: { label: 'Cập nhật khóa học', tone: 'bg-sky-50 text-sky-700 border-sky-200' },
+  PUBLISH_COURSE: { label: 'Đổi trạng thái khóa học', tone: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  DELETE_COURSE: { label: 'Xóa khóa học', tone: 'bg-rose-50 text-rose-700 border-rose-200' },
+  ADMIN_UPDATE_USER: { label: 'Cập nhật phân quyền', tone: 'bg-amber-50 text-amber-700 border-amber-200' },
+  USER_ROLE_CHANGE: { label: 'Đổi vai trò người dùng', tone: 'bg-amber-50 text-amber-700 border-amber-200' },
+  USER_STATUS_CHANGE: { label: 'Đổi trạng thái tài khoản', tone: 'bg-amber-50 text-amber-700 border-amber-200' },
+  LOGIN_SUCCESS: { label: 'Đăng nhập', tone: 'bg-gray-100 text-gray-700 border-gray-200' },
+  REGISTER_SUCCESS: { label: 'Đăng ký mới', tone: 'bg-teal-50 text-teal-700 border-teal-200' },
+};
+
+function formatAuditSummary(log: any): string {
+  const entity = log.targetEntity || log.target_entity || '';
+  const targetId = log.targetId ?? log.target_id;
+  const rawNew = log.newValue ?? log.new_value;
+  let parsed: any = null;
+  if (typeof rawNew === 'string' && rawNew.trim().startsWith('{')) {
+    try {
+      parsed = JSON.parse(rawNew);
+    } catch {
+      parsed = null;
+    }
+  } else if (rawNew && typeof rawNew === 'object') {
+    parsed = rawNew;
+  }
+
+  const parts: string[] = [];
+  if (entity) {
+    parts.push(targetId ? `${entity} #${targetId}` : entity);
+  }
+  if (parsed) {
+    if (parsed.code) parts.push(`Mã ${parsed.code}`);
+    if (parsed.title) parts.push(String(parsed.title));
+    if (parsed.level) parts.push(String(parsed.level));
+    if (parsed.skill) parts.push(String(parsed.skill));
+    if (parsed.role) parts.push(`Vai trò: ${parsed.role}`);
+    if (parsed.status) parts.push(`Trạng thái: ${parsed.status}`);
+    if (parsed.content) parts.push(`"${String(parsed.content).slice(0, 60)}"`);
+  } else if (typeof rawNew === 'string' && rawNew.trim()) {
+    parts.push(rawNew.trim().slice(0, 80));
+  }
+  return parts.join(' • ') || 'Hoạt động hệ thống';
+}
+
 export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rbac' }> = ({
   initialTab = 'courses',
 }) => {
@@ -102,6 +156,8 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
   const [adminUsers, setAdminUsers] = useState<any[]>([]);
   const [userSummary, setUserSummary] = useState<any>(null);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
+  const [auditLastUpdated, setAuditLastUpdated] = useState<Date | null>(null);
+  const [isRefreshingLogs, setIsRefreshingLogs] = useState(false);
   const [adminSearch, setAdminSearch] = useState('');
   const [adminRoleFilter, setAdminRoleFilter] = useState('');
   const [userStatFilter, setUserStatFilter] = useState<UserStatFilter>('ALL');
@@ -193,6 +249,35 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     loadData();
   }, [tab, adminRoleFilter, questionLevelFilter]);
 
+  const fetchAuditLogsOnly = async (showSpinner = false) => {
+    if (!isSuperAdmin) return;
+    if (showSpinner) setIsRefreshingLogs(true);
+    try {
+      const logsData = await api.get<any[]>('/users/admin/audit-logs', { params: { limit: 30 } });
+      setAuditLogs(Array.isArray(logsData) ? logsData : []);
+      setAuditLastUpdated(new Date());
+    } catch {
+      // Bỏ qua lỗi mạng tạm thời khi polling
+    } finally {
+      if (showSpinner) setIsRefreshingLogs(false);
+    }
+  };
+
+  useEffect(() => {
+    if (tab !== 'rbac' || !isSuperAdmin) return;
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchAuditLogsOnly(false);
+      }
+    }, 5000);
+    const onFocus = () => void fetchAuditLogsOnly(false);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [tab, isSuperAdmin]);
+
   const loadData = async () => {
     setIsLoading(true);
     try {
@@ -235,7 +320,8 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
         }
         setAdminUsers(allUsers);
         if (usersData?.summary) setUserSummary(usersData.summary);
-        setAuditLogs(logsData || []);
+        setAuditLogs(Array.isArray(logsData) ? logsData : []);
+        setAuditLastUpdated(new Date());
       }
     } catch (err) {
       console.error('Failed to load admin data:', err);
@@ -614,11 +700,12 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     try {
       if (editingQuestionId) {
         await api.put(`/assessment/questions/${editingQuestionId}`, payload);
-        showToast('Đã cập nhật câu hỏi.');
+        showToast('Đã cập nhật câu hỏi và đồng bộ sang Sách bài tập học viên.');
       } else {
         await api.post('/assessment/questions', payload);
-        showToast('Đã thêm câu hỏi mới vào ngân hàng đề.');
+        showToast('Đã thêm câu hỏi mới và tự động đồng bộ sang Sách bài tập học viên.');
       }
+      invalidateCache('exams:');
       setShowQuestionModal(false);
       loadData();
     } catch (err: any) {
@@ -638,6 +725,7 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     try {
       await api.delete(`/assessment/questions/${qId}`);
       setQuestions((prev) => prev.filter((q) => q.question_id !== qId));
+      invalidateCache('exams:');
       showToast('Đã xóa câu hỏi.');
     } catch (err: any) {
       appNotice(err.message || 'Lỗi xóa câu hỏi.', 'error');
@@ -1741,30 +1829,77 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
               )}
             </GlassCard>
 
-            {auditLogs.length > 0 && (
-              <GlassCard className="p-5 space-y-3">
+            <GlassCard className="p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-display font-bold text-gray-900 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-primary-600 dark:text-primary-300" />
                   Lịch sử hoạt động quản trị
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Thời gian thực
+                  </span>
                 </h3>
-                <div className="space-y-2 max-h-60 overflow-y-auto">
-                  {auditLogs.map((log, i) => (
-                    <div
-                      key={log.log_id || i}
-                      className="p-3 rounded-xl bg-white/75 border border-gray-200/70 text-xs flex items-center justify-between gap-3"
-                    >
-                      <span className="font-bold text-gray-800">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-500 inline mr-1" />
-                        {log.action} • {log.target_entity || ''}
-                      </span>
-                      <span className="text-gray-400 font-mono text-[11px]">
-                        {log.created_at ? new Date(log.created_at).toLocaleString('vi-VN') : ''}
-                      </span>
-                    </div>
-                  ))}
+                <div className="flex items-center gap-2 text-[11px] text-gray-500">
+                  {auditLastUpdated && (
+                    <span className="font-mono">
+                      Cập nhật {auditLastUpdated.toLocaleTimeString('vi-VN')}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void fetchAuditLogsOnly(true)}
+                    disabled={isRefreshingLogs}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 font-semibold transition-colors disabled:opacity-50"
+                  >
+                    <RefreshCw className={`w-3 h-3 ${isRefreshingLogs ? 'animate-spin' : ''}`} />
+                    Làm mới
+                  </button>
                 </div>
-              </GlassCard>
-            )}
+              </div>
+              {auditLogs.length === 0 ? (
+                <p className="text-xs text-gray-500 py-4 text-center">
+                  Chưa có hoạt động quản trị nào được ghi nhận.
+                </p>
+              ) : (
+                <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                  {auditLogs.map((log, i) => {
+                    const actionKey = String(log.actionType || log.action || 'SYSTEM_EVENT');
+                    const meta = AUDIT_ACTION_META[actionKey] || {
+                      label: actionKey,
+                      tone: 'bg-gray-100 text-gray-700 border-gray-200',
+                    };
+                    const actorLabel =
+                      log.actor?.displayName ||
+                      log.actor?.email ||
+                      'Hệ thống';
+                    const createdIso = log.createdAt || log.created_at;
+                    return (
+                      <div
+                        key={log.logId || log.log_id || i}
+                        className="p-3 rounded-xl bg-white/80 border border-gray-200/70 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      >
+                        <div className="flex items-start sm:items-center gap-2 flex-wrap min-w-0">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5 sm:mt-0" />
+                          <span className={`px-2 py-0.5 rounded-md border text-[11px] font-bold shrink-0 ${meta.tone}`}>
+                            {meta.label}
+                          </span>
+                          <span className="font-semibold text-gray-800 truncate">
+                            {formatAuditSummary(log)}
+                          </span>
+                          <span className="text-gray-400">•</span>
+                          <span className="text-gray-600 font-medium">
+                            {actorLabel}
+                          </span>
+                        </div>
+                        <span className="text-gray-400 font-mono text-[11px] shrink-0">
+                          {createdIso ? new Date(createdIso).toLocaleString('vi-VN') : ''}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </GlassCard>
           </motion.div>
         )}
       </AnimatePresence>

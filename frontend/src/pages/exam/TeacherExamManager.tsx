@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { api, resolveMediaUrl } from '../../lib/api';
+import { invalidateCache } from '../../lib/cache';
 import { useAuth } from '../../context/AuthContext';
 import { TeacherDemoModal } from './TeacherDemoModal';
 import {
@@ -547,6 +548,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
           try {
             setConfirmLoading(true);
             await api.patch(`/exams/${ex.id}/status`, { status: 'PUBLISHED' });
+            invalidateCache('exams:');
             setMessage({ text: 'Đã xuất bản đề thi thành công!', type: 'success' });
             await fetchExams();
           } catch (err: any) {
@@ -576,6 +578,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
           try {
             setConfirmLoading(true);
             await api.patch(`/exams/${ex.id}/status`, { status: 'DRAFT' });
+            invalidateCache('exams:');
             setMessage({ text: 'Đã chuyển đề thi về trạng thái Bản nháp.', type: 'success' });
             await fetchExams();
           } catch (err: any) {
@@ -1117,6 +1120,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
       } else {
         await api.post<any>('/exams', payload);
       }
+      invalidateCache('exams:');
 
       const successText =
         saveStatus === 'PUBLISHED'

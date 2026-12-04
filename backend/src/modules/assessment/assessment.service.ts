@@ -38,8 +38,95 @@ export class AssessmentService {
     });
   }
 
+  /**
+   * Chuẩn hóa cấp độ HSK cho Ngân hàng câu hỏi (mặc định HSK1)
+   */
+  private normalizeBankLevel(rawLevel?: string | null): string {
+    const up = String(rawLevel || '').trim().toUpperCase().replace(/\s+/g, '');
+    const match = up.match(/HSK([1-6])/);
+    if (match) return `HSK${match[1]}`;
+    const numMatch = up.match(/^([1-6])$/);
+    if (numMatch) return `HSK${numMatch[1]}`;
+    return 'HSK1';
+  }
+
+  /**
+   * Đảm bảo tồn tại bài luyện tập công khai (WORKBOOK) cho Ngân hàng câu hỏi theo cấp độ HSK,
+   * và gắn câu hỏi vào để học viên thấy ngay trong mục Sách bài tập.
+   */
+  private async syncQuestionToWorkbook(questionId: number, difficultyLevel?: string | null) {
+    const level = this.normalizeBankLevel(difficultyLevel);
+    const workbookTitle = `Ngân hàng luyện tập ${level}`;
+
+    let workbook = await prisma.tests.findFirst({
+      where: {
+        title: workbookTitle,
+        test_type: 'WORKBOOK',
+      },
+    });
+
+    if (!workbook) {
+      workbook = await prisma.tests.create({
+        data: {
+          title: workbookTitle,
+          test_type: 'WORKBOOK',
+          passing_score: 60,
+          time_limit_mins: 20,
+          is_published: true,
+        },
+      });
+    } else if (!workbook.is_published) {
+      await prisma.tests.update({
+        where: { test_id: workbook.test_id },
+        data: { is_published: true },
+      });
+    }
+
+    const existingLink = await prisma.testQuestions.findUnique({
+      where: {
+        test_id_question_id: {
+          test_id: workbook.test_id,
+          question_id: questionId,
+        },
+      },
+    });
+
+    if (!existingLink) {
+      const count = await prisma.testQuestions.count({
+        where: { test_id: workbook.test_id },
+      });
+      await prisma.testQuestions.create({
+        data: {
+          test_id: workbook.test_id,
+          question_id: questionId,
+          order_index: count + 1,
+        },
+      });
+    }
+  }
+
+  /**
+   * Đồng bộ tự động tất cả câu hỏi Admin đã tạo trong Ngân hàng câu hỏi nhưng chưa gắn vào bài tập nào
+   */
+  private async syncOrphanQuestionsToWorkbooks() {
+    const orphans = await prisma.questions.findMany({
+      where: {
+        testQuestions: { none: {} },
+      },
+      select: {
+        question_id: true,
+        difficulty_level: true,
+      },
+      orderBy: { question_id: 'asc' },
+    });
+
+    for (const q of orphans) {
+      await this.syncQuestionToWorkbook(q.question_id, q.difficulty_level);
+    }
+  }
+
   async createQuestion(data: CreateQuestionInput) {
-    return prisma.questions.create({
+    const created = await prisma.questions.create({
       data: {
         question_type: data.question_type,
         skill_category: data.skill_category,
@@ -51,6 +138,8 @@ export class AssessmentService {
         media_resource_id: data.media_resource_id || null,
       },
     });
+    await this.syncQuestionToWorkbook(created.question_id, created.difficulty_level);
+    return created;
   }
 
   async updateQuestion(questionId: number, data: UpdateQuestionInput) {
@@ -59,7 +148,7 @@ export class AssessmentService {
     });
     if (!question) throw AppError.notFound('Không tìm thấy câu hỏi.');
 
-    return prisma.questions.update({
+    const updated = await prisma.questions.update({
       where: { question_id: questionId },
       data: {
         question_type: data.question_type,
@@ -72,6 +161,8 @@ export class AssessmentService {
         media_resource_id: data.media_resource_id,
       },
     });
+    await this.syncQuestionToWorkbook(updated.question_id, updated.difficulty_level);
+    return updated;
   }
 
   async deleteQuestion(questionId: number) {
@@ -86,6 +177,9 @@ export class AssessmentService {
     userId: number | undefined,
     query: { test_type?: string; level?: string; includeUnpublished?: boolean }
   ) {
+    // Đảm bảo mọi câu hỏi Admin tạo trong Ngân hàng câu hỏi đều xuất hiện trong Sách bài tập
+    await this.syncOrphanQuestionsToWorkbooks().catch(() => {});
+
     const where: any = {};
     if (!query.includeUnpublished) {
       where.is_published = true;

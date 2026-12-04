@@ -310,7 +310,13 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                   </div>
                   <div className="text-[#6B7280]">
                     Đáp án chuẩn: <span className="font-semibold text-[#22C55E]">
-                      {typeof wq.correctAnswer === 'object' ? wq.correctAnswer?.value || JSON.stringify(wq.correctAnswer) : String(wq.correctAnswer)}
+                      {typeof wq.correctAnswer === 'object'
+                        ? Array.isArray(wq.correctAnswer?.value)
+                          ? wq.correctAnswer.value.join(', ')
+                          : Array.isArray(wq.correctAnswer?.values)
+                            ? wq.correctAnswer.values.join(', ')
+                            : wq.correctAnswer?.value ?? JSON.stringify(wq.correctAnswer)
+                        : String(wq.correctAnswer)}
                     </span>
                   </div>
                 </div>

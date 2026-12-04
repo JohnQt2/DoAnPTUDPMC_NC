@@ -18,32 +18,20 @@ export const PracticeWorkQueue: React.FC<PracticeWorkQueueProps> = ({
   userId,
   onAssignEditor,
 }) => {
-  // Filter queue items according to strictly defined roles:
-  // ADMIN:
-  // - IN_REVIEW -> "Mở kiểm duyệt"
-  // - assignedEditorId null và status DRAFT -> "Phân công"
-  // - REVISION_REQUIRED -> "Theo dõi chỉnh sửa"
-  // CONTENT_EDITOR:
-  // - DRAFT -> "Tiếp tục biên soạn"
-  // - REVISION_REQUIRED -> "Sửa theo phản hồi"
-  // - IN_REVIEW -> "Xem trạng thái"
+  // Filter queue items for direct-publish workflow:
+  // ADMIN: unassigned editable items -> "Phân công"
+  // CONTENT_EDITOR: editable items -> "Tiếp tục biên soạn"
   const queueItems = items
     .filter((item) => {
+      const isEditableStatus =
+        item.status === 'DRAFT' ||
+        item.status === 'IN_REVIEW' ||
+        item.status === 'REVISION_REQUIRED';
       if (isAdmin) {
-        return (
-          item.status === 'IN_REVIEW' ||
-          (item.status === 'DRAFT' && !item.assignedEditorId) ||
-          item.status === 'REVISION_REQUIRED'
-        );
-      } else {
-        const isMine = item.createdById === userId || item.assignedEditorId === userId;
-        return (
-          isMine &&
-          (item.status === 'DRAFT' ||
-            item.status === 'REVISION_REQUIRED' ||
-            item.status === 'IN_REVIEW')
-        );
+        return isEditableStatus && !item.assignedEditorId;
       }
+      const isMine = item.createdById === userId || item.assignedEditorId === userId;
+      return isMine && isEditableStatus;
     })
     .slice(0, 5); // Tối đa 5 mục
 
@@ -78,28 +66,12 @@ export const PracticeWorkQueue: React.FC<PracticeWorkQueueProps> = ({
           let actionHref = `#/admin/practice/${item.id}`;
           let isAssignAction = false;
 
-          if (isAdmin) {
-            if (item.status === 'IN_REVIEW' && item.currentVersionId) {
-              actionLabel = 'Mở kiểm duyệt';
-              actionHref = `#/admin/practice/versions/${item.currentVersionId}/review`;
-            } else if (item.status === 'DRAFT' && !item.assignedEditorId) {
-              actionLabel = 'Phân công';
-              isAssignAction = true;
-            } else if (item.status === 'REVISION_REQUIRED') {
-              actionLabel = 'Theo dõi chỉnh sửa';
-              actionHref = `#/admin/practice/${item.id}`;
-            }
-          } else {
-            if (item.status === 'DRAFT' && item.currentVersionId) {
-              actionLabel = 'Tiếp tục biên soạn';
-              actionHref = `#/admin/practice/versions/${item.currentVersionId}/edit`;
-            } else if (item.status === 'REVISION_REQUIRED' && item.currentVersionId) {
-              actionLabel = 'Sửa theo phản hồi';
-              actionHref = `#/admin/practice/versions/${item.currentVersionId}/edit`;
-            } else if (item.status === 'IN_REVIEW') {
-              actionLabel = 'Xem trạng thái';
-              actionHref = `#/admin/practice/${item.id}`;
-            }
+          if (isAdmin && !item.assignedEditorId) {
+            actionLabel = 'Phân công';
+            isAssignAction = true;
+          } else if (item.currentVersionId) {
+            actionLabel = 'Tiếp tục biên soạn';
+            actionHref = `#/admin/practice/versions/${item.currentVersionId}/edit`;
           }
 
           return (

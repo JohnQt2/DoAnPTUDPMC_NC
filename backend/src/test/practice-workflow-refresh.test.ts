@@ -185,14 +185,36 @@ export async function runPracticeWorkflowRefreshTests() {
     assert.strictEqual(listAfterPublishRes.body.data.summary.inReview, 0);
     console.log('✅ 4. Admin publish -> Collection & Version thành PUBLISHED, Work Queue loại bỏ item');
 
-    // ─── 6. Kiểm tra quyền: Content Editor không thể tự publish (403) ───
-    const editorForbiddenPublish = await rawRequest(`/api/v1/practice/admin/versions/${version1Id}/publish`, {
+    // ─── 6. Kiểm tra bất biến & quyền: Version đã PUBLISHED bị chặn 409; Student bị chặn 403 ───
+    const editorRepublish = await rawRequest(`/api/v1/practice/admin/versions/${version1Id}/publish`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${editorToken}` },
       body: JSON.stringify({}),
     });
+    assert.strictEqual(editorRepublish.status, 409);
+
+    const otherEditor = await prisma.users.upsert({
+      where: { email: 'editor2_refresh_test@chinaeasy.test' },
+      create: {
+        email: 'editor2_refresh_test@chinaeasy.test',
+        display_name: 'Unassigned Editor',
+        role: 'CONTENT_EDITOR',
+        status: 'ACTIVE',
+      },
+      update: { role: 'CONTENT_EDITOR', status: 'ACTIVE' },
+    });
+    const otherEditorToken = signAccessToken({
+      userId: otherEditor.user_id,
+      email: otherEditor.email,
+      role: 'CONTENT_EDITOR',
+    });
+    const editorForbiddenPublish = await rawRequest(`/api/v1/practice/admin/versions/${version1Id}/publish`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${otherEditorToken}` },
+      body: JSON.stringify({}),
+    });
     assert.strictEqual(editorForbiddenPublish.status, 403);
-    console.log('✅ 5. CONTENT_EDITOR không thể tự ý publish (403 Forbidden)');
+    console.log('✅ 5. Version PUBLISHED bị chặn 409 và CONTENT_EDITOR không có quyền bị chặn 403');
 
     console.log('\n🎉 ALL PRACTICE WORKFLOW REFRESH INTEGRATION TESTS PASSED!\n');
   } finally {

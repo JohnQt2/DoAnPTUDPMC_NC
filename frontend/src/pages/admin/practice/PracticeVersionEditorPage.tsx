@@ -161,7 +161,17 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
     runValidation();
   }, [fetchVersion, runValidation]);
 
-  const isEditable = version?.status === 'DRAFT' || version?.status === 'REVISION_REQUIRED';
+  const isEditable =
+    version?.status === 'DRAFT' ||
+    version?.status === 'IN_REVIEW' ||
+    version?.status === 'REVISION_REQUIRED';
+
+  const canPublish = Boolean(
+    user?.role === 'ADMIN' ||
+      (user?.role === 'CONTENT_EDITOR' &&
+        version &&
+        (version.createdById === user.userId || (version as any).assignedEditorId === user.userId))
+  );
 
   // ─── Exercise Set Actions ──────────────────────────────────────────────────
   const handleAddSet = async () => {
@@ -428,28 +438,30 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
             <span>Xem trước (Preview)</span>
           </a>
 
-          {/* Workflow Transitions (Submit Review, Request Changes, Publish) */}
+          {/* Direct Publish Workflow */}
           <ReviewActions
-            versionId={version.id}
-            collectionId={version.collectionId}
             versionStatus={version.status}
-            userRole={user?.role || 'STUDENT'}
+            canPublish={canPublish}
             hasValidationErrors={Boolean(validation && !validation.valid)}
-            onSubmitReview={async () => {
-              await practiceAdminApi.submitReview(version.id);
-              fetchVersion();
-            }}
-            onRequestChanges={async (note) => {
-              await practiceAdminApi.requestChanges(version.id, { reviewNote: note });
-              fetchVersion();
+            collectionCode={version.collectionCode}
+            versionNumber={version.versionNumber}
+            setCount={version.exerciseSets.length}
+            questionCount={questionCount}
+            totalScore={version.exerciseSets.reduce(
+              (sum, s) => sum + s.questions.reduce((qSum, q) => qSum + (q.score || 0), 0),
+              0
+            )}
+            mediaIssueCount={mediaIssueCount}
+            actorName={user?.displayName || user?.email}
+            onValidateBeforePublish={async () => {
+              const res = await practiceAdminApi.validateVersion(version.id);
+              setValidation(res);
+              return Boolean(res.valid);
             }}
             onPublish={async () => {
               await practiceAdminApi.publishVersion(version.id);
-              fetchVersion();
-            }}
-            onRetire={async () => {
-              await practiceAdminApi.retireVersion(version.id);
-              fetchVersion();
+              await fetchVersion();
+              await runValidation();
             }}
           />
         </div>

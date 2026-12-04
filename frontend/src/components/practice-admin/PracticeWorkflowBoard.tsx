@@ -16,8 +16,6 @@ export interface PracticeWorkflowBoardProps {
 
 const BOARD_STATUSES: Array<{ key: PracticeCollectionStatus; title: string }> = [
   { key: 'DRAFT', title: 'Bản nháp' },
-  { key: 'IN_REVIEW', title: 'Chờ duyệt' },
-  { key: 'REVISION_REQUIRED', title: 'Yêu cầu sửa' },
   { key: 'PUBLISHED', title: 'Đã xuất bản' },
 ];
 
@@ -33,9 +31,15 @@ export const PracticeWorkflowBoard: React.FC<PracticeWorkflowBoardProps> = ({
   onArchive,
 }) => {
   return (
-    <div className="grid gap-4 p-4 xl:grid-cols-4">
+    <div className="grid gap-4 p-4 xl:grid-cols-2">
       {BOARD_STATUSES.map(({ key, title }) => {
-        const columnItems = items.filter((item) => item.status === key);
+        const columnItems = items.filter((item) =>
+          key === 'DRAFT'
+            ? item.status === 'DRAFT' ||
+              item.status === 'IN_REVIEW' ||
+              item.status === 'REVISION_REQUIRED'
+            : item.status === key
+        );
 
         return (
           <section

@@ -41,6 +41,15 @@ export const PracticePreviewPage: React.FC<{ versionId: number }> = ({ versionId
 
   const currentSet = data.exerciseSets[activeSetIndex];
 
+  const handleBackToEditor = () => {
+    const status = data?.version?.status;
+    if (status === 'PUBLISHED' || status === 'RETIRED') {
+      window.location.hash = `#/admin/practice/${data.collection.id}`;
+      return;
+    }
+    window.location.hash = `#/admin/practice/versions/${versionId}/edit`;
+  };
+
   return (
     <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Top Banner Warning: This is preview mode */}
@@ -66,8 +75,8 @@ export const PracticePreviewPage: React.FC<{ versionId: number }> = ({ versionId
       <div className="flex items-center justify-between">
         <button
           type="button"
-          onClick={() => window.history.back()}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer"
+          onClick={handleBackToEditor}
+          className="inline-flex items-center gap-2 rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Quay lại</span>

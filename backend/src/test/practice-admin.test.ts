@@ -554,14 +554,67 @@ async function runPracticeAdminTests() {
     assert.strictEqual(t11.body.data.status, 'IN_REVIEW');
     console.log('  ✔ Version successfully submitted for review (IN_REVIEW).');
 
-    // ─── TEST 12: CONTENT_EDITOR publish → 403 ───
-    console.log('▶ Test 12: CONTENT_EDITOR publish → 403');
-    const t12 = await rawRequest(`/api/v1/practice/admin/versions/${version1Id}/publish`, {
+    // ─── TEST 12: CONTENT_EDITOR không có quyền bị chặn 403, CONTENT_EDITOR có quyền publish DRAFT trực tiếp 200 ───
+    console.log('▶ Test 12: CONTENT_EDITOR không có quyền publish → 403 (PRACTICE_PUBLISH_FORBIDDEN)');
+    const t12Forbidden = await rawRequest(`/api/v1/practice/admin/versions/${version1Id}/publish`, {
+      method: 'POST',
+      headers: editor2Headers,
+    });
+    assert.strictEqual(t12Forbidden.status, 403);
+    assert.strictEqual(
+      t12Forbidden.body?.error?.code || t12Forbidden.body?.code,
+      'PRACTICE_PUBLISH_FORBIDDEN'
+    );
+    console.log('  ✔ Unassigned content editor publish denied with 403.');
+
+    console.log('▶ Test 12b: CONTENT_EDITOR được phân công/tạo publish DRAFT trực tiếp → 200 (PUBLISHED)');
+    const editorPubCode = 'HSK1-WORKBOOK-L92';
+    createdTestCollectionCodes.push(editorPubCode);
+    const editorColRes = await rawRequest('/api/v1/practice/admin/collections', {
+      method: 'POST',
+      headers: editor1Headers,
+      body: JSON.stringify({
+        levelId: hsk1Level.id,
+        code: editorPubCode,
+        category: 'WORKBOOK_LESSON',
+        titleZh: '直接发布测试',
+        titleVi: 'Bài Editor tự xuất bản',
+      }),
+    });
+    assert.strictEqual(editorColRes.status, 201);
+    const editorDraftVerId = editorColRes.body.data.initialVersion.id;
+    const editorSetRes = await rawRequest(`/api/v1/practice/admin/versions/${editorDraftVerId}/exercise-sets`, {
+      method: 'POST',
+      headers: editor1Headers,
+      body: JSON.stringify({
+        code: `${editorPubCode}-SET-01`,
+        skill: 'READING',
+        titleZh: '阅读',
+        titleVi: 'Đọc hiểu',
+      }),
+    });
+    assert.strictEqual(editorSetRes.status, 201);
+    const editorQRes = await rawRequest(`/api/v1/practice/admin/exercise-sets/${editorSetRes.body.data.id}/questions`, {
+      method: 'POST',
+      headers: editor1Headers,
+      body: JSON.stringify({
+        code: `${editorPubCode}-Q01`,
+        type: 'SINGLE_CHOICE',
+        prompt: {
+          text: 'Chọn đáp án đúng',
+          options: [{ key: 'A', text: '1' }, { key: 'B', text: '2' }],
+        },
+        answer: { value: 'A' },
+      }),
+    });
+    assert.strictEqual(editorQRes.status, 201);
+    const t12b = await rawRequest(`/api/v1/practice/admin/versions/${editorDraftVerId}/publish`, {
       method: 'POST',
       headers: editor1Headers,
     });
-    assert.strictEqual(t12.status, 403);
-    console.log('  ✔ Content editor publish denied with 403.');
+    assert.strictEqual(t12b.status, 200);
+    assert.strictEqual(t12b.body.data.status, 'PUBLISHED');
+    console.log('  ✔ Assigned CONTENT_EDITOR published DRAFT directly.');
 
     // ─── TEST 13: Request changes không có lý do hoặc < 5 ký tự → 400 ───
     console.log('▶ Test 13: Request changes không có lý do hợp lệ → 400');

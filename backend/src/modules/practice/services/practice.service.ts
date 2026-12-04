@@ -196,33 +196,45 @@ export class PracticeService {
       case 'IMAGE_CHOICE':
       case 'LISTEN_AND_CHOOSE':
       case 'TONE_SELECTION': {
-        const u = String(userAnswer).trim().toUpperCase();
-        const target = typeof correctAnswerDef === 'object' && correctAnswerDef !== null
-          ? (correctAnswerDef.value || correctAnswerDef.correctOption || '')
-          : String(correctAnswerDef || '');
-        return u === target.trim().toUpperCase();
+        const isMultiDef =
+          typeof correctAnswerDef === 'object' &&
+          correctAnswerDef !== null &&
+          (Array.isArray(correctAnswerDef.value) ||
+            Array.isArray(correctAnswerDef.values) ||
+            correctAnswerDef.selectionMode === 'MULTIPLE');
+
+        if (!isMultiDef) {
+          const u = String(userAnswer).trim().toUpperCase();
+          const target =
+            typeof correctAnswerDef === 'object' && correctAnswerDef !== null
+              ? (correctAnswerDef.value || correctAnswerDef.correctOption || '')
+              : String(correctAnswerDef || '');
+          return u === target.trim().toUpperCase();
+        }
+        // fall through to MULTIPLE_CHOICE comparison
       }
 
       case 'MULTIPLE_CHOICE': {
         let uArr: string[] = [];
         if (Array.isArray(userAnswer)) {
-          uArr = userAnswer.map((x) => String(x).trim().toUpperCase()).sort();
+          uArr = Array.from(new Set(userAnswer.map((x) => String(x).trim().toUpperCase()).filter(Boolean))).sort();
         } else if (typeof userAnswer === 'string') {
-          uArr = userAnswer.split(',').map((x) => x.trim().toUpperCase()).sort();
+          uArr = Array.from(new Set(userAnswer.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean))).sort();
         }
 
         let cArr: string[] = [];
-        const rawC = typeof correctAnswerDef === 'object' && correctAnswerDef !== null
-          ? (correctAnswerDef.value || correctAnswerDef.correctOptions || [])
-          : correctAnswerDef;
+        const rawC =
+          typeof correctAnswerDef === 'object' && correctAnswerDef !== null
+            ? (correctAnswerDef.value || correctAnswerDef.values || correctAnswerDef.correctOptions || [])
+            : correctAnswerDef;
 
         if (Array.isArray(rawC)) {
-          cArr = rawC.map((x) => String(x).trim().toUpperCase()).sort();
+          cArr = Array.from(new Set(rawC.map((x) => String(x).trim().toUpperCase()).filter(Boolean))).sort();
         } else if (typeof rawC === 'string') {
-          cArr = rawC.split(',').map((x) => x.trim().toUpperCase()).sort();
+          cArr = Array.from(new Set(rawC.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean))).sort();
         }
 
-        if (uArr.length !== cArr.length) return false;
+        if (cArr.length === 0 || uArr.length !== cArr.length) return false;
         return uArr.every((val, idx) => val === cArr[idx]);
       }
 

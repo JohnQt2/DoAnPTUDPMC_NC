@@ -49,6 +49,137 @@ function isUnsafeMediaUrl(url: unknown): boolean {
   return /^(blob:|data:)/i.test(trimmed) || trimmed.includes('..') || /^[a-zA-Z]:[\\/]/.test(trimmed);
 }
 
+function validateChoiceOptionsAndAnswer(
+  type: string,
+  prompt: Record<string, any>,
+  answer: Record<string, any>
+): { valid: boolean; code?: string; error?: string } | null {
+  if (isUnsafeMediaUrl(prompt.imageUrl)) {
+    return {
+      valid: false,
+      code: 'INVALID_IMAGE_URL',
+      error: 'Đường dẫn hình ảnh minh họa không hợp lệ (không chấp nhận base64, blob hoặc đường dẫn cục bộ).',
+    };
+  }
+  if (!Array.isArray(prompt.options) || prompt.options.length < 2) {
+    return {
+      valid: false,
+      code: type === 'IMAGE_CHOICE' ? 'INSUFFICIENT_IMAGE_OPTIONS' : 'INSUFFICIENT_OPTIONS',
+      error: `${type} yêu cầu prompt.options là mảng có ít nhất 2 lựa chọn.`,
+    };
+  }
+  if (prompt.options.length > 8) {
+    return {
+      valid: false,
+      code: 'MAX_OPTIONS_EXCEEDED',
+      error: `${type} chỉ cho phép tối đa 8 lựa chọn.`,
+    };
+  }
+
+  const keys = prompt.options.map((opt: any) => opt?.key || opt?.id || opt?.value);
+  if (keys.some((k) => !k) || new Set(keys).size !== keys.length) {
+    return {
+      valid: false,
+      code: 'DUPLICATE_OPTION_KEYS',
+      error: 'Các lựa chọn trong prompt.options phải có key duy nhất.',
+    };
+  }
+
+  const ids = prompt.options.map((opt: any) => opt?.id).filter(Boolean);
+  if (ids.length > 0 && new Set(ids).size !== ids.length) {
+    return {
+      valid: false,
+      code: 'DUPLICATE_OPTION_IDS',
+      error: 'Các lựa chọn trong prompt.options không được trùng id.',
+    };
+  }
+
+  for (const opt of prompt.options as any[]) {
+    const optText = String(opt?.text ?? opt?.label ?? opt?.content ?? opt?.caption ?? '').trim();
+    const imgVal = String(opt?.imageUrl ?? opt?.image ?? '').trim();
+
+    if (isUnsafeMediaUrl(imgVal)) {
+      return {
+        valid: false,
+        code: 'INVALID_IMAGE_URL',
+        error: `Ảnh lựa chọn ${opt?.key || ''} không hợp lệ (không chấp nhận base64, blob hoặc đường dẫn cục bộ).`,
+      };
+    }
+
+    if (type === 'IMAGE_CHOICE' && !imgVal) {
+      return {
+        valid: false,
+        code: 'MISSING_IMAGE_URL',
+        error: `Mỗi lựa chọn của IMAGE_CHOICE phải có key và imageUrl.`,
+      };
+    }
+
+    if (!optText && !imgVal) {
+      return {
+        valid: false,
+        code: 'EMPTY_OPTION_CONTENT',
+        error: `Lựa chọn ${opt?.key || ''} phải có nội dung văn bản hoặc hình ảnh.`,
+      };
+    }
+  }
+
+  const isMulti =
+    type === 'MULTIPLE_CHOICE' ||
+    Boolean(prompt.allowMultiple) ||
+    answer.selectionMode === 'MULTIPLE' ||
+    Array.isArray(answer.value) ||
+    Array.isArray(answer.values);
+
+  if (type === 'SINGLE_CHOICE' && isMulti) {
+    return {
+      valid: false,
+      code: 'SINGLE_CHOICE_MULTIPLE_NOT_ALLOWED',
+      error: 'SINGLE_CHOICE chỉ cho phép một đáp án đúng. Hãy dùng MULTIPLE_CHOICE cho câu nhiều đáp án.',
+    };
+  }
+
+  if (isMulti) {
+    const rawArr = Array.isArray(answer.value)
+      ? answer.value
+      : Array.isArray(answer.values)
+        ? answer.values
+        : [];
+    const normalized = rawArr.map((v: any) => String(v || '').trim()).filter(Boolean);
+    if (normalized.length < 2) {
+      return {
+        valid: false,
+        code: 'MULTIPLE_ANSWERS_REQUIRED',
+        error: 'Câu hỏi nhiều đáp án phải chọn ít nhất 2 đáp án đúng.',
+      };
+    }
+    if (new Set(normalized).size !== normalized.length) {
+      return {
+        valid: false,
+        code: 'DUPLICATE_ANSWER_VALUES',
+        error: 'Danh sách đáp án đúng không được chứa giá trị trùng lặp.',
+      };
+    }
+    const invalidKey = normalized.find((v: string) => !keys.includes(v));
+    if (invalidKey) {
+      return {
+        valid: false,
+        code: 'ANSWER_NOT_IN_OPTIONS',
+        error: `Đáp án "${invalidKey}" phải thuộc danh sách key lựa chọn: [${keys.join(', ')}].`,
+      };
+    }
+  } else {
+    if (!answer.value || !keys.includes(answer.value)) {
+      return {
+        valid: false,
+        code: 'ANSWER_NOT_IN_OPTIONS',
+        error: `Đáp án answer.value ("${String(answer.value)}") phải thuộc danh sách key lựa chọn: [${keys.join(', ')}].`,
+      };
+    }
+  }
+
+  return null;
+}
+
 /**
  * Validate cấu trúc Question Prompt và Answer theo từng Type cụ thể kèm Semantic Validation
  */
@@ -143,102 +274,20 @@ export function validatePracticeQuestion(
       break;
     }
 
-    case 'SINGLE_CHOICE': {
-      if (isUnsafeMediaUrl(prompt.imageUrl)) {
-        return {
-          valid: false,
-          code: 'INVALID_IMAGE_URL',
-          error: 'Đường dẫn hình ảnh minh họa không hợp lệ (không chấp nhận base64, blob hoặc đường dẫn cục bộ).',
-        };
-      }
-      if (!Array.isArray(prompt.options) || prompt.options.length < 2) {
-        return { valid: false, code: 'INSUFFICIENT_OPTIONS', error: 'SINGLE_CHOICE yêu cầu prompt.options là mảng có ít nhất 2 lựa chọn.' };
-      }
-      if (prompt.options.length > 8) {
-        return { valid: false, code: 'MAX_OPTIONS_EXCEEDED', error: 'SINGLE_CHOICE chỉ cho phép tối đa 8 lựa chọn.' };
-      }
-      const keys = prompt.options.map((opt: any) => opt?.key || opt?.id);
-      if (keys.some((k) => !k) || new Set(keys).size !== keys.length) {
-        return { valid: false, code: 'DUPLICATE_OPTION_KEYS', error: 'Các lựa chọn trong prompt.options phải có key duy nhất.' };
-      }
-      for (const opt of prompt.options as any[]) {
-        const optText = String(opt?.text ?? opt?.label ?? opt?.content ?? '').trim();
-        if (!optText) {
-          return {
-            valid: false,
-            code: 'EMPTY_OPTION_TEXT',
-            error: `Lựa chọn ${opt?.key || ''} của SINGLE_CHOICE không được để trống nội dung.`,
-          };
-        }
-      }
-      if (!answer.value || !keys.includes(answer.value)) {
-        return {
-          valid: false,
-          code: 'ANSWER_NOT_IN_OPTIONS',
-          error: `Đáp án answer.value ("${String(answer.value)}") phải thuộc danh sách key lựa chọn: [${keys.join(', ')}].`,
-        };
-      }
-      break;
-    }
-
-    case 'IMAGE_CHOICE': {
-      if (isUnsafeMediaUrl(prompt.imageUrl)) {
-        return {
-          valid: false,
-          code: 'INVALID_IMAGE_URL',
-          error: 'Đường dẫn hình ảnh minh họa không hợp lệ (không chấp nhận base64, blob hoặc đường dẫn cục bộ).',
-        };
-      }
-      if (!Array.isArray(prompt.options) || prompt.options.length < 2) {
-        return { valid: false, code: 'INSUFFICIENT_IMAGE_OPTIONS', error: 'IMAGE_CHOICE yêu cầu prompt.options là mảng có ít nhất 2 hình ảnh lựa chọn.' };
-      }
-      if (prompt.options.length > 8) {
-        return { valid: false, code: 'MAX_OPTIONS_EXCEEDED', error: 'IMAGE_CHOICE chỉ cho phép tối đa 8 lựa chọn.' };
-      }
-      const imgKeys = prompt.options.map((opt: any) => opt?.key);
-      if (imgKeys.some((k) => !k) || new Set(imgKeys).size !== imgKeys.length) {
-        return { valid: false, code: 'DUPLICATE_OPTION_KEYS', error: 'Các lựa chọn trong IMAGE_CHOICE phải có key duy nhất.' };
-      }
-      for (const opt of prompt.options as any[]) {
-        const imgVal = opt?.imageUrl || opt?.image;
-        if (!opt?.key || !imgVal || String(imgVal).trim() === '') {
-          return { valid: false, code: 'MISSING_IMAGE_URL', error: `Mỗi lựa chọn của IMAGE_CHOICE phải có key và imageUrl.` };
-        }
-        if (isUnsafeMediaUrl(imgVal)) {
-          return {
-            valid: false,
-            code: 'INVALID_IMAGE_URL',
-            error: `Ảnh lựa chọn ${opt.key} không hợp lệ (không chấp nhận base64, blob hoặc đường dẫn cục bộ).`,
-          };
-        }
-      }
-      if (!answer.value || !imgKeys.includes(answer.value)) {
-        return {
-          valid: false,
-          code: 'ANSWER_NOT_IN_IMAGE_KEYS',
-          error: `Đáp án answer.value ("${String(answer.value)}") phải thuộc danh sách key hình ảnh: [${imgKeys.join(', ')}].`,
-        };
-      }
-      break;
-    }
-
+    case 'SINGLE_CHOICE':
+    case 'MULTIPLE_CHOICE':
+    case 'IMAGE_CHOICE':
     case 'LISTEN_AND_CHOOSE': {
-      if (!Array.isArray(prompt.options) || prompt.options.length < 2) {
-        return { valid: false, code: 'INSUFFICIENT_OPTIONS', error: 'LISTEN_AND_CHOOSE yêu cầu prompt.options có ít nhất 2 lựa chọn.' };
-      }
-      const optKeys = prompt.options.map((opt: any) => opt?.key || opt?.id);
-      if (!answer.value || !optKeys.includes(answer.value)) {
-        return {
-          valid: false,
-          code: 'ANSWER_NOT_IN_OPTIONS',
-          error: `Đáp án answer.value ("${String(answer.value)}") phải thuộc danh sách lựa chọn: [${optKeys.join(', ')}].`,
-        };
-      }
+      const choiceErr = validateChoiceOptionsAndAnswer(type, prompt, answer);
+      if (choiceErr) return choiceErr;
       break;
     }
 
     case 'TONE_SELECTION': {
-      if (typeof answer.value !== 'string' && typeof answer.value !== 'number') {
+      if (Array.isArray(prompt.options) && prompt.options.length > 0) {
+        const toneErr = validateChoiceOptionsAndAnswer(type, prompt, answer);
+        if (toneErr) return toneErr;
+      } else if (typeof answer.value !== 'string' && typeof answer.value !== 'number') {
         return { valid: false, code: 'INVALID_TONE_VALUE', error: 'TONE_SELECTION yêu cầu answer.value là thanh điệu hợp lệ.' };
       }
       break;

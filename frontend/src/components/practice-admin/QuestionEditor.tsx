@@ -94,29 +94,56 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
       }
     }
 
-    if (type === 'SINGLE_CHOICE' || type === 'IMAGE_CHOICE') {
+    if (
+      type === 'SINGLE_CHOICE' ||
+      type === 'MULTIPLE_CHOICE' ||
+      type === 'IMAGE_CHOICE' ||
+      type === 'LISTEN_AND_CHOOSE' ||
+      (type === 'TONE_SELECTION' && Array.isArray(prompt?.options))
+    ) {
       const opts = Array.isArray(prompt?.options) ? prompt.options : [];
       if (opts.length < 2) {
         appNotice('Vui lòng thêm ít nhất 2 lựa chọn.', 'error');
         return;
       }
-      if (type === 'SINGLE_CHOICE') {
-        const hasEmpty = opts.some((o: any) => !String(o?.text ?? o?.label ?? '').trim());
-        if (hasEmpty) {
-          appNotice('Vui lòng nhập nội dung lựa chọn.', 'error');
+      for (const o of opts) {
+        const txt = String(o?.text ?? o?.label ?? o?.caption ?? '').trim();
+        const img = String(o?.imageUrl ?? '').trim();
+        if (type === 'IMAGE_CHOICE' && !img) {
+          appNotice(`Vui lòng tải ảnh cho lựa chọn ${o?.key || ''}.`, 'error');
           return;
         }
-      } else {
-        const missingOpt = opts.find((o: any) => !String(o?.imageUrl || '').trim());
-        if (missingOpt) {
-          appNotice(`Vui lòng tải ảnh cho lựa chọn ${missingOpt.key || ''}.`, 'error');
+        if (!txt && !img) {
+          appNotice(`Lựa chọn ${o?.key || ''} cần có nội dung văn bản hoặc hình ảnh.`, 'error');
           return;
         }
       }
       const keys = opts.map((o: any) => String(o?.key || ''));
-      if (!answer?.value || !keys.includes(String(answer.value))) {
-        appNotice('Vui lòng chọn một đáp án đúng.', 'error');
-        return;
+      const isMulti =
+        type === 'MULTIPLE_CHOICE' ||
+        Boolean(prompt?.allowMultiple) ||
+        answer?.selectionMode === 'MULTIPLE' ||
+        Array.isArray(answer?.value) ||
+        Array.isArray(answer?.values);
+      if (isMulti) {
+        const arr = Array.isArray(answer?.value)
+          ? answer.value
+          : Array.isArray(answer?.values)
+            ? answer.values
+            : [];
+        if (arr.length < 2) {
+          appNotice('Câu hỏi nhiều đáp án cần chọn ít nhất 2 đáp án đúng.', 'error');
+          return;
+        }
+        if (arr.some((v: any) => !keys.includes(String(v)))) {
+          appNotice('Đáp án đã chọn không hợp lệ.', 'error');
+          return;
+        }
+      } else {
+        if (!answer?.value || !keys.includes(String(answer.value))) {
+          appNotice('Vui lòng chọn một đáp án đúng.', 'error');
+          return;
+        }
       }
     }
 
@@ -132,29 +159,56 @@ export const QuestionEditor: React.FC<QuestionEditorProps> = ({
     const nextPrompt = { ...prompt };
     let nextSourceAudio: string | null = sourceAudio.trim() || null;
 
-    if (type === 'SINGLE_CHOICE' || type === 'IMAGE_CHOICE') {
+    if (
+      type === 'SINGLE_CHOICE' ||
+      type === 'MULTIPLE_CHOICE' ||
+      type === 'IMAGE_CHOICE' ||
+      type === 'LISTEN_AND_CHOOSE' ||
+      (type === 'TONE_SELECTION' && Array.isArray(prompt?.options))
+    ) {
       const opts = Array.isArray(prompt?.options) ? prompt.options : [];
       if (opts.length < 2) {
         appNotice('Vui lòng thêm ít nhất 2 lựa chọn.', 'error');
         return;
       }
-      if (type === 'SINGLE_CHOICE') {
-        const hasEmpty = opts.some((o: any) => !String(o?.text ?? o?.label ?? '').trim());
-        if (hasEmpty) {
-          appNotice('Vui lòng nhập nội dung lựa chọn.', 'error');
+      for (const o of opts) {
+        const txt = String(o?.text ?? o?.label ?? o?.caption ?? '').trim();
+        const img = String(o?.imageUrl ?? '').trim();
+        if (type === 'IMAGE_CHOICE' && !img) {
+          appNotice(`Vui lòng tải ảnh cho lựa chọn ${o?.key || ''}.`, 'error');
           return;
         }
-      } else {
-        const missingOpt = opts.find((o: any) => !String(o?.imageUrl || '').trim());
-        if (missingOpt) {
-          appNotice(`Vui lòng tải ảnh cho lựa chọn ${missingOpt.key || ''}.`, 'error');
+        if (!txt && !img) {
+          appNotice(`Lựa chọn ${o?.key || ''} cần có nội dung văn bản hoặc hình ảnh.`, 'error');
           return;
         }
       }
       const keys = opts.map((o: any) => String(o?.key || ''));
-      if (!answer?.value || !keys.includes(String(answer.value))) {
-        appNotice('Vui lòng chọn một đáp án đúng.', 'error');
-        return;
+      const isMulti =
+        type === 'MULTIPLE_CHOICE' ||
+        Boolean(prompt?.allowMultiple) ||
+        answer?.selectionMode === 'MULTIPLE' ||
+        Array.isArray(answer?.value) ||
+        Array.isArray(answer?.values);
+      if (isMulti) {
+        const arr = Array.isArray(answer?.value)
+          ? answer.value
+          : Array.isArray(answer?.values)
+            ? answer.values
+            : [];
+        if (arr.length < 2) {
+          appNotice('Câu hỏi nhiều đáp án cần chọn ít nhất 2 đáp án đúng.', 'error');
+          return;
+        }
+        if (arr.some((v: any) => !keys.includes(String(v)))) {
+          appNotice('Đáp án đã chọn không hợp lệ.', 'error');
+          return;
+        }
+      } else {
+        if (!answer?.value || !keys.includes(String(answer.value))) {
+          appNotice('Vui lòng chọn một đáp án đúng.', 'error');
+          return;
+        }
       }
     }
 

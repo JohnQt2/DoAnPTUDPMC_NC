@@ -22,6 +22,7 @@ export type PracticeVersionStatus =
 export type SupportedQuestionType =
   | 'TRUE_FALSE'
   | 'SINGLE_CHOICE'
+  | 'MULTIPLE_CHOICE'
   | 'IMAGE_CHOICE'
   | 'LISTEN_AND_CHOOSE'
   | 'TONE_SELECTION'

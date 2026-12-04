@@ -10,7 +10,6 @@ import {
   Plus,
   RefreshCw,
   Search,
-  ShieldCheck,
   SlidersHorizontal,
   X,
   FileQuestion,
@@ -612,17 +611,6 @@ export const PracticeAdminListPage: React.FC = () => {
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             <span>Làm mới</span>
           </button>
-
-          {isAdmin && summary.inReview > 0 && (
-            <button
-              type="button"
-              onClick={() => setStatusFilter('IN_REVIEW')}
-              className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-bold text-amber-800 hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              Kiểm tra nội dung ({summary.inReview})
-            </button>
-          )}
 
           <ShimmerButton
             href={`#/admin/practice/new?levelCode=${selectedLevel === 'ALL' ? 'HSK1' : selectedLevel}`}

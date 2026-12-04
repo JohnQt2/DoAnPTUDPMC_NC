@@ -864,13 +864,65 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     );
   }
 
-  // Image Choice Question (e.g. Listening Part 2)
-  if (type === 'IMAGE_CHOICE') {
-    const selectedKey = String(userAnswer || '').toUpperCase();
-    const correctKey = showResult && correctAnswer?.value ? String(correctAnswer.value).toUpperCase() : null;
+  // Choice Questions (SINGLE_CHOICE / MULTIPLE_CHOICE / IMAGE_CHOICE / LISTEN_AND_CHOOSE / TONE_SELECTION)
+  if (
+    type === 'IMAGE_CHOICE' ||
+    type === 'SINGLE_CHOICE' ||
+    type === 'MULTIPLE_CHOICE' ||
+    type === 'LISTEN_AND_CHOOSE' ||
+    type === 'TONE_SELECTION'
+  ) {
+    const isMulti = type === 'MULTIPLE_CHOICE' || Boolean(prompt?.allowMultiple);
+    const selectedKeys: string[] = isMulti
+      ? Array.isArray(userAnswer)
+        ? userAnswer.map((v: any) => String(v).trim().toUpperCase())
+        : typeof userAnswer === 'string' && userAnswer.trim()
+          ? userAnswer.split(',').map((v) => v.trim().toUpperCase()).filter(Boolean)
+          : []
+      : userAnswer
+        ? [String(userAnswer).trim().toUpperCase()]
+        : [];
 
-    const instructionText = cleanText(prompt.instruction, 'Xem từ vựng chọn hình ảnh phù hợp');
+    const rawCorrect =
+      showResult && correctAnswer !== undefined && correctAnswer !== null
+        ? typeof correctAnswer === 'object'
+          ? correctAnswer.value ?? correctAnswer.values ?? correctAnswer.correctOptions
+          : correctAnswer
+        : null;
+    const correctKeys: string[] = Array.isArray(rawCorrect)
+      ? rawCorrect.map((v: any) => String(v).trim().toUpperCase())
+      : rawCorrect
+        ? [String(rawCorrect).trim().toUpperCase()]
+        : [];
+
+    const defaultInstruction =
+      type === 'IMAGE_CHOICE'
+        ? 'Xem từ vựng chọn hình ảnh phù hợp'
+        : type === 'LISTEN_AND_CHOOSE' || exerciseSetSkill === 'LISTENING'
+          ? 'Nghe và chọn đáp án đúng'
+          : isMulti
+            ? 'Chọn tất cả các đáp án đúng'
+            : 'Chọn đáp án đúng';
+    const instructionText = cleanText(prompt.instruction, defaultInstruction);
     const dialogueText = prompt.dialogue ? cleanText(prompt.dialogue, 'Từ vựng đang được cập nhật') : null;
+    const vocab = cleanVocab(prompt.wordZh, prompt.wordPinyinBase || prompt.wordPinyin);
+    const optionsList: any[] = Array.isArray(prompt.options) ? prompt.options : [];
+    const hasAnyImage =
+      type === 'IMAGE_CHOICE' || optionsList.some((opt: any) => Boolean(opt?.imageUrl || opt?.image));
+
+    const handleOptionSelect = (optKey: string) => {
+      if (readOnly || (!showResult && isMissingAudio)) return;
+      const upperKey = String(optKey).toUpperCase();
+      if (isMulti) {
+        const exists = selectedKeys.includes(upperKey);
+        const nextArr = exists
+          ? selectedKeys.filter((k) => k !== upperKey)
+          : [...selectedKeys, upperKey];
+        onChangeAnswer(nextArr);
+      } else {
+        onChangeAnswer(optKey);
+      }
+    };
 
     return (
       <div className="space-y-4">
@@ -901,123 +953,15 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
-        {prompt.text && !dialogueText && (
-          <div className="text-base font-medium text-[#1F2937]">{cleanText(prompt.text)}</div>
+        {prompt.text && !dialogueText && !prompt.questionText && !prompt.sentence && (
+          <div className="text-base font-medium text-[#1F2937]">
+            {cleanText(prompt.text, 'Nội dung câu hỏi đang được cập nhật')}
+          </div>
         )}
 
         {dialogueText && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-sm text-[#1F2937] whitespace-pre-line leading-relaxed font-chinese font-semibold">
             {dialogueText}
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-          {prompt.options?.map((opt: any) => {
-            const isSelected = selectedKey === opt.key;
-            const isTarget = correctKey === opt.key;
-
-            return (
-              <button
-                key={opt.key}
-                type="button"
-                disabled={readOnly || (!showResult && isMissingAudio)}
-                onClick={() => !readOnly && !(!showResult && isMissingAudio) && onChangeAnswer(opt.key)}
-                className={`relative flex flex-col items-center p-2 rounded-2xl border transition-all duration-200 overflow-hidden ${isSelected
-                  ? 'border-[#F59E0B] bg-[#FFF7E6] shadow-md -translate-y-0.5'
-                  : 'border-[#F3E8D6] bg-white hover:border-[#F59E0B] hover:-translate-y-0.5 shadow-sm'
-                  }`}
-              >
-                <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FAF7F2] flex items-center justify-center mb-2 border border-[#F3E8D6]">
-                  <SafeImage
-                    src={opt.imageUrl}
-                    alt={`Lựa chọn ${opt.key}`}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-                <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm transition-colors ${isSelected
-                    ? 'bg-[#F59E0B] text-white'
-                    : 'bg-[#FAF7F2] text-[#1F2937] border border-[#F3E8D6]'
-                    }`}
-                >
-                  {opt.key}
-                </div>
-                {showResult && isTarget && (
-                  <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#22C55E] text-white">
-                    Đúng
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {showResult && (
-          <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs text-[#1F2937] space-y-1.5">
-            <div>
-              <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
-              <span className="font-bold text-[#22C55E]">{correctKey}</span>
-            </div>
-            <div className="pt-1 border-t border-[#F3E8D6]">
-              <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
-              <span className="text-[#6B7280] leading-relaxed">
-                {explanation
-                  ? (typeof explanation === 'object' ? explanation.vi || JSON.stringify(explanation) : explanation)
-                  : 'Chưa có giải thích cho câu hỏi này.'}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  // Single Choice / Listen & Choose / Tone Selection
-  if (type === 'SINGLE_CHOICE' || type === 'LISTEN_AND_CHOOSE' || type === 'TONE_SELECTION') {
-    const selectedKey = String(userAnswer || '').trim();
-    const correctKey = showResult && correctAnswer?.value ? String(correctAnswer.value).trim() : null;
-
-    const defaultInstruction =
-      type === 'LISTEN_AND_CHOOSE' || exerciseSetSkill === 'LISTENING'
-        ? 'Nghe và chọn đáp án đúng'
-        : 'Chọn đáp án đúng';
-    const instructionText = cleanText(prompt.instruction, defaultInstruction);
-    const vocab = cleanVocab(prompt.wordZh, prompt.wordPinyinBase || prompt.wordPinyin);
-
-    return (
-      <div className="space-y-4">
-        {instructionText && (
-          <div className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">
-            {instructionText}
-          </div>
-        )}
-
-        {questionAudioUrl && questionAudioUrl !== exerciseSetAudioUrl && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
-
-        {isMissingAudio && !showResult && (
-          <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>Bài nghe chưa có tệp âm thanh. Vui lòng quay lại sau.</span>
-          </div>
-        )}
-
-        {/* Illustration image (optional) */}
-        {prompt.imageUrl && (
-          <div className="w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#F3E8D6] p-2 flex items-center justify-center">
-            <SafeImage
-              src={prompt.imageUrl}
-              alt={prompt.imageAlt || prompt.text || 'Hình minh họa câu hỏi'}
-              className="max-h-64 max-w-full object-contain"
-            />
-          </div>
-        )}
-
-        {/* Question sentence or prompt */}
-        {prompt.text && !prompt.questionText && !prompt.sentence && (
-          <div className="text-base font-medium text-[#1F2937]">
-            {cleanText(prompt.text, 'Nội dung câu hỏi đang được cập nhật')}
           </div>
         )}
 
@@ -1042,45 +986,83 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
-        {/* Options */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {prompt.options?.map((opt: any) => {
-            const isSelected = selectedKey === opt.key;
-            const isTarget = correctKey === opt.key;
-            const isWrong = showResult && isSelected && !isTarget;
+        {isMulti && (
+          <p className="text-xs font-semibold text-[#D97706]">Có thể chọn nhiều đáp án.</p>
+        )}
 
-            let cardStyles = 'border-[#F3E8D6] bg-white text-[#1F2937] hover:border-[#F59E0B] hover:-translate-y-0.5 shadow-sm';
+        <div
+          role={isMulti ? 'group' : 'radiogroup'}
+          aria-label={isMulti ? 'Chọn nhiều đáp án' : 'Chọn một đáp án'}
+          className={
+            hasAnyImage
+              ? 'grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3'
+              : 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
+          }
+        >
+          {optionsList.map((opt: any) => {
+            const optKeyUpper = String(opt.key || '').toUpperCase();
+            const isSelected = selectedKeys.includes(optKeyUpper);
+            const isTarget = correctKeys.includes(optKeyUpper);
+            const isWrong = showResult && isSelected && !isTarget;
+            const optImg = opt.imageUrl || opt.image || '';
+            const optText = opt.text || opt.caption || (opt.label && opt.label !== opt.key ? opt.label : '');
+
+            let cardStyles =
+              'border-[#F3E8D6] bg-white text-[#1F2937] hover:border-[#F59E0B] hover:-translate-y-0.5 shadow-sm';
             if (showResult && isTarget) {
               cardStyles = 'border-[#22C55E] bg-[#ECFDF5] text-[#1F2937] font-semibold shadow-sm';
             } else if (isWrong) {
               cardStyles = 'border-[#EF4444] bg-[#FEF2F2] text-[#EF4444] font-semibold shadow-sm';
             } else if (isSelected) {
-              cardStyles = 'border-[#F59E0B] bg-[#FFF7E6] text-[#1F2937] font-semibold shadow-sm -translate-y-0.5';
+              cardStyles =
+                'border-[#F59E0B] bg-[#FFF7E6] text-[#1F2937] font-semibold shadow-sm -translate-y-0.5';
             }
 
             return (
               <button
-                key={opt.key}
+                key={opt.id || opt.key}
                 type="button"
+                role={isMulti ? 'checkbox' : 'radio'}
+                aria-checked={isSelected}
                 disabled={readOnly || (!showResult && isMissingAudio)}
-                onClick={() => !readOnly && !(!showResult && isMissingAudio) && onChangeAnswer(opt.key)}
-                className={`flex items-center gap-3 p-3.5 rounded-xl border text-left transition-all duration-200 ${cardStyles}`}
+                onClick={() => handleOptionSelect(opt.key)}
+                className={`relative flex ${
+                  hasAnyImage ? 'flex-col items-center p-2.5' : 'items-center gap-3 p-3.5 text-left'
+                } rounded-2xl border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] ${cardStyles}`}
               >
-                <div
-                  className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold transition-colors ${showResult && isTarget
-                    ? 'bg-[#22C55E] text-white'
-                    : isWrong
-                      ? 'bg-[#EF4444] text-white'
-                      : isSelected
-                        ? 'bg-[#F59E0B] text-white'
-                        : 'bg-[#FAF7F2] text-[#6B7280] border border-[#F3E8D6]'
+                {optImg && (
+                  <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FAF7F2] flex items-center justify-center mb-2 border border-[#F3E8D6]">
+                    <SafeImage
+                      src={optImg}
+                      alt={opt.imageAlt || `Lựa chọn ${opt.key}`}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                )}
+
+                <div className={`flex items-center gap-2.5 ${hasAnyImage ? 'w-full justify-center' : 'flex-1'}`}>
+                  <div
+                    className={`w-6 h-6 ${isMulti ? 'rounded-md' : 'rounded-full'} flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                      showResult && isTarget
+                        ? 'bg-[#22C55E] text-white'
+                        : isWrong
+                          ? 'bg-[#EF4444] text-white'
+                          : isSelected
+                            ? 'bg-[#F59E0B] text-white'
+                            : 'bg-[#FAF7F2] text-[#6B7280] border border-[#F3E8D6]'
                     }`}
-                >
-                  {opt.key}
+                  >
+                    {isMulti && isSelected ? <Check className="w-3.5 h-3.5" /> : opt.key}
+                  </div>
+                  {optText && (
+                    <div className={`font-chinese text-sm sm:text-base leading-snug ${hasAnyImage ? 'text-center' : 'flex-1'}`}>
+                      {hasAnyImage ? `${opt.key}. ${optText}` : optText}
+                    </div>
+                  )}
                 </div>
-                <div className="flex-1 font-chinese text-base leading-snug">{opt.text}</div>
+
                 {showResult && isTarget && (
-                  <span className="text-xs font-bold text-[#22C55E] flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-[#22C55E] flex items-center gap-1 mt-1">
                     <Check className="w-3.5 h-3.5" /> Chuẩn
                   </span>
                 )}
@@ -1093,13 +1075,15 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs text-[#1F2937] space-y-1.5">
             <div>
               <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
-              <span className="font-bold text-[#22C55E]">{correctKey}</span>
+              <span className="font-bold text-[#22C55E]">{correctKeys.join(', ')}</span>
             </div>
             <div className="pt-1 border-t border-[#F3E8D6]">
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
               <span className="text-[#6B7280] leading-relaxed">
                 {explanation
-                  ? (typeof explanation === 'object' ? explanation.vi || JSON.stringify(explanation) : explanation)
+                  ? typeof explanation === 'object'
+                    ? explanation.vi || JSON.stringify(explanation)
+                    : explanation
                   : 'Chưa có giải thích cho câu hỏi này.'}
               </span>
             </div>

@@ -269,18 +269,14 @@ export const WorkbookCurriculumGrid: React.FC<WorkbookCurriculumGridProps> = ({
                   let primaryHref = `#/admin/practice/${col.id}`;
                   let primaryLabel = 'Xem chi tiết';
 
-                  if (col.status === 'IN_REVIEW') {
-                    if (isAdmin && col.currentVersionId) {
-                      primaryHref = `#/admin/practice/versions/${col.currentVersionId}/review`;
-                      primaryLabel = 'Mở kiểm duyệt';
-                    } else {
-                      primaryHref = `#/admin/practice/${col.id}`;
-                      primaryLabel = 'Xem trạng thái';
-                    }
-                  } else if (col.status === 'DRAFT' || col.status === 'REVISION_REQUIRED') {
+                  if (
+                    col.status === 'DRAFT' ||
+                    col.status === 'IN_REVIEW' ||
+                    col.status === 'REVISION_REQUIRED'
+                  ) {
                     if (canEdit && col.currentVersionId) {
                       primaryHref = `#/admin/practice/versions/${col.currentVersionId}/edit`;
-                      primaryLabel = col.status === 'DRAFT' ? 'Biên soạn' : 'Sửa theo phản hồi';
+                      primaryLabel = col.status === 'DRAFT' ? 'Biên soạn' : 'Tiếp tục biên tập';
                     } else {
                       primaryHref = `#/admin/practice/${col.id}`;
                       primaryLabel = 'Xem nội dung';
@@ -481,18 +477,14 @@ export const WorkbookCurriculumGrid: React.FC<WorkbookCurriculumGridProps> = ({
                 let primaryHref = `#/admin/practice/${col.id}`;
                 let primaryLabel = 'Xem chi tiết';
 
-                if (col.status === 'IN_REVIEW') {
-                  if (isAdmin && col.currentVersionId) {
-                    primaryHref = `#/admin/practice/versions/${col.currentVersionId}/review`;
-                    primaryLabel = 'Mở kiểm duyệt';
-                  } else {
-                    primaryHref = `#/admin/practice/${col.id}`;
-                    primaryLabel = 'Xem trạng thái';
-                  }
-                } else if (col.status === 'DRAFT' || col.status === 'REVISION_REQUIRED') {
+                if (
+                  col.status === 'DRAFT' ||
+                  col.status === 'IN_REVIEW' ||
+                  col.status === 'REVISION_REQUIRED'
+                ) {
                   if (canEdit && col.currentVersionId) {
                     primaryHref = `#/admin/practice/versions/${col.currentVersionId}/edit`;
-                    primaryLabel = col.status === 'DRAFT' ? 'Biên soạn' : 'Sửa theo phản hồi';
+                    primaryLabel = col.status === 'DRAFT' ? 'Biên soạn' : 'Tiếp tục biên tập';
                   } else {
                     primaryHref = `#/admin/practice/${col.id}`;
                     primaryLabel = 'Xem nội dung';

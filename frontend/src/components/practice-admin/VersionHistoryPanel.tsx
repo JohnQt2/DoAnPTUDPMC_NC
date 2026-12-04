@@ -43,7 +43,10 @@ export const VersionHistoryPanel: React.FC<VersionHistoryPanelProps> = ({
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
             {versions.map((v) => {
               const isCurrent = v.id === currentVersionId;
-              const isEditable = v.status === 'DRAFT' || v.status === 'REVISION_REQUIRED';
+              const isEditable =
+                v.status === 'DRAFT' ||
+                v.status === 'IN_REVIEW' ||
+                v.status === 'REVISION_REQUIRED';
 
               return (
                 <tr

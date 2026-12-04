@@ -37,17 +37,14 @@ export const PracticeContentCardGrid: React.FC<PracticeContentCardGridProps> = (
         let primaryHref = `#/admin/practice/${item.id}`;
         let primaryLabel = 'Xem nội dung';
 
-        if (item.status === 'IN_REVIEW') {
-          if (isAdmin && item.currentVersionId) {
-            primaryHref = `#/admin/practice/versions/${item.currentVersionId}/review`;
-            primaryLabel = 'Mở kiểm duyệt';
-          } else {
-            primaryLabel = 'Xem trạng thái';
-          }
-        } else if (item.status === 'DRAFT' || item.status === 'REVISION_REQUIRED') {
+        if (
+          item.status === 'DRAFT' ||
+          item.status === 'IN_REVIEW' ||
+          item.status === 'REVISION_REQUIRED'
+        ) {
           if (canEdit && item.currentVersionId) {
             primaryHref = `#/admin/practice/versions/${item.currentVersionId}/edit`;
-            primaryLabel = item.status === 'DRAFT' ? 'Biên soạn' : 'Sửa theo phản hồi';
+            primaryLabel = item.status === 'DRAFT' ? 'Biên soạn' : 'Tiếp tục biên tập';
           }
         } else if (item.status === 'PUBLISHED') {
           primaryLabel = canEdit ? 'Tạo bản sửa' : 'Xem nội dung';

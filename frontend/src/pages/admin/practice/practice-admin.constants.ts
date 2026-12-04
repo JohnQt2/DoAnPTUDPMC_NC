@@ -78,6 +78,7 @@ export const SKILL_OPTIONS: Array<{ value: ExerciseSkill; labelZh: string; label
 export const QUESTION_TYPE_OPTIONS: Array<{ value: SupportedQuestionType; label: string; desc: string }> = [
   { value: 'TRUE_FALSE', label: 'Đúng / Sai (Phán đoán tranh/audio)', desc: 'Xác định hình ảnh hoặc nội dung đúng/sai' },
   { value: 'SINGLE_CHOICE', label: 'Trắc nghiệm đơn', desc: 'Chọn 1 trong các đáp án A, B, C, D...' },
+  { value: 'MULTIPLE_CHOICE', label: 'Trắc nghiệm nhiều đáp án', desc: 'Chọn từ 2 đáp án đúng trở lên' },
   { value: 'IMAGE_CHOICE', label: 'Chọn hình ảnh', desc: 'Chọn hình ảnh tương ứng với từ/ngữ cảnh' },
   { value: 'LISTEN_AND_CHOOSE', label: 'Nghe và chọn đáp án', desc: 'Nghe file âm thanh và chọn câu trả lời đúng' },
   { value: 'TONE_SELECTION', label: 'Chọn thanh điệu', desc: 'Luyện nhận biết thanh 1, 2, 3, 4' },

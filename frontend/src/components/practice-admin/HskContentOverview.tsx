@@ -2,8 +2,6 @@ import React from 'react';
 import {
   Layers,
   BookOpen,
-  Clock3,
-  AlertCircle,
   CheckCircle2,
   Archive,
   Info,
@@ -55,22 +53,6 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
       activeBorder: 'border-slate-400 dark:border-slate-500',
     },
     {
-      key: 'IN_REVIEW',
-      title: 'Chờ duyệt',
-      count: summary.inReview,
-      icon: Clock3,
-      color: 'text-amber-600 dark:text-amber-400',
-      activeBorder: 'border-amber-400 dark:border-amber-500',
-    },
-    {
-      key: 'REVISION_REQUIRED',
-      title: 'Yêu cầu sửa',
-      count: summary.revisionRequired,
-      icon: AlertCircle,
-      color: 'text-rose-600 dark:text-rose-400',
-      activeBorder: 'border-rose-400 dark:border-rose-500',
-    },
-    {
       key: 'PUBLISHED',
       title: 'Đã xuất bản',
       count: summary.published,
@@ -111,22 +93,6 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
             <span className="text-slate-500 dark:text-slate-400 font-medium">
               Bản nháp: {draftWorkbookCount}
             </span>
-            {summary.inReview > 0 && (
-              <>
-                <span>·</span>
-                <span className="text-amber-600 dark:text-amber-400 font-medium">
-                  Chờ duyệt: {summary.inReview}
-                </span>
-              </>
-            )}
-            {summary.revisionRequired > 0 && (
-              <>
-                <span>·</span>
-                <span className="text-rose-600 dark:text-rose-400 font-medium">
-                  Yêu cầu sửa: {summary.revisionRequired}
-                </span>
-              </>
-            )}
           </div>
         </div>
 
@@ -140,7 +106,7 @@ export const HskContentOverview: React.FC<HskContentOverviewProps> = ({
         </div>
       </div>
 
-      <div className="grid w-full grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid w-full grid-cols-2 gap-3 md:grid-cols-4">
         {cards.map((card) => {
           const Icon = card.icon;
           const active = statusFilter === card.key;

@@ -42,11 +42,14 @@ router.get('/versions/:versionId', practiceAdminController.getVersionDetail);
 router.put('/versions/:versionId', practiceAdminController.updateVersion);
 router.get('/versions/:versionId/preview', practiceAdminController.previewVersion);
 router.post('/versions/:versionId/validate', practiceAdminController.validateVersion);
+// @deprecated Giữ lại để tương thích client cũ; UI mới xuất bản trực tiếp qua /publish
 router.post('/versions/:versionId/submit-review', practiceAdminController.submitForReview);
 
-// Endpoints chỉ dành cho ADMIN
+// @deprecated Giữ lại để tương thích client cũ; UI mới không sử dụng bước yêu cầu sửa
 router.post('/versions/:versionId/request-changes', authorize('ADMIN'), practiceAdminController.requestChanges);
-router.post('/versions/:versionId/publish', authorize('ADMIN'), practiceAdminController.publishVersion);
+
+// Xuất bản trực tiếp: ADMIN hoặc CONTENT_EDITOR có quyền trên Collection/Version (kiểm tra ownership tại service)
+router.post('/versions/:versionId/publish', practiceAdminController.publishVersion);
 router.post('/versions/:versionId/retire', authorize('ADMIN'), practiceAdminController.retireVersion);
 
 // ==========================================

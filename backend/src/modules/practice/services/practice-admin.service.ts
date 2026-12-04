@@ -91,10 +91,14 @@ export class PracticeAdminService {
   }
 
   /**
-   * Helper kiểm tra version có được phép sửa hay không (chỉ DRAFT hoặc REVISION_REQUIRED)
+   * Helper kiểm tra version có được phép sửa hay không (DRAFT, hoặc IN_REVIEW / REVISION_REQUIRED cũ)
    */
   private ensureVersionEditable(version: { status: string; id: number }) {
-    if (version.status !== 'DRAFT' && version.status !== 'REVISION_REQUIRED') {
+    if (
+      version.status !== 'DRAFT' &&
+      version.status !== 'IN_REVIEW' &&
+      version.status !== 'REVISION_REQUIRED'
+    ) {
       throw AppError.conflict(
         `Không thể sửa nội dung của phiên bản ở trạng thái "${version.status}". Phiên bản đã PUBLISHED hoặc RETIRED là bất biến. Vui lòng tạo Revision mới.`,
         'VERSION_IMMUTABLE'
@@ -1398,8 +1402,11 @@ export class PracticeAdminService {
     actor: { userId: number; role: string },
     ipAddress?: string
   ) {
-    if (actor.role !== 'ADMIN') {
-      throw AppError.forbidden('Chỉ Quản trị viên (ADMIN) mới có quyền xuất bản (Publish) bài luyện tập.');
+    if (actor.role !== 'ADMIN' && actor.role !== 'CONTENT_EDITOR') {
+      throw AppError.forbidden(
+        'Bạn không có quyền xuất bản bài luyện tập.',
+        'PRACTICE_PUBLISH_FORBIDDEN'
+      );
     }
 
     const version = await prisma.practiceCollectionVersion.findUnique({
@@ -1410,9 +1417,20 @@ export class PracticeAdminService {
       throw AppError.notFound(`Không tìm thấy phiên bản ID ${versionId}.`);
     }
 
-    if (version.status !== 'IN_REVIEW') {
+    if (!this.checkOwnership(actor, version)) {
+      throw AppError.forbidden(
+        'Bạn không có quyền xuất bản phiên bản bài luyện tập không thuộc phạm vi được phân công.',
+        'PRACTICE_PUBLISH_FORBIDDEN'
+      );
+    }
+
+    if (
+      version.status !== 'DRAFT' &&
+      version.status !== 'IN_REVIEW' &&
+      version.status !== 'REVISION_REQUIRED'
+    ) {
       throw AppError.conflict(
-        `Chỉ có thể xuất bản phiên bản đang ở trạng thái "IN_REVIEW". Phiên bản hiện tại là "${version.status}".`,
+        `Không thể xuất bản phiên bản ở trạng thái "${version.status}". Chỉ cho phép xuất bản từ DRAFT hoặc phiên bản chưa phát hành.`,
         'INVALID_TRANSITION'
       );
     }

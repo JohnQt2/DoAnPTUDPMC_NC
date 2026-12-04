@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Plus, Trash2, ChevronDown, ChevronRight, Upload, Layers } from 'lucide-react';
+import { Plus, Trash2, ChevronDown, ChevronRight, Upload, Layers, ArrowUp, ArrowDown } from 'lucide-react';
 import { SupportedQuestionType } from '../../pages/admin/practice/practice-admin.types';
 import { ImageUploadField } from './ImageUploadField';
 import { AudioUploadField } from './AudioUploadField';
@@ -197,32 +197,72 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
     );
   }
 
-  // ─── SINGLE CHOICE / IMAGE CHOICE / LISTEN AND CHOOSE ───────────────────────
-  if (type === 'SINGLE_CHOICE' || type === 'IMAGE_CHOICE' || type === 'LISTEN_AND_CHOOSE') {
-    const isImageMode = type === 'IMAGE_CHOICE';
-    const supportsModeSwitch = type === 'SINGLE_CHOICE' || type === 'IMAGE_CHOICE';
-    const options: Array<{
+  // ─── SINGLE CHOICE / MULTIPLE CHOICE / IMAGE CHOICE / LISTEN & CHOOSE / TONE ─
+  if (
+    type === 'SINGLE_CHOICE' ||
+    type === 'MULTIPLE_CHOICE' ||
+    type === 'IMAGE_CHOICE' ||
+    type === 'LISTEN_AND_CHOOSE' ||
+    type === 'TONE_SELECTION'
+  ) {
+    const isImageRequired = type === 'IMAGE_CHOICE';
+    const isMultiMode =
+      type === 'MULTIPLE_CHOICE' ||
+      Boolean(prompt?.allowMultiple) ||
+      answer?.selectionMode === 'MULTIPLE' ||
+      Array.isArray(answer?.value) ||
+      Array.isArray(answer?.values);
+
+    const rawOptions: Array<{
+      id?: string;
       key: string;
+      value?: string;
+      label?: string;
       text?: string;
       pinyin?: string;
-      label?: string;
       imageUrl?: string;
       imageAlt?: string;
       caption?: string;
     }> =
       Array.isArray(prompt?.options) && prompt.options.length > 0
         ? prompt.options
-        : isImageMode
+        : isImageRequired
         ? [
-            { key: 'A', imageUrl: '' },
-            { key: 'B', imageUrl: '' },
+            { id: 'opt-a', key: 'A', value: 'A', label: 'A', text: '', imageUrl: '' },
+            { id: 'opt-b', key: 'B', value: 'B', label: 'B', text: '', imageUrl: '' },
           ]
         : [
-            { key: 'A', text: '' },
-            { key: 'B', text: '' },
+            { id: 'opt-a', key: 'A', value: 'A', label: 'A', text: '', imageUrl: '' },
+            { id: 'opt-b', key: 'B', value: 'B', label: 'B', text: '', imageUrl: '' },
           ];
 
-    const currentAnswerKey = String(answer?.value || '');
+    const options = rawOptions.map((opt, idx) => {
+      const k = opt.key || String.fromCharCode(65 + idx);
+      return {
+        ...opt,
+        id: opt.id || `opt-${k.toLowerCase()}-${idx + 1}`,
+        key: k,
+        value: k,
+        label: k,
+      };
+    });
+
+    const selectedKeys: string[] = isMultiMode
+      ? Array.isArray(answer?.value)
+        ? answer.value.map((v: any) => String(v))
+        : Array.isArray(answer?.values)
+          ? answer.values.map((v: any) => String(v))
+          : answer?.value
+            ? [String(answer.value)]
+            : []
+      : answer?.value
+        ? [String(answer.value)]
+        : [];
+
+    const createOptionId = () =>
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? `opt-${crypto.randomUUID().slice(0, 8)}`
+        : `opt-${Math.random().toString(36).slice(2, 10)}`;
 
     const handleOptionChange = (idx: number, field: string, val: string) => {
       const next = [...options];
@@ -238,62 +278,86 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
       const nextKey = String.fromCharCode(65 + options.length);
       onChangePrompt({
         ...prompt,
-        options: [...options, isImageMode ? { key: nextKey, imageUrl: '' } : { key: nextKey, text: '' }],
+        options: [
+          ...options,
+          { id: createOptionId(), key: nextKey, value: nextKey, label: nextKey, text: '', imageUrl: '' },
+        ],
       });
+    };
+
+    const applyReorderedOptions = (nextList: typeof options) => {
+      const oldKeyToNewKey = new Map<string, string>();
+      const reindexed = nextList.map((opt, newIdx) => {
+        const newKey = String.fromCharCode(65 + newIdx);
+        oldKeyToNewKey.set(opt.key, newKey);
+        return { ...opt, key: newKey, value: newKey, label: newKey };
+      });
+      onChangePrompt({ ...prompt, options: reindexed });
+
+      if (isMultiMode) {
+        const mapped = selectedKeys
+          .map((k) => oldKeyToNewKey.get(k))
+          .filter((v): v is string => Boolean(v));
+        onChangeAnswer({ selectionMode: 'MULTIPLE', value: mapped, values: mapped });
+      } else {
+        const single = selectedKeys[0] ? oldKeyToNewKey.get(selectedKeys[0]) || '' : '';
+        onChangeAnswer({ value: single });
+      }
+    };
+
+    const handleMoveOption = (idx: number, direction: -1 | 1) => {
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= options.length) return;
+      const copy = [...options];
+      const [moved] = copy.splice(idx, 1);
+      copy.splice(targetIdx, 0, moved);
+      applyReorderedOptions(copy);
     };
 
     const handleRemoveOption = (idx: number) => {
       if (options.length <= 2) return;
-      const removedKey = options[idx]?.key;
       const filtered = options.filter((_, i) => i !== idx);
-      // Cập nhật lại nhãn A..H tự động và đồng bộ đáp án
-      let nextAnswer = currentAnswerKey;
-      if (removedKey === currentAnswerKey) {
-        nextAnswer = '';
-      }
-      const reindexed = filtered.map((opt, newIdx) => {
-        const newKey = String.fromCharCode(65 + newIdx);
-        if (opt.key === currentAnswerKey && removedKey !== currentAnswerKey) {
-          nextAnswer = newKey;
-        }
-        return { ...opt, key: newKey };
-      });
-      onChangePrompt({ ...prompt, options: reindexed });
-      if (nextAnswer !== currentAnswerKey) {
-        onChangeAnswer({ value: nextAnswer });
+      applyReorderedOptions(filtered);
+    };
+
+    const handleToggleCorrect = (optKey: string) => {
+      if (!isEditable) return;
+      if (isMultiMode) {
+        const exists = selectedKeys.includes(optKey);
+        const nextArr = exists
+          ? selectedKeys.filter((k) => k !== optKey)
+          : [...selectedKeys, optKey];
+        onChangeAnswer({ selectionMode: 'MULTIPLE', value: nextArr, values: nextArr });
+      } else {
+        onChangeAnswer({ value: optKey });
       }
     };
 
-    const handleSwitchOptionMode = async (targetMode: 'TEXT' | 'IMAGE') => {
-      if (!onChangeType) return;
-      if (targetMode === 'IMAGE' && type === 'SINGLE_CHOICE') {
-        const hasText = options.some((opt) => String(opt.text || opt.label || '').trim().length > 0);
-        if (hasText) {
-          const ok = await appConfirm({
-            title: 'Chuyển sang lựa chọn hình ảnh',
-            message:
-              'Các nội dung lựa chọn bằng chữ sẽ được giữ tạm nhưng không hiển thị cho học viên. Bạn có muốn tiếp tục?',
-            confirmLabel: 'Tiếp tục',
-          });
-          if (!ok) return;
+    const handleSwitchSelectionMode = (target: 'SINGLE' | 'MULTIPLE') => {
+      if (!isEditable) return;
+      if (target === 'MULTIPLE' && !isMultiMode) {
+        if (type === 'SINGLE_CHOICE' && onChangeType) {
+          onChangeType('MULTIPLE_CHOICE');
+        } else {
+          onChangePrompt({ ...prompt, allowMultiple: true, options });
         }
-        onChangeType('IMAGE_CHOICE');
-      } else if (targetMode === 'TEXT' && type === 'IMAGE_CHOICE') {
-        const hasImages = options.some((opt) => String(opt.imageUrl || '').trim().length > 0);
-        if (hasImages) {
-          const ok = await appConfirm({
-            title: 'Chuyển sang lựa chọn văn bản',
-            message:
-              'Các hình ảnh lựa chọn sẽ được giữ tạm nhưng không hiển thị cho học viên. Bạn có muốn tiếp tục?',
-            confirmLabel: 'Tiếp tục',
-          });
-          if (!ok) return;
+        onChangeAnswer({
+          selectionMode: 'MULTIPLE',
+          value: selectedKeys,
+          values: selectedKeys,
+        });
+      } else if (target === 'SINGLE' && isMultiMode) {
+        if (type === 'MULTIPLE_CHOICE' && onChangeType) {
+          onChangeType('SINGLE_CHOICE');
+        } else {
+          const nextPrompt: Record<string, any> = { ...prompt, options };
+          delete nextPrompt.allowMultiple;
+          onChangePrompt(nextPrompt);
         }
-        onChangeType('SINGLE_CHOICE');
+        onChangeAnswer({ value: selectedKeys[0] || '' });
       }
     };
 
-    // Tải nhiều ảnh cùng lúc (tối đa 8 ảnh)
     const handleBatchUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
       const files = e.target.files;
       if (!files || files.length === 0 || !collectionId || !versionId) return;
@@ -303,14 +367,13 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
         appNotice('Đã đạt tối đa 8 lựa chọn.', 'warning');
         return;
       }
-
       if (files.length > remainingSlots) {
         appNotice(`Chỉ có thể thêm tối đa ${remainingSlots} ảnh nữa (giới hạn 8 lựa chọn).`, 'warning');
       }
 
       const filesToUpload = Array.from(files).slice(0, remainingSlots);
       setIsBatchUploading(true);
-      const newUploadedOptions: Array<{ key: string; imageUrl: string }> = [];
+      const newUploadedOptions: typeof options = [];
       let currentKeyIdx = options.length;
 
       for (const file of filesToUpload) {
@@ -326,7 +389,11 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
         try {
           const res = await practiceAdminApi.uploadImage(formData);
           newUploadedOptions.push({
+            id: createOptionId(),
             key: nextKey,
+            value: nextKey,
+            label: nextKey,
+            text: '',
             imageUrl: res.url,
           });
           currentKeyIdx++;
@@ -349,6 +416,12 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
       }
     };
 
+    // Kiểm tra trùng text để cảnh báo sớm
+    const normalizedTexts = options
+      .map((o) => String(o.text ?? o.label ?? '').trim().toLowerCase())
+      .filter(Boolean);
+    const hasDuplicateText = new Set(normalizedTexts).size !== normalizedTexts.length;
+
     return (
       <div className="space-y-4 p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
         <div>
@@ -360,104 +433,95 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
             disabled={!isEditable}
             value={prompt?.text || ''}
             onChange={(e) => onChangePrompt({ ...prompt, text: e.target.value })}
-            placeholder={
-              isImageMode
-                ? 'Ví dụ: Chọn bức tranh phù hợp với mô tả...'
-                : 'Ví dụ: Chọn câu trả lời đúng cho câu hỏi...'
-            }
+            placeholder="Ví dụ: Chọn đáp án hoặc hình ảnh phù hợp với câu hỏi..."
             className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-rose-500"
           />
         </div>
 
-        {/* Ảnh minh họa đề bài (cho SINGLE_CHOICE / IMAGE_CHOICE) */}
-        {supportsModeSwitch && (
-          <div className="space-y-2.5 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-            <ImageUploadField
-              label="Hình ảnh minh họa, không bắt buộc"
-              value={prompt?.imageUrl || ''}
-              onChange={(url) => onChangePrompt({ ...prompt, imageUrl: url })}
-              collectionId={collectionId ?? 0}
-              versionId={versionId ?? 0}
-              exerciseSetId={exerciseSetId}
-              questionId={questionId}
-              purpose="QUESTION_PROMPT"
-              isEditable={isEditable}
-            />
-            {Boolean(prompt?.imageUrl) && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Mô tả ảnh minh họa (Alt text - tùy chọn)
-                </label>
-                <input
-                  type="text"
-                  disabled={!isEditable}
-                  value={prompt?.imageAlt || ''}
-                  onChange={(e) => onChangePrompt({ ...prompt, imageAlt: e.target.value })}
-                  placeholder="Mô tả ngắn nội dung ảnh minh họa..."
-                  className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
-                />
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Kiểu phương án trả lời (TEXT / IMAGE) */}
-        {supportsModeSwitch && onChangeType && (
-          <fieldset className="space-y-1.5">
-            <legend className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              Kiểu phương án trả lời
-            </legend>
-            <div className="inline-flex flex-wrap gap-2 pt-1">
-              <label
-                className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer min-h-[40px] ${
-                  !isImageMode
-                    ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                    : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
-                } ${!isEditable ? 'opacity-60 cursor-not-allowed' : ''}`}
-              >
-                <input
-                  type="radio"
-                  name={`option-mode-${questionId || 'new'}`}
-                  disabled={!isEditable}
-                  checked={!isImageMode}
-                  onChange={() => void handleSwitchOptionMode('TEXT')}
-                  className="text-rose-600 focus:ring-rose-500"
-                />
-                <span>Văn bản</span>
+        {/* Ảnh minh họa chung của câu hỏi (không bắt buộc) */}
+        <div className="space-y-2.5 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <ImageUploadField
+            label="Hình ảnh minh họa của câu hỏi, không bắt buộc"
+            value={prompt?.imageUrl || ''}
+            onChange={(url) => onChangePrompt({ ...prompt, imageUrl: url })}
+            collectionId={collectionId ?? 0}
+            versionId={versionId ?? 0}
+            exerciseSetId={exerciseSetId}
+            questionId={questionId}
+            purpose="QUESTION_PROMPT"
+            isEditable={isEditable}
+          />
+          {Boolean(prompt?.imageUrl) && (
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                Mô tả ảnh minh họa (Alt text - tùy chọn)
               </label>
-
-              <label
-                className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer min-h-[40px] ${
-                  isImageMode
-                    ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                    : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
-                } ${!isEditable ? 'opacity-60 cursor-not-allowed' : ''}`}
-              >
-                <input
-                  type="radio"
-                  name={`option-mode-${questionId || 'new'}`}
-                  disabled={!isEditable}
-                  checked={isImageMode}
-                  onChange={() => void handleSwitchOptionMode('IMAGE')}
-                  className="text-rose-600 focus:ring-rose-500"
-                />
-                <span>Hình ảnh</span>
-              </label>
+              <input
+                type="text"
+                disabled={!isEditable}
+                value={prompt?.imageAlt || ''}
+                onChange={(e) => onChangePrompt({ ...prompt, imageAlt: e.target.value })}
+                placeholder="Mô tả ngắn nội dung ảnh minh họa..."
+                className="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+              />
             </div>
-          </fieldset>
-        )}
+          )}
+        </div>
 
+        {/* Cách chọn đáp án: Một đáp án vs Nhiều đáp án */}
+        <fieldset className="space-y-1.5">
+          <legend className="text-xs font-bold text-slate-700 dark:text-slate-300">
+            Cách chọn đáp án
+          </legend>
+          <div className="inline-flex flex-wrap gap-2 pt-1">
+            <label
+              className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer min-h-[40px] ${
+                !isMultiMode
+                  ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
+                  : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+              } ${!isEditable ? 'opacity-60 cursor-not-allowed' : ''}`}
+            >
+              <input
+                type="radio"
+                name={`selection-mode-${questionId || 'q'}`}
+                disabled={!isEditable}
+                checked={!isMultiMode}
+                onChange={() => handleSwitchSelectionMode('SINGLE')}
+                className="text-rose-600 focus:ring-rose-500"
+              />
+              <span>Chỉ một đáp án đúng</span>
+            </label>
+
+            <label
+              className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer min-h-[40px] ${
+                isMultiMode
+                  ? 'border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
+                  : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+              } ${!isEditable ? 'opacity-60 cursor-not-allowed' : ''}`}
+            >
+              <input
+                type="radio"
+                name={`selection-mode-${questionId || 'q'}`}
+                disabled={!isEditable}
+                checked={isMultiMode}
+                onChange={() => handleSwitchSelectionMode('MULTIPLE')}
+                className="text-rose-600 focus:ring-rose-500"
+              />
+              <span>Có nhiều đáp án đúng</span>
+            </label>
+          </div>
+        </fieldset>
+
+        {/* Danh sách phương án (hỗ trợ Văn bản, Hình ảnh, hoặc Cả hai) */}
         <fieldset>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <legend className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              {isImageMode
-                ? 'Danh sách hình ảnh lựa chọn & Chọn đáp án đúng'
-                : 'Danh sách lựa chọn & Chọn đáp án đúng'}{' '}
+              Danh sách phương án ({isMultiMode ? 'Chọn từ 2 đáp án đúng' : 'Chọn 1 đáp án đúng'}){' '}
               <span className="text-rose-500">*</span>
             </legend>
             {isEditable && (
               <div className="flex items-center gap-3">
-                {isImageMode && collectionId && versionId && options.length < 8 && (
+                {collectionId && versionId && options.length < 8 && (
                   <>
                     <input
                       ref={batchFileInputRef}
@@ -493,160 +557,141 @@ export const QuestionTypeFields: React.FC<QuestionTypeFieldsProps> = ({
             )}
           </div>
 
-          {isImageMode ? (
-            <div className="space-y-2">
-              <p className="text-[11px] text-slate-500">
-                Kích thước đề xuất tối thiểu 300×200 px (PNG, JPG, JPEG, WebP tối đa 5 MB).
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {options.map((opt, idx) => {
-                  const isChecked = currentAnswerKey === opt.key;
-                  const missingImg = !String(opt.imageUrl || '').trim();
-                  const errId = `img-opt-err-${idx}`;
+          <div className="space-y-3">
+            {options.map((opt, idx) => {
+              const isChecked = selectedKeys.includes(opt.key);
+              const txtVal = opt.text ?? (opt.label !== opt.key ? opt.label : '') ?? '';
+              const imgVal = opt.imageUrl || '';
+              const isCompletelyEmpty = !String(txtVal).trim() && !String(imgVal).trim();
+              const missingRequiredImg = isImageRequired && !String(imgVal).trim();
+              const errId = `opt-err-${idx}`;
 
-                  return (
-                    <div
-                      key={idx}
-                      className={`p-3 rounded-xl border space-y-2.5 transition-colors ${
-                        isChecked
-                          ? 'border-emerald-500 bg-emerald-500/[0.06] ring-1 ring-emerald-500/30'
-                          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <label className="inline-flex items-center gap-2 cursor-pointer font-bold text-xs min-h-[36px]">
-                          <input
-                            type="radio"
-                            name={`choice_ans_${questionId || 'q'}`}
-                            disabled={!isEditable}
-                            checked={isChecked}
-                            onChange={() => onChangeAnswer({ value: opt.key })}
-                            className="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
-                          />
-                          <span>Lựa chọn {opt.key}</span>
-                          {isChecked && (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px]">
-                              Đáp án đúng
-                            </span>
-                          )}
-                        </label>
+              return (
+                <div
+                  key={opt.id}
+                  className={`p-3.5 rounded-xl border space-y-2.5 transition-colors ${
+                    isChecked
+                      ? 'border-emerald-500 bg-emerald-500/[0.05] ring-1 ring-emerald-500/30'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="inline-flex items-center gap-2 cursor-pointer font-bold text-xs min-h-[36px]">
+                      <input
+                        type={isMultiMode ? 'checkbox' : 'radio'}
+                        name={`choice_ans_${questionId || 'q'}`}
+                        disabled={!isEditable}
+                        checked={isChecked}
+                        onChange={() => handleToggleCorrect(opt.key)}
+                        className="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer rounded"
+                      />
+                      <span className="font-mono">{opt.key}.</span>
+                      {isChecked && (
+                        <span className="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-semibold">
+                          Đáp án đúng
+                        </span>
+                      )}
+                    </label>
 
-                        {isEditable && options.length > 2 && (
+                    {isEditable && (
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => handleMoveOption(idx, -1)}
+                          aria-label={`Di chuyển lựa chọn ${opt.key} lên`}
+                          className="p-1.5 rounded text-slate-400 hover:text-slate-700 disabled:opacity-30 min-w-[36px] min-h-[36px] flex items-center justify-center"
+                        >
+                          <ArrowUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === options.length - 1}
+                          onClick={() => handleMoveOption(idx, 1)}
+                          aria-label={`Di chuyển lựa chọn ${opt.key} xuống`}
+                          className="p-1.5 rounded text-slate-400 hover:text-slate-700 disabled:opacity-30 min-w-[36px] min-h-[36px] flex items-center justify-center"
+                        >
+                          <ArrowDown className="w-3.5 h-3.5" />
+                        </button>
+                        {options.length > 2 && (
                           <button
                             type="button"
                             onClick={() => handleRemoveOption(idx)}
                             aria-label={`Xóa lựa chọn ${opt.key}`}
-                            className="text-slate-400 hover:text-rose-500 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                            className="p-1.5 rounded text-slate-400 hover:text-rose-500 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         )}
                       </div>
-
-                      <ImageUploadField
-                        label={`Ảnh lựa chọn ${opt.key}`}
-                        value={opt.imageUrl || ''}
-                        collectionId={collectionId ?? 0}
-                        versionId={versionId ?? 0}
-                        exerciseSetId={exerciseSetId}
-                        questionId={questionId}
-                        purpose="IMAGE_CHOICE"
-                        isEditable={isEditable}
-                        onChange={(url) => handleOptionChange(idx, 'imageUrl', url)}
-                      />
-
-                      {missingImg && (
-                        <p id={errId} className="text-[11px] font-medium text-rose-600">
-                          Vui lòng tải ảnh cho lựa chọn {opt.key}.
-                        </p>
-                      )}
-
-                      <input
-                        type="text"
-                        disabled={!isEditable}
-                        value={opt.caption || ''}
-                        onChange={(e) => handleOptionChange(idx, 'caption', e.target.value)}
-                        placeholder={`Mô tả ngắn ảnh ${opt.key} (tùy chọn)`}
-                        aria-label={`Mô tả ngắn ảnh ${opt.key}`}
-                        className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {options.map((opt, idx) => {
-                const isChecked = currentAnswerKey === opt.key;
-                const txtVal = opt.text ?? opt.label ?? '';
-                const isEmpty = !String(txtVal).trim();
-                const errId = `txt-opt-err-${idx}`;
-
-                return (
-                  <div
-                    key={idx}
-                    className={`p-2.5 rounded-xl border transition-colors space-y-1 ${
-                      isChecked
-                        ? 'border-emerald-500 bg-emerald-500/[0.06] ring-1 ring-emerald-500/30'
-                        : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <label className="flex items-center gap-2 cursor-pointer flex-shrink-0 min-h-[40px]">
-                        <input
-                          type="radio"
-                          name={`choice_ans_${questionId || 'q'}`}
-                          disabled={!isEditable}
-                          checked={isChecked}
-                          onChange={() => onChangeAnswer({ value: opt.key })}
-                          className="w-4 h-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
-                        />
-                        <span className="font-mono font-bold text-xs w-6">{opt.key}.</span>
-                      </label>
-
-                      <input
-                        type="text"
-                        disabled={!isEditable}
-                        value={txtVal}
-                        onChange={(e) => handleOptionChange(idx, 'text', e.target.value)}
-                        placeholder={`Nội dung lựa chọn ${opt.key}...`}
-                        aria-describedby={isEmpty ? errId : undefined}
-                        className="flex-1 px-2.5 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-rose-500 font-chinese"
-                      />
-
-                      {isChecked && (
-                        <span className="hidden sm:inline-flex px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-semibold">
-                          Đáp án đúng
-                        </span>
-                      )}
-
-                      {isEditable && options.length > 2 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveOption(idx)}
-                          aria-label={`Xóa lựa chọn ${opt.key}`}
-                          className="p-2 rounded text-slate-400 hover:text-rose-500 cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
-                    </div>
-                    {isEmpty && (
-                      <p id={errId} className="text-[11px] font-medium text-rose-600 pl-8">
-                        Vui lòng nhập nội dung lựa chọn.
-                      </p>
                     )}
                   </div>
-                );
-              })}
-            </div>
-          )}
 
+                  {/* Nội dung văn bản phương án (tùy chọn nếu đã có ảnh) */}
+                  <input
+                    type="text"
+                    disabled={!isEditable}
+                    value={txtVal}
+                    onChange={(e) => handleOptionChange(idx, 'text', e.target.value)}
+                    placeholder={`Nội dung phương án ${opt.key} (chữ Hán / tiếng Việt — tùy chọn nếu có ảnh)...`}
+                    aria-describedby={isCompletelyEmpty ? errId : undefined}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-rose-500 font-chinese"
+                  />
+
+                  {/* Ảnh phương án (tùy chọn hoặc bắt buộc với IMAGE_CHOICE) */}
+                  <ImageUploadField
+                    label={`Hình ảnh phương án ${opt.key}${isImageRequired ? ' *' : ' (tùy chọn)'}`}
+                    value={imgVal}
+                    collectionId={collectionId ?? 0}
+                    versionId={versionId ?? 0}
+                    exerciseSetId={exerciseSetId}
+                    questionId={questionId}
+                    purpose="IMAGE_CHOICE"
+                    isEditable={isEditable}
+                    onChange={(url) => handleOptionChange(idx, 'imageUrl', url)}
+                  />
+
+                  {imgVal && (
+                    <input
+                      type="text"
+                      disabled={!isEditable}
+                      value={opt.imageAlt || ''}
+                      onChange={(e) => handleOptionChange(idx, 'imageAlt', e.target.value)}
+                      placeholder={`Mô tả ảnh ${opt.key} (Alt text - tùy chọn)`}
+                      aria-label={`Mô tả ảnh ${opt.key}`}
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                    />
+                  )}
+
+                  {missingRequiredImg && (
+                    <p id={errId} className="text-[11px] font-medium text-rose-600">
+                      Vui lòng tải ảnh cho lựa chọn {opt.key}.
+                    </p>
+                  )}
+                  {!missingRequiredImg && isCompletelyEmpty && (
+                    <p id={errId} className="text-[11px] font-medium text-rose-600">
+                      Lựa chọn {opt.key} cần có nội dung văn bản hoặc hình ảnh.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {hasDuplicateText && (
+            <p className="text-xs font-medium text-amber-700 mt-2">
+              Cảnh báo: Có hai phương án bị trùng nội dung văn bản.
+            </p>
+          )}
           {options.length < 2 && (
             <p className="text-xs font-medium text-rose-600 mt-2">Vui lòng thêm ít nhất 2 lựa chọn.</p>
           )}
-          {!currentAnswerKey && (
+          {isMultiMode && selectedKeys.length < 2 && (
+            <p className="text-xs font-medium text-rose-600 mt-2">
+              Câu hỏi nhiều đáp án cần chọn ít nhất 2 đáp án đúng.
+            </p>
+          )}
+          {!isMultiMode && selectedKeys.length === 0 && (
             <p className="text-xs font-medium text-rose-600 mt-2">Vui lòng chọn một đáp án đúng.</p>
           )}
         </fieldset>

@@ -330,6 +330,7 @@ export const LandingPage: React.FC = () => {
   const calligraphyBgRef = useRef<HTMLDivElement>(null);
   const mouseTargetRef = useRef({ x: 0, y: 0 });
   const mouseCurrentRef = useRef({ x: 0, y: 0 });
+  const scheduleParallaxRef = useRef<(() => void) | null>(null);
 
   const speakTokenRef = useRef<number>(0);
   const speakTimerRef = useRef<number | null>(null);
@@ -490,70 +491,36 @@ export const LandingPage: React.FC = () => {
     }
   }, []);
 
-  // Preload all editorial photographs & 6 real HSK book covers + drive smooth initial loading curtain
+  // Preload only hero image eagerly and dismiss intro curtain immediately so Landing renders fast
   useEffect(() => {
     const heroImg = new Image();
     heroImg.src = '/images/editorial-hero-chinese.webp';
 
-    [
-      '/images/intro-hanzi-notebook.webp',
-      '/images/login-study-desk.webp',
-      '/images/hero-chinese-study.webp',
-      '/images/books/hsk1.webp',
-      '/images/books/hsk2.webp',
-      '/images/books/hsk3.webp',
-      '/images/books/hsk4.webp',
-      '/images/books/hsk5.webp',
-      '/images/books/hsk6.webp',
-    ].forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-
     if (introLoaded) return;
-
-    const t1 = window.setTimeout(() => setLoadProgress(68), 140);
-    const t2 = window.setTimeout(() => setLoadProgress(94), 310);
-    const finishIntro = () => {
-      setLoadProgress(100);
-      window.setTimeout(() => {
-        setIntroLoaded(true);
-        try {
-          window.sessionStorage.setItem('hanzi4u_intro_loaded', '1');
-        } catch {
-          // Ignore storage restrictions
-        }
-      }, 180);
-    };
-
-    const t3 = window.setTimeout(finishIntro, 480);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.clearTimeout(t3);
-    };
+    setLoadProgress(100);
+    setIntroLoaded(true);
+    try {
+      window.sessionStorage.setItem('hanzi4u_intro_loaded', '1');
+    } catch {
+      // Ignore storage restrictions
+    }
   }, [introLoaded]);
 
-  // 120fps Lerped 2.5D Mouse-Tracking Parallax Engine (desktop fine-pointer only so mobile stays cool & 60fps!)
+  // On-demand 2.5D Mouse-Tracking Parallax Engine (stops automatically when mouse rests — 0% idle GPU!)
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
     if (reducedMotion || isCoarsePointer || window.innerWidth < 768) return;
 
     let rafId = 0;
-    const startTime = performance.now();
 
-    const tick = (now: number) => {
-      rafId = requestAnimationFrame(tick);
-      const elapsed = (now - startTime) * 0.001;
+    const tick = () => {
       const cur = mouseCurrentRef.current;
       const tgt = mouseTargetRef.current;
-
-      // Silky exponential damping + subtle idle breathing drift like HoYoverse /vi/home
-      const idleX = Math.sin(elapsed * 0.55) * 0.12;
-      const idleY = Math.cos(elapsed * 0.42) * 0.1;
-      cur.x += (tgt.x + idleX - cur.x) * 0.062;
-      cur.y += (tgt.y + idleY - cur.y) * 0.062;
+      const dx = tgt.x - cur.x;
+      const dy = tgt.y - cur.y;
+      cur.x += dx * 0.085;
+      cur.y += dy * 0.085;
 
       if (heroBgRef.current) {
         const bx = (cur.x * -24).toFixed(2);
@@ -568,9 +535,9 @@ export const LandingPage: React.FC = () => {
         heroBeamRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
       if (heroDustRef.current) {
-        const dx = (cur.x * 46).toFixed(2);
-        const dy = (cur.y * 28).toFixed(2);
-        heroDustRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        const ddx = (cur.x * 46).toFixed(2);
+        const ddy = (cur.y * 28).toFixed(2);
+        heroDustRef.current.style.transform = `translate3d(${ddx}px, ${ddy}px, 0)`;
       }
       if (heroContentRef.current) {
         const cx = (cur.x * 7).toFixed(2);
@@ -582,10 +549,22 @@ export const LandingPage: React.FC = () => {
         const nby = (cur.y * -11).toFixed(2);
         calligraphyBgRef.current.style.transform = `translate3d(${nbx}px, ${nby}px, 0) scale(1.05)`;
       }
+
+      if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    scheduleParallaxRef.current = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      scheduleParallaxRef.current = null;
+    };
   }, []);
 
   // 1:1 WuWa Swiper Mouse-Wheel & Trackpad Inertia Onset Detector (works on Desktop & Mobile Emulator)
@@ -659,6 +638,7 @@ export const LandingPage: React.FC = () => {
   const handleStagePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     mouseTargetRef.current.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
     mouseTargetRef.current.y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    scheduleParallaxRef.current?.();
   }, []);
 
   // Cinematic HoYoverse Camera Dolly Zoom-In Transition into Login / Register

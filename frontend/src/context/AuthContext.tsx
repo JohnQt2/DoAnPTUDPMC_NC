@@ -29,33 +29,61 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const SESSION_HINT_KEY = 'hanzi4u_has_session';
+
+function isGuestLandingOrLoginHash(): boolean {
+  if (typeof window === 'undefined') return false;
+  const base = (window.location.hash || '#/').split('?')[0];
+  return base === '' || base === '#/' || base === '#/landing' || base === '#/login';
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState<boolean | null>(null);
-
-  const checkOnboardingStatus = useCallback(async (userId: number) => {
-    const localKey = `hanzi4u_onboarded_${userId}`;
+  const [isLoading, setIsLoading] = useState<boolean>(() => {
     try {
-      const roadmapRes = await api.get<any>('/users/roadmap').catch(() => null);
-      if (roadmapRes && (roadmapRes.roadmap || roadmapRes.roadmapId || roadmapRes.courseId || roadmapRes.course_id)) {
-        localStorage.setItem(localKey, '1');
-        setHasCompletedOnboarding(true);
-      } else if (localStorage.getItem(localKey) === '1') {
-        setHasCompletedOnboarding(true);
-      } else {
-        setHasCompletedOnboarding(false);
+      // Khách mở Landing/Login khi chưa từng đăng nhập sẽ hiển thị ngay lập tức (0ms), không bị chặn chờ 401
+      if (isGuestLandingOrLoginHash() && localStorage.getItem(SESSION_HINT_KEY) !== '1') {
+        return false;
       }
     } catch {
-      setHasCompletedOnboarding(localStorage.getItem(localKey) === '1');
+      // ignore storage errors
+    }
+    return true;
+  });
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState<boolean | null>(null);
+
+  const applyRoadmapResult = useCallback((userId: number, roadmapRes: any) => {
+    const localKey = `hanzi4u_onboarded_${userId}`;
+    if (roadmapRes && (roadmapRes.roadmap || roadmapRes.roadmapId || roadmapRes.courseId || roadmapRes.course_id)) {
+      try { localStorage.setItem(localKey, '1'); } catch { /* ignore */ }
+      setHasCompletedOnboarding(true);
+    } else if (localStorage.getItem(localKey) === '1') {
+      setHasCompletedOnboarding(true);
+    } else {
+      setHasCompletedOnboarding(false);
     }
   }, []);
 
+  const checkOnboardingStatus = useCallback(async (userId: number) => {
+    const localKey = `hanzi4u_onboarded_${userId}`;
+    if (localStorage.getItem(localKey) === '1') {
+      setHasCompletedOnboarding(true);
+    }
+    try {
+      const roadmapRes = await api.get<any>('/users/roadmap').catch(() => null);
+      applyRoadmapResult(userId, roadmapRes);
+    } catch {
+      setHasCompletedOnboarding(localStorage.getItem(localKey) === '1');
+    }
+  }, [applyRoadmapResult]);
+
   const login = (token: string, userData: User) => {
+    try { localStorage.setItem(SESSION_HINT_KEY, '1'); } catch { /* ignore */ }
     setAccessToken(token);
     setUser(userData);
-    setHasCompletedOnboarding(null);
-    checkOnboardingStatus(userData.userId);
+    const localKey = `hanzi4u_onboarded_${userData.userId}`;
+    setHasCompletedOnboarding(localStorage.getItem(localKey) === '1' ? true : null);
+    void checkOnboardingStatus(userData.userId);
   };
 
   const logout = async () => {
@@ -64,6 +92,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (err) {
       console.warn('Logout API failed:', err);
     } finally {
+      try { localStorage.removeItem(SESSION_HINT_KEY); } catch { /* ignore */ }
       clearAccessToken(true);
       setUser(null);
       setHasCompletedOnboarding(null);
@@ -86,7 +115,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const token = await silentRefreshAccessToken({ notifyOnFail: false });
       if (token) {
-        const profile = await api.get<any>('/users/me');
+        // Chạy song song /users/me và /users/roadmap thay vì nối tiếp waterfall
+        const [profile, roadmapRes] = await Promise.all([
+          api.get<any>('/users/me'),
+          api.get<any>('/users/roadmap').catch(() => null),
+        ]);
         const userObj: User = {
           userId: profile.userId,
           email: profile.email,
@@ -94,18 +127,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role: profile.role,
           avatarUrl: profile.avatarUrl,
         };
+        try { localStorage.setItem(SESSION_HINT_KEY, '1'); } catch { /* ignore */ }
         setUser(userObj);
-        await checkOnboardingStatus(userObj.userId);
+        applyRoadmapResult(userObj.userId, roadmapRes);
         return true;
       }
+      try { localStorage.removeItem(SESSION_HINT_KEY); } catch { /* ignore */ }
       return false;
     } catch {
+      try { localStorage.removeItem(SESSION_HINT_KEY); } catch { /* ignore */ }
       clearAccessToken(false);
       setUser(null);
       setHasCompletedOnboarding(null);
       return false;
     }
-  }, [checkOnboardingStatus]);
+  }, [applyRoadmapResult]);
 
   useEffect(() => {
     refreshSession().finally(() => setIsLoading(false));

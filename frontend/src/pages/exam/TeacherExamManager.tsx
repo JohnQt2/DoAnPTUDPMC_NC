@@ -3,6 +3,7 @@ import { api, resolveMediaUrl } from '../../lib/api';
 import { invalidateCache } from '../../lib/cache';
 import { useAuth } from '../../context/AuthContext';
 import { TeacherDemoModal } from './TeacherDemoModal';
+import { EXAM_CHINESE_FONT_STYLE } from './components/ExamChineseText';
 import {
   MCQ_KEYS,
   createDefaultMcqOptions,
@@ -2337,7 +2338,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                               handleUpdateQuestion(qIdx, { prompt_text: e.target.value })
                             }
                             placeholder="Nhập nội dung đề bài, chữ Hán, Pinyin hoặc câu chứa chỗ trống..."
-                            className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-sans"
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75]"
                           />
                         </div>
 
@@ -2573,7 +2575,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                   handleUpdateQuestion(qIdx, { correct_answer: e.target.value })
                                 }
                                 placeholder="Nhập đáp án chuẩn hoặc từ cần điền..."
-                                className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium"
+                                style={EXAM_CHINESE_FONT_STYLE}
+                                className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium leading-[1.75]"
                               />
                             </div>
                           ) : (
@@ -2615,7 +2618,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                       handleUpdateQuestion(qIdx, { options: updatedOpts });
                                     }}
                                     placeholder={`Nội dung lựa chọn ${opt.key}...`}
-                                    className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500"
+                                    style={EXAM_CHINESE_FONT_STYLE}
+                                    className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500 leading-[1.75]"
                                   />
 
                                   {/* Upload hình ảnh cho từng lựa chọn (HSK 1-2 thường có hình ảnh cho đáp án) */}
@@ -2698,7 +2702,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                               handleUpdateQuestion(qIdx, { explanation: e.target.value })
                             }
                             placeholder="Giải thích ngữ pháp, từ vựng hoặc bản dịch câu hỏi..."
-                            className="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-sans"
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75]"
                           />
                         </div>
                       </div>

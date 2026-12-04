@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { resolveMediaUrl } from '../../lib/api';
 import { ListeningAudioPlayer } from './components/ListeningAudioPlayer';
+import { ExamChineseText } from './components/ExamChineseText';
 import { SectionDraft } from './TeacherExamManager';
 import {
   normalizeMcqOptions,
@@ -361,9 +362,11 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
 
                             {/* Đề bài */}
                             {q.prompt_text && (
-                              <p className="font-medium text-stone-900 text-sm leading-relaxed">
-                                {q.prompt_text}
-                              </p>
+                              <ExamChineseText
+                                as="p"
+                                text={q.prompt_text}
+                                className="font-medium text-stone-900 text-sm"
+                              />
                             )}
 
                             {/* Danh sách lựa chọn & đáp án chuẩn */}
@@ -391,7 +394,8 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                                 </>
                               ) : q.question_type === 'WRITING_FILL' || q.question_type === 'WRITING_ESSAY' ? (
                                 <div className="sm:col-span-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900">
-                                  <strong>{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong> {q.correct_answer}
+                                  <strong>{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong>{' '}
+                                  <ExamChineseText text={q.correct_answer} />
                                 </div>
                               ) : (
                                 (q.question_type.startsWith('MCQ') ? normalizeMcqOptions(q.options) : q.options).map((opt) => (
@@ -403,7 +407,7 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                                       }`}
                                   >
                                     <span className="font-bold">{opt.key}.</span>
-                                    {opt.text && <span className="flex-1">{opt.text}</span>}
+                                    {opt.text && <ExamChineseText text={opt.text} className="flex-1" />}
                                     {opt.imageUrl && (
                                       <img
                                         src={resolveMediaUrl(opt.imageUrl)}
@@ -421,8 +425,9 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
 
                             {/* Giải thích */}
                             {q.explanation && (
-                              <div className="mt-2 p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px] leading-relaxed">
-                                <strong>{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong> {q.explanation}
+                              <div className="mt-2 p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px] leading-[1.75]">
+                                <strong>{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong>{' '}
+                                <ExamChineseText text={q.explanation} />
                               </div>
                             )}
                           </div>

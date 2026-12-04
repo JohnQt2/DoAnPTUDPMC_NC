@@ -2,10 +2,16 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { api, resolveMediaUrl } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { ListeningAudioPlayer } from './components/ListeningAudioPlayer';
+import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from './components/ExamChineseText';
 import {
   normalizeMcqOptions,
   formatAnswerDisplay,
   formatQuestionTypeLabel,
+  isDocumentFullscreen,
+  requestExamFullscreen,
+  exitExamFullscreen,
+  lockExamEscapeKey,
+  unlockExamEscapeKey,
 } from './exam-helpers';
 import {
   Clock,
@@ -255,11 +261,14 @@ export const StudentExamPage: React.FC<{
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
   // Modals & Notifications
-  const [showExitModal, setShowExitModal] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [submittingSection, setSubmittingSection] = useState(false);
   const [isExamRevoked, setIsExamRevoked] = useState(false);
   const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
+  const [showEscCancelModal, setShowEscCancelModal] = useState(false);
+  const [cancellingAttempt, setCancellingAttempt] = useState(false);
+  const isIntentionalExitRef = useRef(false);
+  const wasInFullscreenRef = useRef(isDocumentFullscreen());
   const [toastMessage, setToastMessage] = useState<{
     text: string;
     type: 'info' | 'error' | 'warning' | 'success';
@@ -305,10 +314,12 @@ export const StudentExamPage: React.FC<{
   };
 
   const triggerExamRevoked = useCallback(() => {
+    isIntentionalExitRef.current = true;
+    unlockExamEscapeKey();
     setIsExamRevoked(true);
     setActiveAudioTarget(null);
     setShowSubmitModal(false);
-    setShowExitModal(false);
+    setShowEscCancelModal(false);
     setEnlargedImage(null);
     if (typeof document !== 'undefined') {
       document.querySelectorAll('audio').forEach((audioEl) => {
@@ -318,17 +329,59 @@ export const StudentExamPage: React.FC<{
           // ignore
         }
       });
-      if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
-        document.exitFullscreen().catch(() => {});
-      }
+      void exitExamFullscreen();
     }
   }, []);
 
   const handleExitToExamList = () => {
+    isIntentionalExitRef.current = true;
+    unlockExamEscapeKey();
+    void exitExamFullscreen();
     if (onBack) {
       onBack();
     } else {
-      window.location.hash = '#/exams';
+      window.location.hash = '#/exams?mode=mock';
+    }
+  };
+
+  const handleResumeFullscreen = async () => {
+    setShowEscCancelModal(false);
+    const ok = await requestExamFullscreen();
+    if (ok || isDocumentFullscreen()) {
+      wasInFullscreenRef.current = true;
+      await lockExamEscapeKey();
+    }
+  };
+
+  const handleCancelAttemptAndExit = async () => {
+    if (!attemptState?.attemptId || cancellingAttempt) return;
+    setCancellingAttempt(true);
+    try {
+      await api.post(`/exams/attempts/${attemptState.attemptId}/cancel`);
+      isIntentionalExitRef.current = true;
+      unlockExamEscapeKey();
+      setActiveAudioTarget(null);
+      if (typeof document !== 'undefined') {
+        document.querySelectorAll('audio').forEach((audioEl) => {
+          try {
+            audioEl.pause();
+          } catch {
+            // ignore
+          }
+        });
+      }
+      await exitExamFullscreen();
+      setShowEscCancelModal(false);
+      if (onBack) {
+        onBack();
+      } else {
+        window.location.hash = '#/exams?mode=mock';
+      }
+    } catch (err: any) {
+      console.error('Lỗi khi hủy lần làm bài:', err);
+      showToast(err?.message || 'Không thể hủy lần làm bài. Vui lòng thử lại.', 'error');
+    } finally {
+      setCancellingAttempt(false);
     }
   };
 
@@ -371,6 +424,8 @@ export const StudentExamPage: React.FC<{
 
       // Nếu đã hoàn tất, tự động chuyển sang trang kết quả
       if (stateRes.status === 'COMPLETED') {
+        isIntentionalExitRef.current = true;
+        void exitExamFullscreen();
         const rawResult = await api.get<any>(
           `/exams/attempts/${attemptId}/result`
         );
@@ -513,6 +568,83 @@ export const StudentExamPage: React.FC<{
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [isExamRevoked]);
 
+  // ── Theo dõi chế độ toàn màn hình (Fullscreen) khi đang làm bài thật ──────
+  const isExamActive = Boolean(
+    attemptState &&
+      attemptState.status === 'IN_PROGRESS' &&
+      !attemptResult &&
+      !isExamRevoked
+  );
+
+  // Giữ khóa phím Esc & bắt sự kiện Esc ngay trong chế độ toàn màn hình để mở modal xác nhận
+  useEffect(() => {
+    if (!isExamActive) {
+      unlockExamEscapeKey();
+      return;
+    }
+
+    isIntentionalExitRef.current = false;
+
+    if (isDocumentFullscreen()) {
+      void lockExamEscapeKey();
+    }
+
+    const handleEscapeKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setShowEscCancelModal(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleEscapeKeyDown, true);
+    return () => {
+      window.removeEventListener('keydown', handleEscapeKeyDown, true);
+    };
+  }, [isExamActive]);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      const nowFs = isDocumentFullscreen();
+      if (nowFs) {
+        wasInFullscreenRef.current = true;
+        if (isExamActive) {
+          void lockExamEscapeKey();
+        }
+        return;
+      }
+
+      unlockExamEscapeKey();
+      if (isExamActive && !isIntentionalExitRef.current && wasInFullscreenRef.current) {
+        setShowEscCancelModal(true);
+      }
+    };
+
+    syncFullscreen();
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen as EventListener);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen as EventListener);
+    };
+  }, [isExamActive]);
+
+  // Chỉ thoát toàn màn hình khi đổi route thực sự rời khỏi phòng thi (tránh React StrictMode double-mount cleanup)
+  useEffect(() => {
+    const handleRouteExitFullscreen = () => {
+      const hash = window.location.hash || '';
+      const stillInExamRoom = hash.includes('/exams/attempt/') || /^#\/exams\/\d+/.test(hash);
+      if (!stillInExamRoom) {
+        isIntentionalExitRef.current = true;
+        unlockExamEscapeKey();
+        void exitExamFullscreen();
+      }
+    };
+
+    window.addEventListener('hashchange', handleRouteExitFullscreen);
+    return () => window.removeEventListener('hashchange', handleRouteExitFullscreen);
+  }, []);
+
   // Format mm:ss
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -606,7 +738,9 @@ export const StudentExamPage: React.FC<{
       setShowSubmitModal(false);
 
       if (submitRes?.isCompleted) {
-        // Bài thi đã hoàn tất cả các phần! Lấy kết quả tổng quan
+        // Bài thi đã hoàn tất cả các phần! Thoát fullscreen chủ động & lấy kết quả
+        isIntentionalExitRef.current = true;
+        void exitExamFullscreen();
         const rawRes = await api.get<any>(
           `/exams/attempts/${attemptState.attemptId}/result`
         );
@@ -845,7 +979,7 @@ export const StudentExamPage: React.FC<{
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
               Đáp án mẫu
             </span>
-            <p className="font-serif font-semibold">{String(rawAns || '')}</p>
+            <ExamChineseText as="p" text={String(rawAns || '')} className="font-semibold" />
           </div>
         );
       }
@@ -860,7 +994,8 @@ export const StudentExamPage: React.FC<{
             value={answersMap[q.id]?.userAnswer || ''}
             onChange={(e) => handleSelectAnswer(e.target.value, q.id)}
             placeholder="Gõ chữ Hán hoặc Pinyin..."
-            className="w-full p-4 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:border-[#BE123C] focus:ring-1 focus:ring-[#BE123C] font-serif bg-white"
+            style={EXAM_CHINESE_FONT_STYLE}
+            className="w-full p-4 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:border-[#BE123C] focus:ring-1 focus:ring-[#BE123C] bg-white leading-[1.75]"
           />
           <div className="text-right text-xs text-slate-400">
             {(answersMap[q.id]?.userAnswer || '').length} ký tự
@@ -913,9 +1048,10 @@ export const StudentExamPage: React.FC<{
                 </span>
                 <div className="min-w-0">
                   {opt.text && (
-                    <span className="text-sm font-medium text-slate-900 font-serif break-words">
-                      {opt.text}
-                    </span>
+                    <ExamChineseText
+                      text={opt.text}
+                      className="text-sm font-medium text-slate-900"
+                    />
                   )}
                   {opt.imageUrl && (
                     <img
@@ -1021,7 +1157,7 @@ export const StudentExamPage: React.FC<{
           {error || 'Đề thi không tồn tại hoặc đã bị gỡ bỏ.'}
         </p>
         <button
-          onClick={onBack || (() => { window.location.hash = '#/exams'; })}
+          onClick={handleExitToExamList}
           className="mt-5 px-5 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 shadow"
         >
           Quay lại danh sách đề thi
@@ -1038,30 +1174,25 @@ export const StudentExamPage: React.FC<{
       <div className="min-h-screen bg-[#FAF8F5] text-stone-900 font-sans pb-24">
         {/* Header Kết quả */}
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-6 py-4 shadow-sm">
-          <div className="max-w-5xl mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              {onBack && (
-                <button
-                  onClick={onBack}
-                  className="p-2 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors"
-                >
-                  <ArrowLeft className="w-5 h-5" />
-                </button>
-              )}
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">
-                  Kết Quả Thi Thử HSK
-                </span>
-                <h1 className="text-lg font-bold text-stone-900">{attemptResult.examTitle}</h1>
-              </div>
-            </div>
-
+          <div className="max-w-5xl mx-auto flex flex-wrap items-center gap-4">
             <button
-              onClick={onBack || (() => { window.location.hash = '#/exams'; })}
-              className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800 transition-colors shadow"
+              type="button"
+              onClick={handleExitToExamList}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50/90 hover:bg-stone-100 hover:border-stone-300 text-stone-700 hover:text-stone-900 text-xs font-semibold transition-colors shrink-0"
+              title="Quay lại Mô phỏng thi thật"
             >
-              Về Danh Sách Đề Thi
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span>Về danh sách đề thi</span>
             </button>
+            <div className="h-6 w-px bg-stone-200 hidden sm:block" />
+            <div className="min-w-0">
+              <span className="text-xs font-semibold uppercase tracking-wider text-rose-700">
+                Kết Quả Thi Thử HSK
+              </span>
+              <h1 className="text-lg font-bold text-stone-900 truncate">
+                {attemptResult.examTitle}
+              </h1>
+            </div>
           </div>
         </header>
 
@@ -1180,21 +1311,28 @@ export const StudentExamPage: React.FC<{
                           )}
 
                           {q.promptText && (
-                            <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                            <ExamChineseText
+                              as="p"
+                              text={q.promptText}
+                              className="text-sm font-medium text-stone-900"
+                            />
                           )}
 
                           <div className="p-3 rounded-xl border bg-emerald-50/60 border-emerald-300">
                             <span className="text-[11px] font-semibold text-emerald-700 block mb-1">
                               Đáp án mẫu:
                             </span>
-                            <span className="font-bold text-sm text-emerald-900">
+                            <span
+                              style={EXAM_CHINESE_FONT_STYLE}
+                              className="font-bold text-sm text-emerald-900 whitespace-pre-line break-words leading-[1.75]"
+                            >
                               {formatAnswerDisplay(q.correctAnswer, q.questionType)}
                             </span>
                           </div>
 
                           {q.explanation && (
-                            <div className="p-3 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs">
-                              <strong>💡 Giải thích mẫu:</strong> {q.explanation}
+                            <div className="p-3 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs leading-[1.75]">
+                              <strong>💡 Giải thích mẫu:</strong> <ExamChineseText text={q.explanation} />
                             </div>
                           )}
                         </div>
@@ -1242,7 +1380,11 @@ export const StudentExamPage: React.FC<{
                       )}
 
                       {q.promptText && (
-                        <p className="text-sm font-medium text-stone-900">{q.promptText}</p>
+                        <ExamChineseText
+                          as="p"
+                          text={q.promptText}
+                          className="text-sm font-medium text-stone-900"
+                        />
                       )}
 
                       {/* Hiển thị câu trả lời của thí sinh vs Đáp án đúng */}
@@ -1256,7 +1398,10 @@ export const StudentExamPage: React.FC<{
                           <span className="text-[11px] font-semibold text-stone-500 block mb-1">
                             Đáp án bạn đã chọn:
                           </span>
-                          <span className="font-bold text-sm text-stone-900">
+                          <span
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="font-bold text-sm text-stone-900 whitespace-pre-line break-words leading-[1.75]"
+                          >
                             {formatAnswerDisplay(q.userAnswer, q.questionType)}
                           </span>
                         </div>
@@ -1265,7 +1410,10 @@ export const StudentExamPage: React.FC<{
                           <span className="text-[11px] font-semibold text-emerald-700 block mb-1">
                             Đáp án đúng chuẩn:
                           </span>
-                          <span className="font-bold text-sm text-emerald-900">
+                          <span
+                            style={EXAM_CHINESE_FONT_STYLE}
+                            className="font-bold text-sm text-emerald-900 whitespace-pre-line break-words leading-[1.75]"
+                          >
                             {formatAnswerDisplay(q.correctAnswer, q.questionType)}
                           </span>
                         </div>
@@ -1273,8 +1421,8 @@ export const StudentExamPage: React.FC<{
 
                       {/* Lời giải thích */}
                       {q.explanation && (
-                        <div className="p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-xs mt-2">
-                          <strong>💡 Lời giải / Bản dịch:</strong> {q.explanation}
+                        <div className="p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-xs mt-2 leading-[1.75]">
+                          <strong>💡 Lời giải / Bản dịch:</strong> <ExamChineseText text={q.explanation} />
                         </div>
                       )}
                     </div>
@@ -1313,8 +1461,10 @@ export const StudentExamPage: React.FC<{
       ? 'Nộp bài thi'
       : `Hoàn tất & Nộp phần ${sectionShortName}`;
 
+  const isFullscreenBlocked = isExamActive && showEscCancelModal;
+
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200">
+    <div className="exam-fullscreen-root h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200 relative">
       {/* Toast thông báo in-app (thay thế window.alert) */}
       {toastMessage && (
         <div
@@ -1345,15 +1495,15 @@ export const StudentExamPage: React.FC<{
       )}
 
       {/* HEADER PHÒNG THI */}
-      <header className="shrink-0 z-40 bg-white border-b border-slate-200/80 px-6 py-3">
+      <header className={`shrink-0 z-40 bg-white border-b border-slate-200/80 px-6 py-3 transition-all duration-200 ${isFullscreenBlocked ? 'blur-md pointer-events-none select-none' : ''}`}>
         <div className="flex items-center justify-between gap-4">
           {/* Trái: Nút tròn đỏ đô mũi tên ← + Tiêu đề đề thi + Tên phần */}
           <div className="flex items-center gap-3.5 min-w-0">
             <button
               type="button"
-              onClick={() => setShowExitModal(true)}
+              onClick={() => setShowEscCancelModal(true)}
               className="w-9 h-9 rounded-full bg-[#BE123C] hover:bg-rose-800 text-white flex items-center justify-center transition-colors shrink-0 shadow-xs"
-              title="Rời phòng thi"
+              title="Thoát bài thi"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -1390,7 +1540,7 @@ export const StudentExamPage: React.FC<{
       </header>
 
       {/* NỘI DUNG CHÍNH: 2 CỘT KHÓA CHIỀU CAO */}
-      <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden w-full">
+      <main className={`flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden w-full transition-all duration-200 ${isFullscreenBlocked ? 'blur-md pointer-events-none select-none' : ''}`}>
         {/* CỘT TRÁI: FLEXBOX 2 TẦNG (AUDIO CỐ ĐỊNH + CÂU HỎI CUỘN ĐỘC LẬP) */}
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#FAF7F7]">
           {/* TẦNG 1 — THANH PHÁT AUDIO TỔNG QUÁT GHIM CỐ ĐỊNH Ở TRÊN (NGOÀI VÙNG CUỘN) */}
@@ -1526,9 +1676,11 @@ export const StudentExamPage: React.FC<{
 
                               {/* Đề bài */}
                               {q.promptText && (
-                                <p className="text-base md:text-lg font-serif font-medium text-slate-900 leading-relaxed">
-                                  {q.promptText}
-                                </p>
+                                <ExamChineseText
+                                  as="p"
+                                  text={q.promptText}
+                                  className="text-base md:text-lg font-medium text-slate-900"
+                                />
                               )}
 
                               {/* Lựa chọn đáp án */}
@@ -1536,8 +1688,8 @@ export const StudentExamPage: React.FC<{
 
                               {/* Giải thích mẫu (nếu là câu mẫu có lời giải ngắn) */}
                               {isExample && q.explanation && (
-                                <div className="p-3 rounded-xl bg-amber-100/60 border border-amber-200 text-xs text-amber-950 leading-relaxed">
-                                  <strong>💡 Giải thích mẫu:</strong> {q.explanation}
+                                <div className="p-3 rounded-xl bg-amber-100/60 border border-amber-200 text-xs text-amber-950 leading-[1.75]">
+                                  <strong>💡 Giải thích mẫu:</strong> <ExamChineseText text={q.explanation} />
                                 </div>
                               )}
                             </div>
@@ -1756,31 +1908,56 @@ export const StudentExamPage: React.FC<{
         </div>
       )}
 
-      {/* MODAL XÁC NHẬN RỜI PHÒNG THI */}
-      {showExitModal && (
-        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white max-w-sm w-full rounded-3xl p-6 shadow-2xl border border-stone-200 space-y-4">
-            <h3 className="text-base font-bold text-stone-900">Rời khỏi phòng thi?</h3>
-            <p className="text-xs text-stone-500 leading-relaxed">
-              Bạn có thể quay lại sau để tiếp tục làm bài thi, nhưng{' '}
-              <strong>thời gian làm bài của phần này vẫn tiếp tục trôi</strong> và sẽ tự động nộp khi hết giờ.
-            </p>
-            <div className="flex items-center justify-end gap-2.5 pt-2">
+      {/* MODAL XÁC NHẬN RỜI KHỎI BÀI THI (KHI BẤM ESC HOẶC NÚT THOÁT) */}
+      {isExamActive && showEscCancelModal && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white max-w-md w-full rounded-3xl p-6 sm:p-7 shadow-2xl border border-rose-200 space-y-5"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                  Bạn muốn rời khỏi bài thi?
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Nếu rời khỏi ngay lúc này, lần làm bài sẽ bị hủy và{' '}
+                  <strong className="text-rose-700">
+                    toàn bộ các lựa chọn bạn đã làm sẽ không được giữ lại
+                  </strong>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
               <button
-                onClick={() => setShowExitModal(false)}
-                className="px-4 py-2 rounded-xl border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-50"
+                type="button"
+                disabled={cancellingAttempt}
+                onClick={handleCancelAttemptAndExit}
+                className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition-colors disabled:opacity-50"
               >
-                Ở lại làm tiếp
+                {cancellingAttempt ? 'Đang thoát bài...' : 'Thoát bài thi'}
               </button>
               <button
-                onClick={() => {
-                  setShowExitModal(false);
-                  if (onBack) onBack();
-                  else window.location.hash = '#/exams';
-                }}
-                className="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-stone-800"
+                type="button"
+                disabled={cancellingAttempt}
+                onClick={handleResumeFullscreen}
+                className="px-5 py-2.5 rounded-xl bg-[#BE123C] hover:bg-rose-800 text-white text-xs font-semibold shadow-sm transition-colors disabled:opacity-50"
               >
-                Rời phòng thi
+                Tiếp tục làm bài
               </button>
             </div>
           </div>

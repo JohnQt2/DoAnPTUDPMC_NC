@@ -699,3 +699,17 @@ html.dark .tianzige-grid {
     opacity: 1 !important;
   }
 }
+
+/* Giữ nền sáng chuẩn cho chế độ toàn màn hình (Fullscreen) khi làm bài thi HSK */
+html:fullscreen,
+html:-webkit-full-screen,
+.exam-fullscreen-root:fullscreen,
+.exam-fullscreen-root:-webkit-full-screen {
+  background-color: #FAF7F7;
+  color: #0F172A;
+}
+
+html:fullscreen::backdrop,
+.exam-fullscreen-root:fullscreen::backdrop {
+  background-color: #FAF7F7;
+}

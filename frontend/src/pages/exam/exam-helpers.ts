@@ -154,3 +154,72 @@ export function formatAnswerDisplay(
   }
   return trimmed;
 }
+
+export function isDocumentFullscreen(): boolean {
+  if (typeof document === 'undefined') return false;
+  const doc = document as any;
+  return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+}
+
+export async function requestExamFullscreen(): Promise<boolean> {
+  if (typeof document === 'undefined') return false;
+  const doc = document as any;
+  const el = document.documentElement as any;
+  if (doc.fullscreenElement || doc.webkitFullscreenElement) return true;
+  try {
+    if (typeof el.requestFullscreen === 'function') {
+      try {
+        await el.requestFullscreen({ navigationUI: 'hide' });
+      } catch {
+        await el.requestFullscreen();
+      }
+      return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+    }
+    if (typeof el.webkitRequestFullscreen === 'function') {
+      el.webkitRequestFullscreen();
+      return Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+export async function exitExamFullscreen(): Promise<void> {
+  unlockExamEscapeKey();
+  if (typeof document === 'undefined') return;
+  const doc = document as any;
+  if (!doc.fullscreenElement && !doc.webkitFullscreenElement) return;
+  try {
+    if (typeof doc.exitFullscreen === 'function') {
+      await doc.exitFullscreen();
+    } else if (typeof doc.webkitExitFullscreen === 'function') {
+      doc.webkitExitFullscreen();
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export async function lockExamEscapeKey(): Promise<boolean> {
+  if (typeof navigator === 'undefined') return false;
+  const keyboard = (navigator as any).keyboard;
+  if (!keyboard || typeof keyboard.lock !== 'function') return false;
+  try {
+    await keyboard.lock(['Escape']);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function unlockExamEscapeKey(): void {
+  if (typeof navigator === 'undefined') return;
+  const keyboard = (navigator as any).keyboard;
+  if (!keyboard || typeof keyboard.unlock !== 'function') return;
+  try {
+    keyboard.unlock();
+  } catch {
+    // ignore
+  }
+}

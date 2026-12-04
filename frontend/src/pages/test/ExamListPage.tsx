@@ -1,7 +1,15 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api, resolveMediaUrl } from '../../lib/api';
-import { formatAnswerDisplay, formatQuestionTypeLabel } from '../exam/exam-helpers';
+import {
+  formatAnswerDisplay,
+  formatQuestionTypeLabel,
+  requestExamFullscreen,
+  exitExamFullscreen,
+  lockExamEscapeKey,
+  unlockExamEscapeKey,
+} from '../exam/exam-helpers';
+import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from '../exam/components/ExamChineseText';
 import { useAuth } from '../../context/AuthContext';
 import { getCached, setCached } from '../../lib/cache';
 import {
@@ -31,6 +39,8 @@ import {
   BookOpen,
   PenTool,
   RefreshCw,
+  Maximize2,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface TestSummary {
@@ -333,6 +343,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const [refreshing, setRefreshing] = useState(false);
   const [justRefreshed, setJustRefreshed] = useState(false);
   const [startingExamId, setStartingExamId] = useState<number | null>(null);
+  const [pendingExamConfirm, setPendingExamConfirm] = useState<{
+    examId: number;
+    title: string;
+    durationMinutes?: number;
+    questionsCount?: number;
+    code?: string;
+  } | null>(null);
+  const [readyModalError, setReadyModalError] = useState<string | null>(null);
 
   // Interactive Attempt Detail Review Modal (powered by GET /exams/attempts/:attemptId)
   const [attemptModalOpen, setAttemptModalOpen] = useState(false);
@@ -494,15 +512,21 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     };
   }, [loadAllExamData]);
 
-  // Close Attempt Detail Modal on Escape
+  // Close Modals on Escape
   useEffect(() => {
-    if (!attemptModalOpen) return;
+    if (!attemptModalOpen && !pendingExamConfirm) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAttemptModalOpen(false);
+      if (e.key !== 'Escape') return;
+      if (pendingExamConfirm && startingExamId === null) {
+        setPendingExamConfirm(null);
+        setReadyModalError(null);
+        return;
+      }
+      if (attemptModalOpen) setAttemptModalOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [attemptModalOpen]);
+  }, [attemptModalOpen, pendingExamConfirm, startingExamId]);
 
   const openAttemptDetail = async (attemptId: number) => {
     setAttemptModalOpen(true);
@@ -521,22 +545,53 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     }
   };
 
-  const handleStartExam = async (examId: number) => {
+  const openReadyConfirmModal = (exam: {
+    examId: number;
+    title: string;
+    durationMinutes?: number;
+    questionsCount?: number;
+    code?: string;
+  }) => {
     if (startingExamId !== null) return;
+    setReadyModalError(null);
+    setPendingExamConfirm(exam);
+  };
+
+  const handleConfirmStartExam = async () => {
+    if (!pendingExamConfirm || startingExamId !== null) return;
+    const examId = pendingExamConfirm.examId;
+    // Phải gọi ĐỒNG BỘ trên document.documentElement ngay dòng đầu tiên của click handler trước mọi setState/await
+    const fsPromise = requestExamFullscreen();
+    const startApiPromise = api.post<any>(`/exams/${examId}/start`);
+
     setStartingExamId(examId);
-    let targetHash = `#/exams/${examId}`;
-    try {
-      const startRes = await api.post<any>(`/exams/${examId}/start`);
-      const attemptId = Number(startRes?.attemptId ?? startRes?.data?.attemptId ?? 0);
-      if (Number.isFinite(attemptId) && attemptId > 0) {
-        targetHash = `#/exams/attempt/${attemptId}`;
+    setReadyModalError(null);
+
+    const [fsResult, apiResult] = await Promise.allSettled([fsPromise, startApiPromise]);
+
+    if (apiResult.status === 'fulfilled') {
+      if (fsResult.status === 'fulfilled' && fsResult.value) {
+        await lockExamEscapeKey();
       }
-    } catch (err) {
-      console.error('Failed to pre-start exam:', err);
-    } finally {
+      const startRes = apiResult.value;
+      const attemptId = Number(startRes?.attemptId ?? startRes?.data?.attemptId ?? 0);
+      const targetHash =
+        Number.isFinite(attemptId) && attemptId > 0
+          ? `#/exams/attempt/${attemptId}`
+          : `#/exams/${examId}`;
       setStartingExamId(null);
+      setPendingExamConfirm(null);
       window.location.hash = targetHash;
+      return;
     }
+
+    console.error('Failed to pre-start exam:', apiResult.reason);
+    unlockExamEscapeKey();
+    void exitExamFullscreen();
+    setStartingExamId(null);
+    setReadyModalError(
+      (apiResult.reason as any)?.message || 'Không thể khởi tạo phiên thi. Vui lòng thử lại.'
+    );
   };
 
   const openLatestAttemptForExam = async (examId: number) => {
@@ -954,7 +1009,15 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                         )}
 
                         <ShimmerButton
-                          onClick={() => handleStartExam(ex.id)}
+                          onClick={() =>
+                            openReadyConfirmModal({
+                              examId: ex.id,
+                              title: ex.title,
+                              durationMinutes: ex.duration_minutes,
+                              questionsCount: ex.questions_count,
+                              code: ex.code,
+                            })
+                          }
                           disabled={startingExamId === ex.id}
                           size="sm"
                           className="rounded-xl"
@@ -1310,17 +1373,31 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                               </span>
                             </div>
 
+                            {q.prompt_text && (
+                              <ExamChineseText
+                                as="p"
+                                text={q.prompt_text}
+                                className="text-xs font-medium text-slate-800 pl-6"
+                              />
+                            )}
+
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs pl-6">
                               <span className="text-slate-600">
                                 Bạn chọn:{' '}
-                                <strong className={q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}>
+                                <strong
+                                  style={EXAM_CHINESE_FONT_STYLE}
+                                  className={q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}
+                                >
                                   {formatAnswerDisplay(q.user_answer, q.question_type)}
                                 </strong>
                               </span>
                               {(q.correct_answer || q.sample_answer) && (
                                 <span className="text-slate-600">
                                   Đáp án chuẩn:{' '}
-                                  <strong className="text-emerald-700 dark:text-emerald-300">
+                                  <strong
+                                    style={EXAM_CHINESE_FONT_STYLE}
+                                    className="text-emerald-700 dark:text-emerald-300"
+                                  >
                                     {formatAnswerDisplay(q.correct_answer || q.sample_answer, q.question_type)}
                                   </strong>
                                 </span>
@@ -1328,9 +1405,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                             </div>
 
                             {q.explanation && (
-                              <p className="text-[11px] text-slate-500 pl-6 leading-relaxed">
-                                Giải thích: {q.explanation}
-                              </p>
+                              <div className="text-[11px] text-slate-500 pl-6 leading-[1.75]">
+                                Giải thích: <ExamChineseText text={q.explanation} />
+                              </div>
                             )}
 
                             {q.teacher_feedback && (
@@ -1366,8 +1443,15 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                     <ShimmerButton
                       onClick={() => {
                         const targetExamId = attemptDetail.exam_id;
+                        const matched = examItems.find((e) => e.id === targetExamId);
                         setAttemptModalOpen(false);
-                        void handleStartExam(targetExamId);
+                        openReadyConfirmModal({
+                          examId: targetExamId,
+                          title: matched?.title || attemptDetail.exam_title,
+                          durationMinutes: matched?.duration_minutes,
+                          questionsCount: matched?.questions_count,
+                          code: matched?.code || attemptDetail.exam_code,
+                        });
                       }}
                       size="sm"
                       className="rounded-xl"
@@ -1378,6 +1462,114 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   </div>
                 </div>
               )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL XÁC NHẬN SẴN SÀNG LÀM BÀI THI (TOÀN MÀN HÌNH) */}
+      <AnimatePresence>
+        {pendingExamConfirm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-md flex items-center justify-center p-4"
+            onClick={() => {
+              if (startingExamId === null) {
+                setPendingExamConfirm(null);
+                setReadyModalError(null);
+              }
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 shadow-2xl p-6 sm:p-7 space-y-5"
+            >
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-rose-100 text-[#BE123C] flex items-center justify-center shrink-0">
+                  <Maximize2 className="w-5 h-5" />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <h3 className="text-lg font-display font-extrabold text-slate-900 dark:text-white leading-snug">
+                    Sẵn sàng làm bài thi?
+                  </h3>
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                    {pendingExamConfirm.title}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-slate-500 font-medium">
+                    {pendingExamConfirm.code && (
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                        {pendingExamConfirm.code}
+                      </span>
+                    )}
+                    {pendingExamConfirm.durationMinutes !== undefined && (
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-rose-500" />
+                        Thời lượng: {pendingExamConfirm.durationMinutes} phút
+                      </span>
+                    )}
+                    {pendingExamConfirm.questionsCount !== undefined && (
+                      <span>• {pendingExamConfirm.questionsCount} câu</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-700/40 p-4 space-y-2.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#BE123C] shrink-0 mt-0.5" />
+                  <span>
+                    Bài thi sẽ được thực hiện ở <strong>chế độ toàn màn hình</strong> để đảm bảo tập trung và tránh gián đoạn.
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlarmClock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <span>
+                    Đồng hồ sẽ bắt đầu đếm ngược ngay khi bạn xác nhận sẵn sàng.
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>
+                    Trong quá trình làm bài, nếu bạn rời khỏi bài thi, lần làm bài sẽ bị hủy và không lưu các đáp án đã chọn.
+                  </span>
+                </div>
+              </div>
+
+              {readyModalError && (
+                <div className="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
+                  {readyModalError}
+                </div>
+              )}
+
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={startingExamId !== null}
+                  onClick={() => {
+                    setPendingExamConfirm(null);
+                    setReadyModalError(null);
+                  }}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-800 hover:bg-slate-50 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Quay lại
+                </button>
+                <button
+                  type="button"
+                  disabled={startingExamId !== null}
+                  onClick={handleConfirmStartExam}
+                  className="px-5 py-2.5 rounded-xl bg-[#BE123C] hover:bg-rose-800 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>{startingExamId !== null ? 'Đang chuẩn bị...' : 'Sẵn sàng làm bài'}</span>
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

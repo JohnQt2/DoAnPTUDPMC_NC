@@ -9,9 +9,8 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { Prisma, PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { Prisma } from '@prisma/client';
+import { prisma } from '../shared/database/prisma.client';
 
 const BACKEND_ROOT = path.resolve(__dirname, '..', '..');
 const SEED_DATA_DIR = path.join(BACKEND_ROOT, 'prisma', 'seed-data');

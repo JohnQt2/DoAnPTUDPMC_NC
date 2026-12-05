@@ -38,6 +38,10 @@ model Users {
   createdExams      Exam[]                 @relation("ExamCreator")
   examAttempts      ExamAttempt[]
 
+  // Adaptive Learning Session & Daily Study Tracking relations
+  learningSessions UserLearningSession[]
+  dailyStudyLogs   UserDailyStudyLog[]
+
   // Workbook Practice relations
   practiceAttempts            PracticeAttempt[]
   practiceProgress            PracticeLessonProgress[]
@@ -80,6 +84,7 @@ model UserProfiles {
   expected_duration            String?
   expected_weeks               Int?
   daily_study_minutes          Int?     @default(15)
+  daily_new_vocab_limit        Int?     @default(10)
   reminder_time                String?  @default("20:00")
   email_reminder_enabled       Boolean? @default(true)
   browser_notification_enabled Boolean? @default(false)
@@ -195,6 +200,7 @@ model Lessons {
   vocabularies LessonVocabularies[]
   tests        Tests[]
   progress     UserLessonProgress[]
+  sessionItems UserLearningSessionItem[]
 
   @@index([chapter_id, order_index])
   @@map("Lessons")
@@ -385,19 +391,24 @@ model UserLessonProgress {
 }
 
 model UserRoadmaps {
-  roadmap_id            Int      @id @default(autoincrement())
+  roadmap_id            Int       @id @default(autoincrement())
   user_id               Int
   course_id             Int
   starting_level        String
   target_goal           String
   expected_weeks        Int?
   expected_duration     String?
-  daily_commitment_mins Int      @default(15)
-  is_active             Boolean  @default(true)
-  created_at            DateTime @default(now())
+  daily_commitment_mins Int       @default(15)
+  daily_new_vocab_limit Int       @default(10)
+  target_finish_date    DateTime?
+  started_at            DateTime  @default(now())
+  is_active             Boolean   @default(true)
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @default(now()) @updatedAt
 
-  user   Users   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
-  course Courses @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+  user     Users                 @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  course   Courses               @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+  sessions UserLearningSession[]
 
   @@index([user_id, is_active])
   @@map("UserRoadmaps")
@@ -1094,4 +1105,74 @@ model PracticeLessonProgress {
   @@unique([userId, lessonId])
   @@index([userId])
   @@map("PracticeLessonProgress")
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  ADAPTIVE STUDY SESSIONS & DAILY TIME TRACKING (Hanpeak-inspired)
+// ═══════════════════════════════════════════════════════════════
+
+model UserLearningSession {
+  session_id           Int       @id @default(autoincrement())
+  user_id              Int
+  roadmap_id           Int
+  session_number       Int       @default(1)
+  status               String    @default("ACTIVE") // ACTIVE | COMPLETED | SUPERSEDED
+  budget_mins          Int       @default(30)
+  estimated_total_mins Int       @default(0)
+  started_at           DateTime  @default(now())
+  completed_at         DateTime?
+  updated_at           DateTime  @default(now()) @updatedAt
+
+  user    Users                     @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  roadmap UserRoadmaps              @relation(fields: [roadmap_id], references: [roadmap_id], onDelete: Cascade)
+  items   UserLearningSessionItem[]
+
+  @@index([user_id, status])
+  @@index([roadmap_id, session_number])
+  @@map("UserLearningSessions")
+}
+
+model UserLearningSessionItem {
+  item_id        Int       @id @default(autoincrement())
+  session_id     Int
+  order_index    Int       @default(0)
+  bucket         String // NEW | REINFORCE | REVIEW
+  item_type      String // LESSON | SRS_REVIEW | LESSON_REINFORCE
+  lesson_id      Int?
+  title          String
+  subtitle       String?
+  course_level   String?
+  estimated_mins Int       @default(15)
+  status         String    @default("PENDING") // PENDING | IN_PROGRESS | COMPLETED
+  completed_at   DateTime?
+
+  session UserLearningSession @relation(fields: [session_id], references: [session_id], onDelete: Cascade)
+  lesson  Lessons?            @relation(fields: [lesson_id], references: [lesson_id], onDelete: SetNull)
+
+  @@index([session_id, order_index])
+  @@index([lesson_id])
+  @@map("UserLearningSessionItems")
+}
+
+model UserDailyStudyLog {
+  log_id              Int      @id @default(autoincrement())
+  user_id             Int
+  study_date          String // YYYY-MM-DD (Asia/Ho_Chi_Minh)
+  goal_mins           Int      @default(15)
+  studied_seconds     Int      @default(0)
+  lessons_completed   Int      @default(0)
+  vocab_reviewed      Int      @default(0)
+  speaking_completed  Int      @default(0)
+  exercises_completed Int      @default(0)
+  sessions_completed  Int      @default(0)
+  streak_kept         Boolean  @default(false)
+  goal_met            Boolean  @default(false)
+  created_at          DateTime @default(now())
+  updated_at          DateTime @default(now()) @updatedAt
+
+  user Users @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@unique([user_id, study_date], name: "UQ_User_StudyDate")
+  @@index([user_id, study_date])
+  @@map("UserDailyStudyLogs")
 }

@@ -952,6 +952,18 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const optionsList: any[] = Array.isArray(prompt.options) ? prompt.options : [];
     const hasAnyImage =
       type === 'IMAGE_CHOICE' || optionsList.some((opt: any) => Boolean(opt?.imageUrl || opt?.image));
+    const normalizedPromptImg = prompt.imageUrl
+      ? (resolveMediaUrl(String(prompt.imageUrl)) || String(prompt.imageUrl)).trim()
+      : '';
+    const promptImageDuplicatesOption =
+      hasAnyImage &&
+      Boolean(normalizedPromptImg) &&
+      optionsList.some((opt: any) => {
+        const rawOptImg = opt?.imageUrl || opt?.image;
+        if (!rawOptImg) return false;
+        const normalizedOptImg = (resolveMediaUrl(String(rawOptImg)) || String(rawOptImg)).trim();
+        return normalizedOptImg === normalizedPromptImg;
+      });
 
     const handleOptionSelect = (optKey: string) => {
       if (readOnly || (!showResult && isMissingAudio)) return;
@@ -986,7 +998,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
-        {prompt.imageUrl && (
+        {prompt.imageUrl && !promptImageDuplicatesOption && (
           <div className="w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#F3E8D6] p-2 flex items-center justify-center">
             <SafeImage
               src={prompt.imageUrl}

@@ -17,6 +17,7 @@ import {
   SpotlightCard,
   ShimmerButton,
 } from '../../components/ui';
+import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import {
   FileText,
   Clock,
@@ -341,6 +342,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const [submissions, setSubmissions] = useState<any[]>(cachedSubs || []);
   const [loading, setLoading] = useState(!cachedExams && !cachedTests);
   const [refreshing, setRefreshing] = useState(false);
+  const [refreshSpinDeg, setRefreshSpinDeg] = useState(0);
   const [justRefreshed, setJustRefreshed] = useState(false);
   const [startingExamId, setStartingExamId] = useState<number | null>(null);
   const [pendingExamConfirm, setPendingExamConfirm] = useState<{
@@ -373,7 +375,11 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   }, [initialMode]);
 
   const loadAllExamData = useCallback(async (showSpinner = false) => {
-    if (showSpinner) setRefreshing(true);
+    const startedAt = Date.now();
+    if (showSpinner) {
+      setRefreshing(true);
+      setRefreshSpinDeg((d) => d + 360);
+    }
     try {
       const [examListRes, allTests, subs] = await Promise.all([
         api.get<ExamItem[]>('/exams').catch(() => []),
@@ -481,9 +487,12 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     } finally {
       setLoading(false);
       if (showSpinner) {
-        setRefreshing(false);
-        setJustRefreshed(true);
-        setTimeout(() => setJustRefreshed(false), 1600);
+        const remain = Math.max(0, 520 - (Date.now() - startedAt));
+        window.setTimeout(() => {
+          setRefreshing(false);
+          setJustRefreshed(true);
+          window.setTimeout(() => setJustRefreshed(false), 1600);
+        }, remain);
       }
     }
   }, []);
@@ -668,7 +677,12 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   if (!section) {
     return (
       <div className="max-w-5xl mx-auto py-8 sm:py-10 px-4 sm:px-6 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: CALM_EASE }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+        >
           <div className="space-y-2">
             <h1 className="text-3xl sm:text-4xl font-display font-black text-slate-900 dark:text-white tracking-tight">
               Đề thi HSK
@@ -687,12 +701,15 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               <span>Quản lý &amp; Soạn thảo đề thi</span>
             </a>
           )}
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Card 1: Mô phỏng thi thật */}
-          <button
+        {/* Card 1: Mô phỏng thi thật */}
+          <motion.button
             type="button"
+            initial={{ opacity: 0, y: 16, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.46, delay: 0.04, ease: CALM_EASE }}
             onClick={() => enterSection('MOCK_EXAM')}
             className="group relative overflow-hidden rounded-[26px] p-7 sm:p-8 text-left bg-white dark:bg-[#141a22] border border-slate-200/90 dark:border-white/10 hover:border-[#C41E3A]/60 shadow-sm hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[276px]"
           >
@@ -728,11 +745,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               <span>Vào kho đề</span>
               <ArrowRight className="w-4 h-4" />
             </div>
-          </button>
+          </motion.button>
 
           {/* Card 2: Luyện tập */}
-          <button
+          <motion.button
             type="button"
+            initial={{ opacity: 0, y: 16, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.46, delay: 0.11, ease: CALM_EASE }}
             onClick={() => {
               window.location.hash = '#/exams/workbook';
             }}
@@ -770,7 +790,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               <span>Vào kho đề</span>
               <ArrowRight className="w-4 h-4" />
             </div>
-          </button>
+          </motion.button>
         </div>
       </div>
     );
@@ -792,7 +812,12 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   return (
     <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6">
       {/* Compact Header with Back / Mode Switch */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, ease: CALM_EASE }}
+        className="flex flex-wrap items-center justify-between gap-3"
+      >
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -834,8 +859,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               </>
             ) : (
               <>
-                <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#C41E3A]' : ''}`} />
-                <span>{refreshing ? 'Đang tải...' : 'Tải lại'}</span>
+                <RefreshCw
+                  style={{ transform: `rotate(${refreshSpinDeg}deg)` }}
+                  className={`w-3.5 h-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    refreshing ? 'text-[#C41E3A]' : ''
+                  }`}
+                />
+                <span>{refreshing ? 'Đang tải...' : 'Làm mới'}</span>
               </>
             )}
           </button>
@@ -854,10 +884,15 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             <span>Chuyển sang {isMockSection ? 'Luyện tập' : 'Mô phỏng thi thật'}</span>
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* HSK 1–6 Level Pills + Quick Code/Title Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.44, delay: 0.08, ease: CALM_EASE }}
+        className="flex flex-col md:flex-row md:items-center justify-between gap-3"
+      >
         <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl glass-light w-fit">
           {HSK_LEVELS.map((lvl) => {
             const active = selectedLevel === lvl;
@@ -906,16 +941,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             </button>
           )}
         </div>
-      </div>
+      </motion.div>
 
-      {/* Exam / Workbook Grid */}
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-48 rounded-3xl glass-card-grid animate-pulse" />
-          ))}
-        </div>
-      ) : totalVisibleInLevel === 0 ? (
+      {/* Exam / Workbook Grid — zero skeleton frame flash */}
+      {loading ? null : totalVisibleInLevel === 0 ? (
         <GlassCard className="p-12 text-center space-y-2.5">
           <FileText className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">
@@ -937,24 +966,33 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         <AnimatePresence mode="wait">
           <motion.div
             key={`${section}-${selectedLevel}-${normalizedQuery}`}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: refreshing ? 0.55 : 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.36, ease: CALM_EASE }}
             className="grid grid-cols-1 md:grid-cols-2 gap-4"
           >
             {/* Real Exams from /api/v1/exams — Clean uncluttered local card anatomy */}
             {isMockSection &&
-              filteredExamItems.map((ex) => {
+              filteredExamItems.map((ex, exIdx) => {
                 const lvlKey = normalizeHskLevel(ex.hsk_level);
                 const lvlGrad = LEVEL_GRADIENTS[lvlKey] || LEVEL_GRADIENTS.HSK1;
                 const uniqueSkills = Array.from(new Set(ex.section_types || []));
 
                 return (
-                  <SpotlightCard
+                  <motion.div
                     key={`mock-${ex.id}`}
-                    className="p-6 flex flex-col justify-between gap-5"
+                    initial={{ opacity: 0, scale: 0.93, y: 14 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                      duration: 0.44,
+                      delay: staggerDelay(exIdx, 0.055, 0.34, 0.04),
+                      ease: CALM_EASE,
+                    }}
                   >
+                    <SpotlightCard
+                      className="p-6 h-full flex flex-col justify-between gap-5"
+                    >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <span
@@ -1035,7 +1073,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                         </ShimmerButton>
                       </div>
                     </div>
-                  </SpotlightCard>
+                    </SpotlightCard>
+                  </motion.div>
                 );
               })}
 
@@ -1043,10 +1082,24 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             {filteredLegacyTests.map((exam, idx) => {
               const lvlGrad = LEVEL_GRADIENTS[exam.level] || LEVEL_GRADIENTS.HSK1;
               return (
-                <SpotlightCard
+                <motion.div
                   key={`test-${exam.testId}`}
-                  className="p-6 flex flex-col justify-between gap-5"
+                  initial={{ opacity: 0, scale: 0.93, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{
+                    duration: 0.44,
+                    delay: staggerDelay(
+                      (isMockSection ? filteredExamItems.length : 0) + idx,
+                      0.055,
+                      0.34,
+                      0.04
+                    ),
+                    ease: CALM_EASE,
+                  }}
                 >
+                  <SpotlightCard
+                    className="p-6 h-full flex flex-col justify-between gap-5"
+                  >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -1101,7 +1154,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       <span>{isMockSection ? 'Vào thi' : 'Luyện tập'}</span>
                     </ShimmerButton>
                   </div>
-                </SpotlightCard>
+                  </SpotlightCard>
+                </motion.div>
               );
             })}
           </motion.div>

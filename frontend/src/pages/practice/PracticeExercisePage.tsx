@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { api } from '../../lib/api';
+import { useStudyTimeTracker } from '../../hooks/useStudyTimeTracker';
 import { appConfirm, appNotice } from '../../lib/dialog';
 import { AudioPlayer } from '../../components/practice/AudioPlayer';
 import { QuestionRenderer } from '../../components/practice/QuestionRenderer';
@@ -94,6 +95,7 @@ const getResumeQuestionIndex = (
 };
 
 export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exerciseSetId }) => {
+  useStudyTimeTracker('PRACTICE', exerciseSetId);
   const [exerciseSet, setExerciseSet] = useState<any>(null);
   const [attempt, setAttempt] = useState<any>(null);
   const [currentIdx, setCurrentIdx] = useState(0);

@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { AlertCircle, ArrowLeft, RefreshCw } from 'lucide-react';
 import { api } from '../../lib/api';
+import { getCached, setCached } from '../../lib/cache';
+import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import {
   WorkbookCollectionCard,
   ActiveAttemptProgress,
@@ -79,22 +82,42 @@ function getInitialWorkbookParams(): { level: string; category: string; skill: s
 
 export const PracticeWorkbookPage: React.FC = () => {
   const initialParams = getInitialWorkbookParams();
+  const initialCacheKey = `workbook:${initialParams.level}:${initialParams.category}:${initialParams.skill}`;
+  const cachedBundle = getCached<{
+    collections: PracticeCollectionStudentItem[];
+    history: StudentPracticeHistoryItem[];
+    levelCounts: Record<string, number>;
+    categoryCounts: Record<string, number>;
+    availableSkills: string[];
+  }>(initialCacheKey);
+
   const [selectedLevel, setSelectedLevel] = useState<string>(initialParams.level);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialParams.category);
   const [selectedSkill, setSelectedSkill] = useState<string>(initialParams.skill);
 
-  const [collections, setCollections] = useState<PracticeCollectionStudentItem[]>([]);
-  const [practiceHistory, setPracticeHistory] = useState<StudentPracticeHistoryItem[]>([]);
-  const [levelCounts, setLevelCounts] = useState<Record<string, number>>({});
-  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({
-    ALL: 0,
-    WORKBOOK_LESSON: 0,
-    SKILL_PRACTICE: 0,
-    MIXED_PRACTICE: 0,
-    MOCK_EXAM: 0,
-  });
-  const [availableSkills, setAvailableSkills] = useState<string[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [collections, setCollections] = useState<PracticeCollectionStudentItem[]>(
+    () => cachedBundle?.collections || []
+  );
+  const [practiceHistory, setPracticeHistory] = useState<StudentPracticeHistoryItem[]>(
+    () => cachedBundle?.history || []
+  );
+  const [levelCounts, setLevelCounts] = useState<Record<string, number>>(
+    () => cachedBundle?.levelCounts || {}
+  );
+  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>(
+    () =>
+      cachedBundle?.categoryCounts || {
+        ALL: 0,
+        WORKBOOK_LESSON: 0,
+        SKILL_PRACTICE: 0,
+        MIXED_PRACTICE: 0,
+        MOCK_EXAM: 0,
+      }
+  );
+  const [availableSkills, setAvailableSkills] = useState<string[]>(
+    () => cachedBundle?.availableSkills || []
+  );
+  const [loading, setLoading] = useState<boolean>(() => !cachedBundle);
   const [apiError, setApiError] = useState<string | null>(null);
   const [retryToken, setRetryToken] = useState<number>(0);
   const practiceRequestIdRef = useRef(0);
@@ -131,8 +154,6 @@ export const PracticeWorkbookPage: React.FC = () => {
 
     const loadPracticeData = async () => {
       try {
-        setLoading(true);
-        setApiError(null);
         const safeCategory = normalizeWorkbookCategory(selectedCategory);
         if (safeCategory !== selectedCategory) {
           setSelectedCategory(safeCategory);
@@ -140,6 +161,26 @@ export const PracticeWorkbookPage: React.FC = () => {
         }
         const safeSkill =
           safeCategory === 'SKILL_PRACTICE' && selectedSkill !== 'ALL' ? selectedSkill : undefined;
+        const bundleKey = `workbook:${selectedLevel}:${safeCategory}:${safeSkill || 'ALL'}`;
+        const hit = getCached<{
+          collections: PracticeCollectionStudentItem[];
+          history: StudentPracticeHistoryItem[];
+          levelCounts: Record<string, number>;
+          categoryCounts: Record<string, number>;
+          availableSkills: string[];
+        }>(bundleKey);
+
+        if (hit && retryToken === 0) {
+          setCollections(hit.collections);
+          setPracticeHistory(hit.history);
+          setLevelCounts(hit.levelCounts);
+          setCategoryCounts(hit.categoryCounts);
+          setAvailableSkills(hit.availableSkills);
+          setLoading(false);
+        } else if (collections.length === 0) {
+          setLoading(true);
+        }
+        setApiError(null);
 
         const catQuery = safeCategory !== 'ALL' ? `&category=${safeCategory}` : '';
         const skillQuery = safeSkill ? `&skill=${encodeURIComponent(safeSkill)}` : '';
@@ -220,6 +261,13 @@ export const PracticeWorkbookPage: React.FC = () => {
           });
         }
         setLevelCounts(counts);
+        setCached(`workbook:${selectedLevel}:${safeCategory}:${safeSkill || 'ALL'}`, {
+          collections: colItems,
+          history: cleanHistory,
+          levelCounts: counts,
+          categoryCounts: nextCatCounts,
+          availableSkills: nextSkills,
+        });
       } catch (err: any) {
         if (requestId !== practiceRequestIdRef.current || err?.name === 'AbortError') return;
         setApiError(err?.message || 'Không thể tải danh sách bài luyện tập. Vui lòng thử lại.');
@@ -248,7 +296,12 @@ export const PracticeWorkbookPage: React.FC = () => {
   return (
     <div className="mx-auto w-[calc(100%-32px)] max-w-[1120px] pt-6 pb-12 sm:w-[calc(100%-48px)]">
       {/* PageHeader */}
-      <header className="text-left space-y-3">
+      <motion.header
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.44, ease: CALM_EASE }}
+        className="text-left space-y-3"
+      >
         <a
           href="#/exams"
           className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full glass-light border border-[#1C1917]/10 dark:border-white/12 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#C41E3A] dark:hover:text-rose-300 cursor-pointer transition-colors"
@@ -264,10 +317,15 @@ export const PracticeWorkbookPage: React.FC = () => {
             Chọn cấp độ và tiếp tục lộ trình luyện tập của bạn.
           </p>
         </div>
-      </header>
+      </motion.header>
 
       {/* HskLevelTabs */}
-      <div className="mt-5">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.44, delay: 0.08, ease: CALM_EASE }}
+        className="mt-5"
+      >
         <HskLevelTabs
           selectedLevel={selectedLevel}
           onSelectLevel={(lvl) => {
@@ -276,10 +334,15 @@ export const PracticeWorkbookPage: React.FC = () => {
           }}
           counts={levelCounts}
         />
-      </div>
+      </motion.div>
 
       {/* PracticeTypeFilters */}
-      <div className="mt-4 space-y-2.5">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.44, delay: 0.14, ease: CALM_EASE }}
+        className="mt-4 space-y-2.5"
+      >
         <div
           role="group"
           aria-label="Lọc theo loại bài luyện tập"
@@ -356,7 +419,7 @@ export const PracticeWorkbookPage: React.FC = () => {
             })}
           </div>
         )}
-      </div>
+      </motion.div>
 
       {/* ContinueLearningSection */}
       {inProgressCollections.length > 0 && (
@@ -407,16 +470,7 @@ export const PracticeWorkbookPage: React.FC = () => {
                 <span>Thử lại</span>
               </button>
             </div>
-          ) : loading ? (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {[1, 2, 3, 4].map((i) => (
-                <div
-                  key={i}
-                  className="h-[248px] rounded-[18px] border border-[var(--practice-border)] bg-[var(--practice-surface)] animate-pulse dark:border-slate-800 dark:bg-slate-900"
-                />
-              ))}
-            </div>
-          ) : collections.length === 0 ? (
+          ) : loading && collections.length === 0 ? null : collections.length === 0 ? (
             <WorkbookEmptyState
               levelCode={selectedLevel}
               isFiltered={selectedCategory !== 'ALL' || selectedSkill !== 'ALL'}
@@ -434,9 +488,23 @@ export const PracticeWorkbookPage: React.FC = () => {
               }}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {collections.map((col) => (
-                <WorkbookCollectionCard key={col.id} collection={col} />
+            <div
+              key={`${selectedLevel}-${safeCategory}-${selectedSkill}`}
+              className="grid grid-cols-1 gap-5 md:grid-cols-2"
+            >
+              {collections.map((col, idx) => (
+                <motion.div
+                  key={col.id}
+                  initial={{ opacity: 0, scale: 0.93, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{
+                    duration: 0.44,
+                    delay: staggerDelay(idx, 0.055, 0.34, 0.04),
+                    ease: CALM_EASE,
+                  }}
+                >
+                  <WorkbookCollectionCard collection={col} />
+                </motion.div>
               ))}
             </div>
           )}

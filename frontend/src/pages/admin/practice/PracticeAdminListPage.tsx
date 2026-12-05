@@ -604,11 +604,23 @@ export const PracticeAdminListPage: React.FC = () => {
             type="button"
             aria-label="Làm mới danh sách"
             title="Làm mới"
-            onClick={refresh}
+            onClick={(e) => {
+              const icon = e.currentTarget.querySelector('svg');
+              if (icon) {
+                const next = Number(icon.getAttribute('data-deg') || '0') + 360;
+                icon.setAttribute('data-deg', String(next));
+                icon.style.transform = `rotate(${next}deg)`;
+              }
+              refresh();
+            }}
             disabled={loading}
-            className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex h-11 min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100 active:scale-95 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              className={`h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                loading ? 'text-[#C41E3A]' : ''
+              }`}
+            />
             <span>Làm mới</span>
           </button>
 

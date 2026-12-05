@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../../lib/api';
+import { getCached, setCached } from '../../lib/cache';
+import { studyApi, getCachedStudyToday, StudyTodayOverview } from '../../lib/studyApi';
+import { useStudyTimeTracker } from '../../hooks/useStudyTimeTracker';
 import { celebrateSuccess } from '../../lib/celebration';
 import { appNotice } from '../../lib/dialog';
 import { GlassCard, ShimmerButton } from '../../components/ui';
@@ -47,14 +50,16 @@ const CARD_DECK_VARIANTS = {
 };
 
 export const SrsReviewPage: React.FC = () => {
-  const [cards, setCards] = useState<any[]>([]);
+  useStudyTimeTracker('SRS');
+  const [cards, setCards] = useState<any[]>(() => getCached<any[]>('srs:queue') || []);
   const [currentIdx, setCurrentIdx] = useState(0);
   // Keyed flip state ensures an exiting rated card stays on its back face while the next card enters face-up
   const [flippedCardKey, setFlippedCardKey] = useState<string | number | null>(null);
   const [flipSeq, setFlipSeq] = useState(0);
   const [exitDirection, setExitDirection] = useState<number>(1);
-  const [stats, setStats] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [stats, setStats] = useState<any>(() => getCached<any>('srs:stats'));
+  const [todayOverview, setTodayOverview] = useState<StudyTodayOverview | null>(() => getCachedStudyToday());
+  const [isLoading, setIsLoading] = useState(() => !getCached<any[]>('srs:queue'));
   const [isReviewing, setIsReviewing] = useState(false);
 
   const currentCard = cards[currentIdx];
@@ -64,12 +69,15 @@ export const SrsReviewPage: React.FC = () => {
   useEffect(() => {
     loadQueue();
     loadStats();
+    studyApi.getToday().then(setTodayOverview).catch(() => null);
   }, []);
 
   const loadQueue = async () => {
     try {
       const data = await api.get<any>('/srs/queue?limit=25');
-      setCards(data.cards || []);
+      const list = data.cards || [];
+      setCached('srs:queue', list);
+      setCards(list);
       setCurrentIdx(0);
       setFlippedCardKey(null);
     } catch (err) {
@@ -82,6 +90,7 @@ export const SrsReviewPage: React.FC = () => {
   const loadStats = async () => {
     try {
       const s = await api.get<any>('/srs/stats');
+      setCached('srs:stats', s);
       setStats(s);
     } catch (err) {
       console.error('Failed to load SRS stats:', err);
@@ -136,6 +145,7 @@ export const SrsReviewPage: React.FC = () => {
           setFlippedCardKey(null);
           setCards([]);
           loadStats();
+          studyApi.getToday().then(setTodayOverview).catch(() => null);
         }
       } catch (err: any) {
         appNotice(err.message || 'Lỗi khi ghi nhận đánh giá.', 'error');
@@ -173,13 +183,8 @@ export const SrsReviewPage: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [cards, currentIdx, isFlipped, isReviewing, toggleFlip, playSpeech, handleRate]);
 
-  if (isLoading) {
-    return (
-      <div className="max-w-xl mx-auto py-12 px-4 space-y-6">
-        <div className="h-16 rounded-3xl glass-card-grid animate-pulse" />
-        <div className="h-88 rounded-3xl glass-card-grid animate-pulse" />
-      </div>
-    );
+  if (isLoading && cards.length === 0) {
+    return null;
   }
 
   const remainingCards = Math.max(0, cards.length - currentIdx - 1);
@@ -535,23 +540,59 @@ export const SrsReviewPage: React.FC = () => {
         </div>
       ) : (
         <GlassCard className="rounded-[28px] p-10 text-center space-y-5">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-8 h-8" />
+          <div className="w-14 h-14 rounded-2xl bg-[#157A57]/12 text-[#157A57] flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-7 h-7" />
           </div>
-          <div className="space-y-1.5">
-            <h3 className="text-xl font-display font-bold text-gray-900">
-              Bạn đã ôn hết thẻ hôm nay
-            </h3>
-            <p className="text-xs text-gray-600 max-w-sm mx-auto leading-relaxed">
-              Toàn bộ thẻ từ vựng đến hạn hôm nay đã được hoàn thành. Bạn có thể học thêm bài mới trong lộ trình.
-            </p>
-          </div>
+          {(() => {
+            const s = todayOverview?.session;
+            const nextItem =
+              s && s.status === 'ACTIVE'
+                ? s.items.find((it) => it.status !== 'COMPLETED' && it.itemType !== 'SRS_REVIEW') ||
+                  null
+                : null;
+            return (
+              <>
+                <div className="space-y-1.5">
+                  <h3 className="text-xl font-display font-bold text-gray-900">
+                    Đã ôn xong thẻ từ vựng hôm nay
+                  </h3>
+                  <p className="text-xs text-gray-600 max-w-sm mx-auto leading-relaxed">
+                    {nextItem
+                      ? `Phần tiếp theo trong Buổi ${s?.sessionNumber}: "${nextItem.title}".`
+                      : 'Các thẻ từ vựng đến hạn hôm nay đã hoàn thành.'}
+                  </p>
+                </div>
 
-          <div className="pt-2 flex justify-center">
-            <ShimmerButton href="#/courses" size="md">
-              Học bài mới trong lộ trình
-            </ShimmerButton>
-          </div>
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                  {nextItem ? (
+                    <>
+                      <ShimmerButton href={nextItem.href} size="md">
+                        <span>Học tiếp: {nextItem.title}</span>
+                      </ShimmerButton>
+                      <a
+                        href="#/today"
+                        className="px-4 py-2.5 rounded-xl bg-white border border-[#E6DACB] text-xs font-bold text-[#1C1917] hover:bg-[#FAF6F0]"
+                      >
+                        Về trang Hôm nay
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <ShimmerButton href="#/today" size="md">
+                        <span>Về trang Hôm nay</span>
+                      </ShimmerButton>
+                      <a
+                        href="#/courses"
+                        className="px-4 py-2.5 rounded-xl bg-white border border-[#E6DACB] text-xs font-bold text-[#1C1917] hover:bg-[#FAF6F0]"
+                      >
+                        Xem lộ trình
+                      </a>
+                    </>
+                  )}
+                </div>
+              </>
+            );
+          })()}
         </GlassCard>
       )}
     </div>

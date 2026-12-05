@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { api } from '../../lib/api';
+import { useStudyTimeTracker } from '../../hooks/useStudyTimeTracker';
 import { GlassCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
 import { PathMap, PathNode } from '../../components/PathMap';
 import { celebrateSuccess } from '../../lib/celebration';
+import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import {
   Volume2,
   Mic,
@@ -90,6 +93,7 @@ export const SpeakingPracticePage: React.FC = () => {
 
   const safeIndex = currentIndex < filteredList.length ? currentIndex : 0;
   const item = filteredList[safeIndex] || HANPEAK_SPEAKING_BANK[0];
+  useStudyTimeTracker('SPEAKING', item.id);
   useEffect(() => () => releaseRecognition(true), [item.id]);
 
   const speakText = (text: string, rate = speechRate) => {
@@ -142,6 +146,13 @@ export const SpeakingPracticePage: React.FC = () => {
       if (pct >= 70) {
         setFeedback('good');
         setCompletedIds((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
+        api
+          .post('/learning/practices', {
+            practice_type: 'SPEAKING',
+            is_successful: true,
+            score: pct,
+          })
+          .catch(() => {});
         celebrateSuccess(
           pct >= 90 ? `Phát âm rất chuẩn (${pct}%)` : `Đạt ${pct}% (+15 XP)`,
           pct >= 90 ? 'fireworks' : 'confetti',
@@ -236,10 +247,15 @@ export const SpeakingPracticePage: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6">
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: CALM_EASE }}
+        className="flex flex-col md:flex-row md:items-center justify-between gap-4"
+      >
         <div>
           <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#1C1917] flex items-center gap-2.5 tracking-tight">
-            <span className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C41E3A] to-[#A51730] text-white flex items-center justify-center shadow-md shadow-[#C41E3A]/20">
+            <span className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C41E3A] to-[#A51730] text-white flex items-center justify-center shadow-md shadow-[#C41E3A]/20 shrink-0">
               <MessagesSquare className="w-5 h-5" />
             </span>
             <span>Luyện nói giao tiếp</span>
@@ -249,8 +265,8 @@ export const SpeakingPracticePage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="inline-flex p-1 rounded-2xl glass-light">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="grid grid-cols-3 sm:inline-flex p-1 rounded-2xl glass-light w-full sm:w-auto">
             {[
               { id: 'path' as const, label: 'Lộ trình nói' },
               { id: 'shadowing' as const, label: 'Đọc theo mẫu' },
@@ -262,13 +278,14 @@ export const SpeakingPracticePage: React.FC = () => {
                   key={m.id}
                   type="button"
                   onClick={() => setMode(m.id)}
-                  className={`relative px-4 py-2 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ${
+                  className={`relative px-2.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition-colors cursor-pointer text-center ${
                     active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="speaking-mode-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       className="absolute inset-0 rounded-xl bg-[#C41E3A] shadow-sm shadow-[#C41E3A]/25"
                     />
                   )}
@@ -278,22 +295,47 @@ export const SpeakingPracticePage: React.FC = () => {
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {mode === 'path' ? (
-        <div className="max-w-2xl mx-auto space-y-12 pb-20">
-          {speakingPath.sections.map((sec) => (
-            <PathMap
-              key={sec.title}
-              title={sec.title}
-              nodes={sec.nodes}
-              onHeaderAction={() => setMode('shadowing')}
-            />
-          ))}
-        </div>
-      ) : (
-        <>
-          <div className="flex items-center justify-between">
+      <AnimatePresence mode="wait">
+        {mode === 'path' ? (
+          <motion.div
+            key="speaking-path"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.42, ease: CALM_EASE }}
+            className="max-w-2xl mx-auto space-y-12 pb-20"
+          >
+            {speakingPath.sections.map((sec, secIdx) => (
+              <motion.div
+                key={sec.title}
+                initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{
+                  duration: 0.45,
+                  delay: staggerDelay(secIdx, 0.09, 0.24, 0.04),
+                  ease: CALM_EASE,
+                }}
+              >
+                <PathMap
+                  title={sec.title}
+                  nodes={sec.nodes}
+                  onHeaderAction={() => setMode('shadowing')}
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div
+            key={`speaking-studio-${mode}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.36, ease: CALM_EASE }}
+            className="space-y-6"
+          >
+            <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => setMode('path')}
@@ -333,6 +375,11 @@ export const SpeakingPracticePage: React.FC = () => {
       </div>
 
       {/* Main Interactive Studio Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 12, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.44, ease: CALM_EASE }}
+      >
       <GlassCard className="p-6 sm:p-8 relative overflow-hidden space-y-6">
         <BorderBeam duration={8} colorFrom="#C41E3A" colorTo="#D4A017" />
 
@@ -525,6 +572,7 @@ export const SpeakingPracticePage: React.FC = () => {
           </div>
         )}
       </GlassCard>
+      </motion.div>
 
       {/* Sentence Selector List */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -532,9 +580,16 @@ export const SpeakingPracticePage: React.FC = () => {
           const isCurrent = idx === safeIndex;
           const isDone = completedIds.includes(s.id);
           return (
-            <button
+            <motion.button
               key={s.id}
               type="button"
+              initial={{ opacity: 0, scale: 0.9, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                duration: 0.42,
+                delay: staggerDelay(idx, 0.045, 0.34, 0.06),
+                ease: CALM_EASE,
+              }}
               onClick={() => selectSentence(idx)}
               className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                 isCurrent
@@ -553,12 +608,13 @@ export const SpeakingPracticePage: React.FC = () => {
                 <p className="text-xs text-gray-500 truncate">{s.vietnamese}</p>
               </div>
               {isDone && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />}
-            </button>
+            </motion.button>
           );
         })}
       </div>
-        </>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

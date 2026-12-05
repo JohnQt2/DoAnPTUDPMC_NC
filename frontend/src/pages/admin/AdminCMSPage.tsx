@@ -1860,11 +1860,23 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
                   )}
                   <button
                     type="button"
-                    onClick={() => void fetchAuditLogsOnly(true)}
+                    onClick={(e) => {
+                      const icon = e.currentTarget.querySelector('svg');
+                      if (icon) {
+                        const next = Number(icon.getAttribute('data-deg') || '0') + 360;
+                        icon.setAttribute('data-deg', String(next));
+                        icon.style.transform = `rotate(${next}deg)`;
+                      }
+                      void fetchAuditLogsOnly(true);
+                    }}
                     disabled={isRefreshingLogs}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 font-semibold transition-colors disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 font-semibold active:scale-95 transition-all disabled:opacity-50 cursor-pointer"
                   >
-                    <RefreshCw className={`w-3 h-3 ${isRefreshingLogs ? 'animate-spin' : ''}`} />
+                    <RefreshCw
+                      className={`w-3 h-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isRefreshingLogs ? 'text-[#C41E3A]' : ''
+                      }`}
+                    />
                     Làm mới
                   </button>
                 </div>

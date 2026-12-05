@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { api } from "../../lib/api";
 import { getCached, setCached } from "../../lib/cache";
 import { celebrateSuccess } from "../../lib/celebration";
+import { CALM_EASE, staggerDelay } from "../../lib/motionPresets";
 import { SrsReviewPage } from "../srs/SrsReviewPage";
 import { CharacterPracticePage } from "../learning/CharacterPracticePage";
 import { GlassCard, NumberTicker } from "../../components/ui";
@@ -308,8 +309,8 @@ export const VocabPage: React.FC<{
   ];
 
   return (
-    <div className="max-w-6xl mx-auto pt-7 px-4 sm:px-6 space-y-6">
-      {/* Header & Clean Non-Scrolling Liquid Glass Capsule */}
+    <div className="max-w-6xl mx-auto pt-7 pb-14 px-4 sm:px-6 space-y-6">
+      {/* Header & Clean Non-Scrolling Liquid Glass Capsule (Kept clean & steady as original) */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1C1917]/10">
         <div>
           <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#1C1917] flex items-center gap-2.5">
@@ -324,8 +325,8 @@ export const VocabPage: React.FC<{
           </p>
         </div>
 
-        {/* Clean Liquid Capsule — ZERO scrollbars */}
-        <div className="inline-flex items-center gap-1 p-1.5 rounded-full glass-light self-start shrink-0">
+        {/* Clean Liquid Capsule — Mobile horizontal scroll safe, ZERO scrollbars */}
+        <div className="inline-flex items-center gap-1 p-1.5 rounded-full glass-light self-start max-w-full overflow-x-auto no-scrollbar shrink-0">
           {tabs.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -353,10 +354,15 @@ export const VocabPage: React.FC<{
         </div>
       </div>
 
-      {/* Tab Body — Instant SWR cached + 12 memoized cards/page */}
+      {/* Tab Body — Instant SWR cached, zero skeleton frame flash, element-level entrance */}
       {tab === "bank" && (
         <div className="space-y-6">
-          <GlassCard className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[26px]">
+          <GlassCard
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, ease: CALM_EASE }}
+            className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[26px]"
+          >
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 ["ALL", "HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"] as const
@@ -390,39 +396,48 @@ export const VocabPage: React.FC<{
                   className="w-full pl-10 pr-4 py-2 rounded-full bg-white/70 focus:bg-white border border-white/85 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-rose-300 transition-colors"
                 />
               </div>
-              <span className="px-3.5 py-2 rounded-full bg-rose-100/75 border border-white text-rose-700 text-xs font-mono font-extrabold shrink-0">
-                <NumberTicker value={vocabList.length} suffix=" từ" />
-              </span>
-            </div>
-          </GlassCard>
+                <span className="px-3.5 py-2 rounded-full bg-rose-100/75 border border-white text-rose-700 text-xs font-mono font-extrabold shrink-0">
+                  <NumberTicker value={vocabList.length} suffix=" từ" />
+                </span>
+              </div>
+            </GlassCard>
 
-          {loadingBank ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div
-                  key={i}
-                  className="h-[212px] rounded-[26px] glass-card-grid animate-pulse"
-                />
-              ))}
-            </div>
-          ) : visibleVocab.length === 0 ? (
-            <GlassCard className="p-12 text-center text-slate-500 text-sm">
+          {loadingBank ? null : visibleVocab.length === 0 ? (
+            <GlassCard
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.36, ease: CALM_EASE }}
+              className="p-12 text-center text-slate-500 text-sm"
+            >
               Không tìm thấy từ vựng phù hợp. Hãy thử đổi từ khóa hoặc cấp độ
               HSK.
             </GlassCard>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {visibleVocab.map((v) => (
-                  <VocabFlashcard
+              <div
+                key={`${levelFilter}-${page}`}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
+                {visibleVocab.map((v, idx) => (
+                  <motion.div
                     key={v.vocabularyId}
-                    v={v}
-                    isFlipped={!!flippedIds[v.vocabularyId]}
-                    isMastered={!!masteredIds[v.vocabularyId]}
-                    onToggleFlip={toggleFlip}
-                    onMarkMastered={markMastered}
-                    onSpeak={speakWord}
-                  />
+                    initial={{ opacity: 0, y: 16, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{
+                      duration: 0.44,
+                      delay: staggerDelay(idx, 0.04, 0.32),
+                      ease: CALM_EASE,
+                    }}
+                  >
+                    <VocabFlashcard
+                      v={v}
+                      isFlipped={!!flippedIds[v.vocabularyId]}
+                      isMastered={!!masteredIds[v.vocabularyId]}
+                      onToggleFlip={toggleFlip}
+                      onMarkMastered={markMastered}
+                      onSpeak={speakWord}
+                    />
+                  </motion.div>
                 ))}
               </div>
 

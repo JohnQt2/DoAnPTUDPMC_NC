@@ -25,7 +25,7 @@ export const MeshBackground: React.FC<MeshBackgroundProps> = ({
 }) => {
   if (variant === 'light') {
     return (
-      <div className={cn('relative h-full min-h-0 overflow-x-clip workspace-mesh-bg', className)}>
+      <div className={cn('relative min-h-screen h-full min-h-0 overflow-x-clip workspace-mesh-bg', className)}>
         <div className="relative z-10 flex h-full min-h-0 w-full">
           {children}
         </div>
@@ -33,9 +33,9 @@ export const MeshBackground: React.FC<MeshBackgroundProps> = ({
     );
   }
 
-  // Dark variant – keep same height‑chain logic as light.
+  // Dark variant
   return (
-    <div className={cn('relative h-full min-h-0 overflow-hidden bg-[#120714] text-white', className)}>
+    <div className={cn('relative min-h-screen overflow-x-clip bg-[#120714] text-white', className)}>
       {/* Vibrant Static Multi‑Hue Asian Aurora Backdrop (120fps smooth behind Liquid Glass!) */}
       <div
         aria-hidden="true"
@@ -76,7 +76,7 @@ export const MeshBackground: React.FC<MeshBackgroundProps> = ({
         </div>
       )}
 
-      <div className="relative z-10 flex h-full min-h-0 w-full overflow-hidden">
+      <div className="relative z-10">
         {children}
       </div>
     </div>

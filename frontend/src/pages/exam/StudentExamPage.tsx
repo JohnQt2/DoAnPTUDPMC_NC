@@ -3,6 +3,7 @@ import { api, resolveMediaUrl } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { ListeningAudioPlayer } from './components/ListeningAudioPlayer';
 import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from './components/ExamChineseText';
+import { MatchingGroupQuestion, MatchingChildQuestion } from './components/MatchingGroupQuestion';
 import {
   normalizeMcqOptions,
   formatAnswerDisplay,
@@ -16,6 +17,9 @@ import {
   loadAttemptPlayedAudioMap,
   markAttemptAudioPlayed,
   clearAttemptPlayedAudio,
+  QuestionGroupItem,
+  QuestionGroupType,
+  buildDeliveryBlocks,
 } from './exam-helpers';
 import {
   Clock,
@@ -52,6 +56,8 @@ interface QuestionOption {
 
 interface StudentQuestion {
   id: number;
+  groupId?: number | null;
+  groupOrder?: number | null;
   questionNumber: number;
   orderIndex?: number;
   isExample?: boolean;
@@ -65,6 +71,7 @@ interface StudentQuestion {
   correctAnswer?: string | null;
   explanation?: string | null;
   userAnswer?: string | null;
+  selectedOptionId?: string | null;
   isFlagged?: boolean;
 }
 
@@ -79,6 +86,7 @@ interface StudentSection {
   score: number;
   questionsCount: number;
   questions: StudentQuestion[];
+  questionGroups?: QuestionGroupItem[];
 }
 
 interface AttemptState {
@@ -103,16 +111,53 @@ interface AttemptState {
   sections: StudentSection[];
 }
 
+function normalizeSectionQuestionGroups(rawGroups: any): QuestionGroupItem[] {
+  if (!Array.isArray(rawGroups)) return [];
+  return rawGroups.map((g: any, gIdx: number) => ({
+    id: g.id,
+    position: Number(g.position ?? gIdx + 1),
+    group_type: (g.group_type || g.groupType || 'MATCHING_IMAGE') as QuestionGroupType,
+    title: g.title || '',
+    instruction: g.instruction || '',
+    shared_options: Array.isArray(g.shared_options)
+      ? g.shared_options
+      : Array.isArray(g.sharedOptions)
+        ? g.sharedOptions
+        : [],
+    example: g.example
+      ? {
+          prompt_text: g.example.prompt_text ?? g.example.promptText ?? '',
+          pinyin: g.example.pinyin ?? '',
+          audio_url: g.example.audio_url ?? g.example.audioUrl ?? '',
+          answer_option_id: g.example.answer_option_id ?? g.example.answerOptionId ?? null,
+          answer_label: g.example.answer_label ?? g.example.answerLabel ?? null,
+        }
+      : null,
+  }));
+}
+
 function normalizeAttemptState(rawState: any): AttemptState {
   const normalizedSections: StudentSection[] = (rawState.sections || []).map((sec: any) => {
+    const groups = normalizeSectionQuestionGroups(sec.question_groups || sec.questionGroups || []);
+    const groupTitleById = new Map<number, string>();
+    groups.forEach((g) => {
+      if (g.id && g.title) groupTitleById.set(g.id, g.title);
+    });
+
     const qs: StudentQuestion[] = (sec.questions || []).map((q: any) => {
       const isExample = Boolean(q.isExample ?? q.is_example);
+      const gid = q.groupId ?? q.group_id ?? null;
       return {
         id: q.id,
+        groupId: gid,
+        groupOrder: q.groupOrder ?? q.group_order ?? null,
         questionNumber: Number(q.questionNumber ?? q.question_number ?? (isExample ? 0 : 1)),
         orderIndex: Number(q.orderIndex ?? q.order_index ?? 0),
         isExample,
-        subPartLabel: q.subPartLabel || q.sub_part_label || '',
+        subPartLabel:
+          q.subPartLabel ||
+          q.sub_part_label ||
+          (gid ? groupTitleById.get(gid) || '' : ''),
         questionType: q.questionType || q.question_type || 'MCQ',
         promptText: q.promptText || q.prompt_text || '',
         imageUrl: q.imageUrl || q.image_url || null,
@@ -124,6 +169,9 @@ function normalizeAttemptState(rawState: any): AttemptState {
         userAnswer: isExample
           ? (q.correctAnswer ?? q.correct_answer ?? q.userAnswer ?? q.user_answer ?? null)
           : (q.userAnswer ?? q.user_answer ?? null),
+        selectedOptionId: isExample
+          ? null
+          : (q.selectedOptionId ?? q.selected_option_id ?? null),
         isFlagged: isExample ? false : Boolean(q.isFlagged ?? q.is_flagged),
       };
     });
@@ -141,6 +189,7 @@ function normalizeAttemptState(rawState: any): AttemptState {
         sec.questionCount ?? sec.question_count ?? qs.filter((q) => !q.isExample).length
       ),
       questions: qs,
+      questionGroups: groups,
     };
   });
 
@@ -182,16 +231,24 @@ function resolveSectionRemainingSeconds(rawState: any, normalizedState: AttemptS
 }
 
 interface ResultQuestion {
+  id?: number;
+  questionId?: number;
+  groupId?: number | null;
+  groupOrder?: number | null;
+  orderIndex?: number;
   questionNumber: number;
   isExample?: boolean;
   subPartLabel: string;
   questionType: string;
   promptText: string;
   imageUrl?: string | null;
+  audioUrl?: string | null;
   options: QuestionOption[];
   points: number;
   userAnswer?: string | null;
+  selectedOptionId?: string | null;
   correctAnswer: string;
+  correctOptionId?: string | null;
   isCorrect?: boolean | null;
   earnedPoints: number;
   explanation?: string | null;
@@ -206,18 +263,29 @@ function normalizeAttemptResultPayload(rawResult: any): AttemptResult {
       sectionId: Number(sec.sectionId ?? sec.id ?? 0),
       sectionType: sec.sectionType || sec.section_type || 'READING',
       maxScore: Number(sec.maxScore ?? sec.possiblePoints ?? sec.possible_points ?? 0),
-      questions: (sec.questions || []).map((q: any) => {
+      questionGroups: normalizeSectionQuestionGroups(
+        sec.question_groups || sec.questionGroups || []
+      ),
+      questions: (sec.questions || []).map((q: any, qIdx: number) => {
         const isExample = Boolean(q.isExample ?? q.is_example);
         return {
           ...q,
+          id: Number(q.id ?? q.questionId ?? q.question_id ?? qIdx + 1),
+          questionId: Number(q.questionId ?? q.question_id ?? q.id ?? qIdx + 1),
+          groupId: q.groupId ?? q.group_id ?? null,
+          groupOrder: q.groupOrder ?? q.group_order ?? null,
+          orderIndex: Number(q.orderIndex ?? q.order_index ?? qIdx + 1),
           questionNumber: Number(q.questionNumber ?? q.question_number ?? (isExample ? 0 : 1)),
           isExample,
           subPartLabel: q.subPartLabel || q.sub_part_label || '',
           questionType: q.questionType || q.question_type || 'MCQ',
           promptText: q.promptText || q.prompt_text || '',
           imageUrl: q.imageUrl || q.image_url || null,
+          audioUrl: q.audioUrl || q.audio_url || null,
           userAnswer: q.userAnswer ?? q.user_answer ?? null,
+          selectedOptionId: q.selectedOptionId ?? q.selected_option_id ?? null,
           correctAnswer: q.correctAnswer ?? q.correct_answer ?? '',
+          correctOptionId: q.correctOptionId ?? q.correct_option_id ?? null,
           isCorrect: isExample ? null : (q.isCorrect !== undefined ? q.isCorrect : q.is_correct),
           earnedPoints: isExample
             ? 0
@@ -246,6 +314,7 @@ interface AttemptResult {
     sectionType: string;
     score: number;
     maxScore: number;
+    questionGroups?: QuestionGroupItem[];
     questions: ResultQuestion[];
   }[];
 }
@@ -437,11 +506,13 @@ export const StudentExamPage: React.FC<{
   const [highlightedQuestionId, setHighlightedQuestionId] = useState<number | null>(null);
   const questionListScrollRef = useRef<HTMLDivElement | null>(null);
 
-  // Local draft answers map { [questionId]: { userAnswer: string, isFlagged: boolean } }
+  // Local draft answers map { [questionId]: { userAnswer: string, selectedOptionId?: string | null, isFlagged: boolean } }
   const [answersMap, setAnswersMap] = useState<
-    Record<number, { userAnswer: string; isFlagged: boolean }>
+    Record<number, { userAnswer: string; selectedOptionId?: string | null; isFlagged: boolean }>
   >({});
-  const answersMapRef = useRef<Record<number, { userAnswer: string; isFlagged: boolean }>>({});
+  const answersMapRef = useRef<
+    Record<number, { userAnswer: string; selectedOptionId?: string | null; isFlagged: boolean }>
+  >({});
   const pendingSaveRequestsRef = useRef<Set<Promise<void>>>(new Set());
   const activeSectionRef = useRef<StudentSection | null>(null);
   const handleConfirmSubmitRef = useRef<() => Promise<void>>(async () => {});
@@ -488,13 +559,17 @@ export const StudentExamPage: React.FC<{
       );
 
       // Đồng bộ câu trả lời hiện tại (chỉ lưu câu hỏi thật, không đưa câu mẫu vào answersMap)
-      const initAnswers: Record<number, { userAnswer: string; isFlagged: boolean }> = {};
+      const initAnswers: Record<
+        number,
+        { userAnswer: string; selectedOptionId?: string | null; isFlagged: boolean }
+      > = {};
       const activeSec = stateRes.sections.find((s) => s.status === 'IN_PROGRESS');
       if (activeSec) {
         activeSec.questions.forEach((q) => {
           if (q.isExample) return;
           initAnswers[q.id] = {
             userAnswer: q.userAnswer || '',
+            selectedOptionId: q.selectedOptionId ?? null,
             isFlagged: Boolean(q.isFlagged),
           };
         });
@@ -704,7 +779,12 @@ export const StudentExamPage: React.FC<{
   };
 
   // ── Xử lý lưu nháp câu trả lời & Cắm cờ ─────────────────────────────────────
-  const persistAnswerDraft = (qId: number, userAnswer: string, isFlagged: boolean) => {
+  const persistAnswerDraft = (
+    qId: number,
+    userAnswer: string,
+    isFlagged: boolean,
+    selectedOptionId?: string | null
+  ) => {
     if (!attemptState) return;
     const reqPromise = api
       .patch(`/exams/attempts/${attemptState.attemptId}/answers`, {
@@ -712,6 +792,8 @@ export const StudentExamPage: React.FC<{
         questionId: qId,
         user_answer: userAnswer,
         userAnswer,
+        selected_option_id: selectedOptionId ?? undefined,
+        selectedOptionId: selectedOptionId ?? undefined,
         is_flagged: isFlagged,
         isFlagged,
       })
@@ -741,8 +823,9 @@ export const StudentExamPage: React.FC<{
     const targetQ = activeQuestions.find((q) => q.id === qId);
     if (targetQ?.isExample) return;
 
-    const currentFlag = answersMapRef.current[qId]?.isFlagged || false;
-    const nextEntry = { userAnswer, isFlagged: currentFlag };
+    const currentEntry = answersMapRef.current[qId];
+    const currentFlag = currentEntry?.isFlagged || false;
+    const nextEntry = { userAnswer, selectedOptionId: null, isFlagged: currentFlag };
 
     // Cập nhật ref & state đồng bộ ngay lập tức (tránh race condition nếu học sinh bấm Nộp ngay sau đó)
     answersMapRef.current = {
@@ -754,7 +837,27 @@ export const StudentExamPage: React.FC<{
       [qId]: nextEntry,
     }));
 
-    persistAnswerDraft(qId, userAnswer, currentFlag);
+    persistAnswerDraft(qId, userAnswer, currentFlag, null);
+  };
+
+  const handleSelectGroupOption = (questionId: number, optionId: string, label: string) => {
+    if (isExamRevoked || !attemptState) return;
+    const targetQ = activeQuestions.find((q) => q.id === questionId);
+    if (targetQ?.isExample) return;
+
+    const currentFlag = answersMapRef.current[questionId]?.isFlagged || false;
+    const nextEntry = { userAnswer: label, selectedOptionId: optionId, isFlagged: currentFlag };
+
+    answersMapRef.current = {
+      ...answersMapRef.current,
+      [questionId]: nextEntry,
+    };
+    setAnswersMap((prev) => ({
+      ...prev,
+      [questionId]: nextEntry,
+    }));
+
+    persistAnswerDraft(questionId, label, currentFlag, optionId);
   };
 
   const handleToggleFlag = async (targetQuestionId?: number) => {
@@ -764,9 +867,11 @@ export const StudentExamPage: React.FC<{
     const targetQ = activeQuestions.find((q) => q.id === qId);
     if (targetQ?.isExample) return;
 
-    const currentAns = answersMapRef.current[qId]?.userAnswer || '';
-    const newFlag = !answersMapRef.current[qId]?.isFlagged;
-    const nextEntry = { userAnswer: currentAns, isFlagged: newFlag };
+    const currentEntry = answersMapRef.current[qId];
+    const currentAns = currentEntry?.userAnswer || '';
+    const currentOptId = currentEntry?.selectedOptionId ?? null;
+    const newFlag = !currentEntry?.isFlagged;
+    const nextEntry = { userAnswer: currentAns, selectedOptionId: currentOptId, isFlagged: newFlag };
 
     answersMapRef.current = {
       ...answersMapRef.current,
@@ -777,7 +882,7 @@ export const StudentExamPage: React.FC<{
       [qId]: nextEntry,
     }));
 
-    persistAnswerDraft(qId, currentAns, newFlag);
+    persistAnswerDraft(qId, currentAns, newFlag, currentOptId);
   };
 
   // ── Xử lý nộp phần thi hiện tại & chuyển sang phần tiếp theo ────────────────
@@ -807,6 +912,8 @@ export const StudentExamPage: React.FC<{
             questionId: q.id,
             user_answer: entry.userAnswer !== '' ? entry.userAnswer : null,
             userAnswer: entry.userAnswer !== '' ? entry.userAnswer : null,
+            selected_option_id: entry.selectedOptionId ?? null,
+            selectedOptionId: entry.selectedOptionId ?? null,
             is_flagged: Boolean(entry.isFlagged),
             isFlagged: Boolean(entry.isFlagged),
           };
@@ -850,12 +957,16 @@ export const StudentExamPage: React.FC<{
 
         // Cập nhật danh sách câu trả lời cho phần mới (bỏ qua câu mẫu)
         const nextSec = nextState.sections.find((s) => s.status === 'IN_PROGRESS');
-        const nextAnswers: Record<number, { userAnswer: string; isFlagged: boolean }> = {};
+        const nextAnswers: Record<
+          number,
+          { userAnswer: string; selectedOptionId?: string | null; isFlagged: boolean }
+        > = {};
         if (nextSec) {
           nextSec.questions.forEach((q) => {
             if (q.isExample) return;
             nextAnswers[q.id] = {
               userAnswer: q.userAnswer || '',
+              selectedOptionId: q.selectedOptionId ?? null,
               isFlagged: Boolean(q.isFlagged),
             };
           });
@@ -1179,8 +1290,9 @@ export const StudentExamPage: React.FC<{
   // ── Đếm số lượng câu đã trả lời / chưa trả lời (chỉ tính câu thi thật, bỏ qua câu mẫu) ──
   const answeredCount = useMemo(() => {
     return gradableQuestions.filter((q) => {
-      const ans = answersMap[q.id]?.userAnswer;
-      return ans !== undefined && ans !== null && ans.trim() !== '';
+      const entry = answersMap[q.id];
+      const ans = entry?.userAnswer;
+      return Boolean(entry?.selectedOptionId) || (ans !== undefined && ans !== null && ans.trim() !== '');
     }).length;
   }, [gradableQuestions, answersMap]);
 
@@ -1372,9 +1484,43 @@ export const StudentExamPage: React.FC<{
                 </div>
 
                 <div className="space-y-4">
-                  {sec.questions.map((q, qIdx) => {
-                    const isExample = Boolean(q.isExample ?? (q as any).is_example);
-                    if (isExample) {
+                  {buildDeliveryBlocks(sec.questions, sec.questionGroups || []).map(
+                    (block, blockIdx) => {
+                      if (block.kind === 'group') {
+                        const reviewChildren: MatchingChildQuestion[] = block.questions.map(
+                          (q, cIdx) => ({
+                            id: q.id || (blockIdx + 1) * 1000 + cIdx + 1,
+                            questionNumber: q.questionNumber,
+                            isExample: Boolean(q.isExample),
+                            subPartLabel: q.subPartLabel,
+                            promptText: q.promptText,
+                            imageUrl: q.imageUrl || null,
+                            audioUrl: q.audioUrl || null,
+                            points: q.isExample ? 0 : q.points,
+                            correctOptionId: q.correctOptionId ?? null,
+                            correctAnswer: q.correctAnswer,
+                            selectedOptionId: q.selectedOptionId ?? null,
+                            userAnswer: q.userAnswer ?? null,
+                            explanation: q.explanation ?? null,
+                          })
+                        );
+
+                        return (
+                          <MatchingGroupQuestion
+                            key={`res-grp-${sec.sectionId}-${block.group.id || blockIdx}`}
+                            group={block.group}
+                            childQuestions={reviewChildren}
+                            sectionType={sec.sectionType as 'LISTENING' | 'READING' | 'WRITING'}
+                            mode="review"
+                            onEnlargeImage={setEnlargedImage}
+                          />
+                        );
+                      }
+
+                      const q = block.question;
+                      const qIdx = blockIdx;
+                      const isExample = Boolean(q.isExample ?? (q as any).is_example);
+                      if (isExample) {
                       return (
                         <div
                           key={`ex-${qIdx}`}
@@ -1663,7 +1809,7 @@ export const StudentExamPage: React.FC<{
             ref={questionListScrollRef}
             className="flex-1 min-h-0 overflow-y-auto scroll-smooth px-6 py-6"
           >
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className={`${activeSection?.questionGroups?.length ? 'max-w-5xl' : 'max-w-3xl'} mx-auto space-y-6`}>
               {activeQuestions.length === 0 ? (
                 <div className="rounded-2xl bg-white border border-slate-200/80 p-12 text-center text-slate-500">
                   <FileText className="w-12 h-12 stroke-[1.2] mx-auto mb-3 text-slate-300" />
@@ -1671,34 +1817,77 @@ export const StudentExamPage: React.FC<{
                 </div>
               ) : (
                 <div className="space-y-6">
-                  {sectionSubPartGroups.map((group, gIdx) => (
-                    <div key={gIdx} className="space-y-4">
-                      <div className="flex items-center gap-2 px-1">
-                        <span className="w-2 h-2 rounded-full bg-[#BE123C]" />
-                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">
-                          {group.label}
-                        </span>
-                      </div>
+                  {(() => {
+                    const deliveryBlocks = buildDeliveryBlocks(
+                      activeQuestions,
+                      activeSection?.questionGroups || []
+                    );
+                    let lastFlatSubLabel: string | null = null;
 
-                      <div className="space-y-4">
-                        {group.items.map(({ q }) => {
-                          const isExample = Boolean(q.isExample);
-                          const isFlagged = !isExample && Boolean(answersMap[q.id]?.isFlagged);
-                          const isHighlighted = highlightedQuestionId === q.id;
+                    return deliveryBlocks.map((block, blockIdx) => {
+                      if (block.kind === 'group') {
+                        lastFlatSubLabel = null;
+                        const childItems: MatchingChildQuestion[] = block.questions.map((cq) => ({
+                          id: cq.id,
+                          questionNumber: cq.questionNumber,
+                          isExample: Boolean(cq.isExample),
+                          subPartLabel: cq.subPartLabel,
+                          promptText: cq.promptText,
+                          imageUrl: cq.imageUrl || null,
+                          audioUrl: cq.audioUrl || null,
+                          points: cq.isExample ? 0 : cq.points,
+                        }));
 
-                          return (
-                            <div
-                              key={q.id}
-                              id={`exam-q-${q.id}`}
-                              data-question-id={q.id}
-                              className={`scroll-mt-4 rounded-2xl border shadow-sm p-5 space-y-4 transition-all duration-300 ${
-                                isExample
-                                  ? 'bg-amber-50/50 border-amber-200'
-                                  : isHighlighted
-                                    ? 'bg-white border-[#BE123C] ring-2 ring-[#BE123C]/25'
-                                    : 'bg-white border-slate-200/80'
-                              }`}
-                            >
+                        return (
+                          <MatchingGroupQuestion
+                            key={`exam-grp-${block.group.id || blockIdx}`}
+                            group={block.group}
+                            childQuestions={childItems}
+                            sectionType={activeSection!.sectionType}
+                            mode="exam"
+                            answersMap={answersMap}
+                            highlightedQuestionId={highlightedQuestionId}
+                            onSelectOption={handleSelectGroupOption}
+                            onToggleFlag={(qId) => void handleToggleFlag(qId)}
+                            audioPlayCounts={audioPlayCounts}
+                            onRecordAudioPlay={handleRecordAudioPlay}
+                            activeAudioTarget={activeAudioTarget}
+                            onActiveAudioChange={setActiveAudioTarget}
+                            onEnlargeImage={setEnlargedImage}
+                          />
+                        );
+                      }
+
+                      const q = block.question;
+                      const isExample = Boolean(q.isExample);
+                      const isFlagged = !isExample && Boolean(answersMap[q.id]?.isFlagged);
+                      const isHighlighted = highlightedQuestionId === q.id;
+                      const currentSubLabel = q.subPartLabel || 'Câu hỏi';
+                      const showSubHeader = currentSubLabel !== lastFlatSubLabel;
+                      lastFlatSubLabel = currentSubLabel;
+
+                      return (
+                        <div key={`exam-flat-${q.id}`} className="space-y-3">
+                          {showSubHeader && (
+                            <div className="flex items-center gap-2 px-1 pt-1">
+                              <span className="w-2 h-2 rounded-full bg-[#BE123C]" />
+                              <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                                {currentSubLabel}
+                              </span>
+                            </div>
+                          )}
+
+                          <div
+                            id={`exam-q-${q.id}`}
+                            data-question-id={q.id}
+                            className={`scroll-mt-4 rounded-2xl border shadow-sm p-5 space-y-4 transition-all duration-300 ${
+                              isExample
+                                ? 'bg-amber-50/50 border-amber-200'
+                                : isHighlighted
+                                  ? 'bg-white border-[#BE123C] ring-2 ring-[#BE123C]/25'
+                                  : 'bg-white border-slate-200/80'
+                            }`}
+                          >
                               {/* Hàng tiêu đề thẻ câu: Câu mẫu (例如) hoặc Câu X + sub_part_label */}
                               <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
                                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1791,12 +1980,11 @@ export const StudentExamPage: React.FC<{
                                   <strong>💡 Giải thích mẫu:</strong> <ExamChineseText text={q.explanation} />
                                 </div>
                               )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ))}
+                          </div>
+                        </div>
+                      );
+                    });
+                  })()}
 
                   {/* Cuối danh sách câu hỏi: nút nộp phần / nộp bài thi */}
                   <div className="mt-8 mb-6 flex justify-center">
@@ -1903,9 +2091,12 @@ export const StudentExamPage: React.FC<{
                   <div className="grid grid-cols-5 gap-2.5">
                     {realItems.map(({ q, index }) => {
                       const isCurrent = index === currentQuestionIndex;
-                      const ans = answersMap[q.id]?.userAnswer;
-                      const isAnswered = ans !== undefined && ans !== null && ans.trim() !== '';
-                      const isFlagged = Boolean(answersMap[q.id]?.isFlagged);
+                      const entry = answersMap[q.id];
+                      const ans = entry?.userAnswer;
+                      const isAnswered =
+                        Boolean(entry?.selectedOptionId) ||
+                        (ans !== undefined && ans !== null && ans.trim() !== '');
+                      const isFlagged = Boolean(entry?.isFlagged);
 
                       let stateClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
                       if (isFlagged) {

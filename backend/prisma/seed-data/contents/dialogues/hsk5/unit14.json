@@ -1,0 +1,30 @@
+[
+  {
+    "dialogue_id": "hsk5_unit14_dialogue01",
+    "title": "Tứ hợp viện ở Bắc Kinh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit14_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "四合院，是中国华北地区民居中的一种组合建筑形式。所谓四合，“四”指东、西、南、北四面，“合”就是四面房屋围在一起，中间形成一个方形的院子。四合院在中国汉族民居中历史最悠久，分布最广泛。不过，只要人们一提到四合院，便自然会想到北京四合院，这是因为传统的北京四合院都有一套固定的样式，十分具有代表性，在各种各样的四合院中，北京四合院可以代表其主要特点。",
+        "pinyin": "Sìhéyuàn, shì Zhōngguó Huáběi dìqū mínjū zhōng de yì zhǒng zǔhé jiànzhù xíngshì. Suǒwèi sìhé, “sì” zhǐ dōng, xī, nán, běi sì miàn, “hé” jiùshì sì miàn fángwū wéi zài yìqǐ, zhōngjiān xíngchéng yí ge fāngxíng de yuànzi. Sìhéyuàn zài Zhōngguó Hànzú mínjū zhōng lìshǐ zuì yōujiǔ, fēnbù zuì guǎngfàn. Búguò, zhǐyào rénmen yì tídào sìhéyuàn, biàn zìrán huì xiǎngdào Běijīng sìhéyuàn, zhè shì yīnwèi chuántǒng de Běijīng sìhéyuàn dōu yǒu yí tào gùdìng de yàngshì, shífēn jùyǒu dàibiǎoxìng, zài gèzhǒng-gèyàng de sìhéyuàn zhōng, Běijīng sìhéyuàn kěyǐ dàibiǎo qí zhǔyào tèdiǎn.",
+        "meaning": "Tứ hợp viện là một loại hình kiến trúc tổ hợp trong nhà ở của người dân vùng Hoa Bắc, Trung Quốc. Cái gọi là tứ hợp, “tứ” chỉ bốn hướng đông, tây, nam, bắc, “hợp” chính là bốn mặt nhà vây quanh lại với nhau, ở giữa tạo thành một khoảng sân hình vuông. Trong các kiểu nhà ở của người Hán ở Trung Quốc, tứ hợp viện có lịch sử lâu đời nhất và phân bố rộng rãi nhất. Tuy nhiên, hễ mọi người nhắc đến tứ hợp viện là tự nhiên sẽ nghĩ ngay đến tứ hợp viện Bắc Kinh, điều này là bởi vì tứ hợp viện truyền thống ở Bắc Kinh đều có một kiểu dáng cố định, vô cùng mang tính đại diện, trong số đủ loại tứ hợp viện khác nhau, tứ hợp viện Bắc Kinh có thể đại diện cho những đặc điểm chủ yếu của loại hình này."
+      },
+      {
+        "turn_id": "hsk5_unit14_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "北京有各种规模的四合院。最简单的四合院只有一个院子，比较复杂的有两三个，而有钱人家的，通常是由好几座四合院并列组成的。大门一般开在东南角或西北角，院中的北房是正房，比其他房屋的规模大，一般包括长辈的卧室和具备日常起居、接待客人等功能的客厅。院子的两边是东西厢房，是晚辈们生活的地方。在正房和厢房之间建有走廊，可以供人行走和休息。院子是十分理想的室外生活空间。有的人家喜欢种草、养花、种竹子，有的人家则喜欢用大盆养金鱼。院子不仅拉近了人与自然的关系，也让家里人在此得到了感情的交流，对创造生活情趣起了很大作用，因而最为人们所喜爱。",
+        "pinyin": "Běijīng yǒu gèzhǒng guīmó de sìhéyuàn. Zuì jiǎndān de sìhéyuàn zhǐ yǒu yí ge yuànzi, bǐjiào fùzá de yǒu liǎng-sān ge, ér yǒuqián rénjiā de, tōngcháng shì yóu hǎojǐ zuò sìhéyuàn bìngliè zǔchéng de. Dàmén yìbān kāi zài dōngnán jiǎo huò xīběi jiǎo, yuàn zhōng de běifáng shì zhèngfáng, bǐ qítā fángwū de guīmó dà, yìbān bāokuò zhǎngbèi de wòshì hé jùbèi rìcháng qǐjū, jiēdài kèrén děng gōngnéng de kètīng. Yuànzi de liǎngbiān shì dōng-xī xiāngfáng, shì wǎnbèimen shēnghuó de dìfang. Zài zhèngfáng hé xiāngfáng zhījiān jiàn yǒu zǒuláng, kěyǐ gōng rén xíngzǒu hé xiūxi. Yuànzi shì shífēn lǐxiǎng de shìwài shēnghuó kōngjiān. Yǒude rénjiā xǐhuan zhòng cǎo, yǎng huā, zhòng zhúzi, yǒude rénjiā zé xǐhuan yòng dà pén yǎng jīnyú. Yuànzi bùjǐn lājìn le rén yǔ zìrán de guānxì, yě ràng jiālǐ rén zài cǐ dédào le gǎnqíng de jiāoliú, duì chuàngzào shēnghuó qíngqù qǐ le hěn dà zuòyòng, yīn'ér zuì wéi rénmen suǒ xǐ'ài.",
+        "meaning": "Bắc Kinh có tứ hợp viện với đủ mọi quy mô. Tứ hợp viện đơn giản nhất chỉ có một khoảng sân, loại phức tạp hơn thì có hai ba sân, còn của các gia đình giàu có thì thông thường được tạo thành bởi nhiều ngôi tứ hợp viện đặt song song nhau. Cổng lớn thường mở ở góc đông nam hoặc góc tây bắc, gian nhà phía bắc trong sân là nhà chính, có quy mô lớn hơn các gian nhà khác, thường bao gồm phòng ngủ của bậc bề trên và phòng khách có đủ các chức năng như sinh hoạt thường ngày, tiếp đãi khách khứa. Hai bên sân là dãy nhà ngang phía đông và phía tây, là nơi sinh hoạt của con cháu thế hệ sau. Giữa nhà chính và nhà ngang có xây hành lang để mọi người đi lại và nghỉ ngơi. Khoảng sân là không gian sinh hoạt ngoài trời vô cùng lý tưởng. Có nhà thích trồng cỏ, trồng hoa, trồng trúc, có nhà lại thích dùng chậu lớn để nuôi cá vàng. Khoảng sân không chỉ kéo gần mối quan hệ giữa con người với thiên nhiên, mà còn giúp người trong nhà có được sự giao lưu tình cảm tại đây, đóng vai trò rất lớn trong việc tạo nên thi vị cuộc sống, do đó được mọi người yêu thích nhất."
+      },
+      {
+        "turn_id": "hsk5_unit14_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "只要关闭起大门，四合院内便形成一个封闭式的小环境。住在四合院里的人不常与周围的邻居打交道。在小院里，一家人过着与世无争的日子，充分享受家庭的乐趣，自然有一种令人感到自在亲切的气氛。但也有多户合住一座四合院的情况，被称为“大杂院”，住户多为普通劳动人民。邻里之间有时虽然也有矛盾，但更多时候是互帮互助，不是亲人胜过亲人，这种浓浓的情感是许多老北京人无法忘记的。",
+        "pinyin": "Zhǐyào guānbì qǐ dàmén, sìhéyuàn nèi biàn xíngchéng yí ge fēngbìshì de xiǎo huánjìng. Zhù zài sìhéyuàn lǐ de rén bù cháng yǔ zhōuwéi de línjū dǎ jiāodào. Zài xiǎo yuàn lǐ, yì jiā rén guòzhe yǔ shì wú zhēng de rìzi, chōngfèn xiǎngshòu jiātíng de lèqù, zìrán yǒu yì zhǒng lìng rén gǎndào zìzài qīnqiè de qìfēn. Dàn yě yǒu duō hù hézhù yí zuò sìhéyuàn de qíngkuàng, bèi chēngwéi “dàzáyuàn”, zhùhù duō wéi pǔtōng láodòng rénmín. Línlǐ zhījiān yǒushí suīrán yě yǒu máodùn, dàn gèng duō shíhou shì hùbāng-hùzhù, bú shì qīnrén shèngguò qīnrén, zhè zhǒng nóngnóng de qínggǎn shì xǔduō lǎo Běijīngrén wúfǎ wàngjì de.",
+        "meaning": "Chỉ cần đóng kín cổng lớn lại, bên trong tứ hợp viện liền tạo thành một môi trường nhỏ khép kín. Người sống trong tứ hợp viện không thường xuyên giao thiệp với hàng xóm xung quanh. Trong khoảng sân nhỏ, cả gia đình sống những ngày tháng không tranh đua với đời, tận hưởng trọn vẹn niềm vui gia đình, tự nhiên có một bầu không khí khiến người ta cảm thấy thoải mái và thân thiết. Nhưng cũng có trường hợp nhiều hộ gia đình ở chung một khu tứ hợp viện, được gọi là “đại tạp viện”, cư dân đa số là người dân lao động bình thường. Giữa hàng xóm láng giềng tuy đôi lúc cũng có mâu thuẫn, nhưng phần lớn thời gian là giúp đỡ lẫn nhau, không phải người thân mà còn hơn cả người thân, thứ tình cảm nồng ấm này là điều mà rất nhiều người Bắc Kinh xưa không thể nào quên được."
+      }
+    ]
+  }
+]

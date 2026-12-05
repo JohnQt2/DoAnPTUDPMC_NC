@@ -1,0 +1,608 @@
+[
+  {
+    "id": "lythuyet_hsk1_unit1_1",
+    "unit": 1,
+    "stt": 1,
+    "tieu_de_viet": "Cách chào hỏi thông dụng: 你好 / 您好 / 你们好",
+    "ly_thuyet_viet": "你好 là cách chào phổ biến nhất trong tiếng Hán, dùng được vào mọi thời điểm trong ngày. Khi chào người lớn tuổi hoặc cấp trên một cách kính trọng, ta thay 你 bằng 您 (您好). Khi chào từ hai người trở lên, ta dùng 你们好.",
+    "vi_du": [
+      "你好！",
+      "您好！",
+      "王老师，您好！",
+      "你们好！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit1_2",
+    "unit": 1,
+    "stt": 2,
+    "tieu_de_viet": "Cách xin lỗi và đáp lại: 对不起 – 没关系",
+    "ly_thuyet_viet": "Khi muốn xin lỗi ai đó vì làm phiền hoặc có sơ suất, người nói dùng 对不起. Người nghe thường đáp lại một cách lịch sự bằng 没关系 (không sao đâu).",
+    "vi_du": [
+      "A: 对不起！ B: 没关系！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit2_1",
+    "unit": 2,
+    "stt": 1,
+    "tieu_de_viet": "Cách cảm ơn và đáp lại: 谢谢 – 不谢 / 不客气",
+    "ly_thuyet_viet": "Để bày tỏ lòng biết ơn, ta nói 谢谢 hoặc 谢谢你. Để đáp lại lời cảm ơn, người nghe có thể dùng 不谢 hoặc 不客气 (đừng khách sáo).",
+    "vi_du": [
+      "A: 谢谢！ B: 不谢。",
+      "A: 谢谢你！ B: 不客气！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit2_2",
+    "unit": 2,
+    "stt": 2,
+    "tieu_de_viet": "Cách chào tạm biệt: 再见",
+    "ly_thuyet_viet": "再见 dùng khi chia tay với nghĩa “tạm biệt, hẹn gặp lại”. Trong đó 再 nghĩa là “lại, lần nữa”, 见 nghĩa là “gặp”.",
+    "vi_du": [
+      "A: 再见！ B: 再见！",
+      "老师再见！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit3_1",
+    "unit": 3,
+    "stt": 1,
+    "tieu_de_viet": "Đại từ nghi vấn 什么",
+    "ly_thuyet_viet": "Đại từ nghi vấn 什么 được dùng trong câu nghi vấn, có thể đứng một mình làm tân ngữ hoặc kết hợp với thành phần theo sau làm tân ngữ (thành phần theo sau phải có tính chất như danh từ).",
+    "vi_du": [
+      "你叫什么名字？",
+      "这 是什么？",
+      "这 是什么书？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit3_2",
+    "unit": 3,
+    "stt": 2,
+    "tieu_de_viet": "Câu có từ 是",
+    "ly_thuyet_viet": "Câu có từ 是 là câu phán đoán, được dùng để chỉ người hay sự vật ngang bằng với/thuộc về cái gì. Để có dạng phủ định, ta thêm phó từ phủ định 不 vào trước 是.",
+    "vi_du": [
+      "李月是老师。",
+      "我是美国人。",
+      "我不是老师。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit3_3",
+    "unit": 3,
+    "stt": 3,
+    "tieu_de_viet": "Câu hỏi có từ 吗",
+    "ly_thuyet_viet": "吗 là trợ từ nghi vấn, được thêm vào cuối câu trần thuật để tạo câu hỏi.",
+    "vi_du": [
+      "你是美国人吗？",
+      "你是中国人吗？",
+      "你是老师吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit4_1",
+    "unit": 4,
+    "stt": 1,
+    "tieu_de_viet": "Đại từ nghi vấn 谁 và 哪",
+    "ly_thuyet_viet": "Đại từ nghi vấn 谁 được dùng trong câu hỏi để yêu cầu cho biết thông tin về người nào đó.\nĐại từ nghi vấn 哪 được dùng trong câu hỏi theo cấu trúc: 哪 + lượng từ/danh từ + danh từ.",
+    "vi_du": [
+      "谁是李月？",
+      "她是谁？",
+      "他是谁？",
+      "哪本 书？",
+      "哪个 人？",
+      "你是哪国人？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit4_2",
+    "unit": 4,
+    "stt": 2,
+    "tieu_de_viet": "Trợ từ kết cấu 的",
+    "ly_thuyet_viet": "Cấu trúc “danh từ/đại từ + 的 + danh từ” được dùng để chỉ quan hệ sở hữu. Khi danh từ đứng sau 的 là danh từ chỉ người hay chỉ cách xưng hô với người thân thì 的 có thể được lược bỏ.",
+    "vi_du": [
+      "李月是我的老师。",
+      "这 是我的书。",
+      "她不是我同学，她是我朋友。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit4_3",
+    "unit": 4,
+    "stt": 3,
+    "tieu_de_viet": "Trợ từ nghi vấn 呢 (1)",
+    "ly_thuyet_viet": "Trợ từ nghi vấn 呢 được dùng sau danh từ hay đại từ để đặt câu hỏi nhằm yêu cầu cho biết thông tin về một đối tượng – thông tin này đã được đề cập trong câu trước đó. Mẫu câu thường gặp là: “A……。B呢？” (A... B thì sao?).",
+    "vi_du": [
+      "我不是老师，我是学生。你呢？",
+      "她叫李月。他呢？",
+      "我是美国人。你呢？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit5_1",
+    "unit": 5,
+    "stt": 1,
+    "tieu_de_viet": "Đại từ nghi vấn 几",
+    "ly_thuyet_viet": "几 dùng để hỏi về con số ước chừng nhỏ hơn 10 (thường đi kèm lượng từ phía sau), ví dụ hỏi số thành viên trong gia đình hoặc hỏi tuổi của trẻ nhỏ.",
+    "vi_du": [
+      "你家有几口人？",
+      "你女儿今年几岁了？",
+      "你有几个汉语老师？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit5_2",
+    "unit": 5,
+    "stt": 2,
+    "tieu_de_viet": "Trợ từ chỉ sự thay đổi 了",
+    "ly_thuyet_viet": "了 đặt ở cuối câu để biểu thị tình huống mới xuất hiện hoặc sự thay đổi về trạng thái, độ tuổi, thời gian.",
+    "vi_du": [
+      "李老师今年五十岁了。",
+      "我朋友的女儿今年四岁了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit5_3",
+    "unit": 5,
+    "stt": 3,
+    "tieu_de_viet": "Cách hỏi tuổi với 多 + 大",
+    "ly_thuyet_viet": "Cấu trúc “多大” thường dùng để hỏi tuổi của người đồng trang lứa hoặc người trẻ tuổi (你今年多大了？). Với trẻ nhỏ dưới 10 tuổi thường hỏi 几岁.",
+    "vi_du": [
+      "你多大了？",
+      "A: 李老师多大了？ B: 她今年五十岁了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit6_1",
+    "unit": 6,
+    "stt": 1,
+    "tieu_de_viet": "Động từ năng nguyện 会 (1)",
+    "ly_thuyet_viet": "Động từ năng nguyện 会 được dùng trước động từ khác để diễn tả việc có được khả năng nào đó thông qua việc học. Dạng phủ định của nó là 不会.",
+    "vi_du": [
+      "我会写汉字。",
+      "我不会做中国菜。",
+      "你妈妈会说汉语吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit6_2",
+    "unit": 6,
+    "stt": 2,
+    "tieu_de_viet": "Câu có vị ngữ là tính từ",
+    "ly_thuyet_viet": "Tính từ được dùng để miêu tả tính chất, trạng thái của người hay sự vật, thường đi cùng phó từ chỉ mức độ 很 và được sử dụng trong câu theo cấu trúc: chủ ngữ + phó từ chỉ mức độ + tính từ. Dạng phủ định của câu này là: chủ ngữ + 不 + tính từ.",
+    "vi_du": [
+      "我很好。",
+      "我妈妈的汉语不好。",
+      "中国菜很好吃。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit6_3",
+    "unit": 6,
+    "stt": 3,
+    "tieu_de_viet": "Đại từ nghi vấn 怎么 (1)",
+    "ly_thuyet_viet": "Đại từ nghi vấn 怎么 được dùng trước động từ để hỏi về cách thức thực hiện hành động.",
+    "vi_du": [
+      "这个汉字怎么读？",
+      "你的汉语名字怎么写？",
+      "这个字怎么写？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit7_1",
+    "unit": 7,
+    "stt": 1,
+    "tieu_de_viet": "Cách diễn tả ngày tháng (1): tháng, ngày, thứ",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, người ta nói về ngày tháng theo trình tự từ đơn vị lớn đến đơn vị nhỏ: trước tiên là 月 (tháng), sau đó đến 日/号 (ngày), cuối cùng là 星期 (thứ). Trong văn nói, người ta thường dùng 号 thay cho 日.",
+    "vi_du": [
+      "9月1号，星期三。",
+      "9月2号，星期四。",
+      "8月31号，星期二。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit7_2",
+    "unit": 7,
+    "stt": 2,
+    "tieu_de_viet": "Câu có vị ngữ là danh từ",
+    "ly_thuyet_viet": "Đây là kiểu câu có vị ngữ là thành phần mang đặc điểm của danh từ, thường được dùng để nói về tuổi tác, thời gian, ngày tháng...",
+    "vi_du": [
+      "我的汉语老师33岁。",
+      "明天星期三。",
+      "今天9月1号。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit7_3",
+    "unit": 7,
+    "stt": 3,
+    "tieu_de_viet": "Câu liên động từ (1): 去 + nơi chốn + làm gì",
+    "ly_thuyet_viet": "Trong câu liên động từ, vị ngữ có từ hai động từ trở lên, trong đó động từ đứng sau có thể diễn tả mục đích của động từ đứng trước. Đôi lúc ta có thể lược bỏ tân ngữ chỉ nơi chốn theo sau động từ thứ nhất.",
+    "vi_du": [
+      "我去（中国）学习汉语。",
+      "我们去（中国饭馆儿）吃中国菜。",
+      "我去（学校）看书。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit8_1",
+    "unit": 8,
+    "stt": 1,
+    "tieu_de_viet": "Động từ năng nguyện 想",
+    "ly_thuyet_viet": "Động từ năng nguyện 想 thường được dùng trước động từ để diễn tả mong muốn hay dự định.",
+    "vi_du": [
+      "我想学汉语。",
+      "明天我想去学校看书。",
+      "我想买一个杯子。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit8_2",
+    "unit": 8,
+    "stt": 2,
+    "tieu_de_viet": "Đại từ nghi vấn 多少",
+    "ly_thuyet_viet": "Đại từ nghi vấn 多少 được dùng để hỏi số lượng trên 10, lượng từ đứng sau 多少 có thể được lược bỏ. 多少 cũng được sử dụng để hỏi giá cả với cấu trúc thường gặp là: ……多少钱?",
+    "vi_du": [
+      "你们学校有多少（个）学生？",
+      "你有多少（个）汉语老师？",
+      "这个杯子多少钱？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit8_3",
+    "unit": 8,
+    "stt": 3,
+    "tieu_de_viet": "Lượng từ 个 và 口",
+    "ly_thuyet_viet": "个 là lượng từ thường gặp nhất trong tiếng Trung Quốc, thường được dùng trước những danh từ không có lượng từ riêng.\n口 cũng là lượng từ, thường được dùng để nói về số lượng người (xem bài 5).",
+    "vi_du": [
+      "三个老师",
+      "五个学生",
+      "一个杯子",
+      "李老师家有六口人。",
+      "你家有几口人？",
+      "我家有三口人。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit8_4",
+    "unit": 8,
+    "stt": 4,
+    "tieu_de_viet": "Cách diễn đạt số tiền",
+    "ly_thuyet_viet": "Đơn vị cơ bản của nhân dân tệ (tiền Trung Quốc) là 元. Trong văn nói, 元 thường được thay bằng 块.",
+    "vi_du": [
+      "一元（块）– một đồng",
+      "五元（块）– năm đồng",
+      "十元（块）– mười đồng",
+      "五十元（块）– năm mươi đồng",
+      "一百元（块）– một trăm đồng"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit9_1",
+    "unit": 9,
+    "stt": 1,
+    "tieu_de_viet": "Động từ 在",
+    "ly_thuyet_viet": "在 là động từ. 在 và từ ngữ chỉ vị trí kết hợp làm vị ngữ trong câu, diễn tả nơi chốn, vị trí của người và sự vật.",
+    "vi_du": [
+      "我朋友在学校。",
+      "我妈妈在家。",
+      "小狗在椅子下面。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit9_2",
+    "unit": 9,
+    "stt": 2,
+    "tieu_de_viet": "Đại từ nghi vấn 哪儿",
+    "ly_thuyet_viet": "Trong câu hỏi, đại từ nghi vấn 哪儿 được dùng để hỏi vị trí của người và sự vật.",
+    "vi_du": [
+      "我的杯子在哪儿？",
+      "你的中国朋友在哪儿？",
+      "小猫在哪儿？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit9_3",
+    "unit": 9,
+    "stt": 3,
+    "tieu_de_viet": "Giới từ 在",
+    "ly_thuyet_viet": "在 còn là giới từ. Khi 在 làm giới từ, sau nó sẽ có từ ngữ chỉ vị trí, phương hướng, được dùng để giới thiệu địa điểm, nơi chốn xảy ra hành động.",
+    "vi_du": [
+      "我在朋友家喝茶。",
+      "他们在学校看书。",
+      "我儿子在医院工作。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit9_4",
+    "unit": 9,
+    "stt": 4,
+    "tieu_de_viet": "Trợ từ nghi vấn 呢 (2)",
+    "ly_thuyet_viet": "Trợ từ nghi vấn 呢 được dùng ở cuối câu để hỏi về vị trí của người, sự vật.",
+    "vi_du": [
+      "我的小猫呢？",
+      "我的杯子呢？",
+      "他在哪儿呢？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit10_1",
+    "unit": 10,
+    "stt": 1,
+    "tieu_de_viet": "Câu có từ 有: diễn tả sự tồn tại",
+    "ly_thuyet_viet": "Động từ 有 có thể được dùng trong câu diễn tả sự tồn tại, để cho biết một người/vật đang ở vị trí hoặc địa điểm nào đó.\nĐể chuyển câu có từ 有 sang dạng phủ định, ta dùng 没有; khi đó, phía trước tân ngữ không có định ngữ chỉ số lượng.",
+    "vi_du": [
+      "椅子下面有一只小狗。",
+      "学校里有一个商店。",
+      "桌子上有一个电脑和一本书。",
+      "椅子下面没有小狗。",
+      "学校里没有商店。",
+      "桌子上没有电脑和书。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit10_2",
+    "unit": 10,
+    "stt": 2,
+    "tieu_de_viet": "Liên từ 和",
+    "ly_thuyet_viet": "Liên từ 和 được dùng để nối hai (hoặc nhiều hơn) thành phần ngang nhau nhằm thể hiện quan hệ ngang cấp.",
+    "vi_du": [
+      "我有一个中国朋友和一个美国朋友。",
+      "我家有三口人，爸爸、妈妈和我。",
+      "桌子上有一个电脑和一本书。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit10_3",
+    "unit": 10,
+    "stt": 3,
+    "tieu_de_viet": "Động từ năng nguyện 能",
+    "ly_thuyet_viet": "Động từ năng nguyện 能 thường đứng trước động từ khác, kết hợp với động từ đó tạo thành vị ngữ nhằm diễn tả năng lực hay khả năng làm việc gì. 能 cũng thường được sử dụng trong câu hỏi có cấu trúc 能……吗? để diễn tả lời thỉnh cầu hay mong muốn được phép làm việc gì đó.",
+    "vi_du": [
+      "明天下午我能去商店。",
+      "你能在这儿写你的名字吗？",
+      "我能坐这儿吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit10_4",
+    "unit": 10,
+    "stt": 4,
+    "tieu_de_viet": "Câu cầu khiến với 请",
+    "ly_thuyet_viet": "Động từ 请 kết hợp với thành phần động từ đi sau nó tạo thành câu cầu khiến, diễn tả đề nghị, mong muốn và mang ngữ khí mềm mỏng, lịch sự.",
+    "vi_du": [
+      "请写您的名字。",
+      "请喝茶。",
+      "请坐。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit11_1",
+    "unit": 11,
+    "stt": 1,
+    "tieu_de_viet": "Cách diễn tả thời gian",
+    "ly_thuyet_viet": "(1) Để diễn tả thời gian, ta dùng 点 và 分 theo trình tự từ đơn vị lớn đến đơn vị nhỏ. Để nói giờ chẵn, ta dùng 点. Chú ý: Khi nói 2 giờ, chúng ta dùng 两点 (liǎng diǎn) chứ không dùng 二点 (èr diǎn). Khi thời gian cần diễn tả không phải giờ chẵn thì ta dùng thêm 分 theo cấu trúc: ……点……分.\n(2) Để phân biệt thời gian buổi sáng và thời gian buổi chiều, người ta thường dùng cấu trúc: 上午……点（……分） và 下午……点（……分）.",
+    "vi_du": [
+      "9:00 → 九点",
+      "11:00 → 十一点",
+      "2:00 → 两点",
+      "5:30 → 五点三十分",
+      "11:10 → 十一点十分",
+      "2:05 → 两点零 五分",
+      "8:00 sáng → 上午八点",
+      "3:10 chiều → 下午三点十分",
+      "5:25 chiều → 下午五点二十五分"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit11_2",
+    "unit": 11,
+    "stt": 2,
+    "tieu_de_viet": "Từ chỉ thời gian làm trạng ngữ",
+    "ly_thuyet_viet": "Khi được dùng làm trạng ngữ trong câu, từ chỉ thời gian thường đứng sau chủ ngữ, đôi lúc nó cũng có thể đứng trước chủ ngữ.",
+    "vi_du": [
+      "妈妈六点做饭。",
+      "李老师上午八点去学校。",
+      "我星期一去北京。",
+      "七点我吃饭。",
+      "中午十二点我们回家。",
+      "下午五点他们去看电影。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit11_3",
+    "unit": 11,
+    "stt": 3,
+    "tieu_de_viet": "Danh từ 前",
+    "ly_thuyet_viet": "Danh từ 前 có thể được dùng để chỉ khoảng thời gian trước hiện tại hay trước thời điểm được đề cập đến trong câu.",
+    "vi_du": [
+      "三天前 / 一个星期前 / 四点前 / 星期五前",
+      "A: 你什么时候去学校？ B: 八点前。",
+      "A: 你什么时候回北京？ B: 星期六前。",
+      "A: （你）星期五前能回家吗？ B: 能。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit12_1",
+    "unit": 12,
+    "stt": 1,
+    "tieu_de_viet": "Đại từ nghi vấn 怎么样",
+    "ly_thuyet_viet": "怎么样 được dùng để hỏi tình hình/tình trạng.",
+    "vi_du": [
+      "你的汉语怎么样？",
+      "你妈妈身体怎么样？",
+      "明天天气怎么样？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit12_2",
+    "unit": 12,
+    "stt": 2,
+    "tieu_de_viet": "Câu có vị ngữ là kết cấu chủ-vị",
+    "ly_thuyet_viet": "Trong loại câu này, vị ngữ là một cụm từ có kết cấu chủ-vị. Cấu trúc của câu là: Chủ ngữ của cả câu + Vị ngữ của cả câu (Chủ ngữ + Vị ngữ).\nChú ý: Chủ ngữ trong kết cấu chủ-vị (vị ngữ của cả câu) thường là một bộ phận thuộc chủ ngữ của cả câu hoặc có liên quan đến nó.",
+    "vi_du": [
+      "我身体不太好。",
+      "明天天气很好。",
+      "你身体怎么样？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit12_3",
+    "unit": 12,
+    "stt": 3,
+    "tieu_de_viet": "Phó từ chỉ mức độ 太",
+    "ly_thuyet_viet": "Phó từ 太 diễn tả mức độ cao hơn mức thông thường. Khi câu có từ 太 ở thể khẳng định, người ta thường dùng 了 ở cuối câu; khi câu ở thể phủ định, người ta không dùng 了.",
+    "vi_du": [
+      "太热了。",
+      "天气太冷了。",
+      "我身体不太好。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit12_4",
+    "unit": 12,
+    "stt": 4,
+    "tieu_de_viet": "Động từ năng nguyện 会 (2)",
+    "ly_thuyet_viet": "会 được dùng để diễn tả một tình huống có khả năng xảy ra.",
+    "vi_du": [
+      "A: 爸爸八点前会回家吗？ B: 会。",
+      "A: 明天她会来吗？ B: 她会来。",
+      "A: 今天会下雨吗？ B: 今天不会下雨。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit13_1",
+    "unit": 13,
+    "stt": 1,
+    "tieu_de_viet": "Từ cảm thán 喂",
+    "ly_thuyet_viet": "Đây là từ thường được dùng để mở đầu khi gọi điện thoại hay trả lời điện thoại.",
+    "vi_du": [
+      "A: 喂，李老师在家吗？ B: 她不在家，去学校了。",
+      "A: 喂，你是张小姐吗？ B: 对，您是？",
+      "A: 喂，你在做什么呢？ B: 我在看书呢。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit13_2",
+    "unit": 13,
+    "stt": 2,
+    "tieu_de_viet": "在……呢 diễn tả hành động đang diễn ra",
+    "ly_thuyet_viet": "Kết cấu phó từ 在 + động từ + trợ từ ngữ khí 呢 diễn tả hành động đang diễn ra.\nDạng phủ định: 没(在) + động từ (không dùng 呢).",
+    "vi_du": [
+      "我在睡觉呢。",
+      "你在做什么呢？",
+      "小王在学习汉语。",
+      "我没在看电视。",
+      "他们没在工作。",
+      "他没看书。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit13_3",
+    "unit": 13,
+    "stt": 3,
+    "tieu_de_viet": "Cách đọc số điện thoại",
+    "ly_thuyet_viet": "Cách đọc số điện thoại khác cách đọc các số thông thường. Khi đọc số điện thoại, ta phải đọc từng chữ số. Số 1 trong số điện thoại được đọc là “yāo”.",
+    "vi_du": [
+      "8069478 → bā líng liù jiǔ sì qī bā",
+      "13851897623 → yāo sān bā wǔ yāo bā jiǔ qī liù èr sān",
+      "82304156 → bā èr sān líng sì yāo wǔ liù"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit13_4",
+    "unit": 13,
+    "stt": 4,
+    "tieu_de_viet": "Trợ từ ngữ khí 吧",
+    "ly_thuyet_viet": "Trợ từ ngữ khí 吧 được dùng ở cuối câu cầu khiến để diễn tả lời đề nghị hay mệnh lệnh và làm cho câu nhẹ nhàng hơn.",
+    "vi_du": [
+      "A: 这儿没有人，请坐吧。 B: 谢谢。",
+      "A: 今天我们在家吃饭吧。 B: 好。",
+      "A: 我现在给她打电话。 B: 她在工作呢，你下午打吧。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit14_1",
+    "unit": 14,
+    "stt": 1,
+    "tieu_de_viet": "了 diễn tả sự việc đã xảy ra hay hoàn thành",
+    "ly_thuyet_viet": "了 được dùng ở cuối câu.\n了 cũng có thể đứng giữa động từ và tân ngữ. Trong trường hợp này, trước tân ngữ thường phải có định ngữ (như từ chỉ số lượng, tính từ, đại từ).\nHình thức phủ định của 了 trong hai cách dùng trên là: 没 + động từ + (tân ngữ), 了 được lược bỏ.",
+    "vi_du": [
+      "我去商店了。",
+      "他去学开车了。",
+      "你买什么了？",
+      "她买了一点儿苹果。",
+      "我买了不少衣服。",
+      "你看见了几个人？",
+      "她没去商店。",
+      "我没买。",
+      "我没看见张先生。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit14_2",
+    "unit": 14,
+    "stt": 2,
+    "tieu_de_viet": "Danh từ 后",
+    "ly_thuyet_viet": "Danh từ 后 được dùng để chỉ thời gian sau thời điểm hiện tại hoặc sau thời điểm được đề cập đến.",
+    "vi_du": [
+      "五点后 / 40分钟后 / 星期三后",
+      "A: 你几点去工作？ B: 八点后。",
+      "A: 你什么时候回家？ B: 五点后。",
+      "A: 他什么时候能回来？ B: 40分钟后回来。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit14_3",
+    "unit": 14,
+    "stt": 3,
+    "tieu_de_viet": "Trợ từ ngữ khí 啊",
+    "ly_thuyet_viet": "Trợ từ ngữ khí 啊 được dùng ở cuối câu trần thuật để giúp câu có thêm sắc thái biểu cảm. Tùy vào âm cuối của chữ đứng trước mà 啊 được phát âm theo những cách khác nhau; tùy vào sự biến đổi trong cách phát âm mà đôi lúc 啊 còn có những cách viết khác nhau:\n- Âm cuối a, e, i, o, ü → ia (呀)\n- Âm cuối u, ao, ou → ua (哇)\n- Âm cuối -n → na (哪)\n- Âm cuối -ng → nga\n- Âm cuối -i (trong zi, ci, si) → za\n- Âm cuối -i (trong zhi, chi, shi, ri) → ra",
+    "vi_du": [
+      "A: 你是王小姐吗？ B: 是啊。",
+      "A: 你想去吃中国菜吗？ B: 好啊。",
+      "A: 王方的衣服太漂亮了！ B: 是啊，她买了不少衣服。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit14_4",
+    "unit": 14,
+    "stt": 4,
+    "tieu_de_viet": "Phó từ 都",
+    "ly_thuyet_viet": "都 mang ý bao gồm toàn bộ. Các đối tượng được bao gồm phải đặt trước 都.",
+    "vi_du": [
+      "我们都是中国人。",
+      "他们都喜欢喝茶。",
+      "这些都是王方的东西。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit15_1",
+    "unit": 15,
+    "stt": 1,
+    "tieu_de_viet": "Câu có cấu trúc 是……的: nhấn mạnh thời gian, địa điểm, cách thức",
+    "ly_thuyet_viet": "Nếu biết sự việc nào đó đã xảy ra, ta có thể dùng cấu trúc 是……的 để nhấn mạnh thời gian, địa điểm và cách thức sự việc ấy xảy ra. 是 có thể được lược bỏ trong câu khẳng định và câu hỏi nhưng không được lược bỏ trong câu phủ định.",
+    "vi_du": [
+      "我是昨天来的。",
+      "这是在北京买的。",
+      "你们是怎么来饭店的？",
+      "我不是昨天来的。",
+      "这不是在北京买的。",
+      "我们不是坐出租车来的。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk1_unit15_2",
+    "unit": 15,
+    "stt": 2,
+    "tieu_de_viet": "Cách diễn tả ngày tháng (2): năm, tháng, ngày, thứ",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, ngày tháng được đọc và viết theo trình tự từ đơn vị lớn đến đơn vị nhỏ. Khi đọc năm, ta phải đọc từng chữ số và thêm 年 phía sau. Khi đọc tháng và ngày, ta đọc cả con số rồi thêm 月 và 日/号 phía sau. Cách đọc các thứ trong tuần là thêm số vào sau 星期.",
+    "vi_du": [
+      "2008年8月8号，星期五 → èr líng líng bā nián bā yuè bā hào, xīngqī wǔ",
+      "明天是2014年5月11号。",
+      "A: 今天几号？星期几？ B: 今天9月10号，星期三。",
+      "我们是2011年9月认识的。"
+    ]
+  }
+]

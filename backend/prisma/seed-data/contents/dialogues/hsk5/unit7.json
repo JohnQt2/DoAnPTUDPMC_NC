@@ -1,0 +1,58 @@
+[
+  {
+    "dialogue_id": "hsk5_unit7_dialogue01",
+    "title": "Thầy bói xem voi",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit7_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "很久以前，有一个很有智慧的国王。一天，他让士兵们去找一头大象和一些出生时眼睛就瞎了的人回来。士兵们分别去不同地方寻找，把找到的大象和盲人带到他面前。",
+        "pinyin": "Hěn jiǔ yǐqián, yǒu yí ge hěn yǒu zhìhuì de guówáng. Yì tiān, tā ràng shìbīngmen qù zhǎo yì tóu dàxiàng hé yìxiē chūshēng shí yǎnjing jiù xiā le de rén huílái. Shìbīngmen fēnbié qù bùtóng dìfang xúnzhǎo, bǎ zhǎodào de dàxiàng hé mángrén dàidào tā miànqián.",
+        "meaning": "Từ rất lâu về trước, có một vị quốc vương vô cùng thông thái. Một hôm, nhà vua sai binh lính đi tìm một con voi và một vài người bị mù từ lúc mới sinh đưa về. Binh lính chia nhau đi tìm ở những nơi khác nhau, rồi đưa con voi và những người mù tìm được đến trước mặt nhà vua."
+      },
+      {
+        "turn_id": "hsk5_unit7_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "国王叫盲人们去摸一摸大象，问他们：“你们觉得大象是什么样的呢？”摸到牙齿的盲人说：“我觉得像一个角。”“胡说！”摸到尾巴的盲人说，“它像一条绳子。”摸到大象身子的盲人说：“我觉得像一面又高又平的墙。”“不，你们都错了，应该是像一把扇子。”这个盲人摸到了大象的耳朵。",
+        "pinyin": "Guówáng jiào mángrénmen qù mō yi mō dàxiàng, wèn tāmen: “Nǐmen juéde dàxiàng shì shénme yàng de ne?” Mōdào yáchǐ de mángrén shuō: “Wǒ juéde xiàng yí ge jiǎo.” “Húshuō!” Mōdào wěiba de mángrén shuō, “Tā xiàng yì tiáo shéngzi.” Mōdào dàxiàng shēnzi de mángrén shuō: “Wǒ juéde xiàng yí miàn yòu gāo yòu píng de qiáng.” “Bù, nǐmen dōu cuò le, yīnggāi shì xiàng yì bǎ shànzi.” Zhège mángrén mōdào le dàxiàng de ěrduo.",
+        "meaning": "Quốc vương bảo những người mù đi sờ thử con voi, rồi hỏi họ: “Các ngươi thấy con voi có hình dạng như thế nào?” Người mù sờ trúng ngà voi nói: “Tôi thấy giống như một cái sừng.” “Nói bậy!” Người mù sờ trúng đuôi voi nói: “Nó giống như một sợi dây thừng.” Người mù sờ trúng thân voi nói: “Tôi thấy giống như một bức tường vừa cao vừa phẳng.” “Không, các anh đều sai cả rồi, phải là giống một chiếc quạt mới đúng.” Người mù này đã sờ trúng tai của con voi."
+      },
+      {
+        "turn_id": "hsk5_unit7_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "国王笑了起来：“你们每个人都只摸到了一点，就认为自己了解全部了吗？只有片面的认识是不能下结论的。”",
+        "pinyin": "Guówáng xiào le qǐlái: “Nǐmen měi ge rén dōu zhǐ mōdào le yìdiǎn, jiù rènwéi zìjǐ liǎojiě quánbù le ma? Zhǐyǒu piànmiàn de rènshi shì bù néng xià jiélùn de.”",
+        "meaning": "Quốc vương bật cười: “Mỗi người các ngươi đều chỉ sờ được một phần nhỏ, mà đã cho rằng bản thân hiểu hết toàn bộ rồi sao? Chỉ có nhận thức phiến diện thì không thể đưa ra kết luận được đâu.”"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk5_unit7_dialogue02",
+    "title": "Lòng thành cảm động đất trời, đá vàng cũng phải vỡ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit7_dialogue02_turn01",
+        "speaker": "Narrator",
+        "hanzi": "西汉时期有一位著名的将军叫李广，他善于骑马射箭，作战勇敢，被称为“飞将军”。一天傍晚，他正带着士兵们在山中打猎，忽然发现远处蹲着一只大老虎。士兵们都紧张地围了上来，想要保护他。李广摇摇头，表示不要紧。只见他从箭袋里取出一支箭，摆好姿势，全神贯注，用尽全力向老虎射去。",
+        "pinyin": "Xīhàn shíqī yǒu yí wèi zhùmíng de jiāngjūn jiào Lǐ Guǎng, tā shànyú qímǎ shèjiàn, zuòzhàn yǒnggǎn, bèi chēngwéi “Fēijiāngjūn”. Yì tiān bàngwǎn, tā zhèng dàizhe shìbīngmen zài shān zhōng dǎliè, hūrán fāxiàn yuǎnchù dūnzhe yì zhī dà lǎohǔ. Shìbīngmen dōu jǐnzhāng de wéi le shànglái, xiǎngyào bǎohù tā. Lǐ Guǎng yáoyao tóu, biǎoshì bú yàojǐn. Zhǐ jiàn tā cóng jiàndài lǐ qǔchū yì zhī jiàn, bǎihǎo zīshì, quánshén-guànzhù, yòngjìn quánlì xiàng lǎohǔ shèqù.",
+        "meaning": "Thời Tây Hán có một vị tướng quân nổi tiếng tên là Lý Quảng, ông giỏi cưỡi ngựa bắn cung, tác chiến dũng mãnh, được mệnh danh là “Phi tướng quân”. Một buổi chiều tà, ông đang dẫn binh lính đi săn trong núi, bỗng nhiên phát hiện phía xa có một con hổ lớn đang ngồi xổm. Binh lính đều căng thẳng vây quanh lại, muốn bảo vệ ông. Lý Quảng lắc đầu, tỏ ý không sao. Chỉ thấy ông rút từ ống tên ra một mũi tên, chuẩn bị tư thế, tập trung cao độ, dốc hết toàn lực bắn về phía con hổ."
+      },
+      {
+        "turn_id": "hsk5_unit7_dialogue02_turn02",
+        "speaker": "Narrator",
+        "hanzi": "过了一会儿，老虎没什么反应，士兵们小心地走上前去，想确定它是不是死了。没想到仔细一看，被射中的竟不是老虎，而是一块形状很像老虎的大石头，而且一整支箭几乎全都射到石头中去了！大家都很吃惊，连李广自己都不相信他能有这么大的力气，于是他想再试试。可是，这次他连续换了几根箭，都没能再射进去，有的箭头碎了，有的箭杆断了，而大石头一点儿变化也没有。“哎，怎么会这样？”士兵奇怪地你看我，我看你。“唉！大概是我不够用心了吧！”李广也无奈地说。",
+        "pinyin": "Guò le yíhuìr, lǎohǔ méi shénme fǎnyìng, shìbīngmen xiǎoxīn de zǒu shàngqián qù, xiǎng quèdìng tā shì bu shì sǐ le. Méi xiǎngdào zǐxì yí kàn, bèi shèzhòng de jìng bú shì lǎohǔ, ér shì yí kuài xíngzhuàng hěn xiàng lǎohǔ de dà shítou, érqiě yì zhěng zhī jiàn jīhū quán dōu shèdào shítou zhōng qù le! Dàjiā dōu hěn chījīng, lián Lǐ Guǎng zìjǐ dōu bù xiāngxìn tā néng yǒu zhème dà de lìqi, yúshì tā xiǎng zài shìshi. Kěshì, zhè cì tā liánxù huàn le jǐ gēn jiàn, dōu méi néng zài shè jìnqù, yǒude jiàntóu suì le, yǒude jiàngǎn duàn le, ér dà shítou yìdiǎnr biànhuà yě méiyǒu. “Āi, zěnme huì zhèyàng?” Shìbīng qíguài de nǐ kàn wǒ, wǒ kàn nǐ. “Ài! Dàgài shì wǒ bú gòu yòngxīn le ba!” Lǐ Guǎng yě wúnài de shuō.",
+        "meaning": "Một lát sau, con hổ chẳng có phản ứng gì, binh lính cẩn thận tiến lại gần, muốn xác nhận xem nó đã chết hay chưa. Không ngờ nhìn kỹ lại, thứ bị bắn trúng lại chẳng phải hổ, mà là một tảng đá lớn có hình dáng rất giống con hổ, hơn nữa cả một mũi tên gần như cắm ngập hết vào trong đá! Mọi người đều vô cùng kinh ngạc, ngay cả bản thân Lý Quảng cũng không tin mình có sức lực lớn đến vậy, thế là ông muốn thử lại lần nữa. Thế nhưng, lần này ông thay liên tiếp mấy mũi tên mà đều không thể bắn cắm vào được nữa, mũi tên thì vỡ đầu, mũi thì gãy cán, còn tảng đá lớn chẳng hề suy chuyển chút nào. “Ái chà, sao lại thế này?” Binh lính kỳ lạ nhìn nhau. “Than ôi! Có lẽ là do ta chưa đủ chuyên tâm rồi!” Lý Quảng cũng bất lực nói."
+      },
+      {
+        "turn_id": "hsk5_unit7_dialogue02_turn03",
+        "speaker": "Narrator",
+        "hanzi": "人们对这件事情感到很不解，就去问当时最有影响力的学者扬雄。扬雄回答说：“如果诚心实意，即使像金属和石头那样硬的东西也会被打动。”“精诚所至，金石为开”这一成语也便由此流传下来。",
+        "pinyin": "Rénmen duì zhè jiàn shìqing gǎndào hěn bùjiě, jiù qù wèn dāngshí zuì yǒu yǐngxiǎnglì de xuézhě Yáng Xióng. Yáng Xióng huídá shuō: “Rúguǒ chéngxīn-shíyì, jíshǐ xiàng jīnshǔ hé shítou nàyàng yìng de dōngxi yě huì bèi dǎdòng.” “Jīngchéng suǒzhì, jīnshí wéikāi” zhè yì chéngyǔ yě biàn yóucǐ liúchuán xiàlái.",
+        "meaning": "Mọi người cảm thấy rất khó hiểu về sự việc này, liền đi hỏi học giả có tầm ảnh hưởng nhất bấy giờ là Dương Hùng. Dương Hùng trả lời rằng: “Nếu như thật lòng thật dạ, thì cho dù là thứ cứng rắn như kim loại và đá cũng sẽ bị làm cho cảm động.” Thành ngữ “Tinh thành sở chí, kim thạch vi khai” (lòng thành cảm động đất trời, đá vàng cũng phải vỡ) cũng theo đó mà lưu truyền đến đời sau."
+      }
+    ]
+  }
+]

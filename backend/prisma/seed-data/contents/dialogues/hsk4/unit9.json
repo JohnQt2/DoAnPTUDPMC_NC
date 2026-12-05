@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit9_dialogue01",
+    "title": "Vương Tĩnh và Tôn Nguyệt nói chuyện về việc giảm cân của Tôn Nguyệt",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit9_dialogue01_turn01",
+        "speaker": "王静",
+        "hanzi": "怎么又买了这么多饼干和巧克力？难道你不减肥了？",
+        "pinyin": "Zěnme yòu mǎi le zhème duō bǐnggān hé qiǎokèlì? Nándào nǐ bù jiǎnféi le?",
+        "meaning": "Sao lại mua nhiều bánh quy và sô-cô-la thế này? Lẽ nào cậu không giảm cân nữa à?"
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue01_turn02",
+        "speaker": "孙月",
+        "hanzi": "减了一个月都没瘦下来，我实在没有信心了。",
+        "pinyin": "Jiǎn le yí ge yuè dōu méi shòu xiàlái, wǒ shízài méiyǒu xìnxīn le.",
+        "meaning": "Giảm cả một tháng rồi mà chẳng gầy đi chút nào, tớ thật sự không còn lòng tin nữa rồi."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue01_turn03",
+        "speaker": "王静",
+        "hanzi": "如果你想减肥，就得少吃东西，而且要多运动。",
+        "pinyin": "Rúguǒ nǐ xiǎng jiǎnféi, jiù děi shǎo chī dōngxi, érqiě yào duō yùndòng.",
+        "meaning": "Nếu cậu muốn giảm cân thì phải ăn ít đi, hơn nữa phải vận động nhiều vào."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue01_turn04",
+        "speaker": "孙月",
+        "hanzi": "我就是这么做的，但这一个月下来，我只轻了一公斤。",
+        "pinyin": "Wǒ jiùshì zhème zuò de, dàn zhè yí ge yuè xiàlái, wǒ zhǐ qīng le yì gōngjīn.",
+        "meaning": "Tớ vẫn làm như vậy đấy chứ, nhưng suốt một tháng qua tớ chỉ nhẹ đi có một ki-lô-gam thôi."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue01_turn05",
+        "speaker": "王静",
+        "hanzi": "一个月太短了。要想减肥成功，只能坚持，才会慢慢有效果。",
+        "pinyin": "Yí ge yuè tài duǎn le. Yào xiǎng jiǎnféi chénggōng, zhǐ néng jiānchí, cái huì mànmàn yǒu xiàoguǒ.",
+        "meaning": "Một tháng ngắn quá. Muốn giảm cân thành công thì chỉ có thể kiên trì, mới dần dần có hiệu quả được."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue01_turn06",
+        "speaker": "孙月",
+        "hanzi": "我本来已经打算放弃了，但是你刚才的话让我改变了主意。这些饼干和巧克力送给你了。",
+        "pinyin": "Wǒ běnlái yǐjīng dǎsuàn fàngqì le, dànshì nǐ gāngcái de huà ràng wǒ gǎibiàn le zhǔyi. Zhèxiē bǐnggān hé qiǎokèlì sòng gěi nǐ le.",
+        "meaning": "Lúc đầu tớ đã định bỏ cuộc rồi, nhưng lời nói vừa rồi của cậu đã khiến tớ thay đổi ý định. Chỗ bánh quy và sô-cô-la này tặng cho cậu hết đấy."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit9_dialogue02",
+    "title": "Lý Tiến và Trương Viễn nói chuyện về trải nghiệm thành công của Trương Viễn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit9_dialogue02_turn01",
+        "speaker": "李进",
+        "hanzi": "你网球打得真好，还得过那么多国际大奖！每次看你比赛，感觉你轻轻松松就赢了。",
+        "pinyin": "Nǐ wǎngqiú dǎ de zhēn hǎo, hái déguo nàme duō guójì dà jiǎng! Měi cì kàn nǐ bǐsài, gǎnjué nǐ qīngqīngsōngsōng jiù yíng le.",
+        "meaning": "Cậu đánh quần vợt giỏi thật đấy, còn giành được biết bao nhiêu giải thưởng lớn quốc tế! Mỗi lần xem cậu thi đấu, cảm giác cậu thắng một cách thật nhẹ nhàng."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue02_turn02",
+        "speaker": "张远",
+        "hanzi": "哪里啊！那是你没看到我辛苦练习的一面，没有人随随便便就能成功的。",
+        "pinyin": "Nǎli a! Nà shì nǐ méi kàndào wǒ xīnkǔ liànxí de yí miàn, méiyǒu rén suísuíbiànbiàn jiù néng chénggōng de.",
+        "meaning": "Đâu có! Đó là tại cậu chưa nhìn thấy mặt luyện tập vất vả của tớ thôi, chẳng có ai tùy tiện qua loa mà có thể thành công được đâu."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue02_turn03",
+        "speaker": "李进",
+        "hanzi": "我从小也对网球感兴趣，但是到现在还是打得不怎么样。",
+        "pinyin": "Wǒ cóng xiǎo yě duì wǎngqiú gǎn xìngqù, dànshì dào xiànzài háishi dǎ de bù zěnmeyàng.",
+        "meaning": "Từ nhỏ tớ cũng đã có hứng thú với quần vợt rồi, nhưng đến tận bây giờ vẫn đánh chẳng ra sao cả."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue02_turn04",
+        "speaker": "张远",
+        "hanzi": "你知道吗？不管春夏秋冬，我练球从来没有休息过一天。",
+        "pinyin": "Nǐ zhīdào ma? Bùguǎn chūn xià qiū dōng, wǒ liàn qiú cónglái méiyǒu xiūxi guo yì tiān.",
+        "meaning": "Cậu biết không? Bất kể xuân hạ thu đông, tớ luyện bóng chưa bao giờ nghỉ ngơi lấy một ngày nào."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue02_turn05",
+        "speaker": "李进",
+        "hanzi": "真是不容易啊！看来我只看到了你成功时获得的鲜花，却没注意到你成功前流下的汗水。",
+        "pinyin": "Zhēn shì bù róngyì a! Kànlái wǒ zhǐ kàndào le nǐ chénggōng shí huòdé de xiānhuā, què méi zhùyì dào nǐ chénggōng qián liúxià de hànshuǐ.",
+        "meaning": "Thật sự không hề dễ dàng chút nào! Xem ra tớ chỉ nhìn thấy hoa tươi cậu nhận được lúc thành công, mà không để ý tới những giọt mồ hôi cậu đã đổ xuống trước khi thành công."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue02_turn06",
+        "speaker": "张远",
+        "hanzi": "任何成功都要通过努力才能得到。只要你坚持练习，我相信你也会越打越好的。",
+        "pinyin": "Rènhé chénggōng dōu yào tōngguò nǔlì cái néng dédào. Zhǐyào nǐ jiānchí liànxí, wǒ xiāngxìn nǐ yě huì yuè dǎ yuè hǎo de.",
+        "meaning": "Bất kỳ thành công nào cũng đều phải thông qua sự nỗ lực mới có thể đạt được. Chỉ cần cậu kiên trì luyện tập, tớ tin rằng cậu cũng sẽ đánh ngày càng hay hơn."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit9_dialogue03",
+    "title": "Tiểu Lâm và Tiểu Lý nói về trải nghiệm thành công của Vương Hồng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit9_dialogue03_turn01",
+        "speaker": "小林",
+        "hanzi": "你还记得王红吗？我在报纸上看到一篇关于她的新闻，她现在已经是一个有名的作家了。",
+        "pinyin": "Nǐ hái jìde Wáng Hóng ma? Wǒ zài bàozhǐ shang kàndào yì piān guānyú tā de xīnwén, tā xiànzài yǐjīng shì yí ge yǒumíng de zuòjiā le.",
+        "meaning": "Cậu còn nhớ Vương Hồng không? Tớ đọc được một bài tin tức về cậu ấy trên báo, bây giờ cậu ấy đã là một nhà văn nổi tiếng rồi đấy."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue03_turn02",
+        "speaker": "小李",
+        "hanzi": "听说她毕业后放弃了律师的工作，开始专门写小说，没想到她竟然成功了。",
+        "pinyin": "Tīngshuō tā bìyè hòu fàngqì le lǜshī de gōngzuò, kāishǐ zhuānmén xiě xiǎoshuō, méi xiǎngdào tā jìngrán chénggōng le.",
+        "meaning": "Nghe nói sau khi tốt nghiệp cậu ấy đã từ bỏ công việc luật sư để bắt đầu chuyên tâm viết tiểu thuyết, không ngờ cậu ấy lại thành công thật."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue03_turn03",
+        "speaker": "小林",
+        "hanzi": "当时她的父母和亲戚都不支持她，可是她坚持自己的选择，现在终于向所有人证明了她的选择是正确的。",
+        "pinyin": "Dāngshí tā de fùmǔ hé qīnqi dōu bù zhīchí tā, kěshì tā jiānchí zìjǐ de xuǎnzé, xiànzài zhōngyú xiàng suǒyǒu rén zhèngmíng le tā de xuǎnzé shì zhèngquè de.",
+        "meaning": "Lúc đó bố mẹ và họ hàng của cậu ấy đều không ủng hộ cậu ấy, nhưng cậu ấy vẫn kiên trì với lựa chọn của bản thân, bây giờ cuối cùng cũng đã chứng minh cho tất cả mọi người thấy lựa chọn của mình là đúng đắn."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue03_turn04",
+        "speaker": "小李",
+        "hanzi": "看来为了自己的理想，放弃一些东西也是值得的。",
+        "pinyin": "Kànlái wèile zìjǐ de lǐxiǎng, fàngqì yìxiē dōngxi yě shì zhídé de.",
+        "meaning": "Xem ra vì lý tưởng của bản thân mà từ bỏ một vài thứ cũng rất đáng giá."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue03_turn05",
+        "speaker": "小林",
+        "hanzi": "一个人只有两只手，不可能得到所有想要的东西，所以有时候放弃是一种聪明的选择。",
+        "pinyin": "Yí ge rén zhǐ yǒu liǎng zhī shǒu, bù kěnéng dédào suǒyǒu xiǎng yào de dōngxi, suǒyǐ yǒu shíhou fàngqì shì yì zhǒng cōngming de xuǎnzé.",
+        "meaning": "Một người chỉ có hai bàn tay, không thể nào có được tất cả những thứ mình muốn, vì vậy đôi khi từ bỏ cũng là một sự lựa chọn thông minh."
+      },
+      {
+        "turn_id": "hsk4_unit9_dialogue03_turn06",
+        "speaker": "小李",
+        "hanzi": "是啊，只有学会放弃，才能把自己的能力用到最该做的事情上，最后获得成功。",
+        "pinyin": "Shì a, zhǐyǒu xuéhuì fàngqì, cái néng bǎ zìjǐ de nénglì yòng dào zuì gāi zuò de shìqing shang, zuìhòu huòdé chénggōng.",
+        "meaning": "Đúng thế, chỉ khi học được cách từ bỏ mới có thể dồn năng lực của bản thân vào việc đáng làm nhất, và cuối cùng gặt hái được thành công."
+      }
+    ]
+  }
+]

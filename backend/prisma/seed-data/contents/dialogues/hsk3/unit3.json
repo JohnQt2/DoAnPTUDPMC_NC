@@ -1,0 +1,191 @@
+[
+  {
+    "dialogue_id": "hsk3_unit3_dialogue01",
+    "title": "Ở nhà của chị Lệ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit3_dialogue01_turn01",
+        "speaker": "小刚",
+        "hanzi": "明天是晴天还是阴天？",
+        "pinyin": "Míngtiān shì qíngtiān háishi yīntiān?",
+        "meaning": "Ngày mai trời nắng hay trời âm u thế?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue01_turn02",
+        "speaker": "小丽",
+        "hanzi": "阴天，电视上说多云。怎么了？有事？",
+        "pinyin": "Yīntiān, diànshì shang shuō duōyún. Zěnme le? Yǒu shì?",
+        "meaning": "Trời âm u, trên tivi nói là nhiều mây. Sao thế? Có chuyện gì à?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue01_turn03",
+        "speaker": "小刚",
+        "hanzi": "没事，我们明天要去爬山。",
+        "pinyin": "Méishì, wǒmen míngtiān yào qù pá shān.",
+        "meaning": "Không có gì, ngày mai bọn anh định đi leo núi."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue01_turn04",
+        "speaker": "小丽",
+        "hanzi": "爬山的时候要小心点儿。",
+        "pinyin": "Pá shān de shíhou yào xiǎoxīn diǎnr.",
+        "meaning": "Lúc leo núi phải cẩn thận một chút nhé."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue01_turn05",
+        "speaker": "小刚",
+        "hanzi": "好，你也去吗？",
+        "pinyin": "Hǎo, nǐ yě qù ma?",
+        "meaning": "Ừ, em cũng đi chứ?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue01_turn06",
+        "speaker": "小丽",
+        "hanzi": "我不去，我有事。",
+        "pinyin": "Wǒ bú qù, wǒ yǒu shì.",
+        "meaning": "Em không đi đâu, em có việc bận rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit3_dialogue02",
+    "title": "Ở cửa hàng bách hóa",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn01",
+        "speaker": "周太太",
+        "hanzi": "你觉得这条裤子怎么样？",
+        "pinyin": "Nǐ juéde zhè tiáo kùzi zěnmeyàng?",
+        "meaning": "Anh thấy chiếc quần này thế nào?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn02",
+        "speaker": "周明",
+        "hanzi": "我记得你已经有两条这样的裤子了。",
+        "pinyin": "Wǒ jìde nǐ yǐjīng yǒu liǎng tiáo zhèyàng de kùzi le.",
+        "meaning": "Anh nhớ là em đã có hai chiếc quần giống thế này rồi mà."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn03",
+        "speaker": "周太太",
+        "hanzi": "那我们再看看别的。",
+        "pinyin": "Nà wǒmen zài kànkan biéde.",
+        "meaning": "Vậy chúng ta xem thử cái khác đi."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn04",
+        "speaker": "周明",
+        "hanzi": "这件衬衫怎么样？",
+        "pinyin": "Zhè jiàn chènshān zěnmeyàng?",
+        "meaning": "Chiếc áo sơ mi này thì sao?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn05",
+        "speaker": "周太太",
+        "hanzi": "还不错，多少钱？",
+        "pinyin": "Hái búcuò, duōshao qián?",
+        "meaning": "Cũng được đấy, bao nhiêu tiền vậy?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn06",
+        "speaker": "周明",
+        "hanzi": "这上面写着320元。",
+        "pinyin": "Zhè shàngmiàn xiězhe sānbǎi èrshí yuán.",
+        "meaning": "Trên này ghi là 320 đồng."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue02_turn07",
+        "speaker": "周太太",
+        "hanzi": "买一件。",
+        "pinyin": "Mǎi yí jiàn.",
+        "meaning": "Mua một chiếc đi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit3_dialogue03",
+    "title": "Ở cửa hàng trái cây",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit3_dialogue03_turn01",
+        "speaker": "周太太",
+        "hanzi": "这些水果真新鲜，我们买西瓜还是苹果？",
+        "pinyin": "Zhèxiē shuǐguǒ zhēn xīnxiān, wǒmen mǎi xīguā háishi píngguǒ?",
+        "meaning": "Mấy loại trái cây này tươi thật đấy, chúng ta mua dưa hấu hay táo?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue03_turn02",
+        "speaker": "周明",
+        "hanzi": "西瓜吧。你看，这上面写着“西瓜不甜不要钱”。",
+        "pinyin": "Xīguā ba. Nǐ kàn, zhè shàngmiàn xiězhe “xīguā bù tián bú yào qián”.",
+        "meaning": "Dưa hấu đi. Em xem, trên này có viết “dưa hấu không ngọt không lấy tiền”."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue03_turn03",
+        "speaker": "周太太",
+        "hanzi": "那我们买一个大点儿的吧。",
+        "pinyin": "Nà wǒmen mǎi yí ge dà diǎnr de ba.",
+        "meaning": "Vậy chúng ta mua một quả to hơn một chút đi."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue03_turn04",
+        "speaker": "周明",
+        "hanzi": "再买几个苹果。",
+        "pinyin": "Zài mǎi jǐ ge píngguǒ.",
+        "meaning": "Mua thêm vài quả táo nữa."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue03_turn05",
+        "speaker": "周太太",
+        "hanzi": "好啊，今天晚上只吃水果不吃饭！",
+        "pinyin": "Hǎo a, jīntiān wǎnshang zhǐ chī shuǐguǒ bù chī fàn!",
+        "meaning": "Được đấy, tối nay chỉ ăn trái cây không ăn cơm!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit3_dialogue04",
+    "title": "Trong phòng giải lao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit3_dialogue04_turn01",
+        "speaker": "小丽",
+        "hanzi": "桌子上放着很多饮料，你喝什么？",
+        "pinyin": "Zhuōzi shang fàngzhe hěn duō yǐnliào, nǐ hē shénme?",
+        "meaning": "Trên bàn có đặt rất nhiều đồ uống, anh uống gì?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue04_turn02",
+        "speaker": "小刚",
+        "hanzi": "茶或者咖啡都可以。你呢？你喝什么？",
+        "pinyin": "Chá huòzhě kāfēi dōu kěyǐ. Nǐ ne? Nǐ hē shénme?",
+        "meaning": "Trà hoặc cà phê đều được. Còn em? Em uống gì?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue04_turn03",
+        "speaker": "小丽",
+        "hanzi": "我喝茶，茶是我的最爱。天冷了或者工作累了的时候，喝杯热茶会很舒服。",
+        "pinyin": "Wǒ hē chá, chá shì wǒ de zuì ài. Tiān lěng le huòzhě gōngzuò lèi le de shíhou, hē bēi rè chá huì hěn shūfu.",
+        "meaning": "Em uống trà, trà là món yêu thích nhất của em. Lúc trời lạnh hoặc làm việc mệt mỏi, uống một tách trà nóng sẽ thấy rất dễ chịu."
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue04_turn04",
+        "speaker": "小刚",
+        "hanzi": "你喜欢喝什么茶？",
+        "pinyin": "Nǐ xǐhuan hē shénme chá?",
+        "meaning": "Em thích uống trà gì?"
+      },
+      {
+        "turn_id": "hsk3_unit3_dialogue04_turn05",
+        "speaker": "小丽",
+        "hanzi": "花茶、绿茶、红茶，我都喜欢。",
+        "pinyin": "Huāchá, lǜchá, hóngchá, wǒ dōu xǐhuan.",
+        "meaning": "Trà hoa, trà xanh, hồng trà, loại nào em cũng thích."
+      }
+    ]
+  }
+]

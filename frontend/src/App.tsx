@@ -18,35 +18,35 @@ import {
   CustomCursor,
   DialogOverlay,
 } from './components/ui';
-// Pages
-import { LandingPage } from './pages/landing/LandingPage';
-import { LoginPage } from './pages/auth/LoginPage';
-import { ProfilePage } from './pages/profile/ProfilePage';
-import { ProgressPage } from './pages/profile/ProgressPage';
-import { OnboardingRoadmapPage } from './pages/onboarding/OnboardingRoadmapPage';
-import { TodayPage } from './pages/today/TodayPage';
-import { CourseListPage } from './pages/courses/CourseListPage';
-import { CourseDetailPage } from './pages/courses/CourseDetailPage';
-import { LessonPage } from './pages/lessons/LessonPage';
-import { PinyinPage } from './pages/learning/PinyinPage';
-import { VocabPage } from './pages/learning/VocabPage';
-import { SpeakingPracticePage } from './pages/learning/SpeakingPracticePage';
-import { ExamListPage } from './pages/test/ExamListPage';
-import { TestPage } from './pages/test/TestPage';
-import { TestResultPage } from './pages/test/TestResultPage';
-import { LeaderboardPage } from './pages/leaderboard/LeaderboardPage';
-import { AdminCMSPage } from './pages/admin/AdminCMSPage';
-import { StudentExamPage } from './pages/exam/StudentExamPage';
-import { PracticeWorkbookPage } from './pages/practice/PracticeWorkbookPage';
-import { TeacherExamManager } from './pages/exam/TeacherExamManager';
+// Pages (Code-Split via React.lazy so Landing/Three.js 556KB & heavy CMS never block workspace)
+const LandingPage = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
+const LoginPage = lazy(() => import('./pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
+const ProfilePage = lazy(() => import('./pages/profile/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const ProgressPage = lazy(() => import('./pages/profile/ProgressPage').then((m) => ({ default: m.ProgressPage })));
+const OnboardingRoadmapPage = lazy(() => import('./pages/onboarding/OnboardingRoadmapPage').then((m) => ({ default: m.OnboardingRoadmapPage })));
+const TodayPage = lazy(() => import('./pages/today/TodayPage').then((m) => ({ default: m.TodayPage })));
+const CourseListPage = lazy(() => import('./pages/courses/CourseListPage').then((m) => ({ default: m.CourseListPage })));
+const CourseDetailPage = lazy(() => import('./pages/courses/CourseDetailPage').then((m) => ({ default: m.CourseDetailPage })));
+const LessonPage = lazy(() => import('./pages/lessons/LessonPage').then((m) => ({ default: m.LessonPage })));
+const PinyinPage = lazy(() => import('./pages/learning/PinyinPage').then((m) => ({ default: m.PinyinPage })));
+const VocabPage = lazy(() => import('./pages/learning/VocabPage').then((m) => ({ default: m.VocabPage })));
+const SpeakingPracticePage = lazy(() => import('./pages/learning/SpeakingPracticePage').then((m) => ({ default: m.SpeakingPracticePage })));
+const ExamListPage = lazy(() => import('./pages/test/ExamListPage').then((m) => ({ default: m.ExamListPage })));
+const TestPage = lazy(() => import('./pages/test/TestPage').then((m) => ({ default: m.TestPage })));
+const TestResultPage = lazy(() => import('./pages/test/TestResultPage').then((m) => ({ default: m.TestResultPage })));
+const LeaderboardPage = lazy(() => import('./pages/leaderboard/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })));
+const AdminCMSPage = lazy(() => import('./pages/admin/AdminCMSPage').then((m) => ({ default: m.AdminCMSPage })));
+const StudentExamPage = lazy(() => import('./pages/exam/StudentExamPage').then((m) => ({ default: m.StudentExamPage })));
+const PracticeWorkbookPage = lazy(() => import('./pages/practice/PracticeWorkbookPage').then((m) => ({ default: m.PracticeWorkbookPage })));
+const TeacherExamManager = lazy(() => import('./pages/exam/TeacherExamManager').then((m) => ({ default: m.TeacherExamManager })));
 
 // Practice Module Pages
-import { PracticeLessonsPage } from './pages/practice/PracticeLessonsPage';
-import { PracticeLessonDetailPage } from './pages/practice/PracticeLessonDetailPage';
-import { PracticeCollectionStudentDetailPage } from './pages/practice/PracticeCollectionStudentDetailPage';
-import { PracticeExercisePage } from './pages/practice/PracticeExercisePage';
-import { PracticeResultPage } from './pages/practice/PracticeResultPage';
-import { PracticeProgressPage } from './pages/practice/PracticeProgressPage';
+const PracticeLessonsPage = lazy(() => import('./pages/practice/PracticeLessonsPage').then((m) => ({ default: m.PracticeLessonsPage })));
+const PracticeLessonDetailPage = lazy(() => import('./pages/practice/PracticeLessonDetailPage').then((m) => ({ default: m.PracticeLessonDetailPage })));
+const PracticeCollectionStudentDetailPage = lazy(() => import('./pages/practice/PracticeCollectionStudentDetailPage').then((m) => ({ default: m.PracticeCollectionStudentDetailPage })));
+const PracticeExercisePage = lazy(() => import('./pages/practice/PracticeExercisePage').then((m) => ({ default: m.PracticeExercisePage })));
+const PracticeResultPage = lazy(() => import('./pages/practice/PracticeResultPage').then((m) => ({ default: m.PracticeResultPage })));
+const PracticeProgressPage = lazy(() => import('./pages/practice/PracticeProgressPage').then((m) => ({ default: m.PracticeProgressPage })));
 
 import { Lock, ShieldAlert, ArrowRight, Home } from 'lucide-react';
 
@@ -234,7 +234,11 @@ const AppContent: React.FC = () => {
   // ──────────────────────────────────────────────────────────────────────────
   if (!user) {
     if (basePath === '#/' || basePath === '' || basePath === '#/landing') {
-      return <LandingPage />;
+      return (
+        <Suspense fallback={<HanziLoadingScreen visible={true} progress={65} />}>
+          <LandingPage />
+        </Suspense>
+      );
     }
 
     if (basePath === '#/login') {
@@ -242,7 +246,9 @@ const AppContent: React.FC = () => {
         <div className="h-[100dvh] w-full overflow-hidden flex flex-col bg-[#FAF8F6]">
           <Navbar currentPath={currentHash} theme="light" />
           <main className="flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar">
-            <LoginPage />
+            <Suspense fallback={<PracticeAdminLoading />}>
+              <LoginPage />
+            </Suspense>
           </main>
         </div>
       );
@@ -287,12 +293,14 @@ const AppContent: React.FC = () => {
     const attemptId = parseInt(basePath.replace('#/exams/attempt/', ''), 10);
     if (Number.isFinite(attemptId) && attemptId > 0) {
       return (
-        <StudentExamPage
-          attemptId={attemptId}
-          onBack={() => {
-            window.location.hash = '#/exams?mode=mock';
-          }}
-        />
+        <Suspense fallback={<HanziLoadingScreen visible={true} progress={75} />}>
+          <StudentExamPage
+            attemptId={attemptId}
+            onBack={() => {
+              window.location.hash = '#/exams?mode=mock';
+            }}
+          />
+        </Suspense>
       );
     }
   }
@@ -303,12 +311,14 @@ const AppContent: React.FC = () => {
       : basePath.replace('#/mock-exam/', '');
     const id = parseInt(rawId, 10);
     return (
-      <StudentExamPage
-        examId={id || 1}
-        onBack={() => {
-          window.location.hash = '#/exams?mode=mock';
-        }}
-      />
+      <Suspense fallback={<HanziLoadingScreen visible={true} progress={75} />}>
+        <StudentExamPage
+          examId={id || 1}
+          onBack={() => {
+            window.location.hash = '#/exams?mode=mock';
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -318,7 +328,9 @@ const AppContent: React.FC = () => {
     return (
       <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0d121a] font-sans text-[#1C1917]">
         <main className="min-h-[100dvh] w-full min-w-0">
-          <LessonPage lessonId={lid || 1} />
+          <Suspense fallback={<PracticeAdminLoading />}>
+            <LessonPage lessonId={lid || 1} />
+          </Suspense>
         </main>
       </div>
     );
@@ -398,19 +410,21 @@ const AppContent: React.FC = () => {
                           : adminTab
               }
             >
-              {isAdminProfile ? (
-                <ProfilePage />
-              ) : isAdminLessonPreview ? (
-                <LessonPage lessonId={parseInt(basePath.replace('#/lessons/', ''), 10) || 1} />
-              ) : isPracticeAdmin ? (
-                renderPracticeAdminPage()
-              ) : isExamManager ? (
-                <TeacherExamManager onBack={() => { window.location.hash = '#/exams'; }} />
-              ) : isExamList ? (
-                <ExamListPage />
-              ) : (
-                <AdminCMSPage initialTab={adminTab} />
-              )}
+              <Suspense fallback={<PracticeAdminLoading />}>
+                {isAdminProfile ? (
+                  <ProfilePage />
+                ) : isAdminLessonPreview ? (
+                  <LessonPage lessonId={parseInt(basePath.replace('#/lessons/', ''), 10) || 1} />
+                ) : isPracticeAdmin ? (
+                  renderPracticeAdminPage()
+                ) : isExamManager ? (
+                  <TeacherExamManager onBack={() => { window.location.hash = '#/exams'; }} />
+                ) : isExamList ? (
+                  <ExamListPage />
+                ) : (
+                  <AdminCMSPage initialTab={adminTab} />
+                )}
+              </Suspense>
             </PageTransition>
           </main>
         </div>
@@ -429,7 +443,9 @@ const AppContent: React.FC = () => {
         </header>
         <main className="flex-1 pb-12">
           <PageTransition routeKey="onboarding-initial">
-            <OnboardingRoadmapPage />
+            <Suspense fallback={<PracticeAdminLoading />}>
+              <OnboardingRoadmapPage />
+            </Suspense>
           </PageTransition>
         </main>
       </MeshBackground>
@@ -656,7 +672,9 @@ const AppContent: React.FC = () => {
     return (
       <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0d121a] font-sans text-gray-900">
         <main className="min-h-[100dvh] w-full min-w-0">
-          {renderCurrentPage()}
+          <Suspense fallback={<PracticeAdminLoading />}>
+            {renderCurrentPage()}
+          </Suspense>
         </main>
       </div>
     );
@@ -694,7 +712,11 @@ const AppContent: React.FC = () => {
               isCourseSplitRoute ? 'lg:h-full lg:min-h-0 lg:overflow-hidden' : ''
             }`}
           >
-            <PageTransition routeKey={basePath}>{renderCurrentPage()}</PageTransition>
+            <PageTransition routeKey={basePath}>
+              <Suspense fallback={<PracticeAdminLoading />}>
+                {renderCurrentPage()}
+              </Suspense>
+            </PageTransition>
           </div>
         </main>
       </div>

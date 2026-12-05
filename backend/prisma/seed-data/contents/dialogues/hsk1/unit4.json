@@ -1,0 +1,86 @@
+[
+  {
+    "dialogue_id": "hsk1_unit4_dialogue01",
+    "title": "Trong lớp học - Hỏi về người khác",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit4_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "她是谁？",
+        "pinyin": "Tā shì shéi?",
+        "meaning": "Cô ấy là ai vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit4_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "她是我的汉语老师，她叫李月。",
+        "pinyin": "Tā shì wǒ de Hànyǔ lǎoshī, tā jiào Lǐ Yuè.",
+        "meaning": "Đó là cô giáo dạy tôi tiếng Trung Quốc, cô tên là Lý Nguyệt."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit4_dialogue02",
+    "title": "Ở thư viện - Hỏi quốc tịch",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit4_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "你是哪国人？",
+        "pinyin": "Nǐ shì nǎ guó rén?",
+        "meaning": "Anh là người nước nào vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit4_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "我是美国人。你呢？",
+        "pinyin": "Wǒ shì Měiguó rén. Nǐ ne?",
+        "meaning": "Tôi là người Mỹ, còn cô?"
+      },
+      {
+        "turn_id": "hsk1_unit4_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "我是中国人。",
+        "pinyin": "Wǒ shì Zhōngguó rén.",
+        "meaning": "Tôi là người Trung Quốc."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit4_dialogue03",
+    "title": "Xem ảnh - Giới thiệu bạn bè",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit4_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "他是谁？",
+        "pinyin": "Tā shì shéi?",
+        "meaning": "Anh ấy là ai thế?"
+      },
+      {
+        "turn_id": "hsk1_unit4_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "他是我同学。",
+        "pinyin": "Tā shì wǒ tóngxué.",
+        "meaning": "Đó là bạn cùng lớp của tôi."
+      },
+      {
+        "turn_id": "hsk1_unit4_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "她呢？她是你同学吗？",
+        "pinyin": "Tā ne? Tā shì nǐ tóngxué ma?",
+        "meaning": "Còn cô ấy? Cô ấy cũng là bạn cùng lớp của cô à?"
+      },
+      {
+        "turn_id": "hsk1_unit4_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "她不是我同学，她是我朋友。",
+        "pinyin": "Tā bú shì wǒ tóngxué, tā shì wǒ péngyou.",
+        "meaning": "Không phải, cô ấy là bạn tôi."
+      }
+    ]
+  }
+]

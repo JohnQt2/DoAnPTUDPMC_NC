@@ -1,0 +1,65 @@
+[
+  {
+    "dialogue_id": "hsk6_unit28_dialogue01",
+    "title": "Núi cao nước chảy gặp tri âm",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "俞伯牙从小酷爱音乐，他的琴声优美动听，犹如高山流水一般。虽然大家都赞美他琴弹得好，却从没有人能真正领会他琴声的内涵，他多想找到自己的知音啊！",
+        "pinyin": "Yú Bóyá cóngxiǎo kù'ài yīnyuè, tā de qínshēng yōuměi dòngtīng, yóurú gāoshān-liúshuǐ yìbān. Suīrán dàjiā dōu zànměi tā qín tán de hǎo, què cóng méiyǒu rén néng zhēnzhèng lǐnghuì tā qínshēng de nèihán, tā duō xiǎng zhǎodào zìjǐ de zhīyīn a!",
+        "meaning": "Du Bá Nha từ nhỏ đã vô cùng yêu thích âm nhạc, tiếng đàn của ông du dương êm tai, tựa như núi cao nước chảy. Tuy mọi người đều khen ngợi ông đánh đàn hay, nhưng chưa từng có ai thực sự lĩnh hội được ý nghĩa sâu xa trong tiếng đàn của ông, ông khao khát tìm được tri âm của mình biết bao!"
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "一个中秋之夜，他乘船来到江边，偶遇风浪，船停在了一个类似港湾的地方。晚上，风浪渐渐平息，天气晴朗，江水清澈，景色十分迷人。望着空中的明月，俞伯牙来了兴致，拿出琴弹了起来，一会儿他就沉醉在了音乐之中。忽然他看到一个人雕塑一样站在岸边，似乎听得出神。俞伯牙一个不留神，“啪”的一声，琴弦拨断了一根。这时，听琴的人大声说：“先生不必在意，我是个打柴的，回家晚了，走到这里听到您在弹琴，觉得琴声美妙，不由得站在这里听了起来。”",
+        "pinyin": "Yí ge Zhōngqiū zhī yè, tā chéngchuán láidào jiāngbiān, ǒuyù fēnglàng, chuán tíng zài le yí ge lèisì gǎngwān de dìfang. Wǎnshang, fēnglàng jiànjiàn píngxī, tiānqì qínglǎng, jiāngshuǐ qīngchè, jǐngsè shífēn mírén. Wàngzhe kōngzhōng de míngyuè, Yú Bóyá lái le xìngzhì, náchū qín tán le qǐlái, yíhuìr tā jiù chénzuì zài le yīnyuè zhī zhōng. Hūrán tā kàndào yí ge rén diāosù yíyàng zhàn zài ànbiān, sìhū tīng de chū shén. Yú Bóyá yí ge bù liúshén, “pā” de yì shēng, qínxián bōduàn le yì gēn. Zhè shí, tīng qín de rén dàshēng shuō: “Xiānsheng búbì zàiyì, wǒ shì ge dǎchái de, huíjiā wǎn le, zǒudào zhèlǐ tīngdào nín zài tánqín, juéde qínshēng měimiào, bùyóude zhàn zài zhèlǐ tīng le qǐlái.”",
+        "meaning": "Vào một đêm Trung thu, ông đi thuyền đến bên sông, tình cờ gặp phải sóng gió, thuyền dừng lại ở một nơi giống như bến cảng. Buổi tối, sóng gió dần yên ả, trời quang mây tạnh, nước sông trong vắt, phong cảnh vô cùng mê đắm lòng người. Ngắm nhìn vầng trăng sáng trên bầu trời, Du Bá Nha nổi hứng, lấy đàn ra gảy, chỉ chốc lát ông đã say sưa đắm chìm vào trong âm nhạc. Bỗng nhiên ông nhìn thấy một người đứng trên bờ bất động như một bức tượng điêu khắc, dường như đang nghe đến nhập thần. Du Bá Nha một phút lơ đễnh, nghe “tách” một tiếng, dây đàn đã bị gảy đứt mất một sợi. Lúc này, người nghe đàn liền lớn tiếng nói: “Tiên sinh không cần bận tâm, tôi là một kẻ đốn củi, về nhà muộn, đi ngang qua đây nghe thấy ngài đang đánh đàn, cảm thấy tiếng đàn hay tuyệt diệu nên bất giác đứng lại đây lắng nghe.”"
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "俞伯牙借着月光仔细打量，见那人身旁放着刚刚砍伐来的木柴，果然是个打柴的。俞伯牙心想：一个打柴的怎么能听懂我的琴呢？偏僻的山野还有这么不平凡的人？于是他问：“你既然懂琴，那就请说说，我弹的是什么曲子？”打柴人说：“先生刚才弹的乐谱是孔子为赞叹他的弟子而创作的，只可惜，您弹到第四句的时候琴弦断了。”俞伯牙不禁感叹，民间真有精通音律之人，难能可贵！他迫不及待地想和打柴人好好聊聊。",
+        "pinyin": "Yú Bóyá jièzhe yuèguāng zǐxì dǎliang, jiàn nà rén shēnpáng fàngzhe gānggāng kǎnfá lái de mùchái, guǒrán shì ge dǎchái de. Yú Bóyá xīnxiǎng: yí ge dǎchái de zěnme néng tīngdǒng wǒ de qín ne? Piānpì de shānyě hái yǒu zhème bù píngfán de rén? Yúshì tā wèn: “Nǐ jìrán dǒng qín, nà jiù qǐng shuōshuo, wǒ tán de shì shénme qǔzi?” Dǎcháirén shuō: “Xiānsheng gāngcái tán de yuèpǔ shì Kǒngzǐ wèi zàntàn tā de dìzǐ ér chuàngzuò de, zhǐ kěxī, nín tán dào dì-sì jù de shíhou qínxián duàn le.” Yú Bóyá bùjīn gǎntàn, mínjiān zhēn yǒu jīngtōng yīnlǜ zhī rén, nánnéng-kěguì! Tā pòbùjídài de xiǎng hé dǎcháirén hǎohāo liáoliao.",
+        "meaning": "Du Bá Nha nhờ ánh trăng quan sát kỹ lưỡng, thấy bên cạnh người đó đặt bó củi vừa mới đốn về, quả nhiên là một người tiều phu. Du Bá Nha thầm nghĩ: một kẻ đốn củi làm sao có thể nghe hiểu được tiếng đàn của ta chứ? Nơi núi rừng hẻo lánh lại có con người phi thường đến thế sao? Thế là ông hỏi: “Ngươi đã hiểu đàn, vậy xin hãy nói thử xem, bản nhạc ta vừa gảy là khúc nhạc gì?” Người tiều phu đáp: “Bản nhạc tiên sinh vừa gảy là do Khổng Tử sáng tác để ca ngợi học trò của mình, chỉ đáng tiếc, khi ngài đàn đến câu thứ tư thì dây đàn bị đứt.” Du Bá Nha không kìm được thốt lên cảm thán, chốn dân gian quả thực có người tinh thông âm luật, thật đáng quý biết bao! Ông nóng lòng muốn trò chuyện thỏa thích với người tiều phu."
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "打柴人应邀上了船，看到俞伯牙的琴，赞道：“真是好琴。”接着又说起瑶琴的来历，俞伯牙不禁心生钦佩。接着俞伯牙又为打柴人演奏了几曲，请他辨识其中之意。当他的琴声雄壮豪迈的时候，打柴人说：“这旋律表达了高山的雄伟壮观。有气势，有气魄！”当琴声曲折激越、节奏短促时，打柴人说：“这旋律表达的是波涛汹涌，浪花飞溅，气概非凡！”当琴声变得清新流畅时，打柴人说：“这旋律表达的是无尽的流水。”俞伯牙惊喜万分，过去没人能听懂他琴声的含义，没想到在这荒凉之地，竟觅到自己久寻不遇的知音，不仅能领会其意，还能领悟其神。",
+        "pinyin": "Dǎcháirén yìngyāo shàng le chuán, kàndào Yú Bóyá de qín, zàn dào: “Zhēn shì hǎo qín.” Jiēzhe yòu shuōqǐ yáoqín de láilì, Yú Bóyá bùjīn xīnshēng qīnpèi. Jiēzhe Yú Bóyá yòu wèi dǎcháirén yǎnzòu le jǐ qǔ, qǐng tā biànshí qízhōng zhī yì. Dāng tā de qínshēng xióngzhuàng háomài de shíhou, dǎcháirén shuō: “Zhè xuánlǜ biǎodá le gāoshān de xióngwěi zhuàngguān. Yǒu qìshì, yǒu qìpò!” Dāng qínshēng qūzhé jīyuè, jiézòu duǎncù shí, dǎcháirén shuō: “Zhè xuánlǜ biǎodá de shì bōtāo xiōngyǒng, lànghuā fēijiàn, qìgài fēifán!” Dāng qínshēng biànde qīngxīn liúchàng shí, dǎcháirén shuō: “Zhè xuánlǜ biǎodá de shì wújìn de liúshuǐ.” Yú Bóyá jīngxǐ wànfēn, guòqù méi rén néng tīngdǒng tā qínshēng de hányì, méi xiǎngdào zài zhè huāngliáng zhī dì, jìng mìdào zìjǐ jiǔxún-búyù de zhīyīn, bùjǐn néng lǐnghuì qí yì, hái néng lǐngwù qí shén.",
+        "meaning": "Người tiều phu nhận lời mời bước lên thuyền, nhìn thấy cây đàn của Du Bá Nha liền khen ngợi: “Đúng là cây đàn quý.” Tiếp đó lại kể ra nguồn gốc của cây dao cầm, khiến Du Bá Nha không khỏi nảy sinh lòng khâm phục. Sau đó Du Bá Nha lại diễn tấu vài khúc nhạc cho người tiều phu nghe, nhờ ông phân biệt ý tứ bên trong. Khi tiếng đàn của ông hùng tráng hào sảng, người tiều phu nói: “Giai điệu này thể hiện sự hùng vĩ tráng lệ của núi cao. Có khí thế, có khí phách!” Khi tiếng đàn dồn dập cao trào, tiết tấu ngắn gọn gấp gáp, người tiều phu nói: “Giai điệu này thể hiện sóng cả cuồn cuộn, bọt sóng tung tóe, khí khái phi phàm!” Khi tiếng đàn trở nên thanh thoát trôi chảy, người tiều phu nói: “Giai điệu này thể hiện dòng nước chảy bất tận.” Du Bá Nha mừng rỡ vô cùng, trước đây chưa từng có ai nghe hiểu hàm ý trong tiếng đàn của ông, không ngờ ở chốn hoang vắng này lại tìm được người tri âm bấy lâu tìm kiếm chẳng gặp, không những hiểu được ý nhạc mà còn thấu được cả cái thần của nhạc."
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "打柴人叫钟子期，两人在月下侃侃而谈，越谈越投机。黎明将至，钟子期告辞，并与俞伯牙约定，来年中秋还在这里相见。",
+        "pinyin": "Dǎcháirén jiào Zhōng Zǐqī, liǎng rén zài yuèxià kǎnkǎn ér tán, yuè tán yuè tóujī. Límíng jiāngzhì, Zhōng Zǐqī gàocí, bìng yǔ Yú Bóyá yuēdìng, láinián Zhōngqiū hái zài zhèlǐ xiāngjiàn.",
+        "meaning": "Người tiều phu tên là Chung Tử Kỳ, hai người dưới ánh trăng trò chuyện say sưa đĩnh đạc, càng nói chuyện càng tâm đầu ý hợp. Bình minh sắp tới, Chung Tử Kỳ cáo từ, đồng thời hẹn ước với Du Bá Nha sang năm vào dịp Trung thu sẽ lại gặp nhau ở nơi này."
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "第二年中秋这天，俞伯牙如约来到了老地方，从黄昏等到夜幕降临，一直不见钟子期到来，他有些沮丧，开始用琴声呼唤钟子期，可还是见不到钟子期的影子。该不是有了什么变故吧？俞伯牙焦急万分。",
+        "pinyin": "Dì-èr nián Zhōngqiū zhè tiān, Yú Bóyá rúyuē láidào le lǎodìfang, cóng huánghūn děngdào yèmù jiànglín, yìzhí bú jiàn Zhōng Zǐqī dàolái, tā yǒuxiē jǔsàng, kāishǐ yòng qínshēng hūhuàn Zhōng Zǐqī, kě háishi jiànbudào Zhōng Zǐqī de yǐngzi. Gāi bú shì yǒu le shénme biàngù ba? Yú Bóyá jiāojí wànfēn.",
+        "meaning": "Vào ngày Trung thu năm sau, Du Bá Nha đúng hẹn tìm đến chốn cũ, đợi từ lúc hoàng hôn cho đến khi màn đêm buông xuống vẫn chẳng thấy Chung Tử Kỳ tới, ông có chút chán nản thất vọng, bèn bắt đầu dùng tiếng đàn gọi Chung Tử Kỳ, nhưng vẫn không thấy bóng dáng Chung Tử Kỳ đâu. Chẳng lẽ đã xảy ra biến cố gì rồi sao? Du Bá Nha lo lắng đứng ngồi không yên."
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "第二天，俞伯牙向一位老人打听他的好友，老人告诉他，钟子期染病，逝世已有段时间了。临走前，他留下遗言，把坟墓修在江边，到八月十五，好听俞伯牙弹琴。老人的话使俞伯牙泪流不止，他来到钟子期坟前，弹了一曲《高山流水》，曲终，他把心爱的琴摔了个粉碎，悲伤地说：“琴向来是要弹给知音听的，如今我唯一的知音已不在人世，这琴还弹给谁听呢？”",
+        "pinyin": "Dì-èr tiān, Yú Bóyá xiàng yí wèi lǎorén dǎting tā de hǎoyǒu, lǎorén gàosu tā, Zhōng Zǐqī rǎnbìng, shìshì yǐ yǒu duàn shíjiān le. Línzǒu qián, tā liúxià yíyán, bǎ fénmù xiū zài jiāngbiān, dào Bāyuè Shíwǔ, hǎo tīng Yú Bóyá tánqín. Lǎorén de huà shǐ Yú Bóyá lèiliú bùzhǐ, tā láidào Zhōng Zǐqī fénqián, tán le yì qǔ “Gāoshān Liúshuǐ”, qǔ zhōng, tā bǎ xīn'ài de qín shuāi le ge fěnsuì, bēishāng de shuō: “Qín xiànglái shì yào tán gěi zhīyīn tīng de, rújīn wǒ wéiyī de zhīyīn yǐ bú zài rénshì, zhè qín hái tán gěi shéi tīng ne?”",
+        "meaning": "Ngày hôm sau, Du Bá Nha hỏi thăm một cụ già về người bạn tốt của mình, cụ già nói cho ông biết Chung Tử Kỳ mắc bệnh và đã qua đời được một khoảng thời gian rồi. Trước khi lâm chung, ông ấy để lại di ngôn hãy xây mộ bên bờ sông, để đến rằm tháng Tám tiện nghe Du Bá Nha gảy đàn. Lời của cụ già khiến Du Bá Nha nước mắt tuôn rơi không ngừng, ông đến trước mộ Chung Tử Kỳ, gảy một khúc “Cao Sơn Lưu Thủy”, khúc nhạc vừa dứt, ông đập nát tan tành cây đàn yêu quý của mình, đau buồn nói: “Đàn xưa nay vốn là để gảy cho tri âm nghe, nay người tri âm duy nhất của ta đã không còn trên cõi đời này nữa, cây đàn này còn biết gảy cho ai nghe đây?”"
+      },
+      {
+        "turn_id": "hsk6_unit28_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "故事有些凄凉，但两位知音的深情厚谊感动了后人，至今人们还用“知音”来形容朋友之间真挚而纯洁的情谊。",
+        "pinyin": "Gùshi yǒuxiē qīliáng, dàn liǎng wèi zhīyīn de shēnqíng-hòuyì gǎndòng le hòurén, zhìjīn rénmen hái yòng “zhīyīn” lái xíngróng péngyou zhījiān zhēnzhì ér chúnjié de qíngyì.",
+        "meaning": "Câu chuyện có phần thê lương, nhưng tình cảm sâu đậm của hai người tri âm đã làm cảm động người đời sau, cho đến tận ngày nay người ta vẫn dùng từ “tri âm” để miêu tả tình bạn chân thành và thuần khiết giữa những người bạn với nhau."
+      }
+    ]
+  }
+]

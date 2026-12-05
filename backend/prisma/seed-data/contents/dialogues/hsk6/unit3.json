@@ -1,0 +1,65 @@
+[
+  {
+    "dialogue_id": "hsk6_unit3_dialogue01",
+    "title": "Một hộp bánh Trung thu",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "清晨上班，走到公司楼下，迎面站着一位农民工模样的男人，他打量了我一番，到嘴边的话又不说了。我停住脚步，疑惑地问：“您有事吗？”他搓着手，迟疑地说：“有件事想拜托你。”",
+        "pinyin": "Qīngchén shàngbān, zǒudào gōngsī lóuxià, yíngmiàn zhànzhe yí wèi nóngmíngōng múyàng de nánrén, tā dǎliang le wǒ yì fān, dào zuǐbiān de huà yòu bù shuō le. Wǒ tíngzhù jiǎobù, yíhuò de wèn: “Nín yǒu shì ma?” Tā cuōzhe shǒu, chíyí de shuō: “Yǒu jiàn shì xiǎng bàituō nǐ.”",
+        "meaning": "Sáng sớm đi làm, vừa bước tới dưới tòa nhà công ty, đối diện tôi là một người đàn ông có dáng vẻ công nhân nhập cư đang đứng đó, ông ấy quan sát tôi một lượt, lời định nói ra đến cửa miệng lại thôi. Tôi dừng bước, nghi hoặc hỏi: “Bác có việc gì ạ?” Ông xoa xoa hai tay, ngập ngừng nói: “Có một việc muốn nhờ cô giúp.”"
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "“您说吧，只要能帮的，我一定帮。”这回轮到我打量他了：饱经沧桑的脸上流露出朴实；一双过于操劳的大手；胡须起码一个星期没刮了；南方口音。",
+        "pinyin": "“Nín shuō ba, zhǐyào néng bāng de, wǒ yídìng bāng.” Zhè huí lúndào wǒ dǎliang tā le: bǎojīng-cāngsāng de liǎnshang liúlùchū pǔshí; yì shuāng guòyú cāoláo de dà shǒu; húxū qǐmǎ yí ge xīngqī méi guā le; nánfāng kǒuyīn.",
+        "meaning": "“Bác cứ nói đi ạ, hễ việc gì giúp được cháu nhất định sẽ giúp.” Lần này đến lượt tôi quan sát ông: trên khuôn mặt dãi dầu sương gió toát lên vẻ chất phác thật thà; một đôi bàn tay to lớn vì lao động quá vất vả; râu ria ít nhất đã một tuần chưa cạo; nói giọng miền Nam."
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "果然，他来自南方的一个乡镇，原先是裁缝，现在在我们旁边的港口干活。他女儿在上海，中秋节快到了，要给他寄盒月饼，可他白天在工地，地址没法写，想请我帮他代收一下。",
+        "pinyin": "Guǒrán, tā láizì nánfāng de yí ge xiāngzhèn, yuánxiān shì cáifeng, xiànzài zài wǒmen pángbiān de gǎngkǒu gànhuó. Tā nǚ'ér zài Shànghǎi, Zhōngqiūjié kuài dào le, yào gěi tā jì hé yuèbǐng, kě tā báitiān zài gōngdì, dìzhǐ méifǎ xiě, xiǎng qǐng wǒ bāng tā dàishōu yíxià.",
+        "meaning": "Quả nhiên, ông đến từ một thị trấn nhỏ ở miền Nam, trước kia làm thợ may, hiện tại đang làm việc ở bến cảng ngay bên cạnh công ty chúng tôi. Con gái ông ở Thượng Hải, sắp đến Tết Trung thu nên muốn gửi cho ông một hộp bánh Trung thu, nhưng ban ngày ông làm ở công trường, không thể ghi địa chỉ nhận hàng, nên muốn nhờ tôi nhận hộ giúp một chút."
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "“这个忙好帮，您不怕我把收到的月饼给吃了？”我半开玩笑地说。他笑着说：“不会，你和我女儿一样，斯斯文文的，一看就读过书，心眼儿好，守信誉，怎么会欺骗我呢？”他说女儿念了硕士，有学位，在一家一流的公司上班，是个主管，还有助手，怎么也算得上是公司的骨干。”说起女儿，他满脸的骄傲。",
+        "pinyin": "“Zhège máng hǎo bāng, nín bú pà wǒ bǎ shōudào de yuèbǐng gěi chī le?” Wǒ bàn kāi wánxiào de shuō. Tā xiàozhe shuō: “Bú huì, nǐ hé wǒ nǚ'ér yíyàng, sīsīwénwén de, yí kàn jiù dúguo shū, xīnyǎnr hǎo, shǒu xìnyù, zěnme huì qīpiàn wǒ ne?” Tā shuō nǚ'ér niàn le shuòshì, yǒu xuéwèi, zài yì jiā yīliú de gōngsī shàngbān, shì ge zhǔguǎn, hái yǒu zhùshǒu, zěnme yě suàndeshàng shì gōngsī de gǔgàn.” Shuōqǐ nǚ'ér, tā mǎn liǎn de jiāo'ào.",
+        "meaning": "“Việc này dễ thôi ạ, bác không sợ cháu ăn mất hộp bánh Trung thu nhận được sao?” Tôi nửa đùa nửa thật nói. Ông cười đáp: “Không đâu, cô cũng giống như con gái tôi vậy, trông rất nhã nhặn lịch sự, nhìn qua là biết người có ăn có học, tốt bụng, giữ chữ tín, sao có thể lừa gạt tôi được chứ?” Ông kể con gái ông học thạc sĩ, có bằng cấp, đang làm việc ở một công ty hàng đầu, là quản lý, lại có cả trợ lý nữa, kiểu gì cũng xứng đáng là nhân vật trụ cột của công ty. Nhắc đến con gái, trên mặt ông tràn ngập vẻ tự hào."
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "我记下了他的电话，给了他一张我的名片。他小心翼翼地收起来，满怀喜悦地走了。",
+        "pinyin": "Wǒ jìxià le tā de diànhuà, gěi le tā yì zhāng wǒ de míngpiàn. Tā xiǎoxīn-yìyì de shōu qǐlái, mǎnhuái xǐyuè de zǒu le.",
+        "meaning": "Tôi ghi lại số điện thoại của ông, rồi đưa cho ông một tấm danh thiếp của mình. Ông cẩn thận cất kỹ, lòng tràn đầy niềm vui sướng ra về."
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "第三天中午，我收到了一个重重的包裹，发件人叫“张心悦”。我马上拨打张师傅的电话，却无人接听，给他发短信，他也不回，直到下班，仍旧没有音信。",
+        "pinyin": "Dì-sān tiān zhōngwǔ, wǒ shōudào le yí ge zhòngzhòng de bāoguǒ, fājiànrén jiào “Zhāng Xīnyuè”. Wǒ mǎshàng bōdǎ Zhāng shīfu de diànhuà, què wú rén jiētīng, gěi tā fā duǎnxìn, tā yě bù huí, zhídào xiàbān, réngjiù méiyǒu yīnxìn.",
+        "meaning": "Trưa ngày thứ ba, tôi nhận được một bưu kiện nặng trĩu, người gửi tên là “Trương Tâm Duyệt”. Tôi lập tức gọi điện cho bác Trương nhưng không có ai nghe máy, nhắn tin cho bác cũng không thấy trả lời, cho đến lúc tan làm vẫn bặt vô âm tín."
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "我心里隐约有些不安，抱着包裹就往工地跑，找了一位工人，请他帮忙找张师傅。一会儿，浑身汗水的张师傅来了。他见了我又是道歉又是感谢，说今天特别忙，手机没电了都不知道。说着就要拆包裹，非要请我吃月饼不可。我说家里什么馅儿的月饼都有，还是赶快给女儿打电话吧。",
+        "pinyin": "Wǒ xīnli yǐnyuē yǒuxiē bù'ān, bàozhe bāoguǒ jiù wǎng gōngdì pǎo, zhǎo le yí wèi gōngrén, qǐng tā bāngmáng zhǎo Zhāng shīfu. Yíhuìr, húnshēn hànshuǐ de Zhāng shīfu lái le. Tā jiàn le wǒ yòu shì dàoqiàn yòu shì gǎnxiè, shuō jīntiān tèbié máng, shǒujī méi diàn le dōu bù zhīdào. Shuōzhe jiù yào chāi bāoguǒ, fēi yào qǐng wǒ chī yuèbǐng bùkě. Wǒ shuō jiāli shénme xiànr de yuèbǐng dōu yǒu, háishi gǎnkuài gěi nǚ'ér dǎ diànhuà ba.",
+        "meaning": "Trong lòng tôi mơ hồ cảm thấy bất an, liền ôm bưu kiện chạy thẳng ra công trường, tìm một người công nhân nhờ gọi giúp bác Trương. Một lát sau, bác Trương người đẫm mồ hôi bước tới. Vừa thấy tôi, bác hết xin lỗi lại cảm ơn rối rít, bảo hôm nay bận quá nên điện thoại hết pin lúc nào cũng không hay biết. Nói rồi bác định mở bưu kiện ra, nhất quyết mời tôi ăn bánh Trung thu cho bằng được. Tôi bảo ở nhà tôi bánh nhân gì cũng có rồi, bác mau gọi điện báo cho con gái thì hơn."
+      },
+      {
+        "turn_id": "hsk6_unit3_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "电话通了，张师傅满脸慈爱，笑得别提多灿烂了：“心心，月饼爸爸收到了，……我身体好着呢，别惦记，好好工作，别给爸爸丢人啊……”讲完电话，张师傅还没忘了向我炫耀他的女儿，“要面子着呢，从来没有辜负过我的期望。”看得出，女儿是他的幸福。",
+        "pinyin": "Diànhuà tōng le, Zhāng shīfu mǎn liǎn cí'ài, xiào de biétí duō cànlàn le: “Xīnxīn, yuèbǐng bàba shōudào le, …… wǒ shēntǐ hǎo zhe ne, bié diànjì, hǎohāo gōngzuò, bié gěi bàba diūrén a……” Jiǎngwán diànhuà, Zhāng shīfu hái méi wàng le xiàng wǒ xuànyào tā de nǚ'ér, “Yào miànzi zhe ne, cónglái méiyǒu gūfùguo wǒ de qīwàng.” Kàndechū, nǚ'ér shì tā de xìngfú.",
+        "meaning": "Điện thoại kết nối được, khuôn mặt bác Trương tràn đầy vẻ hiền từ yêu thương, nụ cười rạng rỡ không sao tả xiết: “Tâm Tâm à, bố nhận được bánh Trung thu rồi, ... sức khỏe bố tốt lắm, con đừng lo lắng, cứ làm việc cho tốt, đừng làm mất mặt bố nhé...” Nói chuyện điện thoại xong, bác Trương vẫn không quên khoe với tôi về cô con gái của mình: “Con bé sĩ diện lắm, chưa bao giờ phụ lòng kỳ vọng của tôi.” Có thể thấy rõ, con gái chính là niềm hạnh phúc lớn nhất của bác."
+      }
+    ]
+  }
+]

@@ -1691,7 +1691,8 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     </div>
                   )}
 
-                  {/* Khung trực quan 4 thanh điệu Pinyin */}
+                  {/* Khung trực quan 4 thanh điệu Pinyin (chỉ hiển thị ở HSK 1 theo quy chuẩn giáo trình) */}
+                  {courseLevelKey === 'HSK1' ? (
                   <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
@@ -1772,6 +1773,15 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       </div>
                     )}
                   </div>
+                  ) : (
+                    grammarBlocks.length === 0 &&
+                    (!lesson.grammars || lesson.grammars.length === 0) &&
+                    (!lesson.sentencePatterns || lesson.sentencePatterns.length === 0) && (
+                      <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-center text-sm text-[#57534E] dark:text-slate-300">
+                        Nội dung trọng tâm của bài này nằm ở hội thoại và từ vựng. Bấm Tiếp tục để sang phần tập viết.
+                      </div>
+                    )
+                  )}
                 </motion.div>
               )}
 

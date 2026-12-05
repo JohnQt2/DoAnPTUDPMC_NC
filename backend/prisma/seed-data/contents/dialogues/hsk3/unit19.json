@@ -1,0 +1,156 @@
+[
+  {
+    "dialogue_id": "hsk3_unit19_dialogue01",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit19_dialogue01_turn01",
+        "speaker": "爸爸",
+        "hanzi": "女儿最近喜欢把头发放在耳朵后面，你知道为什么吗？",
+        "pinyin": "Nǚ'ér zuìjìn xǐhuan bǎ tóufa fàng zài ěrduo hòumiàn, nǐ zhīdào wèi shénme ma?",
+        "meaning": "Gần đây con gái thích vén tóc ra sau tai, em có biết tại sao không?"
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue01_turn02",
+        "speaker": "妈妈",
+        "hanzi": "这样可以使她的脸看上去漂亮一些。",
+        "pinyin": "Zhèyàng kěyǐ shǐ tā de liǎn kàn shàngqù piàoliang yìxiē.",
+        "meaning": "Làm như vậy có thể khiến khuôn mặt của con bé trông xinh xắn hơn một chút."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue01_turn03",
+        "speaker": "爸爸",
+        "hanzi": "我最近觉得她和以前不太一样了。",
+        "pinyin": "Wǒ zuìjìn juéde tā hé yǐqián bú tài yíyàng le.",
+        "meaning": "Gần đây anh cảm thấy con bé không giống với trước đây nữa rồi."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue01_turn04",
+        "speaker": "妈妈",
+        "hanzi": "女儿变化不小，她小时候喜欢短头发，像男孩子一样。",
+        "pinyin": "Nǚ'ér biànhuà bù xiǎo, tā xiǎo shíhou xǐhuan duǎn tóufa, xiàng nánháizi yíyàng.",
+        "meaning": "Con gái thay đổi không nhỏ đâu, hồi nhỏ con bé thích tóc ngắn, giống như con trai vậy."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue01_turn05",
+        "speaker": "爸爸",
+        "hanzi": "我也想起来了。她现在慢慢地开始像个女孩子了。",
+        "pinyin": "Wǒ yě xiǎng qǐlái le. Tā xiànzài mànmàn de kāishǐ xiàng ge nǚháizi le.",
+        "meaning": "Anh cũng nhớ ra rồi. Bây giờ con bé đang dần dần bắt đầu giống một cô gái rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit19_dialogue02",
+    "title": "Đang xem ảnh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit19_dialogue02_turn01",
+        "speaker": "小丽",
+        "hanzi": "上次我们参加骑马比赛的照片，我选了几张洗出来了。",
+        "pinyin": "Shàng cì wǒmen cānjiā qí mǎ bǐsài de zhàopiàn, wǒ xuǎn le jǐ zhāng xǐ chūlái le.",
+        "meaning": "Ảnh chụp lần trước chúng ta tham gia cuộc thi cưỡi ngựa, tôi đã chọn vài tấm rửa ra rồi đây."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue02_turn02",
+        "speaker": "同事",
+        "hanzi": "快给我看看。骑得最快的这位是谁？",
+        "pinyin": "Kuài gěi wǒ kànkan. Qí de zuì kuài de zhè wèi shì shéi?",
+        "meaning": "Mau cho tôi xem nào. Vị cưỡi nhanh nhất này là ai thế?"
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue02_turn03",
+        "speaker": "小丽",
+        "hanzi": "你没看出来吗？他是小刚啊。",
+        "pinyin": "Nǐ méi kàn chūlái ma? Tā shì Xiǎogāng a.",
+        "meaning": "Bạn không nhận ra à? Anh ấy là Tiểu Cương đấy."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue02_turn04",
+        "speaker": "同事",
+        "hanzi": "怎么看上去跟现在不太一样？",
+        "pinyin": "Zěnme kàn shàngqù gēn xiànzài bú tài yíyàng?",
+        "meaning": "Sao trông không giống với bây giờ lắm nhỉ?"
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue02_turn05",
+        "speaker": "小丽",
+        "hanzi": "他上班穿西服、衬衫，比赛的时候穿的是运动服。",
+        "pinyin": "Tā shàngbān chuān xīfú, chènshān, bǐsài de shíhou chuān de shì yùndòngfú.",
+        "meaning": "Anh ấy đi làm mặc âu phục, áo sơ mi, còn lúc thi đấu thì mặc đồ thể thao."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue02_turn06",
+        "speaker": "同事",
+        "hanzi": "他今天穿蓝西服，看上去像40多岁，还是穿运动服让他更年轻。",
+        "pinyin": "Tā jīntiān chuān lán xīfú, kàn shàngqù xiàng sìshí duō suì, háishi chuān yùndòngfú ràng tā gèng niánqīng.",
+        "meaning": "Hôm nay anh ấy mặc bộ âu phục màu xanh dương, trông giống như hơn 40 tuổi, vẫn là mặc đồ thể thao khiến anh ấy trẻ trung hơn."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit19_dialogue03",
+    "title": "Tại nhà chị Lệ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit19_dialogue03_turn01",
+        "speaker": "朋友",
+        "hanzi": "我们一年没见面了吧？",
+        "pinyin": "Wǒmen yì nián méi jiànmiàn le ba?",
+        "meaning": "Chúng ta một năm rồi chưa gặp nhau nhỉ?"
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue03_turn02",
+        "speaker": "小丽",
+        "hanzi": "听说你都有女儿了？她多大了？",
+        "pinyin": "Tīngshuō nǐ dōu yǒu nǚ'ér le? Tā duō dà le?",
+        "meaning": "Nghe nói cậu có con gái rồi à? Bé được bao nhiêu tuổi rồi?"
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue03_turn03",
+        "speaker": "朋友",
+        "hanzi": "她去年秋天出生的，刚过完一岁生日。",
+        "pinyin": "Tā qùnián qiūtiān chūshēng de, gāng guòwán yí suì shēngrì.",
+        "meaning": "Con bé sinh vào mùa thu năm ngoái, vừa mới đón sinh nhật một tuổi xong."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue03_turn04",
+        "speaker": "小丽",
+        "hanzi": "她喜欢什么？我送给她。",
+        "pinyin": "Tā xǐhuan shénme? Wǒ sòng gěi tā.",
+        "meaning": "Bé thích gì? Để tớ tặng cho bé."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue03_turn05",
+        "speaker": "朋友",
+        "hanzi": "她就喜欢听她爸爸学鸟叫。哭的时候，只要他爸爸学小鸟叫，她马上就安静下来了。",
+        "pinyin": "Tā jiù xǐhuan tīng tā bàba xué niǎo jiào. Kū de shíhou, zhǐyào tā bàba xué xiǎoniǎo jiào, tā mǎshàng jiù ānjìng xiàlái le.",
+        "meaning": "Con bé chỉ thích nghe bố nó bắt chước tiếng chim hót thôi. Lúc khóc, chỉ cần bố nó giả tiếng chim nhỏ hót là con bé im lặng ngay lập tức."
+      },
+      {
+        "turn_id": "hsk3_unit19_dialogue03_turn06",
+        "speaker": "小丽",
+        "hanzi": "啊？这个礼物我没办法送。",
+        "pinyin": "À? Zhège lǐwù wǒ méi bànfǎ sòng.",
+        "meaning": "Hả? Món quà này thì tớ chịu không tặng được rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit19_dialogue04",
+    "title": "Bài đọc",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit19_dialogue04_turn01",
+        "speaker": "Narrator",
+        "hanzi": "这次旅游，我去了不少地方，每个地方都让我非常难忘。我先去看了黄河，黄河是中国有名的大河，我坐在船上，一边看一边照相。一路上经过了很多地方，每个地方都不一样。我想快点儿把照片发给大家，叫朋友们也高兴高兴。",
+        "pinyin": "Zhè cì lǚyóu, wǒ qù le bù shǎo dìfang, měi ge dìfang dōu ràng wǒ fēicháng nánwàng. Wǒ xiān qù kàn le Huáng Hé, Huáng Hé shì Zhōngguó yǒumíng de dà hé, wǒ zuò zài chuán shang, yìbiān kàn yìbiān zhàoxiàng. Yílù shang jīngguò le hěn duō dìfang, měi ge dìfang dōu bù yíyàng. Wǒ xiǎng kuài diǎnr bǎ zhàopiàn fā gěi dàjiā, jiào péngyoumen yě gāoxìng gāoxìng.",
+        "meaning": "Chuyến du lịch lần này, tôi đã đi không ít nơi, mỗi nơi đều khiến tôi vô cùng khó quên. Đầu tiên tôi đi ngắm sông Hoàng Hà, Hoàng Hà là con sông lớn nổi tiếng của Trung Quốc, tôi ngồi trên thuyền, vừa ngắm cảnh vừa chụp ảnh. Trên suốt dọc đường đã đi ngang qua rất nhiều nơi, mỗi nơi đều không giống nhau. Tôi muốn mau chóng gửi ảnh cho mọi người, để bạn bè cũng vui lây."
+      }
+    ]
+  }
+]

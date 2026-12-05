@@ -15,9 +15,10 @@ pipeline {
     }
 
     environment {
-        APP_ROOT    = '/var/www/hanzi4u'
-        API_SERVICE = 'hanzi4u-api'
-        HEALTH_URL  = 'http://127.0.0.1:5000/api/v1/health'
+        APP_ROOT     = '/var/www/hanzi4u'
+        API_SERVICE  = 'hanzi4u-api'
+        HEALTH_URL   = 'http://127.0.0.1:5000/api/v1/health'
+        NODE_OPTIONS = '--max-old-space-size=768'
     }
 
     stages {
@@ -28,7 +29,7 @@ pipeline {
         stage('Build Backend') {
             steps {
                 dir('backend') {
-                    sh 'npm ci'
+                    sh 'npm ci --prefer-offline'
                     sh 'npx prisma generate'
                     sh 'npm run build'
                 }
@@ -38,7 +39,7 @@ pipeline {
         stage('Build Frontend') {
             steps {
                 dir('frontend') {
-                    sh 'npm ci'
+                    sh 'npm ci --prefer-offline'
                     sh 'npm run build'
                 }
             }
@@ -49,7 +50,7 @@ pipeline {
                 sh '''
                     set -e
                     echo "==> Copy backend"
-                    mkdir -p "$APP_ROOT/backend/uploads/exams"
+                    mkdir -p "$APP_ROOT/backend/uploads/exams" "$APP_ROOT/backend/uploads/tts-cache"
                     rsync -a --delete backend/dist/         "$APP_ROOT/backend/dist/"
                     rsync -a --delete backend/node_modules/ "$APP_ROOT/backend/node_modules/"
                     rsync -a --delete backend/prisma/       "$APP_ROOT/backend/prisma/"
@@ -61,6 +62,9 @@ pipeline {
                     fi
                     cd "$APP_ROOT/backend"
                     npx prisma db push --skip-generate --accept-data-loss
+                    echo "==> Seed HSK 1-6 curriculum & Practice CMS (idempotent)"
+                    node dist/scripts/seed-hsk-curriculum.js
+                    node dist/scripts/seed-practice.js
                     cd -
 
                     echo "==> Restart API"

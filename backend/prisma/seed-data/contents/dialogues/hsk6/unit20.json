@@ -1,0 +1,79 @@
+[
+  {
+    "dialogue_id": "hsk6_unit20_dialogue01",
+    "title": "Ổ gà vàng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "姥姥住的村东池塘畔有一块椭圆形的大石头。那石头中间凹陷，像个鸡窝，村里人叫它金鸡窝。",
+        "pinyin": "Lǎolao zhù de cūn dōng chítáng pàn yǒu yí kuài tuǒyuánxíng de dà shítou. Nà shítou zhōngjiān āoxiàn, xiàng ge jīwō, cūnlǐ rén jiào tā Jīnjīwō.",
+        "meaning": "Bên bờ ao phía đông ngôi làng bà ngoại tôi sống có một tảng đá lớn hình bầu dục. Tảng đá đó lõm ở giữa, trông giống như một cái ổ gà, người trong làng gọi nó là Ổ gà vàng."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "金鸡窝外表有些古怪，红色的石头，上面镶嵌着些不同色彩、不同形状、或坚硬或不十分坚硬的小石头，像件工艺品，很是美观别致。",
+        "pinyin": "Jīnjīwō wàibiǎo yǒuxiē gǔguài, hóngsè de shítou, shàngmiàn xiāngqiànzhe xiē bùtóng sècǎi, bùtóng xíngzhuàng, huò jiānyìng huò bù shífēn jiānyìng de xiǎo shítou, xiàng jiàn gōngyìpǐn, hěn shì měiguān biézhì.",
+        "meaning": "Ổ gà vàng có vẻ ngoài hơi kỳ dị, là tảng đá màu đỏ, bên trên khảm nạm những viên đá nhỏ khác màu sắc, khác hình dạng, hoặc cứng rắn hoặc không cứng rắn cho lắm, trông giống như một món đồ thủ công mỹ nghệ, rất đẹp mắt và độc đáo."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "我们小时候都喜欢坐在石头上，把脚浸泡在水里。老人们见了，就会责怪：“嗨，坐在金鸡窝上，想干吗呀！”我被说得糊涂，就去问姥姥，这才得知那个久远的传说。",
+        "pinyin": "Wǒmen xiǎoshíhou dōu xǐhuan zuò zài shítou shang, bǎ jiǎo jìnpào zài shuǐ lǐ. Lǎorenmen jiàn le, jiù huì zéguài: “Hēi, zuò zài Jīnjīwō shang, xiǎng gànmá ya!” Wǒ bèi shuō de hútu, jiù qù wèn lǎolao, zhè cái dézhī nàge jiǔyuǎn de chuánshuō.",
+        "meaning": "Hồi nhỏ chúng tôi đều thích ngồi trên tảng đá đó, ngâm chân dưới nước. Người lớn tuổi trông thấy liền trách mắng: “Này, ngồi lên Ổ gà vàng làm gì thế hả!” Tôi bị mắng đến mù mờ không hiểu gì, bèn đi hỏi bà ngoại, lúc này mới biết được truyền thuyết xa xưa ấy."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "姥爷祖父的祖父宋家有几兄弟，大家起早贪黑，废寝忘食，勤劳加勤俭，日子过得还算富裕。",
+        "pinyin": "Lǎoye zǔfù de zǔfù Sòng jiā yǒu jǐ xiōngdì, dàjiā qǐzǎo-tānhēi, fèiqǐn-wàngshí, qínláo jiā qínjiǎn, rìzi guò de hái suàn fùyù.",
+        "meaning": "Cụ cố của ông ngoại tôi là nhà họ Tống có mấy anh em, mọi người thức khuya dậy sớm, quên ăn quên ngủ, cần cù cộng thêm cần kiệm, cuộc sống trôi qua cũng coi như sung túc."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "农历年将近，宋家三祖爷早早下了地，突然看到了一窝小鸡。那小鸡仿佛刚出窝没几天，况且是乌黑乌黑的身子，可爱极了，跟随着母鸡，四处寻觅，像是在找食。",
+        "pinyin": "Nónglì nián jiāngjìn, Sòng jiā Sānzǔyé zǎozǎo xià le dì, tūrán kàndào le yì wō xiǎojī. Nà xiǎojī fǎngfú gāng chūwō méi jǐ tiān, kuàngqiě shì wūhēi wūhēi de shēnzi, kě'ài jí le, gēnsuízhe mǔjī, sìchù xúnmì, xiàng shì zài zhǎo shí.",
+        "meaning": "Tết Âm lịch sắp tới gần, cụ ông thứ ba nhà họ Tống ra đồng từ sáng sớm, bỗng nhiên nhìn thấy một ổ gà con. Đàn gà con đó dường như mới rời ổ được vài ngày, hơn nữa thân hình lại đen thui đen sẫm, vô cùng đáng yêu, đi theo sau gà mẹ, tìm kiếm khắp nơi, trông như đang đi kiếm mồi."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "三祖爷颇感诧异，大冬天的，这里离村子又远，分明不该有这么小的鸡仔呀！三祖爷去捉小鸡，小鸡想隐蔽自己，跑着往干草丛里扎。三祖爷顺手拣起一块砖撇过去，一下砸中了一只小鸡。小鸡就地打了个滚，瞬间变成了一块金子。这时候，老母鸡急了，跳起来在三祖爷膝盖下边就是一口，三祖爷疼得要命，哼哼着，路也走不动了，只好拣个树枝当拐杖拄着，一瘸一拐地回了家。",
+        "pinyin": "Sānzǔyé pō gǎn chàyì, dà dōngtiān de, zhèlǐ lí cūnzi yòu yuǎn, fēnmíng bù gāi yǒu zhème xiǎo de jīzǎi ya! Sānzǔyé qù zhuō xiǎojī, xiǎojī xiǎng yǐnbì zìjǐ, pǎozhe wǎng gāncǎocóng lǐ zhā. Sānzǔyé shùnshǒu jiǎnqǐ yí kuài zhuān piē guòqù, yíxià zázhòng le yì zhī xiǎojī. Xiǎojī jiùdì dǎ le ge gǔn, shùnjiān biànchéng le yí kuài jīnzi. Zhè shíhou, lǎomǔjī jí le, tiào qǐlái zài Sānzǔyé xīgài xiàbian jiù shì yì kǒu, Sānzǔyé téng de yàomìng, hēnghengzhe, lù yě zǒubudòng le, zhǐhǎo jiǎn ge shùzhī dāng guǎizhàng zhǔzhe, yìqué-yìguǎi de huí le jiā.",
+        "meaning": "Cụ Ba cảm thấy rất đỗi kinh ngạc, giữa mùa đông giá rét thế này, nơi đây lại cách xa làng, rõ ràng không thể có đàn gà con nhỏ xíu như vậy được! Cụ Ba bèn đi bắt gà con, lũ gà con muốn ẩn nấp, chạy chui tọt vào bụi cỏ khô. Cụ Ba tiện tay nhặt một viên gạch ném tới, trúng ngay một con gà con. Con gà con lăn một vòng ngay tại chỗ, trong chớp mắt biến thành một thỏi vàng. Lúc này, gà mẹ cuống lên, nhảy phốc lên mổ một phát vào ngay dưới đầu gối cụ Ba, cụ Ba đau điếng người, rên hừ hừ, bước cũng không đi nổi nữa, đành phải nhặt một cành cây làm gậy chống, tập tễnh đi về nhà."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "回到家，三祖爷把事情跟家里人一说，大家赶到地里，可怎么也找不着那窝鸡。大家开始在附近挖掘，挖了个大坑，结果还是没有看到鸡，只是挖出了那块像鸡窝一样的大石头。他们把那石头抬回村里，因为形状不规则，派不上什么用场，最后就扔在了池塘边。",
+        "pinyin": "Huídào jiā, Sānzǔyé bǎ shìqing gēn jiālǐ rén yì shuō, dàjiā gǎndào dì lǐ, kě zěnme yě zhǎobuzháo nà wō jī. Dàjiā kāishǐ zài fùjìn wājué, wā le ge dà kēng, jiéguǒ háishi méiyǒu kàndào jī, zhǐshì wāchū le nà kuài xiàng jīwō yíyàng de dà shítou. Tāmen bǎ nà shítou táihuí cūnlǐ, yīnwèi xíngzhuàng bù guīzé, pàibushàng shénme yòngchǎng, zuìhòu jiù rēng zài le chítáng biān.",
+        "meaning": "Về đến nhà, cụ Ba vừa kể lại sự tình cho người trong nhà nghe, mọi người liền vội vã chạy ra đồng, nhưng tìm kiểu gì cũng không thấy ổ gà ấy đâu. Mọi người bắt đầu đào bới xung quanh, đào một cái hố rất to, kết quả vẫn không thấy gà đâu, chỉ đào lên được tảng đá lớn giống hệt cái ổ gà kia. Họ khiêng tảng đá đó về làng, vì hình dáng không ngay ngắn vuông vức nên chẳng dùng vào việc gì được, cuối cùng bèn vứt ở bên bờ ao."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "三祖爷受伤的腿一直发炎，疼得下不了床。一个身强力壮的小伙子，咋能光躺在床上呢？三祖爷只好用那金子换了钱去看病。还算侥幸，金子换来的钱用完了，三祖爷的腿也好了。三祖爷尝到了久病不愈的滋味，后来逢人就说，真是得不偿失，早知道这样，宁肯当初不搭理那窝小鸡。",
+        "pinyin": "Sānzǔyé shòushāng de tuǐ yìzhí fāyán, téng de xiàbuliǎo chuáng. Yí ge shēnqiáng-lìzhuàng de xiǎohuǒzi, zǎ néng guāng tǎng zài chuáng shang ne? Sānzǔyé zhǐhǎo yòng nà jīnzi huàn le qián qù kànbìng. Hái suàn jiǎoxìng, jīnzi huànlái de qián yòngwán le, Sānzǔyé de tuǐ yě hǎo le. Sānzǔyé chángdào le jiǔbìng-búyù de zīwèi, hòulái féng rén jiù shuō, zhēn shì débùchángshī, zǎo zhīdào zhèyàng, nìngkěn dāngchū bù dāli nà wō xiǎojī.",
+        "meaning": "Cái chân bị thương của cụ Ba cứ sưng viêm mãi, đau đến mức không xuống nổi giường. Một chàng trai trẻ khỏe mạnh cường tráng, làm sao có thể suốt ngày nằm bẹp trên giường được chứ? Cụ Ba đành phải đem thỏi vàng đó đổi lấy tiền để đi chữa bệnh. Cũng còn may mắn, tiền đổi từ vàng vừa tiêu hết thì chân của cụ Ba cũng khỏi hẳn. Cụ Ba đã nếm trải mùi vị bệnh tật dai dẳng mãi không khỏi, sau này hễ gặp ai cũng nói, đúng là được một mất mười, biết trước thế này, thà rằng ban đầu đừng để ý tới ổ gà con đó còn hơn."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "三祖爷的故事告诫后人，做人不要欲望太多，不要贪婪。东西不是你的就不要去争夺，就是争来，也守不住。倒不如付出一分努力，得到一分收获，过平稳和顺的日子。",
+        "pinyin": "Sānzǔyé de gùshi gàojiè hòurén, zuòrén búyào yùwàng tài duō, búyào tānlán. Dōngxi bú shì nǐ de jiù búyào qù zhēngduó, jiùshì zhēnglái, yě shǒubuzhù. Dàobùrú fùchū yì fēn nǔlì, dédào yì fēn shōuhuò, guò píngwěn héshùn de rìzi.",
+        "meaning": "Câu chuyện của cụ Ba răn dạy con cháu đời sau rằng, làm người đừng nên có quá nhiều dục vọng, đừng tham lam. Thứ gì không phải của mình thì đừng đi tranh giành, cho dù có giành được thì cũng chẳng giữ nổi. Chi bằng bỏ ra một phần công sức, nhận lại một phần thành quả, sống những tháng ngày bình yên suôn sẻ."
+      },
+      {
+        "turn_id": "hsk6_unit20_dialogue01_turn10",
+        "speaker": "Narrator",
+        "hanzi": "后来，三祖爷的故事传了一代又一代，宋家的子孙也有做了官的，但没有人敢贪污、贿赂、不择手段，因为他们心里都有一个“金鸡窝”。",
+        "pinyin": "Hòulái, Sānzǔyé de gùshi chuán le yí dài yòu yí dài, Sòng jiā de zǐsūn yě yǒu zuò le guān de, dàn méiyǒu rén gǎn tānwū, huìlù, bùzé-shǒuduàn, yīnwèi tāmen xīnlǐ dōu yǒu yí ge “Jīnjīwō”.",
+        "meaning": "Về sau, câu chuyện của cụ Ba được truyền từ đời này sang đời khác, con cháu nhà họ Tống cũng có người ra làm quan, nhưng không một ai dám tham ô, hối lộ, bất chấp mọi thủ đoạn, bởi vì trong lòng họ ai nấy đều khắc ghi một chiếc “Ổ gà vàng”."
+      }
+    ]
+  }
+]

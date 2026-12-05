@@ -290,7 +290,7 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
               >
                 <UserAvatar avatarUrl={user.avatarUrl} displayName={user.displayName} size="sm" />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#1C1917] truncate">{user.displayName}</p>
+                  <p className="text-xs font-bold text-[#1C1917] truncate">{user.displayName || user.email}</p>
                   <p className="text-[10px] text-[#78716C] truncate">
                     {isAdmin
                       ? isSuperAdmin

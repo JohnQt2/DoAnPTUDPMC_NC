@@ -1,0 +1,30 @@
+[
+  {
+    "dialogue_id": "hsk5_unit32_dialogue01",
+    "title": "Bảo vệ môi trường từ những việc nhỏ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit32_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "近百年来，随着现代工业的飞速发展，大型工厂不断增加，汽车尾气排放和森林砍伐现象日益严重，地震、洪水等自然灾害也频繁引发人们的不安。",
+        "pinyin": "Jìn bǎi nián lái, suízhe xiàndài gōngyè de fēisù fāzhǎn, dàxíng gōngchǎng búduàn zēngjiā, qìchē wěiqì páifàng hé sēnlín kǎnfá xiànxiàng rìyì yánzhòng, dìzhèn, hóngshuǐ děng zìrán zāihài yě pínfán yǐnfā rénmen de bù'ān.",
+        "meaning": "Gần một thế kỷ nay, cùng với sự phát triển nhanh chóng của nền công nghiệp hiện đại, các nhà máy quy mô lớn không ngừng gia tăng, hiện tượng xả khí thải ô tô và chặt phá rừng ngày càng nghiêm trọng, thiên tai như động đất, lũ lụt cũng liên tiếp gây nên nỗi bất an cho con người."
+      },
+      {
+        "turn_id": "hsk5_unit32_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "有关部门公布的数据表明，人类活动与自然生态有着密切的关系。保护人类赖以生存的地球，绝不能只停留在口头幻想上，而要靠每个人实实在在地做出贡献。",
+        "pinyin": "Yǒuguān bùmén gōngbù de shùjù biǎomíng, rénlèi huódòng yǔ zìrán shēngtài yǒuzhe mìqiè de guānxi. Bǎohù rénlèi làiyǐ shēngcún de dìqiú, jué bù néng zhǐ tíngliú zài kǒutóu huànxiǎng shang, ér yào kào měi ge rén shíshí-zàizài de zuòchū gòngxiàn.",
+        "meaning": "Số liệu do các cơ quan hữu quan công bố cho thấy hoạt động của con người có mối quan hệ mật thiết với sinh thái tự nhiên. Việc bảo vệ Trái Đất — nơi con người dựa vào để sinh tồn — tuyệt đối không thể chỉ dừng lại ở ảo tưởng đầu môi mà phải dựa vào đóng góp thiết thực của mỗi cá nhân."
+      },
+      {
+        "turn_id": "hsk5_unit32_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "在日常生活中，我们应当尽量减少一次性用品的浪费，做好废品回收分类，绿色出行。这种积极的环保行动正在鼓舞越来越多的人参与进来，让生态环境逐步改善。",
+        "pinyin": "Zài rícháng shēnghuó zhōng, wǒmen yīngdāng jǐnliàng jiǎnshǎo yícìxìng yòngpǐn de làngfèi, zuòhǎo fèipǐn huíshōu fēnlèi, lǜsè chūxíng. Zhè zhǒng jījí de huánbǎo xíngdòng zhèngzài gǔwǔ yuèláiyuè duō de rén cānyù jìnlái, ràng shēngtài huánjìng zhúbù gǎishàn.",
+        "meaning": "Trong sinh hoạt hằng ngày, chúng ta nên cố gắng hết sức giảm thiểu sự lãng phí đồ dùng một lần, thực hiện tốt việc phân loại tái chế phế liệu và di chuyển xanh. Hành động bảo vệ môi trường tích cực này đang cổ vũ ngày càng nhiều người tham gia, giúp môi trường sinh thái từng bước được cải thiện."
+      }
+    ]
+  }
+]

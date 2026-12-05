@@ -99,88 +99,83 @@ input[type='submit'],
    WARM XUAN-PAPER & PORCELAIN LIQUID GLASS — UNIFIED WITH GUEST EDITORIAL THEME
    ═══════════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* Complete Translucent Warm Porcelain Liquid Glass Panel (120fps scroll-optimized blur) */
+  /* Complete Translucent Warm Porcelain Panel (Zero heavy blur overdraw for silky 60-120fps scrolling) */
   .glass-light {
     background: linear-gradient(
       142deg,
-      rgba(252, 251, 248, 0.88) 0%,
-      rgba(255, 254, 251, 0.74) 50%,
-      rgba(250, 246, 239, 0.84) 100%
+      rgba(255, 254, 251, 0.94) 0%,
+      rgba(253, 251, 247, 0.90) 50%,
+      rgba(250, 246, 239, 0.93) 100%
     );
-    backdrop-filter: blur(10px) saturate(135%);
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
     border: 1px solid rgba(28, 25, 23, 0.08);
     box-shadow:
-      0 12px 30px -12px rgba(28, 25, 23, 0.085),
-      0 3px 10px -3px rgba(196, 30, 58, 0.035),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-      inset 0 -1px 2px rgba(212, 160, 23, 0.07);
+      0 8px 24px -12px rgba(28, 25, 23, 0.08),
+      0 2px 8px -3px rgba(196, 30, 58, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Ultra-Light 120fps Porcelain Glass for Dense Grids (Vocab, Pinyin, Hanzi) */
+  /* Ultra-Light 120fps Porcelain Card for Dense Grids (Vocab, Pinyin, Hanzi) */
   .glass-card-grid {
     background: linear-gradient(
       145deg,
-      rgba(252, 251, 248, 0.92) 0%,
-      rgba(255, 254, 251, 0.80) 52%,
-      rgba(250, 246, 239, 0.88) 100%
+      rgba(255, 254, 251, 0.96) 0%,
+      rgba(252, 250, 246, 0.92) 52%,
+      rgba(250, 246, 239, 0.94) 100%
     );
-    backdrop-filter: blur(6px) saturate(125%);
-    -webkit-backdrop-filter: blur(6px) saturate(125%);
     border: 1px solid rgba(28, 25, 23, 0.08);
     box-shadow:
-      0 8px 22px -10px rgba(28, 25, 23, 0.08),
-      0 2px 6px -2px rgba(28, 25, 23, 0.04),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+      0 6px 18px -10px rgba(28, 25, 23, 0.08),
+      0 2px 5px -2px rgba(28, 25, 23, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
     transition:
-      background 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-card-grid:hover {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(252, 250, 246, 0.84) 52%,
-      rgba(250, 245, 236, 0.90) 100%
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(252, 250, 246, 0.95) 52%,
+      rgba(250, 245, 236, 0.96) 100%
     );
     border-color: rgba(196, 30, 58, 0.22);
     box-shadow:
-      0 14px 30px -10px rgba(196, 30, 58, 0.11),
-      0 4px 12px -4px rgba(212, 160, 23, 0.09),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 12px 26px -10px rgba(196, 30, 58, 0.11),
+      0 4px 10px -4px rgba(212, 160, 23, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Calm Zero-Jitter Liquid Hover Bloom */
+  /* Calm Zero-Jitter Hover Bloom */
   .glass-light-hover {
     transition:
-      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      background 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-light-hover:hover {
     background: linear-gradient(
       142deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(252, 250, 246, 0.80) 50%,
-      rgba(250, 245, 236, 0.88) 100%
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(252, 250, 246, 0.94) 50%,
+      rgba(250, 245, 236, 0.96) 100%
     );
     border-color: rgba(196, 30, 58, 0.20);
     box-shadow:
-      0 16px 36px -12px rgba(28, 25, 23, 0.12),
-      0 6px 16px -6px rgba(196, 30, 58, 0.08),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 14px 32px -12px rgba(28, 25, 23, 0.11),
+      0 5px 14px -6px rgba(196, 30, 58, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Floating Sculpted Warm Porcelain Liquid Glass Sidebar (Synced with hanzi4u.id.vn) */
+  /* Floating Sculpted Warm Porcelain Sidebar (lightweight blur) */
   .liquid-sidebar {
     background: linear-gradient(
       165deg,
-      #fdfcf9f0 0%,
-      #faf7f1eb 55%,
-      #fcfaf6f0 100%
+      rgba(253, 252, 249, 0.94) 0%,
+      rgba(250, 247, 241, 0.92) 55%,
+      rgba(252, 250, 246, 0.94) 100%
     );
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -190,54 +185,53 @@ input[type='submit'],
       inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Liquid Glass Modal */
+  /* Lightweight Frosted Modal */
   .liquid-modal {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(252, 250, 246, 0.90) 55%,
-      rgba(250, 245, 238, 0.94) 100%
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(252, 250, 246, 0.95) 55%,
+      rgba(250, 245, 238, 0.97) 100%
     );
-    backdrop-filter: blur(30px) saturate(155%);
-    -webkit-backdrop-filter: blur(30px) saturate(155%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(28, 25, 23, 0.10);
     box-shadow:
-      0 26px 64px -12px rgba(28, 25, 23, 0.18),
-      0 8px 24px -8px rgba(196, 30, 58, 0.08),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 22px 54px -12px rgba(28, 25, 23, 0.16),
+      0 6px 20px -8px rgba(196, 30, 58, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Liquid Glass Floating Reward / Notice Toast */
+  /* Floating Reward / Notice Toast */
   .liquid-toast {
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(252, 249, 244, 0.90) 100%
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(252, 249, 244, 0.95) 100%
     );
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(28, 25, 23, 0.10);
     box-shadow:
-      0 18px 42px -12px rgba(28, 25, 23, 0.14),
-      0 6px 18px -6px rgba(196, 30, 58, 0.08),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 14px 36px -12px rgba(28, 25, 23, 0.13),
+      0 5px 14px -6px rgba(196, 30, 58, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Dark Liquid Glass (Landing & Login) */
+  /* Dark Glass (Landing & Login — lightweight blur) */
   .glass-dark {
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0.05) 50%,
-      rgba(255, 255, 255, 0.10) 100%
+      rgba(28, 20, 26, 0.78) 0%,
+      rgba(22, 16, 22, 0.70) 50%,
+      rgba(26, 18, 24, 0.76) 100%
     );
-    backdrop-filter: blur(24px) saturate(195%);
-    -webkit-backdrop-filter: blur(24px) saturate(195%);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
-      0 18px 54px -8px rgba(0, 0, 0, 0.48),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+      0 16px 44px -8px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 
   .glass-dark-hover {

@@ -1,0 +1,107 @@
+[
+  {
+    "dialogue_id": "hsk6_unit5_dialogue01",
+    "title": "Học ngoại ngữ cần lý do ư?",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "我想学一门外语，迫不及待地想不再依靠翻译，独自阅读原文，哪怕是借助字典勉强查阅呢。我很快找到了一家语言学习机构，它在离我家不远的一栋办公楼上。这天我兴致勃勃地专程前去咨询。",
+        "pinyin": "Wǒ xiǎng xué yì mén wàiyǔ, pòbùjídài de xiǎng bú zài yīkào fānyì, dúzì yuèdú yuánwén, nǎpà shì jièzhù zìdiǎn miǎnqiǎng cháyuè ne. Wǒ hěn kuài zhǎodào le yì jiā yǔyán xuéxí jīgòu, tā zài lí wǒ jiā bù yuǎn de yí dòng bàngōnglóu shang. Zhè tiān wǒ xìngzhì-bóbó de zhuānchéng qiánqù zīxún.",
+        "meaning": "Tôi muốn học một ngoại ngữ, nóng lòng muốn không còn phải phụ thuộc vào bản dịch nữa mà có thể tự mình đọc nguyên tác, cho dù là phải nhờ vào từ điển để cố gắng tra cứu đi chăng nữa. Tôi nhanh chóng tìm được một trung tâm ngoại ngữ nằm trên một tòa nhà văn phòng cách nhà tôi không xa. Hôm đó tôi vô cùng hào hứng cất công đến tận nơi để tư vấn."
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "进了门，一位很有修养的女士迎上来，我以为交了学费就能开始快乐而美好的学习了，不料首先面对的是她接连不断的发问：“为什么要学外语？最近有出国计划吗？职业是什么？”",
+        "pinyin": "Jìn le mén, yí wèi hěn yǒu xiūyǎng de nǚshì yíng shànglái, wǒ yǐwéi jiāo le xuéfèi jiù néng kāishǐ kuàilè ér měihǎo de xuéxí le, búliào shǒuxiān miànduì de shì tā jiēlián-búduàn de fāwèn: “Wèishénme yào xué wàiyǔ? Zuìjìn yǒu chūguó jìhuà ma? Zhíyè shì shénme?”",
+        "meaning": "Bước vào cửa, một quý cô trông rất nhã nhặn lịch thiệp bước ra đón tiếp, tôi cứ ngỡ đóng học phí xong là có thể bắt đầu hành trình học tập vui vẻ và tốt đẹp, nào ngờ điều đầu tiên phải đối mặt lại là những câu hỏi dồn dập liên tiếp của cô ấy: “Tại sao anh lại muốn học ngoại ngữ? Gần đây có kế hoạch ra nước ngoài không? Nghề nghiệp của anh là gì?”"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "“这很重要吗？”说实在的，她的问题涉及了我的隐私，我很反感，话也变得火药味十足。",
+        "pinyin": "“Zhè hěn zhòngyào ma?” Shuō shízài de, tā de wèntí shèjí le wǒ de yǐnsī, wǒ hěn fǎngǎn, huà yě biànde huǒyàowèi shízú.",
+        "meaning": "“Chuyện này quan trọng lắm sao?” Nói thật lòng, câu hỏi của cô ấy đã động chạm đến đời tư của tôi, tôi thấy rất bực mình, lời nói cũng trở nên đầy mùi thuốc súng."
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "她极力忍耐着，“是这样，我必须了解学员，为学员着想，帮他策划学习方案，以达成他的目标。”",
+        "pinyin": "Tā jílì rěnnàizhe, “Shì zhèyàng, wǒ bìxū liǎojiě xuéyuán, wèi xuéyuán zhuóxiǎng, bāng tā cèhuà xuéxí fāng'àn, yǐ dáchéng tā de mùbiāo.”",
+        "meaning": "Cô ấy cố gắng nhẫn nại giải thích: “Là thế này, tôi bắt buộc phải tìm hiểu học viên, nghĩ cho học viên, giúp học viên lên kế hoạch phương án học tập để đạt được mục tiêu của họ.”"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "我努力使自己的口气缓和下来：“我没什么具体目标。就是找一个班插班听课，随意学学而已。”",
+        "pinyin": "Wǒ nǔlì shǐ zìjǐ de kǒuqì huǎnhé xiàlái: “Wǒ méi shénme jùtǐ mùbiāo. Jiùshì zhǎo yí ge bān chābān tīngkè, suíyì xuéxue éryǐ.”",
+        "meaning": "Tôi cố gắng làm dịu giọng điệu của mình xuống: “Tôi chẳng có mục tiêu cụ thể nào cả. Chỉ là muốn tìm một lớp để học ghép nghe giảng, học tùy hứng cho vui mà thôi.”"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "“可是，我们的班都是根据学员的具体情况设置的，如果您没有具体目标，是学不好一种语言的。”",
+        "pinyin": "“Kěshì, wǒmen de bān dōu shì gēnjù xuéyuán de jùtǐ qíngkuàng shèzhì de, rúguǒ nín méiyǒu jùtǐ mùbiāo, shì xué bù hǎo yì zhǒng yǔyán de.”",
+        "meaning": "“Nhưng mà các lớp học của chúng tôi đều được thiết lập dựa trên tình hình cụ thể của học viên, nếu anh không có mục tiêu cụ thể thì sẽ không học tốt một ngôn ngữ được đâu.”"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "没有目标就缺乏动力，这道理我固然懂，可是，我的确说不出她所说的目标。我说我回去想想。",
+        "pinyin": "Méiyǒu mùbiāo jiù quēfá dònglì, zhè dàolǐ wǒ gùrán dǒng, kěshì, wǒ díquè shuōbuchū tā suǒ shuō de mùbiāo. Wǒ shuō wǒ huíqù xiǎngxiang.",
+        "meaning": "Không có mục tiêu thì sẽ thiếu động lực, đạo lý này dĩ nhiên tôi hiểu, nhưng quả thực tôi không thể nói ra cái mục tiêu như cô ấy nhắc tới. Tôi bảo để tôi về suy nghĩ thêm."
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "“您等一下。”她迅速出门，瞬间换来了一位男士。“您学这门语言是为了……”他态度和蔼，真诚恳切，我被打动了，跟他滔滔不绝起来：“我喜欢这个国家的文化，学习语言无非是为了看原文电影、读文学作品……”",
+        "pinyin": "“Nín děng yíxià.” Tā xùnsù chūmén, shùnjiān huànlái le yí wèi nánshì. “Nín xué zhè mén yǔyán shì wèile……” Tā tàidu hé'ǎi, zhēnchéng kěnqiè, wǒ bèi dǎdòng le, gēn tā tāotāo-bùjué qǐlái: “Wǒ xǐhuan zhège guójiā de wénhuà, xuéxí yǔyán wúfēi shì wèile kàn yuánwén diànyǐng, dú wénxué zuòpǐn……”",
+        "meaning": "“Anh đợi một chút.” Cô ấy nhanh chóng bước ra ngoài, thoáng chốc đã đổi một người đàn ông khác vào. “Anh học ngôn ngữ này là để...” Anh ta thái độ hòa nhã, chân thành ân cần, tôi bị thuyết phục nên bắt đầu trò chuyện thao thao bất tuyệt với anh ta: “Tôi thích văn hóa của đất nước này, học ngoại ngữ chẳng qua là để xem phim nguyên bản, đọc tác phẩm văn học...”"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "“明白了。不想通过翻译，直接进入原文的世界？”",
+        "pinyin": "“Míngbai le. Bù xiǎng tōngguò fānyì, zhíjiē jìnrù yuánwén de shìjiè?”",
+        "meaning": "“Tôi hiểu rồi. Không muốn thông qua bản dịch mà muốn bước thẳng vào thế giới nguyên tác đúng không?”"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn10",
+        "speaker": "Narrator",
+        "hanzi": "“对！”我欢天喜地，终于碰上了知音。",
+        "pinyin": "“Duì!” Wǒ huāntiān-xǐdì, zhōngyú pèngshàng le zhīyīn.",
+        "meaning": "“Đúng vậy!” Tôi mừng rỡ khôn xiết, cuối cùng cũng gặp được người tri âm."
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn11",
+        "speaker": "Narrator",
+        "hanzi": "“我碰到过您这样的客户，可是，光凭兴趣，恐怕难以持久。”我顿时崩溃了，怎么说着说着又绕回来了。",
+        "pinyin": "“Wǒ pèngdàoguo nín zhèyàng de kèhù, kěshì, guāng píng xìngqù, kǒngpà nányǐ chíjiǔ.” Wǒ dùnshí bēngkuì le, zěnme shuōzhe shuōzhe yòu rào huílái le.",
+        "meaning": "“Tôi từng gặp những khách hàng như anh rồi, nhưng chỉ dựa vào hứng thú thôi thì e rằng khó mà duy trì lâu dài được.” Tôi lập tức sụp đổ, sao nói một hồi lại vòng về chỗ cũ thế này."
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn12",
+        "speaker": "Narrator",
+        "hanzi": "我果断地站起来，斩钉截铁地表明要走。",
+        "pinyin": "Wǒ guǒduàn de zhàn qǐlái, zhǎndīng-jiétiě de biǎomíng yào zǒu.",
+        "meaning": "Tôi quả quyết đứng dậy, dứt khoát như đinh đóng cột bày tỏ ý định ra về."
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn13",
+        "speaker": "Narrator",
+        "hanzi": "回家后，我不死心，开始在网上找在线学习。后来发现有一家，还真不错，从基础教起，每个句子的语法都详细讲解，不留死角，和我的思维很搭。更重要的是心里舒服——没有人硬逼着我执行学习计划，也没人问我为啥要学它，以及我的单位、身份，包括薪水。我就是个语言学习者，你管我这些干吗？",
+        "pinyin": "Huí jiā hòu, wǒ bù sǐxīn, kāishǐ zài wǎngshang zhǎo zàixiàn xuéxí. Hòulái fāxiàn yǒu yì jiā, hái zhēn búcuò, cóng jīchǔ jiāo qǐ, měi ge jùzi de yǔfǎ dōu xiángxì jiǎngjiě, bù liú sǐjiǎo, hé wǒ de sīwéi hěn dā. Gèng zhòngyào de shì xīnli shūfu —— méiyǒu rén yìng bīzhe wǒ zhíxíng xuéxí jìhuà, yě méi rén wèn wǒ wèi shá yào xué tā, yǐjí wǒ de dānwèi, shēnfèn, bāokuò xīnshuǐ. Wǒ jiùshì ge yǔyán xuéxízhě, nǐ guǎn wǒ zhèxiē gàn má?",
+        "meaning": "Về đến nhà, tôi vẫn chưa từ bỏ ý định, bắt đầu tìm kiếm các khóa học trực tuyến trên mạng. Sau đó phát hiện ra một trang khá ổn, dạy từ cơ bản trở đi, ngữ pháp của từng câu đều được giảng giải tỉ mỉ, không bỏ sót ngóc ngách nào, rất khớp với tư duy của tôi. Quan trọng hơn là trong lòng thấy thoải mái — không có ai ép buộc tôi phải thực hiện kế hoạch học tập, cũng chẳng ai hỏi tôi tại sao lại học nó, hay đơn vị công tác, thân phận, kể cả tiền lương của tôi. Tôi chỉ là một người học ngoại ngữ thôi, bạn quản mấy chuyện đó của tôi làm gì?"
+      },
+      {
+        "turn_id": "hsk6_unit5_dialogue01_turn14",
+        "speaker": "Narrator",
+        "hanzi": "我的学习方式绝对对学习效果有利，当然弊端也不少：有利的方面如上所说，弊端在于高兴了拼命学一阵子，不高兴了就搁在一边。有时还前后颠倒，因为后面那课的话题太诱惑我了。但是，利弊权衡，利还是大于弊。因为我总能在忘我的快乐中，津津有味地享受学习。",
+        "pinyin": "Wǒ de xuéxí fāngshì juéduì duì xuéxí xiàoguǒ yǒulì, dāngrán bìduān yě bù shǎo: yǒulì de fāngmiàn rú shàng suǒ shuō, bìduān zàiyú gāoxìng le pīnmìng xué yí zhènzi, bù gāoxìng le jiù gē zài yìbiān. Yǒushí hái qiánhòu diāndǎo, yīnwèi hòumiàn nà kè de huàtí tài yòuhuò wǒ le. Dànshì, lìbì quánhéng, lì háishi dàyú bì. Yīnwèi wǒ zǒng néng zài wàngwǒ de kuàilè zhōng, jīnjīn-yǒuwèi de xiǎngshòu xuéxí.",
+        "meaning": "Phương pháp học của tôi chắc chắn có lợi cho hiệu quả học tập, dĩ nhiên hạn chế cũng không ít: mặt có lợi thì như đã nói ở trên, còn hạn chế nằm ở chỗ lúc vui thì ra sức học một mạch, lúc không vui thì lại gác sang một bên. Đôi khi còn học đảo lộn trước sau, vì chủ đề của bài học phía sau quá hấp dẫn tôi. Tuy nhiên, cân nhắc lợi hại thì lợi vẫn lớn hơn hại. Bởi vì tôi luôn có thể đắm mình trong niềm vui quên hết sự đời, say sưa tận hưởng việc học."
+      }
+    ]
+  }
+]

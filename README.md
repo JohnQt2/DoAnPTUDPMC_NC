@@ -77,16 +77,23 @@ npm run dev
 ```
 *API Backend chạy tại: `http://localhost:5000`*
 
-### 📧 Kiểm tra gửi email OTP (khi chạy trên máy khác)
-```powershell
-cd d:\ChinaEasy\backend
-npm run check:smtp                    # kiểm tra kết nối + đăng nhập Gmail SMTP
-npm run check:smtp -- ban@gmail.com   # gửi thử 1 email OTP
-```
-- Nếu copy `.env.example` → `.env`, hãy **để trống** `SMTP_USER`/`SMTP_PASS` để dùng tài khoản gửi mặc định, hoặc điền Gmail + App Password 16 ký tự của riêng bạn.
-- Hệ thống tự thử cổng **465 → 587** nếu mạng chặn một cổng.
-- Khi gửi thất bại, giao diện hiển thị nguyên nhân cụ thể (sai App Password, Google chặn đăng nhập, mạng chặn SMTP, phần mềm diệt virus...). Ở chế độ `development`, mã OTP được in ra **terminal backend** để vẫn đăng nhập thử được.
-- Không thấy thư? Kiểm tra thư mục **Spam**.
+### 🔐 Cấu hình file `.env` & Gmail SMTP (cho thành viên cùng dự án)
+1. Copy file mẫu `backend/.env.example` thành `backend/.env`:
+   ```powershell
+   copy backend\.env.example backend\.env
+   ```
+   > **Quan trọng:** File `backend/.env` đã nằm trong `.gitignore` — **tuyệt đối không commit key thật (SMTP, Cloudflare R2, JWT, Google Secret)** lên GitHub. Mọi secret đã được tách khỏi mã nguồn; thành viên cần bộ key dùng chung (R2 / SMTP) hãy lấy trực tiếp từ trưởng nhóm qua kênh riêng.
+
+2. Cấu hình & kiểm tra gửi email OTP qua Gmail SMTP:
+   - Bật **Xác minh 2 bước** trên Gmail → tạo **App Password 16 ký tự** tại https://myaccount.google.com/apppasswords → điền vào `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` trong `backend/.env`.
+   - Nếu chạy local chưa điền `SMTP_PASS`, hệ thống tự hoạt động ở chế độ **DEV fallback** (in mã OTP 6 chữ số ra terminal backend để test đăng nhập mà không cần email thật).
+   - Chạy lệnh kiểm tra **bên trong thư mục `backend`**:
+     ```powershell
+     cd backend
+     npm run check:smtp                    # kiểm tra kết nối + đăng nhập Gmail SMTP
+     npm run check:smtp -- ban@gmail.com   # gửi thử 1 email OTP
+     ```
+   - Hệ thống tự thử cổng **465 → 587** nếu mạng chặn một cổng. Nếu không thấy thư, kiểm tra thư mục **Spam**.
 
 ### Bước 2: Khởi động Frontend
 Mở cửa sổ PowerShell mới:

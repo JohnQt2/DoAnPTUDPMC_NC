@@ -1,0 +1,601 @@
+[
+  {
+    "id": "lythuyet_hsk2_unit1_1",
+    "unit": 1,
+    "stt": 1,
+    "tieu_de_viet": "Trợ động từ 要",
+    "ly_thuyet_viet": "要 được dùng trước động từ để cho biết người nào đó có nguyện vọng thực hiện việc gì.\nỞ dạng phủ định, người ta thường dùng 不想.",
+    "vi_du": [
+      "王方要学习英语。",
+      "我要吃米饭。",
+      "我们要不要买几个新的椅子？",
+      "小王要去，我不想去。",
+      "A: 你要吃米饭吗？ B: 我不想吃米饭。",
+      "A: 我要去商店买椅子，你去吗？ B: 我不去，我不想买椅子。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit1_2",
+    "unit": 1,
+    "stt": 2,
+    "tieu_de_viet": "Phó từ chỉ mức độ 最",
+    "ly_thuyet_viet": "最 có nghĩa là giữ vị trí hàng đầu trong các sự vật cùng loại, giữ vị trí thứ nhất xét về khía cạnh nào đó.",
+    "vi_du": [
+      "大卫的汉语最好。",
+      "我最喜欢吃米饭。",
+      "它的眼睛最漂亮。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit1_3",
+    "unit": 1,
+    "stt": 3,
+    "tieu_de_viet": "Cách diễn tả số ước lượng: 几 và 多",
+    "ly_thuyet_viet": "几 được dùng để chỉ con số không xác định nhỏ hơn 10, phía sau phải có lượng từ.\n几 được dùng sau 十 để chỉ con số lớn hơn 10 và nhỏ hơn 20, ví dụ 十几个人 (mười mấy người). Ngoài ra, nó cũng được dùng trước 十 để chỉ con số lớn hơn 20 và nhỏ hơn 100, ví dụ 几十个人 (mấy chục người).\n多 được dùng khi nói về số lượng. Nếu đề cập đến con số nhỏ hơn 10, ta dùng 多 sau lượng từ.\nKhi nói về con số hàng chục lớn hơn 10, ta dùng 多 trước lượng từ. Trong trường hợp này, 多 và 几 có thể được dùng thay thế cho nhau.",
+    "vi_du": [
+      "车上有几个人。",
+      "我想买几本书。",
+      "我们要不要买几个新的椅子？",
+      "三个多星期",
+      "五年多",
+      "六个多月",
+      "十多个月",
+      "二十多块钱",
+      "八十多个人"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit2_1",
+    "unit": 2,
+    "stt": 1,
+    "tieu_de_viet": "Câu hỏi với 是不是",
+    "ly_thuyet_viet": "Khi đặt câu hỏi, nếu có sự phỏng đoán khá chắc chắn về một sự việc hay tình huống nào đó thì ta có thể sử dụng mẫu câu này để khẳng định điều mình suy đoán. 是不是 thường được dùng trước vị ngữ nhưng cũng có thể đứng ở đầu hay cuối câu.",
+    "vi_du": [
+      "你很少生病，是不是喜欢运动？",
+      "是不是明天爸爸休息？",
+      "我们星期一去北京，是不是？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit2_2",
+    "unit": 2,
+    "stt": 2,
+    "tieu_de_viet": "Đại từ 每",
+    "ly_thuyet_viet": "每 được dùng trước lượng từ để chỉ một cá thể hay một nhóm bất kỳ trong tổng thể, ví dụ: 每天 (mỗi ngày), 每年 (mỗi năm), 每个月 (mỗi tháng), 每个星期 (mỗi tuần).",
+    "vi_du": [
+      "山姆每年都去中国旅游。",
+      "你每个星期六都工作吗？",
+      "我每天六点起床。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit2_3",
+    "unit": 2,
+    "stt": 3,
+    "tieu_de_viet": "Đại từ nghi vấn 多",
+    "ly_thuyet_viet": "Đại từ nghi vấn 多 được dùng trước tính từ để hỏi về mức độ. Khi trả lời, ta phải nêu số lượng cụ thể.",
+    "vi_du": [
+      "A: 你多大？ B: 我16岁。",
+      "A: 王医生的儿子多高？ B: 他儿子一米七。",
+      "A: 他多高？ B: 一米八几。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit3_1",
+    "unit": 3,
+    "stt": 1,
+    "tieu_de_viet": "Cụm từ có 的",
+    "ly_thuyet_viet": "Đại từ, tính từ hay động từ kết hợp với 的 sẽ tạo thành cụm từ có tính chất như danh từ (cụm danh từ), trong đó thành phần trọng tâm được lược bỏ.",
+    "vi_du": [
+      "这本书不是我的。（=我的书）",
+      "这个杯子是昨天买的。（=昨天买的杯子）",
+      "这块手表是你的吗？（=你的手表）"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit3_2",
+    "unit": 3,
+    "stt": 2,
+    "tieu_de_viet": "Cách dùng 一下",
+    "ly_thuyet_viet": "一下 được dùng sau động từ để diễn tả hành động xảy ra trong thời gian ngắn, tương đương với việc lặp lại động từ (xem bài 8). Trong trường hợp này, ta có thể lược bỏ tân ngữ.",
+    "vi_du": [
+      "我看一下。",
+      "你休息一下吧。",
+      "我问一下老师。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit3_3",
+    "unit": 3,
+    "stt": 3,
+    "tieu_de_viet": "Phó từ ngữ khí 真",
+    "ly_thuyet_viet": "“真 + tính từ” được dùng để thể hiện cảm xúc. 真 có nghĩa là thật, quả là.",
+    "vi_du": [
+      "你真好！",
+      "今天天气真好！",
+      "你女儿的房间真漂亮！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit4_1",
+    "unit": 4,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc 是……的: nhấn mạnh chủ thể thực hiện hành động",
+    "ly_thuyet_viet": "Khi biết rõ sự việc nào đó, ta có thể dùng cấu trúc 是……的 để nhấn mạnh chủ thể thực hiện hành động.\nỞ dạng phủ định, ta thêm 不 vào trước 是.",
+    "vi_du": [
+      "这本书是我买的。",
+      "晚饭是妈妈做的。",
+      "电话是谁打的？",
+      "这个汉字不是大卫写的。",
+      "苹果不是王方买的。",
+      "电话不是我接的。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit4_2",
+    "unit": 4,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc diễn tả thời gian: ……的时候",
+    "ly_thuyet_viet": "Để diễn tả thời gian, ta dùng cấu trúc: cụm từ chỉ số lượng + 的时候.\nCấu trúc “động từ + 的时候” cũng được sử dụng để nói về thời gian.",
+    "vi_du": [
+      "今天早上八点的时候我没在家。",
+      "我十八岁的时候一个人来到北京。",
+      "我十一岁的时候开始踢足球。",
+      "我睡觉的时候，我妈妈在做饭。",
+      "麦克到学校的时候下雨了。",
+      "王老师工作的时候，她丈夫开车去医院了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit4_3",
+    "unit": 4,
+    "stt": 3,
+    "tieu_de_viet": "Phó từ chỉ thời gian 已经",
+    "ly_thuyet_viet": "已经 diễn tả hành động đã hoàn thành hay đạt đến mức độ nào đó.",
+    "vi_du": [
+      "王老师已经回家了。",
+      "我的身体已经好了。",
+      "（足球我）已经踢了十年了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit5_1",
+    "unit": 5,
+    "stt": 1,
+    "tieu_de_viet": "Phó từ 就",
+    "ly_thuyet_viet": "Cấu trúc “就 + động từ” được dùng để kết nối với nội dung trước đó và đưa ra kết luận hoặc giải pháp.\nLưu ý câu sau: 颜色还可以，就是有点儿大. Trong câu này, 就是 chỉ sự nhượng bộ.",
+    "vi_du": [
+      "你不想去，就在家休息吧。",
+      "这儿的咖啡不错，就喝咖啡吧。",
+      "就做你爱吃的鱼吧。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit5_2",
+    "unit": 5,
+    "stt": 2,
+    "tieu_de_viet": "Phó từ ngữ khí 还 (1)",
+    "ly_thuyet_viet": "Cấu trúc “还 + tính từ” diễn tả ý có thể chấp nhận được, tàm tạm.",
+    "vi_du": [
+      "A: 你身体怎么样？ B: 还好。",
+      "A: 这件衣服大吗？ B: 还行，不太大。",
+      "A: 昨天的考试怎么样？ B: 我觉得听和说还可以，读和写不好。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit5_3",
+    "unit": 5,
+    "stt": 3,
+    "tieu_de_viet": "Phó từ chỉ mức độ 有点儿",
+    "ly_thuyet_viet": "Cấu trúc “有点儿 + tính từ/động từ” thường được dùng để diễn tả cảm xúc tiêu cực hay thái độ không hài lòng của người nói.",
+    "vi_du": [
+      "今天天气有点儿冷。",
+      "我昨天有点儿累。",
+      "（这件衣服）有点儿大。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit6_1",
+    "unit": 6,
+    "stt": 1,
+    "tieu_de_viet": "Đại từ nghi vấn 怎么",
+    "ly_thuyet_viet": "Cấu trúc “怎么 + động từ/tính từ” được dùng để hỏi về nguyên nhân của sự việc nào đó và thường diễn tả thái độ ngạc nhiên.",
+    "vi_du": [
+      "你怎么不高兴？",
+      "今天怎么这么热？",
+      "昨天你们怎么都没去打篮球？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit6_2",
+    "unit": 6,
+    "stt": 2,
+    "tieu_de_viet": "Sự lặp lại lượng từ",
+    "ly_thuyet_viet": "Khi được lặp lại, lượng từ có nghĩa là mỗi/mọi. Cách này được dùng để nhấn mạnh rằng mọi thành viên/sự vật trong nhóm nào đó đều có một điểm chung. Sau lượng từ, người ta thường dùng 都.",
+    "vi_du": [
+      "同学们个个都很高兴。",
+      "这个商店的衣服件件都很漂亮。",
+      "这个星期（我）天天都吃羊肉。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit6_3",
+    "unit": 6,
+    "stt": 3,
+    "tieu_de_viet": "Cấu trúc 因为……，所以……",
+    "ly_thuyet_viet": "Hai liên từ 因为 và 所以 được dùng để nối hai mệnh đề có quan hệ nhân quả, trong đó mệnh đề thứ nhất diễn tả nguyên nhân còn mệnh đề thứ hai diễn tả kết quả. Khi đặt câu, ta có thể dùng cả hai liên từ này hoặc chỉ cần dùng một trong hai liên từ.",
+    "vi_du": [
+      "因为她生病了，所以没去学校。",
+      "因为他每天跑步，所以身体很好。",
+      "因为昨天下雨，所以我们都没去（打篮球）。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit7_1",
+    "unit": 7,
+    "stt": 1,
+    "tieu_de_viet": "Phó từ ngữ khí 还 (2)",
+    "ly_thuyet_viet": "还 được dùng để chỉ sự tiếp diễn của hành động hay trạng thái. Dạng phủ định của nó là 还没.",
+    "vi_du": [
+      "八点了，他还在睡觉。",
+      "你怎么还没吃饭？",
+      "他还在教室学习呢。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit7_2",
+    "unit": 7,
+    "stt": 2,
+    "tieu_de_viet": "Phó từ chỉ thời gian 就",
+    "ly_thuyet_viet": "就 được dùng để nhấn mạnh, cho biết sự việc nào đó xảy ra sớm hay diễn ra nhanh và thuận lợi theo quan điểm của người nói.",
+    "vi_du": [
+      "同学们七点半就来教室了。",
+      "我坐飞机一个半小时就到北京了。",
+      "（我）二十分钟就到。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit7_3",
+    "unit": 7,
+    "stt": 3,
+    "tieu_de_viet": "Động từ 离",
+    "ly_thuyet_viet": "离 được dùng để chỉ khoảng cách trong mối tương quan với một địa điểm, mốc thời gian hay mục đích.",
+    "vi_du": [
+      "我家离学校很远。",
+      "学校离机场有20多公里。",
+      "离我的生日还有一个多星期呢！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit7_4",
+    "unit": 7,
+    "stt": 4,
+    "tieu_de_viet": "Trợ từ ngữ khí 呢",
+    "ly_thuyet_viet": "呢 được dùng ở cuối câu trần thuật hoặc sau câu có vị ngữ là tính từ/động từ để xác nhận sự việc và thuyết phục người khác, có ý cường điệu.",
+    "vi_du": [
+      "八点上课，时间还早呢。",
+      "医院离我们这儿还远呢。",
+      "坐公共汽车要一个多小时呢！"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit8_1",
+    "unit": 8,
+    "stt": 1,
+    "tieu_de_viet": "Câu hỏi có cấu trúc: ……，好吗?",
+    "ly_thuyet_viet": "Mẫu câu này thường được dùng để hỏi ý kiến, quan điểm của người khác.",
+    "vi_du": [
+      "我们一起去吃饭，好吗？",
+      "你明天下午给我打电话，好吗？",
+      "我们下午去看电影，好吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit8_2",
+    "unit": 8,
+    "stt": 2,
+    "tieu_de_viet": "Phó từ 再",
+    "ly_thuyet_viet": "再 được sử dụng để diễn tả một hành động/trạng thái được lặp lại hay tiếp tục diễn ra. Nó cũng được dùng để chỉ một hành động sẽ xảy ra trong tình huống nào đó.",
+    "vi_du": [
+      "你再看看这本书吧。",
+      "你（明天）再给我打电话吧。",
+      "（你）（让我想想）再告诉你。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit8_3",
+    "unit": 8,
+    "stt": 3,
+    "tieu_de_viet": "Câu kiêm ngữ",
+    "ly_thuyet_viet": "Trong mẫu câu này, vị ngữ được tạo thành bởi hai cụm động từ, tân ngữ của động từ thứ nhất là chủ ngữ của động từ thứ hai. Động từ thứ nhất thường là các từ: 请 (mời), 让 (để, bảo), 叫 (gọi, bảo).",
+    "vi_du": [
+      "我请你吃饭。",
+      "你让我再想想。",
+      "我叫人去看看。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit8_4",
+    "unit": 8,
+    "stt": 4,
+    "tieu_de_viet": "Sự lặp lại động từ",
+    "ly_thuyet_viet": "Lặp lại động từ được dùng như một cách diễn tả thời gian ngắn, số lượng ít, mức độ nhẹ hay hành động làm thử điều gì đó, mang sắc thái khá nhẹ nhàng, thoải mái và thường xuất hiện trong văn nói.\nHình thức lặp lại với động từ có một âm tiết: động từ + động từ hoặc động từ + 一 + động từ; với động từ có hai âm tiết: động từ + động từ.",
+    "vi_du": [
+      "说 → 说说 / 说一说",
+      "听 → 听听 / 听一听",
+      "看 → 看看 / 看一看",
+      "学习 → 学习学习",
+      "准备 → 准备准备",
+      "运动 → 运动运动"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit9_1",
+    "unit": 9,
+    "stt": 1,
+    "tieu_de_viet": "Bổ ngữ chỉ kết quả",
+    "ly_thuyet_viet": "Một số động từ hoặc tính từ có thể được dùng sau động từ để bổ sung thông tin, cho biết rõ kết quả của hành động. Chúng được gọi là bổ ngữ chỉ kết quả.\nĐể có thể phủ định, ta thêm 没(有) vào trước động từ, cuối câu không dùng 了.\nNgười ta thường thêm (了)没有 vào cuối câu để chuyển câu sang thể nghi vấn.",
+    "vi_du": [
+      "我看见你的女朋友了。",
+      "我听懂今天的汉语课了。",
+      "我做好饭了。",
+      "大卫找到工作了。",
+      "我没有看见你的女朋友。",
+      "我没听懂他说的话。",
+      "我没做完（考试题）。",
+      "你看见我的女朋友了没有？",
+      "你听懂他说的话没有？",
+      "你（都）做完（考试题）了没有？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit9_2",
+    "unit": 9,
+    "stt": 2,
+    "tieu_de_viet": "Giới từ 从",
+    "ly_thuyet_viet": "Giới từ 从 cho biết khởi điểm của một khoảng thời gian, quãng đường, một quá trình hay trình tự, thường kết hợp với 到.",
+    "vi_du": [
+      "从北京到上海要坐几个小时的飞机？",
+      "从老人到孩子都喜欢吃苹果。",
+      "从下个星期一开始（上班）。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit9_3",
+    "unit": 9,
+    "stt": 3,
+    "tieu_de_viet": "Cách diễn tả thứ tự: 第……",
+    "ly_thuyet_viet": "第 thường được dùng trước cụm từ chỉ số lượng để nói về thứ tự.",
+    "vi_du": [
+      "第一本书",
+      "第二个工作",
+      "第一次跳舞"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit10_1",
+    "unit": 10,
+    "stt": 1,
+    "tieu_de_viet": "Câu cầu khiến: 不要……了/别……了",
+    "ly_thuyet_viet": "Mẫu câu này được dùng để diễn tả ý ngăn cản hay cấm đoán ai làm việc gì.",
+    "vi_du": [
+      "不要玩手机了。",
+      "不要做饭了。",
+      "不要看电视了。",
+      "别睡觉了。",
+      "别看书了。",
+      "别看报纸了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit10_2",
+    "unit": 10,
+    "stt": 2,
+    "tieu_de_viet": "Giới từ 对",
+    "ly_thuyet_viet": "Giới từ 对 có thể được dùng để chỉ mối tương quan giữa người và người, người và sự vật, sự vật và sự vật.",
+    "vi_du": [
+      "跑步对身体很好。",
+      "老师对学生非常好。",
+      "看电视对学汉语有帮助。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit11_1",
+    "unit": 11,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc có động từ/cụm động từ làm định ngữ",
+    "ly_thuyet_viet": "Khi động từ hay cụm động từ được dùng làm định ngữ, ta phải thêm 的 vào giữa định ngữ và trung tâm ngữ.",
+    "vi_du": [
+      "新买的自行车",
+      "我妈妈做的饭",
+      "和你一起唱歌的人"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit11_2",
+    "unit": 11,
+    "stt": 2,
+    "tieu_de_viet": "Câu có từ 比 (1)",
+    "ly_thuyet_viet": "Trong mẫu câu này, 比 được dùng để diễn tả sự so sánh. Vị ngữ của câu có thể là tính từ.\nDạng phủ định của mẫu câu trên là: A没有B…….\nKhi muốn diễn tả sự chênh lệch (với mức cụ thể) giữa các đối tượng được so sánh, ta dùng số lượng cụ thể. 一点儿 hoặc 一些 được sử dụng để chỉ mức chênh lệch không lớn, 多 hoặc 得多 được sử dụng để chỉ mức chênh lệch lớn.",
+    "vi_du": [
+      "哥哥比姐姐高。",
+      "今天比昨天热。",
+      "（今天的西瓜）比昨天便宜。",
+      "哥哥没有姐姐高。",
+      "今天没有昨天热。",
+      "西瓜没有苹果便宜。",
+      "西瓜比苹果贵两块钱。",
+      "我的学习比他好一点儿。",
+      "今天比昨天热得多。",
+      "她比我们老师小两岁。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit11_3",
+    "unit": 11,
+    "stt": 3,
+    "tieu_de_viet": "Trợ động từ 可能",
+    "ly_thuyet_viet": "可能 thường được dùng trước động từ hay trước chủ ngữ để diễn tả sự phỏng đoán, mang nghĩa là có lẽ, có thể.",
+    "vi_du": [
+      "他可能早就知道这件事情了。",
+      "可能我明天不来上课了。",
+      "你可能不认识她。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit12_1",
+    "unit": 12,
+    "stt": 1,
+    "tieu_de_viet": "Bổ ngữ chỉ trạng thái",
+    "ly_thuyet_viet": "Bổ ngữ chỉ trạng thái được dùng để mô tả hay đánh giá kết quả, mức độ hoặc trạng thái của hành động. Nó đứng sau động từ, giữa nó và động từ thường có trợ từ kết cấu 得.\nNếu động từ có tân ngữ, ta phải đặt tân ngữ trước động từ hoặc lặp lại động từ.\nĐể có câu phủ định, ta đặt từ phủ định sau trợ từ kết cấu 得.\nĐể có câu nghi vấn, ta dùng cấu trúc “tính từ + 不 + tính từ” sau trợ từ kết cấu 得. Đây là kiểu câu hỏi có thành phần khẳng định và phủ định.",
+    "vi_du": [
+      "他说得很好。",
+      "我起得很早。",
+      "我睡得也早。",
+      "他（说）汉语说得很好。",
+      "我（写）汉字写得很好。",
+      "姐姐（唱）歌唱得不错。",
+      "他说得不好。",
+      "我起得不早。",
+      "我住得不远。",
+      "他（说）汉语说得不好。",
+      "我（写）汉字写得不好。",
+      "姐姐（唱）歌唱得不太好。",
+      "他说得好不好？",
+      "姐姐起得早不早？",
+      "你住得远不远？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit12_2",
+    "unit": 12,
+    "stt": 2,
+    "tieu_de_viet": "Câu có từ 比 (2)",
+    "ly_thuyet_viet": "Nếu động từ có bổ ngữ chỉ trạng thái, ta có thể đặt 比 trước động từ hoặc trước bổ ngữ.",
+    "vi_du": [
+      "他比我学得好。",
+      "姐姐比我跑得快。",
+      "我妻子比我做得好。",
+      "他学得比我好。",
+      "姐姐跑得比我快。",
+      "我妻子做得比我好。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit13_1",
+    "unit": 13,
+    "stt": 1,
+    "tieu_de_viet": "Trợ từ động thái 着",
+    "ly_thuyet_viet": "Động từ kết hợp với trợ từ động thái 着 có thể chỉ sự kéo dài của trạng thái nào đó.\nĐể có dạng phủ định, ta thêm 没 vào trước động từ.\nĐể chuyển câu sang thể nghi vấn, ta thêm 没有 vào cuối câu.",
+    "vi_du": [
+      "门开着。",
+      "他们穿着红色的衣服。",
+      "（她）拿着铅笔。",
+      "门没开着。",
+      "他们没穿着红色的衣服。",
+      "（她）没拿着铅笔。",
+      "门开着没有？",
+      "他们穿着红色的衣服没有？",
+      "她（手里）拿着铅笔没有？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit13_2",
+    "unit": 13,
+    "stt": 2,
+    "tieu_de_viet": "Câu hỏi có cấu trúc: 不是……吗?",
+    "ly_thuyet_viet": "Mẫu câu này thường được dùng để nhắc ai nhớ đến điều gì hoặc bày tỏ sự khó hiểu/thái độ không hài lòng.",
+    "vi_du": [
+      "不是说今天有雨吗？怎么没下？",
+      "你不是北京人吗？怎么不会说北京话？",
+      "（她是你的女朋友？）她不是有男朋友了吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit13_3",
+    "unit": 13,
+    "stt": 3,
+    "tieu_de_viet": "Giới từ 往",
+    "ly_thuyet_viet": "Giới từ 往 thường được dùng để chỉ phương hướng.",
+    "vi_du": [
+      "从这儿往前走，就是我们学校。",
+      "你看，往左走是医院，往右走是银行。",
+      "从这儿一直往前走，到了前面的路口再往右走。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit14_1",
+    "unit": 14,
+    "stt": 1,
+    "tieu_de_viet": "Trợ từ động thái 过",
+    "ly_thuyet_viet": "“Động từ + trợ từ động thái 过” được dùng để chỉ một trải nghiệm từng có hoặc hành động từng xảy ra trong quá khứ nhưng không kéo dài đến hiện tại.\nĐể có dạng phủ định, ta thêm 没(有) vào trước động từ.\nĐể chuyển câu sang thể nghi vấn, ta thêm 没有 vào cuối câu.",
+    "vi_du": [
+      "他们来过我家。",
+      "我看过那个电影。",
+      "我去过中国。",
+      "他们没（有）来过我家。",
+      "我没（有）看过那个电影。",
+      "我没（有）去过中国。",
+      "他们来过你家没有？",
+      "你看过那个电影没有？",
+      "你去过中国没有？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit14_2",
+    "unit": 14,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc 虽然……，但是……",
+    "ly_thuyet_viet": "Cấu trúc 虽然……，但是…… được dùng để nối hai mệnh đề nhằm thể hiện quan hệ đối lập.",
+    "vi_du": [
+      "虽然外面很冷，但是房间里很热。",
+      "虽然汉字很难，但是我很喜欢写汉字。",
+      "虽然是晴天，但是很冷。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit14_3",
+    "unit": 14,
+    "stt": 3,
+    "tieu_de_viet": "Bổ ngữ chỉ tần suất 次",
+    "ly_thuyet_viet": "Bổ ngữ chỉ tần suất 次 thường được dùng sau động từ để chỉ số lần xảy ra hay thực hiện hành động nào đó.\nKhi tân ngữ là danh từ chỉ nơi chốn, ta có thể đặt bổ ngữ chỉ tần suất ở trước hoặc sau tân ngữ.\nKhi tân ngữ là đại từ nhân xưng, ta phải đặt bổ ngữ chỉ tần suất sau tân ngữ.",
+    "vi_du": [
+      "我们看过三次电影。",
+      "他们坐过一次飞机。",
+      "我（在这个商店）买过一次（东西）。",
+      "我们去过三次北京。 / 我们去过北京三次。",
+      "他们来过一次中国。 / 他们来过中国一次。",
+      "我（上星期）去过一次医院。 / 我（上星期）去过医院一次。",
+      "我们找过他三次。",
+      "他们看过我一次。",
+      "老师叫过我两次。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit15_1",
+    "unit": 15,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc diễn tả trạng thái của hành động: 要……了",
+    "ly_thuyet_viet": "Cấu trúc 快要/快/就要/要……了 được dùng để chỉ sự việc sắp xảy ra.\nNếu câu có trạng ngữ chỉ thời gian thì ta chỉ dùng 就要……了.",
+    "vi_du": [
+      "火车快要来了。",
+      "要下雨了。",
+      "新的一年快要到了。",
+      "下个月我们就要回国了。",
+      "明天姐姐就要走了。",
+      "下个星期我们就要考试了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk2_unit15_2",
+    "unit": 15,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc 都……了",
+    "ly_thuyet_viet": "都……了 có nghĩa là đã, thường được dùng để nhấn mạnh hoặc diễn tả thái độ không hài lòng.",
+    "vi_du": [
+      "都8点了，快点儿起床吧。",
+      "你都十岁了，可以自己洗衣服了。",
+      "都等她半个小时了。"
+    ]
+  }
+]

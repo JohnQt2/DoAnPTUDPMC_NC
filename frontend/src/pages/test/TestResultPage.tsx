@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
 import { studyApi, StudyTodayOverview } from '../../lib/studyApi';
-import { formatAnswerDisplay } from '../exam/exam-helpers';
+import { formatAnswerDisplay, stripListeningTranscriptPrefix } from '../exam/exam-helpers';
 import { celebrateSuccess } from '../../lib/celebration';
 import { GlassCard, NumberTicker, ShimmerButton } from '../../components/ui';
 import {
@@ -278,7 +278,7 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
                     Câu {idx + 1}
                   </span>
                   <h3 className="text-sm sm:text-base font-bold text-[#1C1917]">
-                    {detail.content}
+                    {stripListeningTranscriptPrefix(detail.content)}
                   </h3>
                 </div>
 

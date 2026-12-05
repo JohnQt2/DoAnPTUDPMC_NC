@@ -1,0 +1,114 @@
+[
+  {
+    "dialogue_id": "hsk1_unit11_dialogue01",
+    "title": "Ở thư viện",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit11_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "现在几点？",
+        "pinyin": "Xiànzài jǐ diǎn?",
+        "meaning": "Bây giờ là mấy giờ rồi?"
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "现在十点十分。",
+        "pinyin": "Xiànzài shí diǎn shí fēn.",
+        "meaning": "10 giờ 10 phút."
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "中午几点吃饭？",
+        "pinyin": "Zhōngwǔ jǐ diǎn chī fàn?",
+        "meaning": "Mấy giờ thì ăn cơm trưa vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "十二点吃饭。",
+        "pinyin": "Shí’èr diǎn chī fàn.",
+        "meaning": "12 giờ."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit11_dialogue02",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit11_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "爸爸什么时候回家？",
+        "pinyin": "Bàba shénme shíhou huí jiā?",
+        "meaning": "Chừng nào cha mới về đến nhà?"
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "下午五点。",
+        "pinyin": "Xiàwǔ wǔ diǎn.",
+        "meaning": "5 giờ chiều."
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "我们什么时候去看电影？",
+        "pinyin": "Wǒmen shénme shíhou qù kàn diànyǐng?",
+        "meaning": "Khi nào chúng ta đi xem phim?"
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "六点三十分。",
+        "pinyin": "Liù diǎn sānshí fēn.",
+        "meaning": "6 giờ rưỡi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit11_dialogue03",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit11_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "我星期一去北京。",
+        "pinyin": "Wǒ xīngqī yī qù Běijīng.",
+        "meaning": "Thứ hai anh sẽ đi Bắc Kinh."
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "你想在北京住几天？",
+        "pinyin": "Nǐ xiǎng zài Běijīng zhù jǐ tiān?",
+        "meaning": "Anh định ở Bắc Kinh mấy ngày?"
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "住三天。",
+        "pinyin": "Zhù sān tiān.",
+        "meaning": "Ba ngày."
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "星期五前能回家吗？",
+        "pinyin": "Xīngqī wǔ qián néng huí jiā ma?",
+        "meaning": "Anh có thể về nhà trước thứ sáu được không?"
+      },
+      {
+        "turn_id": "hsk1_unit11_dialogue03_turn05",
+        "speaker": "A",
+        "hanzi": "能。",
+        "pinyin": "Néng.",
+        "meaning": "Chắc là được."
+      }
+    ]
+  }
+]

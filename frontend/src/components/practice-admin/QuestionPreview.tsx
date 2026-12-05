@@ -1,13 +1,20 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, LayoutGrid, PlayCircle } from 'lucide-react';
 import { QuestionRenderer } from '../practice/QuestionRenderer';
+import { AudioPlayer } from '../practice/AudioPlayer';
 import { PracticeAdminQuestion } from '../../pages/admin/practice/practice-admin.types';
 
 interface QuestionPreviewProps {
   question: PracticeAdminQuestion;
+  exerciseSetAudioUrl?: string | null;
+  exerciseSetSkill?: string;
 }
 
-export const QuestionPreview: React.FC<QuestionPreviewProps> = ({ question }) => {
+export const QuestionPreview: React.FC<QuestionPreviewProps> = ({
+  question,
+  exerciseSetAudioUrl = null,
+  exerciseSetSkill,
+}) => {
   const [userAns, setUserAns] = useState<any>(null);
   const [showAnswer, setShowAnswer] = useState(false);
   const [showAllItems, setShowAllItems] = useState(false);
@@ -50,26 +57,40 @@ export const QuestionPreview: React.FC<QuestionPreviewProps> = ({ question }) =>
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => setShowAnswer(!showAnswer)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-          >
-            {showAnswer ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span>{showAnswer ? 'Ẩn đáp án' : 'Hiện đáp án'}</span>
-          </button>
+          {!isReadAloud && (
+            <button
+              type="button"
+              onClick={() => setShowAnswer(!showAnswer)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              {showAnswer ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{showAnswer ? 'Ẩn đáp án' : 'Hiện đáp án'}</span>
+            </button>
+          )}
         </div>
       </div>
 
-      <div className="py-2">
+      <div className="py-2 space-y-3">
+        {!isReadAloud &&
+          exerciseSetAudioUrl &&
+          (!question?.sourceAudio || question.sourceAudio === exerciseSetAudioUrl) &&
+          !question?.prompt?.audioUrl && (
+            <AudioPlayer
+              key={`preview-set-${exerciseSetAudioUrl}`}
+              src={exerciseSetAudioUrl}
+              title="Âm thanh phần thi"
+            />
+          )}
         <QuestionRenderer
           question={question}
           userAnswer={userAns}
           onChangeAnswer={setUserAns}
-          showResult={showAnswer}
-          correctAnswer={question.answer}
-          explanation={question.explanation}
+          showResult={isReadAloud ? false : showAnswer}
+          correctAnswer={isReadAloud ? undefined : question.answer}
+          explanation={isReadAloud ? undefined : question.explanation}
           showAllItems={showAllItems}
+          exerciseSetAudioUrl={exerciseSetAudioUrl}
+          exerciseSetSkill={exerciseSetSkill}
         />
       </div>
     </div>

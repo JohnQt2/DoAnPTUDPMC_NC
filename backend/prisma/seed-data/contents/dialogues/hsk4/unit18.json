@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit18_dialogue01",
+    "title": "Vương Tĩnh giới thiệu cho Tôn Nguyệt một cuốn sách",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit18_dialogue01_turn01",
+        "speaker": "孙月",
+        "hanzi": "上次女儿问我飞机是怎么起飞和降落的，真不知道该怎么回答她，她现在总是有各种各样的“为什么”。",
+        "pinyin": "Shàng cì nǚ'ér wèn wǒ fēijī shì zěnme qǐfēi hé jiàngluò de, zhēn bù zhīdào gāi zěnme huídá tā, tā xiànzài zǒngshì yǒu gèzhǒng-gèyàng de “wèi shénme”.",
+        "meaning": "Lần trước con gái hỏi tớ máy bay cất cánh và hạ cánh như thế nào, thật sự không biết phải trả lời con bé ra sao nữa, bây giờ nó lúc nào cũng có đủ mọi câu hỏi “tại sao”."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue01_turn02",
+        "speaker": "王静",
+        "hanzi": "孩子眼中的世界是美丽和奇特的。有一本书叫《新十万个为什么》，现在卖得非常火。书里的内容都是儿童想知道的科学知识，相信你女儿一定喜欢读。",
+        "pinyin": "Háizi yǎn zhōng de shìjiè shì měilì hé qítè de. Yǒu yì běn shū jiào “Xīn Shíwàn Ge Wèi Shénme”, xiànzài mài de fēicháng huǒ. Shū lǐ de nèiróng dōu shì értóng xiǎng zhīdào de kēxué zhīshi, xiāngxìn nǐ nǚ'ér yídìng xǐhuan dú.",
+        "meaning": "Thế giới trong mắt trẻ thơ rất tươi đẹp và kỳ diệu. Có một cuốn sách tên là “Mười vạn câu hỏi vì sao mới”, hiện tại đang bán rất chạy. Nội dung trong sách đều là những kiến thức khoa học mà trẻ em muốn biết, tin rằng con gái cậu nhất định sẽ thích đọc."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue01_turn03",
+        "speaker": "孙月",
+        "hanzi": "难道它和我们小时候看的《十万个为什么》不一样吗？作者是谁啊？",
+        "pinyin": "Nándào tā hé wǒmen xiǎo shíhou kàn de “Shíwàn Ge Wèi Shénme” bù yíyàng ma? Zuòzhě shì shéi a?",
+        "meaning": "Lẽ nào nó không giống với cuốn “Mười vạn câu hỏi vì sao” mà hồi nhỏ bọn mình đọc à? Tác giả là ai thế?"
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue01_turn04",
+        "speaker": "王静",
+        "hanzi": "作者的名字我没记住。《新十万个为什么》的内容更新，介绍了各种科学知识，包括地球、动物、植物、交通、科学技术、社会和文化等很多方面。",
+        "pinyin": "Zuòzhě de míngzi wǒ méi jìzhù. “Xīn Shíwàn Ge Wèi Shénme” de nèiróng gèng xīn, jièshào le gè zhǒng kēxué zhīshi, bāokuò dìqiú, dòngwù, zhíwù, jiāotōng, kēxué jìshù, shèhuì hé wénhuà děng hěn duō fāngmiàn.",
+        "meaning": "Tên tác giả thì tớ không nhớ rõ. Nội dung của “Mười vạn câu hỏi vì sao mới” mới mẻ hơn, giới thiệu đủ loại kiến thức khoa học, bao gồm rất nhiều phương diện như trái đất, động vật, thực vật, giao thông, khoa học kỹ thuật, xã hội và văn hóa."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue01_turn05",
+        "speaker": "孙月",
+        "hanzi": "太好了！不过她这么小，我不知道她是否能读懂。",
+        "pinyin": "Tài hǎo le! Búguò tā zhème xiǎo, wǒ bù zhīdào tā shìfǒu néng dúdǒng.",
+        "meaning": "Hay quá! Nhưng con bé nhỏ như vậy, tớ không biết liệu nó có thể đọc hiểu được không."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue01_turn06",
+        "speaker": "王静",
+        "hanzi": "放心吧，这本书的语言简单易懂，一定能增长孩子的科学知识。",
+        "pinyin": "Fàngxīn ba, zhè běn shū de yǔyán jiǎndān yì dǒng, yídìng néng zēngzhǎng háizi de kēxué zhīshi.",
+        "meaning": "Yên tâm đi, ngôn ngữ của cuốn sách này đơn giản dễ hiểu, nhất định có thể mở mang kiến thức khoa học cho con."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit18_dialogue02",
+    "title": "Thầy Lý và cô Cao đang nói chuyện về sự phát triển của công nghệ máy tính và mạng Internet",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit18_dialogue02_turn01",
+        "speaker": "李老师",
+        "hanzi": "现在的大学生一遇到不明白的问题，可以马上在网上查找答案，几秒钟就把问题解决了，这比我们上学的时候方便多了。",
+        "pinyin": "Xiànzài de dàxuéshēng yí yùdào bù míngbai de wèntí, kěyǐ mǎshàng zài wǎng shang cházhǎo dá'àn, jǐ miǎozhōng jiù bǎ wèntí jiějué le, zhè bǐ wǒmen shàngxué de shíhou fāngbiàn duō le.",
+        "meaning": "Sinh viên đại học bây giờ hễ gặp vấn đề gì không hiểu là có thể lên mạng tìm kiếm đáp án ngay lập tức, chỉ vài giây đồng hồ là đã giải quyết xong vấn đề rồi, điều này thuận tiện hơn hồi chúng ta đi học rất nhiều."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue02_turn02",
+        "speaker": "高老师",
+        "hanzi": "现在的人们，尤其是大学生开始普遍使用电脑，他们的生活已经离不开电脑。据调查，70%的人遇到问题时，首先想到的就是上网找答案。",
+        "pinyin": "Xiànzài de rénmen, yóuqí shì dàxuéshēng kāishǐ pǔbiàn shǐyòng diànnǎo, tāmen de shēnghuó yǐjīng lí bu kāi diànnǎo. Jù diàochá, bǎi fēn zhī qīshí de rén yùdào wèntí shí, shǒuxiān xiǎngdào de jiùshì shàngwǎng zhǎo dá'àn.",
+        "meaning": "Con người ngày nay, đặc biệt là sinh viên đại học bắt đầu sử dụng máy tính phổ biến, cuộc sống của họ đã không thể tách rời khỏi máy tính rồi. Theo điều tra, 70% mọi người khi gặp vấn đề thì điều đầu tiên nghĩ đến chính là lên mạng tìm đáp án."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue02_turn03",
+        "speaker": "李老师",
+        "hanzi": "电脑和互联网技术的发展使学生们的学习方式发生了很多变化，不过天天对着电脑看，眼睛实在受不了。",
+        "pinyin": "Diànnǎo hé hùliánwǎng jìshù de fāzhǎn shǐ xuéshengmen de xuéxí fāngshì fāshēng le hěn duō biànhuà, búguò tiāntiān duìzhe diànnǎo kàn, yǎnjing shízài shòubuliǎo.",
+        "meaning": "Sự phát triển của công nghệ máy tính và mạng Internet đã khiến phương thức học tập của sinh viên có rất nhiều thay đổi, nhưng ngày nào cũng nhìn chằm chằm vào máy tính thì mắt thật sự chịu không nổi."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue02_turn04",
+        "speaker": "高老师",
+        "hanzi": "不仅是学习方式，而且连生活方式也发生了很大改变。现在越来越多的学生喜欢在网上写日记，他们说这样可以让朋友及时了解自己的生活。",
+        "pinyin": "Bùjǐn shì xuéxí fāngshì, érqiě lián shēnghuó fāngshì yě fāshēng le hěn dà gǎibiàn. Xiànzài yuè lái yuè duō de xuésheng xǐhuan zài wǎng shang xiě rìjì, tāmen shuō zhèyàng kěyǐ ràng péngyou jíshí liǎojiě zìjǐ de shēnghuó.",
+        "meaning": "Không chỉ phương thức học tập mà ngay cả lối sống cũng có sự thay đổi rất lớn. Hiện nay ngày càng có nhiều sinh viên thích viết nhật ký trên mạng, họ nói làm như vậy có thể giúp bạn bè kịp thời nắm bắt được cuộc sống của mình."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue02_turn05",
+        "speaker": "李老师",
+        "hanzi": "这个办法不错，既能方便大家的交流，还能节约用纸，保护环境。但是如果别人都能看到我的日记的话，多不安全啊！",
+        "pinyin": "Zhège bànfǎ búcuò, jì néng fāngbiàn dàjiā de jiāoliú, hái néng jiéyuē yòng zhǐ, bǎohù huánjìng. Dànshì rúguǒ biérén dōu néng kàndào wǒ de rìjì de huà, duō bù ānquán a!",
+        "meaning": "Cách này hay đấy, vừa thuận tiện cho việc giao lưu của mọi người, lại vừa có thể tiết kiệm giấy, bảo vệ môi trường. Nhưng nếu người khác đều có thể đọc được nhật ký của tôi thì mất an toàn biết bao!"
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue02_turn06",
+        "speaker": "高老师",
+        "hanzi": "放心吧，可以给网上的日记加密码，那样只有得到了允许，别人才能看到。",
+        "pinyin": "Fàngxīn ba, kěyǐ gěi wǎng shang de rìjì jiā mìmǎ, nàyàng zhǐyǒu dédào le yǔnxǔ, biérén cái néng kàndào.",
+        "meaning": "Thầy cứ yên tâm, có thể cài mật khẩu cho nhật ký trên mạng mà, như vậy chỉ khi nhận được sự cho phép thì người khác mới có thể xem được."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit18_dialogue03",
+    "title": "Vương Tĩnh và Tôn Nguyệt đang trò chuyện về giấc mơ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit18_dialogue03_turn01",
+        "speaker": "王静",
+        "hanzi": "我昨天晚上做了一个特别奇怪的梦，梦到自己正在一座桥上走，走着走着，突然开过来一辆车，非常危险，接着又梦见我跳到车上，跟警察一起抓住了一个坏人。",
+        "pinyin": "Wǒ zuótiān wǎnshang zuò le yí ge tèbié qíguài de mèng, mèngdào zìjǐ zhèngzài yí zuò qiáo shang zǒu, zǒuzhe zǒuzhe, tūrán kāi guòlái yí liàng chē, fēicháng wēixiǎn, jiēzhe yòu mèngjiàn wǒ tiàodào chē shang, gēn jǐngchá yìqǐ zhuāzhù le yí ge huàirén.",
+        "meaning": "Tối hôm qua tớ nằm mơ một giấc mơ vô cùng kỳ lạ, mơ thấy mình đang đi trên một cây cầu, đang đi thì đột nhiên có một chiếc xe lao tới, vô cùng nguy hiểm, ngay sau đó lại mơ thấy tớ nhảy lên xe, cùng với cảnh sát bắt được một kẻ xấu."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue03_turn02",
+        "speaker": "孙月",
+        "hanzi": "奇怪，你怎么总能记住自己做了什么梦？我好像从来没做过梦。",
+        "pinyin": "Qíguài, nǐ zěnme zǒng néng jìzhù zìjǐ zuò le shénme mèng? Wǒ hǎoxiàng cónglái méi zuòguo mèng.",
+        "meaning": "Lạ thật đấy, sao cậu lúc nào cũng nhớ được mình đã mơ thấy gì thế? Tớ hình như chưa bao giờ nằm mơ cả."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue03_turn03",
+        "speaker": "王静",
+        "hanzi": "每个人都会做梦，区别只是有多有少。有的人睡醒之后还记得梦里的事情，有的人却记不清楚了。你之所以觉得从来没做过梦，只不过是忘记了。",
+        "pinyin": "Měi ge rén dōu huì zuòmèng, qūbié zhǐshì yǒu duō yǒu shǎo. Yǒu de rén shuìxǐng zhīhòu hái jìde mèng lǐ de shìqing, yǒu de rén què jì bu qīngchu le. Nǐ zhī suǒyǐ juéde cónglái méi zuòguo mèng, zhǐ búguò shì wàngjì le.",
+        "meaning": "Mỗi người đều sẽ nằm mơ, sự khác biệt chỉ là mơ nhiều hay mơ ít thôi. Có người sau khi tỉnh giấc vẫn còn nhớ chuyện trong mơ, có người lại không nhớ rõ nữa. Sở dĩ cậu cảm thấy chưa bao giờ nằm mơ chẳng qua chỉ là do cậu quên mất rồi thôi."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue03_turn04",
+        "speaker": "孙月",
+        "hanzi": "你说的有道理，我一般都是一觉睡到天亮。很多人认为做梦是上天要告诉他们将来会发生的一些事情，可能上天不想让我知道吧。",
+        "pinyin": "Nǐ shuō de yǒu dàolǐ, wǒ yìbān dōu shì yí jiào shuìdào tiānliàng. Hěn duō rén rènwéi zuòmèng shì shàngtiān yào gàosu tāmen jiānglái huì fāshēng de yìxiē shìqing, kěnéng shàngtiān bù xiǎng ràng wǒ zhīdào ba.",
+        "meaning": "Cậu nói có lý đấy, tớ bình thường toàn ngủ một mạch tới sáng. Nhiều người cho rằng nằm mơ là ông trời muốn báo cho họ biết một số chuyện sẽ xảy ra trong tương lai, có lẽ ông trời không muốn cho tớ biết rồi."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue03_turn05",
+        "speaker": "王静",
+        "hanzi": "一般晚上睡觉时，身体感觉到什么，人就容易梦到什么内容。记得有一次，我晚饭吃得太咸，那天晚上就梦见自己到处找商店买矿泉水。",
+        "pinyin": "Yìbān wǎnshang shuìjiào shí, shēntǐ gǎnjuédào shénme, rén jiù róngyì mèngdào shénme nèiróng. Jìde yǒu yí cì, wǒ wǎnfàn chī de tài xián, nà tiān wǎnshang jiù mèngjiàn zìjǐ dàochù zhǎo shāngdiàn mǎi kuàngquánshuǐ.",
+        "meaning": "Thông thường lúc đi ngủ buổi tối, cơ thể cảm nhận được điều gì thì người ta dễ mơ thấy nội dung đó. Nhớ có một lần bữa tối tớ ăn mặn quá, tối hôm đó liền mơ thấy mình chạy khắp nơi tìm cửa hàng mua nước khoáng."
+      },
+      {
+        "turn_id": "hsk4_unit18_dialogue03_turn06",
+        "speaker": "孙月",
+        "hanzi": "很多人都试着对梦进行解释，有些人甚至专门写过这方面的书，可惜到现在仍然没有一个科学的说法。",
+        "pinyin": "Hěn duō rén dōu shìzhe duì mèng jìnxíng jiěshì, yǒuxiē rén shènzhì zhuānmén xiěguo zhè fāngmiàn de shū, kěxī dào xiànzài réngrán méiyǒu yí ge kēxué de shuōfǎ.",
+        "meaning": "Rất nhiều người đều thử giải thích về giấc mơ, một số người thậm chí còn viết sách chuyên về lĩnh vực này, đáng tiếc là đến nay vẫn chưa có một lời giải thích khoa học nào."
+      }
+    ]
+  }
+]

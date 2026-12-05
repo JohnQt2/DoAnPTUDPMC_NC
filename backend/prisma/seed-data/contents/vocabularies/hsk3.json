@@ -1,0 +1,5409 @@
+[
+  {
+    "vocabulary_id": "hsk3_b1_vocab01",
+    "word": "周末",
+    "pinyin": "zhōumò",
+    "meaning": "cuối tuần",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "周末你有什么打算？",
+        "py": "Zhōumò nǐ yǒu shénme dǎsuàn?",
+        "vi": "Cuối tuần anh có dự định gì không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab02",
+    "word": "打算",
+    "pinyin": "dǎsuàn",
+    "meaning": "kế hoạch; dự định",
+    "word_type": "dt./đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "周末你有什么打算？",
+        "py": "Zhōumò nǐ yǒu shénme dǎsuàn?",
+        "vi": "Cuối tuần anh có dự định gì không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab03",
+    "word": "啊",
+    "pinyin": "a",
+    "meaning": "được dùng ở cuối câu để khẳng định hay biện minh cho điều gì",
+    "word_type": "trợ.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是啊，我已经找好饭馆儿了，电影票也买好了。",
+        "py": "Shì a, wǒ yǐjīng zhǎohǎo fànguǎnr le, diànyǐng piào yě mǎihǎo le.",
+        "vi": "Đúng vậy, anh đã tìm sẵn nhà hàng rồi, vé xem phim cũng đã mua xong."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab04",
+    "word": "跟",
+    "pinyin": "gēn",
+    "meaning": "cùng, với",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我还没想好要不要跟你去呢。",
+        "py": "Wǒ hái méi xiǎnghǎo yào bu yào gēn nǐ qù ne.",
+        "vi": "Em vẫn chưa nghĩ xong xem có nên đi với anh hay không đây."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab05",
+    "word": "一直",
+    "pinyin": "yìzhí",
+    "meaning": "suốt, liên tục",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你一直玩儿电脑游戏，作业写完了吗？",
+        "py": "Nǐ yìzhí wánr diànnǎo yóuxì, zuòyè xiěwán le ma?",
+        "vi": "Con cứ chơi trò chơi điện tử suốt thế, đã làm xong bài tập về nhà chưa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab06",
+    "word": "游戏",
+    "pinyin": "yóuxì",
+    "meaning": "trò chơi",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你一直玩儿电脑游戏，作业写完了吗？",
+        "py": "Nǐ yìzhí wánr diànnǎo yóuxì, zuòyè xiěwán le ma?",
+        "vi": "Con cứ chơi trò chơi điện tử suốt thế, đã làm xong bài tập về nhà chưa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab07",
+    "word": "作业",
+    "pinyin": "zuòyè",
+    "meaning": "bài tập về nhà",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你一直玩儿电脑游戏，作业写完了吗？",
+        "py": "Nǐ yìzhí wánr diànnǎo yóuxì, zuòyè xiěwán le ma?",
+        "vi": "Con cứ chơi trò chơi điện tử suốt thế, đã làm xong bài tập về nhà chưa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab08",
+    "word": "着急",
+    "pinyin": "zháojí",
+    "meaning": "lo lắng",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "明天不是有考试吗？你怎么一点儿也不着急？",
+        "py": "Míngtiān bú shì yǒu kǎoshì ma? Nǐ zěnme yìdiǎnr yě bù zháojí?",
+        "vi": "Ngày mai chẳng phải có bài kiểm tra sao? Sao con chẳng lo lắng chút nào thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab09",
+    "word": "复习",
+    "pinyin": "fùxí",
+    "meaning": "ôn tập",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我早就复习好了。",
+        "py": "Wǒ zǎo jiù fùxíhǎo le.",
+        "vi": "Con ôn tập xong từ sớm rồi mà."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab10",
+    "word": "南(方)",
+    "pinyin": "nán (fāng)",
+    "meaning": "phía nam, miền nam",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "南方啊，我们去年就是这个时候去的。",
+        "py": "Nánfāng a, wǒmen qùnián jiù shì zhège shíhou qù de.",
+        "vi": "Miền Nam chứ đâu, năm ngoái chúng ta cũng đi vào tầm thời gian này đấy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab11",
+    "word": "北方",
+    "pinyin": "běifāng",
+    "meaning": "phía bắc, miền bắc",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "南方太热了，北方好一些，不冷也不热。",
+        "py": "Nánfāng tài rè le, běifāng hǎo yìxiē, bù lěng yě bú rè.",
+        "vi": "Miền Nam nóng quá, miền Bắc dễ chịu hơn một chút, không lạnh cũng không nóng."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab12",
+    "word": "面包",
+    "pinyin": "miànbāo",
+    "meaning": "bánh mì",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "水果、面包、茶都准备好了，我们还带什么？",
+        "py": "Shuǐguǒ, miànbāo, chá dōu zhǔnbèihǎo le, wǒmen hái dài shénme?",
+        "vi": "Trái cây, bánh mì, trà đều chuẩn bị xong hết rồi, chúng ta còn mang theo gì nữa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab13",
+    "word": "带",
+    "pinyin": "dài",
+    "meaning": "mang theo",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "水果、面包、茶都准备好了，我们还带什么？",
+        "py": "Shuǐguǒ, miànbāo, chá dōu zhǔnbèihǎo le, wǒmen hái dài shénme?",
+        "vi": "Trái cây, bánh mì, trà đều chuẩn bị xong hết rồi, chúng ta còn mang theo gì nữa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab14",
+    "word": "地图",
+    "pinyin": "dìtú",
+    "meaning": "bản đồ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "手机、电脑、地图，一个也不能少。",
+        "py": "Shǒujī, diànnǎo, dìtú, yí ge yě bù néng shǎo.",
+        "vi": "Điện thoại, máy tính, bản đồ, thiếu một thứ cũng không được."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab15",
+    "word": "搬",
+    "pinyin": "bān",
+    "meaning": "dọn, dời",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我们是去旅游，不是搬家，还是少带一些吧。",
+        "py": "Wǒmen shì qù lǚyóu, bú shì bānjiā, háishi shǎo dài yìxiē ba.",
+        "vi": "Chúng ta đi du lịch chứ có phải chuyển nhà đâu, vẫn nên mang ít lại một chút thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab16",
+    "word": "小丽",
+    "pinyin": "Xiǎolì",
+    "meaning": "chị Lệ (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b1_vocab17",
+    "word": "小刚",
+    "pinyin": "Xiǎogāng",
+    "meaning": "anh Cương (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b1_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab01",
+    "word": "腿",
+    "pinyin": "tuǐ",
+    "meaning": "chân",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我现在腿也疼，脚也疼。",
+        "py": "Wǒ xiànzài tuǐ yě téng, jiǎo yě téng.",
+        "vi": "Bây giờ chân em cũng đau, bàn chân cũng nhức nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab02",
+    "word": "疼",
+    "pinyin": "téng",
+    "meaning": "đau, nhức",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我现在腿也疼，脚也疼。",
+        "py": "Wǒ xiànzài tuǐ yě téng, jiǎo yě téng.",
+        "vi": "Bây giờ chân em cũng đau, bàn chân cũng nhức nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab03",
+    "word": "脚",
+    "pinyin": "jiǎo",
+    "meaning": "bàn chân",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我现在腿也疼，脚也疼。",
+        "py": "Wǒ xiànzài tuǐ yě téng, jiǎo yě téng.",
+        "vi": "Bây giờ chân em cũng đau, bàn chân cũng nhức nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab04",
+    "word": "树",
+    "pinyin": "shù",
+    "meaning": "cây",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好，那边树多，我们过去坐一下吧。",
+        "py": "Hǎo, nàbiān shù duō, wǒmen guòqù zuò yíxià ba.",
+        "vi": "Được, đằng kia nhiều cây, chúng ta qua đó ngồi nghỉ một lát đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab05",
+    "word": "容易",
+    "pinyin": "róngyì",
+    "meaning": "dễ, dễ dàng",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "上山容易下山难，你不知道？",
+        "py": "Shàng shān róngyì xià shān nán, nǐ bù zhīdào?",
+        "vi": "Lên núi dễ xuống núi khó, em không biết à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab06",
+    "word": "难",
+    "pinyin": "nán",
+    "meaning": "khó, khó khăn",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "上山容易下山难，你不知道？",
+        "py": "Shàng shān róngyì xià shān nán, nǐ bù zhīdào?",
+        "vi": "Lên núi dễ xuống núi khó, em không biết à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab07",
+    "word": "太太",
+    "pinyin": "tàitai",
+    "meaning": "bà",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab08",
+    "word": "秘书",
+    "pinyin": "mìshū",
+    "meaning": "thư ký",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab09",
+    "word": "经理",
+    "pinyin": "jīnglǐ",
+    "meaning": "giám đốc",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "周经理出去了，不在办公室。",
+        "py": "Zhōu jīnglǐ chūqù le, bú zài bàngōngshì.",
+        "vi": "Giám đốc Châu ra ngoài rồi, không có ở văn phòng ạ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab10",
+    "word": "办公室",
+    "pinyin": "bàngōngshì",
+    "meaning": "văn phòng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "周经理出去了，不在办公室。",
+        "py": "Zhōu jīnglǐ chūqù le, bú zài bàngōngshì.",
+        "vi": "Giám đốc Châu ra ngoài rồi, không có ở văn phòng ạ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab11",
+    "word": "辆",
+    "pinyin": "liàng",
+    "meaning": "(được dùng cho xe cộ) chiếc",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "没事，我出去叫辆出租车就行了。",
+        "py": "Méishì, wǒ chūqù jiào liàng chūzūchē jiù xíng le.",
+        "vi": "Không sao đâu, em ra ngoài gọi một chiếc taxi là được rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab12",
+    "word": "楼",
+    "pinyin": "lóu",
+    "meaning": "tòa nhà, lầu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那你等等，我上楼去给你拿把伞。",
+        "py": "Nà nǐ děngdeng, wǒ shàng lóu qù gěi nǐ ná bǎ sǎn.",
+        "vi": "Vậy em đợi một chút, anh lên lầu lấy cho em một chiếc ô."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab13",
+    "word": "拿",
+    "pinyin": "ná",
+    "meaning": "cầm, lấy",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那你等等，我上楼去给你拿把伞。",
+        "py": "Nà nǐ děngdeng, wǒ shàng lóu qù gěi nǐ ná bǎ sǎn.",
+        "vi": "Vậy em đợi một chút, anh lên lầu lấy cho em một chiếc ô."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab14",
+    "word": "把",
+    "pinyin": "bǎ",
+    "meaning": "(được dùng cho vật có cán hoặc tay cầm) con, cây",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那你等等，我上楼去给你拿把伞。",
+        "py": "Nà nǐ děngdeng, wǒ shàng lóu qù gěi nǐ ná bǎ sǎn.",
+        "vi": "Vậy em đợi một chút, anh lên lầu lấy cho em một chiếc ô."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab15",
+    "word": "伞",
+    "pinyin": "sǎn",
+    "meaning": "ô (dù)",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那你等等，我上楼去给你拿把伞。",
+        "py": "Nà nǐ děngdeng, wǒ shàng lóu qù gěi nǐ ná bǎ sǎn.",
+        "vi": "Vậy em đợi một chút, anh lên lầu lấy cho em một chiếc ô."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab16",
+    "word": "胖",
+    "pinyin": "pàng",
+    "meaning": "béo",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你看，我这么胖，怎么办呢？",
+        "py": "Nǐ kàn, wǒ zhème pàng, zěnme bàn ne?",
+        "vi": "Anh xem, em béo thế này rồi, làm sao bây giờ?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab17",
+    "word": "其实",
+    "pinyin": "qíshí",
+    "meaning": "thật ra",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "其实我每天都运动。",
+        "py": "Qíshí wǒ měi tiān dōu yùndòng.",
+        "vi": "Thật ra ngày nào em cũng vận động đấy chứ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab18",
+    "word": "瘦",
+    "pinyin": "shòu",
+    "meaning": "gầy, gầy còm",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "但是你一点儿也没瘦！你做什么运动了？",
+        "py": "Dànshì nǐ yìdiǎnr yě méi shòu! Nǐ zuò shénme yùndòng le?",
+        "vi": "Nhưng em chẳng gầy đi chút nào cả! Em tập môn thể thao gì vậy?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_18.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab19",
+    "word": "周",
+    "pinyin": "Zhōu",
+    "meaning": "Châu (họ)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喂，你好，请问周明在吗？",
+        "py": "Wèi, nǐ hǎo, qǐngwèn Zhōu Míng zài ma?",
+        "vi": "Alo, xin chào, cho hỏi Châu Minh có ở đó không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_19.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b2_vocab20",
+    "word": "周明",
+    "pinyin": "Zhōu Míng",
+    "meaning": "Châu Minh (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喂，你好，请问周明在吗？",
+        "py": "Wèi, nǐ hǎo, qǐngwèn Zhōu Míng zài ma?",
+        "vi": "Alo, xin chào, cho hỏi Châu Minh có ở đó không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b2_20.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab01",
+    "word": "还是",
+    "pinyin": "háishi",
+    "meaning": "hay",
+    "word_type": "liên.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "明天是晴天还是阴天？",
+        "py": "Míngtiān shì qíngtiān háishi yīntiān?",
+        "vi": "Ngày mai trời nắng hay trời âm u thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab02",
+    "word": "爬山",
+    "pinyin": "pá shān",
+    "meaning": "leo núi",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "没事，我们明天要去爬山。",
+        "py": "Méishì, wǒmen míngtiān yào qù pá shān.",
+        "vi": "Không có gì, ngày mai bọn anh định đi leo núi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab03",
+    "word": "小心",
+    "pinyin": "xiǎoxīn",
+    "meaning": "cẩn thận",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "爬山的时候要小心点儿。",
+        "py": "Pá shān de shíhou yào xiǎoxīn diǎnr.",
+        "vi": "Lúc leo núi phải cẩn thận một chút nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab04",
+    "word": "条",
+    "pinyin": "tiáo",
+    "meaning": "(được dùng cho quần, váy...) cái",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你觉得这条裤子怎么样？",
+        "py": "Nǐ juéde zhè tiáo kùzi zěnmeyàng?",
+        "vi": "Anh thấy chiếc quần này thế nào?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab05",
+    "word": "裤子",
+    "pinyin": "kùzi",
+    "meaning": "quần",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你觉得这条裤子怎么样？",
+        "py": "Nǐ juéde zhè tiáo kùzi zěnmeyàng?",
+        "vi": "Anh thấy chiếc quần này thế nào?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab06",
+    "word": "记得",
+    "pinyin": "jìde",
+    "meaning": "nhớ, còn nhớ",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我记得你已经有两条这样的裤子了。",
+        "py": "Wǒ jìde nǐ yǐjīng yǒu liǎng tiáo zhèyàng de kùzi le.",
+        "vi": "Anh nhớ là em đã có hai chiếc quần giống thế này rồi mà."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab07",
+    "word": "衬衫",
+    "pinyin": "chènshān",
+    "meaning": "áo sơmi",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这件衬衫怎么样？",
+        "py": "Zhè jiàn chènshān zěnmeyàng?",
+        "vi": "Chiếc áo sơ mi này thì sao?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab08",
+    "word": "元",
+    "pinyin": "yuán",
+    "meaning": "(đơn vị tiền tệ) đồng",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这上面写着320元。",
+        "py": "Zhè shàngmiàn xiězhe sānbǎi èrshí yuán.",
+        "vi": "Trên này ghi là 320 đồng."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab09",
+    "word": "新鲜",
+    "pinyin": "xīnxiān",
+    "meaning": "tươi",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这些水果真新鲜，我们买西瓜还是苹果？",
+        "py": "Zhèxiē shuǐguǒ zhēn xīnxiān, wǒmen mǎi xīguā háishi píngguǒ?",
+        "vi": "Mấy loại trái cây này tươi thật đấy, chúng ta mua dưa hấu hay táo?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab10",
+    "word": "甜",
+    "pinyin": "tián",
+    "meaning": "ngọt",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "西瓜吧。你看，这上面写着“西瓜不甜不要钱”。",
+        "py": "Xīguā ba. Nǐ kàn, zhè shàngmiàn xiězhe “xīguā bù tián bú yào qián”.",
+        "vi": "Dưa hấu đi. Em xem, trên này có viết “dưa hấu không ngọt không lấy tiền”."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab11",
+    "word": "只",
+    "pinyin": "zhǐ",
+    "meaning": "chỉ",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好啊，今天晚上只吃水果不吃饭！",
+        "py": "Hǎo a, jīntiān wǎnshang zhǐ chī shuǐguǒ bù chī fàn!",
+        "vi": "Được đấy, tối nay chỉ ăn trái cây không ăn cơm!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab12",
+    "word": "放",
+    "pinyin": "fàng",
+    "meaning": "đặt, để",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "桌子上放着很多饮料，你喝什么？",
+        "py": "Zhuōzi shang fàngzhe hěn duō yǐnliào, nǐ hē shénme?",
+        "vi": "Trên bàn có đặt rất nhiều đồ uống, anh uống gì?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab13",
+    "word": "饮料",
+    "pinyin": "yǐnliào",
+    "meaning": "đồ uống, thức uống",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "桌子上放着很多饮料，你喝什么？",
+        "py": "Zhuōzi shang fàngzhe hěn duō yǐnliào, nǐ hē shénme?",
+        "vi": "Trên bàn có đặt rất nhiều đồ uống, anh uống gì?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab14",
+    "word": "或者",
+    "pinyin": "huòzhě",
+    "meaning": "hoặc",
+    "word_type": "liên.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "茶或者咖啡都可以。你呢？你喝什么？",
+        "py": "Chá huòzhě kāfēi dōu kěyǐ. Nǐ ne? Nǐ hē shénme?",
+        "vi": "Trà hoặc cà phê đều được. Còn em? Em uống gì?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab15",
+    "word": "舒服",
+    "pinyin": "shūfu",
+    "meaning": "dễ chịu",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我喝茶，茶是我的最爱。天冷了或者工作累了的时候，喝杯热茶会很舒服。",
+        "py": "Wǒ hē chá, chá shì wǒ de zuì ài. Tiān lěng le huòzhě gōngzuò lèi le de shíhou, hē bēi rè chá huì hěn shūfu.",
+        "vi": "Em uống trà, trà là món yêu thích nhất của em. Lúc trời lạnh hoặc làm việc mệt mỏi, uống một tách trà nóng sẽ thấy rất dễ chịu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab16",
+    "word": "花",
+    "pinyin": "huā",
+    "meaning": "hoa",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "花茶、绿茶、红茶，我都喜欢。",
+        "py": "Huāchá, lǜchá, hóngchá, wǒ dōu xǐhuan.",
+        "vi": "Trà hoa, trà xanh, hồng trà, loại nào em cũng thích."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b3_vocab17",
+    "word": "绿",
+    "pinyin": "lǜ",
+    "meaning": "có màu xanh lá cây",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "花茶、绿茶、红茶，我都喜欢。",
+        "py": "Huāchá, lǜchá, hóngchá, wǒ dōu xǐhuan.",
+        "vi": "Trà hoa, trà xanh, hồng trà, loại nào em cũng thích."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b3_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab01",
+    "word": "比赛",
+    "pinyin": "bǐsài",
+    "meaning": "cuộc thi đấu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是你们比赛的照片吗？",
+        "py": "Zhè shì nǐmen bǐsài de zhàopiàn ma?",
+        "vi": "Đây là ảnh chụp cuộc thi đấu của các cậu à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab02",
+    "word": "照片",
+    "pinyin": "zhàopiàn",
+    "meaning": "bức ảnh",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是你们比赛的照片吗？",
+        "py": "Zhè shì nǐmen bǐsài de zhàopiàn ma?",
+        "vi": "Đây là ảnh chụp cuộc thi đấu của các cậu à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab03",
+    "word": "年级",
+    "pinyin": "niánjí",
+    "meaning": "lớp",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "照得不错，你们都是一个年级的吗？",
+        "py": "Zhào de búcuò, nǐmen dōu shì yí ge niánjí de ma?",
+        "vi": "Chụp đẹp đấy, các cậu đều học cùng một khóa à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab04",
+    "word": "又",
+    "pinyin": "yòu",
+    "meaning": "vừa",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不是。那个又高又漂亮的女孩儿是二年级的。",
+        "py": "Bú shì. Nàge yòu gāo yòu piàoliang de nǚháir shì èr niánjí de.",
+        "vi": "Không phải. Cô gái vừa cao vừa xinh đẹp kia là sinh viên năm hai."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab05",
+    "word": "聪明",
+    "pinyin": "cōngming",
+    "meaning": "thông minh",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她又聪明又热情，也很努力。",
+        "py": "Tā yòu cōngming yòu rèqíng, yě hěn nǔlì.",
+        "vi": "Cô ấy vừa thông minh vừa nhiệt tình, lại còn rất chăm chỉ nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab06",
+    "word": "热情",
+    "pinyin": "rèqíng",
+    "meaning": "nhiệt tình",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她又聪明又热情，也很努力。",
+        "py": "Tā yòu cōngming yòu rèqíng, yě hěn nǔlì.",
+        "vi": "Cô ấy vừa thông minh vừa nhiệt tình, lại còn rất chăm chỉ nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab07",
+    "word": "努力",
+    "pinyin": "nǔlì",
+    "meaning": "hăng hái, tích cực làm việc",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她又聪明又热情，也很努力。",
+        "py": "Tā yòu cōngming yòu rèqíng, yě hěn nǔlì.",
+        "vi": "Cô ấy vừa thông minh vừa nhiệt tình, lại còn rất chăm chỉ nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab08",
+    "word": "总是",
+    "pinyin": "zǒngshì",
+    "meaning": "luôn luôn",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我看她总是笑着回答老师的问题。",
+        "py": "Wǒ kàn tā zǒngshì xiàozhe huídá lǎoshī de wèntí.",
+        "vi": "Mình thấy cô ấy lúc nào cũng mỉm cười khi trả lời câu hỏi của thầy cô."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab09",
+    "word": "回答",
+    "pinyin": "huídá",
+    "meaning": "trả lời",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我看她总是笑着回答老师的问题。",
+        "py": "Wǒ kàn tā zǒngshì xiàozhe huídá lǎoshī de wèntí.",
+        "vi": "Mình thấy cô ấy lúc nào cũng mỉm cười khi trả lời câu hỏi của thầy cô."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab10",
+    "word": "站",
+    "pinyin": "zhàn",
+    "meaning": "đứng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喜欢她的人太多了，你看那些拿着鲜花站在门口的，都是等她的。",
+        "py": "Xǐhuan tā de rén tài duō le, nǐ kàn nàxiē názhe xiānhuā zhàn zài ménkǒu de, dōu shì děng tā de.",
+        "vi": "Người thích cô ấy nhiều lắm, cậu nhìn những người cầm hoa tươi đứng ở cổng kia kìa, đều là đang đợi cô ấy đấy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab11",
+    "word": "饿",
+    "pinyin": "è",
+    "meaning": "đói",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我有点儿饿了，我们进超市买点儿东西吧。",
+        "py": "Wǒ yǒudiǎnr è le, wǒmen jìn chāoshì mǎi diǎnr dōngxi ba.",
+        "vi": "Anh hơi đói rồi, chúng ta vào siêu thị mua chút đồ ăn đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab12",
+    "word": "超市",
+    "pinyin": "chāoshì",
+    "meaning": "siêu thị",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我有点儿饿了，我们进超市买点儿东西吧。",
+        "py": "Wǒ yǒudiǎnr è le, wǒmen jìn chāoshì mǎi diǎnr dōngxi ba.",
+        "vi": "Anh hơi đói rồi, chúng ta vào siêu thị mua chút đồ ăn đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab13",
+    "word": "蛋糕",
+    "pinyin": "dàngāo",
+    "meaning": "bánh kem",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好啊，这家超市的蛋糕又便宜又好吃，一块只要2.99元。",
+        "py": "Hǎo a, zhè jiā chāoshì de dàngāo yòu piányi yòu hǎochī, yí kuài zhǐ yào liǎng kuài jiǔ máo jiǔ.",
+        "vi": "Được đấy, bánh kem ở siêu thị này vừa rẻ vừa ngon, một miếng chỉ có 2,99 đồng thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab14",
+    "word": "年轻",
+    "pinyin": "niánqīng",
+    "meaning": "trẻ tuổi",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你们这儿是不是有一个又年轻又漂亮的服务员？",
+        "py": "Nǐmen zhèr shì bu shì yǒu yí ge yòu niánqīng yòu piàoliang de fúwùyuán?",
+        "vi": "Ở chỗ các anh có phải có một cô nhân viên phục vụ vừa trẻ trung vừa xinh đẹp không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab15",
+    "word": "认真",
+    "pinyin": "rènzhēn",
+    "meaning": "nghiêm túc, chăm chỉ",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她工作又认真又热情。",
+        "py": "Tā gōngzuò yòu rènzhēn yòu rèqíng.",
+        "vi": "Cô ấy làm việc vừa nghiêm túc lại vừa nhiệt tình."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab16",
+    "word": "客人",
+    "pinyin": "kèrén",
+    "meaning": "khách, khách hàng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她总是笑着跟客人说话。",
+        "py": "Tā zǒngshì xiàozhe gēn kèrén shuōhuà.",
+        "vi": "Cô ấy lúc nào cũng mỉm cười khi nói chuyện với khách hàng."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab17",
+    "word": "小明",
+    "pinyin": "Xiǎomíng",
+    "meaning": "bạn Minh (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab18",
+    "word": "马可",
+    "pinyin": "Mǎkě",
+    "meaning": "Marco",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_18.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b4_vocab19",
+    "word": "李小美",
+    "pinyin": "Lǐ Xiǎoměi",
+    "meaning": "Lý Tiểu Mỹ (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "啊，我知道了，你说的是李小美吧？",
+        "py": "A, wǒ zhīdào le, nǐ shuō de shì Lǐ Xiǎoměi ba?",
+        "vi": "À, tôi biết rồi, người ông nói là Lý Tiểu Mỹ phải không ạ?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b4_19.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab01",
+    "word": "发烧",
+    "pinyin": "fā shāo",
+    "meaning": "sốt",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "前几天有点儿发烧，现在好多了。",
+        "py": "Qián jǐ tiān yǒudiǎnr fāshāo, xiànzài hǎo duō le.",
+        "vi": "Mấy hôm trước hơi bị sốt một chút, bây giờ đỡ nhiều rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab02",
+    "word": "为",
+    "pinyin": "wèi",
+    "meaning": "cho",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喝杯茶吧，这是我为你买的绿茶，很不错。",
+        "py": "Hē bēi chá ba, zhè shì wǒ wèi nǐ mǎi de lǜchá, hěn búcuò.",
+        "vi": "Uống tách trà đi, đây là trà xanh mình mua cho cậu đấy, ngon lắm."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab03",
+    "word": "照顾",
+    "pinyin": "zhàogù",
+    "meaning": "chăm sóc",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我儿子生病了，我要在家照顾他。",
+        "py": "Wǒ érzi shēngbìng le, wǒ yào zài jiā zhàogù tā.",
+        "vi": "Con trai tôi bị ốm rồi, tôi phải ở nhà chăm sóc cháu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab04",
+    "word": "用",
+    "pinyin": "yòng",
+    "meaning": "cần",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用去医院，昨天吃了感冒药，现在好一些了。",
+        "py": "Búyòng qù yīyuàn, zuótiān chīle gǎnmàoyào, xiànzài hǎo yìxiē le.",
+        "vi": "Không cần đi bệnh viện đâu, hôm qua uống thuốc cảm rồi, giờ cũng đỡ hơn một chút rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab05",
+    "word": "感冒",
+    "pinyin": "gǎnmào",
+    "meaning": "bị cảm",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用去医院，昨天吃了感冒药，现在好一些了。",
+        "py": "Búyòng qù yīyuàn, zuótiān chīle gǎnmàoyào, xiànzài hǎo yìxiē le.",
+        "vi": "Không cần đi bệnh viện đâu, hôm qua uống thuốc cảm rồi, giờ cũng đỡ hơn một chút rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab06",
+    "word": "季节",
+    "pinyin": "jìjié",
+    "meaning": "mùa",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你最喜欢哪个季节？",
+        "py": "Nǐ zuì xǐhuan nǎge jìjié?",
+        "vi": "Anh thích mùa nào nhất?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab07",
+    "word": "当然",
+    "pinyin": "dāngrán",
+    "meaning": "đương nhiên, dĩ nhiên",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "当然是春天，天气不那么冷了，草和树都绿了，花也开了。",
+        "py": "Dāngrán shì chūntiān, tiānqì bú nàme lěng le, cǎo hé shù dōu lǜ le, huā yě kāi le.",
+        "vi": "Đương nhiên là mùa xuân rồi, thời tiết không còn lạnh như trước nữa, cỏ và cây đều xanh tươi, hoa cũng nở rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab08",
+    "word": "春(天)",
+    "pinyin": "chūn (tiān)",
+    "meaning": "(mùa) xuân",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "当然是春天，天气不那么冷了，草和树都绿了，花也开了。",
+        "py": "Dāngrán shì chūntiān, tiānqì bú nàme lěng le, cǎo hé shù dōu lǜ le, huā yě kāi le.",
+        "vi": "Đương nhiên là mùa xuân rồi, thời tiết không còn lạnh như trước nữa, cỏ và cây đều xanh tươi, hoa cũng nở rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab09",
+    "word": "草",
+    "pinyin": "cǎo",
+    "meaning": "cỏ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "当然是春天，天气不那么冷了，草和树都绿了，花也开了。",
+        "py": "Dāngrán shì chūntiān, tiānqì bú nàme lěng le, cǎo hé shù dōu lǜ le, huā yě kāi le.",
+        "vi": "Đương nhiên là mùa xuân rồi, thời tiết không còn lạnh như trước nữa, cỏ và cây đều xanh tươi, hoa cũng nở rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab10",
+    "word": "夏(天)",
+    "pinyin": "xià (tiān)",
+    "meaning": "(mùa) hè",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我最喜欢夏天，因为我可以穿漂亮的裙子了。",
+        "py": "Wǒ zuì xǐhuan xiàtiān, yīnwèi wǒ kěyǐ chuān piàoliang de qúnzi le.",
+        "vi": "Em thì thích mùa hè nhất, vì em có thể mặc những chiếc váy xinh đẹp."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab11",
+    "word": "裙子",
+    "pinyin": "qúnzi",
+    "meaning": "váy",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我最喜欢夏天，因为我可以穿漂亮的裙子了。",
+        "py": "Wǒ zuì xǐhuan xiàtiān, yīnwèi wǒ kěyǐ chuān piàoliang de qúnzi le.",
+        "vi": "Em thì thích mùa hè nhất, vì em có thể mặc những chiếc váy xinh đẹp."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab12",
+    "word": "最近",
+    "pinyin": "zuìjìn",
+    "meaning": "gần đây, dạo này",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我最近越来越胖了。",
+        "py": "Wǒ zuìjìn yuèláiyuè pàng le.",
+        "vi": "Dạo này em càng ngày càng béo ra rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab13",
+    "word": "越",
+    "pinyin": "yuè",
+    "meaning": "càng",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我最近越来越胖了。",
+        "py": "Wǒ zuìjìn yuèláiyuè pàng le.",
+        "vi": "Dạo này em càng ngày càng béo ra rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b5_vocab14",
+    "word": "张",
+    "pinyin": "Zhāng",
+    "meaning": "Trương (họ)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b5_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab01",
+    "word": "眼镜",
+    "pinyin": "yǎnjìng",
+    "meaning": "mắt kính",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我的眼镜呢？怎么突然找不到了？你看见了吗？",
+        "py": "Wǒ de yǎnjìng ne? Zěnme tūrán zhǎo bu dào le? Nǐ kànjiàn le ma?",
+        "vi": "Mắt kính của anh đâu rồi? Sao bỗng nhiên lại không tìm thấy nữa? Em có thấy không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab02",
+    "word": "突然",
+    "pinyin": "tūrán",
+    "meaning": "bỗng nhiên, bỗng dưng",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我的眼镜呢？怎么突然找不到了？你看见了吗？",
+        "py": "Wǒ de yǎnjìng ne? Zěnme tūrán zhǎo bu dào le? Nǐ kànjiàn le ma?",
+        "vi": "Mắt kính của anh đâu rồi? Sao bỗng nhiên lại không tìm thấy nữa? Em có thấy không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab03",
+    "word": "离开",
+    "pinyin": "lí kāi",
+    "meaning": "rời khỏi, tách khỏi",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab04",
+    "word": "清楚",
+    "pinyin": "qīngchu",
+    "meaning": "rõ ràng",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我离不开眼镜，没有眼镜，我一个字也看不清楚。",
+        "py": "Wǒ lí bu kāi yǎnjìng, méiyǒu yǎnjìng, wǒ yí ge zì yě kàn bu qīngchu.",
+        "vi": "Anh không thể rời xa kính được, không có kính thì một chữ anh cũng nhìn không rõ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab05",
+    "word": "刚才",
+    "pinyin": "gāngcái",
+    "meaning": "lúc nãy",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你去房间找找，是不是刚才放在桌子上了？",
+        "py": "Nǐ qù fángjiān zhǎozhao, shì bu shì gāngcái fàng zài zhuōzi shang le?",
+        "vi": "Anh vào phòng tìm thử xem, có phải lúc nãy để trên bàn rồi không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab06",
+    "word": "帮忙",
+    "pinyin": "bāng máng",
+    "meaning": "giúp, giúp đỡ",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我怎么看得到啊？你快过来帮忙啊。",
+        "py": "Wǒ zěnme kàn de dào a? Nǐ kuài guòlái bāngmáng a.",
+        "vi": "Anh làm sao mà nhìn thấy được chứ? Em mau qua đây giúp anh tìm với."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab07",
+    "word": "特别",
+    "pinyin": "tèbié",
+    "meaning": "vô cùng, rất",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "今天这些题特别难，我看不懂，不会做，你能帮我吗？",
+        "py": "Jīntiān zhèxiē tí tèbié nán, wǒ kàn bu dǒng, bú huì zuò, nǐ néng bāng wǒ ma?",
+        "vi": "Mấy bài tập hôm nay khó quá trời, mình đọc không hiểu, không biết làm, cậu giúp mình được không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab08",
+    "word": "讲",
+    "pinyin": "jiǎng",
+    "meaning": "giải thích, nói",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "电话里讲不明白，你来我家吧，我给你讲讲。",
+        "py": "Diànhuà li jiǎng bu míngbai, nǐ lái wǒ jiā ba, wǒ gěi nǐ jiǎngjiang.",
+        "vi": "Nói qua điện thoại khó giải thích rõ lắm, cậu qua nhà mình đi, mình giảng cho cậu nghe."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab09",
+    "word": "明白",
+    "pinyin": "míngbai",
+    "meaning": "rõ ràng, dễ hiểu",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "电话里讲不明白，你来我家吧，我给你讲讲。",
+        "py": "Diànhuà li jiǎng bu míngbai, nǐ lái wǒ jiā ba, wǒ gěi nǐ jiǎngjiang.",
+        "vi": "Nói qua điện thoại khó giải thích rõ lắm, cậu qua nhà mình đi, mình giảng cho cậu nghe."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab10",
+    "word": "锻炼",
+    "pinyin": "duànliàn",
+    "meaning": "tập thể dục",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好啊，我锻炼完了就过去。",
+        "py": "Hǎo a, wǒ duànliàn wán le jiù guòqù.",
+        "vi": "Được đấy, mình tập thể dục xong sẽ qua ngay."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab11",
+    "word": "音乐",
+    "pinyin": "yīnyuè",
+    "meaning": "âm nhạc",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那你请她听音乐会吧，她喜欢听音乐。",
+        "py": "Nà nǐ qǐng tā tīng yīnyuèhuì ba, tā xǐhuan tīng yīnyuè.",
+        "vi": "Vậy cậu mời cô ấy đi nghe hòa nhạc đi, cô ấy thích nghe nhạc mà."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab12",
+    "word": "公园",
+    "pinyin": "gōngyuán",
+    "meaning": "công viên",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那去公园走走，聊聊天儿吧。",
+        "py": "Nà qù gōngyuán zǒuzou, liáoliáo tiānr ba.",
+        "vi": "Thế thì đi dạo công viên, tán gẫu một chút đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab13",
+    "word": "聊天(儿)",
+    "pinyin": "liáo tiān (r)",
+    "meaning": "tán gẫu",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那去公园走走，聊聊天儿吧。",
+        "py": "Nà qù gōngyuán zǒuzou, liáoliáo tiānr ba.",
+        "vi": "Thế thì đi dạo công viên, tán gẫu một chút đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab14",
+    "word": "睡着",
+    "pinyin": "shuì zháo",
+    "meaning": "ngủ được",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b6_vocab15",
+    "word": "更",
+    "pinyin": "gèng",
+    "meaning": "càng, hơn nữa",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你还是喝杯牛奶吧，可以睡得更好些。",
+        "py": "Nǐ háishi hē bēi niúnǎi ba, kěyǐ shuì de gèng hǎo xiē.",
+        "vi": "Anh vẫn nên uống một ly sữa thì hơn, có thể giúp ngủ ngon hơn đấy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b6_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab01",
+    "word": "同事",
+    "pinyin": "tóngshì",
+    "meaning": "đồng nghiệp",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那个漂亮的新同事是谁？",
+        "py": "Nàge piàoliang de xīn tóngshì shì shéi?",
+        "vi": "Người đồng nghiệp mới xinh đẹp kia là ai thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab02",
+    "word": "以前",
+    "pinyin": "yǐqián",
+    "meaning": "trước đây, trước kia",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "以前她在哪儿工作？",
+        "py": "Yǐqián tā zài nǎr gōngzuò?",
+        "vi": "Trước đây cô ấy làm việc ở đâu?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab03",
+    "word": "银行",
+    "pinyin": "yínháng",
+    "meaning": "ngân hàng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她在银行工作了两年以后来的我们公司。",
+        "py": "Tā zài yínháng gōngzuòle liǎng nián yǐhòu lái de wǒmen gōngsī.",
+        "vi": "Cô ấy làm việc ở ngân hàng được hai năm rồi mới chuyển đến công ty chúng ta."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab04",
+    "word": "久",
+    "pinyin": "jiǔ",
+    "meaning": "lâu, lâu dài",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你们唱了多久？",
+        "py": "Nǐmen chàngle duō jiǔ?",
+        "vi": "Hai người hát bao lâu?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab05",
+    "word": "感兴趣",
+    "pinyin": "gǎn xìngqù",
+    "meaning": "có hứng thú, thích",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你们都对音乐感兴趣吗？",
+        "py": "Nǐmen dōu duì yīnyuè gǎn xìngqù ma?",
+        "vi": "Cả hai người đều có hứng thú với âm nhạc à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab06",
+    "word": "结婚",
+    "pinyin": "jié hūn",
+    "meaning": "kết hôn, cưới",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我跟小丽下个月结婚，到时候欢迎你来。",
+        "py": "Wǒ gēn Xiǎolì xià ge yuè jié hūn, dào shíhou huānyíng nǐ lái.",
+        "vi": "Tháng sau mình với Tiểu Lệ kết hôn rồi, đến lúc đó hoan nghênh cậu tới dự nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab07",
+    "word": "欢迎",
+    "pinyin": "huānyíng",
+    "meaning": "hoan nghênh, chào mừng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我跟小丽下个月结婚，到时候欢迎你来。",
+        "py": "Wǒ gēn Xiǎolì xià ge yuè jié hūn, dào shíhou huānyíng nǐ lái.",
+        "vi": "Tháng sau mình với Tiểu Lệ kết hôn rồi, đến lúc đó hoan nghênh cậu tới dự nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab08",
+    "word": "迟到",
+    "pinyin": "chídào",
+    "meaning": "đến muộn",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你看看手表，怎么迟到了？",
+        "py": "Nǐ kànkan shǒubiǎo, zěnme chídào le?",
+        "vi": "Anh nhìn đồng hồ xem, sao lại đến muộn thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab09",
+    "word": "半",
+    "pinyin": "bàn",
+    "meaning": "một nửa, rưỡi",
+    "word_type": "số.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你不是说七点半来接我吗？你迟到了一刻钟。",
+        "py": "Nǐ bú shì shuō qī diǎn bàn lái jiē wǒ ma? Nǐ chídàole yí kè zhōng.",
+        "vi": "Chẳng phải anh nói 7 giờ rưỡi tới đón em sao? Anh đến muộn mất 15 phút rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab10",
+    "word": "接",
+    "pinyin": "jiē",
+    "meaning": "đón",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你不是说七点半来接我吗？你迟到了一刻钟。",
+        "py": "Nǐ bú shì shuō qī diǎn bàn lái jiē wǒ ma? Nǐ chídàole yí kè zhōng.",
+        "vi": "Chẳng phải anh nói 7 giờ rưỡi tới đón em sao? Anh đến muộn mất 15 phút rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab11",
+    "word": "刻",
+    "pinyin": "kè",
+    "meaning": "mười lăm phút",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你不是说七点半来接我吗？你迟到了一刻钟。",
+        "py": "Nǐ bú shì shuō qī diǎn bàn lái jiē wǒ ma? Nǐ chídàole yí kè zhōng.",
+        "vi": "Chẳng phải anh nói 7 giờ rưỡi tới đón em sao? Anh đến muộn mất 15 phút rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b7_vocab12",
+    "word": "差",
+    "pinyin": "chà",
+    "meaning": "kém, thiếu",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "已经差一刻八点了！我都在这儿坐了半个小时了。",
+        "py": "Yǐjīng chà yí kè bā diǎn le! Wǒ dōu zài zhèr zuòle bàn ge xiǎoshí le.",
+        "vi": "Đã 8 giờ kém 15 rồi! Em ngồi đợi ở đây suốt nửa tiếng đồng hồ rồi đấy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b7_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab01",
+    "word": "又",
+    "pinyin": "yòu",
+    "meaning": "lại",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是，昨天去看了看，今天又去看了看，明天还要再去看看。",
+        "py": "Shì, zuótiān qù kànle kàn, jīntiān yòu qù kànle kàn, míngtiān hái yào zài qù kànkan.",
+        "vi": "Đúng vậy, hôm qua đi xem rồi, hôm nay lại đi xem, ngày mai còn phải đi xem tiếp."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab02",
+    "word": "满意",
+    "pinyin": "mǎnyì",
+    "meaning": "hài lòng, vừa ý",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "都不满意吗？",
+        "py": "Dōu bù mǎnyì ma?",
+        "vi": "Đều không hài lòng à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab03",
+    "word": "电梯",
+    "pinyin": "diàntī",
+    "meaning": "thang máy",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "一个没有电梯，不方便。一个有电梯，但是在二十层。",
+        "py": "Yí ge méiyǒu diàntī, bù fāngbiàn. Yí ge yǒu diàntī, dànshì zài èrshí céng.",
+        "vi": "Một căn không có thang máy, không tiện. Một căn có thang máy, nhưng lại ở tầng 20."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab04",
+    "word": "层",
+    "pinyin": "céng",
+    "meaning": "tầng",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "一个没有电梯，不方便。一个有电梯，但是在二十层。",
+        "py": "Yí ge méiyǒu diàntī, bù fāngbiàn. Yí ge yǒu diàntī, dànshì zài èrshí céng.",
+        "vi": "Một căn không có thang máy, không tiện. Một căn có thang máy, nhưng lại ở tầng 20."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab05",
+    "word": "害怕",
+    "pinyin": "hài pà",
+    "meaning": "sợ",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "太高了，往下看多害怕啊！",
+        "py": "Tài gāo le, wǎng xià kàn duō hàipà a!",
+        "vi": "Cao quá, nhìn xuống dưới sợ lắm!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab06",
+    "word": "熊猫",
+    "pinyin": "xióngmāo",
+    "meaning": "gấu trúc, panda",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这个小熊猫送给你，欢迎你以后再到中国来。",
+        "py": "Zhège xiǎo xióngmāo sòng gěi nǐ, huānyíng nǐ yǐhòu zài dào Zhōngguó lái.",
+        "vi": "Con gấu trúc nhỏ này tặng bạn, hoan nghênh bạn sau này lại đến Trung Quốc."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab07",
+    "word": "见面",
+    "pinyin": "jiàn miàn",
+    "meaning": "gặp, gặp nhau",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "谢谢。希望以后能再见面。",
+        "py": "Xièxie. Xīwàng yǐhòu néng zài jiànmiàn.",
+        "vi": "Cảm ơn. Hy vọng sau này có thể gặp lại."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab08",
+    "word": "安静",
+    "pinyin": "ānjìng",
+    "meaning": "yên tĩnh",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "坐这儿吧，这儿安静。你想喝什么饮料？",
+        "py": "Zuò zhèr ba, zhèr ānjìng. Nǐ xiǎng hē shénme yǐnliào?",
+        "vi": "Ngồi đây đi, ở đây yên tĩnh. Anh muốn uống đồ uống gì?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab09",
+    "word": "可乐",
+    "pinyin": "kělè",
+    "meaning": "coca-cola",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喝可乐吧。你等我一会儿，我马上回来。",
+        "py": "Hē kělè ba. Nǐ děng wǒ yíhuìr, wǒ mǎshàng huílai.",
+        "vi": "Uống coca đi. Anh đợi em một lát, em quay lại ngay."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab10",
+    "word": "一会儿",
+    "pinyin": "yìhuìr",
+    "meaning": "chốc lát, một lát",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喝可乐吧。你等我一会儿，我马上回来。",
+        "py": "Hē kělè ba. Nǐ děng wǒ yíhuìr, wǒ mǎshàng huílai.",
+        "vi": "Uống coca đi. Anh đợi em một lát, em quay lại ngay."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab11",
+    "word": "马上",
+    "pinyin": "mǎshàng",
+    "meaning": "liền, ngay lập tức",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "喝可乐吧。你等我一会儿，我马上回来。",
+        "py": "Hē kělè ba. Nǐ děng wǒ yíhuìr, wǒ mǎshàng huílai.",
+        "vi": "Uống coca đi. Anh đợi em một lát, em quay lại ngay."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab12",
+    "word": "洗手间",
+    "pinyin": "xǐshǒujiān",
+    "meaning": "nhà vệ sinh",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我去洗手间。",
+        "py": "Wǒ qù xǐshǒujiān.",
+        "vi": "Em đi nhà vệ sinh."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab13",
+    "word": "老",
+    "pinyin": "lǎo",
+    "meaning": "già, cũ",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab14",
+    "word": "几乎",
+    "pinyin": "jīhū",
+    "meaning": "hầu như, gần như",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "快五年了，你几乎没变化。",
+        "py": "Kuài wǔ nián le, nǐ jīhū méi biànhuà.",
+        "vi": "Gần 5 năm rồi, cậu hầu như chẳng thay đổi gì cả."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab15",
+    "word": "变化",
+    "pinyin": "biànhuà",
+    "meaning": "thay đổi",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "快五年了，你几乎没变化。",
+        "py": "Kuài wǔ nián le, nǐ jīhū méi biànhuà.",
+        "vi": "Gần 5 năm rồi, cậu hầu như chẳng thay đổi gì cả."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab16",
+    "word": "健康",
+    "pinyin": "jiànkāng",
+    "meaning": "khỏe mạnh",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "健康最重要，胖瘦没关系。",
+        "py": "Jiànkāng zuì zhòngyào, pàng shòu méi guānxi.",
+        "vi": "Sức khỏe là quan trọng nhất, béo gầy không thành vấn đề."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b8_vocab17",
+    "word": "重要",
+    "pinyin": "zhòngyào",
+    "meaning": "quan trọng",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "健康最重要，胖瘦没关系。",
+        "py": "Jiànkāng zuì zhòngyào, pàng shòu méi guānxi.",
+        "vi": "Sức khỏe là quan trọng nhất, béo gầy không thành vấn đề."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b8_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab01",
+    "word": "中文",
+    "pinyin": "Zhōngwén",
+    "meaning": "tiếng Trung Quốc",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "马可，你的中文越说越好了！",
+        "py": "Mǎkě, nǐ de Zhōngwén yuè shuō yuè hǎo le!",
+        "vi": "Marco, tiếng Trung của cậu nói càng ngày càng tốt rồi đấy!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab02",
+    "word": "班",
+    "pinyin": "bān",
+    "meaning": "lớp",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "哪里哪里，我们班李静说得更好。",
+        "py": "Nǎli nǎli, wǒmen bān Lǐ Jìng shuō de gèng hǎo.",
+        "vi": "Đâu có đâu có, Lý Tịnh lớp mình nói còn hay hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab03",
+    "word": "一样",
+    "pinyin": "yíyàng",
+    "meaning": "giống nhau, như nhau",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她的汉语说得跟中国人一样好。",
+        "py": "Tā de Hànyǔ shuō de gēn Zhōngguórén yíyàng hǎo.",
+        "vi": "Tiếng Hán của cô ấy nói hay như người Trung Quốc vậy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab04",
+    "word": "最后",
+    "pinyin": "zuìhòu",
+    "meaning": "(cái) cuối cùng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是最后一块。",
+        "py": "Zhè shì zuìhòu yí kuài.",
+        "vi": "Đây là miếng cuối cùng."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab05",
+    "word": "放心",
+    "pinyin": "fàng xīn",
+    "meaning": "yên tâm",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你放心，我一定不会变胖。",
+        "py": "Nǐ fàngxīn, wǒ yídìng bú huì biàn pàng.",
+        "vi": "Em yên tâm, anh nhất định sẽ không béo lên đâu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab06",
+    "word": "一定",
+    "pinyin": "yídìng",
+    "meaning": "nhất định, chắc chắn",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你放心，我一定不会变胖。",
+        "py": "Nǐ fàngxīn, wǒ yídìng bú huì biàn pàng.",
+        "vi": "Em yên tâm, anh nhất định sẽ không béo lên đâu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab07",
+    "word": "担心",
+    "pinyin": "dān xīn",
+    "meaning": "lo lắng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用担心，有我呢，我对这儿比较了解。",
+        "py": "Búyòng dānxīn, yǒu wǒ ne, wǒ duì zhèr bǐjiào liǎojiě.",
+        "vi": "Không cần lo lắng, có anh đây rồi, anh khá hiểu rõ nơi này."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab08",
+    "word": "比较",
+    "pinyin": "bǐjiào",
+    "meaning": "tương đối, khá",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用担心，有我呢，我对这儿比较了解。",
+        "py": "Búyòng dānxīn, yǒu wǒ ne, wǒ duì zhèr bǐjiào liǎojiě.",
+        "vi": "Không cần lo lắng, có anh đây rồi, anh khá hiểu rõ nơi này."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab09",
+    "word": "了解",
+    "pinyin": "liǎojiě",
+    "meaning": "hiểu rõ",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用担心，有我呢，我对这儿比较了解。",
+        "py": "Búyòng dānxīn, yǒu wǒ ne, wǒ duì zhèr bǐjiào liǎojiě.",
+        "vi": "Không cần lo lắng, có anh đây rồi, anh khá hiểu rõ nơi này."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab10",
+    "word": "先",
+    "pinyin": "xiān",
+    "meaning": "trước, trước hết",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那我们先休息一下，一会儿再爬。",
+        "py": "Nà wǒmen xiān xiūxi yíxià, yíhuìr zài pá.",
+        "vi": "Vậy chúng ta nghỉ ngơi một chút trước đã, lát nữa leo tiếp."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab11",
+    "word": "中间",
+    "pinyin": "zhōngjiān",
+    "meaning": "giữa, chính giữa",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好，一会儿我们可以从中间这条路上去。",
+        "py": "Hǎo, yíhuìr wǒmen kěyǐ cóng zhōngjiān zhè tiáo lù shàngqu.",
+        "vi": "Được, lát nữa chúng ta có thể đi lên từ con đường ở chính giữa này."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab12",
+    "word": "参加",
+    "pinyin": "cānjiā",
+    "meaning": "tham gia",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "下个月的篮球比赛，你能参加吗？",
+        "py": "Xià ge yuè de lánqiú bǐsài, nǐ néng cānjiā ma?",
+        "vi": "Trận đấu bóng rổ tháng sau cậu có thể tham gia không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab13",
+    "word": "影响",
+    "pinyin": "yǐngxiǎng",
+    "meaning": "ảnh hưởng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "一定能参加，一点儿影响也没有。",
+        "py": "Yídìng néng cānjiā, yìdiǎnr yǐngxiǎng yě méiyǒu.",
+        "vi": "Nhất định tham gia được, không có chút ảnh hưởng nào cả."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab14",
+    "word": "大山",
+    "pinyin": "Dàshān",
+    "meaning": "Đại Sơn (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b9_vocab15",
+    "word": "李静",
+    "pinyin": "Lǐ Jìng",
+    "meaning": "Lý Tịnh (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "哪里哪里，我们班李静说得更好。",
+        "py": "Nǎli nǎli, wǒmen bān Lǐ Jìng shuō de gèng hǎo.",
+        "vi": "Đâu có đâu có, Lý Tịnh lớp mình nói còn hay hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b9_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab01",
+    "word": "个子",
+    "pinyin": "gèzi",
+    "meaning": "vóc dáng, thân hình",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "大山，你和马可谁个子高？",
+        "py": "Dàshān, nǐ hé Mǎkě shéi gèzi gāo?",
+        "vi": "Đại Sơn, cậu và Marco ai cao hơn?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab02",
+    "word": "矮",
+    "pinyin": "ǎi",
+    "meaning": "thấp",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "马可比我高，我比马可矮一点儿。",
+        "py": "Mǎkě bǐ wǒ gāo, wǒ bǐ Mǎkě ǎi yìdiǎnr.",
+        "vi": "Marco cao hơn mình, mình thấp hơn Marco một chút."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab03",
+    "word": "历史",
+    "pinyin": "lìshǐ",
+    "meaning": "môn Lịch Sử",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我喜欢历史课、体育课，不喜欢数学课。",
+        "py": "Wǒ xǐhuan lìshǐ kè, tǐyù kè, bù xǐhuan shùxué kè.",
+        "vi": "Mình thích môn Lịch sử, môn Thể dục, không thích môn Toán."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab04",
+    "word": "体育",
+    "pinyin": "tǐyù",
+    "meaning": "môn Thể Dục",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我喜欢历史课、体育课，不喜欢数学课。",
+        "py": "Wǒ xǐhuan lìshǐ kè, tǐyù kè, bù xǐhuan shùxué kè.",
+        "vi": "Mình thích môn Lịch sử, môn Thể dục, không thích môn Toán."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab05",
+    "word": "数学",
+    "pinyin": "shùxué",
+    "meaning": "môn Toán",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我喜欢历史课、体育课，不喜欢数学课。",
+        "py": "Wǒ xǐhuan lìshǐ kè, tǐyù kè, bù xǐhuan shùxué kè.",
+        "vi": "Mình thích môn Lịch sử, môn Thể dục, không thích môn Toán."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab06",
+    "word": "方便",
+    "pinyin": "fāngbiàn",
+    "meaning": "thuận tiện",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那很方便啊。",
+        "py": "Nà hěn fāngbiàn a.",
+        "vi": "Thế thì tiện quá nhỉ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab07",
+    "word": "自行车",
+    "pinyin": "zìxíngchē",
+    "meaning": "xe đạp",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我还打算买辆自行车，骑车七八分钟就能到。",
+        "py": "Wǒ hái dǎsuàn mǎi liàng zìxíngchē, qíchē qī bā fēnzhōng jiù néng dào.",
+        "vi": "Mình còn định mua một chiếc xe đạp, đạp xe bảy tám phút là có thể tới nơi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab08",
+    "word": "骑",
+    "pinyin": "qí",
+    "meaning": "cưỡi, đi",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我还打算买辆自行车，骑车七八分钟就能到。",
+        "py": "Wǒ hái dǎsuàn mǎi liàng zìxíngchē, qíchē qī bā fēnzhōng jiù néng dào.",
+        "vi": "Mình còn định mua một chiếc xe đạp, đạp xe bảy tám phút là có thể tới nơi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab09",
+    "word": "旧",
+    "pinyin": "jiù",
+    "meaning": "cũ",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那辆太旧了，要换一辆，很便宜，两三百块钱。",
+        "py": "Nà liàng tài jiù le, yào huàn yí liàng, hěn piányi, liǎng sānbǎi kuài qián.",
+        "vi": "Chiếc đó cũ quá rồi, phải đổi một chiếc khác, rẻ lắm, chỉ hai ba trăm tệ thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab10",
+    "word": "换",
+    "pinyin": "huàn",
+    "meaning": "đổi, thay thế",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那辆太旧了，要换一辆，很便宜，两三百块钱。",
+        "py": "Nà liàng tài jiù le, yào huàn yí liàng, hěn piányi, liǎng sānbǎi kuài qián.",
+        "vi": "Chiếc đó cũ quá rồi, phải đổi một chiếc khác, rẻ lắm, chỉ hai ba trăm tệ thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab11",
+    "word": "地方",
+    "pinyin": "dìfang",
+    "meaning": "chỗ, nơi",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这两个地方的房子一样吗？",
+        "py": "Zhè liǎng ge dìfang de fángzi yíyàng ma?",
+        "vi": "Nhà ở hai nơi này có giống nhau không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab12",
+    "word": "中介",
+    "pinyin": "zhōngjiè",
+    "meaning": "môi giới",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab13",
+    "word": "主要",
+    "pinyin": "zhǔyào",
+    "meaning": "chủ yếu",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "大小没关系，主要是环境，哪个更安静？",
+        "py": "Dàxiǎo méi guānxi, zhǔyào shì huánjìng, nǎge gèng ānjìng?",
+        "vi": "Lớn nhỏ không quan trọng, chủ yếu là môi trường xung quanh, nơi nào yên tĩnh hơn?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab14",
+    "word": "环境",
+    "pinyin": "huánjìng",
+    "meaning": "môi trường",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "大小没关系，主要是环境，哪个更安静？",
+        "py": "Dàxiǎo méi guānxi, zhǔyào shì huánjìng, nǎge gèng ānjìng?",
+        "vi": "Lớn nhỏ không quan trọng, chủ yếu là môi trường xung quanh, nơi nào yên tĩnh hơn?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b10_vocab15",
+    "word": "附近",
+    "pinyin": "fùjìn",
+    "meaning": "vùng lân cận",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "学校里边比学校外边方便，附近有三四个车站。",
+        "py": "Xuéxiào lǐbian bǐ xuéxiào wàibian fāngbiàn, fùjìn yǒu sān sì ge chēzhàn.",
+        "vi": "Bên trong trường thuận tiện hơn bên ngoài trường, gần đây có ba bốn trạm xe buýt."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b10_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab01",
+    "word": "图书馆",
+    "pinyin": "túshūguǎn",
+    "meaning": "thư viện",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我去图书馆借本书。",
+        "py": "Wǒ qù túshūguǎn jiè běn shū.",
+        "vi": "Mình đến thư viện mượn quyển sách."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab02",
+    "word": "借",
+    "pinyin": "jiè",
+    "meaning": "mượn, vay",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我去图书馆借本书。",
+        "py": "Wǒ qù túshūguǎn jiè běn shū.",
+        "vi": "Mình đến thư viện mượn quyển sách."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab03",
+    "word": "词典",
+    "pinyin": "cídiǎn",
+    "meaning": "từ điển",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "帮我把这本词典还了吧。",
+        "py": "Bāng wǒ bǎ zhè běn cídiǎn huán le ba.",
+        "vi": "Giúp mình trả quyển từ điển này nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab04",
+    "word": "还",
+    "pinyin": "huán",
+    "meaning": "trả",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "帮我把这本词典还了吧。",
+        "py": "Bāng wǒ bǎ zhè běn cídiǎn huán le ba.",
+        "vi": "Giúp mình trả quyển từ điển này nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab05",
+    "word": "灯",
+    "pinyin": "dēng",
+    "meaning": "đèn",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好，等一会儿你离开教室的时候，记得把灯关了。",
+        "py": "Hǎo, děng yíhuìr nǐ líkāi jiàoshì de shíhou, jìde bǎ dēng guān le.",
+        "vi": "Được, lát nữa lúc cậu rời khỏi phòng học thì nhớ tắt đèn nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab06",
+    "word": "会议",
+    "pinyin": "huìyì",
+    "meaning": "hội nghị, cuộc họp",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "会议结束后，别忘记把空调关了。",
+        "py": "Huìyì jiéshù hòu, bié wàngjì bǎ kōngtiáo guān le.",
+        "vi": "Sau khi cuộc họp kết thúc, đừng quên tắt máy điều hòa nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab07",
+    "word": "结束",
+    "pinyin": "jiéshù",
+    "meaning": "kết thúc, chấm dứt",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "会议结束后，别忘记把空调关了。",
+        "py": "Huìyì jiéshù hòu, bié wàngjì bǎ kōngtiáo guān le.",
+        "vi": "Sau khi cuộc họp kết thúc, đừng quên tắt máy điều hòa nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab08",
+    "word": "忘记",
+    "pinyin": "wàngjì",
+    "meaning": "quên",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "会议结束后，别忘记把空调关了。",
+        "py": "Huìyì jiéshù hòu, bié wàngjì bǎ kōngtiáo guān le.",
+        "vi": "Sau khi cuộc họp kết thúc, đừng quên tắt máy điều hòa nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab09",
+    "word": "空调",
+    "pinyin": "kōngtiáo",
+    "meaning": "máy điều hòa không khí",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "会议结束后，别忘记把空调关了。",
+        "py": "Huìyì jiéshù hòu, bié wàngjì bǎ kōngtiáo guān le.",
+        "vi": "Sau khi cuộc họp kết thúc, đừng quên tắt máy điều hòa nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab10",
+    "word": "关",
+    "pinyin": "guān",
+    "meaning": "tắt, đóng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好，等一会儿你离开教室的时候，记得把灯关了。",
+        "py": "Hǎo, děng yíhuìr nǐ líkāi jiàoshì de shíhou, jìde bǎ dēng guān le.",
+        "vi": "Được, lát nữa lúc cậu rời khỏi phòng học thì nhớ tắt đèn nhé."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab11",
+    "word": "地铁",
+    "pinyin": "dìtiě",
+    "meaning": "tàu điện ngầm",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是的，他正坐地铁来我们公司呢。",
+        "py": "Shì de, tā zhèng zuò dìtiě lái wǒmen gōngsī ne.",
+        "vi": "Vâng, ông ấy đang đi tàu điện ngầm tới công ty chúng ta đấy ạ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab12",
+    "word": "双",
+    "pinyin": "shuāng",
+    "meaning": "đôi",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "还差一双筷子，你去拿一下。",
+        "py": "Hái chà yì shuāng kuàizi, nǐ qù ná yíxià.",
+        "vi": "Vẫn thiếu một đôi đũa, con đi lấy một chút đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab13",
+    "word": "筷子",
+    "pinyin": "kuàizi",
+    "meaning": "đũa",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "还差一双筷子，你去拿一下。",
+        "py": "Hái chà yì shuāng kuàizi, nǐ qù ná yíxià.",
+        "vi": "Vẫn thiếu một đôi đũa, con đi lấy một chút đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab14",
+    "word": "啤酒",
+    "pinyin": "píjiǔ",
+    "meaning": "bia, rượu bia",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "真的啊？我把爸爸的生日忘了。那我们今天喝点儿啤酒吧。",
+        "py": "Zhēn de a? Wǒ bǎ bàba de shēngrì wàng le. Nà wǒmen jīntiān hē diǎnr píjiǔ ba.",
+        "vi": "Thật ạ? Con quên mất sinh nhật bố rồi. Vậy hôm nay chúng ta uống chút bia đi mẹ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab15",
+    "word": "口",
+    "pinyin": "kǒu",
+    "meaning": "miếng, ngụm, hớp",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "医生说你爸爸一口酒都不能喝，别让他看见酒瓶子。",
+        "py": "Yīshēng shuō nǐ bàba yì kǒu jiǔ dōu bù néng hē, bié ràng tā kànjiàn jiǔ píngzi.",
+        "vi": "Bác sĩ bảo bố con một ngụm rượu cũng không được uống, đừng để ông ấy nhìn thấy chai rượu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab16",
+    "word": "瓶子",
+    "pinyin": "píngzi",
+    "meaning": "lọ, bình",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "医生说你爸爸一口酒都不能喝，别让他看见酒瓶子。",
+        "py": "Yīshēng shuō nǐ bàba yì kǒu jiǔ dōu bù néng hē, bié ràng tā kànjiàn jiǔ píngzi.",
+        "vi": "Bác sĩ bảo bố con một ngụm rượu cũng không được uống, đừng để ông ấy nhìn thấy chai rượu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab17",
+    "word": "笔记本(电脑)",
+    "pinyin": "bǐjìběn (diànnǎo)",
+    "meaning": "máy tính xách tay",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这个笔记本电脑我去年买的时候要五千块左右，现在便宜多了。",
+        "py": "Zhège bǐjìběn diànnǎo wǒ qùnián mǎi de shíhou yào wǔqiān kuài zuǒyòu, xiànzài piányi duō le.",
+        "vi": "Chiếc máy tính xách tay này lúc tôi mua vào năm ngoái giá khoảng năm nghìn tệ, bây giờ rẻ hơn nhiều rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab18",
+    "word": "电子邮件",
+    "pinyin": "diànzǐ yóujiàn",
+    "meaning": "email",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "现在我每天起床后的第一件事就是打开电脑，看电子邮件。",
+        "py": "Xiànzài wǒ měitiān qǐchuáng hòu de dì-yī jiàn shì jiù shì dǎkāi diànnǎo, kàn diànzǐ yóujiàn.",
+        "vi": "Bây giờ việc đầu tiên của tôi sau khi thức dậy mỗi ngày chính là mở máy tính, xem email."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_18.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b11_vocab19",
+    "word": "习惯",
+    "pinyin": "xíguàn",
+    "meaning": "quen; thói quen",
+    "word_type": "đgt./dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我已经很少写信，也很少用笔写字，已经习惯用电脑来学习和工作了。",
+        "py": "Wǒ yǐjīng hěn shǎo xiě xìn, yě hěn shǎo yòng bǐ xiě zì, yǐjīng xíguàn yòng diànnǎo lái xuéxí hé gōngzuò le.",
+        "vi": "Tôi đã rất ít viết thư, cũng rất ít dùng bút viết chữ, đã quen dùng máy tính để học tập và làm việc rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b11_19.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab01",
+    "word": "太阳",
+    "pinyin": "tàiyáng",
+    "meaning": "mặt trời",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "今天太阳从西边出来了吗？",
+        "py": "Jīntiān tàiyáng cóng xībian chūlái le ma?",
+        "vi": "Hôm nay mặt trời mọc từ đằng tây à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab02",
+    "word": "西",
+    "pinyin": "xī",
+    "meaning": "phía tây, hướng tây",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "今天太阳从西边出来了吗？",
+        "py": "Jīntiān tàiyáng cóng xībian chūlái le ma?",
+        "vi": "Hôm nay mặt trời mọc từ đằng tây à?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab03",
+    "word": "生气",
+    "pinyin": "shēng qì",
+    "meaning": "giận, tức giận",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "经理生气了，他告诉我，明天8点不到，以后就别来了。",
+        "py": "Jīnglǐ shēngqì le, tā gàosu wǒ, míngtiān bā diǎn bú dào, yǐhòu jiù bié lái le.",
+        "vi": "Giám đốc nổi giận rồi, ông ấy bảo anh rằng ngày mai 8 giờ không tới thì sau này đừng đến nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab04",
+    "word": "行李箱",
+    "pinyin": "xínglixiāng",
+    "meaning": "hành lý, vali",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那我帮你把衣服放到行李箱里吧。什么时候回来？",
+        "py": "Nà wǒ bāng nǐ bǎ yīfu fàng dào xínglixiāng lǐ ba. Shénme shíhou huílai?",
+        "vi": "Vậy để em giúp anh xếp quần áo vào vali nhé. Khi nào thì anh về?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab05",
+    "word": "自己",
+    "pinyin": "zìjǐ",
+    "meaning": "tự mình, bản thân",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你要自己照顾好自己，我已经给你准备好吃的和喝的了。",
+        "py": "Nǐ yào zìjǐ zhàogù hǎo zìjǐ, wǒ yǐjīng gěi nǐ zhǔnbèihǎo chī de hé hē de le.",
+        "vi": "Em phải tự chăm sóc tốt cho bản thân đấy, anh đã chuẩn bị sẵn đồ ăn và đồ uống cho em rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab06",
+    "word": "包",
+    "pinyin": "bāo",
+    "meaning": "cặp, túi",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好吧。我已经把我的照片放在你的包里了。",
+        "py": "Hǎo ba. Wǒ yǐjīng bǎ wǒ de zhàopiàn fàng zài nǐ de bāo lǐ le.",
+        "vi": "Được rồi. Em cũng đã bỏ ảnh của em vào trong túi của anh rồi đấy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab07",
+    "word": "发现",
+    "pinyin": "fāxiàn",
+    "meaning": "phát hiện",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "对不起，周经理，来机场的路上我才发现忘带护照了。",
+        "py": "Duìbuqǐ, Zhōu jīnglǐ, lái jīchǎng de lùshang wǒ cái fāxiàn wàng dài hùzhào le.",
+        "vi": "Xin lỗi Giám đốc Châu, trên đường ra sân bay tôi mới phát hiện ra là quên mang hộ chiếu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab08",
+    "word": "护照",
+    "pinyin": "hùzhào",
+    "meaning": "hộ chiếu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "对不起，周经理，来机场的路上我才发现忘带护照了。",
+        "py": "Duìbuqǐ, Zhōu jīnglǐ, lái jīchǎng de lùshang wǒ cái fāxiàn wàng dài hùzhào le.",
+        "vi": "Xin lỗi Giám đốc Châu, trên đường ra sân bay tôi mới phát hiện ra là quên mang hộ chiếu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab09",
+    "word": "起飞",
+    "pinyin": "qǐfēi",
+    "meaning": "cất cánh (máy bay)",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "快点吧，飞机就要起飞了。",
+        "py": "Kuài diǎn ba, fēijī jiù yào qǐfēi le.",
+        "vi": "Nhanh lên nào, máy bay sắp cất cánh rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab10",
+    "word": "司机",
+    "pinyin": "sījī",
+    "meaning": "tài xế",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "您有钱吗？司机把我送到机场的时候，我才发现忘记带钱包了。",
+        "py": "Nín yǒu qián ma? Sījī bǎ wǒ sòng dào jīchǎng de shíhou, wǒ cái fāxiàn wàngjì dài qiánbāo le.",
+        "vi": "Ngài có mang tiền không ạ? Lúc tài xế đưa tôi tới sân bay, tôi mới phát hiện ra là quên mang ví tiền rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab11",
+    "word": "教",
+    "pinyin": "jiāo",
+    "meaning": "dạy",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我是一个中学老师，教学生画画儿。",
+        "py": "Wǒ shì yí ge zhōngxué lǎoshī, jiāo xuésheng huà huàr.",
+        "vi": "Tôi là một giáo viên trung học, dạy học sinh vẽ tranh."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab12",
+    "word": "画",
+    "pinyin": "huà",
+    "meaning": "vẽ; tranh",
+    "word_type": "đgt./dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我是一个中学老师，教学生画画儿。",
+        "py": "Wǒ shì yí ge zhōngxué lǎoshī, jiāo xuésheng huà huàr.",
+        "vi": "Tôi là một giáo viên trung học, dạy học sinh vẽ tranh."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab13",
+    "word": "需要",
+    "pinyin": "xūyào",
+    "meaning": "cần",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "每次下课前，我都会把下次学生需要带的东西写在黑板上，但是每次上课时，总会有学生忘了拿铅笔，所以我有点儿生气，不是因为他们没带铅笔，是因为他们没有好的学习习惯。",
+        "py": "Měi cì xiàkè qián, wǒ dōu huì bǎ xià cì xuésheng xūyào dài de dōngxi xiě zài hēibǎn shang, dànshì měi cì shàngkè shí, zǒng huì yǒu xuésheng wàng le ná qiānbǐ, suǒyǐ wǒ yǒudiǎnr shēngqì, bú shì yīnwèi tāmen méi dài qiānbǐ, shì yīnwèi tāmen méiyǒu hǎo de xuéxí xíguàn.",
+        "vi": "Mỗi lần trước khi tan học, tôi đều viết những đồ dùng học sinh cần mang theo vào buổi sau lên bảng đen, nhưng mỗi lần lên lớp, luôn có học sinh quên mang bút chì, vì vậy tôi hơi tức giận, không phải vì các em không mang bút chì, mà là vì các em không có thói quen học tập tốt."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b12_vocab14",
+    "word": "黑板",
+    "pinyin": "hēibǎn",
+    "meaning": "bảng đen",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "每次下课前，我都会把下次学生需要带的东西写在黑板上，但是每次上课时，总会有学生忘了拿铅笔，所以我有点儿生气，不是因为他们没带铅笔，是因为他们没有好的学习习惯。",
+        "py": "Měi cì xiàkè qián, wǒ dōu huì bǎ xià cì xuésheng xūyào dài de dōngxi xiě zài hēibǎn shang, dànshì měi cì shàngkè shí, zǒng huì yǒu xuésheng wàng le ná qiānbǐ, suǒyǐ wǒ yǒudiǎnr shēngqì, bú shì yīnwèi tāmen méi dài qiānbǐ, shì yīnwèi tāmen méiyǒu hǎo de xuéxí xíguàn.",
+        "vi": "Mỗi lần trước khi tan học, tôi đều viết những đồ dùng học sinh cần mang theo vào buổi sau lên bảng đen, nhưng mỗi lần lên lớp, luôn có học sinh quên mang bút chì, vì vậy tôi hơi tức giận, không phải vì các em không mang bút chì, mà là vì các em không có thói quen học tập tốt."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b12_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab01",
+    "word": "终于",
+    "pinyin": "zhōngyú",
+    "meaning": "cuối cùng",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你终于回来了！从哪儿买回来这么多东西啊？",
+        "py": "Nǐ zhōngyú huílai le! Cóng nǎr mǎi huílai zhème duō dōngxi a?",
+        "vi": "Cuối cùng anh cũng về rồi! Mua ở đâu về nhiều đồ thế này?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab02",
+    "word": "爷爷",
+    "pinyin": "yéye",
+    "meaning": "ông nội",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是给爷爷的礼物，明天我们一起送过去，看看爷爷奶奶。",
+        "py": "Zhè shì gěi yéye de lǐwù, míngtiān wǒmen yìqǐ sòng guòqu, kànkan yéye nǎinai.",
+        "vi": "Đây là quà biếu ông nội, ngày mai chúng ta cùng mang qua đó thăm ông bà nội."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab03",
+    "word": "礼物",
+    "pinyin": "lǐwù",
+    "meaning": "quà biếu, quà tặng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是给爷爷的礼物，明天我们一起送过去，看看爷爷奶奶。",
+        "py": "Zhè shì gěi yéye de lǐwù, míngtiān wǒmen yìqǐ sòng guòqu, kànkan yéye nǎinai.",
+        "vi": "Đây là quà biếu ông nội, ngày mai chúng ta cùng mang qua đó thăm ông bà nội."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab04",
+    "word": "奶奶",
+    "pinyin": "nǎinai",
+    "meaning": "bà nội",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是给爷爷的礼物，明天我们一起送过去，看看爷爷奶奶。",
+        "py": "Zhè shì gěi yéye de lǐwù, míngtiān wǒmen yìqǐ sòng guòqu, kànkan yéye nǎinai.",
+        "vi": "Đây là quà biếu ông nội, ngày mai chúng ta cùng mang qua đó thăm ông bà nội."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab05",
+    "word": "遇到",
+    "pinyin": "yùdào",
+    "meaning": "tình cờ gặp",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她是我今天在路上遇到的一个老同学。",
+        "py": "Tā shì wǒ jīntiān zài lùshang yùdào de yí ge lǎo tóngxué.",
+        "vi": "Cô ấy là một bạn học cũ hôm nay anh tình cờ gặp trên đường."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab06",
+    "word": "一边",
+    "pinyin": "yìbiān",
+    "meaning": "vừa (được dùng để liên kết hai hành động xảy ra cùng lúc)",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是啊，一边喝咖啡一边说了些过去的事。",
+        "py": "Shì a, yìbiān hē kāfēi yìbiān shuō le xiē guòqù de shì.",
+        "vi": "Đúng vậy, vừa uống cà phê vừa nói vài chuyện ngày xưa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab07",
+    "word": "过去",
+    "pinyin": "guòqù",
+    "meaning": "quá khứ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是给爷爷的礼物，明天我们一起送过去，看看爷爷奶奶。",
+        "py": "Zhè shì gěi yéye de lǐwù, míngtiān wǒmen yìqǐ sòng guòqu, kànkan yéye nǎinai.",
+        "vi": "Đây là quà biếu ông nội, ngày mai chúng ta cùng mang qua đó thăm ông bà nội."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab08",
+    "word": "一般",
+    "pinyin": "yìbān",
+    "meaning": "thông thường",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "小丽，周末你一般跟小刚出去看电影吗？",
+        "py": "Xiǎolì, zhōumò nǐ yìbān gēn Xiǎogāng chūqu kàn diànyǐng ma?",
+        "vi": "Tiểu Lệ, cuối tuần bạn có thường ra ngoài xem phim với Tiểu Cương không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab09",
+    "word": "愿意",
+    "pinyin": "yuànyì",
+    "meaning": "muốn",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我很少去电影院看电影，我更愿意在家看电视。",
+        "py": "Wǒ hěn shǎo qù diànyǐngyuàn kàn diànyǐng, wǒ gèng yuànyì zài jiā kàn diànshì.",
+        "vi": "Mình rất ít khi ra rạp xem phim, mình thích ở nhà xem tivi hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab10",
+    "word": "起来",
+    "pinyin": "qǐlai",
+    "meaning": "(chỉ sự di chuyển hướng lên) lên",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "可以一边吃一边看，坐久了还可以站起来休息一会儿。",
+        "py": "Kěyǐ yìbiān chī yìbiān kàn, zuò jiǔ le hái kěyǐ zhàn qǐlai xiūxi yíhuìr.",
+        "vi": "Có thể vừa ăn vừa xem, ngồi lâu còn có thể đứng dậy nghỉ ngơi một lát."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab11",
+    "word": "应该",
+    "pinyin": "yīnggāi",
+    "meaning": "nên, cần phải",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你应该多出去走走，这样你们的生活会更有意思。",
+        "py": "Nǐ yīnggāi duō chūqu zǒuzou, zhèyàng nǐmen de shēnghuó huì gèng yǒu yìsi.",
+        "vi": "Bạn nên ra ngoài đi dạo nhiều hơn, như vậy cuộc sống của hai bạn sẽ thú vị hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab12",
+    "word": "生活",
+    "pinyin": "shēnghuó",
+    "meaning": "đời sống, cuộc sống",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你应该多出去走走，这样你们的生活会更有意思。",
+        "py": "Nǐ yīnggāi duō chūqu zǒuzou, zhèyàng nǐmen de shēnghuó huì gèng yǒu yìsi.",
+        "vi": "Bạn nên ra ngoài đi dạo nhiều hơn, như vậy cuộc sống của hai bạn sẽ thú vị hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab13",
+    "word": "校长",
+    "pinyin": "xiàozhǎng",
+    "meaning": "hiệu trưởng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "十年过去了，现在他已经是校长了，因为太忙，每天早上我起床后都看不到他，晚上很晚他才回到家。",
+        "py": "Shí nián guòqù le, xiànzài tā yǐjīng shì xiàozhǎng le, yīnwèi tài máng, měitiān zǎoshang wǒ qǐchuáng hòu dōu kàn bu dào tā, wǎnshang hěn wǎn tā cái huídào jiā.",
+        "vi": "Mười năm trôi qua, bây giờ anh ấy đã là hiệu trưởng rồi, vì quá bận rộn nên mỗi sáng sau khi tôi thức dậy đều không nhìn thấy anh ấy, tối rất muộn anh ấy mới về đến nhà."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab14",
+    "word": "坏",
+    "pinyin": "huài",
+    "meaning": "quá, quá mức",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我真怕他累坏了。",
+        "py": "Wǒ zhēn pà tā lèihuài le.",
+        "vi": "Tôi thật sự sợ anh ấy mệt lả mất."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b13_vocab15",
+    "word": "经常",
+    "pinyin": "jīngcháng",
+    "meaning": "thường xuyên",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "希望他能少一些会议，多一些休息，可以经常和我还有孩子在一起。",
+        "py": "Xīwàng tā néng shǎo yìxiē huìyì, duō yìxiē xiūxi, kěyǐ jīngcháng hé wǒ háiyǒu háizi zài yìqǐ.",
+        "vi": "Hy vọng anh ấy có thể bớt đi một chút cuộc họp, có thêm một chút nghỉ ngơi, có thể thường xuyên ở bên tôi và các con."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b13_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab01",
+    "word": "打扫",
+    "pinyin": "dǎsǎo",
+    "meaning": "quét dọn",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "客人就要来了，你怎么还不打扫房间啊？",
+        "py": "Kèrén jiù yào lái le, nǐ zěnme hái bù dǎsǎo fángjiān a?",
+        "vi": "Khách sắp đến rồi, sao anh vẫn chưa quét dọn phòng thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab02",
+    "word": "干净",
+    "pinyin": "gānjìng",
+    "meaning": "sạch sẽ",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "别着急，我让孩子们打扫呢，客人来的时候，他们会把房间打扫干净。",
+        "py": "Bié zháojí, wǒ ràng háizimen dǎsǎo ne, kèrén lái de shíhou, tāmen huì bǎ fángjiān dǎsǎo gānjìng.",
+        "vi": "Đừng vội, anh bảo bọn trẻ quét dọn rồi, lúc khách đến chúng sẽ dọn dẹp phòng sạch sẽ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab03",
+    "word": "然后",
+    "pinyin": "ránhòu",
+    "meaning": "sau đó",
+    "word_type": "liên.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "先把茶和杯子放好，然后把冰箱里的西瓜拿出来。",
+        "py": "Xiān bǎ chá hé bēizi fànghǎo, ránhòu bǎ bīngxiāng lǐ de xīguā ná chūlai.",
+        "vi": "Trước tiên hãy xếp trà và cốc cho ngay ngắn, sau đó lấy dưa hấu trong tủ lạnh ra."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab04",
+    "word": "冰箱",
+    "pinyin": "bīngxiāng",
+    "meaning": "tủ lạnh",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "先把茶和杯子放好，然后把冰箱里的西瓜拿出来。",
+        "py": "Xiān bǎ chá hé bēizi fànghǎo, ránhòu bǎ bīngxiāng lǐ de xīguā ná chūlai.",
+        "vi": "Trước tiên hãy xếp trà và cốc cho ngay ngắn, sau đó lấy dưa hấu trong tủ lạnh ra."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab05",
+    "word": "洗澡",
+    "pinyin": "xǐ zǎo",
+    "meaning": "tắm, tắm rửa",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab06",
+    "word": "节目",
+    "pinyin": "jiémù",
+    "meaning": "chương trình (truyền hình)",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "没关系，你先把电视节目看完吧，然后再给我回电话。",
+        "py": "Méi guānxi, nǐ xiān bǎ diànshì jiémù kànwán ba, ránhòu zài gěi wǒ huí diànhuà.",
+        "vi": "Không sao đâu, cậu cứ xem hết chương trình tivi trước đi, sau đó gọi lại cho mình cũng được."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab07",
+    "word": "月亮",
+    "pinyin": "yuèliang",
+    "meaning": "mặt trăng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "今晚的月亮真漂亮，像白色的盘子一样。",
+        "py": "Jīnwǎn de yuèliang zhēn piàoliang, xiàng báisè de pánzi yíyàng.",
+        "vi": "Ánh trăng tối nay đẹp thật đấy, giống hệt như chiếc đĩa màu trắng vậy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab08",
+    "word": "像",
+    "pinyin": "xiàng",
+    "meaning": "giống",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "今晚的月亮真漂亮，像白色的盘子一样。",
+        "py": "Jīnwǎn de yuèliang zhēn piàoliang, xiàng báisè de pánzi yíyàng.",
+        "vi": "Ánh trăng tối nay đẹp thật đấy, giống hệt như chiếc đĩa màu trắng vậy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab09",
+    "word": "盘子",
+    "pinyin": "pánzi",
+    "meaning": "đĩa, mâm",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "今晚的月亮真漂亮，像白色的盘子一样。",
+        "py": "Jīnwǎn de yuèliang zhēn piàoliang, xiàng báisè de pánzi yíyàng.",
+        "vi": "Ánh trăng tối nay đẹp thật đấy, giống hệt như chiếc đĩa màu trắng vậy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab10",
+    "word": "刮风",
+    "pinyin": "guā fēng",
+    "meaning": "nổi gió",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是啊，外边也不刮风，我们坐在外边一边看月亮一边吃东西，怎么样？",
+        "py": "Shì a, wàibian yě bù guā fēng, wǒmen zuò zài wàibian yìbiān kàn yuèliang yìbiān chī dōngxi, zěnmeyàng?",
+        "vi": "Đúng vậy, bên ngoài cũng không có gió, chúng ta ngồi ở ngoài vừa ngắm trăng vừa ăn đồ ăn nhé, thấy sao?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab11",
+    "word": "叔叔",
+    "pinyin": "shūshu",
+    "meaning": "chú",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好啊，我先把桌椅搬出去，然后你把水果拿过来，我们听叔叔阿姨讲讲他们年轻时候的故事。",
+        "py": "Hǎo a, wǒ xiān bǎ zhuōyǐ bān chūqu, ránhòu nǐ bǎ shuǐguǒ ná guòlai, wǒmen tīng shūshu āyí jiǎngjiang tāmen niánqīng shíhou de gùshi.",
+        "vi": "Được đấy, mình bê bàn ghế ra ngoài trước, sau đó cậu mang trái cây ra nhé, chúng ta nghe cô chú kể chuyện thời trẻ của hai người."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab12",
+    "word": "阿姨",
+    "pinyin": "āyí",
+    "meaning": "dì, cô",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好啊，我先把桌椅搬出去，然后你把水果拿过来，我们听叔叔阿姨讲讲他们年轻时候的故事。",
+        "py": "Hǎo a, wǒ xiān bǎ zhuōyǐ bān chūqu, ránhòu nǐ bǎ shuǐguǒ ná guòlai, wǒmen tīng shūshu āyí jiǎngjiang tāmen niánqīng shíhou de gùshi.",
+        "vi": "Được đấy, mình bê bàn ghế ra ngoài trước, sau đó cậu mang trái cây ra nhé, chúng ta nghe cô chú kể chuyện thời trẻ của hai người."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab13",
+    "word": "故事",
+    "pinyin": "gùshì",
+    "meaning": "truyện, câu chuyện",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "好啊，我先把桌椅搬出去，然后你把水果拿过来，我们听叔叔阿姨讲讲他们年轻时候的故事。",
+        "py": "Hǎo a, wǒ xiān bǎ zhuōyǐ bān chūqu, ránhòu nǐ bǎ shuǐguǒ ná guòlai, wǒmen tīng shūshu āyí jiǎngjiang tāmen niánqīng shíhou de gùshi.",
+        "vi": "Được đấy, mình bê bàn ghế ra ngoài trước, sau đó cậu mang trái cây ra nhé, chúng ta nghe cô chú kể chuyện thời trẻ của hai người."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab14",
+    "word": "声音",
+    "pinyin": "shēngyīn",
+    "meaning": "âm thanh, tiếng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用打了，你听外边的声音，一定是大山。",
+        "py": "Búyòng dǎ le, nǐ tīng wàibian de shēngyīn, yídìng shì Dàshān.",
+        "vi": "Không cần gọi đâu, cậu nghe tiếng ở bên ngoài kìa, chắc chắn là Đại Sơn rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab15",
+    "word": "菜单",
+    "pinyin": "càidān",
+    "meaning": "thực đơn",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你在饭馆儿的菜单上见过水果饭吗？",
+        "py": "Nǐ zài fànguǎnr de càidān shang jiàn guo shuǐguǒfàn ma?",
+        "vi": "Bạn đã từng thấy món cơm trái cây trên thực đơn của nhà hàng chưa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab16",
+    "word": "简单",
+    "pinyin": "jiǎndān",
+    "meaning": "đơn giản",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "其实做水果饭很简单，先把米饭做好，然后再把一块块新鲜的水果放进去，水果饭就做好了。",
+        "py": "Qíshí zuò shuǐguǒfàn hěn jiǎndān, xiān bǎ mǐfàn zuòhǎo, ránhòu zài bǎ yí kuàikuài xīnxiān de shuǐguǒ fàng jìnqu, shuǐguǒfàn jiù zuòhǎo le.",
+        "vi": "Thật ra làm cơm trái cây rất đơn giản, trước tiên nấu chín cơm, sau đó cho từng miếng trái cây tươi vào, thế là món cơm trái cây đã làm xong rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b14_vocab17",
+    "word": "香蕉",
+    "pinyin": "xiāngjiāo",
+    "meaning": "chuối tiêu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你可以做苹果饭、香蕉饭，要是你愿意，还可以做西瓜饭。",
+        "py": "Nǐ kěyǐ zuò píngguǒfàn, xiāngjiāofàn, yàoshi nǐ yuànyì, hái kěyǐ zuò xīguāfàn.",
+        "vi": "Bạn có thể làm cơm táo, cơm chuối, nếu thích thì còn có thể làm cơm dưa hấu nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b14_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab01",
+    "word": "留学",
+    "pinyin": "liú xué",
+    "meaning": "du học",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "老师，我来中国留学两年了，但是我的汉语水平提高得一点儿也不快啊。",
+        "py": "Lǎoshī, wǒ lái Zhōngguó liúxué liǎng nián le, dànshì wǒ de Hànyǔ shuǐpíng tígāo de yìdiǎnr yě bú kuài a.",
+        "vi": "Thưa thầy, em đến Trung Quốc du học được hai năm rồi, nhưng trình độ tiếng Hán của em tiến bộ chẳng nhanh chút nào cả."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab02",
+    "word": "水平",
+    "pinyin": "shuǐpíng",
+    "meaning": "trình độ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "老师，我来中国留学两年了，但是我的汉语水平提高得一点儿也不快啊。",
+        "py": "Lǎoshī, wǒ lái Zhōngguó liúxué liǎng nián le, dànshì wǒ de Hànyǔ shuǐpíng tígāo de yìdiǎnr yě bú kuài a.",
+        "vi": "Thưa thầy, em đến Trung Quốc du học được hai năm rồi, nhưng trình độ tiếng Hán của em tiến bộ chẳng nhanh chút nào cả."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab03",
+    "word": "提高",
+    "pinyin": "tí gāo",
+    "meaning": "nâng cao, tiến bộ",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "老师，我来中国留学两年了，但是我的汉语水平提高得一点儿也不快啊。",
+        "py": "Lǎoshī, wǒ lái Zhōngguó liúxué liǎng nián le, dànshì wǒ de Hànyǔ shuǐpíng tígāo de yìdiǎnr yě bú kuài a.",
+        "vi": "Thưa thầy, em đến Trung Quốc du học được hai năm rồi, nhưng trình độ tiếng Hán của em tiến bộ chẳng nhanh chút nào cả."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab04",
+    "word": "练习",
+    "pinyin": "liànxí",
+    "meaning": "bài tập",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你每天认真学习，做练习、完成作业，一直不错啊。",
+        "py": "Nǐ měitiān rènzhēn xuéxí, zuò liànxí, wánchéng zuòyè, yìzhí búcuò a.",
+        "vi": "Hằng ngày em đều chăm chỉ học tập, làm bài luyện tập, hoàn thành bài tập về nhà, vẫn luôn rất tốt mà."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab05",
+    "word": "完成",
+    "pinyin": "wán chéng",
+    "meaning": "hoàn thành",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你每天认真学习，做练习、完成作业，一直不错啊。",
+        "py": "Nǐ měitiān rènzhēn xuéxí, zuò liànxí, wánchéng zuòyè, yìzhí búcuò a.",
+        "vi": "Hằng ngày em đều chăm chỉ học tập, làm bài luyện tập, hoàn thành bài tập về nhà, vẫn luôn rất tốt mà."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab06",
+    "word": "句子",
+    "pinyin": "jùzi",
+    "meaning": "câu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "写得不错，除了这个句子意思有些不清楚外，其他都没什么问题。",
+        "py": "Xiě de búcuò, chúle zhège jùzi yìsi yǒuxiē bù qīngchu wài, qítā dōu méi shénme wèntí.",
+        "vi": "Viết khá tốt đấy, ngoài câu này ý nghĩa hơi chưa rõ ràng ra thì những chỗ khác đều không có vấn đề gì."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab07",
+    "word": "其他",
+    "pinyin": "qítā",
+    "meaning": "cái khác",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "写得不错，除了这个句子意思有些不清楚外，其他都没什么问题。",
+        "py": "Xiě de búcuò, chúle zhège jùzi yìsi yǒuxiē bù qīngchu wài, qítā dōu méi shénme wèntí.",
+        "vi": "Viết khá tốt đấy, ngoài câu này ý nghĩa hơi chưa rõ ràng ra thì những chỗ khác đều không có vấn đề gì."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab08",
+    "word": "发",
+    "pinyin": "fā",
+    "meaning": "gửi, gửi đi",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "以后有什么不明白的地方，可以给我打电话或者发电子邮件。",
+        "py": "Yǐhòu yǒu shénme bù míngbai de dìfang, kěyǐ gěi wǒ dǎ diànhuà huòzhě fā diànzǐ yóujiàn.",
+        "vi": "Sau này có chỗ nào không hiểu, em có thể gọi điện thoại hoặc gửi email cho thầy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab09",
+    "word": "要求",
+    "pinyin": "yāoqiú",
+    "meaning": "yêu cầu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不等她了，我先给大家讲讲这次比赛的要求和一些需要注意的地方。",
+        "py": "Bù děng tā le, wǒ xiān gěi dàjiā jiǎngjiang zhè cì bǐsài de yāoqiú hé yìxiē xūyào zhùyì de dìfang.",
+        "vi": "Không đợi em ấy nữa, thầy nói trước với cả lớp về yêu cầu của cuộc thi lần này và một vài điểm cần chú ý."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab10",
+    "word": "注意",
+    "pinyin": "zhù yì",
+    "meaning": "chú ý",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不等她了，我先给大家讲讲这次比赛的要求和一些需要注意的地方。",
+        "py": "Bù děng tā le, wǒ xiān gěi dàjiā jiǎngjiang zhè cì bǐsài de yāoqiú hé yìxiē xūyào zhùyì de dìfang.",
+        "vi": "Không đợi em ấy nữa, thầy nói trước với cả lớp về yêu cầu của cuộc thi lần này và một vài điểm cần chú ý."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab11",
+    "word": "上网",
+    "pinyin": "shàng wǎng",
+    "meaning": "lên mạng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "现在用电脑上网真方便啊！",
+        "py": "Xiànzài yòng diànnǎo shàngwǎng zhēn fāngbiàn a!",
+        "vi": "Bây giờ dùng máy tính lên mạng thật tiện lợi quá!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab12",
+    "word": "除了",
+    "pinyin": "chúle",
+    "meaning": "ngoài... ra",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "写得不错，除了这个句子意思有些不清楚外，其他都没什么问题。",
+        "py": "Xiě de búcuò, chúle zhège jùzi yìsi yǒuxiē bù qīngchu wài, qítā dōu méi shénme wèntí.",
+        "vi": "Viết khá tốt đấy, ngoài câu này ý nghĩa hơi chưa rõ ràng ra thì những chỗ khác đều không có vấn đề gì."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab13",
+    "word": "新闻",
+    "pinyin": "xīnwén",
+    "meaning": "tin tức",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是啊，除了看新闻，人们还可以在网上听歌、看电影、买东西。",
+        "py": "Shì a, chúle kàn xīnwén, rénmen hái kěyǐ zài wǎngshang tīng gē, kàn diànyǐng, mǎi dōngxi.",
+        "vi": "Đúng vậy, ngoài xem tin tức ra, mọi người còn có thể nghe nhạc, xem phim, mua sắm trên mạng nữa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab14",
+    "word": "花",
+    "pinyin": "huā",
+    "meaning": "tốn, tiêu tốn",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用花钱，还有新衣服穿，他满意极了。",
+        "py": "Búyòng huā qián, hái yǒu xīn yīfu chuān, tā mǎnyì jí le.",
+        "vi": "Không tốn tiền mà lại có áo mới mặc, nó hài lòng cực kỳ luôn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab15",
+    "word": "极(了)",
+    "pinyin": "jí (le)",
+    "meaning": "hết sức, cực kỳ",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用花钱，还有新衣服穿，他满意极了。",
+        "py": "Búyòng huā qián, hái yǒu xīn yīfu chuān, tā mǎnyì jí le.",
+        "vi": "Không tốn tiền mà lại có áo mới mặc, nó hài lòng cực kỳ luôn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab16",
+    "word": "节日",
+    "pinyin": "jiérì",
+    "meaning": "ngày lễ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "除了春节、中秋节以外，啤酒节也是这里很重要的一个节日。",
+        "py": "Chúle Chūnjié, Zhōngqiūjié yǐwài, Píjiǔjié yě shì zhèlǐ hěn zhòngyào de yí ge jiérì.",
+        "vi": "Ngoài Tết Nguyên Đán và Tết Trung Thu ra, Lễ hội Bia cũng là một ngày lễ rất quan trọng ở đây."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab17",
+    "word": "举行",
+    "pinyin": "jǔxíng",
+    "meaning": "tổ chức (hội họp, thi đấu...)",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这个地方每年夏天都要举行一次啤酒节。",
+        "py": "Zhège dìfang měinián xiàtiān dōu yào jǔxíng yí cì Píjiǔjié.",
+        "vi": "Nơi này vào mùa hè hằng năm đều tổ chức Lễ hội Bia một lần."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_17.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab18",
+    "word": "世界",
+    "pinyin": "shìjiè",
+    "meaning": "thế giới",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "在啤酒节上，你可以喝到世界上不同地方的啤酒。",
+        "py": "Zài Píjiǔjié shang, nǐ kěyǐ hē dào shìjiè shang bùtóng dìfang de píjiǔ.",
+        "vi": "Tại Lễ hội Bia, bạn có thể thưởng thức bia từ nhiều nơi khác nhau trên thế giới."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_18.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab19",
+    "word": "街道",
+    "pinyin": "jiēdào",
+    "meaning": "đường, đường phố",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "除了喝啤酒，你还可以在街道两边看到世界上不同地方的歌舞。",
+        "py": "Chúle hē píjiǔ, nǐ hái kěyǐ zài jiēdào liǎngbiān kàn dào shìjiè shang bùtóng dìfang de gēwǔ.",
+        "vi": "Ngoài uống bia, bạn còn có thể xem ca múa nhạc của nhiều nơi khác nhau trên thế giới ở hai bên đường phố."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_19.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab20",
+    "word": "各",
+    "pinyin": "gè",
+    "meaning": "mỗi",
+    "word_type": "đt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你想不想了解世界各个地方的啤酒文化？",
+        "py": "Nǐ xiǎng bu xiǎng liǎojiě shìjiè gège dìfang de píjiǔ wénhuà?",
+        "vi": "Bạn có muốn tìm hiểu văn hóa bia của các nơi trên thế giới không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_20.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab21",
+    "word": "文化",
+    "pinyin": "wénhuà",
+    "meaning": "văn hóa",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你想不想了解世界各个地方的啤酒文化？",
+        "py": "Nǐ xiǎng bu xiǎng liǎojiě shìjiè gège dìfang de píjiǔ wénhuà?",
+        "vi": "Bạn có muốn tìm hiểu văn hóa bia của các nơi trên thế giới không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_21.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b15_vocab22",
+    "word": "小云",
+    "pinyin": "Xiǎoyún",
+    "meaning": "bạn Vân (tên người)",
+    "word_type": "dt. riêng",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "老师，除了小云，其他人都来了。",
+        "py": "Lǎoshī, chúle Xiǎoyún, qítā rén dōu lái le.",
+        "vi": "Thưa thầy, ngoài Tiểu Vân ra thì mọi người đều đã đến đủ rồi ạ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b15_22.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab01",
+    "word": "城市",
+    "pinyin": "chéngshì",
+    "meaning": "thành phố",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我不喜欢一直住在同一个城市，想去其他城市看一看。",
+        "py": "Wǒ bù xǐhuan yìzhí zhù zài tóng yí ge chéngshì, xiǎng qù qítā chéngshì kàn yi kàn.",
+        "vi": "Tôi không thích sống mãi ở cùng một thành phố, muốn đi các thành phố khác xem thử."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab02",
+    "word": "如果",
+    "pinyin": "rúguǒ",
+    "meaning": "nếu",
+    "word_type": "liên.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我年轻的时候也这么想，但是那时候没有钱，如果有钱，就去了。",
+        "py": "Wǒ niánqīng de shíhou yě zhème xiǎng, dànshì nà shíhou méiyǒu qián, rúguǒ yǒu qián, jiù qù le.",
+        "vi": "Hồi trẻ tôi cũng nghĩ như vậy, nhưng lúc đó không có tiền, nếu có tiền thì đã đi rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab03",
+    "word": "认为",
+    "pinyin": "rènwéi",
+    "meaning": "cho rằng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我认为现在您有时间也不会出去玩儿。",
+        "py": "Wǒ rènwéi xiànzài nín yǒu shíjiān yě bú huì chūqù wánr.",
+        "vi": "Tôi cho rằng bây giờ anh có thời gian cũng sẽ không đi chơi đâu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab04",
+    "word": "皮鞋",
+    "pinyin": "píxié",
+    "meaning": "giày da",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "谢谢你们来看我女儿。你送的小皮鞋和小帽子真漂亮！",
+        "py": "Xièxie nǐmen lái kàn wǒ nǚ'ér. Nǐ sòng de xiǎo píxié hé xiǎo màozi zhēn piàoliang!",
+        "vi": "Cảm ơn mọi người đã đến thăm con gái tôi. Đôi giày da nhỏ và chiếc mũ nhỏ bạn tặng thật đẹp!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab05",
+    "word": "帽子",
+    "pinyin": "màozi",
+    "meaning": "mũ, nón",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "谢谢你们来看我女儿。你送的小皮鞋和小帽子真漂亮！",
+        "py": "Xièxie nǐmen lái kàn wǒ nǚ'ér. Nǐ sòng de xiǎo píxié hé xiǎo màozi zhēn piàoliang!",
+        "vi": "Cảm ơn mọi người đã đến thăm con gái tôi. Đôi giày da nhỏ và chiếc mũ nhỏ bạn tặng thật đẹp!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab06",
+    "word": "长",
+    "pinyin": "zhǎng",
+    "meaning": "trưởng thành, lớn lên",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "别客气，你女儿长得白白的、胖胖的，真可爱！现在多高了？",
+        "py": "Bié kèqi, nǐ nǚ'ér zhǎng de báibái de, pàngpàng de, zhēn kě'ài! Xiànzài duō gāo le?",
+        "vi": "Đừng khách sáo, con gái chị lớn lên trắng trẻo, mũm mĩm, đáng yêu quá! Bây giờ cao bao nhiêu rồi?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab07",
+    "word": "可爱",
+    "pinyin": "kě'ài",
+    "meaning": "đáng yêu, dễ thương",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "别客气，你女儿长得白白的、胖胖的，真可爱！现在多高了？",
+        "py": "Bié kèqi, nǐ nǚ'ér zhǎng de báibái de, pàngpàng de, zhēn kě'ài! Xiànzài duō gāo le?",
+        "vi": "Đừng khách sáo, con gái chị lớn lên trắng trẻo, mũm mĩm, đáng yêu quá! Bây giờ cao bao nhiêu rồi?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab08",
+    "word": "米",
+    "pinyin": "mǐ",
+    "meaning": "mét",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "快1米了，25公斤。",
+        "py": "Kuài yī mǐ le, èrshíwǔ gōngjīn.",
+        "vi": "Gần 1 mét rồi, nặng 25 ki-lô-gam."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab09",
+    "word": "公斤",
+    "pinyin": "gōngjīn",
+    "meaning": "kilôgram",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "快1米了，25公斤。",
+        "py": "Kuài yī mǐ le, èrshíwǔ gōngjīn.",
+        "vi": "Gần 1 mét rồi, nặng 25 ki-lô-gam."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab10",
+    "word": "鼻子",
+    "pinyin": "bízi",
+    "meaning": "mũi",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你看她鼻子小小的，头发黑黑的，长得像谁？",
+        "py": "Nǐ kàn tā bízi xiǎoxiǎo de, tóufa hēihēi de, zhǎng de xiàng shéi?",
+        "vi": "Chị nhìn mũi bé nhỏ nhỏ, tóc đen nhánh, lớn lên giống ai vậy?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab11",
+    "word": "头发",
+    "pinyin": "tóufa",
+    "meaning": "tóc",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你看她鼻子小小的，头发黑黑的，长得像谁？",
+        "py": "Nǐ kàn tā bízi xiǎoxiǎo de, tóufa hēihēi de, zhǎng de xiàng shéi?",
+        "vi": "Chị nhìn mũi bé nhỏ nhỏ, tóc đen nhánh, lớn lên giống ai vậy?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab12",
+    "word": "检查",
+    "pinyin": "jiǎnchá",
+    "meaning": "kiểm tra, khám",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "如果不舒服，就去医院检查一下吧。",
+        "py": "Rúguǒ bù shūfu, jiù qù yīyuàn jiǎnchá yíxià ba.",
+        "vi": "Nếu không thoải mái thì đi bệnh viện kiểm tra một chút đi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab13",
+    "word": "刷牙",
+    "pinyin": "shuā yá",
+    "meaning": "chải răng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "每次医生都告诉我，回家好好儿刷牙。",
+        "py": "Měi cì yīshēng dōu gàosu wǒ, huí jiā hǎohāor shuā yá.",
+        "vi": "Lần nào bác sĩ cũng bảo tôi, về nhà đánh răng cho cẩn thận."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab14",
+    "word": "关系",
+    "pinyin": "guānxì",
+    "meaning": "quan hệ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "很多人都觉得现在人和人的关系冷冷的，这可能是因为工作太忙，忙得没时间跟别人见面，累得不愿意和别人多说话。",
+        "py": "Hěn duō rén dōu juéde xiànzài rén hé rén de guānxi lěnglěng de, zhè kěnéng shì yīnwèi gōngzuò tài máng, máng de méi shíjiān gēn biérén jiànmiàn, lèi de bú yuànyì hé biérén duō shuōhuà.",
+        "vi": "Rất nhiều người đều cảm thấy mối quan hệ giữa người với người hiện nay thật lạnh nhạt, điều này có lẽ là do công việc quá bận rộn, bận đến mức không có thời gian gặp gỡ người khác, mệt đến mức không muốn nói chuyện nhiều với người khác."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab15",
+    "word": "别人",
+    "pinyin": "biérén",
+    "meaning": "người khác",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "很多人都觉得现在人和人的关系冷冷的，这可能是因为工作太忙，忙得没时间跟别人见面，累得不愿意和别人多说话。",
+        "py": "Hěn duō rén dōu juéde xiànzài rén hé rén de guānxi lěnglěng de, zhè kěnéng shì yīnwèi gōngzuò tài máng, máng de méi shíjiān gēn biérén jiànmiàn, lèi de bú yuànyì hé biérén duō shuōhuà.",
+        "vi": "Rất nhiều người đều cảm thấy mối quan hệ giữa người với người hiện nay thật lạnh nhạt, điều này có lẽ là do công việc quá bận rộn, bận đến mức không có thời gian gặp gỡ người khác, mệt đến mức không muốn nói chuyện nhiều với người khác."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b16_vocab16",
+    "word": "词语",
+    "pinyin": "cíyǔ",
+    "meaning": "từ ngữ",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "其实，我们应该多对别人笑笑，说话时如果能多用一些“您好”“谢谢”这样的词语，和别人的关系就会变得更好。",
+        "py": "Qíshí, wǒmen yīnggāi duō duì biérén xiàoxiao, shuōhuà shí rúguǒ néng duō yòng yìxiē “nín hǎo” “xièxie” zhèyàng de cíyǔ, hé biérén de guānxi jiù huì biàn de gèng hǎo.",
+        "vi": "Thực ra, chúng ta nên mỉm cười với người khác nhiều hơn, khi nói chuyện nếu có thể dùng nhiều hơn những từ ngữ như “xin chào”, “cảm ơn”, thì mối quan hệ với mọi người sẽ trở nên tốt đẹp hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b16_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab01",
+    "word": "请假",
+    "pinyin": "qǐng jià",
+    "meaning": "xin nghỉ phép",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab02",
+    "word": "一共",
+    "pinyin": "yígòng",
+    "meaning": "tổng cộng",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你一共想请几天假？",
+        "py": "Nǐ yígòng xiǎng qǐng jǐ tiān jià?",
+        "vi": "Tổng cộng cô muốn xin nghỉ mấy ngày?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab03",
+    "word": "邻居",
+    "pinyin": "línjū",
+    "meaning": "láng giềng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我们过去是邻居，后来是大学同学，关系一直很不错。",
+        "py": "Wǒmen guòqù shì línjū, hòulái shì dàxué tóngxué, guānxi yìzhí hěn búcuò.",
+        "vi": "Trước đây chúng tôi là hàng xóm, sau này là bạn học đại học, quan hệ vẫn luôn rất tốt."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab04",
+    "word": "后来",
+    "pinyin": "hòulái",
+    "meaning": "sau này, sau đó",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我们过去是邻居，后来是大学同学，关系一直很不错。",
+        "py": "Wǒmen guòqù shì línjū, hòulái shì dàxué tóngxué, guānxi yìzhí hěn búcuò.",
+        "vi": "Trước đây chúng tôi là hàng xóm, sau này là bạn học đại học, quan hệ vẫn luôn rất tốt."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab05",
+    "word": "爱好",
+    "pinyin": "àihào",
+    "meaning": "sở thích",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "他有很多爱好，唱歌、画画儿、踢足球，什么都会。",
+        "py": "Tā yǒu hěn duō àihào, chàng gē, huà huàr, tī zúqiú, shénme dōu huì.",
+        "vi": "Anh ấy có rất nhiều sở thích, hát, vẽ tranh, đá bóng, cái gì cũng biết."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab06",
+    "word": "办法",
+    "pinyin": "bànfǎ",
+    "meaning": "cách, biện pháp",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不用去医院，谁都有办法看好你的“病”。我问你，你多久没运动了？",
+        "py": "Bú yòng qù yīyuàn, shéi dōu yǒu bànfǎ kànhǎo nǐ de “bìng”. Wǒ wèn nǐ, nǐ duō jiǔ méi yùndòng le?",
+        "vi": "Không cần đi bệnh viện đâu, ai cũng có cách chữa khỏi “bệnh” của em. Anh hỏi em nhé, em bao lâu rồi chưa vận động?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab07",
+    "word": "饱",
+    "pinyin": "bǎo",
+    "meaning": "no",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "谁都知道运动对身体好。但是你吃饱了就睡。",
+        "py": "Shéi dōu zhīdào yùndòng duì shēntǐ hǎo. Dànshì nǐ chībǎo le jiù shuì.",
+        "vi": "Ai cũng biết vận động tốt cho sức khỏe. Nhưng em cứ ăn no xong là lại đi ngủ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab08",
+    "word": "为了",
+    "pinyin": "wèile",
+    "meaning": "để, vì",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "为了健康，我真应该多锻炼锻炼了。从明天起，我决定每天去长跑。",
+        "py": "Wèile jiànkāng, wǒ zhēn yīnggāi duō duànliàn duànliàn le. Cóng míngtiān qǐ, wǒ juédìng měi tiān qù chángpǎo.",
+        "vi": "Vì sức khỏe, em thật sự nên rèn luyện nhiều hơn rồi. Bắt đầu từ ngày mai, em quyết định mỗi ngày đều đi chạy bộ đường dài."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab09",
+    "word": "决定",
+    "pinyin": "juédìng",
+    "meaning": "quyết định",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "为了健康，我真应该多锻炼锻炼了。从明天起，我决定每天去长跑。",
+        "py": "Wèile jiànkāng, wǒ zhēn yīnggāi duō duànliàn duànliàn le. Cóng míngtiān qǐ, wǒ juédìng měi tiān qù chángpǎo.",
+        "vi": "Vì sức khỏe, em thật sự nên rèn luyện nhiều hơn rồi. Bắt đầu từ ngày mai, em quyết định mỗi ngày đều đi chạy bộ đường dài."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab10",
+    "word": "选择",
+    "pinyin": "xuǎnzé",
+    "meaning": "lựa chọn",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "第一，要选择“对”的时间。",
+        "py": "Dì-yī, yào xuǎnzé “duì” de shíjiān.",
+        "vi": "Thứ nhất, phải chọn thời gian “đúng”."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab11",
+    "word": "冬(天)",
+    "pinyin": "dōng (tiān)",
+    "meaning": "(mùa) đông",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "一般来说，早上9点是最好的时间，冬天要再晚一些。",
+        "py": "Yìbān lái shuō, zǎoshang jiǔ diǎn shì zuì hǎo de shíjiān, dōngtiān yào zài wǎn yìxiē.",
+        "vi": "Nói chung, 9 giờ sáng là thời gian tốt nhất, mùa đông thì cần muộn hơn một chút."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab12",
+    "word": "必须",
+    "pinyin": "bìxū",
+    "meaning": "cần phải",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "第三，必须要根据自己的健康情况运动。",
+        "py": "Dì-sān, bìxū yào gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng.",
+        "vi": "Thứ ba, nhất định phải vận động căn cứ vào tình trạng sức khỏe của bản thân."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab13",
+    "word": "根据",
+    "pinyin": "gēnjù",
+    "meaning": "căn cứ vào, dựa vào",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "第三，必须要根据自己的健康情况运动。",
+        "py": "Dì-sān, bìxū yào gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng.",
+        "vi": "Thứ ba, nhất định phải vận động căn cứ vào tình trạng sức khỏe của bản thân."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab14",
+    "word": "情况",
+    "pinyin": "qíngkuàng",
+    "meaning": "tình hình, tình trạng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "第三，必须要根据自己的健康情况运动。",
+        "py": "Dì-sān, bìxū yào gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng.",
+        "vi": "Thứ ba, nhất định phải vận động căn cứ vào tình trạng sức khỏe của bản thân."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab15",
+    "word": "口",
+    "pinyin": "kǒu",
+    "meaning": "miệng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "还要记得刚运动完口渴的时候，不要马上喝水。",
+        "py": "Hái yào jìde gāng yùndòng wán kǒu kě de shíhou, bú yào mǎshàng hē shuǐ.",
+        "vi": "Còn phải nhớ lúc vừa vận động xong bị khát nước, đừng uống nước ngay lập tức."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b17_vocab16",
+    "word": "渴",
+    "pinyin": "kě",
+    "meaning": "khát",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "还要记得刚运动完口渴的时候，不要马上喝水。",
+        "py": "Hái yào jìde gāng yùndòng wán kǒu kě de shíhou, bú yào mǎshàng hē shuǐ.",
+        "vi": "Còn phải nhớ lúc vừa vận động xong bị khát nước, đừng uống nước ngay lập tức."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b17_16.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab01",
+    "word": "动物",
+    "pinyin": "dòngwù",
+    "meaning": "động vật, loài vật",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是一本关于动物的书，里面讲了很多奇怪又好玩的知识。",
+        "py": "Zhè shì yì běn guānyú dòngwù de shū, lǐmiàn jiǎng le hěn duō qíguài yòu hǎowán de zhīshi.",
+        "vi": "Đây là một cuốn sách về động vật, bên trong kể rất nhiều kiến thức kỳ lạ mà thú vị."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab02",
+    "word": "国家",
+    "pinyin": "guójiā",
+    "meaning": "đất nước, quốc gia",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这次去别的国家旅游，你想看什么？",
+        "py": "Zhè cì qù bié de guójiā lǚyóu, nǐ xiǎng kàn shénme?",
+        "vi": "Lần này đi du lịch nước ngoài, anh muốn xem gì?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab03",
+    "word": "同意",
+    "pinyin": "tóngyì",
+    "meaning": "đồng ý, tán thành",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我还想跟父母商量商量，不知道他们同不同意。",
+        "py": "Wǒ hái xiǎng gēn fùmǔ shāngliang shāngliang, bù zhīdào tāmen tóng bu tóngyì.",
+        "vi": "Mình còn muốn bàn bạc thêm với bố mẹ, không biết bố mẹ có đồng ý không."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab04",
+    "word": "相信",
+    "pinyin": "xiāngxìn",
+    "meaning": "tin, tin tưởng",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "只要你把自己的打算向他们说清楚，我相信他们会同意的。",
+        "py": "Zhǐyào nǐ bǎ zìjǐ de dǎsuàn xiàng tāmen shuō qīngchu, wǒ xiāngxìn tāmen huì tóngyì de.",
+        "vi": "Chỉ cần cậu nói rõ dự định của mình với bố mẹ, mình tin là họ sẽ đồng ý thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab05",
+    "word": "奇怪",
+    "pinyin": "qíguài",
+    "meaning": "kỳ lạ, lạ lùng",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是一本关于动物的书，里面讲了很多奇怪又好玩的知识。",
+        "py": "Zhè shì yì běn guānyú dòngwù de shū, lǐmiàn jiǎng le hěn duō qíguài yòu hǎowán de zhīshi.",
+        "vi": "Đây là một cuốn sách về động vật, bên trong kể rất nhiều kiến thức kỳ lạ mà thú vị."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab06",
+    "word": "万",
+    "pinyin": "wàn",
+    "meaning": "vạn, mười nghìn",
+    "word_type": "số.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "世界上有成千上万种动物。",
+        "py": "Shìjiè shang yǒu chéngqiān-shàngwàn zhǒng dòngwù.",
+        "vi": "Trên thế giới có hàng vạn loài động vật."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab07",
+    "word": "不但……而且……",
+    "pinyin": "búdàn……érqiě……",
+    "meaning": "không những... mà còn...",
+    "word_type": "liên.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "世界上有成千上万种动物。不同种类的动物，生活习惯也很不一样。比如，有的鸟不但会飞，而且还会像人一样用嘴学说话；马站着也能安静地睡觉。只要我们多观察，就会发现大自然里到处都是奇妙的事情。",
+        "py": "Shìjiè shang yǒu chéngqiān-shàngwàn zhǒng dòngwù. Bùtóng zhǒnglèi de dòngwù, shēnghuó xíguàn yě hěn bù yíyàng. Bǐrú, yǒude niǎo búdàn huì fēi, érqiě hái huì xiàng rén yíyàng yòng zuǐ xué shuōhuà; mǎ zhànzhe yě néng ānjìng de shuìjiào. Zhǐyào wǒmen duō guānchá, jiù huì fāxiàn dàzìrán lǐ dàochù dōu shì qímiào de shìqing.",
+        "vi": "Trên thế giới có hàng vạn loài động vật. Động vật thuộc các loài khác nhau thì tập quán sinh hoạt cũng rất khác nhau. Ví dụ, có loài chim không những biết bay mà còn biết dùng mỏ học nói giống như người; ngựa đứng cũng có thể ngủ yên lành. Chỉ cần chúng ta quan sát nhiều hơn thì sẽ phát hiện trong thiên nhiên đâu đâu cũng có những điều kỳ diệu."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab08",
+    "word": "地",
+    "pinyin": "de",
+    "meaning": "được dùng để nối trạng ngữ với động từ mà nó bổ nghĩa",
+    "word_type": "trợ.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你在看什么书呢？这么认真地记笔记。",
+        "py": "Nǐ zài kàn shénme shū ne? Zhème rènzhēn de jì bǐjì.",
+        "vi": "Cậu đang đọc sách gì thế? Ghi chép chăm chú quá vậy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab09",
+    "word": "段",
+    "pinyin": "duàn",
+    "meaning": "khoảng, quãng",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "是吗？快给我讲一段听听！",
+        "py": "Shì ma? Kuài gěi wǒ jiǎng yí duàn tīngting!",
+        "vi": "Thật á? Mau kể cho mình nghe một đoạn xem nào!"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab10",
+    "word": "关于",
+    "pinyin": "guānyú",
+    "meaning": "về",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这是一本关于动物的书，里面讲了很多奇怪又好玩的知识。",
+        "py": "Zhè shì yì běn guānyú dòngwù de shū, lǐmiàn jiǎng le hěn duō qíguài yòu hǎowán de zhīshi.",
+        "vi": "Đây là một cuốn sách về động vật, bên trong kể rất nhiều kiến thức kỳ lạ mà thú vị."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab11",
+    "word": "向",
+    "pinyin": "xiàng",
+    "meaning": "đối với, về phía (chỉ hướng của hành động)",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "只要你把自己的打算向他们说清楚，我相信他们会同意的。",
+        "py": "Zhǐyào nǐ bǎ zìjǐ de dǎsuàn xiàng tāmen shuō qīngchu, wǒ xiāngxìn tāmen huì tóngyì de.",
+        "vi": "Chỉ cần cậu nói rõ dự định của mình với bố mẹ, mình tin là họ sẽ đồng ý thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab12",
+    "word": "有名",
+    "pinyin": "yǒumíng",
+    "meaning": "có tiếng, nổi tiếng",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我想去那些有名的历史城市看看，了解当地的文化。",
+        "py": "Wǒ xiǎng qù nàxiē yǒumíng de lìshǐ chéngshì kànkan, liǎojiě dāngdì de wénhuà.",
+        "vi": "Anh muốn đến thăm những thành phố lịch sử nổi tiếng để tìm hiểu văn hóa bản địa."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab13",
+    "word": "只",
+    "pinyin": "zhī",
+    "meaning": "(được dùng cho động vật) con",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "只要你把自己的打算向他们说清楚，我相信他们会同意的。",
+        "py": "Zhǐyào nǐ bǎ zìjǐ de dǎsuàn xiàng tāmen shuō qīngchu, wǒ xiāngxìn tāmen huì tóngyì de.",
+        "vi": "Chỉ cần cậu nói rõ dự định của mình với bố mẹ, mình tin là họ sẽ đồng ý thôi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab14",
+    "word": "种",
+    "pinyin": "zhǒng",
+    "meaning": "loại",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "世界上有成千上万种动物。",
+        "py": "Shìjiè shang yǒu chéngqiān-shàngwàn zhǒng dòngwù.",
+        "vi": "Trên thế giới có hàng vạn loài động vật."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b18_vocab15",
+    "word": "嘴",
+    "pinyin": "zuǐ",
+    "meaning": "miệng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "比如，有的鸟不但会飞，而且还会像人一样用嘴学说话；马站着也能安静地睡觉。",
+        "py": "Bǐrú, yǒude niǎo búdàn huì fēi, érqiě hái huì xiàng rén yíyàng yòng zuǐ xué shuōhuà; mǎ zhànzhe yě néng ānjìng de shuìjiào.",
+        "vi": "Ví dụ, có loài chim không những biết bay mà còn biết dùng mỏ học nói giống như người; ngựa đứng cũng có thể ngủ yên lành."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b18_15.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab01",
+    "word": "耳朵",
+    "pinyin": "ěrduo",
+    "meaning": "tai",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "女儿最近喜欢把头发放在耳朵后面，你知道为什么吗？",
+        "py": "Nǚ'ér zuìjìn xǐhuan bǎ tóufa fàng zài ěrduo hòumiàn, nǐ zhīdào wèi shénme ma?",
+        "vi": "Gần đây con gái thích vén tóc ra sau tai, em có biết tại sao không?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab02",
+    "word": "脸",
+    "pinyin": "liǎn",
+    "meaning": "mặt, khuôn mặt",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "这样可以使她的脸看上去漂亮一些。",
+        "py": "Zhèyàng kěyǐ shǐ tā de liǎn kàn shàngqù piàoliang yìxiē.",
+        "vi": "Làm như vậy có thể khiến khuôn mặt của con bé trông xinh xắn hơn một chút."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab03",
+    "word": "短",
+    "pinyin": "duǎn",
+    "meaning": "ngắn",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "女儿变化不小，她小时候喜欢短头发，像男孩子一样。",
+        "py": "Nǚ'ér biànhuà bù xiǎo, tā xiǎo shíhou xǐhuan duǎn tóufa, xiàng nánháizi yíyàng.",
+        "vi": "Con gái thay đổi không nhỏ đâu, hồi nhỏ con bé thích tóc ngắn, giống như con trai vậy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab04",
+    "word": "马",
+    "pinyin": "mǎ",
+    "meaning": "ngựa",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "上次我们参加骑马比赛的照片，我选了几张洗出来了。",
+        "py": "Shàng cì wǒmen cānjiā qí mǎ bǐsài de zhàopiàn, wǒ xuǎn le jǐ zhāng xǐ chūlái le.",
+        "vi": "Ảnh chụp lần trước chúng ta tham gia cuộc thi cưỡi ngựa, tôi đã chọn vài tấm rửa ra rồi đây."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab05",
+    "word": "张",
+    "pinyin": "zhāng",
+    "meaning": "(được dùng cho các vật phẳng như giấy, bức ảnh...) tờ, tấm",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "上次我们参加骑马比赛的照片，我选了几张洗出来了。",
+        "py": "Shàng cì wǒmen cānjiā qí mǎ bǐsài de zhàopiàn, wǒ xuǎn le jǐ zhāng xǐ chūlái le.",
+        "vi": "Ảnh chụp lần trước chúng ta tham gia cuộc thi cưỡi ngựa, tôi đã chọn vài tấm rửa ra rồi đây."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab06",
+    "word": "位",
+    "pinyin": "wèi",
+    "meaning": "(được dùng cho người, hàm ý kính trọng) vị",
+    "word_type": "lượng.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "快给我看看。骑得最快的这位是谁？",
+        "py": "Kuài gěi wǒ kànkan. Qí de zuì kuài de zhè wèi shì shéi?",
+        "vi": "Mau cho tôi xem nào. Vị cưỡi nhanh nhất này là ai thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab07",
+    "word": "蓝",
+    "pinyin": "lán",
+    "meaning": "có màu xanh da trời",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "他今天穿蓝西服，看上去像40多岁，还是穿运动服让他更年轻。",
+        "py": "Tā jīntiān chuān lán xīfú, kàn shàngqù xiàng sìshí duō suì, háishi chuān yùndòngfú ràng tā gèng niánqīng.",
+        "vi": "Hôm nay anh ấy mặc bộ âu phục màu xanh dương, trông giống như hơn 40 tuổi, vẫn là mặc đồ thể thao khiến anh ấy trẻ trung hơn."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab08",
+    "word": "秋(天)",
+    "pinyin": "qiū (tiān)",
+    "meaning": "(mùa) thu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她去年秋天出生的，刚过完一岁生日。",
+        "py": "Tā qùnián qiūtiān chūshēng de, gāng guòwán yí suì shēngrì.",
+        "vi": "Con bé sinh vào mùa thu năm ngoái, vừa mới đón sinh nhật một tuổi xong."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab09",
+    "word": "过",
+    "pinyin": "guò",
+    "meaning": "ăn (mừng), trải qua",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她去年秋天出生的，刚过完一岁生日。",
+        "py": "Tā qùnián qiūtiān chūshēng de, gāng guòwán yí suì shēngrì.",
+        "vi": "Con bé sinh vào mùa thu năm ngoái, vừa mới đón sinh nhật một tuổi xong."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab10",
+    "word": "鸟",
+    "pinyin": "niǎo",
+    "meaning": "chim",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她就喜欢听她爸爸学鸟叫。哭的时候，只要他爸爸学小鸟叫，她马上就安静下来了。",
+        "py": "Tā jiù xǐhuan tīng tā bàba xué niǎo jiào. Kū de shíhou, zhǐyào tā bàba xué xiǎoniǎo jiào, tā mǎshàng jiù ānjìng xiàlái le.",
+        "vi": "Con bé chỉ thích nghe bố nó bắt chước tiếng chim hót thôi. Lúc khóc, chỉ cần bố nó giả tiếng chim nhỏ hót là con bé im lặng ngay lập tức."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab11",
+    "word": "哭",
+    "pinyin": "kū",
+    "meaning": "khóc",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "她就喜欢听她爸爸学鸟叫。哭的时候，只要他爸爸学小鸟叫，她马上就安静下来了。",
+        "py": "Tā jiù xǐhuan tīng tā bàba xué niǎo jiào. Kū de shíhou, zhǐyào tā bàba xué xiǎoniǎo jiào, tā mǎshàng jiù ānjìng xiàlái le.",
+        "vi": "Con bé chỉ thích nghe bố nó bắt chước tiếng chim hót thôi. Lúc khóc, chỉ cần bố nó giả tiếng chim nhỏ hót là con bé im lặng ngay lập tức."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab12",
+    "word": "黄河",
+    "pinyin": "Huáng Hé",
+    "meaning": "Hoàng Hà (con sông lớn thứ hai ở Trung Quốc)",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我先去看了黄河，黄河是中国有名的大河，我坐在船上，一边看一边照相。",
+        "py": "Wǒ xiān qù kàn le Huáng Hé, Huáng Hé shì Zhōngguó yǒumíng de dà hé, wǒ zuò zài chuán shang, yìbiān kàn yìbiān zhàoxiàng.",
+        "vi": "Đầu tiên tôi đi ngắm sông Hoàng Hà, Hoàng Hà là con sông lớn nổi tiếng của Trung Quốc, tôi ngồi trên thuyền, vừa ngắm cảnh vừa chụp ảnh."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab13",
+    "word": "船",
+    "pinyin": "chuán",
+    "meaning": "thuyền, tàu",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我先去看了黄河，黄河是中国有名的大河，我坐在船上，一边看一边照相。",
+        "py": "Wǒ xiān qù kàn le Huáng Hé, Huáng Hé shì Zhōngguó yǒumíng de dà hé, wǒ zuò zài chuán shang, yìbiān kàn yìbiān zhàoxiàng.",
+        "vi": "Đầu tiên tôi đi ngắm sông Hoàng Hà, Hoàng Hà là con sông lớn nổi tiếng của Trung Quốc, tôi ngồi trên thuyền, vừa ngắm cảnh vừa chụp ảnh."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b19_vocab14",
+    "word": "经过",
+    "pinyin": "jīngguò",
+    "meaning": "đi ngang qua",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "一路上经过了很多地方，每个地方都不一样。",
+        "py": "Yílù shang jīngguò le hěn duō dìfang, měi ge dìfang dōu bù yíyàng.",
+        "vi": "Trên suốt dọc đường đã đi ngang qua rất nhiều nơi, mỗi nơi đều không giống nhau."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b19_14.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab01",
+    "word": "照相机",
+    "pinyin": "zhàoxiàngjī",
+    "meaning": "máy chụp ảnh",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我的照相机被谁拿走了？怎么找不到了？",
+        "py": "Wǒ de zhàoxiàngjī bèi shéi názǒu le? Zěnme zhǎo bú dào le?",
+        "vi": "Máy ảnh của tôi bị ai cầm đi rồi? Sao tìm không thấy nữa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_01.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab02",
+    "word": "被",
+    "pinyin": "bèi",
+    "meaning": "(được dùng để chỉ thể bị động) bị",
+    "word_type": "giới.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我的照相机被谁拿走了？怎么找不到了？",
+        "py": "Wǒ de zhàoxiàngjī bèi shéi názǒu le? Zěnme zhǎo bú dào le?",
+        "vi": "Máy ảnh của tôi bị ai cầm đi rồi? Sao tìm không thấy nữa?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_02.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab03",
+    "word": "难过",
+    "pinyin": "nánguò",
+    "meaning": "buồn",
+    "word_type": "tt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "别难过，再买一个吧，公司东门外不就有一个大商场吗？",
+        "py": "Bié nánguò, zài mǎi yí ge ba, gōngsī dōngmén wài bú jiù yǒu yí ge dà shāngchǎng ma?",
+        "vi": "Đừng buồn nữa, mua cái khác đi, ngoài cổng phía đông công ty chẳng phải có một trung tâm thương mại lớn sao?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_03.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab04",
+    "word": "东",
+    "pinyin": "dōng",
+    "meaning": "phía đông",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "别难过，再买一个吧，公司东门外不就有一个大商场吗？",
+        "py": "Bié nánguò, zài mǎi yí ge ba, gōngsī dōngmén wài bú jiù yǒu yí ge dà shāngchǎng ma?",
+        "vi": "Đừng buồn nữa, mua cái khác đi, ngoài cổng phía đông công ty chẳng phải có một trung tâm thương mại lớn sao?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_04.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab05",
+    "word": "信用卡",
+    "pinyin": "xìnyòngkǎ",
+    "meaning": "thẻ tín dụng",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "但是我这个月信用卡里的钱已经花得差不多了。",
+        "py": "Dànshì wǒ zhège yuè xìnyòngkǎ lǐ de qián yǐjīng huā de chàbuduō le.",
+        "vi": "Nhưng tiền trong thẻ tín dụng tháng này của tôi đã tiêu gần hết rồi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_05.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab06",
+    "word": "关心",
+    "pinyin": "guānxīn",
+    "meaning": "quan tâm, chú ý",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "你怎么突然关心起体育来了？",
+        "py": "Nǐ zěnme tūrán guānxīn qǐ tǐyù lái le?",
+        "vi": "Sao tự nhiên cậu lại bắt đầu quan tâm đến thể thao thế?"
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_06.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab07",
+    "word": "只有……才……",
+    "pinyin": "zhǐyǒu……cái……",
+    "meaning": "chỉ có... (thì) mới...",
+    "word_type": "liên.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "看来只有爱，才能让人有变化。",
+        "py": "Kànlái zhǐyǒu ài, cái néng ràng rén yǒu biànhuà.",
+        "vi": "Xem ra chỉ có tình yêu mới có thể khiến con người ta thay đổi."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_07.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab08",
+    "word": "成绩",
+    "pinyin": "chéngjì",
+    "meaning": "thành tích, kết quả (công tác, học tập)",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "我最近天天上网玩儿游戏，我的成绩差极了。",
+        "py": "Wǒ zuìjìn tiāntiān shàngwǎng wánr yóuxì, wǒ de chéngjì chà jí le.",
+        "vi": "Gần đây ngày nào tớ cũng lên mạng chơi game, thành tích của tớ kém vô cùng."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_08.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab09",
+    "word": "碗",
+    "pinyin": "wǎn",
+    "meaning": "bát",
+    "word_type": "dt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "那个拿着碗吃饭的人是你哥哥吗？他和你长得真像。",
+        "py": "Nàge názhe wǎn chī fàn de rén shì nǐ gēge ma? Tā hé nǐ zhǎng de zhēn xiàng.",
+        "vi": "Người đang cầm bát ăn cơm kia là anh trai của cậu à? Anh ấy và cậu trông giống nhau thật đấy."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_09.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab10",
+    "word": "分",
+    "pinyin": "fēn",
+    "meaning": "phân biệt",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "只有你们的爸爸妈妈才能分出来哪个是哥哥，哪个是弟弟吧。",
+        "py": "Zhǐyǒu nǐmen de bàba māma cái néng fēn chūlái nǎge shì gēge, nǎge shì dìdi ba.",
+        "vi": "Chắc chỉ có bố mẹ của hai cậu mới phân biệt được ai là anh, ai là em nhỉ."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_10.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab11",
+    "word": "解决",
+    "pinyin": "jiějué",
+    "meaning": "giải quyết",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "其实，不同的问题有不同的解决办法。",
+        "py": "Qíshí, bù tóng de wèntí yǒu bù tóng de jiějué bànfǎ.",
+        "vi": "Thực ra, những vấn đề khác nhau sẽ có những cách giải quyết khác nhau."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_11.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab12",
+    "word": "试",
+    "pinyin": "shì",
+    "meaning": "thử",
+    "word_type": "đgt.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "有些问题看上去很难，但是做起来非常简单，所以得试着做做。",
+        "py": "Yǒuxiē wèntí kàn shàngqù hěn nán, dànshì zuò qǐlái fēicháng jiǎndān, suǒyǐ děi shìzhe zuòzuo.",
+        "vi": "Có những vấn đề trông có vẻ rất khó, nhưng khi bắt tay vào làm lại vô cùng đơn giản, vì vậy phải thử làm xem sao."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_12.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab13",
+    "word": "真正",
+    "pinyin": "zhēnzhèng",
+    "meaning": "thật sự",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "所以只有真正做事情的时候，才能了解有多难。",
+        "py": "Suǒyǐ zhǐyǒu zhēnzhèng zuò shìqing de shíhou, cái néng liǎojiě yǒu duō nán.",
+        "vi": "Vì thế chỉ khi thật sự bắt tay vào làm việc, mới có thể hiểu được khó đến mức nào."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_13.mp3"
+  },
+  {
+    "vocabulary_id": "hsk3_b20_vocab14",
+    "word": "多么",
+    "pinyin": "duōme",
+    "meaning": "(mức độ tương đối cao) mấy, bao nhiêu",
+    "word_type": "phó.",
+    "notes": [],
+    "examples": [
+      {
+        "cn": "不过，我们一定要相信：多么难的问题，都会被解决的。",
+        "py": "Búguò, wǒmen yídìng yào xiāngxìn: duōme nán de wèntí, dōu huì bèi jiějué de.",
+        "vi": "Tuy nhiên, chúng ta nhất định phải tin rằng: vấn đề khó đến bao nhiêu rồi cũng đều sẽ được giải quyết."
+      }
+    ],
+    "word_image_path": null,
+    "word_audio_path": "hsk3_vocab_b20_14.mp3"
+  }
+]

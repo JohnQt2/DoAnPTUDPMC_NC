@@ -1,0 +1,156 @@
+[
+  {
+    "dialogue_id": "hsk2_unit2_dialogue01",
+    "title": "Ở sân vận động",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit2_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "你很少生病，是不是喜欢运动？",
+        "pinyin": "Nǐ hěn shǎo shēng bìng, shì bu shì xǐhuan yùndòng?",
+        "meaning": "Anh ít khi bị bệnh, chắc là anh thích tập thể dục phải không?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "是啊，我每天早上都要出去跑步。",
+        "pinyin": "Shì a, wǒ měi tiān zǎoshang dōu yào chūqu pǎo bù.",
+        "meaning": "Đúng vậy. Mỗi buổi sáng tôi đều ra ngoài chạy bộ."
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "你每天几点起床？",
+        "pinyin": "Nǐ měi tiān jǐ diǎn qǐ chuáng?",
+        "meaning": "Hàng ngày anh thức dậy lúc mấy giờ?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "我每天六点起床。",
+        "pinyin": "Wǒ měi tiān liù diǎn qǐ chuáng.",
+        "meaning": "6 giờ."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit2_dialogue02",
+    "title": "Trong bệnh viện",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit2_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "吃药了吗？现在身体怎么样？",
+        "pinyin": "Chī yào le ma? Xiànzài shēntǐ zěnmeyàng?",
+        "meaning": "Cô uống thuốc chưa? Bây giờ cô thấy trong người thế nào?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "吃了。现在好多了。",
+        "pinyin": "Chī le. Xiànzài hǎo duō le.",
+        "meaning": "Tôi uống rồi. Giờ thì tôi đã khỏe hơn nhiều."
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "什么时候能出院？",
+        "pinyin": "Shénme shíhou néng chū yuàn?",
+        "meaning": "Khi nào cô có thể xuất viện?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "医生说下个星期。",
+        "pinyin": "Yīshēng shuō xià ge xīngqī.",
+        "meaning": "Bác sĩ nói là tuần sau."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit2_dialogue03",
+    "title": "Ở sân thể thao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit2_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "大卫今年多大？",
+        "pinyin": "Dàwèi jīnnián duō dà?",
+        "meaning": "David năm nay bao nhiêu tuổi vậy?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "二十多岁。",
+        "pinyin": "Èrshí duō suì.",
+        "meaning": "Hơn 20 tuổi."
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "他多高？",
+        "pinyin": "Tā duō gāo?",
+        "meaning": "Thế anh ấy cao bao nhiêu?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "一米八几。",
+        "pinyin": "Yī mǐ bā jǐ.",
+        "meaning": "Trên một mét tám mươi."
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue03_turn05",
+        "speaker": "A",
+        "hanzi": "你怎么知道这么多啊？",
+        "pinyin": "Nǐ zěnme zhīdào zhème duō a?",
+        "meaning": "Sao bạn biết về anh ấy nhiều như vậy?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue03_turn06",
+        "speaker": "B",
+        "hanzi": "他是我同学。",
+        "pinyin": "Tā shì wǒ tóngxué.",
+        "meaning": "Anh ấy học cùng lớp với mình mà."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit2_dialogue04",
+    "title": "Trong phòng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit2_dialogue04_turn01",
+        "speaker": "A",
+        "hanzi": "张老师星期六也不休息啊？",
+        "pinyin": "Zhāng lǎoshī xīngqī liù yě bù xiūxi a?",
+        "meaning": "Thứ bảy mà thầy Trương cũng không nghỉ ngơi à?"
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue04_turn02",
+        "speaker": "B",
+        "hanzi": "是啊，他这几天很忙，没有时间休息。",
+        "pinyin": "Shì a, tā zhè jǐ tiān hěn máng, méiyǒu shíjiān xiūxi.",
+        "meaning": "Đúng vậy, mấy ngày nay anh ấy rất bận, không có thời gian nghỉ ngơi."
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue04_turn03",
+        "speaker": "A",
+        "hanzi": "那会很累吧？",
+        "pinyin": "Nà huì hěn lèi ba?",
+        "meaning": "Nếu thế thì chắc là anh ấy mệt lắm."
+      },
+      {
+        "turn_id": "hsk2_unit2_dialogue04_turn04",
+        "speaker": "B",
+        "hanzi": "他每天回来都很累。",
+        "pinyin": "Tā měi tiān huílai dōu hěn lèi.",
+        "meaning": "Ngày nào về đến nhà anh ấy cũng rất mệt."
+      }
+    ]
+  }
+]

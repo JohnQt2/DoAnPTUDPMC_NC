@@ -58,6 +58,7 @@ export const AudioUploadField: React.FC<AudioUploadFieldProps> = ({
   const [uploadedSize, setUploadedSize] = useState<number | null>(null);
   const [uploadedName, setUploadedName] = useState<string | null>(null);
   const [durationSec, setDurationSec] = useState<number | null>(null);
+  const [audioLoadError, setAudioLoadError] = useState<string | null>(null);
 
   const setUploadingState = (uploading: boolean) => {
     setIsUploading(uploading);
@@ -139,6 +140,11 @@ export const AudioUploadField: React.FC<AudioUploadFieldProps> = ({
   const resolvedAudioSrc = value ? resolveMediaUrl(value) : '';
   const displayName = uploadedName || (value ? getFileNameFromUrl(value) : '');
 
+  React.useEffect(() => {
+    setAudioLoadError(null);
+    setDurationSec(null);
+  }, [resolvedAudioSrc]);
+
   return (
     <div className="space-y-2.5">
       {label && (
@@ -207,12 +213,29 @@ export const AudioUploadField: React.FC<AudioUploadFieldProps> = ({
           </div>
 
           <audio
+            key={resolvedAudioSrc}
             controls
             preload="metadata"
             src={resolvedAudioSrc}
-            onLoadedMetadata={(e) => setDurationSec(e.currentTarget.duration)}
+            onLoadedMetadata={(e) => {
+              setAudioLoadError(null);
+              setDurationSec(e.currentTarget.duration);
+            }}
+            onError={() =>
+              setAudioLoadError(`Không thể tải tệp âm thanh (${resolvedAudioSrc}). Kiểm tra file hoặc backend server.`)
+            }
             className="w-full h-9"
           />
+
+          {audioLoadError && (
+            <div
+              role="alert"
+              className="flex items-center gap-1.5 text-[11px] font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800/40"
+            >
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <span className="break-all">{audioLoadError}</span>
+            </div>
+          )}
         </div>
       ) : (
         isEditable && (

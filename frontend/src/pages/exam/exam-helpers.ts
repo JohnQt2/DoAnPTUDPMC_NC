@@ -274,3 +274,165 @@ export function clearAttemptPlayedAudio(attemptId: number): void {
     // ignore
   }
 }
+
+export type QuestionGroupType = 'MATCHING_IMAGE' | 'MATCHING_TEXT' | 'FILL_BLANK';
+
+export interface SharedOptionItem {
+  option_id: string;
+  label: string;
+  text?: string;
+  pinyin?: string;
+  image_url?: string;
+  is_example?: boolean;
+}
+
+export interface GroupExampleItem {
+  prompt_text?: string;
+  pinyin?: string;
+  audio_url?: string;
+  answer_option_id?: string | null;
+  answer_label?: string | null;
+}
+
+export interface QuestionGroupItem {
+  id?: number;
+  client_id?: string;
+  position: number;
+  group_type: QuestionGroupType;
+  title: string;
+  instruction: string;
+  shared_options: SharedOptionItem[];
+  example?: GroupExampleItem | null;
+  questions?: any[];
+}
+
+export function generateSharedOptionId(prefix = 'opt'): string {
+  const rand = Math.random().toString(36).slice(2, 8);
+  const ts = Date.now().toString(36).slice(-4);
+  return `${prefix}_${ts}${rand}`;
+}
+
+export function relabelSharedOptions(options: SharedOptionItem[]): SharedOptionItem[] {
+  return (options || []).map((opt, idx) => ({
+    ...opt,
+    label: MCQ_KEYS[idx] || String.fromCharCode(65 + idx),
+  }));
+}
+
+export function createDefaultSharedOptions(count = 5): SharedOptionItem[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const label = MCQ_KEYS[idx] || String.fromCharCode(65 + idx);
+    return {
+      option_id: generateSharedOptionId(`opt_${label.toLowerCase()}`),
+      label,
+      text: '',
+      pinyin: '',
+      image_url: '',
+      is_example: false,
+    };
+  });
+}
+
+export type DeliveryBlock<Q, G extends { id?: number; position: number }> =
+  | { kind: 'flat'; sortKey: number; question: Q }
+  | { kind: 'group'; sortKey: number; group: G; questions: Q[] };
+
+/**
+ * Hợp nhất câu hỏi phẳng (group_id == null) và QuestionGroup theo đúng thứ tự xen kẽ
+ * dựa trên order_index (câu phẳng) và position (nhóm).
+ */
+export function buildDeliveryBlocks<
+  Q extends {
+    id?: number;
+    group_id?: number | null;
+    groupId?: number | null;
+    group_order?: number | null;
+    groupOrder?: number | null;
+    order_index?: number;
+    orderIndex?: number;
+    question_number?: number;
+    questionNumber?: number;
+  },
+  G extends { id?: number; position: number; shared_options?: SharedOptionItem[]; sharedOptions?: SharedOptionItem[] }
+>(questions: Q[], groups: G[]): Array<DeliveryBlock<Q, G>> {
+  const groupList = Array.isArray(groups) ? groups : [];
+  const questionsByGroupId = new Map<number, Q[]>();
+  const flatItems: Q[] = [];
+
+  for (const q of questions || []) {
+    const gid = q.groupId ?? q.group_id ?? null;
+    if (gid) {
+      const arr = questionsByGroupId.get(gid) || [];
+      arr.push(q);
+      questionsByGroupId.set(gid, arr);
+    } else {
+      flatItems.push(q);
+    }
+  }
+
+  const rawBlocks: Array<DeliveryBlock<Q, G> & { seq: number }> = [];
+  let seq = 0;
+
+  for (const q of flatItems) {
+    const sortKey = Number(q.orderIndex ?? q.order_index ?? q.questionNumber ?? q.question_number ?? seq + 1);
+    rawBlocks.push({ kind: 'flat', sortKey, seq: seq++, question: q });
+  }
+
+  for (const g of groupList) {
+    const gid = g.id;
+    const inlineQs = Array.isArray((g as any).questions) ? ((g as any).questions as Q[]) : [];
+    const mappedQs = gid ? questionsByGroupId.get(gid) || [] : [];
+    const childQs = [...(mappedQs.length > 0 ? mappedQs : inlineQs)];
+    childQs.sort(
+      (a, b) =>
+        Number(a.groupOrder ?? a.group_order ?? a.orderIndex ?? a.order_index ?? 0) -
+        Number(b.groupOrder ?? b.group_order ?? b.orderIndex ?? b.order_index ?? 0)
+    );
+    const sortKey = Number(g.position ?? seq + 1);
+    rawBlocks.push({ kind: 'group', sortKey, seq: seq++, group: g, questions: childQs });
+  }
+
+  rawBlocks.sort((a, b) => a.sortKey - b.sortKey || a.seq - b.seq);
+  return rawBlocks.map(({ seq: _seq, ...rest }) => rest as DeliveryBlock<Q, G>);
+}
+
+/**
+ * Loại bỏ phần tiền tố & nội dung trích ghi âm trong câu hỏi nghe (vd: 'Nghe đoạn ghi âm: "你好！" — Câu này có nghĩa là gì?')
+ * để chỉ hiển thị phần câu hỏi chính trên giao diện làm bài & trang kết quả,
+ * trong khi vẫn giữ nguyên chuỗi gốc cho trình đọc audio/TTS.
+ */
+export function stripListeningTranscriptPrefix(rawContent?: string | null): string {
+  const text = String(rawContent || '').trim();
+  if (!text) return '';
+
+  // Chỉ áp dụng với câu hỏi nghe bắt đầu bằng "[🔊] Nghe..."
+  if (!/^(?:🔊\s*)?nghe\b/i.test(text)) {
+    return text;
+  }
+
+  // Trường hợp 1: '[🔊] Nghe (đoạn ghi âm|câu|hội thoại|...): "..." — <Câu hỏi>'
+  const afterDashMatch = text.match(
+    /^(?:🔊\s*)?nghe[^:]*:\s*(?:"[^"]*"|“[^”]*”)\s*[—–-]\s*(.+)$/i
+  );
+  if (afterDashMatch && afterDashMatch[1]?.trim()) {
+    return afterDashMatch[1].trim();
+  }
+
+  // Trường hợp 2: '[🔊] Nghe ... và <câu hỏi>: "..."' (không có dấu gạch nối sau ngoặc kép)
+  if (/^(?:🔊\s*)?nghe[^:]*?:\s*(?:"[^"]*"|“[^”]*”)\s*$/i.test(text)) {
+    const cleaned = text
+      .replace(/:\s*(?:"[^"]*"|“[^”]*”)\s*$/, '')
+      .replace(/^🔊\s*/, '')
+      .replace(/^nghe\s+(?:đoạn\s+ghi\s+âm|câu(?:\s+sau)?|hội\s+thoại)\s*(?:và\s+)?/i, '')
+      .trim();
+    if (cleaned) {
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+  }
+
+  // Trường hợp 3: Chỉ có tiền tố 'Nghe đoạn ghi âm:' / 'Nghe câu:' / 'Nghe hội thoại:'
+  const prefixOnly = text
+    .replace(/^(?:🔊\s*)?nghe(?:\s+(?:đoạn\s+ghi\s+âm|câu|hội\s+thoại))?\s*[:—–-]\s*/i, '')
+    .trim();
+  return prefixOnly || text;
+}

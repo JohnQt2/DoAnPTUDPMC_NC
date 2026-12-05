@@ -148,19 +148,47 @@ export class StudyReminderJob {
     try {
       const vnTime = getVietnamTime(currentDate);
 
-      // Lấy danh sách người dùng đang hoạt động có bật ít nhất 1 kênh nhắc học
+      // Tính 5 khung giờ HH:mm khớp với mốc -15, -5, 0, +5, +15 phút tại thời điểm hiện tại
+      const validOffsets = [-15, -5, 0, 5, 15];
+      const matchingTimes = validOffsets.map((off) => {
+        const mins = ((vnTime.totalMinutes - off) % 1440 + 1440) % 1440;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      });
+      const defaultTimeMatches = matchingTimes.includes('20:00');
+
+      // Chỉ query đúng các user có khung giờ nhắc khớp (giảm tải RAM/DB tới ~99% mỗi phút)
       const users = await prisma.users.findMany({
         where: {
           status: 'ACTIVE',
           ...(targetUserId ? { user_id: targetUserId } : {}),
+          ...(defaultTimeMatches
+            ? {}
+            : {
+                OR: [
+                  { profile: { reminder_time: { in: matchingTimes } } },
+                  { notificationSettings: { reminder_time: { in: matchingTimes } } },
+                ],
+              }),
         },
-        include: {
-          profile: true,
-          notificationSettings: true,
-          roadmaps: {
-            where: { is_active: true },
-            include: { course: true },
-            take: 1,
+        select: {
+          user_id: true,
+          email: true,
+          display_name: true,
+          profile: {
+            select: {
+              reminder_time: true,
+              email_reminder_enabled: true,
+              browser_notification_enabled: true,
+            },
+          },
+          notificationSettings: {
+            select: {
+              reminder_time: true,
+              notify_email: true,
+              notify_webpush: true,
+            },
           },
         },
       });
@@ -207,8 +235,12 @@ export class StudyReminderJob {
           }
         }
 
-        // Lấy thông tin bài học gợi ý ưu tiên từ BUỔI N đang hoạt động của học viên
-        let lessonTitle = u.roadmaps[0]?.course?.title || 'Khóa học tiếng Trung HSK';
+        // Lấy thông tin bài học gợi ý & ưu tiên từ BUỔI N đang hoạt động (chỉ query khi user khớp mốc nhắc)
+        const activeRoadmap = await prisma.userRoadmaps.findFirst({
+          where: { user_id: u.user_id, is_active: true },
+          select: { course: { select: { title: true } } },
+        });
+        let lessonTitle = activeRoadmap?.course?.title || 'Khóa học tiếng Trung HSK';
         let lessonId: number | undefined = undefined;
 
         const activeSession = await prisma.userLearningSession.findFirst({

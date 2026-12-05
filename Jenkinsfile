@@ -53,7 +53,7 @@ pipeline {
                     mkdir -p "$APP_ROOT/backend/uploads/exams" "$APP_ROOT/backend/uploads/tts-cache"
                     rsync -a --delete backend/dist/         "$APP_ROOT/backend/dist/"
                     rsync -a --delete backend/node_modules/ "$APP_ROOT/backend/node_modules/"
-                    rsync -a --delete backend/prisma/       "$APP_ROOT/backend/prisma/"
+                    rsync -a --delete --exclude='seed-data/' --exclude='data/practice-seed.json' --exclude='data/.practice-seed.sha256' backend/prisma/ "$APP_ROOT/backend/prisma/"
                     cp backend/package.json "$APP_ROOT/backend/"
 
                     echo "==> Backup & sync database schema"

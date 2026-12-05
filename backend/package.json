@@ -13,6 +13,7 @@
     "seed:hsk": "tsx src/scripts/seed-hsk-curriculum.ts",
     "seed:hsk:reset": "tsx src/scripts/seed-hsk-curriculum.ts --reset-units",
     "seed:practice": "tsx src/scripts/seed-practice.ts",
+    "seed:upload-bundles": "tsx src/scripts/upload-seed-bundles.ts",
     "check:smtp": "tsx src/scripts/check-smtp.ts",
     "test": "node --test dist/**/*.test.js"
   },

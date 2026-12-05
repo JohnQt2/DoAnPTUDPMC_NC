@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
+import { ensurePracticeSeedFile } from './seed-bundle.helper';
 
 export interface PracticeSeedPayload {
   levels: Array<{
@@ -88,6 +89,10 @@ export async function seedPracticeFromJson(
   const overwrite = options?.overwrite ?? process.env.SEED_PRACTICE_OVERWRITE === 'true';
   const seedFilePath =
     options?.seedFilePath ?? path.resolve(__dirname, '../../prisma/data/practice-seed.json');
+
+  if (!options?.seedFilePath) {
+    await ensurePracticeSeedFile(seedFilePath);
+  }
 
   if (!fs.existsSync(seedFilePath)) {
     console.log(`  ⚠ ${seedFilePath} not found, skipping Practice CMS seed.`);

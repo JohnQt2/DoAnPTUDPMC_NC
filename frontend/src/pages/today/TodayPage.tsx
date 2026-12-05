@@ -418,7 +418,8 @@ export const TodayPage: React.FC = () => {
                             </div>
 
                             <p
-                              className={`text-sm font-bold mt-0.5 truncate ${
+                              title={item.title}
+                              className={`text-sm font-bold mt-0.5 line-clamp-2 ${
                                 isDone
                                   ? 'text-[#57534E]'
                                   : 'text-[#1C1917] group-hover:text-[#C41E3A]'

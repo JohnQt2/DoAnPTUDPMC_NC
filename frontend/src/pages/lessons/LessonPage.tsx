@@ -9,6 +9,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useStudyTimeTracker } from '../../hooks/useStudyTimeTracker';
 import { HanziLogoMark } from '../../components/HanziLogo';
 import { HanziCanvas } from '../../components/HanziCanvas';
+import { extractHanziChars } from '../../components/hanziStrokes.data';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
 import {
   Volume2,
@@ -56,9 +57,18 @@ interface LessonBlockItem {
 interface LessonDetailData {
   lessonId: number;
   title: string;
+  displayTitle?: string;
   orderIndex: number;
   estimatedDurationMins: number;
   status: string;
+  allowedStages?: LessonStageKey[];
+  stageLabels?: Partial<Record<LessonStageKey, string>>;
+  includePinyinVisualizer?: boolean;
+  practiceQuiz?: {
+    mode: 'LINKED_TEST' | 'AUTO_QUIZ';
+    testId: number | null;
+    passingScore: number;
+  } | null;
   userProgress?: {
     status: string;
     isCompleted: boolean;
@@ -68,6 +78,7 @@ interface LessonDetailData {
   nextCourseLesson?: {
     lessonId: number;
     title: string;
+    rawTitle?: string;
   } | null;
   chapter: {
     chapterId: number;
@@ -151,7 +162,25 @@ const getPinyinTone = (value: string): number | null => {
 };
 
 function stripLessonPrefix(title: string): string {
-  return title.replace(/^(Bài|Unit)\s*\d+\s*[:\-–—]\s*/i, '').trim() || title;
+  const clean = String(title || '').trim();
+  // Giữ nguyên định dạng rõ chủ đề Unit (VD: "Unit 4: Trong lớp học · Từ vựng & Chữ Hán")
+  if (clean.includes(' · ')) return clean;
+  return clean.replace(/^(Bài|Unit)\s*\d+\s*[:\-–—]\s*/i, '').trim() || clean;
+}
+
+function isQuizPlaceholderTheoryBlock(block: LessonBlockItem): boolean {
+  if (block.blockType !== 'THEORY' || !block.contentJson) return false;
+  try {
+    const parsed = JSON.parse(block.contentJson);
+    const title = String(parsed.title || '').trim();
+    const hasExercises = Array.isArray(parsed.exerciseIds) && parsed.exerciseIds.length > 0;
+    const hasGrammars = Array.isArray(parsed.grammars) && parsed.grammars.length > 0;
+    if (hasExercises && !hasGrammars) return true;
+    if (/^(Bài tập luyện tập Unit|Bài kiểm tra)$/i.test(title) && !hasGrammars) return true;
+  } catch {
+    // ignore
+  }
+  return false;
 }
 
 function readReturnDestination(
@@ -243,7 +272,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   const [justFinishedLesson, setJustFinishedLesson] = useState(false);
   const quizStartTsRef = useRef<number>(Date.now());
   const quizFetchIdRef = useRef<number>(0);
-  const quizAttemptedTestIdRef = useRef<number | null>(null);
+  const quizAttemptedKeyRef = useRef<string | null>(null);
   const mountedRef = useRef<boolean>(true);
 
   useEffect(() => {
@@ -257,7 +286,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   useEffect(() => {
     let cancelled = false;
     quizFetchIdRef.current += 1;
-    quizAttemptedTestIdRef.current = null;
+    quizAttemptedKeyRef.current = null;
     setIsLoading(true);
     setShowSplash(true);
     setSplashProgress(24);
@@ -339,19 +368,49 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   }, [exitModalOpen, justFinishedLesson, showSplash]);
 
   const linkedTest = lesson?.tests && lesson.tests.length > 0 ? lesson.tests[0] : null;
-  const activeStage = LESSON_STAGES[stageIdx] || LESSON_STAGES[0];
+  const quizMode: 'LINKED_TEST' | 'AUTO_QUIZ' | null = linkedTest
+    ? 'LINKED_TEST'
+    : lesson?.practiceQuiz?.mode === 'AUTO_QUIZ'
+      ? 'AUTO_QUIZ'
+      : null;
+  const hasPracticeQuiz = quizMode !== null;
+  const quizPassingScore = linkedTest?.passing_score ?? lesson?.practiceQuiz?.passingScore ?? 80;
 
-  const startInlineQuizSession = (testId: number, force = false) => {
-    if (!force && quizAttemptedTestIdRef.current === testId) return;
-    quizAttemptedTestIdRef.current = testId;
+  const activeStages = useMemo(() => {
+    const allowed =
+      lesson?.allowedStages && lesson.allowedStages.length > 0
+        ? lesson.allowedStages
+        : LESSON_STAGES.map((s) => s.key);
+    const list = LESSON_STAGES.filter((s) => allowed.includes(s.key)).map((s) => ({
+      ...s,
+      label: lesson?.stageLabels?.[s.key] || s.label,
+    }));
+    return list.length > 0 ? list : LESSON_STAGES;
+  }, [lesson?.allowedStages, lesson?.stageLabels]);
+
+  const activeStage = activeStages[stageIdx] || activeStages[0] || LESSON_STAGES[0];
+
+  const startInlineQuizSession = (force = false) => {
+    if (!lesson || !quizMode) return;
+    const attemptKey =
+      quizMode === 'LINKED_TEST' && linkedTest
+        ? `test:${linkedTest.test_id}`
+        : `auto:${lesson.lessonId}`;
+    if (!force && quizAttemptedKeyRef.current === attemptKey) return;
+    quizAttemptedKeyRef.current = attemptKey;
     const reqId = ++quizFetchIdRef.current;
 
     setQuizLoading(true);
     setQuizLoadError(null);
     setQuizSkippedEmpty(false);
 
+    const endpoint =
+      quizMode === 'LINKED_TEST' && linkedTest
+        ? `/assessment/tests/${linkedTest.test_id}/start`
+        : `/curriculum/lessons/${lesson.lessonId}/quiz/start`;
+
     api
-      .post<any>(`/assessment/tests/${testId}/start`)
+      .post<any>(endpoint)
       .then((sessionData) => {
         if (!mountedRef.current || quizFetchIdRef.current !== reqId) return;
         if (!sessionData?.questions || sessionData.questions.length === 0) {
@@ -367,7 +426,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
         if (!mountedRef.current || quizFetchIdRef.current !== reqId) return;
         setQuizSession(null);
         const msg = String(err?.message || '');
-        if (/chưa có câu hỏi|chưa được xuất bản|không tồn tại/i.test(msg)) {
+        if (/chưa có câu hỏi|chưa được xuất bản|không tồn tại|chưa có đủ học liệu/i.test(msg)) {
           setQuizSkippedEmpty(true);
         } else {
           setQuizLoadError(msg || 'Không thể tải bộ câu hỏi luyện tập lúc này.');
@@ -382,12 +441,12 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
   // Tải sẵn bộ câu hỏi luyện tập khi học viên bắt đầu vào các chặng để sang chặng 练 mở ra tức thì
   useEffect(() => {
-    if (viewMode !== 'stages' || !linkedTest?.test_id || quizResult) return;
-    startInlineQuizSession(linkedTest.test_id, false);
+    if (viewMode !== 'stages' || !hasPracticeQuiz || quizResult) return;
+    startInlineQuizSession(false);
     if (activeStage.key === 'practice') {
       quizStartTsRef.current = Date.now();
     }
-  }, [viewMode, activeStage.key, linkedTest?.test_id, quizResult]);
+  }, [viewMode, activeStage.key, hasPracticeQuiz, linkedTest?.test_id, lesson?.lessonId, quizResult]);
 
   const stopSpeech = () => {
     if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
@@ -513,7 +572,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
               Đang mở bài học
             </p>
             <h2 className="text-lg font-display font-extrabold text-[#1C1917] dark:text-white truncate">
-              {lesson ? stripLessonPrefix(lesson.title) : 'Chuẩn bị học liệu...'}
+              {lesson ? (lesson.displayTitle || stripLessonPrefix(lesson.title)) : 'Chuẩn bị học liệu...'}
             </h2>
           </div>
 
@@ -562,24 +621,52 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
       : null;
 
   const returnDest = readReturnDestination(courseLevelKey, isInSession, session?.sessionNumber);
-  const cleanTitle = stripLessonPrefix(lesson.title);
+  const cleanTitle = lesson.displayTitle || stripLessonPrefix(lesson.title);
   const isAlreadyCompleted = Boolean(lesson.userProgress?.isCompleted || justFinishedLesson);
 
-  const grammarBlocks = (lesson.blocks || []).filter((b) => b.blockType === 'THEORY');
+  const grammarBlocks = (lesson.blocks || []).filter(
+    (b) => b.blockType === 'THEORY' && !isQuizPlaceholderTheoryBlock(b)
+  );
   const pinyinBlocks = (lesson.blocks || []).filter((b) => b.blockType === 'PINYIN');
-  const hanziPracticeList: VocabularyItem[] =
-    lesson.hanzis && lesson.hanzis.length > 0
-      ? lesson.hanzis.map((h) => ({
-          charId: h.id,
-          character: h.character,
-          pinyin: h.pinyin,
-          sinoVietnamese: h.meaning,
-          meaning: h.meaning,
-          strokesCount: h.strokesCount,
-          strokeOrderSvg: h.strokeOrderSvg || null,
-          audioUrl: h.audioUrl || null,
-        }))
-      : lesson.vocabularies || [];
+  const showPinyinVisualizer =
+    lesson.includePinyinVisualizer ?? (courseLevelKey === 'HSK1' && pinyinBlocks.length > 0);
+  const hanziStageIdx = activeStages.findIndex((s) => s.key === 'hanzi');
+
+  // Danh sách chữ Hán đơn cho chặng 写 (bảo đảm mỗi mục là 1 ký tự Hán đơn kể cả fallback HSK 4–6)
+  const hanziPracticeList: VocabularyItem[] = (() => {
+    if (lesson.hanzis && lesson.hanzis.length > 0) {
+      return lesson.hanzis.map((h) => ({
+        charId: h.id,
+        character: h.character,
+        pinyin: h.pinyin,
+        sinoVietnamese: h.meaning,
+        meaning: h.meaning,
+        strokesCount: h.strokesCount,
+        strokeOrderSvg: h.strokeOrderSvg || null,
+        audioUrl: h.audioUrl || null,
+      }));
+    }
+    const seenChars = new Set<string>();
+    const splitList: VocabularyItem[] = [];
+    for (const v of lesson.vocabularies || []) {
+      const chars = extractHanziChars(v.character);
+      for (const ch of chars) {
+        if (seenChars.has(ch)) continue;
+        seenChars.add(ch);
+        splitList.push({
+          charId: v.charId * 100 + splitList.length,
+          character: ch,
+          pinyin: chars.length === 1 ? v.pinyin : '',
+          sinoVietnamese: v.sinoVietnamese,
+          meaning: chars.length === 1 ? v.meaning : `Trong từ 「${v.character}」 — ${v.meaning}`,
+          strokesCount: 0,
+          strokeOrderSvg: null,
+          audioUrl: chars.length === 1 ? v.audioUrl : null,
+        });
+      }
+    }
+    return splitList;
+  })();
 
   const activeVocab =
     lesson.vocabularies.length > 0
@@ -590,14 +677,36 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
       ? hanziPracticeList[Math.min(selectedCharIdx, hanziPracticeList.length - 1)]
       : null;
 
-  const heroTokens =
-    lesson.vocabularies.length >= 2
-      ? lesson.vocabularies.slice(0, 3).map((v) => v.character)
-      : ['学', '汉', '语'];
-  const sampleWordsText = lesson.vocabularies
-    .slice(0, 4)
-    .map((v) => `「${v.character}」`)
-    .join(', ');
+  const heroTokens = (() => {
+    if (lesson.vocabularies.length >= 2) {
+      return lesson.vocabularies.slice(0, 3).map((v) => v.character);
+    }
+    if (hanziPracticeList.length >= 2) {
+      return hanziPracticeList.slice(0, 3).map((h) => h.character);
+    }
+    if (allDialogues.length > 0) {
+      const chars = Array.from(
+        new Set(
+          allDialogues.flatMap((d) => extractHanziChars(d.hanzi))
+        )
+      ).slice(0, 3);
+      if (chars.length >= 2) return chars;
+    }
+    return ['学', '汉', '语'];
+  })();
+
+  const sampleWordsText =
+    lesson.vocabularies.length > 0
+      ? lesson.vocabularies
+          .slice(0, 4)
+          .map((v) => `「${v.character}」`)
+          .join(', ')
+      : hanziPracticeList.length > 0
+        ? hanziPracticeList
+            .slice(0, 5)
+            .map((h) => `「${h.character}」`)
+            .join(', ')
+        : '';
 
   const handleRequestExit = () => {
     stopSpeech();
@@ -618,7 +727,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     stopSpeech();
     setShowSessionSummary(false);
     setCompletedStageIdxs((prev) => (prev.includes(stageIdx) ? prev : [...prev, stageIdx]));
-    setStageIdx(Math.max(0, Math.min(LESSON_STAGES.length - 1, nextIdx)));
+    setStageIdx(Math.max(0, Math.min(activeStages.length - 1, nextIdx)));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -637,7 +746,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   };
 
   const handleSubmitInlineQuiz = async () => {
-    if (!linkedTest || !quizSession || quizSubmitting) return;
+    if (!hasPracticeQuiz || !quizSession || quizSubmitting) return;
     const questions = quizSession.questions || [];
     const answeredList = Object.entries(quizAnswers)
       .filter(([, val]) => String(val || '').trim() !== '')
@@ -658,8 +767,13 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     try {
       const elapsedSecs = Math.max(5, Math.round((Date.now() - quizStartTsRef.current) / 1000));
       const idemKey = `lesson_quiz_${lessonId}_${Date.now()}`;
+      const submitEndpoint =
+        quizMode === 'LINKED_TEST' && linkedTest
+          ? `/assessment/tests/${linkedTest.test_id}/submit`
+          : `/curriculum/lessons/${lesson.lessonId}/quiz/submit`;
+
       const res = await api.post<any>(
-        `/assessment/tests/${linkedTest.test_id}/submit`,
+        submitEndpoint,
         {
           session_token: quizSession.sessionToken,
           duration_seconds: elapsedSecs,
@@ -678,7 +792,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
         invalidateCache('study:today');
         invalidateCache('study:calendar:30');
         setJustFinishedLesson(true);
-        setCompletedStageIdxs([0, 1, 2, 3, 4]);
+        setCompletedStageIdxs(activeStages.map((_, i) => i));
         celebrateSuccess(`Hoàn thành bài học (${Math.round(res.score)}%)`, 'fireworks');
         if (isInSession && updatedOv?.session?.status === 'COMPLETED') {
           setShowSessionSummary(true);
@@ -693,12 +807,12 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   };
 
   const handleRetryInlineQuiz = () => {
-    if (!linkedTest) return;
+    if (!hasPracticeQuiz) return;
     setShowSessionSummary(false);
     setQuizResult(null);
     setQuizAnswers({});
     setQuizIdx(0);
-    startInlineQuizSession(linkedTest.test_id, true);
+    startInlineQuizSession(true);
   };
 
   const handleCompleteWithoutQuiz = async () => {
@@ -712,7 +826,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
       invalidateCache('study:today');
       invalidateCache('study:calendar:30');
       setJustFinishedLesson(true);
-      setCompletedStageIdxs([0, 1, 2, 3, 4]);
+      setCompletedStageIdxs(activeStages.map((_, i) => i));
       setQuizResult({ isPassed: true, score: 100, details: [] });
       celebrateSuccess('Đã hoàn thành bài học', 'sparkle');
       if (isInSession && updatedOv?.session?.status === 'COMPLETED') {
@@ -743,11 +857,11 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
           status: 'COMPLETED' as const,
           highestScore: liveScore,
           masteryState: 'MASTERED' as const,
-          checkpointLabel: linkedTest ? `Kiểm tra đạt (${liveScore}%)` : 'Đã hoàn thành bài',
+          checkpointLabel: hasPracticeQuiz ? `Kiểm tra đạt (${liveScore}%)` : 'Đã hoàn thành bài',
           statusLabel: 'Đã nắm vững',
           nextStepLabel: 'Mở bài kế tiếp',
-          reasonText: linkedTest
-            ? `Bạn vừa đạt ${liveScore}% bài kiểm tra cuối bài (ngưỡng đạt ≥ ${linkedTest.passing_score}%), đủ điều kiện mở khóa nội dung kế tiếp.`
+          reasonText: hasPracticeQuiz
+            ? `Bạn vừa đạt ${liveScore}% bài kiểm tra cuối bài (ngưỡng đạt ≥ ${quizPassingScore}%), đủ điều kiện mở khóa nội dung kế tiếp.`
             : 'Bạn đã hoàn thành trọn vẹn các phần kiến thức trọng tâm của bài học này.',
         };
       }
@@ -758,7 +872,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
         checkpointLabel: `Kiểm tra chưa đạt (${liveScore}%)`,
         statusLabel: 'Chưa đạt',
         nextStepLabel: 'Củng cố',
-        reasonText: `Kết quả kiểm tra vừa nộp đạt ${liveScore}% (cần ≥ ${linkedTest?.passing_score ?? 80}%). Hệ thống đánh dấu củng cố để bạn ôn lại phần chưa vững.`,
+        reasonText: `Kết quả kiểm tra vừa nộp đạt ${liveScore}% (cần ≥ ${quizPassingScore}%). Hệ thống đánh dấu củng cố để bạn ôn lại phần chưa vững.`,
       };
     }
     return {
@@ -1257,31 +1371,46 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
               <span>{lesson.chapter.title}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-display font-black text-[#1C1917] dark:text-white tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-display font-black text-[#1C1917] dark:text-white tracking-tight leading-tight">
               {cleanTitle}
             </h1>
 
             <p className="text-sm font-bold text-[#292524] dark:text-slate-200">
-              Đi qua 5 bước ngắn: Nghe ngữ cảnh → Từ vựng → Ngữ pháp → Tập viết → Luyện tập cuối bài.
+              Đi qua {activeStages.length} bước ngắn: {activeStages.map((s) => s.label).join(' → ')}.
             </p>
 
             <p className="text-sm sm:text-base text-[#57534E] dark:text-slate-300 leading-relaxed">
-              Sau bài này, bạn nắm vững cách nhận diện và sử dụng các mục từ trọng tâm
-              {sampleWordsText ? ` như ${sampleWordsText}` : ''}, hiểu ngữ cảnh giao tiếp thực tế và xác nhận kết quả ngay ở chặng cuối.
+              {activeStages.some((s) => s.key === 'listen') && !activeStages.some((s) => s.key === 'vocab')
+                ? 'Nghe và phân tích lời thoại thực tế của Unit này, nắm vững ngữ điệu giao tiếp và hoàn thành bài trắc nghiệm đọc hiểu ở chặng cuối.'
+                : `Sau bài này, bạn nắm vững các kiến thức trọng tâm${sampleWordsText ? ` như ${sampleWordsText}` : ''} và xác nhận kết quả ngay ở chặng kiểm tra cuối bài.`}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-bold text-[#44403C] dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C41E3A]/10 text-[#A51730] dark:text-rose-300">
                 {courseLevelLabel}
               </span>
-              <span>·</span>
-              <span>{lesson.vocabularies.length} từ vựng</span>
-              <span>·</span>
-              <span>{hanziPracticeList.length} chữ tập viết</span>
-              {linkedTest && (
+              {activeStages.some((s) => s.key === 'listen') && allDialogues.length > 0 && (
                 <>
                   <span>·</span>
-                  <span>Kiểm tra cuối bài (≥ {linkedTest.passing_score}%)</span>
+                  <span>{allDialogues.length} lượt hội thoại</span>
+                </>
+              )}
+              {activeStages.some((s) => s.key === 'vocab') && lesson.vocabularies.length > 0 && (
+                <>
+                  <span>·</span>
+                  <span>{lesson.vocabularies.length} từ vựng</span>
+                </>
+              )}
+              {activeStages.some((s) => s.key === 'hanzi') && hanziPracticeList.length > 0 && (
+                <>
+                  <span>·</span>
+                  <span>{hanziPracticeList.length} chữ tập viết</span>
+                </>
+              )}
+              {hasPracticeQuiz && (
+                <>
+                  <span>·</span>
+                  <span>Kiểm tra cuối bài (≥ {quizPassingScore}%)</span>
                 </>
               )}
             </div>
@@ -1314,7 +1443,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
           {/* Thanh Tiến Độ Nối Các Chặng Chữ Hán */}
           <div className="w-full max-w-3xl mx-auto px-5 sm:px-8 pt-6 pb-2">
             <div className="flex items-center justify-between gap-2">
-              {LESSON_STAGES.map((st, idx) => {
+              {activeStages.map((st, idx) => {
                 const isCurrent = idx === stageIdx;
                 const isDone = completedStageIdxs.includes(idx) || idx < stageIdx;
                 return (
@@ -1347,7 +1476,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       </span>
                     </button>
 
-                    {idx < LESSON_STAGES.length - 1 && (
+                    {idx < activeStages.length - 1 && (
                       <div className="flex-1 h-1.5 rounded-full bg-[#E8E0D5] dark:bg-slate-800 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
@@ -1566,20 +1695,25 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                             <span>Từ trước</span>
                           </button>
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const idx = hanziPracticeList.findIndex(
-                                (h) => h.character === activeVocab.character
-                              );
-                              setSelectedCharIdx(idx >= 0 ? idx : 0);
-                              goToStageIndex(3);
-                            }}
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#C41E3A] hover:underline cursor-pointer"
-                          >
-                            <PenTool className="w-3.5 h-3.5" />
-                            <span>Tập viết chữ này</span>
-                          </button>
+                          {hanziStageIdx >= 0 && hanziPracticeList.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const vocabChars = extractHanziChars(activeVocab.character);
+                                const idx = hanziPracticeList.findIndex(
+                                  (h) =>
+                                    h.character === activeVocab.character ||
+                                    vocabChars.includes(h.character)
+                                );
+                                setSelectedCharIdx(idx >= 0 ? idx : 0);
+                                goToStageIndex(hanziStageIdx);
+                              }}
+                              className="inline-flex items-center gap-1 text-xs font-bold text-[#C41E3A] hover:underline cursor-pointer"
+                            >
+                              <PenTool className="w-3.5 h-3.5" />
+                              <span>Tập viết chữ này</span>
+                            </button>
+                          )}
 
                           <button
                             type="button"
@@ -1691,8 +1825,8 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     </div>
                   )}
 
-                  {/* Khung trực quan 4 thanh điệu Pinyin (chỉ hiển thị ở HSK 1 theo quy chuẩn giáo trình) */}
-                  {courseLevelKey === 'HSK1' ? (
+                  {/* Khung trực quan 4 thanh điệu Pinyin (chỉ hiển thị cho bài có block Ngữ âm / PINYIN) */}
+                  {showPinyinVisualizer ? (
                   <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
@@ -1797,10 +1931,48 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                 >
                   {selectedChar ? (
                     <>
-                      <div className="flex items-center justify-center gap-2 flex-wrap">
+                      <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#78716C] px-1">
+                        <span>
+                          Chữ {selectedCharIdx + 1} / {hanziPracticeList.length}
+                          {!lesson.hanzis?.some((h) => !h.hanziId.startsWith('auto_hanzi_')) &&
+                          ['HSK4', 'HSK5', 'HSK6'].includes(courseLevelKey)
+                            ? ` · Tách chữ đơn từ vựng ${courseLevelLabel}`
+                            : ''}
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={selectedCharIdx === 0}
+                            onClick={() => setSelectedCharIdx((i) => Math.max(0, i - 1))}
+                            className="px-2.5 py-1 rounded-full border border-[#E6DACB] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#44403C] dark:text-slate-200 disabled:opacity-35 cursor-pointer"
+                          >
+                            ← Trước
+                          </button>
+                          <button
+                            type="button"
+                            disabled={selectedCharIdx >= hanziPracticeList.length - 1}
+                            onClick={() =>
+                              setSelectedCharIdx((i) =>
+                                Math.min(hanziPracticeList.length - 1, i + 1)
+                              )
+                            }
+                            className="px-2.5 py-1 rounded-full border border-[#E6DACB] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#44403C] dark:text-slate-200 disabled:opacity-35 cursor-pointer"
+                          >
+                            Sau →
+                          </button>
+                        </div>
+                      </div>
+
+                      <div
+                        className={`flex items-center justify-center gap-2 flex-wrap ${
+                          hanziPracticeList.length > 16
+                            ? 'max-h-36 overflow-y-auto p-2 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-[#EFE7DB] dark:border-slate-800'
+                            : ''
+                        }`}
+                      >
                         {hanziPracticeList.map((v, idx) => (
                           <button
-                            key={v.charId || idx}
+                            key={`${v.charId}-${v.character}-${idx}`}
                             type="button"
                             onClick={() => setSelectedCharIdx(idx)}
                             className={`px-3.5 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
@@ -1810,7 +1982,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                             }`}
                           >
                             <span className="font-chinese text-base leading-none">{v.character}</span>
-                            <span className="font-pinyin opacity-85">{v.pinyin}</span>
+                            {v.pinyin && <span className="font-pinyin opacity-85">{v.pinyin}</span>}
                           </button>
                         ))}
                       </div>
@@ -1824,6 +1996,11 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                           strokesCount={selectedChar.strokesCount}
                           strokeOrderSvg={selectedChar.strokeOrderSvg}
                           audioUrl={selectedChar.audioUrl}
+                          onNextCharacter={
+                            selectedCharIdx < hanziPracticeList.length - 1
+                              ? () => setSelectedCharIdx((i) => Math.min(hanziPracticeList.length - 1, i + 1))
+                              : undefined
+                          }
                         />
                       </div>
                     </>
@@ -1870,7 +2047,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                             <span>
                               {quizResult.isPassed
                                 ? 'Đã hoàn thành bài học'
-                                : `Chưa đạt ngưỡng ${linkedTest?.passing_score ?? 80}%`}
+                                : `Chưa đạt ngưỡng ${quizPassingScore}%`}
                             </span>
                           </span>
 
@@ -2088,10 +2265,10 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                             <>
                               <button
                                 type="button"
-                                onClick={() => goToStageIndex(1)}
+                                onClick={() => goToStageIndex(0)}
                                 className="px-5 py-2.5 rounded-full border border-[#E6DACB] text-xs font-bold text-[#57534E] hover:text-[#1C1917] cursor-pointer"
                               >
-                                Xem lại từ vựng
+                                Xem lại nội dung bài
                               </button>
                               <button
                                 type="button"
@@ -2106,12 +2283,12 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                         </div>
                       </div>
                     </div>
-                  ) : linkedTest && currentQuizQuestion ? (
+                  ) : hasPracticeQuiz && currentQuizQuestion ? (
                     /* Trình làm câu hỏi luyện tập trực tiếp trong chặng 练 */
                     <div className="rounded-[28px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 sm:p-8 space-y-6 shadow-xs">
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-xs font-extrabold uppercase tracking-wider text-[#C41E3A]">
-                          Câu {quizIdx + 1} / {quizQuestions.length}
+                          Câu {quizIdx + 1} / {quizQuestions.length} · Đạt ≥ {quizPassingScore}%
                         </span>
                         <div className="flex items-center gap-1.5">
                           {quizQuestions.map((q, idx) => {
@@ -2139,12 +2316,14 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       </div>
 
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-base sm:text-lg font-display font-bold text-[#1C1917] dark:text-white leading-relaxed">
+                        <h3 className="text-base sm:text-lg font-display font-bold text-[#1C1917] dark:text-white leading-relaxed whitespace-pre-line">
                           {currentQuizQuestion.content}
                         </h3>
                         <button
                           type="button"
-                          onClick={() => playSpeech(currentQuizQuestion.content)}
+                          onClick={() =>
+                            playSpeech(currentQuizQuestion.audioText || currentQuizQuestion.content)
+                          }
                           className="w-9 h-9 rounded-full bg-[#FAF6F0] dark:bg-slate-800 text-[#C41E3A] flex items-center justify-center shrink-0 cursor-pointer"
                           title="Nghe câu hỏi"
                         >
@@ -2235,7 +2414,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                         ) : null}
                       </div>
                     </div>
-                  ) : linkedTest && quizLoadError && !quizSkippedEmpty ? (
+                  ) : hasPracticeQuiz && quizLoadError && !quizSkippedEmpty ? (
                     <div className="rounded-[28px] bg-white dark:bg-slate-900 border border-[#C41E3A]/30 dark:border-rose-400/30 p-8 text-center space-y-4">
                       <div className="w-12 h-12 rounded-2xl bg-[#C41E3A]/10 text-[#C41E3A] flex items-center justify-center mx-auto">
                         <XCircle className="w-6 h-6" />
@@ -2248,7 +2427,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       </p>
                       <button
                         type="button"
-                        onClick={() => startInlineQuizSession(linkedTest.test_id, true)}
+                        onClick={() => startInlineQuizSession(true)}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs font-extrabold cursor-pointer transition-colors"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -2294,7 +2473,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   <span>{stageIdx === 0 ? 'Giới thiệu bài' : 'Bước trước'}</span>
                 </button>
 
-                {stageIdx < LESSON_STAGES.length - 1 ? (
+                {stageIdx < activeStages.length - 1 ? (
                   <button
                     type="button"
                     onClick={() => goToStageIndex(stageIdx + 1)}
@@ -2311,7 +2490,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   >
                     <span>Đang tải câu hỏi...</span>
                   </button>
-                ) : linkedTest && quizQuestions.length > 0 ? (
+                ) : hasPracticeQuiz && quizQuestions.length > 0 ? (
                   <button
                     type="button"
                     disabled={quizSubmitting}
@@ -2321,10 +2500,10 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     <span>{quizSubmitting ? 'Đang chấm...' : 'Nộp bài & Hoàn thành'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                ) : linkedTest && quizLoadError && !quizSkippedEmpty ? (
+                ) : hasPracticeQuiz && quizLoadError && !quizSkippedEmpty ? (
                   <button
                     type="button"
-                    onClick={() => startInlineQuizSession(linkedTest.test_id, true)}
+                    onClick={() => startInlineQuizSession(true)}
                     className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />

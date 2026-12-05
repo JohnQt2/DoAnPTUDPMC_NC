@@ -11,6 +11,7 @@ import {
 } from './assessment.dto';
 import { sessionPlannerService } from '../study/session-planner.service';
 import { studyTrackerService } from '../study/study-tracker.service';
+import { formatLessonDisplayTitle } from '../curriculum/lesson-enhancement.helper';
 
 export class AssessmentService {
   // ─── Question Bank (UC12) ──────────────────────────────────────────
@@ -949,6 +950,7 @@ export class AssessmentService {
 
     // ─── ĐIỀU KIỆN 3: Bài học PUBLISHED đứng liền trước nó trong cùng khóa học ───
     // 3a. Tìm trong cùng chapter: bài PUBLISHED có order_index < targetLesson.order_index (lấy bài có order_index lớn nhất trong số đó)
+    let prevChapterTitle = targetLesson.chapter.title;
     let prevLesson = await prisma.lessons.findFirst({
       where: {
         chapter_id: targetLesson.chapter_id,
@@ -978,6 +980,7 @@ export class AssessmentService {
       });
 
       if (prevChapter && prevChapter.lessons.length > 0) {
+        prevChapterTitle = prevChapter.title;
         prevLesson = prevChapter.lessons[0];
       }
     }
@@ -1017,13 +1020,14 @@ export class AssessmentService {
     }
 
     // Cả 3 điều kiện đều không thỏa mãn -> Bài bị khóa
+    const prevDisplayTitle = formatLessonDisplayTitle(prevChapterTitle, prevLesson.title);
     return {
       isUnlocked: false,
-      reason: `Bạn cần hoàn thành bài học "${prevLesson.title}" (đạt ≥ 80%) để mở khóa bài học này.`,
+      reason: `Bạn cần hoàn thành bài học "${prevDisplayTitle}" (đạt ≥ 80%) để mở khóa bài học này.`,
       requiredScore: 80,
       previousLesson: {
         lessonId: prevLesson.lesson_id,
-        title: prevLesson.title,
+        title: prevDisplayTitle,
       },
     };
   }

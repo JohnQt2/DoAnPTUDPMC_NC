@@ -1,7 +1,21 @@
+import { randomUUID } from 'crypto';
 import { prisma } from '../../shared/database/prisma.client';
+import { redisService } from '../../shared/redis/redis.service';
 import { AppError } from '../../shared/errors/app-error';
 import { assessmentService } from '../assessment/assessment.service';
 import { sessionPlannerService } from '../study/session-planner.service';
+import {
+  AutoQuizDialogueTurn,
+  AutoQuizExerciseItem,
+  AutoQuizHanziItem,
+  AutoQuizVocabItem,
+  buildAutoLessonQuiz,
+  extractUniqueSingleHanzisFromVocabs,
+  formatLessonDisplayTitle,
+  GeneratedLessonQuizQuestion,
+  resolveLessonStages,
+  SingleHanziLookupRecord,
+} from './lesson-enhancement.helper';
 import {
   CreateCourseInput,
   UpdateCourseInput,
@@ -225,6 +239,7 @@ export class CurriculumService {
           return {
             lessonId: l.lesson_id,
             title: l.title,
+            displayTitle: formatLessonDisplayTitle(ch.title, l.title),
             orderIndex: l.order_index,
             estimatedDurationMins: l.estimated_duration_mins,
             blocksCount: l._count.blocks,
@@ -486,8 +501,9 @@ export class CurriculumService {
       }
     }
 
-    // ── Lấy học liệu phân rã của Unit chứa bài học này từ Database ──
+    // ── Lấy học liệu phân rã của Unit chứa bài học này & các bài con cùng Unit từ Database ──
     const [
+      siblingLessons,
       unitVocabItems,
       unitHanziItems,
       unitDialogueItems,
@@ -496,6 +512,19 @@ export class CurriculumService {
       unitPatternItems,
       unitExerciseItems,
     ] = await Promise.all([
+      prisma.lessons.findMany({
+        where: {
+          chapter_id: lesson.chapter_id,
+          status: 'PUBLISHED',
+          lesson_id: { not: lessonId },
+        },
+        select: {
+          lesson_id: true,
+          blocks: {
+            select: { block_type: true, content_json: true },
+          },
+        },
+      }),
       prisma.unitVocabulary.findMany({
         where: { unit_id: lesson.chapter_id },
         orderBy: { order_index: 'asc' },
@@ -549,7 +578,7 @@ export class CurriculumService {
       }
     }
 
-    const vocabularies = unitVocabItems.map((uv) => {
+    const allUnitVocabularies = unitVocabItems.map((uv) => {
       const notesParsed = parseJsonField<any>(uv.vocabulary.notes, null);
       const examplesParsed = parseJsonField<any[]>(uv.vocabulary.examples, []);
       const sinoFromNotes =
@@ -569,7 +598,18 @@ export class CurriculumService {
       };
     });
 
-    const hanzis = unitHanziItems.map((uh) => ({
+    const stagePlan = resolveLessonStages({
+      courseLevel: lesson.chapter.course.level || lesson.chapter.course.code || 'HSK1',
+      lessonBlocks: lesson.blocks,
+      siblingLessonBlocks: siblingLessons.map((s) => s.blocks),
+      hasUnitDialogues: unitDialogueItems.length > 0,
+      hasUnitVocabs: allUnitVocabularies.length > 0,
+      hasUnitGrammarsOrPatterns: unitGrammarItems.length > 0 || unitPatternItems.length > 0,
+      hasUnitHanzi: unitHanziItems.length > 0,
+      hasUnitPhonetics: unitPhoneticItems.length > 0,
+    });
+
+    let allUnitHanzis = unitHanziItems.map((uh) => ({
       id: uh.hanzi.id,
       hanziId: uh.hanzi.hanzi_id,
       character: uh.hanzi.character,
@@ -583,7 +623,43 @@ export class CurriculumService {
       audioUrl: uh.hanzi.character_audio_path || null,
     }));
 
-    const dialogues = unitDialogueItems.map((ud) => ({
+    // HSK 4–6 không có bảng UnitHanzi riêng: tự tách từng chữ Hán đơn duy nhất từ từ vựng của Unit
+    // và bổ sung dữ liệu chữ đơn sẵn có từ bảng Hanzi (nếu trùng ký tự) để HanziCanvas vẽ & chấm nét mượt.
+    if (stagePlan.includeUnitHanzi && allUnitHanzis.length === 0 && allUnitVocabularies.length > 0) {
+      const uniqueChars = Array.from(
+        new Set(
+          allUnitVocabularies.flatMap((v) =>
+            Array.from(v.character || '').filter((ch) => /[\u4e00-\u9fff]/.test(ch))
+          )
+        )
+      );
+      const dbHanziRows =
+        uniqueChars.length > 0
+          ? await prisma.hanzi.findMany({
+              where: { character: { in: uniqueChars } },
+              select: {
+                id: true,
+                hanzi_id: true,
+                character: true,
+                pinyin: true,
+                meaning: true,
+                stroke_count: true,
+                radical: true,
+                svg_content: true,
+                character_audio_path: true,
+              },
+            })
+          : [];
+      const dbHanziByChar = new Map<string, SingleHanziLookupRecord>();
+      for (const row of dbHanziRows) {
+        if (!dbHanziByChar.has(row.character)) {
+          dbHanziByChar.set(row.character, row);
+        }
+      }
+      allUnitHanzis = extractUniqueSingleHanzisFromVocabs(allUnitVocabularies, dbHanziByChar);
+    }
+
+    const allUnitDialogues = unitDialogueItems.map((ud) => ({
       id: ud.dialogue.id,
       dialogueId: ud.dialogue.dialogue_id,
       title: ud.dialogue.title || '',
@@ -591,7 +667,7 @@ export class CurriculumService {
       turns: parseJsonField<any[]>(ud.dialogue.turns, []),
     }));
 
-    const grammars = unitGrammarItems.map((ug) => ({
+    const allUnitGrammars = unitGrammarItems.map((ug) => ({
       id: ug.grammar.id,
       grammarId: ug.grammar.grammar_id,
       title: ug.grammar.title,
@@ -601,14 +677,14 @@ export class CurriculumService {
       examples: parseJsonField<any[]>(ug.grammar.examples, []),
     }));
 
-    const phonetics = unitPhoneticItems.map((up) => ({
+    const allUnitPhonetics = unitPhoneticItems.map((up) => ({
       id: up.phonetic.id,
       phoneticId: up.phonetic.phonetic_id,
       syllables: parseJsonField<any[]>(up.phonetic.syllables, []),
       rules: parseJsonField<any[]>(up.phonetic.rules, []),
     }));
 
-    const sentencePatterns = unitPatternItems.map((usp) => ({
+    const allUnitSentencePatterns = unitPatternItems.map((usp) => ({
       id: usp.sentencePattern.id,
       sentencePatternId: usp.sentencePattern.sentence_pattern_id,
       title: usp.sentencePattern.title || null,
@@ -617,6 +693,14 @@ export class CurriculumService {
       notes: parseJsonField<any>(usp.sentencePattern.notes, []),
       examples: parseJsonField<any[]>(usp.sentencePattern.examples, []),
     }));
+
+    // Chỉ trả đúng học liệu thuộc các chặng của bài con này (không lặp lại chặng của bài kế bên trong cùng Unit)
+    const vocabularies = stagePlan.includeUnitVocabs ? allUnitVocabularies : [];
+    const hanzis = stagePlan.includeUnitHanzi ? allUnitHanzis : [];
+    const dialogues = stagePlan.includeUnitDialogues ? allUnitDialogues : [];
+    const grammars = stagePlan.includeUnitGrammars ? allUnitGrammars : [];
+    const phonetics = stagePlan.includePinyinVisualizer ? allUnitPhonetics : [];
+    const sentencePatterns = stagePlan.includeUnitGrammars ? allUnitSentencePatterns : [];
 
     const exercises = unitExerciseItems.map((ex) => ({
       id: ex.id,
@@ -781,6 +865,7 @@ export class CurriculumService {
     );
 
     // Tìm bài học kế tiếp trên lộ trình cùng khóa học để gợi ý chuyển tiếp khi học lẻ theo bài
+    let nextLessonChapterTitle = lesson.chapter.title;
     let nextLessonRecord = await prisma.lessons.findFirst({
       where: {
         chapter_id: lesson.chapter_id,
@@ -809,19 +894,50 @@ export class CurriculumService {
         },
       });
       if (nextChap && nextChap.lessons.length > 0) {
+        nextLessonChapterTitle = nextChap.title;
         nextLessonRecord = nextChap.lessons[0];
       }
     }
 
+    const displayTitle = formatLessonDisplayTitle(lesson.chapter.title, lesson.title);
+    const hasAutoQuizAvailable =
+      allUnitVocabularies.length > 0 ||
+      allUnitDialogues.length > 0 ||
+      allUnitHanzis.length > 0 ||
+      exercises.length > 0;
+    const practiceQuiz =
+      lesson.tests.length > 0
+        ? {
+            mode: 'LINKED_TEST' as const,
+            testId: lesson.tests[0].test_id,
+            passingScore: lesson.tests[0].passing_score,
+          }
+        : hasAutoQuizAvailable
+          ? {
+              mode: 'AUTO_QUIZ' as const,
+              testId: null,
+              passingScore: 80,
+            }
+          : null;
+
     return {
       lessonId: lesson.lesson_id,
       title: lesson.title,
+      displayTitle,
       orderIndex: lesson.order_index,
       estimatedDurationMins: lesson.estimated_duration_mins,
       status: lesson.status,
+      allowedStages: stagePlan.allowedStages,
+      stageLabels: stagePlan.stageLabels,
+      includePinyinVisualizer: stagePlan.includePinyinVisualizer,
+      practiceQuiz,
       userProgress,
       nextCourseLesson: nextLessonRecord
-        ? { lessonId: nextLessonRecord.lesson_id, title: nextLessonRecord.title }
+        ? {
+            lessonId: nextLessonRecord.lesson_id,
+            title: formatLessonDisplayTitle(nextLessonChapterTitle, nextLessonRecord.title),
+            rawTitle: nextLessonRecord.title,
+          }
         : null,
       chapter: {
         chapterId: lesson.chapter.chapter_id,
@@ -838,6 +954,569 @@ export class CurriculumService {
       exercises,
       tests: lesson.tests,
     };
+  }
+
+  // ─── Auto-Generated Lesson Quiz (for the 294 lessons without Tests) ────────
+
+  private async buildLessonAutoQuizData(lessonId: number) {
+    const lesson = await prisma.lessons.findUnique({
+      where: { lesson_id: lessonId },
+      include: {
+        chapter: {
+          include: {
+            course: { select: { course_id: true, title: true, code: true, level: true } },
+          },
+        },
+        blocks: { orderBy: { order_index: 'asc' } },
+      },
+    });
+
+    if (!lesson) {
+      throw AppError.notFound('Bài học không tồn tại.');
+    }
+
+    const courseLevel = (
+      lesson.chapter.course.level ||
+      lesson.chapter.course.code ||
+      'HSK1'
+    ).toUpperCase();
+
+    const [
+      siblingLessons,
+      unitVocabItems,
+      unitHanziItems,
+      unitDialogueItems,
+      unitGrammarItems,
+      unitPhoneticItems,
+      unitPatternItems,
+      unitExerciseItems,
+      levelVocabs,
+      levelDialogues,
+      levelHanzis,
+    ] = await Promise.all([
+      prisma.lessons.findMany({
+        where: {
+          chapter_id: lesson.chapter_id,
+          status: 'PUBLISHED',
+          lesson_id: { not: lessonId },
+        },
+        select: {
+          lesson_id: true,
+          blocks: { select: { block_type: true, content_json: true } },
+        },
+      }),
+      prisma.unitVocabulary.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { vocabulary: true },
+      }),
+      prisma.unitHanzi.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { hanzi: true },
+      }),
+      prisma.unitDialogue.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { order_index: 'asc' },
+        include: { dialogue: true },
+      }),
+      prisma.unitGrammar.findMany({
+        where: { unit_id: lesson.chapter_id },
+        select: { id: true },
+      }),
+      prisma.unitPhonetic.findMany({
+        where: { unit_id: lesson.chapter_id },
+        select: { id: true },
+      }),
+      prisma.unitSentencePattern.findMany({
+        where: { unit_id: lesson.chapter_id },
+        select: { id: true },
+      }),
+      prisma.exercise.findMany({
+        where: { unit_id: lesson.chapter_id },
+        orderBy: { id: 'asc' },
+        include: { answer: true },
+      }),
+      prisma.vocabulary.findMany({
+        where: { hsk_level: courseLevel },
+        take: 45,
+        orderBy: { id: 'asc' },
+      }),
+      prisma.unitDialogue.findMany({
+        where: {
+          unit_id: { not: lesson.chapter_id },
+          unit: { course_id: lesson.chapter.course_id },
+        },
+        take: 14,
+        include: { dialogue: true },
+      }),
+      prisma.hanzi.findMany({
+        take: 40,
+        orderBy: { id: 'asc' },
+      }),
+    ]);
+
+    const parseJson = <T = any>(raw: string | null | undefined, fallback: T): T => {
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw) as T;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const unitVocabs: AutoQuizVocabItem[] = unitVocabItems.map((uv) => ({
+      id: uv.vocabulary.id,
+      word: uv.vocabulary.word,
+      pinyin: uv.vocabulary.pinyin,
+      meaning: uv.vocabulary.meaning,
+      examples: parseJson<any[]>(uv.vocabulary.examples, []),
+    }));
+
+    const unitDialogues: AutoQuizDialogueTurn[] = unitDialogueItems.flatMap((ud) => {
+      const turns = parseJson<any[]>(ud.dialogue.turns, []);
+      return Array.isArray(turns)
+        ? turns.map((t) => ({
+            speaker: String(t.speaker || 'A'),
+            hanzi: String(t.hanzi || ''),
+            pinyin: String(t.pinyin || ''),
+            meaning: String(t.meaning || ''),
+          }))
+        : [];
+    });
+
+    const stagePlan = resolveLessonStages({
+      courseLevel,
+      lessonBlocks: lesson.blocks,
+      siblingLessonBlocks: siblingLessons.map((s) => s.blocks),
+      hasUnitDialogues: unitDialogueItems.length > 0,
+      hasUnitVocabs: unitVocabs.length > 0,
+      hasUnitGrammarsOrPatterns: unitGrammarItems.length > 0 || unitPatternItems.length > 0,
+      hasUnitHanzi: unitHanziItems.length > 0,
+      hasUnitPhonetics: unitPhoneticItems.length > 0,
+    });
+
+    let unitHanzis: AutoQuizHanziItem[] = unitHanziItems.map((uh) => ({
+      id: uh.hanzi.id,
+      character: uh.hanzi.character,
+      pinyin: uh.hanzi.pinyin || '',
+      meaning: uh.hanzi.meaning || '',
+    }));
+
+    if (unitHanzis.length === 0 && unitVocabs.length > 0) {
+      const uniqueChars = Array.from(
+        new Set(
+          unitVocabs.flatMap((v) =>
+            Array.from(v.word || '').filter((ch) => /[\u4e00-\u9fff]/.test(ch))
+          )
+        )
+      );
+      const matchedDbHanzis =
+        uniqueChars.length > 0
+          ? await prisma.hanzi.findMany({
+              where: { character: { in: uniqueChars } },
+              select: {
+                id: true,
+                hanzi_id: true,
+                character: true,
+                pinyin: true,
+                meaning: true,
+                stroke_count: true,
+                radical: true,
+                svg_content: true,
+                character_audio_path: true,
+              },
+            })
+          : [];
+      const dbMap = new Map<string, SingleHanziLookupRecord>();
+      for (const r of matchedDbHanzis) {
+        if (!dbMap.has(r.character)) dbMap.set(r.character, r);
+      }
+      const extracted = extractUniqueSingleHanzisFromVocabs(
+        unitVocabs.map((v) => ({
+          charId: v.id,
+          character: v.word,
+          pinyin: v.pinyin,
+          meaning: v.meaning,
+        })),
+        dbMap
+      );
+      unitHanzis = extracted.map((h) => ({
+        id: h.id,
+        character: h.character,
+        pinyin: h.pinyin,
+        meaning: h.meaning,
+      }));
+    }
+
+    const unitExercises: AutoQuizExerciseItem[] = unitExerciseItems.map((ex) => ({
+      id: ex.id,
+      exerciseId: ex.exercise_id,
+      exerciseType: ex.exercise_type,
+      instruction: ex.instruction || '',
+      question: parseJson<any>(ex.question, {}),
+      options: parseJson<any[] | null>(ex.options, null),
+      items: parseJson<any[] | null>(ex.items, null),
+      leftItems: parseJson<any[] | null>(ex.left_items, null),
+      rightItems: parseJson<any[] | null>(ex.right_items, null),
+      answer: ex.answer
+        ? {
+            answerType: ex.answer.answer_type,
+            correctData: parseJson<any>(ex.answer.correct_data, {}),
+            explanation: ex.answer.explanation || null,
+          }
+        : null,
+    }));
+
+    const levelDistractorVocabs: AutoQuizVocabItem[] = levelVocabs.map((v) => ({
+      id: v.id,
+      word: v.word,
+      pinyin: v.pinyin,
+      meaning: v.meaning,
+    }));
+
+    const levelDistractorDialogues: AutoQuizDialogueTurn[] = levelDialogues.flatMap((ud) => {
+      const turns = parseJson<any[]>(ud.dialogue.turns, []);
+      return Array.isArray(turns)
+        ? turns.map((t) => ({
+            speaker: String(t.speaker || 'A'),
+            hanzi: String(t.hanzi || ''),
+            pinyin: String(t.pinyin || ''),
+            meaning: String(t.meaning || ''),
+          }))
+        : [];
+    });
+
+    const levelDistractorHanzis: AutoQuizHanziItem[] = levelHanzis.map((h) => ({
+      id: h.id,
+      character: h.character,
+      pinyin: h.pinyin || '',
+      meaning: h.meaning || '',
+    }));
+
+    const questions = buildAutoLessonQuiz({
+      lessonId: lesson.lesson_id,
+      lessonOrderIndex: lesson.order_index,
+      courseLevel,
+      allowedStages: stagePlan.allowedStages,
+      unitExercises,
+      unitVocabs,
+      unitDialogues,
+      unitHanzis,
+      levelDistractorVocabs,
+      levelDistractorDialogues,
+      levelDistractorHanzis,
+    });
+
+    return {
+      lesson,
+      displayTitle: formatLessonDisplayTitle(lesson.chapter.title, lesson.title),
+      questions,
+    };
+  }
+
+  async startLessonAutoQuiz(userId: number, lessonId: number, userRole?: string) {
+    if (!userRole || userRole === 'STUDENT') {
+      const unlockStatus = await assessmentService.checkLessonUnlockStatus(userId, lessonId);
+      if (!unlockStatus.isUnlocked) {
+        throw AppError.forbidden(
+          unlockStatus.reason || 'Bài học này đang bị khóa. Bạn cần hoàn thành bài học tiên quyết để mở khóa.',
+          'LESSON_LOCKED',
+          unlockStatus
+        );
+      }
+    }
+
+    const { displayTitle, questions } = await this.buildLessonAutoQuizData(lessonId);
+    const sessionToken = randomUUID();
+
+    const cacheKey = `lesson_auto_quiz:${userId}:${lessonId}:${sessionToken}`;
+    await redisService
+      .set(cacheKey, JSON.stringify(questions), 7200)
+      .catch(() => {});
+
+    return {
+      sessionToken,
+      testId: null,
+      lessonId,
+      mode: 'AUTO_QUIZ',
+      title: `Luyện tập: ${displayTitle}`,
+      passingScore: 80,
+      timeLimitMins: 10,
+      questions: questions.map((q) => ({
+        questionId: q.questionId,
+        questionType: q.questionType,
+        skillCategory: q.skillCategory,
+        content: q.content,
+        audioText: q.audioText,
+        options: q.options,
+      })),
+    };
+  }
+
+  async submitLessonAutoQuiz(
+    userId: number,
+    lessonId: number,
+    data: {
+      session_token?: string;
+      duration_seconds?: number;
+      answers: Array<{ question_id: number; user_answer: string }>;
+    },
+    userRole?: string
+  ) {
+    if (!userRole || userRole === 'STUDENT') {
+      const unlockStatus = await assessmentService.checkLessonUnlockStatus(userId, lessonId);
+      if (!unlockStatus.isUnlocked) {
+        throw AppError.forbidden(
+          unlockStatus.reason || 'Bài học này đang bị khóa. Bạn không thể nộp bài kiểm tra.',
+          'LESSON_LOCKED',
+          unlockStatus
+        );
+      }
+    }
+
+    let questionsForGrading: GeneratedLessonQuizQuestion[] | null = null;
+    if (data.session_token) {
+      const cacheKey = `lesson_auto_quiz:${userId}:${lessonId}:${data.session_token}`;
+      const cached = await redisService.get(cacheKey).catch(() => null);
+      if (cached) {
+        try {
+          questionsForGrading = JSON.parse(cached) as GeneratedLessonQuizQuestion[];
+        } catch {
+          questionsForGrading = null;
+        }
+      }
+    }
+
+    if (!questionsForGrading || questionsForGrading.length === 0) {
+      const built = await this.buildLessonAutoQuizData(lessonId);
+      questionsForGrading = built.questions;
+    }
+
+    if (questionsForGrading.length === 0) {
+      throw AppError.badRequest('Bài học này chưa có đủ học liệu để tạo câu hỏi kiểm tra.');
+    }
+
+    const userAnswersMap = new Map<number, string>();
+    for (const ans of data.answers || []) {
+      userAnswersMap.set(Number(ans.question_id), String(ans.user_answer || '').trim());
+    }
+
+    let correctCount = 0;
+    const evaluatedDetails = questionsForGrading.map((q) => {
+      const userAns = userAnswersMap.get(q.questionId) || '';
+      const normUser = userAns.trim().toUpperCase();
+      const normCorrect = q.correctAnswer.trim().toUpperCase();
+      let isCorrect = normUser === normCorrect;
+      if (!isCorrect && normUser.length > 1) {
+        const correctIdx = normCorrect.charCodeAt(0) - 65;
+        const optText = String(q.options[correctIdx] || '')
+          .replace(/^[A-Da-d][\.\:\)\-\s]+/, '')
+          .trim()
+          .toUpperCase();
+        if (optText && normUser === optText) isCorrect = true;
+      }
+      if (isCorrect) correctCount++;
+
+      return {
+        question_id: q.questionId,
+        questionId: q.questionId,
+        content: q.content,
+        user_answer: userAns,
+        userAnswer: userAns,
+        correct_answer: q.correctAnswer,
+        correctAnswer: q.correctAnswer,
+        is_correct: isCorrect,
+        isCorrect,
+        explanation: q.explanation,
+      };
+    });
+
+    const totalQuestions = questionsForGrading.length;
+    const scorePercentage =
+      totalQuestions > 0 ? Number(((correctCount / totalQuestions) * 100).toFixed(1)) : 0;
+    // Quy tắc đồng bộ như Tests: đạt >= 80% mới hoàn thành bài và mở bài tiếp theo
+    const isPassed = scorePercentage >= 80;
+    const durationSeconds = Math.max(1, Number(data.duration_seconds) || 30);
+
+    const result = await prisma.$transaction(async (tx) => {
+      const existingProgress = await tx.userLessonProgress.findUnique({
+        where: { user_id_lesson_id: { user_id: userId, lesson_id: lessonId } },
+      });
+
+      const prevHighest = existingProgress?.highest_score ?? 0;
+      const newHighestScore = Math.max(prevHighest, scorePercentage);
+      const now = new Date();
+      let nextLessonUnlocked = false;
+      let nextLessonId: number | null = null;
+
+      if (!isPassed) {
+        if (!existingProgress?.is_completed) {
+          await tx.userLessonProgress.upsert({
+            where: { user_id_lesson_id: { user_id: userId, lesson_id: lessonId } },
+            create: {
+              user_id: userId,
+              lesson_id: lessonId,
+              is_completed: false,
+              status: 'IN_PROGRESS',
+              highest_score: newHighestScore,
+              last_studied_at: now,
+            },
+            update: {
+              is_completed: false,
+              status: 'IN_PROGRESS',
+              highest_score: newHighestScore,
+              last_studied_at: now,
+            },
+          });
+        } else {
+          await tx.userLessonProgress.update({
+            where: { progress_id: existingProgress.progress_id },
+            data: { highest_score: newHighestScore, last_studied_at: now },
+          });
+        }
+      } else {
+        const completedAt = existingProgress?.completed_at ?? now;
+        await tx.userLessonProgress.upsert({
+          where: { user_id_lesson_id: { user_id: userId, lesson_id: lessonId } },
+          create: {
+            user_id: userId,
+            lesson_id: lessonId,
+            is_completed: true,
+            status: 'COMPLETED',
+            highest_score: newHighestScore,
+            completed_at: completedAt,
+            last_studied_at: now,
+          },
+          update: {
+            is_completed: true,
+            status: 'COMPLETED',
+            highest_score: newHighestScore,
+            completed_at: completedAt,
+            last_studied_at: now,
+          },
+        });
+
+        const currentLesson = await tx.lessons.findUnique({
+          where: { lesson_id: lessonId },
+          include: { chapter: true },
+        });
+
+        if (currentLesson) {
+          let nextLesson = await tx.lessons.findFirst({
+            where: {
+              chapter_id: currentLesson.chapter_id,
+              order_index: { gt: currentLesson.order_index },
+              status: 'PUBLISHED',
+            },
+            orderBy: { order_index: 'asc' },
+          });
+
+          if (!nextLesson) {
+            const nextChapter = await tx.chapters.findFirst({
+              where: {
+                course_id: currentLesson.chapter.course_id,
+                order_index: { gt: currentLesson.chapter.order_index },
+                lessons: { some: { status: 'PUBLISHED' } },
+              },
+              orderBy: { order_index: 'asc' },
+              include: {
+                lessons: {
+                  where: { status: 'PUBLISHED' },
+                  orderBy: { order_index: 'asc' },
+                  take: 1,
+                },
+              },
+            });
+            if (nextChapter && nextChapter.lessons.length > 0) {
+              nextLesson = nextChapter.lessons[0];
+            }
+          }
+
+          if (nextLesson) {
+            nextLessonId = nextLesson.lesson_id;
+            const nextProgress = await tx.userLessonProgress.findUnique({
+              where: { user_id_lesson_id: { user_id: userId, lesson_id: nextLesson.lesson_id } },
+            });
+            if (!nextProgress) {
+              await tx.userLessonProgress.create({
+                data: {
+                  user_id: userId,
+                  lesson_id: nextLesson.lesson_id,
+                  status: 'UNLOCKED',
+                  is_completed: false,
+                  highest_score: 0,
+                  last_studied_at: now,
+                },
+              });
+              nextLessonUnlocked = true;
+            } else if (nextProgress.status === 'LOCKED' || !nextProgress.status) {
+              await tx.userLessonProgress.update({
+                where: { progress_id: nextProgress.progress_id },
+                data: { status: 'UNLOCKED' },
+              });
+              nextLessonUnlocked = true;
+            } else {
+              nextLessonUnlocked = true;
+            }
+          }
+        }
+
+        await tx.outboxMessages.create({
+          data: {
+            aggregate_type: 'LESSON_PROGRESS',
+            aggregate_id: `${userId}:${lessonId}`,
+            event_type: 'LESSON_COMPLETED',
+            payload: JSON.stringify({
+              userId,
+              user_id: userId,
+              lessonId,
+              lesson_id: lessonId,
+              score: scorePercentage,
+              isPassed,
+              is_passed: isPassed,
+              unlockedNextLessonId: nextLessonId,
+              unlocked_next_lesson_id: nextLessonId,
+              completedAt,
+              completed_at: completedAt,
+              source: 'AUTO_QUIZ',
+              timestamp: now.toISOString(),
+            }),
+            status: 'PENDING',
+          },
+        });
+      }
+
+      await tx.auditLogs.create({
+        data: {
+          user_id: userId,
+          action_type: 'SUBMIT_AUTO_LESSON_QUIZ',
+          target_entity: 'Lessons',
+          target_id: lessonId.toString(),
+          new_value: JSON.stringify({ score: scorePercentage, isPassed, nextLessonId, nextLessonUnlocked }),
+        },
+      });
+
+      return {
+        submissionId: null,
+        score: scorePercentage,
+        isPassed,
+        passingScore: 80,
+        correctCount,
+        totalQuestions,
+        durationSeconds,
+        nextLessonUnlocked,
+        nextLessonId,
+        details: evaluatedDetails,
+      };
+    });
+
+    await sessionPlannerService.onLessonActivity(userId, lessonId, {
+      completed: result.isPassed,
+      score: result.score,
+    });
+
+    return result;
   }
 
   /**

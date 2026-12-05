@@ -42,6 +42,7 @@ interface CourseItem {
 interface LessonNode {
   lessonId: number;
   title: string;
+  displayTitle?: string;
   orderIndex: number;
   estimatedDurationMins: number;
   blocksCount: number;
@@ -185,6 +186,7 @@ function normalizeChapters(detail: any): ChapterStation[] {
     lessons: (ch.lessons || []).map((l: any) => ({
       lessonId: l.lessonId || l.lesson_id,
       title: l.title,
+      displayTitle: l.displayTitle || l.title,
       orderIndex: l.orderIndex || l.order_index || 1,
       estimatedDurationMins: l.estimatedDurationMins || l.estimated_duration_mins || 15,
       blocksCount: l.blocksCount ?? l._count?.blocks ?? 0,
@@ -200,7 +202,9 @@ function normalizeChapters(detail: any): ChapterStation[] {
 }
 
 function stripLessonPrefix(title: string): string {
-  return title.replace(/^(Bài|Unit)\s*\d+\s*[:\-–—]\s*/i, '').trim() || title;
+  const clean = String(title || '').trim();
+  if (clean.includes(' · ')) return clean;
+  return clean.replace(/^(Bài|Unit)\s*\d+\s*[:\-–—]\s*/i, '').trim() || clean;
 }
 
 export const CourseListPage: React.FC = () => {
@@ -790,6 +794,7 @@ export const CourseListPage: React.FC = () => {
                           {isDone ? 'Đã xong' : pill.label}
                         </span>
                         <span
+                          title={item.title}
                           className={`text-[13px] font-bold truncate ${
                             isDone
                               ? 'text-[#78716C] line-through'
@@ -862,7 +867,7 @@ export const CourseListPage: React.FC = () => {
 
               {/* Tên bài học */}
               <h3 className="text-xl font-display font-extrabold text-[#1C1917] dark:text-white leading-snug">
-                {stripLessonPrefix(selectedLesson.title)}
+                {selectedLesson.displayTitle || stripLessonPrefix(selectedLesson.title)}
               </h3>
 
               {/* Mục BẠN SẼ HỌC ĐƯỢC */}
@@ -873,12 +878,12 @@ export const CourseListPage: React.FC = () => {
                 <div className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#292524] dark:text-slate-200 leading-relaxed">
                   <CircleDot className="w-4 h-4 text-[#C41E3A] shrink-0 mt-0.5" />
                   <span>
-                    Nắm vững từ vựng, cấu trúc câu và ngữ điệu hội thoại thuộc chủ đề{' '}
-                    <strong>“{stripLessonPrefix(selectedLesson.title)}”</strong>
+                    Nắm vững kiến thức trọng tâm thuộc{' '}
+                    <strong>“{selectedLesson.displayTitle || stripLessonPrefix(selectedLesson.title)}”</strong>
                     {selectedLesson.vocabulariesCount > 0
                       ? ` (${selectedLesson.vocabulariesCount} mục từ trọng tâm)`
                       : ''}
-                    , kết hợp luyện viết chữ Hán và bài tập kiểm tra cuối bài.
+                    , kết hợp thực hành và bài trắc nghiệm kiểm tra cuối bài (≥ 80%).
                   </span>
                 </div>
               </div>
@@ -897,9 +902,12 @@ export const CourseListPage: React.FC = () => {
                           : 'bg-[#A8A29E]'
                       }`}
                     />
-                    <span className="text-xs font-bold text-[#1C1917] dark:text-slate-200 truncate">
+                    <span
+                      title={prerequisiteLesson?.displayTitle || prerequisiteLesson?.title}
+                      className="text-xs font-bold text-[#1C1917] dark:text-slate-200 truncate"
+                    >
                       {prerequisiteLesson
-                        ? stripLessonPrefix(prerequisiteLesson.title)
+                        ? prerequisiteLesson.displayTitle || stripLessonPrefix(prerequisiteLesson.title)
                         : 'Bài nền tảng mở đầu cấp độ'}
                     </span>
                   </div>

@@ -6,6 +6,10 @@ import {
 } from '../user/roadmap-rule.engine';
 import { studyTrackerService, getVnStudyDate } from './study-tracker.service';
 import { UpdateStudyGoalInput } from './study.dto';
+import {
+  applyDisplayTitlePrefix,
+  formatLessonDisplayTitle,
+} from '../curriculum/lesson-enhancement.helper';
 
 export interface FlattenedTrackLesson {
   lessonId: number;
@@ -178,7 +182,7 @@ export class SessionPlannerService {
             courseId: c.course_id,
             courseLevel: c.level.toUpperCase(),
             courseTitle: c.title,
-            title: l.title,
+            title: formatLessonDisplayTitle(ch.title, l.title),
             orderIndex: l.order_index,
             estimatedDurationMins: l.estimated_duration_mins > 0 ? l.estimated_duration_mins : 15,
             isUnlocked,
@@ -668,13 +672,18 @@ export class SessionPlannerService {
             : 'Nội dung này được ưu tiên củng cố để đảm bảo nền tảng vững trước khi mở bài kế tiếp.';
       }
 
+      const resolvedTitle =
+        lessonInfo && it.item_type !== 'SRS_REVIEW'
+          ? applyDisplayTitlePrefix(it.title, lessonInfo.title)
+          : it.title;
+
       return {
         itemId: it.item_id,
         orderIndex: it.order_index,
         bucket: it.bucket,
         itemType: it.item_type,
         lessonId: it.lesson_id,
-        title: it.title,
+        title: resolvedTitle,
         subtitle: it.subtitle,
         courseLevel: it.course_level,
         estimatedMins: it.estimated_mins,

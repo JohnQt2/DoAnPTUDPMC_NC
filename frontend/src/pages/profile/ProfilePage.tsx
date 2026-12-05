@@ -139,7 +139,6 @@ export const ProfilePage: React.FC = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [isRefreshingSessions, setIsRefreshingSessions] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
-  const [isTestingReminder, setIsTestingReminder] = useState(false);
   const [savedSnapshot, setSavedSnapshot] = useState<{
     displayName: string;
     reminderTime: string;
@@ -367,27 +366,6 @@ export const ProfilePage: React.FC = () => {
       await unsubscribeWebPush();
       setNotifyWebpush(false);
       startClientReminderWatcher(reminderTime, false, completedLessonsCount > 0);
-    }
-  };
-
-  const handleSendTestReminder = async () => {
-    setIsTestingReminder(true);
-    try {
-      const res = await api.post<any>('/users/reminder-settings/test');
-      const details = res?.data || res;
-      let msg = 'Đã gửi thông báo kiểm tra!';
-      if (details?.email?.sent) {
-        msg += ' Đã gửi email nhắc học.';
-      }
-      if (details?.push?.sent) {
-        msg += ' Đã gửi thông báo Web Push tới trình duyệt.';
-      }
-      celebrateSuccess(msg, 'fireworks');
-      appNotice(msg, 'success');
-    } catch (err: any) {
-      appNotice(err.message || 'Lỗi khi gửi thông báo thử nghiệm.', 'error');
-    } finally {
-      setIsTestingReminder(false);
     }
   };
 
@@ -803,19 +781,6 @@ export const ProfilePage: React.FC = () => {
                   onChange={(e) => handleToggleWebpush(e.target.checked)}
                   className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500 cursor-pointer"
                 />
-              </div>
-
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  type="button"
-                  onClick={handleSendTestReminder}
-                  disabled={isTestingReminder}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isTestingReminder ? 'Đang gửi thử nghiệm...' : 'Gửi thử thông báo mẫu ngay'}</span>
-                </button>
-                <span className="text-[11px] text-gray-400">Gửi 1 email và 1 thông báo trình duyệt kiểm tra</span>
               </div>
             </div>
           </GlassCard>

@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk3_unit11_dialogue01",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit11_dialogue01_turn01",
+        "speaker": "小明",
+        "hanzi": "我先走了。",
+        "pinyin": "Wǒ xiān zǒu le.",
+        "meaning": "Mình đi trước đây."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue01_turn02",
+        "speaker": "同学",
+        "hanzi": "你去哪儿？",
+        "pinyin": "Nǐ qù nǎr?",
+        "meaning": "Cậu đi đâu thế?"
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue01_turn03",
+        "speaker": "小明",
+        "hanzi": "我去图书馆借本书。",
+        "pinyin": "Wǒ qù túshūguǎn jiè běn shū.",
+        "meaning": "Mình đến thư viện mượn quyển sách."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue01_turn04",
+        "speaker": "同学",
+        "hanzi": "帮我把这本词典还了吧。",
+        "pinyin": "Bāng wǒ bǎ zhè běn cídiǎn huán le ba.",
+        "meaning": "Giúp mình trả quyển từ điển này nhé."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue01_turn05",
+        "speaker": "小明",
+        "hanzi": "好，等一会儿你离开教室的时候，记得把灯关了。",
+        "pinyin": "Hǎo, děng yíhuìr nǐ líkāi jiàoshì de shíhou, jìde bǎ dēng guān le.",
+        "meaning": "Được, lát nữa lúc cậu rời khỏi phòng học thì nhớ tắt đèn nhé."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue01_turn06",
+        "speaker": "同学",
+        "hanzi": "好的，放心吧。",
+        "pinyin": "Hǎo de, fàngxīn ba.",
+        "meaning": "Được rồi, yên tâm đi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit11_dialogue02",
+    "title": "Trong phòng họp",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit11_dialogue02_turn01",
+        "speaker": "周明",
+        "hanzi": "会议结束后，别忘记把空调关了。",
+        "pinyin": "Huìyì jiéshù hòu, bié wàngjì bǎ kōngtiáo guān le.",
+        "meaning": "Sau khi cuộc họp kết thúc, đừng quên tắt máy điều hòa nhé."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue02_turn02",
+        "speaker": "小丽",
+        "hanzi": "好的。王经理两点左右来了个电话。",
+        "pinyin": "Hǎo de. Wáng jīnglǐ liǎng diǎn zuǒyòu lái le ge diànhuà.",
+        "meaning": "Vâng ạ. Giám đốc Vương có gọi điện đến vào khoảng hai giờ."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue02_turn03",
+        "speaker": "周明",
+        "hanzi": "他已经到北京了？",
+        "pinyin": "Tā yǐjīng dào Běijīng le?",
+        "meaning": "Ông ấy đã đến Bắc Kinh rồi à?"
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue02_turn04",
+        "speaker": "小丽",
+        "hanzi": "是的，他正坐地铁来我们公司呢。",
+        "pinyin": "Shì de, tā zhèng zuò dìtiě lái wǒmen gōngsī ne.",
+        "meaning": "Vâng, ông ấy đang đi tàu điện ngầm tới công ty chúng ta đấy ạ."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue02_turn05",
+        "speaker": "周明",
+        "hanzi": "等他到了就告诉我。",
+        "pinyin": "Děng tā dào le jiù gàosu wǒ.",
+        "meaning": "Đợi khi nào ông ấy tới thì báo cho tôi biết."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit11_dialogue03",
+    "title": "Trong phòng khách",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit11_dialogue03_turn01",
+        "speaker": "妈妈",
+        "hanzi": "还差一双筷子，你去拿一下。",
+        "pinyin": "Hái chà yì shuāng kuàizi, nǐ qù ná yíxià.",
+        "meaning": "Vẫn thiếu một đôi đũa, con đi lấy một chút đi."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue03_turn02",
+        "speaker": "儿子",
+        "hanzi": "今天怎么做了这么多菜？",
+        "pinyin": "Jīntiān zěnme zuò le zhème duō cài?",
+        "meaning": "Hôm nay sao mẹ lại nấu nhiều món thế ạ?"
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue03_turn03",
+        "speaker": "妈妈",
+        "hanzi": "今天是你爸爸的生日。",
+        "pinyin": "Jīntiān shì nǐ bàba de shēngrì.",
+        "meaning": "Hôm nay là sinh nhật bố con."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue03_turn04",
+        "speaker": "儿子",
+        "hanzi": "真的啊？我把爸爸的生日忘了。那我们今天喝点儿啤酒吧。",
+        "pinyin": "Zhēn de a? Wǒ bǎ bàba de shēngrì wàng le. Nà wǒmen jīntiān hē diǎnr píjiǔ ba.",
+        "meaning": "Thật ạ? Con quên mất sinh nhật bố rồi. Vậy hôm nay chúng ta uống chút bia đi mẹ."
+      },
+      {
+        "turn_id": "hsk3_unit11_dialogue03_turn05",
+        "speaker": "妈妈",
+        "hanzi": "医生说你爸爸一口酒都不能喝，别让他看见酒瓶子。",
+        "pinyin": "Yīshēng shuō nǐ bàba yì kǒu jiǔ dōu bù néng hē, bié ràng tā kànjiàn jiǔ píngzi.",
+        "meaning": "Bác sĩ bảo bố con một ngụm rượu cũng không được uống, đừng để ông ấy nhìn thấy chai rượu."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit11_dialogue04",
+    "title": "Thói quen sử dụng máy tính",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit11_dialogue04_turn01",
+        "speaker": "Narrator",
+        "hanzi": "这个笔记本电脑我去年买的时候要五千块左右，现在便宜多了。我想把这个电脑卖了，再买一个更好的。现在我每天起床后的第一件事就是打开电脑，看电子邮件。我已经很少写信，也很少用笔写字，已经习惯用电脑来学习和工作了。哪一天突然没有了电脑，我们怎么办呢？",
+        "pinyin": "Zhège bǐjìběn diànnǎo wǒ qùnián mǎi de shíhou yào wǔqiān kuài zuǒyòu, xiànzài piányi duō le. Wǒ xiǎng bǎ zhège diànnǎo mài le, zài mǎi yí ge gèng hǎo de. Xiànzài wǒ měitiān qǐchuáng hòu de dì-yī jiàn shì jiù shì dǎkāi diànnǎo, kàn diànzǐ yóujiàn. Wǒ yǐjīng hěn shǎo xiě xìn, yě hěn shǎo yòng bǐ xiě zì, yǐjīng xíguàn yòng diànnǎo lái xuéxí hé gōngzuò le. Nǎ yì tiān tūrán méiyǒu le diànnǎo, wǒmen zěnme bàn ne?",
+        "meaning": "Chiếc máy tính xách tay này lúc tôi mua vào năm ngoái giá khoảng năm nghìn tệ, bây giờ rẻ hơn nhiều rồi. Tôi muốn bán chiếc máy tính này đi để mua một chiếc tốt hơn. Bây giờ việc đầu tiên của tôi sau khi thức dậy mỗi ngày chính là mở máy tính, xem email. Tôi đã rất ít viết thư, cũng rất ít dùng bút viết chữ, đã quen dùng máy tính để học tập và làm việc rồi. Một ngày nào đó bỗng nhiên không có máy tính nữa, chúng ta phải làm sao đây?"
+      }
+    ]
+  }
+]

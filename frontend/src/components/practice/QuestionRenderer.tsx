@@ -887,11 +887,19 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
         {showResult && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs text-[#1F2937] space-y-1.5">
-            <div>
-              <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
-              <span className="font-bold text-[#F59E0B]">
-                {isCorrectAns ? 'Đúng (√)' : 'Sai (×)'}
-              </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div>
+                <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
+                <span className="font-bold text-[#F59E0B]">
+                  {isCorrectAns ? 'Đúng (√)' : 'Sai (×)'}
+                </span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#6B7280]">Bạn đã chọn: </span>
+                <span className={`font-semibold ${isCheckedTrue || isCheckedFalse ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`}>
+                  {isCheckedTrue ? 'Đúng (√)' : isCheckedFalse ? 'Sai (×)' : 'Chưa trả lời'}
+                </span>
+              </div>
             </div>
             <div className="pt-1 border-t border-[#F3E8D6]">
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
@@ -1128,9 +1136,17 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
         {showResult && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs text-[#1F2937] space-y-1.5">
-            <div>
-              <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
-              <span className="font-bold text-[#22C55E]">{correctKeys.join(', ')}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div>
+                <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
+                <span className="font-bold text-[#22C55E]">{correctKeys.join(', ')}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#6B7280]">Bạn đã chọn: </span>
+                <span className={`font-semibold ${selectedKeys.length > 0 ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`}>
+                  {selectedKeys.length > 0 ? selectedKeys.join(', ') : 'Chưa trả lời'}
+                </span>
+              </div>
             </div>
             <div className="pt-1 border-t border-[#F3E8D6]">
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>

@@ -1,0 +1,72 @@
+[
+  {
+    "dialogue_id": "hsk6_unit32_dialogue01",
+    "title": "Đôi khi, cũng nên đau buồn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "到今天为止，我们的社会对好男人的标准从来没有改变过：男人要有责任心，为人正直、宽容、刚毅，不背叛朋友；男人要上进，有抱负，有魄力；男人要谦虚，诚实，大方；男人要有修养，心胸开阔，处境艰难而不退缩，面对打击而不脆弱；男人是生活中的榜样，家庭的靠山，社会的支柱。总之，男人要顶天立地，光彩照人，要有男人的气概。",
+        "pinyin": "Dào jīntiān wéizhǐ, wǒmen de shèhuì duì hǎo nánrén de biāozhǔn cónglái méiyǒu gǎibiànguo: nánrén yào yǒu zérènxīn, wéirén zhèngzhí, kuānróng, gāngyì, bù bèipàn péngyou; nánrén yào shàngjìn, yǒu bàofù, yǒu pòlì; nánrén yào qiānxū, chéngshí, dàfang; nánrén yào yǒu xiūyǎng, xīnxiōng kāikuò, chǔjìng jiānnán ér bú tuìsuō, miànduì dǎjī ér bú cuìruò; nánrén shì shēnghuó zhōng de bǎngyàng, jiātíng de kàoshān, shèhuì de zhīzhù. Zǒngzhī, nánrén yào dǐngtiān-lìdì, guāngcǎi-zhàorén, yào yǒu nánrén de qìgài.",
+        "meaning": "Cho đến ngày nay, tiêu chuẩn của xã hội chúng ta đối với một người đàn ông tốt chưa bao giờ thay đổi: đàn ông phải có tinh thần trách nhiệm, đối nhân xử thế chính trực, khoan dung, cương nghị, không phản bội bạn bè; đàn ông phải cầu tiến, có hoài bão, có bản lĩnh quyết đoán; đàn ông phải khiêm tốn, chân thành, rộng lượng; đàn ông phải có tu dưỡng, tâm hồn rộng mở, ở trong hoàn cảnh gian nan mà không lùi bước, đối mặt với đả kích mà không yếu đuối; đàn ông là tấm gương trong cuộc sống, là chỗ dựa của gia đình, là trụ cột của xã hội. Tóm lại, đàn ông phải đầu đội trời chân đạp đất, rạng rỡ ngời sáng, phải có khí phách của đàn ông."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "不仅如此，男人们从小受到的教育就是“男儿有泪不轻弹”，意思是说，理智的男子汉再悲伤也不轻易哭泣，爱哭的男人走到哪儿都会被一票否决，因为男人流泪就意味着软弱、没出息，而这种教育是从娃娃时代就潜移默化地在起作用了，他们天天被这样的古训鞭策着。我们的文化赋予了男人高大、坚强的形象，他们在生活中必须扮演强者。",
+        "pinyin": "Bùjǐn rúcǐ, nánrénmen cóngxiǎo shòudào de jiàoyù jiù shì “nán'ér yǒu lèi bù qīng tán”, yìsi shì shuō, lǐzhì de nánzǐhàn zài bēishāng yě bù qīngyì kūqì, ài kū de nánrén zǒudào nǎr dōu huì bèi yí piào fǒujué, yīnwèi nánrén liúlèi jiù yìwèizhe ruǎnruò, méi chūxi, ér zhè zhǒng jiàoyù shì cóng wáwa shídài jiù qiányí-mòhuà de zài qǐ zuòyòng le, tāmen tiāntiān bèi zhèyàng de gǔxùn biāncèzhe. Wǒmen de wénhuà fùyǔ le nánrén gāodà, jiānqiáng de xíngxiàng, tāmen zài shēnghuó zhōng bìxū bànyǎn qiángzhě.",
+        "meaning": "Không chỉ có vậy, nền giáo dục mà đàn ông nhận được từ nhỏ chính là “nam nhi có nước mắt không dễ rơi”, ý muốn nói rằng, một đấng nam nhi lý trí dù có đau buồn đến mấy cũng không dễ dàng khóc lóc, người đàn ông hay khóc đi đến đâu cũng sẽ bị phủ quyết ngay lập tức, bởi vì đàn ông rơi lệ đồng nghĩa với sự yếu đuối, không có tiền đồ, mà kiểu giáo dục này đã phát huy tác dụng một cách âm thầm từ thời còn thơ bé, ngày ngày họ đều bị lời răn dạy cổ xưa ấy thúc giục. Văn hóa của chúng ta đã trao cho đàn ông hình tượng cao lớn, kiên cường, trong cuộc sống họ bắt buộc phải đóng vai kẻ mạnh."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "男人们为了不被鄙视，不被讥笑，为了远离那些恶心、不体面的词汇，千百次暗暗叮嘱自己：伤心是软弱的表现，哪怕遭受打击、面对失败、受尽委屈，也一定要坚强，这是什么时候都不能含糊的。",
+        "pinyin": "Nánrénmen wèile bú bèi bǐshì, bú bèi jīxiào, wèile yuǎnlí nàxiē ěxin, bù tǐmiàn de cíhuì, qiānbǎicì àn'àn dīngzhǔ zìjǐ: shāngxīn shì ruǎnruò de biǎoxiàn, nǎpà zāoshòu dǎjī, miànduì shībài, shòujìn wěiqu, yě yídìng yào jiānqiáng, zhè shì shénme shíhou dōu bù néng hánhu de.",
+        "meaning": "Đàn ông vì để không bị khinh thường, không bị chế nhạo, vì để tránh xa những từ ngữ khó nghe, mất thể diện ấy, đã ngàn vạn lần âm thầm dặn dò bản thân: đau lòng là biểu hiện của sự yếu đuối, cho dù phải chịu đả kích, đối mặt với thất bại, chịu hết mọi tủi nhục, cũng nhất định phải kiên cường, đây là điều bất cứ lúc nào cũng không được phép mơ hồ."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "实际情况是，“男儿有泪不轻弹”是社会文化赋予男人的一种束缚。男人不是魔鬼，也不是神仙，他们也是有血有肉、有健全情感的人。男人也有喜怒哀乐，也需要关怀，也需要温柔的抚慰，否则，再有力的肩膀也有被压塌的时候。事实表明，长期的压抑、隐忍对健康只有坏处，没有好处，反之，以适当的方式将情绪释放一下，人的心绪才会变得平和。",
+        "pinyin": "Shíjì qíngkuàng shì, “nán'ér yǒu lèi bù qīng tán” shì shèhuì wénhuà fùyǔ nánrén de yì zhǒng shùfù. Nánrén bú shì móguǐ, yě bú shì shénxiān, tāmen yě shì yǒuxuè-yǒuròu, yǒu jiànquán qínggǎn de rén. Nánrén yě yǒu xǐ-nù-āi-lè, yě xūyào guānhuái, yě xūyào wēnróu de fǔwèi, fǒuzé, zài yǒulì de jiānbǎng yě yǒu bèi yātā de shíhou. Shìshí biǎomíng, chángqī de yāyì, yǐnrěn duì jiànkāng zhǐ yǒu huàichu, méiyǒu hǎochu, fǎnzhī, yǐ shìdàng de fāngshì jiāng qíngxù shìfàng yíxià, rén de xīnxù cái huì biànde pínghé.",
+        "meaning": "Tình hình thực tế là, “nam nhi có nước mắt không dễ rơi” là một kiểu ràng buộc mà văn hóa xã hội áp đặt lên đàn ông. Đàn ông không phải ma quỷ, cũng chẳng phải thần tiên, họ cũng là những con người bằng xương bằng thịt, có tình cảm trọn vẹn. Đàn ông cũng có hỉ nộ ái ố, cũng cần sự quan tâm, cũng cần sự vỗ về dịu dàng, nếu không, bờ vai có vững chãi đến đâu cũng có lúc bị đè sụp. Thực tế cho thấy, sự kìm nén, nhẫn nhịn lâu dài đối với sức khỏe chỉ có hại chứ không có lợi, ngược lại, giải phóng cảm xúc một chút bằng phương thức thích hợp thì tâm trạng con người mới trở nên bình hòa."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "其实，眼泪是情绪释放的一种形式，人在情绪抑郁时会分泌一种被称为痛苦激素的物质，它会让人情绪低落、无精打采，眼泪恰恰可以将它排出体外。通常人们哭泣后，在情绪强度上会降低40%，如果不能利用眼泪把情绪压力转移掉，则会影响身体健康。",
+        "pinyin": "Qíshí, yǎnlèi shì qíngxù shìfàng de yì zhǒng xíngshì, rén zài qíngxù yìyù shí huì fēnmì yì zhǒng bèi chēngwéi tòngkǔ jīsù de wùzhì, tā huì ràng rén qíngxù dīluò, wújīng-dǎcǎi, yǎnlèi qiàqià kěyǐ jiāng tā páichū tǐwài. Tōngcháng rénmen kūqì hòu, zài qíngxù qiángdù shang huì jiàngdī bǎifēnzhī sìshí, rúguǒ bù néng lìyòng yǎnlèi bǎ qíngxù yālì zhuǎnyí diào, zé huì yǐngxiǎng shēntǐ jiànkāng.",
+        "meaning": "Thực ra, nước mắt là một hình thức giải phóng cảm xúc, con người khi tâm trạng u uất sẽ tiết ra một loại chất được gọi là hormone đau khổ, nó sẽ khiến con người rơi vào trạng thái chán nản, ủ rũ thiếu sức sống, nước mắt vừa hay có thể đào thải chất này ra ngoài cơ thể. Thông thường sau khi con người khóc lóc, cường độ cảm xúc sẽ giảm đi 40%, nếu không thể dùng nước mắt để chuyển hóa áp lực cảm xúc đi thì sẽ ảnh hưởng đến sức khỏe thể chất."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "中医认为，忧伤肺。当人难过、想哭的时候，喉咙里会觉得不舒服。喉咙直接通肺，喉咙不舒服，就是肺部受刺激了；人哭起来常常会一把鼻涕一把泪，之所以会流鼻涕，也是肺受了刺激。一旦悲伤难过没有了，也就不再流鼻涕了，喉咙也会舒适起来。这说明，悲伤难过对肺会有影响。伤心难过之际，不妨痛哭。哭完了，一切都得到了修复。因此，不发给男人宣泄情绪的许可证不是正道，男人也有流泪的权利。我们倡导要给男人释放情绪的空间，男人流泪本在情理之中。",
+        "pinyin": "Zhōngyī rènwéi, yōu shāng fèi. Dāng rén nánguò, xiǎng kū de shíhou, hóulóng lǐ huì juéde bù shūfu. Hóulóng zhíjiē tōng fèi, hóulóng bù shūfu, jiù shì fèibù shòu cìjī le; rén kū qǐlái chángcháng huì yì bǎ bítì yì bǎ lèi, zhī suǒyǐ huì liú bítì, yě shì fèi shòu le cìjī. Yídàn bēishāng nánguò méiyǒu le, yě jiù bú zài liú bítì le, hóulóng yě huì shūshì qǐlái. Zhè shuōmíng, bēishāng nánguò duì fèi huì yǒu yǐngxiǎng. Shāngxīn nánguò zhījì, bùfáng tòngkū. Kū wán le, yíqiè dōu dédào le xiūfù. Yīncǐ, bù fāgěi nánrén xuānxiè qíngxù de xǔkězhèng bú shì zhèngdào, nánrén yě yǒu liúlèi de quánlì. Wǒmen chàngdǎo yào gěi nánrén shìfàng qíngxù de kōngjiān, nánrén liúlèi běn zài qínglǐ zhī zhōng.",
+        "meaning": "Đông y cho rằng, u sầu hại phổi. Khi con người buồn bã, muốn khóc, trong cổ họng sẽ cảm thấy khó chịu. Cổ họng thông thẳng tới phổi, cổ họng khó chịu chính là phổi đang bị kích thích; người ta khi khóc thường nước mắt nước mũi giàn giụa, sở dĩ chảy nước mũi cũng là do phổi bị kích thích. Một khi nỗi đau buồn qua đi thì cũng không còn chảy nước mũi nữa, cổ họng cũng sẽ dễ chịu trở lại. Điều này chứng tỏ đau buồn có ảnh hưởng đến phổi. Vào lúc đau lòng buồn bã, chi bằng cứ khóc thật to. Khóc xong rồi, mọi thứ đều được chữa lành. Vì vậy, không cấp cho đàn ông giấy phép để trút bầu tâm sự không phải là lẽ phải, đàn ông cũng có quyền rơi nước mắt. Chúng tôi chủ trương cần cho đàn ông không gian để giải phóng cảm xúc, đàn ông rơi lệ vốn là chuyện hợp tình hợp lý."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "不过，宣泄归宣泄，宣泄时忌讳哭泣时间过长，一般不要超过15分钟，压抑的心情得到发泄、缓解后就不要再哭，否则对身体反而有害。因为人的胃肠机能对情绪极为敏感，忧愁悲伤或哭泣时间过长，胃的运动会减慢，会影响食欲，甚至引起其他胃部疾病。",
+        "pinyin": "Búguò, xuānxiè guī xuānxiè, xuānxiè shí jìhuì kūqì shíjiān guò cháng, yìbān bú yào chāoguò shíwǔ fēnzhōng, yāyì de xīnqíng dédào fāxiè, huǎnjiě hòu jiù bú yào zài kū, fǒuzé duì shēntǐ fǎn'ér yǒuhài. Yīnwèi rén de wèicháng jīnéng duì qíngxù jíwéi mǐngǎn, yōuchóu bēishāng huò kūqì shíjiān guò cháng, wèi de yùndòng huì jiǎnmàn, huì yǐngxiǎng shíyù, shènzhì yǐnqǐ qítā wèibù jíbìng.",
+        "meaning": "Tuy nhiên, giải tỏa thì giải tỏa, khi giải tỏa cần kiêng kỵ khóc lóc quá lâu, thông thường không nên vượt quá 15 phút, sau khi tâm trạng đè nén được trút bỏ và xoa dịu thì không nên khóc nữa, nếu không ngược lại sẽ có hại cho cơ thể. Bởi vì chức năng dạ dày và đường ruột của con người cực kỳ nhạy cảm với cảm xúc, u sầu bi thương hoặc khóc quá lâu thì nhu động dạ dày sẽ chậm lại, sẽ ảnh hưởng đến cảm giác thèm ăn, thậm chí gây ra các bệnh lý dạ dày khác."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "释放情绪除了哭泣，还应在想法上做调整：扔掉外界对男人流泪的鄙视，因为这种鄙视只是一种狭隘的偏见。不要阻挠男人流泪，男人流泪不等于软弱无用，也并不丧失尊严。男人本身也不必理睬别人说三道四，谁都不能长久地淹没在忧伤、难过的情绪中。偶尔具有负面情绪不是什么坏事，它能让我们更了解自己，让我们成长，让我们更深刻地体悟到什么是快乐。",
+        "pinyin": "Shìfàng qíngxù chúle kūqì, hái yīng zài xiǎngfǎ shang zuò tiáozhěng: rēngdiào wàijiè duì nánrén liúlèi de bǐshì, yīnwèi zhè zhǒng bǐshì zhǐ shì yì zhǒng xiá'ài de piānjiàn. Bú yào zǔnáo nánrén liúlèi, nánrén liúlèi bù děngyú ruǎnruò wúyòng, yě bìng bù sàngshī zūnyán. Nánrén běnshēn yě búbì lǐcǎi biérén shuōsān-dàosì, shéi dōu bù néng chángjiǔ de yānmò zài yōushāng, nánguò de qíngxù zhōng. Ǒu'ěr jùyǒu fùmiàn qíngxù bú shì shénme huàishì, tā néng ràng wǒmen gèng liǎojiě zìjǐ, ràng wǒmen chéngzhǎng, ràng wǒmen gèng shēnkè de tǐwù dào shénme shì kuàilè.",
+        "meaning": "Giải phóng cảm xúc ngoài việc khóc ra thì còn nên điều chỉnh về mặt suy nghĩ: vứt bỏ sự khinh thường của người ngoài đối với việc đàn ông rơi lệ, bởi vì sự khinh thường này chỉ là một loại thành kiến hẹp hòi. Đừng ngăn cản đàn ông rơi nước mắt, đàn ông rơi nước mắt không đồng nghĩa với sự yếu đuối vô dụng, cũng chẳng hề đánh mất tôn nghiêm. Bản thân người đàn ông cũng không cần để ý đến lời bàn tán xì xào của người khác, ai cũng không thể chìm đắm lâu dài trong cảm xúc u sầu, buồn bã. Thỉnh thoảng có cảm xúc tiêu cực không phải chuyện gì xấu, nó có thể giúp chúng ta hiểu rõ bản thân hơn, giúp chúng ta trưởng thành, giúp chúng ta cảm nhận sâu sắc hơn thế nào là niềm vui."
+      },
+      {
+        "turn_id": "hsk6_unit32_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "须知，真正的个人成长往往来自于痛苦、磨难，而非快乐，不要抹杀掉痛苦在我们成长中的功劳。既然悲伤无可避免，就应该好好面对悲伤，不要妄想生命中从不出现这样的过程和阶段。毕竟，快乐往往是短暂的，人生岁月中更多地伴随着的是灰暗的情绪，而它却可以沉淀出智慧。",
+        "pinyin": "Xūzhī, zhēnzhèng de gèrén chéngzhǎng wǎngwǎng láizì yú tòngkǔ, mónàn, ér fēi kuàilè, bú yào mǒshā diào tòngkǔ zài wǒmen chéngzhǎng zhōng de gōngláo. Jìrán bēishāng wúkě-bìmiǎn, jiù yīnggāi hǎohǎo miànduì bēishāng, bú yào wàngxiǎng shēngmìng zhōng cóng bù chūxiàn zhèyàng de guòchéng hé jiēduàn. Bìjìng, kuàilè wǎngwǎng shì duǎnzàn de, rénshēng suìyuè zhōng gèng duō de bànsuízhe de shì huī'àn de qíngxù, ér tā què kěyǐ chéndiàn chū zhìhuì.",
+        "meaning": "Cần phải biết rằng, sự trưởng thành thực sự của mỗi cá nhân thường đến từ nỗi đau khổ, gian nan chứ không phải niềm vui, đừng xóa bỏ công lao của nỗi đau trong quá trình trưởng thành của chúng ta. Đã là nỗi buồn không thể tránh khỏi thì nên đối mặt với nó cho tốt, đừng ảo tưởng rằng trong cuộc đời chưa từng xuất hiện quá trình và giai đoạn như vậy. Suy cho cùng, niềm vui thường ngắn ngủi, trong những năm tháng cuộc đời, thứ đi cùng chúng ta nhiều hơn là những cảm xúc u ám, nhưng chính nó lại có thể lắng đọng nên trí tuệ."
+      }
+    ]
+  }
+]

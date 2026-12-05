@@ -1,0 +1,44 @@
+[
+  {
+    "dialogue_id": "hsk5_unit19_dialogue01",
+    "title": "Bánh củ cải quê nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit19_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "家乡的众多美食中，萝卜饼是最让我怀念的。它那丰富的色彩、微甜的口感，至今仍让我十分想念。",
+        "pinyin": "Jiāxiāng de zhòngduō měishí zhōng, luóbobǐng shì zuì ràng wǒ huáiniàn de. Tā nà fēngfù de sècǎi, wēitián de kǒugǎn, zhìjīn réng ràng wǒ shífēn xiǎngniàn.",
+        "meaning": "Trong số rất nhiều món ngon ở quê nhà, bánh củ cải là món khiến tôi hoài niệm nhất. Màu sắc phong phú cùng hương vị ngọt nhẹ của nó đến tận bây giờ vẫn khiến tôi vô cùng nhớ nhung."
+      },
+      {
+        "turn_id": "hsk5_unit19_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "家乡的萝卜有青、红、紫三种。三种萝卜看起来赏心悦目，吃起来，青的甜中带点儿辣，红的辣中带着甜，紫的像山泉般清淡可口。父老乡亲们夸它说：“橘子、葡萄、梨，比不上咱的萝卜皮。”而萝卜饼就是用这种颜色的萝卜做成的。",
+        "pinyin": "Jiāxiāng de luóbo yǒu qīng, hóng, zǐ sān zhǒng. Sān zhǒng luóbo kàn qǐlái shǎngxīn-yuèmù, chī qǐlái, qīng de tián zhōng dài diǎnr là, hóng de là zhōng dàizhe tián, zǐ de xiàng shānquán bān qīngdàn kěkǒu. Fùlǎo xiāngqīnmen kuā tā shuō: “Júzi, pútao, lí, bǐbushàng zán de luóbopí.” Ér luóbobǐng jiùshì yòng zhè sān zhǒng yánsè de luóbo zuòchéng de.",
+        "meaning": "Củ cải ở quê tôi có ba loại: xanh, đỏ và tím. Ba loại củ cải nhìn vào rất đẹp mắt vui lòng; khi ăn thì loại màu xanh có chút cay trong vị ngọt, loại màu đỏ có vị ngọt trong cái cay, còn loại màu tím thì thanh đạm ngon miệng tựa như nước suối nguồn. Bà con lối xóm khen ngợi nó rằng: “Quýt, nho, lê, chẳng sánh bằng vỏ củ cải quê ta.” Và bánh củ cải chính là được làm từ ba loại củ cải có màu sắc này."
+      },
+      {
+        "turn_id": "hsk5_unit19_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "萝卜饼的做法极其简单，既不必炒或煮，也不用油炸。先把三色萝卜洗净切丝，放入油、盐等，用筷子搅拌均匀，萝卜饼的原料便做成了。最关键的功夫是擀面。高手往往把面擀得薄如白纸，拌好的萝卜丝儿铺到饼上后，得再折叠两三次，要求饼熟之后表皮是透明的，能透过表皮看见萝卜丝儿。最后用刀切成块状，饼便做好了。",
+        "pinyin": "Luóbobǐng de zuòfǎ jíqí jiǎndān, jì bú bì chǎo huò zhǔ, yě bú yòng yóuzhá. Xiān bǎ sānsè luóbo xǐjìng qiēsī, fàngrù yóu, yán děng, yòng kuàizi jiǎobàn jūnyún, luóbobǐng de yuánliào biàn zuòchéng le. Zuì guānjiàn de gōngfu shì gǎnmiàn. Gāoshǒu wǎngwǎng bǎ miàn gǎn de báo rú báizhǐ, bànhǎo de luóbosīr pū dào bǐng shang hòu, děi zài zhédié liǎng-sān cì, yāoqiú bǐng shú zhīhòu biǎopí shì tòumíng de, néng tòuguò biǎopí kànjiàn luóbosīr. Zuìhòu yòng dāo qiēchéng kuàizhuàng, bǐng biàn zuòhǎo le.",
+        "meaning": "Cách làm bánh củ cải cực kỳ đơn giản, vừa không cần xào hay luộc, cũng chẳng cần chiên ngập dầu. Đầu tiên rửa sạch ba loại củ cải rồi thái sợi, cho dầu ăn, muối v.v. vào, dùng đũa trộn đều là phần nhân nguyên liệu của bánh củ cải đã xong. Công đoạn then chốt nhất là cán bột. Người khéo tay thường cán bột mỏng như tờ giấy trắng; sau khi trải sợi củ cải đã trộn lên trên lớp bột thì phải gấp lại hai ba lần, yêu cầu sau khi bánh chín lớp vỏ ngoài phải trong suốt, có thể nhìn xuyên qua vỏ thấy được sợi củ cải bên trong. Cuối cùng dùng dao cắt thành từng miếng vuông vức là bánh đã làm xong."
+      },
+      {
+        "turn_id": "hsk5_unit19_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "接下来，拿一个平底锅，先在锅里淋一圈油，待油锅烫手时，将切好的萝卜饼一块一块地放进锅里。盖锅前须放进一些温水，预防糊底。火最好用文火，等能闻到香味时，便可开锅了。萝卜饼要趁热吃，喜欢口味重的，还可以加少许酱油和醋。刚出锅的萝卜饼，香味扑鼻，外焦里嫩，吃上一口，便让人永远忘不了。",
+        "pinyin": "Jiē xiàlái, ná yí ge píngdǐguō, xiān zài guō lǐ lín yì quān yóu, dài yóuguō tàngshǒu shí, jiāng qiēhǎo de luóbobǐng yí kuài yí kuài de fàngjìn guō lǐ. Gài guō qián xū fàngjìn yìxiē wēnshuǐ, yùfáng húdǐ. Huǒ zuìhǎo yòng wénhuǒ, děng néng wéndào xiāngwèi shí, biàn kě kāiguō le. Luóbobǐng yào chènrè chī, xǐhuan kǒuwèi zhòng de, hái kěyǐ jiā shǎoxǔ jiàngyóu hé cù. Gāng chūguō de luóbobǐng, xiāngwèi pūbí, wàijiāo-lǐnèn, chīshang yì kǒu, biàn ràng rén yǒngyuǎn wàngbuliǎo.",
+        "meaning": "Tiếp theo, lấy một chiếc chảo đáy bằng, trước tiên rưới một vòng dầu vào chảo, đợi khi chảo dầu nóng rực lên thì xếp từng miếng bánh củ cải đã cắt vào chảo. Trước khi đậy nắp vung cần cho thêm một ít nước ấm để đề phòng cháy đáy. Lửa tốt nhất nên dùng lửa nhỏ liu riu, đợi đến khi ngửi thấy mùi thơm thì có thể mở vung được rồi. Bánh củ cải phải ăn lúc còn nóng, ai thích ăn đậm vị còn có thể thêm một chút nước tương và giấm. Bánh củ cải vừa ra lò thơm nức mũi, ngoài giòn trong mềm, cắn một miếng là khiến người ta nhớ mãi không quên."
+      },
+      {
+        "turn_id": "hsk5_unit19_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "如今，美食家们对吃提出了更高的要求。他们不仅要观色、闻香、尝味、赏形，而且还要求食物具有养生方面的特色。我想，家乡的萝卜饼完全具备这几个方面的条件，人们不是常说吗——“鱼生火，肉生痰，青菜萝卜保平安”，养生的功能，让我更加喜爱它了。",
+        "pinyin": "Rújīn, měishíjiāmen duì chī tíchū le gèng gāo de yāoqiú. Tāmen bùjǐn yào guānsè, wénxiāng, chángwèi, shǎngxíng, érqiě hái yāoqiú shíwù jùyǒu yǎngshēng fāngmiàn de tèsè. Wǒ xiǎng, jiāxiāng de luóbobǐng wánquán jùbèi zhè jǐ ge fāngmiàn de tiáojiàn, rénmen bú shì cháng shuō ma——“yú shēng huǒ, ròu shēng tán, qīngcài luóbo bǎo píng'ān”, yǎngshēng de gōngnéng, ràng wǒ gèngjiā xǐ'ài tā le.",
+        "meaning": "Ngày nay, các nhà sành ăn đã đặt ra yêu cầu cao hơn đối với việc ăn uống. Họ không chỉ đòi hỏi ngắm màu sắc, ngửi hương thơm, nếm mùi vị, thưởng thức hình dáng, mà còn yêu cầu món ăn phải có nét đặc trưng về mặt dưỡng sinh. Tôi nghĩ, bánh củ cải quê tôi hoàn toàn hội tụ đủ những điều kiện này, người ta chẳng thường nói sao — “Cá sinh hỏa, thịt sinh đờm, rau xanh củ cải giữ bình an”, chính công dụng dưỡng sinh này đã khiến tôi càng thêm yêu thích món ăn ấy."
+      }
+    ]
+  }
+]

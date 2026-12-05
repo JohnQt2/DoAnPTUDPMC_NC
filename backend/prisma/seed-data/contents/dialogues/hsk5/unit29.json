@@ -1,0 +1,37 @@
+[
+  {
+    "dialogue_id": "hsk5_unit29_dialogue01",
+    "title": "Bồi dưỡng đối thủ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit29_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "建伟在大学的一座公寓楼里开了一家书店，顺便卖点儿文具、电池、小日用品等。一年多来，虽然每件商品的利润都并不高，但他诚信经营，薄利多销，使书店生意越来越红火，甚至成为了媒体的采访对象。这个大学里另外还有三家书店，由于受到了建伟书店的影响，这三家书店的经营空间越来越小，三家的营业额加起来还不如他一家高。建伟成了这里的“书店老大”。",
+        "pinyin": "Jiànwěi zài dàxué de yí zuò gōngyùlóu lǐ kāi le yì jiā shūdiàn, shùnbiàn mài diǎnr wénjù, diànchí, xiǎo rìyòngpǐn děng. Yì nián duō lái, suīrán měi jiàn shāngpǐn de lìrùn dōu bìng bù gāo, dàn tā chéngxìn jīngyíng, bólì-duōxiāo, shǐ shūdiàn shēngyi yuèláiyuè hónghuo, shènzhì chéngwéi le méitǐ de cǎifǎng duìxiàng. Zhège dàxué lǐ lìngwài hái yǒu sān jiā shūdiàn, yóuyú shòudào le Jiànwěi shūdiàn de yǐngxiǎng, zhè sān jiā shūdiàn de jīngyíng kōngjiān yuèláiyuè xiǎo, sān jiā de yíngyè'é jiā qǐlái hái bùrú tā yì jiā gāo. Jiànwěi chéng le zhèlǐ de “shūdiàn lǎodà”.",
+        "meaning": "Kiến Vĩ mở một hiệu sách trong một tòa nhà ký túc xá của trường đại học, nhân tiện bán thêm chút đồ dùng văn phòng, pin, vật dụng hằng ngày nhỏ lẻ v.v. Hơn một năm qua, tuy lợi nhuận của mỗi món hàng đều không hề cao, nhưng anh kinh doanh trung thực, lấy số lượng bù lợi nhuận, khiến việc làm ăn của hiệu sách ngày càng phát đạt, thậm chí còn trở thành đối tượng phỏng vấn của giới truyền thông. Trong trường đại học này ngoài ra còn có ba hiệu sách khác, do chịu ảnh hưởng từ hiệu sách của Kiến Vĩ nên không gian kinh doanh của ba hiệu sách này ngày càng thu hẹp, doanh thu của cả ba cộng lại vẫn không cao bằng một mình cửa hàng của anh. Kiến Vĩ đã trở thành “ông trùm hiệu sách” ở nơi đây."
+      },
+      {
+        "turn_id": "hsk5_unit29_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "这时，许多亲朋好友便建议他干脆把另三家书店挤垮，垄断这个市场。可建伟不但没有去挤垮对手，反而还经常帮助三家书店搞一些营销活动，对于一家快要倒闭的书店，他还主动热心地借给其资金，想办法让他继续经营下去。",
+        "pinyin": "Zhè shí, xǔduō qīnpéng-hǎoyǒu biàn jiànyì tā gāncuì bǎ lìng sān jiā shūdiàn jǐkuǎ, lǒngduàn zhège shìchǎng. Kě Jiànwěi búdàn méiyǒu qù jǐkuǎ duìshǒu, fǎn'ér hái jīngcháng bāngzhù sān jiā shūdiàn gǎo yìxiē yíngxiāo huódòng, duìyú yì jiā kuài yào dǎobì de shūdiàn, tā hái zhǔdòng rèxīn de jiègěi qí zījīn, xiǎng bànfǎ ràng tā jìxù jīngyíng xiàqù.",
+        "meaning": "Lúc này, nhiều người thân bạn bè liền khuyên anh dứt khoát chèn ép cho ba hiệu sách kia sập tiệm để độc chiếm thị trường này. Thế nhưng Kiến Vĩ không những không chèn ép đánh gục đối thủ, trái lại còn thường xuyên giúp ba hiệu sách đó tổ chức một số hoạt động tiếp thị; đối với một hiệu sách sắp sửa đóng cửa, anh còn chủ động nhiệt tình cho họ vay tiền vốn, tìm cách để họ tiếp tục duy trì kinh doanh."
+      },
+      {
+        "turn_id": "hsk5_unit29_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "有人问他：“你怎么这么傻？就让他们倒霉，不好吗？！”",
+        "pinyin": "Yǒurén wèn tā: “Nǐ zěnme zhème shǎ? Jiù ràng tāmen dǎoméi, bù hǎo ma?!”",
+        "meaning": "Có người hỏi anh: “Sao cậu lại ngốc nghếch thế? Cứ để mặc cho họ xui xẻo sập tiệm chẳng phải tốt hơn sao?!”"
+      },
+      {
+        "turn_id": "hsk5_unit29_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "建伟说，我是在保持这一地区图书市场的“生态平衡”。商业领域其实和自然界一样，自然界中的生物，适当有一些“敌人”，会促使它们生长得更好；同样的，对手并不会妨碍我的发展，反而会促进经营，让我获得更多利益。一个原因是这样能创造让客户有所比较和优中选优的购物环境，通过比较，学生们才知道我的书店服务好、品种优、价格合理。如果只有我一家书店了，学生们没有了比较，价格定得再低也会认为我的书价高，万一他们自己跑到其他图书市场去“货比三家”，那我的生意就完了。还有一个很重要的原因，就是维持这种书店饱和的“生态”，避免更多、更强的对手来“插足”。我把其他三家都挤垮了，不见得是件好事，因为别人一看这么大的地方只有我一家书店，新的书店可能就会出现，弄不好来一个比我更强的对手。所以，为了保持目前这种经营的“生态平衡”，我要继续把对手培养好。",
+        "pinyin": "Jiànwěi shuō, wǒ shì zài bǎochí zhè yì dìqū túshū shìchǎng de “shēngtài pínghéng”. Shāngyè lǐngyù qíshí hé zìránjiè yíyàng, zìránjiè zhōng de shēngwù, shìdàng yǒu yìxiē “dírén”, huì cùshǐ tāmen shēngzhǎng de gèng hǎo; tóngyàng de, duìshǒu bìng bú huì fáng'ài wǒ de fāzhǎn, fǎn'ér huì cùjìn jīngyíng, ràng wǒ huòdé gèng duō lìyì. Yí ge yuányīn shì zhèyàng néng chuàngzào ràng kèhù yǒu suǒ bǐjiào hé yōu zhōng xuǎn yōu de gòuwù huánjìng, tōngguò bǐjiào, xuéshengmen cái zhīdào wǒ de shūdiàn fúwù hǎo, pǐnzhǒng yōu, jiàgé hélǐ. Rúguǒ zhǐyǒu wǒ yì jiā shūdiàn le, xuéshengmen méiyǒu le bǐjiào, jiàgé dìng de zài dī yě huì rènwéi wǒ de shūjià gāo, wànyī tāmen zìjǐ pǎodào qítā túshū shìchǎng qù “huò bǐ sān jiā”, nà wǒ de shēngyi jiù wán le. Hái yǒu yí ge hěn zhòngyào de yuányīn, jiùshì wéichí zhè zhǒng shūdiàn bǎohé de “shēngtài”, bìmiǎn gèng duō, gèng qiáng de duìshǒu lái “chāzú”. Wǒ bǎ qítā sān jiā dōu jǐkuǎ le, bújiàndé shì jiàn hǎoshì, yīnwèi biérén yí kàn zhème dà de dìfang zhǐyǒu wǒ yì jiā shūdiàn, xīn de shūdiàn kěnéng jiù huì chūxiàn, nòngbuhǎo lái yí ge bǐ wǒ gèng qiáng de duìshǒu. Suǒyǐ, wèile bǎochí mùqián zhè zhǒng jīngyíng de “shēngtài pínghéng”, wǒ yào jìxù bǎ duìshǒu péiyǎng hǎo.",
+        "meaning": "Kiến Vĩ nói, tôi đang duy trì “sự cân bằng sinh thái” của thị trường sách tại khu vực này. Lĩnh vực thương mại kỳ thực cũng giống như giới tự nhiên vậy, các loài sinh vật trong tự nhiên nếu có một số “kẻ thù” thích hợp sẽ thúc đẩy chúng sinh trưởng tốt hơn; tương tự như vậy, đối thủ không hề cản trở sự phát triển của tôi, trái lại còn thúc đẩy việc kinh doanh, giúp tôi thu được nhiều lợi ích hơn. Một nguyên nhân là làm như vậy có thể tạo ra môi trường mua sắm để khách hàng có sự so sánh và chọn lọc ra cái tốt nhất trong những cái tốt, thông qua so sánh, sinh viên mới biết hiệu sách của tôi phục vụ tốt, chủng loại phong phú chất lượng và giá cả hợp lý. Nếu chỉ còn lại mỗi hiệu sách của tôi, sinh viên không còn sự so sánh nữa, giá có định thấp đến mấy thì họ vẫn sẽ cho rằng giá sách của tôi đắt, nhỡ đâu họ tự mình chạy sang các thị trường sách khác để “so sánh giá cả nhiều nơi” thì việc làm ăn của tôi coi như tiêu đời. Còn một nguyên nhân rất quan trọng nữa, chính là duy trì “hệ sinh thái” hiệu sách bão hòa như thế này để tránh có thêm nhiều đối thủ mạnh hơn nhảy vào “nhúng chân”. Nếu tôi chèn ép cho cả ba cửa hàng kia sập tiệm thì chưa chắc đã là chuyện tốt, bởi vì người khác hễ nhìn thấy một nơi rộng lớn thế này mà chỉ có mỗi hiệu sách của tôi thì hiệu sách mới có thể sẽ xuất hiện, khéo lại xuất hiện một đối thủ mạnh hơn cả tôi. Vì vậy, để giữ vững “sự cân bằng sinh thái” kinh doanh như hiện tại, tôi cần phải tiếp tục bồi dưỡng đối thủ thật tốt."
+      }
+    ]
+  }
+]

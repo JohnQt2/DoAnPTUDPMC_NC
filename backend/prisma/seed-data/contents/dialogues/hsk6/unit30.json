@@ -1,0 +1,72 @@
+[
+  {
+    "dialogue_id": "hsk6_unit30_dialogue01",
+    "title": "Bạn đã ngủ ngon chưa?",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "对普通人来说，睡觉只是惯例，可是对于患有顽固失眠症的人来说，睡觉却成了难得的奢侈。",
+        "pinyin": "Duì pǔtōngrén lái shuō, shuìjiào zhǐshì guànlì, kěshì duìyú huànyǒu wángù shīmiánzhèng de rén lái shuō, shuìjiào què chéng le nándé de shēchǐ.",
+        "meaning": "Đối với người bình thường mà nói, ngủ chỉ là một thói quen hằng ngày, thế nhưng đối với những người mắc chứng mất ngủ kinh niên, ngủ lại trở thành một điều xa xỉ khó có được."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "近日，中国发布的睡眠指数总得分66.5分，超过36.2%的居民得分低于及格线60分。统计数字显示，睡眠指数的得分随着城市层级的升高而下降，一线城市的平均睡眠指数为60.3分，三线城市为61.4分，而农村和小城镇得分均在70分以上。可见，当前失眠症正扰乱着人们的情绪，摧残着城市人群的健康。",
+        "pinyin": "Jìnrì, Zhōngguó fābù de shuìmián zhǐshù zǒng défēn liùshíliù diǎn wǔ fēn, chāoguò sānshíliù diǎn èr bǎifēnzhī de jūmín défēn dīyú jígéxiàn liùshí fēn. Tǒngjì shùzì xiǎnshì, shuìmián zhǐshù de défēn suízhe chéngshì céngjí de shēnggāo ér xiàjiàng, yīxiàn chéngshì de píngjūn shuìmián zhǐshù wéi liùshí diǎn sān fēn, sānxiàn chéngshì wéi liùshíyī diǎn sì fēn, ér nóngcūn hé xiǎochéngzhèn défēn jūn zài qīshí fēn yǐshàng. Kějiàn, dāngqián shīmiánzhèng zhèng rǎoluànzhe rénmen de qíngxù, cuīcánzhe chéngshì rénqún de jiànkāng.",
+        "meaning": "Gần đây, chỉ số giấc ngủ do Trung Quốc công bố có tổng điểm là 66,5 điểm, hơn 36,2% cư dân có số điểm thấp hơn mức đạt chuẩn 60 điểm. Số liệu thống kê cho thấy, điểm số của chỉ số giấc ngủ giảm dần theo sự tăng lên của cấp bậc đô thị, chỉ số giấc ngủ trung bình của các thành phố tuyến một là 60,3 điểm, thành phố tuyến ba là 61,4 điểm, trong khi nông thôn và các thị trấn nhỏ đều đạt trên 70 điểm. Có thể thấy, chứng mất ngủ hiện nay đang làm xáo trộn tâm trạng của mọi người và tàn phá sức khỏe của cư dân đô thị."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "调查发现，该睡时不睡，是影响成人健康睡眠的重要因素。手机和平板电脑的普及，使睡前上网的习惯日渐盛行，不少人临睡前再过过网瘾成了常态。而电子产品严重的光污染不仅影响了人体褪黑素的正常分泌，还会使人体生物钟后移，结果就是晚上睡不着，早上睡不醒。",
+        "pinyin": "Diàochá fāxiàn, gāi shuì shí bú shuì, shì yǐngxiǎng chéngrén jiànkāng shuìmián de zhòngyào yīnsù. Shǒujī hé píngbǎn diànnǎo de pǔjí, shǐ shuìqián shàngwǎng de xíguàn rìjiàn shèngxíng, bùshǎo rén línshuì qián zài guòguo wǎngyǐn chéng le chángtài. Ér diànzǐ chǎnpǐn yánzhòng de guāngwūrǎn bùjǐn yǐngxiǎng le réntǐ tuìhēisù de zhèngcháng fēnmì, hái huì shǐ réntǐ shēngwùzhōng hòuyí, jiéguǒ jiùshì wǎnshang shuìbuzháo, zǎoshang shuìbuxǐng.",
+        "meaning": "Điều tra phát hiện ra rằng, đến giờ ngủ mà không ngủ là yếu tố quan trọng ảnh hưởng đến giấc ngủ lành mạnh của người trưởng thành. Sự phổ cập của điện thoại di động và máy tính bảng khiến thói quen lướt mạng trước khi ngủ ngày càng thịnh hành, việc không ít người tranh thủ thỏa cơn nghiện mạng trước lúc đi ngủ đã trở thành chuyện bình thường. Trong khi đó, tình trạng ô nhiễm ánh sáng nghiêm trọng từ các thiết bị điện tử không chỉ ảnh hưởng đến quá trình bài tiết melatonin bình thường của cơ thể mà còn làm đồng hồ sinh học bị lùi lại, hậu quả là buổi tối không tài nào ngủ được, còn buổi sáng lại không thể tỉnh dậy."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "褪黑素是什么？据研究，褪黑素是保证人体健康的重要物质之一，它的职能包括增强人体免疫力、抗衰老、调剂睡眠等。当人体内褪黑素分泌不正常时，人体细胞组织和器官的作用和活动能力都会受到影响，各种疾病，包括恶性肿瘤，也就是我们常说的癌症，就会随之而来。",
+        "pinyin": "Tuìhēisù shì shénme? Jù yánjiū, tuìhēisù shì bǎozhèng réntǐ jiànkāng de zhòngyào wùzhì zhī yī, tā de zhínéng bāokuò zēngqiáng réntǐ miǎnyìlì, kàng shuāilǎo, tiáojì shuìmián děng. Dāng réntǐ nèi tuìhēisù fēnmì bú zhèngcháng shí, réntǐ xìbāo zǔzhī hé qìguān de zuòyòng hé huódòng nénglì dōu huì shòudào yǐngxiǎng, gèzhǒng jíbìng, bāokuò èxìng zhǒngliú, yě jiùshì wǒmen cháng shuō de áizhèng, jiù huì suízhī'érlái.",
+        "meaning": "Melatonin là gì? Theo nghiên cứu, melatonin là một trong những chất quan trọng giúp đảm bảo sức khỏe cơ thể người, chức năng của nó bao gồm tăng cường khả năng miễn dịch của cơ thể, chống lão hóa, điều hòa giấc ngủ... Khi quá trình tiết melatonin bên trong cơ thể diễn ra bất thường, chức năng và khả năng hoạt động của các mô tế bào cùng các cơ quan trong cơ thể đều sẽ bị ảnh hưởng, từ đó kéo theo đủ loại bệnh tật, bao gồm cả khối u ác tính, hay chính là căn bệnh ung thư mà chúng ta vẫn thường nhắc tới."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "除了睡不着，还有人睡不好。中国有睡眠障碍的人约为38.2%，因此，在中国专治睡眠障碍的医生总是供不应求。",
+        "pinyin": "Chúle shuìbuzháo, hái yǒu rén shuìbuhǎo. Zhōngguó yǒu shuìmián zhàng'ài de rén yuē wéi sānshíbā diǎn èr bǎifēnzhī, yīncǐ, zài Zhōngguó zhuānzhì shuìmián zhàng'ài de yīshēng zǒngshì gōngbùyìngqiú.",
+        "meaning": "Ngoài việc không ngủ được, còn có những người ngủ không ngon giấc. Tỷ lệ người mắc chứng rối loạn giấc ngủ ở Trung Quốc là khoảng 38,2%, do đó, bác sĩ chuyên điều trị rối loạn giấc ngủ tại Trung Quốc luôn trong tình trạng cung không đủ cầu."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "睡眠障碍表现为入睡困难，头在枕头上，就是睡不着，翻来覆去瞎折腾，心烦意乱得无法容忍，白天又老是犯困。此外，入睡后噩梦连连，一会儿蹬腿，一会儿挥拳头，不时大声叫喊，也是睡眠障碍的典型症状。",
+        "pinyin": "Shuìmián zhàng'ài biǎoxiàn wéi rùshuì kùnnan, tóu zài zhěntou shang, jiùshì shuìbuzháo, fānlái-fùqù xiā zhēteng, xīnfán-yìluàn de wúfǎ róngrěn, báitiān yòu lǎoshì fànkùn. Cǐwài, rùshuì hòu èmèng liánlián, yíhuìr dēngtuǐ, yíhuìr huī quántou, bùshí dàshēng jiàohǎn, yě shì shuìmián zhàng'ài de diǎnxíng zhèngzhuàng.",
+        "meaning": "Rối loạn giấc ngủ biểu hiện ở việc khó đi vào giấc ngủ, đầu đặt lên gối rồi mà mãi vẫn không ngủ được, trằn trọc lăn qua lăn lại, bứt rứt khó chịu đến mức không thể chịu đựng nổi, ban ngày thì lại luôn buồn ngủ. Ngoài ra, sau khi ngủ thiếp đi thì gặp ác mộng liên miên, lúc thì đạp chân, lúc thì vung nắm đấm, thỉnh thoảng lại la hét lớn tiếng, cũng là những triệu chứng điển hình của rối loạn giấc ngủ."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "睡眠不足会使人气色不好，行为能力偏离正常轨道，据悉，一个17～19个小时没睡觉的人，其行为能力与一个血液中酒精浓度为0.05%的人不相上下。即便一周内每天少睡两个小时，疲劳也会累积在一起，并在不适宜的场合引发事故，我们曾见过这样一个不可思议的案例，一位技术熟练的老司机把车开上了逆行道，而这就是疲劳驾驶造成的。",
+        "pinyin": "Shuìmián bùzú huì shǐ rén qìsè bù hǎo, xíngwéi nénglì piānlí zhèngcháng guǐdào, jùxī, yí ge shíqī dào shíjiǔ ge xiǎoshí méi shuìjiào de rén, qí xíngwéi nénglì yǔ yí ge xuèyè zhōng jiǔjīng nóngdù wéi bǎifēnzhī líng diǎn líng wǔ de rén bùxiāng-shàngxià. Jíbiàn yì zhōu nèi měitiān shǎo shuì liǎng ge xiǎoshí, píláo yě huì lěijī zài yìqǐ, bìng zài bú shìyí de chǎnghé yǐnfā shìgù, wǒmen céng jiànguo zhèyàng yí ge bùkě-sīyì de ànlì, yí wèi jìshù shúliàn de lǎosījī bǎ chē kāi shàng le nìxíngdào, ér zhè jiùshì píláo jiàshǐ zàochéng de.",
+        "meaning": "Thiếu ngủ sẽ khiến sắc mặt con người kém tươi tắn, năng lực hành vi chệch khỏi quỹ đạo bình thường. Được biết, một người không ngủ trong vòng 17 đến 19 tiếng đồng hồ thì năng lực hành vi của họ ngang ngửa với một người có nồng độ cồn trong máu ở mức 0,05%. Ngay cả khi trong một tuần mỗi ngày chỉ ngủ ít đi hai tiếng, sự mệt mỏi cũng sẽ tích tụ lại và gây ra tai nạn ở những tình huống không thích hợp; chúng ta từng chứng kiến một trường hợp khó tin như thế này: một tài xế lâu năm tay lái lão luyện lại lái xe đi vào làn đường ngược chiều, và đây chính là hậu quả do lái xe trong tình trạng mệt mỏi gây ra."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "此外，长期睡眠不足还会使人注意力下降、表情茫然、丢三落四、情绪起伏不定，动不动就发呆，继而记性越来越差，到了更严重的地步，会思维混乱，健康状况逐步恶化，进而诱发慢性疾病。总而言之，睡眠好坏对人体健康举足轻重，因此，医生呼吁，不要对失眠症状无动于衷，要弄清病因，并根据不同情况竭尽全力进行治疗。",
+        "pinyin": "Cǐwài, chángqī shuìmián bùzú hái huì shǐ rén zhùyìlì xiàjiàng, biǎoqíng mángrán, diūsān-làsì, qíngxù qǐfú búdìng, dòngbudòng jiù fādāi, jì'ér jìxing yuèláiyuè chà, dào le gèng yánzhòng de dìbù, huì sīwéi hùnluàn, jiànkāng zhuàngkuàng zhúbù èhuà, jìn'ér yòufā mànxìng jíbìng. Zǒng'éryánzhī, shuìmián hǎohuài duì réntǐ jiànkāng jǔzú-qīngzhòng, yīncǐ, yīshēng hūyù, búyào duì shīmián zhèngzhuàng wúdòngyúzhōng, yào nòngqīng bìngyīn, bìng gēnjù bùtóng qíngkuàng jiéjìn quánlì jìnxíng zhìliáo.",
+        "meaning": "Ngoài ra, thiếu ngủ kéo dài còn khiến con người giảm khả năng tập trung, vẻ mặt ngây dại lơ đãng, hay quên trước quên sau, tâm trạng thất thường lúc lên lúc xuống, hơi một chút là ngẩn người ra, tiếp theo đó trí nhớ ngày càng kém đi, đến mức độ nghiêm trọng hơn sẽ bị rối loạn tư duy, tình trạng sức khỏe dần chuyển biến xấu, từ đó làm khởi phát các bệnh mãn tính. Tóm lại, giấc ngủ tốt hay xấu có tầm ảnh hưởng vô cùng lớn đối với sức khỏe con người, vì vậy, các bác sĩ kêu gọi đừng thờ ơ dửng dưng trước các triệu chứng mất ngủ, mà cần tìm rõ nguyên nhân gây bệnh và dốc hết sức tiến hành điều trị tùy theo từng trường hợp."
+      },
+      {
+        "turn_id": "hsk6_unit30_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "不可否认的是，很多人原本睡眠是没有问题的，导致问题的根源多多少少与不健康的生活方式有关，因此，对付失眠症的方法就是纠正不好的生活习惯，不要糟蹋自己的身体，不要自己迫害自己，不要让坏习惯毁灭我们的健康。",
+        "pinyin": "Bùkě fǒurèn de shì, hěn duō rén yuánběn shuìmián shì méiyǒu wèntí de, dǎozhì wèntí de gēnyuán duōduō-shǎoshǎo yǔ bú jiànkāng de shēnghuó fāngshì yǒuguān, yīncǐ, duìfu shīmiánzhèng de fāngfǎ jiùshì jiūzhèng bù hǎo de shēnghuó xíguàn, búyào zāotà zìjǐ de shēntǐ, búyào zìjǐ pòhài zìjǐ, búyào ràng huài xíguàn huǐmiè wǒmen de jiànkāng.",
+        "meaning": "Không thể phủ nhận rằng, rất nhiều người vốn dĩ giấc ngủ không hề có vấn đề gì, nguồn gốc dẫn đến vấn đề ít nhiều đều có liên quan tới lối sống thiếu lành mạnh; do đó, cách để đối phó với chứng mất ngủ chính là uốn nắn những thói quen sinh hoạt không tốt, đừng tự làm hại cơ thể mình, đừng tự đày đọa bản thân, đừng để những thói quen xấu hủy hoại sức khỏe của chúng ta."
+      }
+    ]
+  }
+]

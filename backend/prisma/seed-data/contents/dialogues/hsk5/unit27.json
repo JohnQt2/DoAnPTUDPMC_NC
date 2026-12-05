@@ -1,0 +1,93 @@
+[
+  {
+    "dialogue_id": "hsk5_unit27_dialogue01",
+    "title": "Chơi cờ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "我父亲是一位象棋教练。那一年，我大学放假回家，父亲要跟我下棋，我高兴地答应了。",
+        "pinyin": "Wǒ fùqin shì yí wèi xiàngqí jiàoliàn. Nà yì nián, wǒ dàxué fàngjià huíjiā, fùqin yào gēn wǒ xiàqí, wǒ gāoxìng de dāying le.",
+        "meaning": "Cha tôi là một huấn luyện viên cờ tướng. Năm đó, tôi được nghỉ hè đại học về nhà, cha muốn đánh cờ với tôi, tôi vui vẻ đồng ý ngay."
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "父亲让我先走三步。不到三分钟，我的棋子损失大半，棋盘上空空的，只剩下几个子了。没办法，眼睁睁看着父亲“将军”，我输了。",
+        "pinyin": "Fùqin ràng wǒ xiān zǒu sān bù. Búdào sān fēnzhōng, wǒ de qízǐ sǔnshī dàbàn, qípán shang kōngkōng de, zhǐ shèngxià jǐ ge zǐ le. Méi bànfǎ, yǎnzhēngzhēng kànzhe fùqin “jiāngjūn”, wǒ shū le.",
+        "meaning": "Cha nhường tôi đi trước ba nước. Chưa đầy ba phút, quân cờ của tôi đã tổn thất quá nửa, trên bàn cờ trống trơn, chỉ còn lại vài quân. Hết cách, tôi đành trơ mắt nhìn cha “chiếu tướng”, tôi đã thua."
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "我不服气，说：“这次运气不好，再来！”第二局又输了，“这次没发挥好，我们再来”！几局下来，基本上都是不到10分钟我就败下阵来。我有些灰心。父亲看着我说：“你初学棋，输是正常的。但是你要知道输在什么地方，要吸取教训。否则，你就再下上10年，也未必能赢。”",
+        "pinyin": "Wǒ bù fúqì, shuō: “Zhè cì yùnqi bù hǎo, zài lái!” Dì-èr jú yòu shū le, “Zhè cì méi fāhuī hǎo, wǒmen zài lái”! Jǐ jú xiàlái, jīběn shang dōu shì búdào shí fēnzhōng wǒ jiù bàixià zhèn lái. Wǒ yǒuxiē huīxīn. Fùqin kànzhe wǒ shuō: “Nǐ chū xué qí, shū shì zhèngcháng de. Dànshì nǐ yào zhīdào shū zài shénme dìfang, yào xīqǔ jiàoxùn. Fǒuzé, nǐ jiù zài xiàshang shí nián, yě wèibì néng yíng.”",
+        "meaning": "Tôi không chịu thua, nói: “Lần này vận may không tốt, chơi lại!” Ván thứ hai lại thua tiếp, “Lần này chưa phát huy tốt, chúng ta chơi lại”! Qua mấy ván liền, về cơ bản đều chưa tới 10 phút là tôi đã thất bại thảm hại. Tôi có phần nản lòng. Cha nhìn tôi nói: “Con mới học đánh cờ, thua là chuyện bình thường. Nhưng con phải biết mình thua ở chỗ nào, phải rút ra bài học kinh nghiệm. Nếu không, con có đánh thêm 10 năm nữa cũng chưa chắc đã thắng được.”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "“我知道，我技术没你好，经验也不足。”",
+        "pinyin": "“Wǒ zhīdào, wǒ jìshù méi nǐ hǎo, jīngyàn yě bùzú.”",
+        "meaning": "“Con biết, kỹ thuật của con không giỏi bằng cha, kinh nghiệm cũng không đủ.”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "“这只是次要因素，不是最重要的。”",
+        "pinyin": "“Zhè zhǐshì cìyào yīnsù, bú shì zuì zhòngyào de.”",
+        "meaning": "“Đây chỉ là nhân tố thứ yếu, không phải là điều quan trọng nhất.”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "“那最重要的是什么？”我奇怪地问。",
+        "pinyin": "“Nà zuì zhòngyào de shì shénme?” Wǒ qíguài de wèn.",
+        "meaning": "“Vậy điều quan trọng nhất là gì ạ?” Tôi ngạc nhiên hỏi."
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "“最重要的问题在于你心态不对。你不够珍惜你的棋子。”",
+        "pinyin": "“Zuì zhòngyào de wèntí zàiyú nǐ xīntài bú duì. Nǐ bú gòu zhēnxī nǐ de qízǐ.”",
+        "meaning": "“Vấn đề quan trọng nhất nằm ở chỗ tâm lý của con không đúng. Con chưa đủ quý trọng quân cờ của mình.”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "“怎么不珍惜呀？我每走一步，都想半天。”我否认说。",
+        "pinyin": "“Zěnme bù zhēnxī ya? Wǒ měi zǒu yí bù, dōu xiǎng bàntiān.” Wǒ fǒurèn shuō.",
+        "meaning": "“Sao lại không quý trọng ạ? Mỗi một nước đi con đều suy nghĩ cả buổi trời mà.” Tôi phủ nhận nói."
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "“那是后来。开始你是这样吗？我仔细观察过，你三分之二的棋子是在前三分之一的时间失去的。这期间你好像很有把握，下棋时不假思索，拿起来就走，失去了也不觉得可惜。因为你觉得棋子很多，失一两个不算什么。后三分之二的时间，你又犯了相反的错误：对棋子过于珍惜，每走一步都过于谨慎，一个棋子也不想失，反而一个一个都失去了。”",
+        "pinyin": "“Nà shì hòulái. Kāishǐ nǐ shì zhèyàng ma? Wǒ zǐxì guāncháguo, nǐ sānfēnzhī èr de qízǐ shì zài qián sānfēnzhī yī de shíjiān shīqù de. Zhè qījiān nǐ hǎoxiàng hěn yǒu bǎwò, xiàqí shí bùjiǎ-sīsuǒ, ná qǐlái jiù zǒu, shīqù le yě bù juéde kěxī. Yīnwèi nǐ juéde qízǐ hěn duō, shī yì-liǎng ge bú suàn shénme. Hòu sānfēnzhī èr de shíjiān, nǐ yòu fàn le xiāngfǎn de cuòwù: duì qízǐ guòyú zhēnxī, měi zǒu yí bù dōu guòyú jǐnshèn, yí ge qízǐ yě bù xiǎng shī, fǎn'ér yí ge yí ge dōu shīqù le.”",
+        "meaning": "“Đó là về sau. Lúc đầu con có như thế không? Cha đã quan sát kỹ rồi, hai phần ba số quân cờ của con bị mất trong một phần ba thời gian đầu tiên. Trong khoảng thời gian này con dường như rất chắc chắn, lúc đánh cờ không cần suy nghĩ, nhấc quân lên là đi ngay, mất rồi cũng chẳng thấy tiếc. Bởi vì con cảm thấy quân cờ còn nhiều, mất một hai quân chẳng đáng là gì. Sang hai phần ba thời gian sau, con lại phạm phải sai lầm ngược lại: quá mức quý trọng quân cờ, mỗi nước đi đều quá đỗi thận trọng, một quân cờ cũng không muốn mất, trái lại cuối cùng từng quân từng quân một đều mất sạch.”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn10",
+        "speaker": "Narrator",
+        "hanzi": "说到这，父亲停下来，把棋子重新在棋盘上摆好，抬起头，看着我，问：“这是一盘待下的棋。我问你，下棋的基本原则是什么？”",
+        "pinyin": "Shuōdào zhè, fùqin tíng xiàlái, bǎ qízǐ chóngxīn zài qípán shang bǎihǎo, táiqǐ tóu, kànzhe wǒ, wèn: “Zhè shì yì pán dài xià de qí. Wǒ wèn nǐ, xiàqí de jīběn yuánzé shì shénme?”",
+        "meaning": "Nói đến đây, cha dừng lại, xếp lại quân cờ ngay ngắn trên bàn cờ, ngẩng đầu lên, nhìn tôi và hỏi: “Đây là một ván cờ sắp đánh. Cha hỏi con, nguyên tắc cơ bản của việc đánh cờ là gì?”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn11",
+        "speaker": "Narrator",
+        "hanzi": "我想也没想，脱口而出：“赢啊！”",
+        "pinyin": "Wǒ xiǎng yě méi xiǎng, tuōkǒu'érchū: “Yíng a!”",
+        "meaning": "Tôi chẳng nghĩ ngợi gì, buột miệng nói ngay: “Là thắng ạ!”"
+      },
+      {
+        "turn_id": "hsk5_unit27_dialogue01_turn12",
+        "speaker": "Narrator",
+        "hanzi": "“那是目的。”父亲用责备的眼光看了我一眼，“至于原则，是要考虑得失。有得必然有失，有失才会有得。每走一步，你事先都应该想清楚：为了赢得什么，你愿意失去什么，这样才可能赢。可惜，大部分人都像你这样，开始不考虑得失，等到后来失去得多了，又开始舍不得，后果就是屡下屡败。其实不仅是下棋，人生也是如此啊！”",
+        "pinyin": "“Nà shì mùdì.” Fùqin yòng zébèi de yǎnguāng kàn le wǒ yì yǎn, “Zhìyú yuánzé, shì yào kǎolǜ déshī. Yǒu dé bìrán yǒu shī, yǒu shī cái huì yǒu dé. Měi zǒu yí bù, nǐ shìxiān dōu yīnggāi xiǎng qīngchu: wèile yíngdé shénme, nǐ yuànyì shīqù shénme, zhèyàng cái kěnéng yíng. Kěxī, dàbùfen rén dōu xiàng nǐ zhèyàng, kāishǐ bù kǎolǜ déshī, děngdào hòulái shīqù de duō le, yòu kāishǐ shěbude, hòuguǒ jiùshì lǚ xià lǚ bài. Qíshí bùjǐn shì xiàqí, rénshēng yě shì rúcǐ a!”",
+        "meaning": "“Đó là mục đích.” Cha dùng ánh mắt trách móc liếc nhìn tôi một cái, “Còn về nguyên tắc, là phải cân nhắc được mất. Có được tất yếu có mất, có mất mới có được. Mỗi một nước đi, trước đó con đều phải suy nghĩ cho rõ ràng: để giành được cái gì, con bằng lòng đánh mất cái gì, như vậy mới có khả năng thắng. Đáng tiếc là đại đa số mọi người đều giống như con vậy, lúc đầu không tính toán được mất, đợi đến về sau mất mát nhiều rồi lại bắt đầu tiếc nuối không nỡ, hậu quả chính là đánh ván nào thua ván nấy. Kỳ thực không chỉ đánh cờ, cuộc đời cũng là như vậy đấy!”"
+      }
+    ]
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "dialogue_id": "hsk1_unit13_dialogue01",
+    "title": "Gọi điện thoại",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit13_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "喂，你在做什么呢？",
+        "pinyin": "Wèi, nǐ zài zuò shénme ne?",
+        "meaning": "A lô, anh đang làm gì vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "我在看书呢。",
+        "pinyin": "Wǒ zài kàn shū ne.",
+        "meaning": "Tôi đang đọc sách."
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "大卫也在看书吗？",
+        "pinyin": "Dàwèi yě zài kàn shū ma?",
+        "meaning": "David cũng đang đọc sách à?"
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "他没看书，他在学做中国菜呢。",
+        "pinyin": "Tā méi kàn shū, tā zài xué zuò Zhōngguó cài ne.",
+        "meaning": "Không phải, anh ấy đang học nấu món ăn Trung Quốc."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit13_dialogue02",
+    "title": "Ở quán cà phê",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit13_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "昨天上午你在做什么呢？",
+        "pinyin": "Zuótiān shàngwǔ nǐ zài zuò shénme ne?",
+        "meaning": "Chị làm gì vào sáng hôm qua vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "我在睡觉呢。你呢？",
+        "pinyin": "Wǒ zài shuì jiào ne. Nǐ ne?",
+        "meaning": "Tôi ngủ. Còn cô thì sao?"
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "我在家看电视呢。你喜欢看电视吗？",
+        "pinyin": "Wǒ zài jiā kàn diànshì ne. Nǐ xǐhuan kàn diànshì ma?",
+        "meaning": "Tôi xem tivi ở nhà. Chị có thích xem tivi không?"
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "我不喜欢看电视，我喜欢看电影。",
+        "pinyin": "Wǒ bù xǐhuan kàn diànshì, wǒ xǐhuan kàn diànyǐng.",
+        "meaning": "Không, tôi thích xem phim."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit13_dialogue03",
+    "title": "Trong văn phòng của trường",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit13_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "82304155，这是李老师的电话吗？",
+        "pinyin": "Bā èr sān líng sì yāo wǔ wǔ, zhè shì Lǐ lǎoshī de diànhuà ma?",
+        "meaning": "82304155, đây là số điện thoại của cô Lý phải không?"
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "不是。她的电话是82304156。",
+        "pinyin": "Bú shì. Tā de diànhuà shì bā èr sān líng sì yāo wǔ liù.",
+        "meaning": "Không phải. Số của cô ấy là 82304156."
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "好，我现在给她打电话。",
+        "pinyin": "Hǎo, wǒ xiànzài gěi tā dǎ diànhuà.",
+        "meaning": "Bây giờ tôi gọi điện cho cô ấy đây."
+      },
+      {
+        "turn_id": "hsk1_unit13_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "她在工作呢，你下午打吧。",
+        "pinyin": "Tā zài gōngzuò ne, nǐ xiàwǔ dǎ ba.",
+        "meaning": "Cô ấy đang làm việc, buổi chiều anh hãy gọi."
+      }
+    ]
+  }
+]

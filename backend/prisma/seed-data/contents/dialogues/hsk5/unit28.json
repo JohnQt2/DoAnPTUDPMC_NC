@@ -1,0 +1,44 @@
+[
+  {
+    "dialogue_id": "hsk5_unit28_dialogue01",
+    "title": "Sinh viên tốt nghiệp được săn đón nhất",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit28_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "他叫刘辰，是一个年仅23岁的应届本科毕业生，再过一个月就要毕业了。面对并不乐观的就业形势，他压力很大：“说实话，我觉得自己实在没什么优势。”",
+        "pinyin": "Tā jiào Liú Chén, shì yí ge nián jǐn èrshísān suì de yīngjiè běnkē bìyèshēng, zài guò yí ge yuè jiù yào bìyè le. Miànduì bìng bú lèguān de jiùyè xíngshì, tā yālì hěn dà: “Shuō shíhuà, wǒ juéde zìjǐ shízài méi shénme yōushì.”",
+        "meaning": "Cậu ấy tên là Lưu Thần, là một sinh viên đại học chính quy sắp tốt nghiệp mới tròn 23 tuổi, chỉ còn một tháng nữa là tốt nghiệp rồi. Đương đầu với tình hình việc làm không mấy lạc quan, cậu chịu áp lực rất lớn: “Nói thật lòng, tôi cảm thấy bản thân thực sự chẳng có ưu thế gì cả.”"
+      },
+      {
+        "turn_id": "hsk5_unit28_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "就在他为工作发愁时，机会来了。天津卫视的《非你莫属》节目组看了他的简历，接受了他的申请，他可以到节目现场去求职。来到现场，他发现，果然有一家公司有适合他的职位——旅游体验师。因为小学六年级的时候，他迷上了公交车，从此，就一直关注公交线路，北京市范围内所有的公交线路他都了如指掌。从上初中起，他就是同学们的出行顾问，无论谁想去哪里，他都能很快地回答出最方便的路线，提供给同学们参考。在他的成长过程中，公交就是他最好的伙伴。",
+        "pinyin": "Jiù zài tā wèi gōngzuò fāchóu shí, jīhuì lái le. Tiānjīn Wèishì de “Fēinǐmòshǔ” jiémùzǔ kàn le tā de jiǎnlì, jiēshòu le tā de shēnqǐng, tā kěyǐ dào jiémù xiànchǎng qù qiúzhí. Láidào xiànchǎng, tā fāxiàn, guǒrán yǒu yì jiā gōngsī yǒu shìhé tā de zhíwèi——lǚyóu tǐyànshī. Yīnwèi xiǎoxué liù niánjí de shíhou, tā míshàng le gōngjiāochē, cóngcǐ, jiù yìzhí guānzhù gōngjiāo xiànlù, Běijīng Shì fànwéi nèi suǒyǒu de gōngjiāo xiànlù tā dōu liǎorúzhǐzhǎng. Cóng shàng chūzhōng qǐ, tā jiùshì tóngxuémen de chūxíng gùwèn, wúlùn shéi xiǎng qù nǎlǐ, tā dōu néng hěn kuài de huídá chū zuì fāngbiàn de lùxiàn, tígōng gěi tóngxuémen cānkǎo. Zài tā de chéngzhǎng guòchéng zhōng, gōngjiāo jiùshì tā zuì hǎo de huǒbàn.",
+        "meaning": "Ngay lúc cậu đang phiền muộn vì chuyện việc làm thì cơ hội đã tới. Tổ chương trình “Chỉ thuộc về bạn” của Đài truyền hình vệ tinh Thiên Tân đã xem lý lịch sơ lược của cậu và chấp nhận đơn đăng ký, cậu có thể đến trường quay của chương trình để ứng tuyển. Đến hiện trường, cậu phát hiện quả nhiên có một công ty có vị trí công việc phù hợp với mình — chuyên viên trải nghiệm du lịch. Bởi vì từ hồi học lớp sáu tiểu học, cậu đã đam mê xe buýt, kể từ đó luôn quan tâm theo dõi các tuyến xe buýt, toàn bộ các tuyến xe buýt trong phạm vi thành phố Bắc Kinh cậu đều nắm rõ như lòng bàn tay. Từ lúc học cấp hai, cậu đã là cố vấn đi lại của các bạn học, bất kể ai muốn đi đâu, cậu đều có thể nhanh chóng trả lời ra tuyến đường thuận tiện nhất để cung cấp cho các bạn tham khảo. Trong quá trình trưởng thành của cậu, xe buýt chính là người bạn đồng hành tuyệt vời nhất."
+      },
+      {
+        "turn_id": "hsk5_unit28_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "节目制作时，电视台问他有什么才艺，他便说：“我是个公交迷，对北京市的公交、地铁线路都有一些研究。”主持人现场考他：“假设我要从国贸到鼓楼大街，该怎么乘车？”他反应得非常快，马上回答说：“在国贸坐1路车，到天安门东，换乘82路，就可以到达。”他的回答让台上的12位老板都兴奋了起来，他们开始陆续向他提问。他有问必答，不但准确无误地按顺序报了一大堆公交车、地铁站的名字，而且还给一对情侣制订了北京休闲一日游的具体方案。",
+        "pinyin": "Jiémù zhìzuò shí, diànshìtái wèn tā yǒu shénme cáiyì, tā biàn shuō: “Wǒ shì ge gōngjiāomí, duì Běijīng Shì de gōngjiāo, dìtiě xiànlù dōu yǒu yìxiē yánjiū.” Zhǔchírén xiànchǎng kǎo tā: “Jiǎshè wǒ yào cóng Guómào dào Gǔlóu Dàjiē, gāi zěnme chéngchē?” Tā fǎnyìng de fēicháng kuài, mǎshàng huídá shuō: “Zài Guómào zuò yī lù chē, dào Tiān'ānmén Dōng, huànchéng bāshí'èr lù, jiù kěyǐ dàodá.” Tā de huídá ràng tái shang de shí'èr wèi lǎobǎn dōu xīngfèn le qǐlái, tāmen kāishǐ lùxù xiàng tā tíwèn. Tā yǒu wèn bì dā, búdàn zhǔnquè-wúwù de àn shùnxù bào le yí dà duī gōngjiāochē, dìtiězhàn de míngzi, érqiě hái gěi yí duì qínglǚ zhìdìng le Běijīng xiūxián yírìyóu de jùtǐ fāng'àn.",
+        "meaning": "Khi ghi hình chương trình, đài truyền hình hỏi cậu có tài lẻ gì, cậu liền nói: “Tôi là một người mê xe buýt, đối với các tuyến xe buýt và tàu điện ngầm của thành phố Bắc Kinh đều có chút nghiên cứu.” Người dẫn chương trình liền kiểm tra cậu ngay tại chỗ: “Giả sử tôi muốn đi từ Quốc Mậu đến đường Cổ Lâu thì nên đón xe như thế nào?” Cậu phản ứng vô cùng nhanh nhạy, lập tức trả lời: “Ở Quốc Mậu bắt xe buýt tuyến số 1, đến trạm phía đông Thiên An Môn thì chuyển sang tuyến số 82 là có thể tới nơi.” Câu trả lời của cậu khiến 12 vị ông chủ trên sân khấu đều phấn khích hẳn lên, họ bắt đầu lần lượt đặt câu hỏi cho cậu. Cậu hỏi gì đáp nấy, không những đọc chính xác không sai một chữ theo đúng thứ tự hàng loạt tên các trạm xe buýt, tàu điện ngầm, mà còn lập ra phương án cụ thể cho chuyến du lịch nghỉ ngơi một ngày tại Bắc Kinh cho một cặp tình nhân."
+      },
+      {
+        "turn_id": "hsk5_unit28_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "他对公交的这种专注显然为他的求职打开了大门。老总们向他发出了热情的邀请，给他非常好的职位和待遇，甚至要专门为他成立有关的部门，只为留住这个人才。最终，他选择了一家他感兴趣的单位。",
+        "pinyin": "Tā duì gōngjiāo de zhè zhǒng zhuānzhù xiǎnrán wèi tā de qiúzhí dǎkāi le dàmén. Lǎozǒngmen xiàng tā fāchū le rèqíng de yāoqǐng, gěi tā fēicháng hǎo de zhíwèi hé dàiyù, shènzhì yào zhuānmén wèi tā chénglì yǒuguān de bùmén, zhǐ wèi liúzhù zhège réncái. Zuìzhōng, tā xuǎnzé le yì jiā tā gǎn xìngqù de dānwèi.",
+        "meaning": "Sự đam mê chuyên tâm đối với xe buýt này của cậu hiển nhiên đã mở rộng cánh cửa xin việc cho cậu. Các tổng giám đốc đều gửi tới cậu lời mời nhiệt tình, dành cho cậu chức vụ và đãi ngộ vô cùng tốt, thậm chí còn muốn thành lập riêng một bộ phận liên quan dành cho cậu, chỉ để giữ chân nhân tài này. Cuối cùng, cậu đã lựa chọn một đơn vị mà mình cảm thấy hứng thú."
+      },
+      {
+        "turn_id": "hsk5_unit28_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "主持人问这家公司的老总：“你给的工资是不是太高了？”这个老总回答：“专业的、执着的、优秀的人才是无价的，这样的人一定会有光明的前途。”是的，无论在哪个行业，最缺乏的永远都是专注的人。专注的人永远不缺机会！",
+        "pinyin": "Zhǔchírén wèn zhè jiā gōngsī de lǎozǒng: “Nǐ gěi de gōngzī shì bu shì tài gāo le?” Zhège lǎozǒng huídá: “Zhuānyè de, zhízhuó de, yōuxiù de réncái shì wújià de, zhèyàng de rén yídìng huì yǒu guāngmíng de qiántú.” Shì de, wúlùn zài nǎge hángyè, zuì quēfá de yǒngyuǎn dōu shì zhuānzhù de rén. Zhuānzhù de rén yǒngyuǎn bù quē jīhuì!",
+        "meaning": "Người dẫn chương trình hỏi vị tổng giám đốc của công ty này: “Mức lương ông đưa ra có phải là quá cao rồi không?” Vị tổng giám đốc này trả lời: “Nhân tài chuyên nghiệp, bền bỉ và ưu tú là vô giá, những người như vậy nhất định sẽ có tiền đồ tươi sáng.” Đúng vậy, bất kể ở ngành nghề nào, thứ thiếu thốn nhất mãi mãi chính là những con người chuyên tâm. Người chuyên tâm sẽ không bao giờ thiếu cơ hội!"
+      }
+    ]
+  }
+]

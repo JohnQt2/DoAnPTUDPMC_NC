@@ -1,0 +1,37 @@
+[
+  {
+    "dialogue_id": "hsk6_unit37_dialogue01",
+    "title": "Anh hùng chống ma túy — “Thảo Căn”",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit37_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "“草根”是一条身经百战的缉毒犬。在多年的缉毒生涯中，它带领训导员查获了大量毒品，协助警方逮捕了数十名狡猾的歹徒，在警队功劳簿上与许多优秀警官并列。",
+        "pinyin": "“Cǎogēn” shì yì tiáo shēnjīng-bǎizhàn de jídúquǎn. Zài duō nián de jídú shēngyá zhōng, tā dàilǐng xùndǎoyuán cháhuò le dàliàng dúpǐn, xiézhù jǐngfāng dàibǔ le shù shí míng jiǎohuá de dǎitú, zài jǐngduì gōngláobù shang yǔ xǔduō yōuxiù jǐngguān bìngliè.",
+        "meaning": "“Thảo Căn” là một chú chó nghiệp vụ chống ma túy dày dạn kinh nghiệm chiến đấu. Trong suốt nhiều năm làm nhiệm vụ chống ma túy, nó đã dẫn dắt huấn luyện viên tra xét và thu giữ một lượng lớn ma túy, hỗ trợ cảnh sát bắt giữ hàng chục tên tội phạm xảo quyệt, được xếp ngang hàng với nhiều sĩ quan xuất sắc trên sổ vàng lập công của đội cảnh sát."
+      },
+      {
+        "turn_id": "hsk6_unit37_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "有一次，警方接到线索，得知一伙毒贩正准备偷运一批毒品过境。为安全起见，队长周密部署，在各个重点路口布置了警力，暂且按兵不动，等待可疑车辆进入检查区。",
+        "pinyin": "Yǒu yí cì, jǐngfāng jiēdào xiànsuǒ, dézhī yì huǒ dúfàn zhèng zhǔnbèi tōuyùn yì pī dúpǐn guòjìng. Wèi ānquán qǐjiàn, duìzhǎng zhōumì bùshǔ, zài gège zhòngdiǎn lùkǒu bùzhì le jǐnglì, zànqiě ànbīng-búdòng, děngdài kěyí chēliàng jìnrù jiǎncháqū.",
+        "meaning": "Có một lần, cảnh sát nhận được manh mối cho biết một nhóm buôn ma túy đang chuẩn bị vận chuyển lậu một lô ma túy qua biên giới. Vì sự an toàn, đội trưởng đã bố trí chu đáo, sắp xếp lực lượng cảnh sát tại các ngã đường trọng điểm, tạm thời án binh bất động chờ chiếc xe khả nghi tiến vào khu vực kiểm tra."
+      },
+      {
+        "turn_id": "hsk6_unit37_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "深夜，一辆满载货物的卡车驶入检查站。面对荷枪实弹的警察，司机表面故作沉着，但眼神中仍露出一丝胆怯。警察检查了车厢里的包袱和木箱，却没有发现异常，便让“草根”上车搜查。",
+        "pinyin": "Shēnyè, yí liàng mǎnzài huòwù de kǎchē shǐrù jiǎncházhàn. Miànduì hèqiāng-shídàn de jǐngchá, sījī biǎomiàn gùzuò chénzhuó, dàn yǎnshén zhōng réng lùchū yì sī dǎnqiè. Jǐngchá jiǎnchá le chēxiāng lǐ de bāofu hé mùxiāng, què méiyǒu fāxiàn yìcháng, biàn ràng “Cǎogēn” shàngchē sōuchá.",
+        "meaning": "Đêm khuya, một chiếc xe tải chở đầy hàng hóa tiến vào trạm kiểm soát. Đối diện với các cảnh sát trang bị vũ khí đầy đủ, tài xế bề ngoài cố tỏ ra điềm tĩnh nhưng trong ánh mắt vẫn lộ ra một thoáng sợ sệt. Cảnh sát kiểm tra các tay nải và thùng gỗ trong thùng xe nhưng không phát hiện điều gì bất thường, liền cho “Thảo Căn” lên xe lục soát."
+      },
+      {
+        "turn_id": "hsk6_unit37_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "车厢里混杂着刺鼻的油漆味，但“草根”毫不退缩。它敏锐地捕捉到空气中残留的气味，径直走到驾驶室后方，用爪子使劲扒开厚厚的坐垫，从夹层里叼出一个严密包裹的塑料袋——里面正是高纯度毒品！铁证面前，歹徒只得低头认罪。",
+        "pinyin": "Chēxiāng lǐ hùnzázhe cìbí de yóuqīwèi, dàn “Cǎogēn” háobù tuìsuō. Tā mǐnruì de bǔzhuō dào kōngqì zhōng cánliú de qìwèi, jìngzhí zǒudào jiàshǐshì hòufāng, yòng zhuǎzi shǐjìn bākāi hòuhòu de zuòdiàn, cóng jiācéng lǐ diāochū yí ge yánmì bāoguǒ de sùliàodài —— lǐmiàn zhèng shì gāo chúndù dúpǐn! Tiězhèng miànqián, dǎitú zhǐdé dītóu rènzuì.",
+        "meaning": "Trong thùng xe lẫn lộn mùi sơn xộc vào mũi, nhưng “Thảo Căn” không hề chùn bước. Nó nhạy bén nắm bắt được mùi hương còn sót lại trong không khí, đi thẳng ra phía sau buồng lái, dùng chân cào mạnh tấm đệm ngồi dày cộm, dùng miệng tha từ trong vách ngăn ra một túi nilon gói kín mít — bên trong chính là ma túy có độ tinh khiết cao! Trước bằng chứng thép, tên tội phạm đành cúi đầu nhận tội."
+      }
+    ]
+  }
+]

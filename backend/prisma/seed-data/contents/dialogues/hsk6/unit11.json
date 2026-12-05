@@ -1,0 +1,51 @@
+[
+  {
+    "dialogue_id": "hsk6_unit11_dialogue01",
+    "title": "Các chú mèo làm gì khi tôi đi vắng?",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit11_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "钱小奇养了3只猫。大黄原本是只流浪猫，那天，淋着大雨来钱小奇家拜访，下完雨就不走了。见多识广的大黄虽有流浪史，却很有教养，它既不懒惰，也不嘴馋，天天趴在窗台上晒太阳。每次钱小奇出门回来，它都恭恭敬敬地在门口迎接，不失君子风度。白白是个男孩儿，嗅觉灵敏，动作敏捷，快活而好动。钱小奇一回家，它就扑上来，亲热地撞主人的腿，还要把钱小奇和他带回来的东西统统闻一遍。喜儿是个见人爱的女孩儿，每天大部分时间都在整理自己的毛发，把自己梳理得漂亮而迷人。",
+        "pinyin": "Qián Xiǎoqí yǎng le sān zhī māo. Dàhuáng yuánběn shì zhī liúlàngmāo, nà tiān, línzhe dàyǔ lái Qián Xiǎoqí jiā bàifǎng, xiàwán yǔ jiù bù zǒu le. Jiànduō-shíguǎng de Dàhuáng suī yǒu liúlàngshǐ, què hěn yǒu jiàoyǎng, tā jì bù lǎnduò, yě bù zuǐchán, tiāntiān pā zài chuāngtái shang shài tàiyáng. Měi cì Qián Xiǎoqí chūmén huílái, tā dōu gōnggōng-jìngjìng de zài ménkǒu yíngjiē, bù shī jūnzǐ fēngdù. Báibái shì ge nánháir, xiùjué língmǐn, dòngzuò mǐnjié, kuàihuo ér hàodòng. Qián Xiǎoqí yì huí jiā, tā jiù pū shànglái, qīnrè de zhuàng zhǔrén de tuǐ, hái yào bǎ Qián Xiǎoqí hé tā dàihuílái de dōngxi tǒngtǒng wén yí biàn. Xǐ'ér shì ge jiàn rén ài de nǚháir, měitiān dàbùfen shíjiān dōu zài zhěnglǐ zìjǐ de máofà, bǎ zìjǐ shūlǐ de piàoliang ér mírén.",
+        "meaning": "Tiền Tiểu Kỳ nuôi 3 con mèo. Đại Hoàng vốn là một chú mèo hoang, hôm ấy dầm mưa to đến thăm nhà Tiền Tiểu Kỳ, tạnh mưa rồi thì ở lại luôn chẳng đi nữa. Từng trải hiểu biết rộng như Đại Hoàng tuy có quá khứ lang thang nhưng lại rất có giáo dưỡng, nó chẳng lười biếng cũng chẳng tham ăn, ngày nào cũng nằm sấp trên bậu cửa sổ sưởi nắng. Mỗi lần Tiền Tiểu Kỳ đi ra ngoài trở về, nó đều cung kính đứng đón ở cửa, không hề mất đi phong độ quân tử. Bạch Bạch là một cậu con trai, khứu giác nhạy bén, động tác nhanh nhẹn, vui vẻ và hiếu động. Tiền Tiểu Kỳ vừa về đến nhà là nó bổ nhào tới, thân mật dụi vào chân chủ nhân, lại còn hít hà một lượt từ người Tiền Tiểu Kỳ đến tất thảy đồ đạc anh mang về. Hỷ Nhi là một cô nàng ai gặp cũng yêu, phần lớn thời gian mỗi ngày đều dùng để chải chuốt bộ lông của mình, chải cho bản thân thật xinh đẹp và cuốn hút."
+      },
+      {
+        "turn_id": "hsk6_unit11_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "钱小奇是个模范饲养员，每天早起第一件事就是伺候猫：清洁猫舍，喂水，喂饭。他虽然工作繁忙，但每天最急切盼望的就是回家开门的那一刻——大黄和白白在门口等候他，喜儿则毫无例外地站在远处，用凝视表达着它深沉的热情。",
+        "pinyin": "Qián Xiǎoqí shì ge mófàn sìyǎngyuán, měitiān zǎoqǐ dì-yī jiàn shì jiùshì cìhou māo: qīngjié māoshè, wèi shuǐ, wèi fàn. Tā suīrán gōngzuò fánmáng, dàn měitiān zuì jíqiè pànwàng de jiùshì huí jiā kāimén de nà yí kè —— Dàhuáng hé Báibái zài ménkǒu děnghòu tā, Xǐ'ér zé háo wú lìwài de zhàn zài yuǎnchù, yòng níngshì biǎodázhe tā shēnchén de rèqíng.",
+        "meaning": "Tiền Tiểu Kỳ là một người nuôi thú cưng gương mẫu, việc đầu tiên mỗi sáng thức dậy là phục vụ lũ mèo: dọn dẹp chuồng mèo, cho uống nước, cho ăn cơm. Tuy công việc bận rộn, nhưng khoảnh khắc anh mong mỏi thiết tha nhất mỗi ngày chính là giây phút về nhà mở cửa — Đại Hoàng và Bạch Bạch chờ sẵn ở cửa đón anh, còn Hỷ Nhi thì không có ngoại lệ luôn đứng ở đằng xa, dùng ánh mắt chăm chú bày tỏ niềm nhiệt thành sâu lắng của mình."
+      },
+      {
+        "turn_id": "hsk6_unit11_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "钱小奇很好奇，自己不在家时猫在做什么？那么长时间，猫们多无聊，会不会闷得生病？为了弄清楚这事，他在家里安了摄像头，监视猫的一举一动。很快，他发现这不能移动的摄像头有缺陷，拍下的很多镜头都是空的。于是，他增加了设备，并决定自力更生安装一套尖端玩意儿。他边钻研边安装，经过三个多月的努力，安装好的设备不仅能够对猫的动态进行抓拍并储存下图像，钱小奇在外面时还可以通过互联网遥控摄像头，对家里的猫进行即时监控，同时能通过操纵、移动摄像头，跟踪到家里的每一个角落。",
+        "pinyin": "Qián Xiǎoqí hěn hàoqí, zìjǐ bú zài jiā shí māo zài zuò shénme? Nàme cháng shíjiān, māomen duō wúliáo, huì bú huì mèn de shēngbìng? Wèile nòng qīngchu zhè shì, tā zài jiāli ān le shèxiàngtóu, jiānshì māo de yìjǔ-yídòng. Hěn kuài, tā fāxiàn zhè bù néng yídòng de shèxiàngtóu yǒu quēxiàn, pāixià de hěn duō jìngtóu dōu shì kōng de. Yúshì, tā zēngjiā le shèbèi, bìng juédìng zìlì-gēngshēng ānzhuāng yí tào jiānduān wányìr. Tā biān zuānyán biān ānzhuāng, jīngguò sān ge duō yuè de nǔlì, ānzhuāng hǎo de shèbèi bùjǐn nénggòu duì māo de dòngtài jìnxíng zhuāpāi bìng chǔcún xià túxiàng, Qián Xiǎoqí zài wàimiàn shí hái kěyǐ tōngguò hùliánwǎng yáokòng shèxiàngtóu, duì jiāli de māo jìnxíng jíshí jiānkòng, tóngshí néng tōngguò cāozòng, yídòng shèxiàngtóu, gēnzōng dào jiāli de měi yí ge jiǎoluò.",
+        "meaning": "Tiền Tiểu Kỳ rất tò mò không biết lúc mình vắng nhà thì lũ mèo đang làm gì? Thời gian dài như vậy, bọn mèo buồn chán biết bao, liệu có u uất đến sinh bệnh không? Để làm rõ chuyện này, anh lắp camera trong nhà nhằm theo dõi nhất cử nhất động của lũ mèo. Rất nhanh sau đó, anh phát hiện chiếc camera cố định này có nhược điểm, rất nhiều cảnh quay được đều trống không. Thế là anh bổ sung thêm thiết bị, và quyết định tự lực cánh sinh lắp đặt một bộ đồ chơi công nghệ cao. Anh vừa mày mò nghiên cứu vừa lắp đặt, sau hơn ba tháng nỗ lực, hệ thống thiết bị hoàn thiện không chỉ có thể chụp bắt và lưu trữ hình ảnh mọi hoạt động của lũ mèo, mà khi ở bên ngoài Tiền Tiểu Kỳ còn có thể điều khiển camera từ xa qua mạng internet để giám sát tức thời lũ mèo ở nhà, đồng thời có thể thao tác, di chuyển góc quay để bám theo tới từng ngóc ngách trong nhà."
+      },
+      {
+        "turn_id": "hsk6_unit11_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "通过对大量数据和图片进行分析，钱小奇发现，这三只猫大多数时间都在睡觉。除了睡觉，猫们的行动很有规律，以其中一只猫为例，它每天下午两点左右吃饭喝水，时间误差平均不到5分钟。更有趣的是，每次回家时，守在门口的大黄和白白也不是长时间在门口等他，而是在屋里该干吗干吗，听到主人的脚步声和钥匙响后，才会跑到门口来迎接。",
+        "pinyin": "Tōngguò duì dàliàng shùjù hé túpiàn jìnxíng fēnxī, Qián Xiǎoqí fāxiàn, zhè sān zhī māo dàduōshù shíjiān dōu zài shuìjiào. Chúle shuìjiào, māomen de xíngdòng hěn yǒu guīlǜ, yǐ qízhōng yì zhī māo wéi lì, tā měitiān xiàwǔ liǎng diǎn zuǒyòu chīfàn hēshuǐ, shíjiān wùchā píngjūn bú dào wǔ fēnzhōng. Gèng yǒuqù de shì, měi cì huí jiā shí, shǒu zài ménkǒu de Dàhuáng hé Báibái yě bú shì cháng shíjiān zài ménkǒu děng tā, ér shì zài wūlǐ gāi gàn má gàn má, tīngdào zhǔrén de jiǎobùshēng hé yàoshi xiǎng hòu, cái huì pǎodào ménkǒu lái yíngjiē.",
+        "meaning": "Thông qua việc phân tích lượng lớn dữ liệu và hình ảnh, Tiền Tiểu Kỳ phát hiện ra ba chú mèo này dành phần lớn thời gian để ngủ. Ngoài lúc ngủ ra, hành động của lũ mèo rất có quy luật, lấy một con trong số đó làm ví dụ, cứ khoảng hai giờ chiều mỗi ngày là nó đi ăn cơm uống nước, độ sai lệch thời gian trung bình chưa tới 5 phút. Thú vị hơn nữa là mỗi khi anh về nhà, Đại Hoàng và Bạch Bạch đứng trực ở cửa cũng không phải đợi anh ở đó suốt cả buổi, mà ở trong nhà việc ai nấy làm, chỉ khi nghe thấy tiếng bước chân và tiếng chìa khóa của chủ nhân mới chạy vội ra cửa đón chào."
+      },
+      {
+        "turn_id": "hsk6_unit11_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "这套系统除了帮钱小奇了解了猫的踪迹以外，还帮过钱小奇不少忙。一次，他在办公室上网遥控摄像头，找到了掉在家里桌子下的钱包。如今，只要家里稍有动静，操作系统就能将图像记录下来，并把拍下的照片即时发到他的邮箱里“报警”。",
+        "pinyin": "Zhè tào xìtǒng chúle bāng Qián Xiǎoqí liǎojiě le māo de zōngjì yǐwài, hái bāngguo Qián Xiǎoqí bùshǎo máng. Yí cì, tā zài bàngōngshì shàngwǎng yáokòng shèxiàngtóu, zhǎodào le diào zài jiāli zhuōzi xià de qiánbāo. Rújīn, zhǐyào jiāli shāo yǒu dòngjing, cāozuò xìtǒng jiù néng jiāng túxiàng jìlù xiàlái, bìng bǎ pāixià de zhàopiàn jíshí fādào tā de yóuxiāng lǐ “bàojǐng”.",
+        "meaning": "Hệ thống này ngoài việc giúp Tiền Tiểu Kỳ nắm bắt tung tích của lũ mèo ra, còn giúp anh không ít việc khác. Có lần, anh ngồi ở văn phòng điều khiển camera qua mạng và tìm thấy chiếc ví tiền đánh rơi dưới gầm bàn ở nhà. Ngày nay, hễ trong nhà có chút động tĩnh nào, hệ điều hành liền ghi lại hình ảnh và gửi ngay những bức ảnh chụp được vào hộp thư điện tử của anh để “báo động”."
+      },
+      {
+        "turn_id": "hsk6_unit11_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "这是一套多么有用的远程遥控家庭安全机器人啊。",
+        "pinyin": "Zhè shì yí tào duōme yǒuyòng de yuǎnchéng yáokòng jiātíng ānquán jīqìrén a.",
+        "meaning": "Đây quả là một hệ thống robot bảo vệ an ninh gia đình điều khiển từ xa hữu ích biết bao."
+      }
+    ]
+  }
+]

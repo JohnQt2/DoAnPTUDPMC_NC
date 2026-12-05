@@ -1,0 +1,58 @@
+[
+  {
+    "dialogue_id": "hsk5_unit15_dialogue01",
+    "title": "Bàn chuyện đánh giặc trên giấy",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "两千七百多年前的战国末期，赵国名将赵奢有个儿子叫赵括，他从小读了不少兵书，跟别人谈论起军事来，没有人说得过他，就是父亲赵奢也难不住他。赵括因此很骄傲，自以为天下无敌，连父亲也不放在眼里。",
+        "pinyin": "Liǎngqiān qībǎi duō nián qián de Zhànguó mòqī, Zhàoguó míngjiàng Zhào Shē yǒu ge érzi jiào Zhào Kuò, tā cóngxiǎo dú le bùshǎo bīngshū, gēn biérén tánlùn qǐ jūnshì lái, méiyǒu rén shuōdeguò tā, jiùshì fùqin Zhào Shē yě nánbuzhù tā. Zhào Kuò yīncǐ hěn jiāo'ào, zìyǐwéi tiānxià-wúdí, lián fùqin yě bú fàng zài yǎnlǐ.",
+        "meaning": "Vào cuối thời Chiến Quốc cách đây hơn hai nghìn bảy trăm năm, danh tướng nước Triệu là Triệu Xa có một người con trai tên là Triệu Quát, từ nhỏ anh ta đã đọc không ít binh thư, khi bàn luận về việc quân sự với người khác thì không ai nói lại được anh ta, ngay cả người cha Triệu Xa cũng không làm khó được anh ta. Triệu Quát vì thế mà rất kiêu ngạo, tự cho mình là thiên hạ vô địch, ngay cả cha ruột cũng chẳng coi ra gì."
+      },
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "但是赵奢心里明白，自己的儿子虽然对军事理论都很了解，但是没有实际作战的经验，想法很不符合实际。他曾经偷偷对妻子说：“儿子的毛病是只会讲大道理，缺乏实际锻炼，不能当大将。如果让他当了大将，迟早会害了赵国。”",
+        "pinyin": "Dànshì Zhào Shē xīnlǐ míngbai, zìjǐ de érzi suīrán duì jūnshì lǐlùn dōu hěn liǎojiě, dànshì méiyǒu shíjì zuòzhàn de jīngyàn, xiǎngfǎ hěn bù fúhé shíjì. Tā céngjīng tōutōu duì qīzi shuō: “Érzi de máobing shì zhǐ huì jiǎng dà dàolǐ, quēfá shíjì duànliàn, bù néng dāng dàjiàng. Rúguǒ ràng tā dāng le dàjiàng, chízǎo huì hài le Zhàoguó.”",
+        "meaning": "Nhưng trong lòng Triệu Xa hiểu rõ, con trai mình tuy đều am hiểu lý luận quân sự, nhưng lại không có kinh nghiệm tác chiến thực tế, suy nghĩ rất không phù hợp với thực tiễn. Ông từng lén nói với vợ rằng: “Khuyết điểm của con trai là chỉ biết nói lý thuyết suông, thiếu sự rèn luyện thực tế, không thể làm đại tướng được. Nếu để nó làm đại tướng, sớm muộn gì cũng sẽ làm hại nước Triệu.”"
+      },
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "几年后，赵奢去世了。这一年正好秦国军队来打赵国，赵国派老将廉颇带20万大军迎战。廉颇根据敌强我弱的形势，命令士兵们坚守阵地，绝对不可主动出战。秦军多次挑战，骂他是胆小鬼，他还是不出兵。这个办法果然非常有效，成功地把秦军拦在了国门之外。渐渐地，秦军无法快速取得胜利，粮食也没了，有些坚持不住了。",
+        "pinyin": "Jǐ nián hòu, Zhào Shē qùshì le. Zhè yì nián zhènghǎo Qínguó jūnduì lái dǎ Zhàoguó, Zhàoguó pài lǎojiàng Lián Pō dài èrshí wàn dàjūn yíngzhàn. Lián Pō gēnjù dí qiáng wǒ ruò de xíngshì, mìnglìng shìbīngmen jiānshǒu zhèndì, juéduì bù kě zhǔdòng chūzhàn. Qínjūn duō cì tiǎozhàn, mà tā shì dǎnxiǎoguǐ, tā háishi bù chūbīng. Zhège bànfǎ guǒrán fēicháng yǒuxiào, chénggōng de bǎ Qínjūn lán zài le guómén zhī wài. Jiànjiàn de, Qínjūn wúfǎ kuàisù qǔdé shènglì, liángshi yě méi le, yǒuxiē jiānchíbuzhù le.",
+        "meaning": "Vài năm sau, Triệu Xa qua đời. Năm đó vừa đúng lúc quân đội nước Tần kéo sang đánh nước Triệu, nước Triệu cử lão tướng Liêm Pha dẫn 20 vạn đại quân nghênh chiến. Liêm Pha căn cứ vào tình thế địch mạnh ta yếu, ra lệnh cho binh sĩ kiên trì phòng thủ trận địa, tuyệt đối không được chủ động xuất chiến. Quân Tần nhiều lần khiêu chiến, mắng ông là kẻ nhát gan, nhưng ông vẫn không xuất binh. Cách này quả nhiên vô cùng hiệu quả, chặn đứng thành công quân Tần ở bên ngoài cửa ải. Dần dần, quân Tần không thể nhanh chóng giành được thắng lợi, lương thực cũng cạn kiệt, có phần không cầm cự nổi nữa."
+      },
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "秦人深知廉颇善于用兵，如果想在短期内打败赵国，必须想办法叫赵国把廉颇调回去。于是，他们在赵国四处散布谣言，说秦军最怕赵括，别的人都不放在眼里。",
+        "pinyin": "Qínrén shēnzhī Lián Pō shànyú yòngbīng, rúguǒ xiǎng zài duǎnqī nèi dǎbài Zhàoguó, bìxū xiǎng bànfǎ jiào Zhàoguó bǎ Lián Pō diào huíqù. Yúshì, tāmen zài Zhàoguó sìchù sànbù yáoyán, shuō Qínjūn zuì pà Zhào Kuò, biéde rén dōu bú fàng zài yǎnlǐ.",
+        "meaning": "Người Tần biết rõ Liêm Pha giỏi dùng binh, nếu muốn đánh bại nước Triệu trong thời gian ngắn thì bắt buộc phải nghĩ cách khiến nước Triệu điều Liêm Pha về. Thế là, họ đi khắp nơi ở nước Triệu tung tin đồn nhảm, nói rằng quân Tần sợ nhất là Triệu Quát, còn những người khác thì đều chẳng coi ra gì."
+      },
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "这时，赵王正因廉颇闭门不战而生气呢，听到外面的那些谣言，果然上当了，他派赵括去换回廉颇。赵括的母亲再三阻止赵王任命儿子为大将，说他还没有独立带兵作战的资格。可是，糊涂的赵王哪里听得进去！",
+        "pinyin": "Zhè shí, Zhàowáng zhèng yīn Lián Pō bìmén-búzhàn ér shēngqì ne, tīngdào wàimiàn de nàxiē yáoyán, guǒrán shàngdàng le, tā pài Zhào Kuò qù huànhuí Lián Pō. Zhào Kuò de mǔqin zàisān zǔzhǐ Zhàowáng rènmìng érzi wéi dàjiàng, shuō tā hái méiyǒu dúlì dàibīng zuòzhàn de zīgé. Kěshì, hútu de Zhàowáng nǎlǐ tīng de jìnqù!",
+        "meaning": "Lúc này, Triệu Vương đang tức giận vì Liêm Pha đóng cửa không chịu ra đánh, nghe thấy những lời đồn đại bên ngoài liền mắc bẫy ngay, ông ta cử Triệu Quát ra thay thế Liêm Pha. Mẹ của Triệu Quát hết lần này đến lần khác ngăn cản Triệu Vương bổ nhiệm con trai mình làm đại tướng, nói rằng anh ta vẫn chưa đủ tư cách tự mình cầm quân đánh trận. Thế nhưng, Triệu Vương hồ đồ nào có chịu nghe lọt tai!"
+      },
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "公元前260年，赵括带兵出战。一直盲目自信、轻视秦军的他完全改变了廉颇的作战方案，死搬兵书上的理论，主动进攻秦军，结果数十万赵军全部被杀，丢掉了宝贵的生命。",
+        "pinyin": "Gōngyuánqián èrbǎi liùshí nián, Zhào Kuò dàibīng chūzhàn. Yìzhí mángmù zìxìn, qīngshì Qínjūn de tā wánquán gǎibiàn le Lián Pō de zuòzhàn fāng'àn, sǐbān bīngshū shang de lǐlùn, zhǔdòng jìngōng Qínjūn, jiéguǒ shùshí wàn Zhàojūn quánbù bèi shā, diūdiào le bǎoguì de shēngmìng.",
+        "meaning": "Năm 260 trước Công nguyên, Triệu Quát dẫn quân xuất chiến. Vốn luôn tự tin mù quáng và khinh thường quân Tần, anh ta đã thay đổi hoàn toàn phương án tác chiến của Liêm Pha, áp dụng máy móc lý thuyết trên binh thư, chủ động tấn công quân Tần, kết quả là hàng chục vạn quân Triệu đều bị giết sạch, đánh mất đi sinh mạng quý giá."
+      },
+      {
+        "turn_id": "hsk5_unit15_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "这就是成语“纸上谈兵”的故事。现在常用这个成语讽刺那些只会空谈理论的人，提醒大家做事一定要灵活，要注意理论联系实际。",
+        "pinyin": "Zhè jiùshì chéngyǔ “zhǐshàng tánbīng” de gùshi. Xiànzài cháng yòng zhège chéngyǔ fěngcì nàxiē zhǐ huì kōngtán lǐlùn de rén, tíxǐng dàjiā zuòshì yídìng yào línghuó, yào zhùyì lǐlùn liánxì shíjì.",
+        "meaning": "Đây chính là câu chuyện của thành ngữ “bàn chuyện đánh giặc trên giấy”. Ngày nay người ta thường dùng thành ngữ này để châm biếm những kẻ chỉ biết nói suông lý thuyết, nhắc nhở mọi người làm việc nhất định phải linh hoạt, phải chú trọng gắn liền lý luận với thực tiễn."
+      }
+    ]
+  }
+]

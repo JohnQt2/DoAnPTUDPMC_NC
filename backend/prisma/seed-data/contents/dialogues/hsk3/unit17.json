@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk3_unit17_dialogue01",
+    "title": "Trong công ty",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit17_dialogue01_turn01",
+        "speaker": "小丽",
+        "hanzi": "周经理，下个星期我可以请几天假吗？",
+        "pinyin": "Zhōu jīnglǐ, xià ge xīngqī wǒ kěyǐ qǐng jǐ tiān jià ma?",
+        "meaning": "Giám đốc Chu, tuần sau tôi có thể xin nghỉ phép mấy ngày được không?"
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue01_turn02",
+        "speaker": "周明",
+        "hanzi": "你有什么事？",
+        "pinyin": "Nǐ yǒu shénme shì?",
+        "meaning": "Cô có việc gì vậy?"
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue01_turn03",
+        "speaker": "小丽",
+        "hanzi": "我的一个老朋友结婚，我跟他两年没见了。",
+        "pinyin": "Wǒ de yí ge lǎo péngyou jiéhūn, wǒ gēn tā liǎng nián méi jiàn le.",
+        "meaning": "Một người bạn cũ của tôi kết hôn, tôi với cậu ấy hai năm rồi chưa gặp nhau."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue01_turn04",
+        "speaker": "周明",
+        "hanzi": "你一共想请几天假？",
+        "pinyin": "Nǐ yígòng xiǎng qǐng jǐ tiān jià?",
+        "meaning": "Tổng cộng cô muốn xin nghỉ mấy ngày?"
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue01_turn05",
+        "speaker": "小丽",
+        "hanzi": "三天。",
+        "pinyin": "Sān tiān.",
+        "meaning": "Ba ngày ạ."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit17_dialogue02",
+    "title": "Trong công ty",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit17_dialogue02_turn01",
+        "speaker": "同事",
+        "hanzi": "小丽，那个高高的男人是你们公司的吗？你对他了解吗？",
+        "pinyin": "Xiǎolì, nàge gāogāo de nánrén shì nǐmen gōngsī de ma? Nǐ duì tā liǎojiě ma?",
+        "meaning": "Tiểu Lệ, người đàn ông cao cao kia là người của công ty các bạn à? Bạn có hiểu rõ về anh ấy không?"
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue02_turn02",
+        "speaker": "小丽",
+        "hanzi": "我们过去是邻居，后来是大学同学，关系一直很不错。",
+        "pinyin": "Wǒmen guòqù shì línjū, hòulái shì dàxué tóngxué, guānxi yìzhí hěn búcuò.",
+        "meaning": "Trước đây chúng tôi là hàng xóm, sau này là bạn học đại học, quan hệ vẫn luôn rất tốt."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue02_turn03",
+        "speaker": "同事",
+        "hanzi": "他一般喜欢做什么？",
+        "pinyin": "Tā yìbān xǐhuan zuò shénme?",
+        "meaning": "Anh ấy thường thích làm gì?"
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue02_turn04",
+        "speaker": "小丽",
+        "hanzi": "他有很多爱好，唱歌、画画儿、踢足球，什么都会。",
+        "pinyin": "Tā yǒu hěn duō àihào, chàng gē, huà huàr, tī zúqiú, shénme dōu huì.",
+        "meaning": "Anh ấy có rất nhiều sở thích, hát, vẽ tranh, đá bóng, cái gì cũng biết."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue02_turn05",
+        "speaker": "同事",
+        "hanzi": "真的？那你介绍我们认识认识吧。",
+        "pinyin": "Zhēn de? Nà nǐ jièshào wǒmen rènshi rènshi ba.",
+        "meaning": "Thật sao? Vậy bạn giới thiệu cho chúng tôi làm quen đi."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue02_turn06",
+        "speaker": "小丽",
+        "hanzi": "不行，现在他是我丈夫。",
+        "pinyin": "Bù xíng, xiànzài tā shì wǒ zhàngfu.",
+        "meaning": "Không được đâu, bây giờ anh ấy là chồng tôi rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit17_dialogue03",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit17_dialogue03_turn01",
+        "speaker": "周太太",
+        "hanzi": "最近我觉得哪儿都不舒服，你带我去医院检查检查吧。",
+        "pinyin": "Zuìjìn wǒ juéde nǎr dōu bù shūfu, nǐ dài wǒ qù yīyuàn jiǎnchá jiǎnchá ba.",
+        "meaning": "Gần đây em thấy chỗ nào cũng không thoải mái, anh đưa em đi bệnh viện kiểm tra một chút đi."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue03_turn02",
+        "speaker": "周明",
+        "hanzi": "不用去医院，谁都有办法看好你的“病”。我问你，你多久没运动了？",
+        "pinyin": "Bú yòng qù yīyuàn, shéi dōu yǒu bànfǎ kànhǎo nǐ de “bìng”. Wǒ wèn nǐ, nǐ duō jiǔ méi yùndòng le?",
+        "meaning": "Không cần đi bệnh viện đâu, ai cũng có cách chữa khỏi “bệnh” của em. Anh hỏi em nhé, em bao lâu rồi chưa vận động?"
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue03_turn03",
+        "speaker": "周太太",
+        "hanzi": "我三年没运动了。",
+        "pinyin": "Wǒ sān nián méi yùndòng le.",
+        "meaning": "Em ba năm rồi chưa vận động."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue03_turn04",
+        "speaker": "周明",
+        "hanzi": "谁都知道运动对身体好。但是你吃饱了就睡。",
+        "pinyin": "Shéi dōu zhīdào yùndòng duì shēntǐ hǎo. Dànshì nǐ chībǎo le jiù shuì.",
+        "meaning": "Ai cũng biết vận động tốt cho sức khỏe. Nhưng em cứ ăn no xong là lại đi ngủ."
+      },
+      {
+        "turn_id": "hsk3_unit17_dialogue03_turn05",
+        "speaker": "周太太",
+        "hanzi": "为了健康，我真应该多锻炼锻炼了。从明天起，我决定每天去长跑。",
+        "pinyin": "Wèile jiànkāng, wǒ zhēn yīnggāi duō duànliàn duànliàn le. Cóng míngtiān qǐ, wǒ juédìng měi tiān qù chángpǎo.",
+        "meaning": "Vì sức khỏe, em thật sự nên rèn luyện nhiều hơn rồi. Bắt đầu từ ngày mai, em quyết định mỗi ngày đều đi chạy bộ đường dài."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit17_dialogue04",
+    "title": "Bài đọc",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit17_dialogue04_turn01",
+        "speaker": "Narrator",
+        "hanzi": "“运动很重要”这句话谁都懂。但是你知道怎么运动吗？第一，要选择“对”的时间。一般来说，早上9点是最好的时间，冬天要再晚一些。第二，要选择“对”的地点，公园、山上、游泳馆，这些地方都可以运动。第三，必须要根据自己的健康情况运动。如果你很久没爬山或者游泳了，运动一会儿就一定要休息休息。还要记得刚运动完口渴的时候，不要马上喝水。",
+        "pinyin": "“Yùndòng hěn zhòngyào” zhè jù huà shéi dōu dǒng. Dànshì nǐ zhīdào zěnme yùndòng ma? Dì-yī, yào xuǎnzé “duì” de shíjiān. Yìbān lái shuō, zǎoshang jiǔ diǎn shì zuì hǎo de shíjiān, dōngtiān yào zài wǎn yìxiē. Dì-èr, yào xuǎnzé “duì” de dìdiǎn, gōngyuán, shān shang, yóuyǒngguǎn, zhèxiē dìfang dōu kěyǐ yùndòng. Dì-sān, bìxū yào gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng. Rúguǒ nǐ hěn jiǔ méi pá shān huòzhě yóuyǒng le, yùndòng yíhuìr jiù yídìng yào xiūxi xiūxi. Hái yào jìde gāng yùndòng wán kǒu kě de shíhou, bú yào mǎshàng hē shuǐ.",
+        "meaning": "Câu nói “Vận động rất quan trọng” này ai cũng hiểu. Nhưng bạn có biết vận động như thế nào không? Thứ nhất, phải chọn thời gian “đúng”. Nói chung, 9 giờ sáng là thời gian tốt nhất, mùa đông thì cần muộn hơn một chút. Thứ hai, phải chọn địa điểm “đúng”, công viên, trên núi, bể bơi, những nơi này đều có thể vận động. Thứ ba, nhất định phải vận động căn cứ vào tình trạng sức khỏe của bản thân. Nếu bạn đã rất lâu không leo núi hoặc bơi lội rồi, vận động một lát thì nhất định phải nghỉ ngơi một chút. Còn phải nhớ lúc vừa vận động xong bị khát nước, đừng uống nước ngay lập tức."
+      }
+    ]
+  }
+]

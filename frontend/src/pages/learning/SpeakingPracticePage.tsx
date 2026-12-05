@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
 import { PathMap, PathNode } from '../../components/PathMap';
 import { celebrateSuccess } from '../../lib/celebration';
+import { playChineseTts, stopChineseTts } from '../../lib/chineseTts';
+import { DialogueRoomsView } from './DialogueRoomsView';
 import {
   Volume2,
   Mic,
@@ -10,7 +12,6 @@ import {
   CheckCircle2,
   RotateCcw,
   ChevronRight,
-  Sparkles,
   MessagesSquare,
   Flame,
   Gauge,
@@ -67,6 +68,14 @@ export const SpeakingPracticePage: React.FC = () => {
   });
   const recognitionRef = useRef<any>(null);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('hanzi4u_speaking_done_ids', JSON.stringify(completedIds));
+    } catch {
+      // ignore storage errors
+    }
+  }, [completedIds]);
+
   const releaseRecognition = (abort: boolean, updateUi = false) => {
     const recognition = recognitionRef.current;
     recognitionRef.current = null;
@@ -90,15 +99,16 @@ export const SpeakingPracticePage: React.FC = () => {
 
   const safeIndex = currentIndex < filteredList.length ? currentIndex : 0;
   const item = filteredList[safeIndex] || HANPEAK_SPEAKING_BANK[0];
-  useEffect(() => () => releaseRecognition(true), [item.id]);
+  useEffect(
+    () => () => {
+      releaseRecognition(true);
+      stopChineseTts();
+    },
+    [item.id]
+  );
 
   const speakText = (text: string, rate = speechRate) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
+    void playChineseTts(text, { voice: 'zh-CN-YunxiNeural', rate });
   };
 
   const evaluateSpeech = (transcript: string, target: string) => {
@@ -113,6 +123,7 @@ export const SpeakingPracticePage: React.FC = () => {
   };
 
   const startRecording = () => {
+    stopChineseTts();
     if (recognitionRef.current) releaseRecognition(true, true);
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -234,7 +245,7 @@ export const SpeakingPracticePage: React.FC = () => {
   const cleanSpokenForHighlight = (spokenText || '').replace(/[，。？！?.,\s]/g, '');
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6">
+    <div className={`${mode === 'roleplay' ? 'max-w-6xl' : 'max-w-5xl'} mx-auto py-8 px-4 sm:px-6 space-y-6`}>
       {/* Header + Mode Switcher */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -245,7 +256,7 @@ export const SpeakingPracticePage: React.FC = () => {
             <span>Luyện nói giao tiếp</span>
           </h1>
           <p className="text-sm text-[#57534E] mt-1">
-            Luyện đọc theo mẫu và đối đáp theo tình huống thực tế từ HSK 1 đến HSK 4.
+            Luyện đọc theo mẫu và đối đáp trong phòng hội thoại thực tế với độ khó tăng dần từ HSK 1 đến HSK 6.
           </p>
         </div>
 
@@ -291,6 +302,8 @@ export const SpeakingPracticePage: React.FC = () => {
             />
           ))}
         </div>
+      ) : mode === 'roleplay' ? (
+        <DialogueRoomsView onBackToPath={() => setMode('path')} />
       ) : (
         <>
           <div className="flex items-center justify-between">
@@ -368,36 +381,8 @@ export const SpeakingPracticePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Roleplay AI Bubble */}
-        {mode === 'roleplay' && item.aiPromptCn && (
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FCF8F0] via-[#FAF3E6]/75 to-white border border-[#C29940]/30 flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-[#926A0E]">
-                <Sparkles className="w-3.5 h-3.5 text-[#D4A017]" />
-                Câu hỏi tình huống:
-              </span>
-              <p className="font-hanzi-serif text-xl font-black text-[#1C1917]">{item.aiPromptCn}</p>
-              <p className="text-xs font-pinyin font-bold text-[#C41E3A]">{item.aiPromptPy}</p>
-              <p className="text-xs text-[#57534E]">{item.aiPromptVi}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => speakText(item.aiPromptCn!, speechRate)}
-              className="w-11 h-11 rounded-2xl bg-[#C41E3A] hover:bg-[#A51730] text-white flex items-center justify-center shadow-md shrink-0 cursor-pointer"
-              aria-label="Nghe câu hỏi của AI"
-            >
-              <Volume2 className="w-5 h-5" />
-            </button>
-          </div>
-        )}
-
         {/* Target Sentence with Per-Character Scoring Highlight */}
         <div className="py-5 text-center space-y-3">
-          {mode === 'roleplay' && (
-            <span className="text-xs font-extrabold uppercase tracking-wider text-primary-600">
-              Lượt của bạn đáp lại:
-            </span>
-          )}
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             {item.hanzi.split('').map((ch, i) => {
               const isPunct = /[，。？！?.,\s]/.test(ch);

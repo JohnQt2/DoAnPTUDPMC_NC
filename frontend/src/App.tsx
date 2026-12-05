@@ -2,6 +2,9 @@ import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { saveInProgressLessonId } from './lib/resumeLesson';
+import { api } from './lib/api';
+import { getCached, setCached } from './lib/cache';
+import { studyApi } from './lib/studyApi';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { HanziLogo } from './components/HanziLogo';
@@ -103,7 +106,7 @@ const AppContent: React.FC = () => {
       const next = window.location.hash || '#/';
       setCurrentHash(next);
       syncHash(next);
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -112,9 +115,59 @@ const AppContent: React.FC = () => {
 
   const isStudent = user?.role === 'STUDENT';
   const isAdminRole = user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
+
+  useEffect(() => {
+    const width = isAdminRole
+      ? sidebarCollapsed
+        ? '6.25rem'
+        : '17.25rem'
+      : sidebarCollapsed
+        ? '90px'
+        : '269px';
+    document.documentElement.style.setProperty('--sidebar-w', width);
+  }, [sidebarCollapsed, isAdminRole]);
+
+  // Warm SWR cache in idle time so clicking Sidebar menus renders elements immediately without skeleton frame flashes
+  useEffect(() => {
+    if (!user || isAdminRole || hasCompletedOnboarding === false) return;
+    const timer = window.setTimeout(() => {
+      if (!getCached('study:today')) {
+        studyApi.getToday().catch(() => {});
+      }
+      if (!getCached('courses:list')) {
+        api
+          .get<any[]>('/curriculum/courses')
+          .then((list) => {
+            if (Array.isArray(list)) setCached('courses:list', list);
+          })
+          .catch(() => {});
+      }
+      if (!getCached('vocab:v2:HSK1:')) {
+        api
+          .get<any[]>('/curriculum/vocabularies', { params: { level: 'HSK1' } })
+          .then((list) => {
+            if (Array.isArray(list)) setCached('vocab:v2:HSK1:', list);
+          })
+          .catch(() => {});
+      }
+      if (!getCached('leaderboard:weekly')) {
+        api
+          .get<any>('/users/leaderboard/weekly')
+          .then((res) => {
+            if (res) setCached('leaderboard:weekly', res);
+          })
+          .catch(() => {});
+      }
+      if (!getCached('study:calendar:30')) {
+        studyApi.getCalendar(30).catch(() => {});
+      }
+    }, 220);
+    return () => window.clearTimeout(timer);
+  }, [user, isAdminRole, hasCompletedOnboarding]);
   const rawBasePath = currentHash.split('?')[0] || '#/';
   const basePath = rawBasePath.length > 2 ? rawBasePath.replace(/\/+$/, '') : rawBasePath;
   const isPracticeExerciseRoute = /^#\/practice\/exercise\/\d+$/.test(basePath);
+  const isImmersiveLessonRoute = /^#\/lessons\/\d+$/.test(basePath);
 
   useEffect(() => {
     if (basePath !== '#/practice') return;
@@ -259,6 +312,18 @@ const AppContent: React.FC = () => {
     );
   }
 
+  // Dedicated fullscreen workspace for Lesson Preview even when logged in as Admin/Editor
+  if (isAdminRole && isImmersiveLessonRoute) {
+    const lid = parseInt(basePath.replace('#/lessons/', ''), 10);
+    return (
+      <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0d121a] font-sans text-[#1C1917]">
+        <main className="min-h-[100dvh] w-full min-w-0">
+          <LessonPage lessonId={lid || 1} />
+        </main>
+      </div>
+    );
+  }
+
   // ──────────────────────────────────────────────────────────────────────────
   // 2. ADMIN / CONTENT_EDITOR: DEDICATED ADMIN-ONLY WORKSPACE (LIGHT GLASS)
   // ──────────────────────────────────────────────────────────────────────────
@@ -317,7 +382,7 @@ const AppContent: React.FC = () => {
             sidebarCollapsed ? 'lg:pl-[6.25rem]' : 'lg:pl-[17.25rem]'
           } min-h-screen w-full min-w-0 flex-1 flex flex-col transition-[padding] duration-300 ease-out`}
         >
-          <main className="w-full min-w-0 flex-1 overflow-x-hidden pb-16">
+          <main className="w-full min-w-0 flex-1 overflow-x-clip pb-16">
             <PageTransition
               routeKey={
                 isAdminProfile
@@ -587,9 +652,9 @@ const AppContent: React.FC = () => {
     return <TodayPage />;
   };
 
-  if (isPracticeExerciseRoute) {
+  if (isPracticeExerciseRoute || isImmersiveLessonRoute) {
     return (
-      <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F6] font-sans text-gray-900">
+      <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0d121a] font-sans text-gray-900">
         <main className="min-h-[100dvh] w-full min-w-0">
           {renderCurrentPage()}
         </main>
@@ -597,19 +662,38 @@ const AppContent: React.FC = () => {
     );
   }
 
+  const isCourseSplitRoute = !isAdminRole && (basePath === '#/courses' || basePath === '#/roadmap');
+
   return (
-    <MeshBackground variant="light" showHanzi={false} className="text-gray-900 font-sans">
+    <MeshBackground
+      variant="light"
+      showHanzi={false}
+      className={`text-gray-900 font-sans ${
+        isCourseSplitRoute ? 'lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden' : ''
+      }`}
+    >
       <Sidebar
         currentPath={currentHash}
         collapsed={sidebarCollapsed}
         onToggleCollapse={toggleSidebarCollapsed}
       />
       <div
-        className={`${sidebarCollapsed ? 'lg:pl-[90px]' : 'lg:pl-[269px]'
-          } min-h-screen flex flex-col flex-1 min-w-0 transition-[padding] duration-300 ease-out`}
+        className={`${sidebarCollapsed ? 'lg:pl-[90px]' : 'lg:pl-[269px]'} ${
+          isCourseSplitRoute
+            ? 'min-h-screen lg:min-h-0 lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden'
+            : 'min-h-screen'
+        } flex flex-col flex-1 min-w-0 transition-[padding] duration-300 ease-out`}
       >
-        <main className="flex-1 min-w-0 flex flex-col overflow-x-hidden">
-          <div className="mx-auto w-full max-w-[1600px] flex-1 flex flex-col min-w-0">
+        <main
+          className={`flex-1 min-w-0 flex flex-col overflow-x-clip ${
+            isCourseSplitRoute ? 'lg:h-full lg:min-h-0 lg:overflow-hidden' : ''
+          }`}
+        >
+          <div
+            className={`mx-auto w-full max-w-[1600px] flex-1 flex flex-col min-w-0 ${
+              isCourseSplitRoute ? 'lg:h-full lg:min-h-0 lg:overflow-hidden' : ''
+            }`}
+          >
             <PageTransition routeKey={basePath}>{renderCurrentPage()}</PageTransition>
           </div>
         </main>

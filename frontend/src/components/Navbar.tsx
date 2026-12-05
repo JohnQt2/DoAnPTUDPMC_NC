@@ -14,7 +14,7 @@ export const Navbar: React.FC<{ currentPath?: string; theme?: 'dark' | 'light' }
         <div className="flex items-center justify-between h-16">
           {/* Bespoke Hanzi4U Imperial Crimson Seal Logo */}
           <a href="#/" className="group focus-visible:outline-none">
-            <HanziLogo variant="light" size="md" subtitle="HỌC TIẾNG TRUNG HSK" />
+            <HanziLogo variant="light" size="md" showSubtitle={false} />
           </a>
 
           {/* Right Auth & Quick Return Actions */}

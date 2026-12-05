@@ -15,9 +15,10 @@ pipeline {
     }
 
     environment {
-        APP_ROOT    = '/var/www/hanzi4u'
-        API_SERVICE = 'hanzi4u-api'
-        HEALTH_URL  = 'http://127.0.0.1:5000/api/v1/health'
+        APP_ROOT     = '/var/www/hanzi4u'
+        API_SERVICE  = 'hanzi4u-api'
+        HEALTH_URL   = 'http://127.0.0.1:5000/api/v1/health'
+        NODE_OPTIONS = '--max-old-space-size=768'
     }
 
     stages {
@@ -28,7 +29,7 @@ pipeline {
         stage('Build Backend') {
             steps {
                 dir('backend') {
-                    sh 'npm ci'
+                    sh 'npm ci --prefer-offline'
                     sh 'npx prisma generate'
                     sh 'npm run build'
                 }
@@ -38,7 +39,7 @@ pipeline {
         stage('Build Frontend') {
             steps {
                 dir('frontend') {
-                    sh 'npm ci'
+                    sh 'npm ci --prefer-offline'
                     sh 'npm run build'
                 }
             }

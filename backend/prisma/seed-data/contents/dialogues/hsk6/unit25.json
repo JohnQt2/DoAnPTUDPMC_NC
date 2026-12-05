@@ -1,0 +1,79 @@
+[
+  {
+    "dialogue_id": "hsk6_unit25_dialogue01",
+    "title": "Thuyền cỏ mượn tên",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "三国时期，东吴大将周瑜觉得自己很有才，却总比不过诸葛亮，心里一直不服气。一天，周瑜请来了诸葛亮，说：“我们就要跟曹操的军队打仗了。水上作战，用什么武器最好？”诸葛亮说：“弓箭。”周瑜说：“这话不假。可现在我们缺箭，当务之急是赶造十万支箭，造箭的事就由您承办吧。”诸葛亮说：“您委托的事，当然要办好。箭什么时候用？”周瑜说：“即将交战，十天怎么样？”诸葛亮说：“时间紧迫，三天也行。”周瑜说：“这是公务，可不能开玩笑。”诸葛亮说：“三天造不好箭，愿受惩罚。”周瑜很高兴，设宴款待诸葛亮。诸葛亮临走时叮嘱周瑜：“三天以后，请派人到江边来搬箭。”",
+        "pinyin": "Sānguó shíqī, Dōng Wú dàjiàng Zhōu Yú juéde zìjǐ hěn yǒucái, què zǒng bǐbuguò Zhūgě Liàng, xīnlǐ yìzhí bù fúqì. Yì tiān, Zhōu Yú qǐnglái le Zhūgě Liàng, shuō: “Wǒmen jiù yào gēn Cáo Cāo de jūnduì dǎzhàng le. Shuǐshàng zuòzhàn, yòng shénme wǔqì zuì hǎo?” Zhūgě Liàng shuō: “Gōngjiàn.” Zhōu Yú shuō: “Zhè huà bù jiǎ. Kě xiànzài wǒmen quē jiàn, dāngwùzhījí shì gǎnzào shíwàn zhī jiàn, zào jiàn de shì jiù yóu nín chéngbàn ba.” Zhūgě Liàng shuō: “Nín wěituō de shì, dāngrán yào bànhǎo. Jiàn shénme shíhou yòng?” Zhōu Yú shuō: “Jíjiāng jiāozhàn, shí tiān zěnmeyàng?” Zhūgě Liàng shuō: “Shíjiān jǐnpò, sān tiān yě xíng.” Zhōu Yú shuō: “Zhè shì gōngwù, kě bù néng kāi wánxiào.” Zhūgě Liàng shuō: “Sān tiān zàobuhǎo jiàn, yuàn shòu chéngfá.” Zhōu Yú hěn gāoxìng, shèyàn kuǎndài Zhūgě Liàng. Zhūgě Liàng línzǒu shí dīngzhǔ Zhōu Yú: “Sān tiān yǐhòu, qǐng pài rén dào jiāngbiān lái bān jiàn.”",
+        "meaning": "Thời Tam Quốc, đại tướng Đông Ngô là Chu Du tự thấy mình rất có tài, nhưng lại luôn không bằng Gia Cát Lượng nên trong lòng vẫn luôn không phục. Một hôm, Chu Du mời Gia Cát Lượng tới và nói: “Chúng ta sắp đánh nhau với quân đội của Tào Tháo rồi. Tác chiến trên mặt nước, dùng vũ khí gì là tốt nhất?” Gia Cát Lượng đáp: “Cung tên.” Chu Du nói: “Lời này không sai. Nhưng hiện nay chúng ta đang thiếu tên, việc cấp bách trước mắt là gấp rút chế tạo mười vạn mũi tên, việc làm tên này đành nhờ ngài đảm nhận vậy.” Gia Cát Lượng nói: “Việc ngài ủy thác, đương nhiên phải làm cho tốt. Khi nào thì cần dùng tên?” Chu Du đáp: “Sắp giao chiến rồi, mười ngày thì sao?” Gia Cát Lượng nói: “Thời gian cấp bách, ba ngày cũng được.” Chu Du nói: “Đây là việc công, không thể nói đùa được đâu.” Gia Cát Lượng đáp: “Ba ngày mà không làm xong tên, xin chịu trừng phạt.” Chu Du rất vui mừng, bày tiệc khoản đãi Gia Cát Lượng. Lúc sắp ra về, Gia Cát Lượng dặn dò Chu Du: “Sau ba ngày nữa, xin hãy phái người ra bờ sông để chuyển tên về.”"
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "鲁肃对周瑜说：“十万支箭，三天怎么造得成？诸葛亮不会说话不算数吧？”周瑜说：“我又没有逼迫他，是他自己说的。我得吩咐下属，造箭用的材料，不要给他准备齐全，也不能供应充足，故意给他拖延时间。到期限造不出箭，他就活该受罚了。你去探听探听，他是怎么打算的，回来向我汇报。”",
+        "pinyin": "Lǔ Sù duì Zhōu Yú shuō: “Shíwàn zhī jiàn, sān tiān zěnme zàodechéng? Zhūgě Liàng bú huì shuōhuà bú suànshù ba?” Zhōu Yú shuō: “Wǒ yòu méiyǒu bīpò tā, shì tā zìjǐ shuō de. Wǒ děi fēnfù xiàshǔ, zào jiàn yòng de cáiliào, búyào gěi tā zhǔnbèi qíquán, yě bù néng gōngyìng chōngzú, gùyì gěi tā tuōyán shíjiān. Dào qīxiàn zàobuchū jiàn, tā jiù huógāi shòufá le. Nǐ qù tàntīng tàntīng, tā shì zěnme dǎsuàn de, huílái xiàng wǒ huìbào.”",
+        "meaning": "Lỗ Túc nói với Chu Du: “Mười vạn mũi tên, ba ngày làm sao chế tạo cho xong? Gia Cát Lượng không phải nói lời mà không giữ lời chứ?” Chu Du nói: “Ta có ép buộc ông ta đâu, là tự ông ta nói đấy chứ. Ta phải căn dặn thuộc hạ, vật liệu dùng để làm tên đừng chuẩn bị đầy đủ cho ông ta, cũng không được cung ứng dồi dào, cố ý kéo dài thời gian của ông ta. Đến kỳ hạn mà không làm ra tên thì ông ta đáng đời chịu phạt. Ngươi đi dò xét xem ông ta tính toán thế nào, rồi quay về báo cáo lại cho ta.”"
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "鲁肃去探望诸葛亮，见面寒暄过后，诸葛亮说：“三天，要十万支箭，你得帮帮我。”鲁肃说：“你不要为难我，我怎么帮得了你？”诸葛亮说：“你借给我二十条船，每条船上要三十名士兵。船用黑布遮挡严密，再把草捆成捆儿，共要一千个，排在船的侧面，我有用。不过这是机密，你得替我保密，不要走漏消息，否则我性命难保。”",
+        "pinyin": "Lǔ Sù qù tànwàng Zhūgě Liàng, jiànmiàn hánxuān guòhòu, Zhūgě Liàng shuō: “Sān tiān, yào shíwàn zhī jiàn, nǐ děi bāngbang wǒ.” Lǔ Sù shuō: “Nǐ búyào wéinán wǒ, wǒ zěnme bāngdeliǎo nǐ?” Zhūgě Liàng shuō: “Nǐ jiè gěi wǒ èrshí tiáo chuán, měi tiáo chuán shang yào sānshí míng shìbīng. Chuán yòng hēibù zhēdǎng yánmì, zài bǎ cǎo kǔn chéng kǔnr, gòng yào yìqiān ge, pái zài chuán de cèmiàn, wǒ yǒu yòng. Búguò zhè shì jīmì, nǐ děi tì wǒ bǎomì, búyào zǒulòu xiāoxi, fǒuzé wǒ xìngmìng nánbǎo.”",
+        "meaning": "Lỗ Túc đi thăm Gia Cát Lượng, sau khi gặp mặt chào hỏi hàn huyên, Gia Cát Lượng nói: “Ba ngày, cần mười vạn mũi tên, ông phải giúp tôi một tay.” Lỗ Túc nói: “Ông đừng làm khó tôi, tôi làm sao giúp được ông cơ chứ?” Gia Cát Lượng nói: “Ông cho tôi mượn hai mươi chiếc thuyền, trên mỗi thuyền cần ba mươi binh lính. Thuyền dùng vải đen che chắn kín kẽ, lại lấy rơm bó thành từng bó, tổng cộng cần một nghìn bó, xếp ở mạn thuyền, tôi có việc dùng đến. Nhưng đây là việc cơ mật, ông phải giữ bí mật giúp tôi, đừng để lộ tin tức, nếu không tính mạng tôi khó bảo toàn.”"
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "鲁肃答应了，回来报告周瑜，果然没提借船的事，只说造箭的材料诸葛亮都不用。周瑜沉思良久，猜不出诸葛亮的意图，只好等着。",
+        "pinyin": "Lǔ Sù dāying le, huílái bàogào Zhōu Yú, guǒrán méi tí jiè chuán de shì, zhǐ shuō zào jiàn de cáiliào Zhūgě Liàng dōu bú yòng. Zhōu Yú chénsī liángjiǔ, cāibuchū Zhūgě Liàng de yìtú, zhǐhǎo děngzhe.",
+        "meaning": "Lỗ Túc nhận lời, quay về báo cáo với Chu Du, quả nhiên không nhắc gì đến chuyện mượn thuyền, chỉ nói vật liệu làm tên Gia Cát Lượng đều không dùng tới. Chu Du trầm ngâm suy nghĩ hồi lâu, không đoán ra được ý đồ của Gia Cát Lượng, đành phải chờ xem."
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "鲁肃私自弄来二十条快船，按诸葛亮说的安排妥当。头两天，诸葛亮那儿毫无动静，第三天过了午夜，诸葛亮把鲁肃请到船上，说：“和我一起去取箭。”之后吩咐用绳索把船连在一起，朝曹操占领的北岸开去。",
+        "pinyin": "Lǔ Sù sīzì nònglái èrshí tiáo kuàichuán, àn Zhūgě Liàng shuō de ānpái tuǒdàng. Tóu liǎng tiān, Zhūgě Liàng nàr háowú dòngjìng, dì-sān tiān guò le wǔyè, Zhūgě Liàng bǎ Lǔ Sù qǐng dào chuán shang, shuō: “Hé wǒ yìqǐ qù qǔ jiàn.” Zhīhòu fēnfù yòng shéngsuǒ bǎ chuán lián zài yìqǐ, cháo Cáo Cāo zhànlǐng de běi'àn kāi qù.",
+        "meaning": "Lỗ Túc tự mình chuẩn bị hai mươi chiếc thuyền nhanh, sắp xếp ổn thỏa theo đúng lời Gia Cát Lượng dặn. Hai ngày đầu, bên phía Gia Cát Lượng chẳng có động tĩnh gì, sang ngày thứ ba vừa quá nửa đêm, Gia Cát Lượng mời Lỗ Túc lên thuyền và nói: “Cùng tôi đi lấy tên.” Sau đó căn dặn dùng dây thừng nối các thuyền lại với nhau, tiến thẳng về phía bờ bắc do Tào Tháo chiếm đóng."
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "此时，大雾封锁了江面，不远处什么都看不清，船悄悄地靠近了曹操的驻扎地。士兵在诸葛亮指定的地点，将船头朝西，船尾朝东，一字排开。船上的士兵奋力敲鼓，齐声高喊，声音能多响亮就多响亮。鲁肃吃惊地说：“曹兵出来怎么办？”诸葛亮笑答：“雾这么大，曹操不敢派兵出来。”鲁肃跟诸葛亮来到船上，看到舱中已摆下酒菜，只得心神不定地与诸葛亮饮酒。",
+        "pinyin": "Cǐshí, dàwù fēngsuǒ le jiāngmiàn, bù yuǎnchù shénme dōu kànbuqīng, chuán qiāoqiāo de kàojìn le Cáo Cāo de zhùzhādì. Shìbīng zài Zhūgě Liàng zhǐdìng de dìdiǎn, jiāng chuántóu cháo xī, chuánwěi cháo dōng, yízì páikāi. Chuán shang de shìbīng fènlì qiāogǔ, qíshēng gāohǎn, shēngyīn néng duō xiǎngliàng jiù duō xiǎngliàng. Lǔ Sù chījīng de shuō: “Cáo bīng chūlái zěnmebàn?” Zhūgě Liàng xiàodá: “Wù zhème dà, Cáo Cāo bù gǎn pàibīng chūlái.” Lǔ Sù gēn Zhūgě Liàng láidào chuán shang, kàndào cāng zhōng yǐ bǎixià jiǔcài, zhǐdé xīnshén-búdìng de yǔ Zhūgě Liàng yǐnjiǔ.",
+        "meaning": "Lúc này, sương mù dày đặc bao phủ kín mặt sông, cách không xa cũng chẳng nhìn rõ thứ gì, đoàn thuyền lặng lẽ áp sát nơi đóng quân của Tào Tháo. Binh lính tại địa điểm Gia Cát Lượng chỉ định liền quay mũi thuyền hướng về phía tây, đuôi thuyền hướng về phía đông, dàn thành một hàng ngang. Binh lính trên thuyền ra sức đánh trống, đồng thanh hò reo, âm thanh vang dội hết mức có thể. Lỗ Túc kinh hãi nói: “Quân Tào kéo ra thì làm thế nào?” Gia Cát Lượng cười đáp: “Sương mù lớn thế này, Tào Tháo không dám phái binh ra đâu.” Lỗ Túc theo Gia Cát Lượng vào trong thuyền, thấy trong khoang đã bày sẵn rượu thịt, đành phải thấp thỏm bất an ngồi uống rượu cùng Gia Cát Lượng."
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "曹操听到鼓声和叫喊声响成一片，嘱咐下属：“江上大雾茫茫，我们弄不清情况，不要轻易出兵。”于是，调动了上万名弓箭手一齐朝传来鼓声的方位放箭，箭像雨点一样落在船上。一会儿，诸葛亮下令把船掉过来，船头朝东，船尾朝西。士兵们情绪高涨，依旧敲鼓高喊，逼近曹军去受箭。",
+        "pinyin": "Cáo Cāo tīngdào gǔshēng hé jiàohǎnshēng xiǎng chéng yí piàn, zhǔfù xiàshǔ: “Jiāng shang dàwù mángmáng, wǒmen nòngbuqīng qíngkuàng, búyào qīngyì chūbīng.” Yúshì, diàodòng le shàng wàn míng gōngjiànshǒu yìqí cháo chuánlái gǔshēng de fāngwèi fàngjiàn, jiàn xiàng yǔdiǎn yíyàng luò zài chuán shang. Yíhuìr, Zhūgě Liàng xiàlìng bǎ chuán diào guòlái, chuántóu cháo dōng, chuánwěi cháo xī. Shìbīngmen qíngxù gāozhǎng, yījiù qiāogǔ gāohǎn, bījìn Cáo jūn qù shòujiàn.",
+        "meaning": "Tào Tháo nghe thấy tiếng trống và tiếng hò reo vang dậy một góc trời, bèn dặn dò thuộc hạ: “Trên sông sương mù mịt mùng, chúng ta không rõ tình hình, chớ có khinh suất xuất binh.” Thế là, ông ta điều động hơn một vạn cung thủ đồng loạt bắn tên về phía có tiếng trống vọng lại, tên bắn xuống thuyền dày đặc như hạt mưa. Một lát sau, Gia Cát Lượng hạ lệnh quay đầu thuyền lại, mũi thuyền hướng về phía đông, đuôi thuyền hướng về phía tây. Tinh thần binh lính lên cao ngất, vẫn tiếp tục đánh trống hò reo, áp sát quân Tào để hứng tên."
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "凌晨，雾还笼罩着江面，船两边的草捆儿上插满了箭。诸葛亮命令士兵启程返航。曹操知道上当了，可诸葛亮的船已经走远了。",
+        "pinyin": "Língchén, wù hái lǒngzhàozhe jiāngmiàn, chuán liǎngbiān de cǎokǔnr shang chāmǎn le jiàn. Zhūgě Liàng mìnglìng shìbīng qǐchéng fǎnháng. Cáo Cāo zhīdào shàngdàng le, kě Zhūgě Liàng de chuán yǐjīng zǒuyuǎn le.",
+        "meaning": "Rạng sáng, sương mù vẫn còn bao phủ mặt sông, trên các bó rơm hai bên mạn thuyền đã cắm đầy tên. Gia Cát Lượng ra lệnh cho binh lính nhổ neo quay về. Tào Tháo biết mình đã mắc lừa, nhưng thuyền của Gia Cát Lượng đã đi xa rồi."
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "二十条船靠岸的时候，周瑜派来搬箭的人也到了。大致算了算，船上的箭共有十万多支，诸葛亮圆满完成了任务。",
+        "pinyin": "Èrshí tiáo chuán kào'àn de shíhou, Zhōu Yú pàilái bān jiàn de rén yě dào le. Dàzhì suàn le suàn, chuán shang de jiàn gòng yǒu shíwàn duō zhī, Zhūgě Liàng yuánmǎn wánchéng le rènwu.",
+        "meaning": "Khi hai mươi chiếc thuyền cập bến, người mà Chu Du phái tới chuyển tên cũng vừa đến nơi. Tính sơ qua một lượt, số tên trên thuyền có tổng cộng hơn mười vạn mũi, Gia Cát Lượng đã hoàn thành xuất sắc nhiệm vụ."
+      },
+      {
+        "turn_id": "hsk6_unit25_dialogue01_turn10",
+        "speaker": "Narrator",
+        "hanzi": "鲁肃见了周瑜，告诉他借箭的经过。周瑜叹着气说：“唉，他真是天才，确实比我高明！”",
+        "pinyin": "Lǔ Sù jiàn le Zhōu Yú, gàosu tā jiè jiàn de jīngguò. Zhōu Yú tànzhe qì shuō: “Ài, tā zhēn shì tiāncái, quèshí bǐ wǒ gāomíng!”",
+        "meaning": "Lỗ Túc gặp Chu Du, kể lại cho ông ta nghe quá trình mượn tên. Chu Du thở dài nói: “Ôi, ông ấy đúng là thiên tài, quả thực cao minh hơn ta!”"
+      }
+    ]
+  }
+]

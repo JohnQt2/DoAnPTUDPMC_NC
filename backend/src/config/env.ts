@@ -14,6 +14,8 @@ const PLACEHOLDER_VALUES = new Set([
   'your_email@gmail.com',
   'your_16_digit_gmail_app_password',
   'ChinaEasy <your_email@gmail.com>',
+  'Hanzi4U <your_email@gmail.com>',
+  'REPLACE_WITH_16_CHAR_APP_PASSWORD',
   'mock-google-client-id-chinaeasy.apps.googleusercontent.com',
   'mock-google-client-secret',
 ]);
@@ -63,14 +65,12 @@ const baseEnvSchema = z.object({
 
   SMTP_HOST: z.string().default('smtp.gmail.com'),
   SMTP_PORT: z.string().default('465').transform((v) => parseInt(v, 10)),
-  SMTP_USER: z.string().default('hieuhoanghuu436@gmail.com'),
-  SMTP_PASS: z.string().default('nxax fptz ldpt txyu'),
-  SMTP_FROM: z.string().default('ChinaEasy <hieuhoanghuu436@gmail.com>'),
-  VAPID_PUBLIC_KEY: z
-    .string()
-    .default('BLmqwm52lA6xZWyp7WxNYRXDfmHsEjTh5f-JwC3QJpDxHfHtu6PWiQ9S0bhKIIuKEfdxadViQXrzsfffHSpsryg'),
-  VAPID_PRIVATE_KEY: z.string().default('cOlOhSiSVwi5z7VyYHhemkhRWWGJbIfRxR-pWrfM1k8'),
-  VAPID_SUBJECT: z.string().default('mailto:hieuhoanghuu436@gmail.com'),
+  SMTP_USER: z.string().default(''),
+  SMTP_PASS: z.string().default(''),
+  SMTP_FROM: z.string().default(''),
+  VAPID_PUBLIC_KEY: z.string().default(''),
+  VAPID_PRIVATE_KEY: z.string().default(''),
+  VAPID_SUBJECT: z.string().default('mailto:admin@hanzi4u.id.vn'),
 
   // Media Storage Switch: 'local' | 'r2' | 'supabase'
   MEDIA_BACKEND: z.enum(['local', 'r2', 'supabase']).default('local'),

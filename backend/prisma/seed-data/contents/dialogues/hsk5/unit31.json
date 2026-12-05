@@ -1,0 +1,30 @@
+[
+  {
+    "dialogue_id": "hsk5_unit31_dialogue01",
+    "title": "Xin hãy hạ thấp cái tôi",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit31_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "我刚进报社当实习编辑时，有一次去一个老旧社区采访。当时正好赶上保安交接值班，对方要求我出示记者证并登记姓名，态度显得有些冷淡。",
+        "pinyin": "Wǒ gāng jìn bàoshè dāng shíxí biānjí shí, yǒu yí cì qù yí ge lǎojiù shèqū cǎifǎng. Dāngshí zhènghǎo gǎnshàng bǎo'ān jiāojiē zhíbān, duìfāng yāoqiú wǒ chūshì jìzhězhèng bìng dēngjì xìngmíng, tàidu xiǎnde yǒuxiē lěngdàn.",
+        "meaning": "Khi mới vào tòa soạn làm biên tập viên tập sự, có một lần tôi đến một khu dân cư cũ để phỏng vấn. Lúc đó đúng dịp bảo vệ bàn giao ca trực ban, đối phương yêu cầu tôi xuất trình thẻ nhà báo và ghi tên, thái độ tỏ ra hơi lạnh nhạt."
+      },
+      {
+        "turn_id": "hsk5_unit31_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "那时的我年轻气盛，觉得自己写了十几篇报告就了不起，不肯轻易放低身段，心里甚至有些看不起眼前这位普通保安，双方差点儿争吵起来。",
+        "pinyin": "Nà shí de wǒ niánqīng-qìshèng, juéde zìjǐ xiě le shí jǐ piān bàogào jiù liǎobuqǐ, bù kěn qīngyì fàngdī shēnduàn, xīnlǐ shènzhì yǒuxiē kànbuqǐ yǎnqián zhè wèi pǔtōng bǎo'ān, shuāngfāng chàdiǎnr zhēngchǎo qǐlái.",
+        "meaning": "Tôi của khi ấy tuổi trẻ bồng bột, cho rằng mình viết được mười mấy bản báo cáo đã là giỏi giang, không chịu dễ dàng hạ thấp cái tôi, trong lòng thậm chí còn hơi xem thường người bảo vệ bình thường trước mắt khiến đôi bên suýt cãi nhau."
+      },
+      {
+        "turn_id": "hsk5_unit31_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "同行的老记者微笑着走上前，礼貌地递上证件并耐心地说明来意。保安紧锁的眉头立刻舒展开来，还热情地为我们指明标志，带领我们顺利处理好了采访事宜。那件事让我明白：尊重他人，才是一个人真正的修养。",
+        "pinyin": "Tóngxíng de lǎo jìzhě wēixiàozhe zǒu shàngqián, lǐmào de dìshang zhèngjiàn bìng nàixīn de shuōmíng láiyì. Bǎo'ān jǐnsuǒ de méitóu lìkè shūzhǎn kāilái, hái rèqíng de wèi wǒmen zhǐmíng biāozhì, dàilǐng wǒmen shùnlì chǔlǐ hǎo le cǎifǎng shìyí. Nà jiàn shì ràng wǒ míngbai: zūnzhòng tārén, cái shì yí ge rén zhēnzhèng de xiūyǎng.",
+        "meaning": "Nhà báo kỳ cựu đi cùng mỉm cười bước lên trước, lịch sự đưa giấy tờ và kiên nhẫn trình bày rõ lý do đến. Đôi mày đang nhíu chặt của anh bảo vệ lập tức giãn ra, anh còn nhiệt tình chỉ dẫn biển báo cho chúng tôi và dẫn đường giúp chúng tôi giải quyết suôn sẻ công việc phỏng vấn. Chuyện đó giúp tôi hiểu ra rằng: tôn trọng người khác mới là tu dưỡng thực sự của một con người."
+      }
+    ]
+  }
+]

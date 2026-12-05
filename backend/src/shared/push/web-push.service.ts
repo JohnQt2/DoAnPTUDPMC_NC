@@ -19,22 +19,33 @@ export interface WebPushPayload {
 }
 
 export class WebPushService {
+  private vapidPublicKey = '';
+
   constructor() {
     this.initVapid();
   }
 
   private initVapid() {
-    if (env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY) {
-      webpush.setVapidDetails(
-        env.VAPID_SUBJECT,
-        env.VAPID_PUBLIC_KEY,
-        env.VAPID_PRIVATE_KEY
-      );
+    let publicKey = env.VAPID_PUBLIC_KEY;
+    let privateKey = env.VAPID_PRIVATE_KEY;
+
+    if (!publicKey || !privateKey) {
+      // Sinh cặp khóa VAPID tạm trong RAM nếu .env chưa cấu hình (không hardcode private key trong Git)
+      try {
+        const generated = webpush.generateVAPIDKeys();
+        publicKey = generated.publicKey;
+        privateKey = generated.privateKey;
+      } catch {
+        return;
+      }
     }
+
+    this.vapidPublicKey = publicKey;
+    webpush.setVapidDetails(env.VAPID_SUBJECT, publicKey, privateKey);
   }
 
   getPublicKey(): string {
-    return env.VAPID_PUBLIC_KEY;
+    return this.vapidPublicKey;
   }
 
   async saveSubscription(

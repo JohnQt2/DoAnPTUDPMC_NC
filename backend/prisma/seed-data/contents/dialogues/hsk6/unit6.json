@@ -1,0 +1,58 @@
+[
+  {
+    "dialogue_id": "hsk6_unit6_dialogue01",
+    "title": "Hãy là học sinh giỏi tại nơi làm việc",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "这天是我到这家公司上任的第一天，我的职位是咨询师。早就听说这里老手多、新手少，不少资深员工在公司创立之初就开始在这里工作了。",
+        "pinyin": "Zhè tiān shì wǒ dào zhè jiā gōngsī shàngrèn de dì-yī tiān, wǒ de zhíwèi shì zīxúnshī. Zǎo jiù tīngshuō zhèlǐ lǎoshǒu duō, xīnshǒu shǎo, bùshǎo zīshēn yuángōng zài gōngsī chuànglì zhī chū jiù kāishǐ zài zhèlǐ gōngzuò le.",
+        "meaning": "Hôm nay là ngày đầu tiên tôi đến nhậm chức tại công ty này, chức vụ của tôi là chuyên viên tư vấn. Tôi đã sớm nghe nói ở đây người cũ nhiều, người mới ít, không ít nhân viên thâm niên đã bắt đầu làm việc tại đây từ những ngày đầu công ty mới thành lập."
+      },
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "清早上班，和新同事一一认识后，我以为一天的工作就此开始，没想到赵姐工作的第一件事是忙着沏茶和咖啡，给张哥端一碗，给孙姐送一杯……我想这单位风气真好，明天这事我来做。正想着，赵姐已经坐在那儿开始自己享受，唯独剩下我和我的搭档——与我同一天就职的小林。顿时小林的脸色变了，我也有被边缘化的感觉，不过我还是向小林使了个眼色。屋子里鸦雀无声，第一天就这样开始了。",
+        "pinyin": "Qīngzǎo shàngbān, hé xīn tóngshì yīyī rènshi hòu, wǒ yǐwéi yì tiān de gōngzuò jiùcǐ kāishǐ, méi xiǎngdào Zhào jiě gōngzuò de dì-yī jiàn shì shì mángzhe qī chá hé kāfēi, gěi Zhāng gē duān yì wǎn, gěi Sūn jiě sòng yì bēi…… Wǒ xiǎng zhè dānwèi fēngqì zhēn hǎo, míngtiān zhè shì wǒ lái zuò. Zhèng xiǎngzhe, Zhào jiě yǐjīng zuò zài nàr kāishǐ zìjǐ xiǎngshòu, wéidú shèngxià wǒ hé wǒ de dādàng —— yǔ wǒ tóng yì tiān jiùzhí de Xiǎo Lín. Dùnshí Xiǎo Lín de liǎnsè biàn le, wǒ yě yǒu bèi biānyuánhuà de gǎnjué, búguò wǒ háishi xiàng Xiǎo Lín shǐ le ge yǎnsè. Wūzi lǐ yāquè-wúshēng, dì-yī tiān jiù zhèyàng kāishǐ le.",
+        "meaning": "Sáng sớm đi làm, sau khi làm quen lần lượt với các đồng nghiệp mới, tôi cứ tưởng công việc của một ngày bắt đầu từ đây, không ngờ việc đầu tiên chị Triệu làm lại là tất bật pha trà và cà phê, bưng cho anh Trương một chén, đưa cho chị Tôn một ly... Tôi thầm nghĩ bầu không khí ở đơn vị này tốt thật, ngày mai việc này để mình làm. Đang nghĩ ngợi thì chị Triệu đã ngồi xuống đó bắt đầu tự thưởng thức, duy chỉ chừa lại tôi và cộng sự của tôi — Tiểu Lâm, người nhận việc cùng ngày với tôi. Lập tức sắc mặt Tiểu Lâm thay đổi, tôi cũng có cảm giác bị gạt ra ngoài lề, nhưng tôi vẫn nháy mắt ra hiệu cho Tiểu Lâm. Cả căn phòng lặng ngắt như tờ, ngày đầu tiên đã bắt đầu như thế đấy."
+      },
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "我和小林的业务很难做，件件都让人头痛，有时候还完不成指标，可别人的工作很快就完了，几乎成天聊天儿、上网、吹牛，还有人溜出去逛街。我和小林虽然是新来的，可我们之前在别的公司也是好手呀。",
+        "pinyin": "Wǒ hé Xiǎo Lín de yèwù hěn nán zuò, jiànjiàn dōu ràng rén tóutòng, yǒu shíhou hái wánbuchéng zhǐbiāo, kě biérén de gōngzuò hěn kuài jiù wán le, jīhū chéngtiān liáotiānr, shàngwǎng, chuīniú, hái yǒu rén liū chūqù guàngjiē. Wǒ hé Xiǎo Lín suīrán shì xīnlái de, kě wǒmen zhīqián zài biéde gōngsī yě shì hǎoshǒu ya.",
+        "meaning": "Nghiệp vụ của tôi và Tiểu Lâm rất khó nhằn, việc nào việc nấy đều khiến người ta đau đầu, có lúc còn không hoàn thành nổi chỉ tiêu, thế nhưng công việc của những người khác lại xong rất nhanh, gần như suốt ngày tán gẫu, lướt mạng, khoác lác, thậm chí có người còn chuồn ra ngoài đi dạo phố. Tôi và Tiểu Lâm tuy là người mới đến, nhưng trước đây ở công ty khác chúng tôi cũng đều là những tay cừ khôi cả."
+      },
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "后来我发现，领导分配业务时，总是让资深员工先挑，他们挑剩下的才是我和小林的。我们的工作从难度上讲，和他们根本就不是一个等级。小林要去找领导讨公道：“哼，太不像话了，明明是在欺负人，大不了辞职。”我也觉得不像话，可静下来，也觉得没什么不好，应该说这反而是我们可以展示自己才干的好机会。",
+        "pinyin": "Hòulái wǒ fāxiàn, lǐngdǎo fēnpèi yèwù shí, zǒngshì ràng zīshēn yuángōng xiān tiāo, tāmen tiāo shèngxià de cái shì wǒ hé Xiǎo Lín de. Wǒmen de gōngzuò cóng nándù shang jiǎng, hé tāmen gēnběn jiù bú shì yí ge děngjí. Xiǎo Lín yào qù zhǎo lǐngdǎo tǎo gōngdao: “Hng, tài búxiànghuà le, míngmíng shì zài qīfu rén, dàbuliǎo cízhí.” Wǒ yě juéde búxiànghuà, kě jìng xiàlái, yě juéde méi shénme bù hǎo, yīnggāi shuō zhè fǎn'ér shì wǒmen kěyǐ zhǎnshì zìjǐ cáigàn de hǎo jīhuì.",
+        "meaning": "Sau này tôi phát hiện ra, khi lãnh đạo phân bổ nghiệp vụ luôn để nhân viên thâm niên chọn trước, những phần họ chọn thừa lại mới đến lượt tôi và Tiểu Lâm. Công việc của chúng tôi xét về độ khó thì hoàn toàn không cùng đẳng cấp với họ. Tiểu Lâm đòi đi tìm lãnh đạo đòi lại công bằng: “Hừ, thật quá vô lý, rõ ràng là đang bắt nạt người khác, cùng lắm thì nghỉ việc.” Tôi cũng thấy vô lý thật, nhưng bình tâm suy nghĩ lại thì cũng thấy chẳng có gì không tốt, phải nói rằng đây trái lại chính là cơ hội tốt để chúng tôi thể hiện tài năng của mình."
+      },
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "我和小林决定不和他们计较，全力以赴投入工作，不怠慢、不敷衍每一位客户，想方设法做好每一单业务，多忙都不凑合。",
+        "pinyin": "Wǒ hé Xiǎo Lín juédìng bù hé tāmen jìjiào, quánlì-yǐfù tóurù gōngzuò, bú dàimàn, bù fūyǎn měi yí wèi kèhù, xiǎngfāng-shèfǎ zuòhǎo měi yì dān yèwù, duō máng dōu bú còuhe.",
+        "meaning": "Tôi và Tiểu Lâm quyết định không so đo tính toán với họ, dốc toàn lực lao vào công việc, không lạnh nhạt, không làm qua loa lấy lệ với bất kỳ khách hàng nào, nghĩ đủ mọi cách để làm tốt từng đơn hàng nghiệp vụ, bận rộn đến mấy cũng không làm cho có."
+      },
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "忙碌中，时光过得飞快，我们的业务能力得到了飞跃式的提高，点名找我们的客户越来越多。有时领导会说，服务对象对张哥不满意，活儿你们接手吧；客户投诉赵姐了，你们处理一下吧。我们每天都充满激情地工作，享受着工作的快乐。年度考核，我和小林的敬业精神、兢兢业业的工作态度受到了表扬，经济上也得到了丰厚的回报。当初对我们不友好的资深前辈们也变得热情起来。再后来，公司来了新人，领导让我带他们，我把工作经验和技巧传授给他们，毫无保留。",
+        "pinyin": "Mánglù zhōng, shíguāng guòde fēikuài, wǒmen de yèwù nénglì dédào le fēiyuèshì de tígāo, diǎnmíng zhǎo wǒmen de kèhù yuèláiyuè duō. Yǒushí lǐngdǎo huì shuō, fúwù duìxiàng duì Zhāng gē bù mǎnyì, huór nǐmen jiēshǒu ba; kèhù tóusù Zhào jiě le, nǐmen chǔlǐ yíxià ba. Wǒmen měitiān dōu chōngmǎn jīqíng de gōngzuò, xiǎngshòuzhe gōngzuò de kuàilè. Niándù kǎohé, wǒ hé Xiǎo Lín de jìngyè jīngshén, jīngjīng-yèyè de gōngzuò tàidu shòudào le biǎoyáng, jīngjì shang yě dédào le fēnghòu de huíbào. Dāngchū duì wǒmen bù yǒuhǎo de zīshēn qiánbèimen yě biànde rèqíng qǐlái. Zài hòulái, gōngsī lái le xīnrén, lǐngdǎo ràng wǒ dài tāmen, wǒ bǎ gōngzuò jīngyàn hé jìqiǎo chuánshòu gěi tāmen, háo wú bǎoliú.",
+        "meaning": "Trong guồng quay bận rộn, thời gian trôi qua thật nhanh, năng lực nghiệp vụ của chúng tôi được nâng cao vượt bậc, khách hàng đích danh tìm đến chúng tôi ngày một đông. Có lúc lãnh đạo sẽ nói, đối tác không hài lòng với anh Trương, việc này hai cậu tiếp quản đi; khách hàng khiếu nại chị Triệu rồi, hai cậu xử lý một chút nhé. Ngày nào chúng tôi cũng làm việc đầy nhiệt huyết, tận hưởng niềm vui trong công việc. Đợt đánh giá cuối năm, tinh thần yêu nghề và thái độ làm việc tận tụy tỉ mỉ của tôi và Tiểu Lâm được biểu dương khen ngợi, về mặt kinh tế cũng nhận được khoản đền đáp hậu hĩnh. Những tiền bối thâm niên lúc đầu không thân thiện với chúng tôi cũng trở nên niềm nở hẳn lên. Sau này nữa, công ty có người mới đến, lãnh đạo giao cho tôi hướng dẫn họ, tôi đã truyền đạt lại kinh nghiệm và kỹ năng làm việc cho họ mà không hề giữ lại chút gì."
+      },
+      {
+        "turn_id": "hsk6_unit6_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "其实，进入新单位，作为一个职场插班生，这个过程，正是展示你人格魅力的时候，遇到困难，也是你施展才能的时机。",
+        "pinyin": "Qíshí, jìnrù xīn dānwèi, zuòwéi yí ge zhíchǎng chābānshēng, zhège guòchéng, zhèngshì zhǎnshì nǐ réngé mèilì de shíhou, yùdào kùnnan, yě shì nǐ shīzhǎn cáinéng de shíjī.",
+        "meaning": "Thực ra, khi bước chân vào một đơn vị mới với tư cách là một “học sinh chuyển trường” nơi công sở, quá trình này chính là lúc để bạn thể hiện sức hút nhân cách của mình, và khi gặp phải khó khăn cũng chính là thời cơ để bạn thi thố tài năng."
+      }
+    ]
+  }
+]

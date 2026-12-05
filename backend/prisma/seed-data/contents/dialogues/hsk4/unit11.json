@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit11_dialogue01",
+    "title": "Mark giới thiệu phương pháp học tiếng Hán của bản thân",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit11_dialogue01_turn01",
+        "speaker": "大卫",
+        "hanzi": "你来中国才一年，汉语就说得这么流利，真厉害！",
+        "pinyin": "Nǐ lái Zhōngguó cái yì nián, Hànyǔ jiù shuō de zhème liúlì, zhēn lìhai!",
+        "meaning": "Cậu đến Trung Quốc mới một năm mà tiếng Hán đã nói lưu loát thế này rồi, thật lợi hại!"
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue01_turn02",
+        "speaker": "马克",
+        "hanzi": "谢谢！其实我的语法不太好，很多句子说得都不太准确。",
+        "pinyin": "Xièxie! Qíshí wǒ de yǔfǎ bú tài hǎo, hěn duō jùzi shuō de dōu bú tài zhǔnquè.",
+        "meaning": "Cảm ơn! Thực ra ngữ pháp của tớ không tốt lắm, rất nhiều câu nói đều chưa được chính xác cho lắm."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue01_turn03",
+        "speaker": "大卫",
+        "hanzi": "但是我看你跟中国人交流没什么问题，你是怎么做到的？",
+        "pinyin": "Dànshì wǒ kàn nǐ gēn Zhōngguórén jiāoliú méi shénme wèntí, nǐ shì zěnme zuòdào de?",
+        "meaning": "Nhưng tớ thấy cậu giao tiếp với người Trung Quốc không có vấn đề gì cả, cậu đã làm được điều đó như thế nào vậy?"
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue01_turn04",
+        "speaker": "马克",
+        "hanzi": "平时多交一些中国朋友，经常和他们聊天儿，听说能力自然就能得到很大的提高。另外，我建议你坚持看中文报纸，这样能学到很多新词语。",
+        "pinyin": "Píngshí duō jiāo yìxiē Zhōngguó péngyou, jīngcháng hé tāmen liáotiānr, tīng shuō nénglì zìrán jiù néng dédào hěn dà de tígāo. Lìngwài, wǒ jiànyì nǐ jiānchí kàn Zhōngwén bàozhǐ, zhèyàng néng xuédào hěn duō xīn cíyǔ.",
+        "meaning": "Bình thường kết bạn thêm với một số người bạn Trung Quốc, thường xuyên trò chuyện với họ, khả năng nghe nói tự nhiên sẽ được nâng cao rất nhiều. Ngoài ra, tớ khuyên cậu nên kiên trì đọc báo tiếng Trung, như vậy có thể học được rất nhiều từ ngữ mới."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue01_turn05",
+        "speaker": "大卫",
+        "hanzi": "你太厉害了！连中文报纸都看得懂。",
+        "pinyin": "Nǐ tài lìhai le! Lián Zhōngwén bàozhǐ dōu kàn de dǒng.",
+        "meaning": "Cậu giỏi quá! Ngay cả báo tiếng Trung cũng đọc hiểu được."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue01_turn06",
+        "speaker": "马克",
+        "hanzi": "刚开始肯定有困难，不过遇到不认识的词语，你可以查词典，然后写在本子上，有空儿就拿出来复习一下，慢慢地就会发现中文报纸也没那么难了。",
+        "pinyin": "Gāng kāishǐ kěndìng yǒu kùnnan, búguò yùdào bú rènshi de cíyǔ, nǐ kěyǐ chá cídiǎn, ránhòu xiě zài běnzi shang, yǒu kòngr jiù ná chūlái fùxí yíxià, mànmàn de jiù huì fāxiàn Zhōngwén bàozhǐ yě méi nàme nán le.",
+        "meaning": "Lúc mới bắt đầu chắc chắn sẽ có khó khăn, nhưng gặp từ ngữ không biết thì cậu có thể tra từ điển, sau đó viết vào vở, rảnh rỗi thì lấy ra ôn tập một chút, dần dần sẽ phát hiện ra báo tiếng Trung cũng không khó đến thế đâu."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit11_dialogue02",
+    "title": "Tiểu Hạ và Tiểu Vũ nói chuyện về tình hình thi cử",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit11_dialogue02_turn01",
+        "speaker": "小夏",
+        "hanzi": "考试结束了，你对自己的成绩满意吗？",
+        "pinyin": "Kǎoshì jiéshù le, nǐ duì zìjǐ de chéngjì mǎnyì ma?",
+        "meaning": "Kỳ thi kết thúc rồi, cậu có hài lòng với thành tích của bản thân không?"
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue02_turn02",
+        "speaker": "小雨",
+        "hanzi": "说真的，我不太满意。这次阅读考试的题太多了，我没做完。",
+        "pinyin": "Shuō zhēn de, wǒ bú tài mǎnyì. Zhè cì yuèdú kǎoshì de tí tài duō le, wǒ méi zuòwán.",
+        "meaning": "Nói thật là tớ không hài lòng lắm. Đề thi đọc hiểu lần này nhiều quá, tớ không làm hết được."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue02_turn03",
+        "speaker": "小夏",
+        "hanzi": "两个小时的时间应该来得及吧？",
+        "pinyin": "Liǎng ge xiǎoshí de shíjiān yīnggāi láidejí ba?",
+        "meaning": "Thời gian hai tiếng đồng hồ chắc là kịp chứ?"
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue02_turn04",
+        "speaker": "小雨",
+        "hanzi": "这次主要是因为我先做了比较难、比较复杂的题，结果花了太多时间，后面简单的题我虽然会，可是时间来不及，最后只好放弃了。",
+        "pinyin": "Zhè cì zhǔyào shì yīnwèi wǒ xiān zuò le bǐjiào nán, bǐjiào fùzá de tí, jiéguǒ huā le tài duō shíjiān, hòumiàn jiǎndān de tí wǒ suīrán huì, kěshì shíjiān láibují, zuìhòu zhǐhǎo fàngqì le.",
+        "meaning": "Lần này chủ yếu là vì tớ làm những câu tương đối khó và phức tạp trước, kết quả là tốn quá nhiều thời gian, những câu đơn giản phía sau tuy tớ biết làm nhưng thời gian không kịp nữa, cuối cùng đành phải bỏ cuộc."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue02_turn05",
+        "speaker": "小夏",
+        "hanzi": "其实我考得也不怎么样。有几个填空题不会做，有几个选择题，实在想不出来该选哪个，就随便猜了一个答案，结果一个都没猜对。",
+        "pinyin": "Qíshí wǒ kǎo de yě bù zěnmeyàng. Yǒu jǐ ge tiánkòngtí bú huì zuò, yǒu jǐ ge xuǎnzétí, shízài xiǎng bu chūlái gāi xuǎn nǎge, jiù suíbiàn cāi le yí ge dá'àn, jiéguǒ yí ge dōu méi cāiduì.",
+        "meaning": "Thực ra tớ thi cũng chẳng ra sao. Có mấy câu điền vào chỗ trống không biết làm, có mấy câu trắc nghiệm thật sự không nghĩ ra nên chọn cái nào, đành đoán bừa một đáp án, kết quả chẳng đoán đúng câu nào cả."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue02_turn06",
+        "speaker": "小雨",
+        "hanzi": "看来要想考好，不但要认真复习，还得注意考试的方法，否则，会做的题也没时间做了。",
+        "pinyin": "Kànlái yào xiǎng kǎohǎo, búdàn yào rènzhēn fùxí, hái děi zhùyì kǎoshì de fāngfǎ, fǒuzé, huì zuò de tí yě méi shíjiān zuò le.",
+        "meaning": "Xem ra muốn thi tốt thì không những phải chăm chỉ ôn tập, mà còn phải chú ý đến phương pháp làm bài thi nữa, nếu không thì những câu biết làm cũng chẳng có thời gian mà làm."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit11_dialogue03",
+    "title": "Tiểu Lý nói với Tiểu Lâm về lợi ích của việc đọc sách",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit11_dialogue03_turn01",
+        "speaker": "小林",
+        "hanzi": "你的客厅里怎么到处是书啊？这些书你都喜欢看吗？",
+        "pinyin": "Nǐ de kètīng lǐ zěnme dàochù shì shū a? Zhèxiē shū nǐ dōu xǐhuan kàn ma?",
+        "meaning": "Trong phòng khách nhà cậu sao khắp nơi đều là sách thế này? Những cuốn sách này cậu đều thích đọc à?"
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue03_turn02",
+        "speaker": "小李",
+        "hanzi": "当然，我每天都要看书。无论是普通杂志，还是著名小说，只要打开它们，就会发现，世界上有那么多有意思的事情，有那么多不一样的生活。",
+        "pinyin": "Dāngrán, wǒ měi tiān dōu yào kàn shū. Wúlùn shì pǔtōng zázhì, háishi zhùmíng xiǎoshuō, zhǐyào dǎkāi tāmen, jiù huì fāxiàn, shìjiè shang yǒu nàme duō yǒuyìsi de shìqing, yǒu nàme duō bù yíyàng de shēnghuó.",
+        "meaning": "Đương nhiên rồi, ngày nào tớ cũng phải đọc sách. Bất kể là tạp chí thông thường hay tiểu thuyết nổi tiếng, chỉ cần mở chúng ra là sẽ phát hiện trên thế giới có biết bao nhiêu điều thú vị, có biết bao nhiêu cuộc sống khác nhau."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue03_turn03",
+        "speaker": "小林",
+        "hanzi": "想不到你工作那么忙，还能每天坚持阅读。",
+        "pinyin": "Xiǎngbudào nǐ gōngzuò nàme máng, hái néng měi tiān jiānchí yuèdú.",
+        "meaning": "Không ngờ cậu công việc bận rộn như vậy mà vẫn có thể kiên trì đọc sách mỗi ngày."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue03_turn04",
+        "speaker": "小李",
+        "hanzi": "如果3分钟读一页书，半个小时就可以读10页。每天花半个小时来读书，一个月就可以读300页，差不多就是一本书了。",
+        "pinyin": "Rúguǒ sān fēnzhōng dú yí yè shū, bàn ge xiǎoshí jiù kěyǐ dú shí yè. Měi tiān huā bàn ge xiǎoshí lái dú shū, yí ge yuè jiù kěyǐ dú sānbǎi yè, chàbuduō jiù shì yì běn shū le.",
+        "meaning": "Nếu 3 phút đọc một trang sách thì nửa tiếng có thể đọc được 10 trang. Mỗi ngày dành nửa tiếng để đọc sách, một tháng có thể đọc được 300 trang, gần như là xong một cuốn sách rồi."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue03_turn05",
+        "speaker": "小林",
+        "hanzi": "是啊，一个真正爱看书的人总能找出时间来阅读。",
+        "pinyin": "Shì a, yí ge zhēnzhèng ài kàn shū de rén zǒng néng zhǎochū shíjiān lái yuèdú.",
+        "meaning": "Đúng vậy, một người thật sự yêu thích đọc sách luôn có thể tìm ra thời gian để đọc."
+      },
+      {
+        "turn_id": "hsk4_unit11_dialogue03_turn06",
+        "speaker": "小李",
+        "hanzi": "坚持阅读，除了能增加知识外，还能帮助我减轻压力，人也会变得轻松起来。",
+        "pinyin": "Jiānchí yuèdú, chúle néng zēngjiā zhīshi wài, hái néng bāngzhù wǒ jiǎnqīng yālì, rén yě huì biàn de qīngsōng qǐlái.",
+        "meaning": "Kiên trì đọc sách, ngoài việc có thể tăng thêm kiến thức ra, còn có thể giúp tớ giảm bớt áp lực, con người cũng sẽ trở nên thoải mái hơn."
+      }
+    ]
+  }
+]

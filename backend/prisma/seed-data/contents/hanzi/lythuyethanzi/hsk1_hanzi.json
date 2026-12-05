@@ -1,0 +1,1481 @@
+[
+  {
+    "hanzi_id": "hsk1_u1_hanzi01",
+    "character": "一",
+    "char_type": "independent",
+    "pinyin": "yī",
+    "meaning": "số 1",
+    "stroke_count": 1,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Nét ngang là nét cơ bản của chữ Hán, cũng chính là chữ \"nhất\", tức là số 1."
+    ],
+    "examples": [
+      {
+        "word": "一",
+        "pinyin": "yī",
+        "meaning": "một"
+      },
+      {
+        "word": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "meaning": "một chút, một ít"
+      },
+      {
+        "word": "一起",
+        "pinyin": "yìqǐ",
+        "meaning": "cùng, cùng nhau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_hanzi02",
+    "character": "二",
+    "char_type": "independent",
+    "pinyin": "èr",
+    "meaning": "số 2",
+    "stroke_count": 2,
+    "radical": "二",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 2."
+    ],
+    "examples": [
+      {
+        "word": "二",
+        "pinyin": "èr",
+        "meaning": "hai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_hanzi03",
+    "character": "三",
+    "char_type": "independent",
+    "pinyin": "sān",
+    "meaning": "số 3",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 3."
+    ],
+    "examples": [
+      {
+        "word": "三",
+        "pinyin": "sān",
+        "meaning": "ba"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_hanzi04",
+    "character": "十",
+    "char_type": "independent",
+    "pinyin": "shí",
+    "meaning": "số 10",
+    "stroke_count": 2,
+    "radical": "十",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 10."
+    ],
+    "examples": [
+      {
+        "word": "十",
+        "pinyin": "shí",
+        "meaning": "mười"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_hanzi05",
+    "character": "八",
+    "char_type": "independent",
+    "pinyin": "bā",
+    "meaning": "số 8",
+    "stroke_count": 2,
+    "radical": "八",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 8."
+    ],
+    "examples": [
+      {
+        "word": "八",
+        "pinyin": "bā",
+        "meaning": "tám"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_hanzi06",
+    "character": "六",
+    "char_type": "independent",
+    "pinyin": "liù",
+    "meaning": "số 6",
+    "stroke_count": 4,
+    "radical": "亠",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 6."
+    ],
+    "examples": [
+      {
+        "word": "六",
+        "pinyin": "liù",
+        "meaning": "sáu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_hanzi01",
+    "character": "口",
+    "char_type": "independent",
+    "pinyin": "kǒu",
+    "meaning": "miệng",
+    "stroke_count": 3,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là miệng. Chữ có hình dạng giống cái miệng mở to ra."
+    ],
+    "examples": [
+      {
+        "word": "口",
+        "pinyin": "kǒu",
+        "meaning": "nhân khẩu (lượng từ chỉ người trong nhà)"
+      },
+      {
+        "word": "路口",
+        "pinyin": "lùkǒu",
+        "meaning": "ngã đường / giao lộ"
+      },
+      {
+        "word": "口",
+        "pinyin": "kǒu",
+        "meaning": "miếng, ngụm, hớp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_hanzi02",
+    "character": "见",
+    "char_type": "independent",
+    "pinyin": "jiàn",
+    "meaning": "mở to mắt nhìn",
+    "stroke_count": 4,
+    "radical": "见",
+    "radical_info": null,
+    "notes": [
+      "Phần trên là 目 (con mắt), phần dưới là 人 (người). Nghĩa là mở to mắt nhìn."
+    ],
+    "examples": [
+      {
+        "word": "再见",
+        "pinyin": "zàijiàn",
+        "meaning": "tạm biệt, hẹn gặp lại"
+      },
+      {
+        "word": "看见",
+        "pinyin": "kànjiàn",
+        "meaning": "nhìn thấy"
+      },
+      {
+        "word": "见面",
+        "pinyin": "jiàn miàn",
+        "meaning": "gặp, gặp nhau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_hanzi03",
+    "character": "山",
+    "char_type": "independent",
+    "pinyin": "shān",
+    "meaning": "núi",
+    "stroke_count": 3,
+    "radical": "山",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống đỉnh núi nhấp nhô."
+    ],
+    "examples": [
+      {
+        "word": "爬山",
+        "pinyin": "pá shān",
+        "meaning": "leo núi"
+      },
+      {
+        "word": "大山",
+        "pinyin": "Dàshān",
+        "meaning": "Đại Sơn (tên người)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_hanzi04",
+    "character": "小",
+    "char_type": "independent",
+    "pinyin": "xiǎo",
+    "meaning": "nhỏ",
+    "stroke_count": 3,
+    "radical": "小",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống những hạt cát nhỏ. Ngày nay mang nghĩa nhỏ, trái nghĩa với 大 (lớn)."
+    ],
+    "examples": [
+      {
+        "word": "小",
+        "pinyin": "xiǎo",
+        "meaning": "nhỏ, bé"
+      },
+      {
+        "word": "小姐",
+        "pinyin": "xiǎojiě",
+        "meaning": "cô, tiểu thư"
+      },
+      {
+        "word": "小时",
+        "pinyin": "xiǎoshí",
+        "meaning": "giờ / tiếng đồng hồ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_hanzi05",
+    "character": "不",
+    "char_type": "independent",
+    "pinyin": "bù",
+    "meaning": "không",
+    "stroke_count": 4,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Lúc đầu chỉ một loại công cụ, ngày nay là phó từ mang nghĩa phủ định."
+    ],
+    "examples": [
+      {
+        "word": "对不起",
+        "pinyin": "duìbuqǐ",
+        "meaning": "xin lỗi"
+      },
+      {
+        "word": "不",
+        "pinyin": "bù",
+        "meaning": "không"
+      },
+      {
+        "word": "不客气",
+        "pinyin": "bú kèqi",
+        "meaning": "đừng khách sáo, không có gì"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_hanzi01",
+    "character": "月",
+    "char_type": "independent",
+    "pinyin": "yuè",
+    "meaning": "mặt trăng",
+    "stroke_count": 4,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [
+      "Chỉ mặt trăng."
+    ],
+    "examples": [
+      {
+        "word": "月",
+        "pinyin": "yuè",
+        "meaning": "tháng"
+      },
+      {
+        "word": "月亮",
+        "pinyin": "yuèliang",
+        "meaning": "mặt trăng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_hanzi02",
+    "character": "心",
+    "char_type": "independent",
+    "pinyin": "xīn",
+    "meaning": "trái tim",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Chỉ trái tim."
+    ],
+    "examples": [
+      {
+        "word": "小心",
+        "pinyin": "xiǎoxīn",
+        "meaning": "cẩn thận"
+      },
+      {
+        "word": "放心",
+        "pinyin": "fàng xīn",
+        "meaning": "yên tâm"
+      },
+      {
+        "word": "担心",
+        "pinyin": "dān xīn",
+        "meaning": "lo lắng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_hanzi03",
+    "character": "中",
+    "char_type": "independent",
+    "pinyin": "zhōng",
+    "meaning": "ở giữa",
+    "stroke_count": 4,
+    "radical": "丨",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là lá cờ tung bay, ngày nay dùng để chỉ vị trí, nghĩa là ở giữa."
+    ],
+    "examples": [
+      {
+        "word": "中午",
+        "pinyin": "zhōngwǔ",
+        "meaning": "buổi trưa"
+      },
+      {
+        "word": "中文",
+        "pinyin": "Zhōngwén",
+        "meaning": "tiếng Trung Quốc"
+      },
+      {
+        "word": "中间",
+        "pinyin": "zhōngjiān",
+        "meaning": "giữa, chính giữa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_hanzi04",
+    "character": "人",
+    "char_type": "independent",
+    "pinyin": "rén",
+    "meaning": "người",
+    "stroke_count": 2,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [
+      "Chỉ người đang đứng thẳng."
+    ],
+    "examples": [
+      {
+        "word": "人",
+        "pinyin": "rén",
+        "meaning": "người"
+      },
+      {
+        "word": "客人",
+        "pinyin": "kèrén",
+        "meaning": "khách, khách hàng"
+      },
+      {
+        "word": "别人",
+        "pinyin": "biérén",
+        "meaning": "người khác"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_hanzi01",
+    "character": "七",
+    "char_type": "independent",
+    "pinyin": "qī",
+    "meaning": "số 7",
+    "stroke_count": 2,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 7."
+    ],
+    "examples": [
+      {
+        "word": "七",
+        "pinyin": "qī",
+        "meaning": "bảy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_hanzi02",
+    "character": "儿",
+    "char_type": "independent",
+    "pinyin": "ér",
+    "meaning": "trẻ con",
+    "stroke_count": 2,
+    "radical": "儿",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là trẻ con, hiện nay thường được dùng để chỉ con trai."
+    ],
+    "examples": [
+      {
+        "word": "女儿",
+        "pinyin": "nǚ'ér",
+        "meaning": "con gái"
+      },
+      {
+        "word": "那儿",
+        "pinyin": "nàr",
+        "meaning": "chỗ đó, ở kia"
+      },
+      {
+        "word": "哪儿",
+        "pinyin": "nǎr",
+        "meaning": "đâu, ở đâu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_hanzi03",
+    "character": "几",
+    "char_type": "independent",
+    "pinyin": "jǐ",
+    "meaning": "mấy",
+    "stroke_count": 2,
+    "radical": "几",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là cái bàn nhỏ và thấp."
+    ],
+    "examples": [
+      {
+        "word": "几",
+        "pinyin": "jǐ",
+        "meaning": "mấy, bao nhiêu"
+      },
+      {
+        "word": "几乎",
+        "pinyin": "jīhū",
+        "meaning": "hầu như, gần như"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_hanzi04",
+    "character": "九",
+    "char_type": "independent",
+    "pinyin": "jiǔ",
+    "meaning": "số 9",
+    "stroke_count": 2,
+    "radical": "丿",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 9."
+    ],
+    "examples": [
+      {
+        "word": "九",
+        "pinyin": "jiǔ",
+        "meaning": "chín"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_hanzi01",
+    "character": "水",
+    "char_type": "independent",
+    "pinyin": "shuǐ",
+    "meaning": "nước",
+    "stroke_count": 4,
+    "radical": "水",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống khe suối, biểu thị dòng nước chảy."
+    ],
+    "examples": [
+      {
+        "word": "水果",
+        "pinyin": "shuǐguǒ",
+        "meaning": "trái cây, hoa quả"
+      },
+      {
+        "word": "水",
+        "pinyin": "shuǐ",
+        "meaning": "nước"
+      },
+      {
+        "word": "水平",
+        "pinyin": "shuǐpíng",
+        "meaning": "trình độ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_hanzi02",
+    "character": "女",
+    "char_type": "independent",
+    "pinyin": "nǚ",
+    "meaning": "phụ nữ",
+    "stroke_count": 3,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống một người phụ nữ đang quỳ trên mặt đất."
+    ],
+    "examples": [
+      {
+        "word": "女儿",
+        "pinyin": "nǚ'ér",
+        "meaning": "con gái"
+      },
+      {
+        "word": "女",
+        "pinyin": "nǚ",
+        "meaning": "nữ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_hanzi03",
+    "character": "了",
+    "char_type": "independent",
+    "pinyin": "le",
+    "meaning": "hư từ",
+    "stroke_count": 2,
+    "radical": "亅",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng như chữ viết ngược của 子 cổ, đầu hướng lên, ngầm chỉ đứa trẻ đã chào đời. Ngày nay trở thành hư từ."
+    ],
+    "examples": [
+      {
+        "word": "了",
+        "pinyin": "le",
+        "meaning": "rồi (trợ từ ngữ khí/động thái)"
+      },
+      {
+        "word": "了解",
+        "pinyin": "liǎojiě",
+        "meaning": "hiểu rõ"
+      },
+      {
+        "word": "除了",
+        "pinyin": "chúle",
+        "meaning": "ngoài... ra"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_hanzi04",
+    "character": "大",
+    "char_type": "independent",
+    "pinyin": "dà",
+    "meaning": "to lớn",
+    "stroke_count": 3,
+    "radical": "大",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là một người đội trời đạp đất, hai tay hai chân dang ra. Trái nghĩa với 小 (nhỏ)."
+    ],
+    "examples": [
+      {
+        "word": "大",
+        "pinyin": "dà",
+        "meaning": "lớn, to"
+      },
+      {
+        "word": "大学",
+        "pinyin": "dàxué",
+        "meaning": "đại học"
+      },
+      {
+        "word": "大家",
+        "pinyin": "dàjiā",
+        "meaning": "mọi người"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_hanzi01",
+    "character": "东",
+    "char_type": "independent",
+    "pinyin": "dōng",
+    "meaning": "hướng đông",
+    "stroke_count": 5,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Là hướng mặt trời mọc, trái nghĩa với 西 (hướng tây)."
+    ],
+    "examples": [
+      {
+        "word": "东西",
+        "pinyin": "dōngxi",
+        "meaning": "đồ đạc, thứ, món đồ"
+      },
+      {
+        "word": "东",
+        "pinyin": "dōng",
+        "meaning": "phía đông"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_hanzi02",
+    "character": "我",
+    "char_type": "independent",
+    "pinyin": "wǒ",
+    "meaning": "tôi, ta",
+    "stroke_count": 7,
+    "radical": "戈",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống một loại vũ khí có nhiều răng sắc bén, sau này trở thành đại từ."
+    ],
+    "examples": [
+      {
+        "word": "我",
+        "pinyin": "wǒ",
+        "meaning": "tôi, mình"
+      },
+      {
+        "word": "我们",
+        "pinyin": "wǒmen",
+        "meaning": "chúng tôi, chúng ta"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_hanzi03",
+    "character": "西",
+    "char_type": "independent",
+    "pinyin": "xī",
+    "meaning": "hướng tây",
+    "stroke_count": 6,
+    "radical": "西",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống tổ chim, nay dùng để chỉ phương hướng, trái nghĩa với 东 (hướng đông)."
+    ],
+    "examples": [
+      {
+        "word": "东西",
+        "pinyin": "dōngxi",
+        "meaning": "đồ đạc, thứ, món đồ"
+      },
+      {
+        "word": "西瓜",
+        "pinyin": "xīguā",
+        "meaning": "dưa hấu"
+      },
+      {
+        "word": "西",
+        "pinyin": "xī",
+        "meaning": "phía tây, hướng tây"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_hanzi01",
+    "character": "四",
+    "char_type": "independent",
+    "pinyin": "sì",
+    "meaning": "số 4",
+    "stroke_count": 5,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 4."
+    ],
+    "examples": [
+      {
+        "word": "四",
+        "pinyin": "sì",
+        "meaning": "bốn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_hanzi02",
+    "character": "五",
+    "char_type": "independent",
+    "pinyin": "wǔ",
+    "meaning": "số 5",
+    "stroke_count": 4,
+    "radical": "二",
+    "radical_info": null,
+    "notes": [
+      "Biểu thị số lượng 5."
+    ],
+    "examples": [
+      {
+        "word": "五",
+        "pinyin": "wǔ",
+        "meaning": "năm (5)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_hanzi03",
+    "character": "书",
+    "char_type": "independent",
+    "pinyin": "shū",
+    "meaning": "viết chữ, sách",
+    "stroke_count": 4,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [
+      "Ban đầu chỉ hành động chấm bút lông vào trong nghiên mực để viết, ngày nay có nghĩa là viết chữ, sách."
+    ],
+    "examples": [
+      {
+        "word": "书",
+        "pinyin": "shū",
+        "meaning": "sách"
+      },
+      {
+        "word": "秘书",
+        "pinyin": "mìshū",
+        "meaning": "thư ký"
+      },
+      {
+        "word": "图书馆",
+        "pinyin": "túshūguǎn",
+        "meaning": "thư viện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_hanzi01",
+    "character": "少",
+    "char_type": "independent",
+    "pinyin": "shǎo",
+    "meaning": "ít",
+    "stroke_count": 4,
+    "radical": "小",
+    "radical_info": null,
+    "notes": [
+      "Diễn tả số lượng không nhiều hay quy mô nhỏ, trái nghĩa với 多 (nhiều)."
+    ],
+    "examples": [
+      {
+        "word": "多少",
+        "pinyin": "duōshao",
+        "meaning": "bao nhiêu"
+      },
+      {
+        "word": "不少",
+        "pinyin": "bù shǎo",
+        "meaning": "không ít, khá nhiều"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_hanzi02",
+    "character": "个",
+    "char_type": "independent",
+    "pinyin": "gè",
+    "meaning": "lượng từ",
+    "stroke_count": 3,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [
+      "Ban đầu chỉ một cá nhân, là đơn vị độc lập nhỏ nhất, ngày nay trở thành lượng từ."
+    ],
+    "examples": [
+      {
+        "word": "个",
+        "pinyin": "gè",
+        "meaning": "cái, chiếc (lượng từ phổ biến)"
+      },
+      {
+        "word": "个子",
+        "pinyin": "gèzi",
+        "meaning": "vóc dáng, thân hình"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_hanzi01",
+    "character": "在",
+    "char_type": "independent",
+    "pinyin": "zài",
+    "meaning": "sống, sống sót, tồn tại",
+    "stroke_count": 6,
+    "radical": "土",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống cây cỏ đâm chồi trên mặt đất."
+    ],
+    "examples": [
+      {
+        "word": "在",
+        "pinyin": "zài",
+        "meaning": "ở, tại; đang"
+      },
+      {
+        "word": "现在",
+        "pinyin": "xiànzài",
+        "meaning": "bây giờ, hiện tại"
+      },
+      {
+        "word": "正在",
+        "pinyin": "zhèngzài",
+        "meaning": "đang"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_hanzi02",
+    "character": "子",
+    "char_type": "independent",
+    "pinyin": "zǐ",
+    "meaning": "trẻ sơ sinh",
+    "stroke_count": 3,
+    "radical": "子",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là trẻ sơ sinh, nay mang nhiều nghĩa khác, ví dụ 儿子 (con trai), 电子 (điện tử)."
+    ],
+    "examples": [
+      {
+        "word": "杯子",
+        "pinyin": "bēizi",
+        "meaning": "cốc, ly"
+      },
+      {
+        "word": "椅子",
+        "pinyin": "yǐzi",
+        "meaning": "ghế"
+      },
+      {
+        "word": "儿子",
+        "pinyin": "érzi",
+        "meaning": "con trai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_hanzi03",
+    "character": "工",
+    "char_type": "independent",
+    "pinyin": "gōng",
+    "meaning": "thước cuộn của thợ thủ công",
+    "stroke_count": 3,
+    "radical": "工",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống thước cuộn của thợ thủ công, nay mang nhiều nghĩa khác, ví dụ 工人 (công nhân), 工作 (làm việc; công việc)."
+    ],
+    "examples": [
+      {
+        "word": "工作",
+        "pinyin": "gōngzuò",
+        "meaning": "làm việc; công việc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_hanzi01",
+    "character": "上",
+    "char_type": "independent",
+    "pinyin": "shàng",
+    "meaning": "chỗ cao, phía trên",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Nét ngang dài bên dưới chỉ ranh giới, nét ngang ngắn chỉ vị trí phía trên."
+    ],
+    "examples": [
+      {
+        "word": "上",
+        "pinyin": "shàng",
+        "meaning": "trên"
+      },
+      {
+        "word": "上午",
+        "pinyin": "shàngwǔ",
+        "meaning": "buổi sáng"
+      },
+      {
+        "word": "早上",
+        "pinyin": "zǎoshang",
+        "meaning": "buổi sáng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_hanzi02",
+    "character": "下",
+    "char_type": "independent",
+    "pinyin": "xià",
+    "meaning": "chỗ thấp, phía dưới",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Là từ trái nghĩa của 上."
+    ],
+    "examples": [
+      {
+        "word": "下午",
+        "pinyin": "xiàwǔ",
+        "meaning": "buổi chiều"
+      },
+      {
+        "word": "下面",
+        "pinyin": "xiàmiàn",
+        "meaning": "phía dưới, bên dưới"
+      },
+      {
+        "word": "下雨",
+        "pinyin": "xiàyǔ",
+        "meaning": "mưa, đổ mưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_hanzi03",
+    "character": "本",
+    "char_type": "independent",
+    "pinyin": "běn",
+    "meaning": "gốc cây, cội nguồn, căn nguyên",
+    "stroke_count": 5,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Bên dưới chữ 木 (cây) thêm một chấm tròn, nghĩa gốc là gốc cây, về sau thêm nghĩa mở rộng là cội nguồn, căn nguyên."
+    ],
+    "examples": [
+      {
+        "word": "本",
+        "pinyin": "běn",
+        "meaning": "quyển, cuốn (lượng từ cho sách)"
+      },
+      {
+        "word": "笔记本(电脑)",
+        "pinyin": "bǐjìběn (diànnǎo)",
+        "meaning": "máy tính xách tay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_hanzi04",
+    "character": "末",
+    "char_type": "independent",
+    "pinyin": "mò",
+    "meaning": "ngọn cây; không cơ bản, thứ yếu",
+    "stroke_count": 5,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là phần ngọn cây, ngày nay mang nghĩa không cơ bản, thứ yếu."
+    ],
+    "examples": [
+      {
+        "word": "周末",
+        "pinyin": "zhōumò",
+        "meaning": "cuối tuần"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_hanzi01",
+    "character": "午",
+    "char_type": "independent",
+    "pinyin": "wǔ",
+    "meaning": "ngọ (11 giờ đến 13 giờ)",
+    "stroke_count": 4,
+    "radical": "十",
+    "radical_info": null,
+    "notes": [
+      "Chỉ khoảng thời gian từ 11 giờ đến 13 giờ."
+    ],
+    "examples": [
+      {
+        "word": "下午",
+        "pinyin": "xiàwǔ",
+        "meaning": "buổi chiều"
+      },
+      {
+        "word": "中午",
+        "pinyin": "zhōngwǔ",
+        "meaning": "buổi trưa"
+      },
+      {
+        "word": "上午",
+        "pinyin": "shàngwǔ",
+        "meaning": "buổi sáng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_hanzi02",
+    "character": "电",
+    "char_type": "independent",
+    "pinyin": "diàn",
+    "meaning": "điện",
+    "stroke_count": 5,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [
+      "Ban đầu chỉ tia chớp ngoằn ngoèo xuất hiện trên bầu trời khi có mưa. Điện là hiện tượng vật lý và cũng là một loại năng lượng."
+    ],
+    "examples": [
+      {
+        "word": "电脑",
+        "pinyin": "diànnǎo",
+        "meaning": "máy tính"
+      },
+      {
+        "word": "电影",
+        "pinyin": "diànyǐng",
+        "meaning": "phim, điện ảnh"
+      },
+      {
+        "word": "电视",
+        "pinyin": "diànshì",
+        "meaning": "ti-vi, truyền hình"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_hanzi01",
+    "character": "天",
+    "char_type": "independent",
+    "pinyin": "tiān",
+    "meaning": "bầu trời",
+    "stroke_count": 4,
+    "radical": "大",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là đỉnh đầu, sau này chỉ bầu trời, trái nghĩa với 地 (mặt đất)."
+    ],
+    "examples": [
+      {
+        "word": "今天",
+        "pinyin": "jīntiān",
+        "meaning": "hôm nay"
+      },
+      {
+        "word": "昨天",
+        "pinyin": "zuótiān",
+        "meaning": "hôm qua"
+      },
+      {
+        "word": "明天",
+        "pinyin": "míngtiān",
+        "meaning": "ngày mai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_hanzi02",
+    "character": "气",
+    "char_type": "independent",
+    "pinyin": "qì",
+    "meaning": "khí",
+    "stroke_count": 4,
+    "radical": "气",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng hơi giống chữ 三. Khí là dạng vật chất không có hình dạng, thể tích nhất định, phân tán tự do."
+    ],
+    "examples": [
+      {
+        "word": "不客气",
+        "pinyin": "bú kèqi",
+        "meaning": "đừng khách sáo, không có gì"
+      },
+      {
+        "word": "天气",
+        "pinyin": "tiānqì",
+        "meaning": "thời tiết"
+      },
+      {
+        "word": "生气",
+        "pinyin": "shēng qì",
+        "meaning": "giận, tức giận"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_hanzi03",
+    "character": "雨",
+    "char_type": "independent",
+    "pinyin": "yǔ",
+    "meaning": "mưa",
+    "stroke_count": 8,
+    "radical": "雨",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống những giọt nước từ trên trời rơi xuống. Mưa là một hiện tượng tự nhiên."
+    ],
+    "examples": [
+      {
+        "word": "下雨",
+        "pinyin": "xiàyǔ",
+        "meaning": "mưa, đổ mưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_hanzi01",
+    "character": "日",
+    "char_type": "independent",
+    "pinyin": "rì",
+    "meaning": "mặt trời",
+    "stroke_count": 4,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [
+      "Hình vẽ mặt trời. Nghĩa gốc là mặt trời."
+    ],
+    "examples": [
+      {
+        "word": "生日",
+        "pinyin": "shēngrì",
+        "meaning": "sinh nhật"
+      },
+      {
+        "word": "日",
+        "pinyin": "rì",
+        "meaning": "ngày"
+      },
+      {
+        "word": "节日",
+        "pinyin": "jiérì",
+        "meaning": "ngày lễ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_hanzi02",
+    "character": "目",
+    "char_type": "independent",
+    "pinyin": "mù",
+    "meaning": "mắt",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Hình vẽ con mắt. Nghĩa gốc là mắt."
+    ],
+    "examples": [
+      {
+        "word": "节目",
+        "pinyin": "jiémù",
+        "meaning": "chương trình (truyền hình)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_hanzi03",
+    "character": "习",
+    "char_type": "independent",
+    "pinyin": "xí",
+    "meaning": "tập (ôn luyện)",
+    "stroke_count": 3,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là hành động ôn luyện nhiều lần sau khi học (学) để đạt trình độ thành thạo. Ngày nay nghĩa của 习 và 学 không có sự khác biệt."
+    ],
+    "examples": [
+      {
+        "word": "学习",
+        "pinyin": "xuéxí",
+        "meaning": "học, học tập"
+      },
+      {
+        "word": "复习",
+        "pinyin": "fùxí",
+        "meaning": "ôn tập"
+      },
+      {
+        "word": "习惯",
+        "pinyin": "xíguàn",
+        "meaning": "quen; thói quen"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_hanzi01",
+    "character": "开",
+    "char_type": "independent",
+    "pinyin": "kāi",
+    "meaning": "mở, ra",
+    "stroke_count": 4,
+    "radical": "廾",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống hai tay đang kéo chốt cửa, nghĩa gốc là rút chốt cửa ra và mở cánh cửa đang đóng. Ngày nay có nhiều nghĩa, ví dụ 开车 (lái xe), 开花 (ra hoa)."
+    ],
+    "examples": [
+      {
+        "word": "开",
+        "pinyin": "kāi",
+        "meaning": "lái (xe), mở"
+      },
+      {
+        "word": "开始",
+        "pinyin": "kāishǐ",
+        "meaning": "bắt đầu"
+      },
+      {
+        "word": "离开",
+        "pinyin": "lí kāi",
+        "meaning": "rời khỏi, tách khỏi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_hanzi02",
+    "character": "车",
+    "char_type": "independent",
+    "pinyin": "chē",
+    "meaning": "xe, phương tiện giao thông",
+    "stroke_count": 4,
+    "radical": "车",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống một loại dụng cụ được gắn bánh xe ở hai bên. Nghĩa gốc là một loại vũ khí có bánh xe. Ngày nay chỉ phương tiện giao thông vận tải trên đất liền, ví dụ 出租车 (taxi), 火车 (tàu hỏa)."
+    ],
+    "examples": [
+      {
+        "word": "车",
+        "pinyin": "chē",
+        "meaning": "xe"
+      },
+      {
+        "word": "出租车",
+        "pinyin": "chūzūchē",
+        "meaning": "xe taxi"
+      },
+      {
+        "word": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "xe đạp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_hanzi03",
+    "character": "回",
+    "char_type": "independent",
+    "pinyin": "huí",
+    "meaning": "về, trở về",
+    "stroke_count": 6,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [
+      "Hình dạng giống dòng nước uốn quanh, nghĩa gốc là xoay tròn, sau mang nghĩa là về, trở về."
+    ],
+    "examples": [
+      {
+        "word": "回",
+        "pinyin": "huí",
+        "meaning": "về, quay lại"
+      },
+      {
+        "word": "回来",
+        "pinyin": "huílái",
+        "meaning": "quay về, trở lại"
+      },
+      {
+        "word": "回答",
+        "pinyin": "huídá",
+        "meaning": "trả lời"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_hanzi01",
+    "character": "年",
+    "char_type": "independent",
+    "pinyin": "nián",
+    "meaning": "năm",
+    "stroke_count": 6,
+    "radical": "干",
+    "radical_info": null,
+    "notes": [
+      "Nghĩa gốc là chở thóc lúa đã thu hoạch về nhà, nay chỉ đơn vị thời gian."
+    ],
+    "examples": [
+      {
+        "word": "今年",
+        "pinyin": "jīnnián",
+        "meaning": "năm nay"
+      },
+      {
+        "word": "年",
+        "pinyin": "nián",
+        "meaning": "năm"
+      },
+      {
+        "word": "去年",
+        "pinyin": "qùnián",
+        "meaning": "năm ngoái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_hanzi02",
+    "character": "出",
+    "char_type": "independent",
+    "pinyin": "chū",
+    "meaning": "ra, đi ra",
+    "stroke_count": 5,
+    "radical": "凵",
+    "radical_info": null,
+    "notes": [
+      "Hình vẽ bàn chân rời đi, nay có nghĩa là ra, đi ra."
+    ],
+    "examples": [
+      {
+        "word": "出租车",
+        "pinyin": "chūzūchē",
+        "meaning": "xe taxi"
+      },
+      {
+        "word": "出院",
+        "pinyin": "chūyuàn",
+        "meaning": "xuất viện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_hanzi03",
+    "character": "飞",
+    "char_type": "independent",
+    "pinyin": "fēi",
+    "meaning": "bay",
+    "stroke_count": 3,
+    "radical": "飞",
+    "radical_info": null,
+    "notes": [
+      "Hình vẽ đôi cánh chim tung bay trên bầu trời, nghĩa gốc là hoạt động bay lượn của loài chim, côn trùng, nay có nghĩa chung là bay trên trời, nhanh chóng."
+    ],
+    "examples": [
+      {
+        "word": "飞机",
+        "pinyin": "fēijī",
+        "meaning": "máy bay"
+      },
+      {
+        "word": "起飞",
+        "pinyin": "qǐfēi",
+        "meaning": "cất cánh (máy bay)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  }
+]

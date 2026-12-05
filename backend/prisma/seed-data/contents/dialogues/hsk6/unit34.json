@@ -1,0 +1,86 @@
+[
+  {
+    "dialogue_id": "hsk6_unit34_dialogue01",
+    "title": "Người sinh ra vì văn vật",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "几十年前，北京街头远不及今天繁华。清晨，朝霞还没铺满天空，一位衣着朴素、性情温和的老人，坐着一路颠簸的公共汽车去上班。到站了，他慢慢地从车上走下来，走过他熟悉的大街小巷，步行到故宫博物院。他就是著名的古陶瓷收藏家、鉴定家孙瀛洲。",
+        "pinyin": "Jǐshí nián qián, Běijīng jiētóu yuǎn bùjí jīntiān fánhuá. Qīngchén, zhāoxiá hái méi pūmǎn tiānkōng, yí wèi yīzhuó pǔsù, xìngqíng wēnhé de lǎorén, zuòzhe yílù diānbǒ de gōnggòng qìchē qù shàngbān. Dàozhàn le, tā mànmàn de cóng chē shang zǒu xiàlái, zǒuguò tā shúxi de dàjiē-xiǎoxiàng, bùxíng dào Gùgōng Bówùyuàn. Tā jiù shì zhùmíng de gǔ táocí shōucángjiā, jiàndìngjiā Sūn Yíngzhōu.",
+        "meaning": "Mấy chục năm trước, đường phố Bắc Kinh còn kém xa vẻ phồn hoa như ngày nay. Sáng sớm, ráng đông còn chưa phủ kín bầu trời, một cụ già ăn mặc giản dị, tính tình điềm đạm ngồi trên chuyến xe buýt xóc nảy suốt dọc đường để đi làm. Đến bến rồi, cụ chầm chậm bước xuống xe, đi qua những con phố lớn ngõ nhỏ quen thuộc, đi bộ tới Viện Bảo tàng Cố Cung. Cụ chính là nhà sưu tầm, nhà giám định gốm sứ cổ nổi tiếng Tôn Doanh Châu."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "对于孙瀛洲和他的家人来说，1956年是个值得记忆的年头，那一年孙瀛洲将自己精心收藏的3000余件文物无偿赠送给了故宫博物院，其中的斗彩三秋杯更是格外引人注目。",
+        "pinyin": "Duìyú Sūn Yíngzhōu hé tā de jiārén lái shuō, yījiǔwǔliù nián shì ge zhídé jìyì de niántóu, nà yì nián Sūn Yíngzhōu jiāng zìjǐ jīngxīn shōucáng de sānqiān yú jiàn wénwù wúcháng zèngsòng gěi le Gùgōng Bówùyuàn, qízhōng de dòucǎi sānqiūbēi gèng shì géwài yǐnrén-zhùmù.",
+        "meaning": "Đối với Tôn Doanh Châu và gia đình cụ mà nói, năm 1956 là một năm đáng ghi nhớ, năm đó Tôn Doanh Châu đã hiến tặng vô điều kiện hơn 3.000 hiện vật văn hóa do mình dày công sưu tầm cho Viện Bảo tàng Cố Cung, trong đó chiếc chén đấu thải tam thu lại càng thu hút sự chú ý đặc biệt của mọi người."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "孙瀛洲的女儿孙女士至今仍记得当年的情景。那些日子，家里人来人往，络绎不绝，人们忙着对捐献的文物登记造册，之后，故宫的同志就该来打包装箱了。那晚，父亲把全家叫到一起，从准备捐出的几百盒珍贵文物中找出一个精致的小盒子，取出两个小瓷杯给全家看。他说这是咱家最值钱的东西，故宫里也没有，明天就捐给故宫了，今天让你们看看。父亲说话时脸上充满了自豪。",
+        "pinyin": "Sūn Yíngzhōu de nǚ'ér Sūn nǚshì zhìjīn réng jìde dāngnián de qíngjǐng. Nàxiē rìzi, jiālǐ rénlái-rénwǎng, luòyì-bùjué, rénmen mángzhe duì juānxiàn de wénwù dēngjì zàocè, zhīhòu, Gùgōng de tóngzhì jiù gāi lái dǎbāo zhuāngxiāng le. Nà wǎn, fùqin bǎ quánjiā jiào dào yìqǐ, cóng zhǔnbèi juānchū de jǐbǎi hé zhēnguì wénwù zhōng zhǎochū yí ge jīngzhì de xiǎo hézi, qǔchū liǎng ge xiǎo cíbēi gěi quánjiā kàn. Tā shuō zhè shì zán jiā zuì zhíqián de dōngxi, Gùgōng lǐ yě méiyǒu, míngtiān jiù juān gěi Gùgōng le, jīntiān ràng nǐmen kànkan. Fùqin shuōhuà shí liǎnshang chōngmǎn le zìháo.",
+        "meaning": "Con gái của Tôn Doanh Châu là bà Tôn đến nay vẫn còn nhớ như in cảnh tượng năm đó. Những ngày ấy, trong nhà người ra kẻ vào nườm nượp không ngớt, mọi người bận rộn đăng ký lập danh sách các văn vật quyên góp, sau đó, các đồng chí ở Cố Cung sẽ đến đóng gói vào thùng. Tối hôm đó, người cha gọi cả nhà quây quần lại, tìm trong mấy trăm chiếc hộp đựng văn vật quý giá chuẩn bị hiến tặng ra một chiếc hộp nhỏ tinh xảo, lấy ra hai chiếc chén sứ nhỏ cho cả nhà xem. Ông nói đây là món đồ đáng giá nhất của nhà ta, ngay cả trong Cố Cung cũng không có, ngày mai là hiến tặng cho Cố Cung rồi, hôm nay cho các con xem qua. Khi người cha nói chuyện, trên gương mặt tràn đầy niềm tự hào."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "大家专注地看着父亲手里那对造型秀巧，杯体轻灵、洁白的斗彩瓷杯：杯体色调柔和宁静，搭配的图案是两只在山石花草间飞舞的蝴蝶，淡雅清爽，赏心悦目。相传这对杯子是当年皇帝专门下旨烧制的，不是烧给皇后，而是烧给一位爱妃。当时共烧成5对，选出这一对后，其余4对全部销毁，并将烧制杯子的手艺人处死，烧制工艺就此失传，而这对凝聚着先人智慧结晶的杯子也就成了存世孤品。",
+        "pinyin": "Dàjiā zhuānzhù de kànzhe fùqin shǒulǐ nà duì zàoxíng xiùqiǎo, bēitǐ qīnglíng, jiébái de dòucǎi cíbēi: bēitǐ sèdiào róuhé níngjìng, dāpèi de tú'àn shì liǎng zhī zài shānshí huācǎo jiān fēiwǔ de húdié, dànyǎ qīngshuǎng, shǎngxīn-yuèmù. Xiāngchuán zhè duì bēizi shì dāngnián huángdì zhuānmén xiàzhǐ shāozhì de, bú shì shāo gěi huánghòu, ér shì shāo gěi yí wèi àifēi. Dāngshí gòng shāochéng wǔ duì, xuǎnchū zhè yí duì hòu, qíyú sì duì quánbù xiāohuǐ, bìng jiāng shāozhì bēizi de shǒuyìrén chǔsǐ, shāozhì gōngyì jiùcǐ shīchuán, ér zhè duì níngjùzhe xiānrén zhìhuì jiéjīng de bēizi yě jiù chéng le cúnshì gūpǐn.",
+        "meaning": "Mọi người chăm chú nhìn cặp chén sứ đấu thải trên tay người cha có tạo hình thanh tú khéo léo, thân chén nhẹ nhàng thanh thoát, trắng ngần: tông màu thân chén dịu dàng tĩnh lặng, hoa văn phối kèm là hai chú bướm đang bay lượn giữa non bộ hoa cỏ, trang nhã thanh thoát, đẹp mắt vui lòng. Tương truyền cặp chén này là do hoàng đế năm xưa chuyên biệt hạ chỉ nung chế, không phải nung cho hoàng hậu, mà là nung tặng cho một vị ái phi. Lúc bấy giờ nung thành công tất cả 5 cặp, sau khi chọn ra cặp này thì 4 cặp còn lại đều bị tiêu hủy toàn bộ, đồng thời xử tử người thợ thủ công đã nung chế chén, kỹ nghệ nung chế từ đó thất truyền, còn cặp chén kết tinh trí tuệ của người xưa này cũng trở thành độc bản duy nhất còn tồn tại trên đời."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "也许有人要问，这孙瀛洲到底什么来历？家藏竟然如此丰厚？",
+        "pinyin": "Yěxǔ yǒurén yào wèn, zhè Sūn Yíngzhōu dàodǐ shénme láilì? Jiācáng jìngrán rúcǐ fēnghòu?",
+        "meaning": "Có lẽ sẽ có người muốn hỏi, ông Tôn Doanh Châu này rốt cuộc có lai lịch thế nào? Gia tài cất giữ lại có thể phong phú đến vậy?"
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "孙瀛洲的籍贯是河北，他13岁到北京，在古玩店做学徒、伙计，之后做过采购、副经理。1923年他自己创业，开办了古玩店。由于经营有方，又收藏有大量珍贵文物，孙瀛洲在当时的古董经营者中很有威望。",
+        "pinyin": "Sūn Yíngzhōu de jíguàn shì Héběi, tā shísān suì dào Běijīng, zài gǔwándiàn zuò xuétú, huǒji, zhīhòu zuòguo cǎigòu, fù jīnglǐ. Yījiǔ'èrsān nián tā zìjǐ chuàngyè, kāibàn le gǔwándiàn. Yóuyú jīngyíng yǒufāng, yòu shōucáng yǒu dàliàng zhēnguì wénwù, Sūn Yíngzhōu zài dāngshí de gǔdǒng jīngyíngzhě zhōng hěn yǒu wēiwàng.",
+        "meaning": "Quê quán của Tôn Doanh Châu ở Hà Bắc, năm 13 tuổi ông lên Bắc Kinh, làm học việc, nhân viên ở tiệm đồ cổ, sau đó từng làm nhân viên thu mua, phó giám đốc. Năm 1923 ông tự lập nghiệp, mở một cửa tiệm đồ cổ. Nhờ kinh doanh khéo léo đúng cách, lại sưu tầm được số lượng lớn văn vật quý giá, Tôn Doanh Châu có uy tín rất lớn trong giới kinh doanh đồ cổ thời bấy giờ."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "孙女士感慨道，尽管当年家中私藏丰厚，但他们生活却非常简朴，甚至有些吝啬，举个例子吧，过年时孩子们吃的糖葫芦都是孙瀛洲自制的。他对孩子尚且如此，对自己的那份节俭也就不难想象了。可是，为了收购绝世珍品斗彩三秋杯，他却是不惜重金。正是这种对陶瓷执着的热爱，使孙瀛洲收藏了数量可观的陶瓷精品。",
+        "pinyin": "Sūn nǚshì gǎnkǎi dào, jǐnguǎn dāngnián jiāzhōng sīcáng fēnghòu, dàn tāmen shēnghuó què fēicháng jiǎnpǔ, shènzhì yǒuxiē lìnsè, jǔ ge lìzi ba, guònián shí háizimen chī de tánghúlu dōu shì Sūn Yíngzhōu zìzhì de. Tā duì háizi shàngqiě rúcǐ, duì zìjǐ de nà fèn jiéjiǎn yě jiù bù nán xiǎngxiàng le. Kěshì, wèile shōugòu juéshì zhēnpǐn dòucǎi sānqiūbēi, tā què shì bùxī zhòngjīn. Zhèng shì zhè zhǒng duì táocí zhízhuó de rè'ài, shǐ Sūn Yíngzhōu shōucáng le shùliàng kěguān de táocí jīngpǐn.",
+        "meaning": "Bà Tôn cảm khái nói, mặc dù năm xưa trong nhà cất giữ riêng rất nhiều báu vật, nhưng cuộc sống của họ lại vô cùng giản dị, thậm chí có phần tằn tiện, lấy một ví dụ nhé, dịp Tết kẹo hồ lô mà lũ trẻ ăn đều do tự tay Tôn Doanh Châu làm lấy. Đối với con cái ông còn như vậy, thì sự tiết kiệm đối với bản thân ông cũng không khó để tưởng tượng ra. Thế nhưng, để mua lại tuyệt thế trân phẩm chén đấu thải tam thu, ông lại chẳng tiếc chi ra số tiền khổng lồ. Chính tình yêu say mê bền bỉ đối với gốm sứ này đã giúp Tôn Doanh Châu sưu tầm được một số lượng đáng kể các tinh phẩm gốm sứ."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "孙瀛洲的子女们说，父亲来到这个世界好像只有一个神圣的使命——保护文物。他全身心投入到文物当中，生活在文物当中。有人问他们怎样看待当年父亲捐赠的义举？要是在今天，你们这些做家属的会支持父亲吗？他们回答：“今天我们也会拥护父亲的选择，就像父亲捐出这些文物不是为了表彰，不是为了荣誉，不是为了奖励，也没想得到什么称号一样，这些东西本就属于国家，属于全人类。”孙家后人很争气，他们不想沾父亲的光，父亲留给他们最大的财富就是高洁的品质。",
+        "pinyin": "Sūn Yíngzhōu de zǐnǚmen shuō, fùqin láidào zhège shìjiè hǎoxiàng zhǐ yǒu yí ge shénshèng de shǐmìng——bǎohù wénwù. Tā quánshēnxīn tóurù dào wénwù dāngzhōng, shēnghuó zài wénwù dāngzhōng. Yǒurén wèn tāmen zěnyàng kàndài dāngnián fùqin juānzèng de yìjǔ? Yàoshi zài jīntiān, nǐmen zhèxiē zuò jiāshǔ de huì zhīchí fùqin ma? Tāmen huídá: “Jīntiān wǒmen yě huì yōnghù fùqin de xuǎnzé, jiù xiàng fùqin juānchū zhèxiē wénwù bú shì wèile biǎozhāng, bú shì wèile róngyù, bú shì wèile jiǎnglì, yě méi xiǎng dédào shénme chēnghào yíyàng, zhèxiē dōngxi běn jiù shǔyú guójiā, shǔyú quán rénlèi.” Sūn jiā hòurén hěn zhēngqì, tāmen bù xiǎng zhān fùqin de guāng, fùqin liú gěi tāmen zuì dà de cáifù jiù shì gāojié de pǐnzhì.",
+        "meaning": "Các con của Tôn Doanh Châu nói, cha đến với thế giới này dường như chỉ mang một sứ mệnh thiêng liêng duy nhất — bảo vệ văn vật. Ông dồn toàn tâm toàn ý vào văn vật, sống giữa thế giới của văn vật. Có người hỏi họ nhìn nhận thế nào về nghĩa cử hiến tặng năm xưa của cha? Nếu ở vào ngày hôm nay, những người làm thân nhân như các vị có ủng hộ cha mình không? Họ trả lời: “Ngày hôm nay chúng tôi cũng sẽ ủng hộ lựa chọn của cha, giống như việc cha hiến tặng những văn vật này không phải để được tuyên dương, không phải vì danh dự, không phải vì khen thưởng, cũng chẳng nghĩ sẽ nhận được danh hiệu gì vậy, những thứ này vốn dĩ thuộc về đất nước, thuộc về toàn nhân loại.” Con cháu nhà họ Tôn rất có chí khí, họ không muốn dựa hơi thơm lây từ cha, tài sản lớn nhất mà người cha để lại cho họ chính là phẩm chất cao khiết."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "1956年，孙瀛洲受聘于故宫博物院从事古陶瓷研究、鉴定工作。他很乐意接受这份工作，工作中更是精益求精。孙瀛洲的弟子讲过这样一件事：一次，孙瀛洲让人们把不同时期的瓷器放在一起，其中当然有真品，也有仿品。他背过身，人们打乱摆放次序，他闭着眼睛，转过身来，只用手摸，就准确地一一说出了各件文物的朝代、名称。",
+        "pinyin": "Yījiǔwǔliù nián, Sūn Yíngzhōu shòupìn yú Gùgōng Bówùyuàn cóngshì gǔ táocí yánjiū, jiàndìng gōngzuò. Tā hěn lèyì jiēshòu zhè fèn gōngzuò, gōngzuò zhōng gèng shì jīngyì-qiújīng. Sūn Yíngzhōu de dìzǐ jiǎngguo zhèyàng yí jiàn shì: yí cì, Sūn Yíngzhōu ràng rénmen bǎ bùtóng shíqī de cíqì fàng zài yìqǐ, qízhōng dāngrán yǒu zhēnpǐn, yě yǒu fǎngpǐn. Tā bèiguò shēn, rénmen dǎluàn bǎifàng cìxù, tā bìzhe yǎnjing, zhuǎnguò shēn lái, zhǐ yòng shǒu mō, jiù zhǔnquè de yīyī shuōchū le gè jiàn wénwù de cháodài, míngchēng.",
+        "meaning": "Năm 1956, Tôn Doanh Châu nhận lời mời của Viện Bảo tàng Cố Cung đảm nhiệm công tác nghiên cứu và giám định gốm sứ cổ. Ông rất vui lòng nhận công việc này, trong công việc lại càng không ngừng trau dồi để đạt đến sự hoàn mỹ. Học trò của Tôn Doanh Châu từng kể lại một câu chuyện thế này: một lần, Tôn Doanh Châu bảo mọi người đặt đồ sứ của các thời kỳ khác nhau lại cùng một chỗ, trong đó đương nhiên có đồ thật, cũng có đồ mô phỏng. Ông quay lưng lại, mọi người xáo trộn thứ tự sắp xếp, ông nhắm mắt, xoay người lại, chỉ dùng tay sờ mà đã nói ra chính xác từng món một về triều đại và tên gọi của từng hiện vật."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn10",
+        "speaker": "Narrator",
+        "hanzi": "在历来假货泛滥的文物界，鉴定家孙瀛洲就是一张最有威信的名片。当代社会，被称为“专家”容易，称为“著名专家”也不难，但称得上“大家”的不多，孙瀛洲就是人心服口服的国家级别的“大家”。",
+        "pinyin": "Zài lìlái jiǎhuò fànlàn de wénwùjiè, jiàndìngjiā Sūn Yíngzhōu jiù shì yì zhāng zuì yǒu wēixìn de míngpiàn. Dāngdài shèhuì, bèi chēngwéi “zhuānjiā” róngyì, chēngwéi “zhùmíng zhuānjiā” yě bù nán, dàn chēngdeshàng “dàjiā” de bù duō, Sūn Yíngzhōu jiù shì rén xīnfú-kǒufú de guójiā jíbié de “dàjiā”.",
+        "meaning": "Trong giới cổ vật xưa nay vốn tràn lan hàng giả, nhà giám định Tôn Doanh Châu chính là một tấm danh thiếp có uy tín nhất. Trong xã hội đương đại, được gọi là “chuyên gia” thì dễ, gọi là “chuyên gia nổi tiếng” cũng không khó, nhưng xứng đáng với danh xưng “bậc thầy đại gia” thì chẳng có mấy người, Tôn Doanh Châu chính là bậc đại gia tầm cỡ quốc gia khiến mọi người tâm phục khẩu phục."
+      },
+      {
+        "turn_id": "hsk6_unit34_dialogue01_turn11",
+        "speaker": "Narrator",
+        "hanzi": "孙瀛洲在故宫博物院工作期间将一生所学毫无保留地传授给学生，培养出一批文物鉴定人才，有的已成为当今古陶瓷鉴定的泰斗。",
+        "pinyin": "Sūn Yíngzhōu zài Gùgōng Bówùyuàn gōngzuò qījiān jiāng yìshēng suǒ xué háowú bǎoliú de chuánshòu gěi xuéshēng, péiyǎng chū yì pī wénwù jiàndìng réncái, yǒude yǐ chéngwéi dāngjīn gǔ táocí jiàndìng de tàidǒu.",
+        "meaning": "Trong thời gian làm việc tại Viện Bảo tàng Cố Cung, Tôn Doanh Châu đã truyền thụ toàn bộ kiến thức cả đời học được cho học trò mà không hề giữ lại chút nào, đào tạo nên một lớp nhân tài giám định văn vật, có người nay đã trở thành bậc Thái Sơn Bắc Đẩu trong giới giám định gốm sứ cổ đương đại."
+      }
+    ]
+  }
+]

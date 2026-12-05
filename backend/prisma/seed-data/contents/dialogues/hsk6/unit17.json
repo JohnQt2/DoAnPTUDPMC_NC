@@ -1,0 +1,58 @@
+[
+  {
+    "dialogue_id": "hsk6_unit17_dialogue01",
+    "title": "Thế giới chậm rãi trong mắt các loài động vật nhỏ",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "你见过这样的场面吗？有人端来一个盛着菜的盘子，立刻飞来一只东张西望的苍蝇，企图落在盘子上，人动手去打，却总是打不中。有人纳闷儿，猫为什么能快速跳跃起来，瞄准都不用，一下就能拍到苍蝇？科学家这样解释：在苍蝇眼里，人类自认为闪电般快速的一拍，只是个慢动作而已。",
+        "pinyin": "Nǐ jiànguo zhèyàng de chǎngmiàn ma? Yǒurén duānlái yí ge chéngzhe cài de pánzi, lìkè fēilái yì zhī dōngzhāng-xīwàng de cāngying, qǐtú luò zài pánzi shang, rén dòngshǒu qù dǎ, què zǒngshì dǎbuzhòng. Yǒurén nàmènr, māo wèishénme néng kuàisù tiàoyuè qǐlái, miáozhǔn dōu búyòng, yíxià jiù néng pāidào cāngying? Kēxuéjiā zhèyàng jiěshì: Zài cāngying yǎnlǐ, rénlèi zì rènwéi shǎndiàn bān kuàisù de yì pāi, zhǐshì ge màndòngzuò éryǐ.",
+        "meaning": "Bạn đã từng thấy cảnh tượng như thế này chưa? Có người bưng tới một đĩa đựng thức ăn, lập tức có một con ruồi ngó nghiêng bay đến, định đậu lên chiếc đĩa, người ta giơ tay ra đập nhưng mãi vẫn không trúng. Có người lấy làm khó hiểu, tại sao con mèo có thể nhanh chóng nhảy bật lên, chẳng cần nhắm chuẩn mà chỉ một phát đã vồ được con ruồi? Các nhà khoa học giải thích thế này: Trong mắt loài ruồi, cú đập nhanh như chớp mà loài người tự cho là vậy thực chất chỉ là một động tác quay chậm mà thôi."
+      },
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "有研究表明，昆虫这样的小动物，一秒钟之内接收的信息量，比人类等体型大的生物多得多。如果你观察一下鸽子就会发现，当它的视线扫过周边时，它在微微颤抖，看上去好像体内有另外一个钟表，走得比我们快好几倍。确切地说，在小动物看来，人类反应迟钝、动作迟缓，它们看人类，就像人类看庞大、笨拙的大象。",
+        "pinyin": "Yǒu yánjiū biǎomíng, kūnchóng zhèyàng de xiǎodòngwù, yì miǎozhōng zhīnèi jiēshōu de xìnxīliàng, bǐ rénlèi děng tǐxíng dà de shēngwù duō de duō. Rúguǒ nǐ guānchá yíxià gēzi jiù huì fāxiàn, dāng tā de shìxiàn sǎoguò zhōubiān shí, tā zài wēiwēi chàndǒu, kàn shangqu hǎoxiàng tǐnèi yǒu lìngwài yí ge zhōngbiǎo, zǒu de bǐ wǒmen kuài hǎo jǐ bèi. Quèqiè de shuō, zài xiǎodòngwù kànlái, rénlèi fǎnyìng chídùn, dòngzuò chíhuǎn, tāmen kàn rénlèi, jiù xiàng rénlèi kàn pángdà, bènzhuō de dàxiàng.",
+        "meaning": "Có nghiên cứu chỉ ra rằng, những loài động vật nhỏ như côn trùng, lượng thông tin tiếp nhận trong vòng một giây nhiều hơn hẳn so với các sinh vật có kích thước cơ thể lớn như loài người. Nếu bạn quan sát chim bồ câu một chút sẽ phát hiện ra, khi ánh mắt nó quét qua xung quanh, nó đang khẽ run rẩy, trông giống như bên trong cơ thể có một chiếc đồng hồ khác, chạy nhanh hơn chúng ta gấp mấy lần. Nói một cách chính xác thì, dưới góc nhìn của các loài động vật nhỏ, con người phản ứng chậm chạp, động tác lề mề, chúng nhìn con người cũng giống như con người nhìn những chú voi khổng lồ, vụng về vậy."
+      },
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "为了量化这种看不见、摸不着的视觉感知，科研人员采用了临界闪光频率的办法。“临界闪光频率”简称“CFF (Critical Flicker Frequency)”，比方说，当一个间隔频率较低的光刺激我们的眼睛时，我们看到的是一明一暗的闪烁，随着光刺激间隔的缩短，我们的视力感到的就会是一个连续的光。CFF值反映的就是眼睛处理光线的速度。处理速度越快，CFF值就越高。",
+        "pinyin": "Wèile liànghuà zhè zhǒng kànbujiàn, mōbuzháo de shìjué gǎnzhī, kēyán rényuán cǎiyòng le línjiè shǎnguāng pínlǜ de bànfǎ. “Línjiè shǎnguāng pínlǜ” jiǎnchēng “CFF (Critical Flicker Frequency)”, bǐfang shuō, dāng yí ge jiàngé pínlǜ jiào dī de guāng cìjī wǒmen de yǎnjing shí, wǒmen kàndào de shì yì míng yí àn de shǎnshuò, suízhe guāng cìjī jiàngé de suōduǎn, wǒmen de shìlì gǎndào de jiù huì shì yí ge liánxù de guāng. CFF zhí fǎnyìng de jiù shì yǎnjing chǔlǐ guāngxiàn de sùdù. Chǔlǐ sùdù yuè kuài, CFF zhí jiù yuè gāo.",
+        "meaning": "Để định lượng cảm nhận thị giác vô hình, không thể sờ nắm này, các nhân viên nghiên cứu khoa học đã áp dụng phương pháp tần số nhấp nháy tới hạn. “Tần số nhấp nháy tới hạn” viết tắt là “CFF (Critical Flicker Frequency)”, ví dụ như, khi một nguồn sáng có tần số ngắt quãng tương đối thấp kích thích vào mắt chúng ta, thứ chúng ta nhìn thấy là sự nhấp nháy lúc sáng lúc tối, cùng với việc khoảng cách ngắt quãng của kích thích ánh sáng rút ngắn lại, thị lực của chúng ta sẽ cảm nhận được một luồng sáng liên tục. Chỉ số CFF phản ánh chính tốc độ xử lý ánh sáng của mắt. Tốc độ xử lý càng nhanh thì chỉ số CFF càng cao."
+      },
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "人眼的CFF为60HZ左右，狗，哦，我们姑且换一个文雅的称呼吧，犬的CFF为80HZ。在犬的眼里，电视画面不是连续的，而是一系列静止图像的迅速变换。苍蝇的CFF高达250HZ，对视觉刺激的反应速度是人眼的4倍。",
+        "pinyin": "Rényǎn de CFF wéi liùshí hèzī zuǒyòu, gǒu, ò, wǒmen gūqiě huàn yí ge wényǎ de chēnghu ba, quǎn de CFF wéi bāshí hèzī. Zài quǎn de yǎnlǐ, diànshì huàmiàn bú shì liánxù de, ér shì yí xìliè jìngzhǐ túxiàng de xùnsù biànhuàn. Cāngying de CFF gāodá èrbǎi wǔshí hèzī, duì shìjué cìjī de fǎnyìng sùdù shì rényǎn de sì bèi.",
+        "meaning": "Chỉ số CFF của mắt người là khoảng 60Hz, chó, ồ, chúng ta tạm thời đổi sang một cách gọi nhã nhặn hơn nhé, chỉ số CFF của loài khuyển là 80Hz. Trong mắt loài khuyển, hình ảnh trên tivi không hề liên tục, mà là sự chuyển đổi nhanh chóng của một loạt các bức ảnh tĩnh. Chỉ số CFF của ruồi lên tới 250Hz, tốc độ phản ứng với các kích thích thị giác gấp 4 lần mắt người."
+      },
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "有科学家推论，物种的CFF与其本身的体重和新陈代谢速率有关。体型越小，信号传达到大脑所需时间越短；新陈代谢速率越高，说明传递过程有更充足的能量支持。在论证这一推论时，科学家筛选出34种动物，把它们的典型体重、代谢速率和CFF标记在同一张图表中，变量显示出了显著的相关性。在科学家的研究中，CFF值名次最靠前的是松鼠。",
+        "pinyin": "Yǒu kēxuéjiā tuīlùn, wùzhǒng de CFF yǔ qí běnshēn de tǐzhòng hé xīnchén-dàixiè sùlǜ yǒuguān. Tǐxíng yuè xiǎo, xìnhào chuándá dào dànǎo suǒ xū shíjiān yuè duǎn; xīnchén-dàixiè sùlǜ yuè gāo, shuōmíng chuándì guòchéng yǒu gèng chōngzú de néngliàng zhīchí. Zài lùnzhèng zhè yì tuīlùn shí, kēxuéjiā shāixuǎn chū sānshísì zhǒng dòngwù, bǎ tāmen de diǎnxíng tǐzhòng, dàixiè sùlǜ hé CFF biāojì zài tóng yì zhāng túbiǎo zhōng, biànliàng xiǎnshì chū le xiǎnzhù de xiāngguānxìng. Zài kēxuéjiā de yánjiū zhōng, CFF zhí míngcì zuì kàoqián de shì sōngshǔ.",
+        "meaning": "Có nhà khoa học suy luận rằng, chỉ số CFF của một loài có liên quan đến trọng lượng cơ thể và tốc độ trao đổi chất của chính loài đó. Kích thước cơ thể càng nhỏ, thời gian cần thiết để tín hiệu truyền tới đại não càng ngắn; tốc độ trao đổi chất càng cao, chứng tỏ quá trình truyền tải có nguồn năng lượng hỗ trợ càng dồi dào. Khi chứng minh suy luận này, các nhà khoa học đã sàng lọc ra 34 loài động vật, đánh dấu trọng lượng cơ thể điển hình, tốc độ trao đổi chất và chỉ số CFF của chúng lên cùng một biểu đồ, các biến số đã cho thấy mối tương quan rõ rệt. Trong nghiên cứu của các nhà khoa học, loài đứng đầu bảng xếp hạng chỉ số CFF là sóc."
+      },
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "我们也许曾经发出过这样的感慨：看似渺小的苍蝇既然能躲过人类的攻击，势必有其过人之处。确实，它们没有博大精深的思想，不能进行深奥的思考，对强大的对手无能为力，但对外部环境能迅速做出判断，使它们有了更多的生存机会，这一优势真的实惠极了。",
+        "pinyin": "Wǒmen yěxǔ céngjīng fāchūguo zhèyàng de gǎnkǎi: Kànsì miǎoxiǎo de cāngying jìrán néng duǒguò rénlèi de gōngjī, shìbì yǒu qí guòrén zhī chù. Quèshí, tāmen méiyǒu bódà-jīngshēn de sīxiǎng, bù néng jìnxíng shēn'ào de sīkǎo, duì qiángdà de duìshǒu wúnéngwéilì, dàn duì wàibù huánjìng néng xùnsù zuòchū pànduàn, shǐ tāmen yǒu le gèng duō de shēngcún jīhuì, zhè yí yōushì zhēnde shíhuì jí le.",
+        "meaning": "Có lẽ chúng ta đã từng thốt lên lời cảm khái thế này: Loài ruồi tưởng chừng nhỏ bé mà lại có thể né được đòn tấn công của con người, ắt hẳn phải có điểm hơn người. Quả thực, chúng không có tư tưởng uyên thâm bác đại, không thể tiến hành những suy nghĩ sâu xa, bất lực trước những đối thủ hùng mạnh, nhưng việc có thể nhanh chóng đưa ra phán đoán đối với môi trường bên ngoài giúp chúng có nhiều cơ hội sinh tồn hơn, ưu thế này thực sự vô cùng thiết thực."
+      },
+      {
+        "turn_id": "hsk6_unit17_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "信息处理速度上的差别，也是小动物看上去更敏捷的原因。小猫小狗甚至小孩儿，总显得比成年个体更为好动和焦急，其实对于他们，这只是个悠闲的速度。",
+        "pinyin": "Xìnxī chǔlǐ sùdù shang de chābié, yě shì xiǎodòngwù kàn shangqu gèng mǐnjié de yuányīn. Xiǎomāo xiǎogǒu shènzhì xiǎoháir, zǒng xiǎnde bǐ chéngnián gètǐ gèng wéi hàodòng hé jiāojí, qíshí duìyú tāmen, zhè zhǐshì ge yōuxián de sùdù.",
+        "meaning": "Sự khác biệt về tốc độ xử lý thông tin cũng là nguyên nhân khiến các loài động vật nhỏ trông nhanh nhẹn hơn. Mèo con, chó con và thậm chí là trẻ nhỏ, luôn tỏ ra hiếu động và nôn nóng hơn so với các cá thể trưởng thành, kỳ thực đối với chúng, đây chỉ là một tốc độ nhàn nhã mà thôi."
+      }
+    ]
+  }
+]

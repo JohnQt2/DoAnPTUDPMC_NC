@@ -1,0 +1,205 @@
+[
+  {
+    "dialogue_id": "hsk3_unit8_dialogue01",
+    "title": "Trong phòng giải lao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit8_dialogue01_turn01",
+        "speaker": "同事",
+        "hanzi": "听说你最近打算买房子？",
+        "pinyin": "Tīngshuō nǐ zuìjìn dǎsuàn mǎi fángzi?",
+        "meaning": "Nghe nói gần đây bạn định mua nhà à?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue01_turn02",
+        "speaker": "小丽",
+        "hanzi": "是，昨天去看了看，今天又去看了看，明天还要再去看看。",
+        "pinyin": "Shì, zuótiān qù kànle kàn, jīntiān yòu qù kànle kàn, míngtiān hái yào zài qù kànkan.",
+        "meaning": "Đúng vậy, hôm qua đi xem rồi, hôm nay lại đi xem, ngày mai còn phải đi xem tiếp."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue01_turn03",
+        "speaker": "同事",
+        "hanzi": "都不满意吗？",
+        "pinyin": "Dōu bù mǎnyì ma?",
+        "meaning": "Đều không hài lòng à?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue01_turn04",
+        "speaker": "小丽",
+        "hanzi": "一个没有电梯，不方便。一个有电梯，但是在二十层。",
+        "pinyin": "Yí ge méiyǒu diàntī, bù fāngbiàn. Yí ge yǒu diàntī, dànshì zài èrshí céng.",
+        "meaning": "Một căn không có thang máy, không tiện. Một căn có thang máy, nhưng lại ở tầng 20."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue01_turn05",
+        "speaker": "同事",
+        "hanzi": "二十层怎么了？",
+        "pinyin": "Èrshí céng zěnme le?",
+        "meaning": "Tầng 20 thì sao?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue01_turn06",
+        "speaker": "小丽",
+        "hanzi": "太高了，往下看多害怕啊！",
+        "pinyin": "Tài gāo le, wǎng xià kàn duō hàipà a!",
+        "meaning": "Cao quá, nhìn xuống dưới sợ lắm!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit8_dialogue02",
+    "title": "Ở trường",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit8_dialogue02_turn01",
+        "speaker": "小明",
+        "hanzi": "听说你下个星期就要回国了？",
+        "pinyin": "Tīngshuō nǐ xià ge xīngqī jiù yào huí guó le?",
+        "meaning": "Nghe nói tuần sau bạn sắp về nước rồi à?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue02_turn02",
+        "speaker": "马可",
+        "hanzi": "是啊，真不想离开北京。",
+        "pinyin": "Shì a, zhēn bù xiǎng líkāi Běijīng.",
+        "meaning": "Đúng vậy, thật sự không muốn rời khỏi Bắc Kinh."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue02_turn03",
+        "speaker": "小明",
+        "hanzi": "我下星期不在北京，不能去机场送你了。",
+        "pinyin": "Wǒ xià xīngqī bú zài Běijīng, bù néng qù jīchǎng sòng nǐ le.",
+        "meaning": "Tuần sau mình không ở Bắc Kinh, không thể ra sân bay tiễn bạn được rồi."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue02_turn04",
+        "speaker": "马可",
+        "hanzi": "没关系，你忙吧。",
+        "pinyin": "Méi guānxi, nǐ máng ba.",
+        "meaning": "Không sao đâu, bạn cứ bận việc đi."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue02_turn05",
+        "speaker": "小明",
+        "hanzi": "这个小熊猫送给你，欢迎你以后再到中国来。",
+        "pinyin": "Zhège xiǎo xióngmāo sòng gěi nǐ, huānyíng nǐ yǐhòu zài dào Zhōngguó lái.",
+        "meaning": "Con gấu trúc nhỏ này tặng bạn, hoan nghênh bạn sau này lại đến Trung Quốc."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue02_turn06",
+        "speaker": "马可",
+        "hanzi": "谢谢。希望以后能再见面。",
+        "pinyin": "Xièxie. Xīwàng yǐhòu néng zài jiànmiàn.",
+        "meaning": "Cảm ơn. Hy vọng sau này có thể gặp lại."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit8_dialogue03",
+    "title": "Ở quán cà phê",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn01",
+        "speaker": "小丽",
+        "hanzi": "小刚，我们坐哪儿？",
+        "pinyin": "Xiǎogāng, wǒmen zuò nǎr?",
+        "meaning": "Tiểu Cương, chúng ta ngồi đâu?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn02",
+        "speaker": "小刚",
+        "hanzi": "你坐哪儿我就坐哪儿。",
+        "pinyin": "Nǐ zuò nǎr wǒ jiù zuò nǎr.",
+        "meaning": "Em ngồi đâu thì anh ngồi đó."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn03",
+        "speaker": "小丽",
+        "hanzi": "坐这儿吧，这儿安静。你想喝什么饮料？",
+        "pinyin": "Zuò zhèr ba, zhèr ānjìng. Nǐ xiǎng hē shénme yǐnliào?",
+        "meaning": "Ngồi đây đi, ở đây yên tĩnh. Anh muốn uống đồ uống gì?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn04",
+        "speaker": "小刚",
+        "hanzi": "你喝什么我就喝什么。",
+        "pinyin": "Nǐ hē shénme wǒ jiù hē shénme.",
+        "meaning": "Em uống gì thì anh uống nấy."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn05",
+        "speaker": "小丽",
+        "hanzi": "喝可乐吧。你等我一会儿，我马上回来。",
+        "pinyin": "Hē kělè ba. Nǐ děng wǒ yíhuìr, wǒ mǎshàng huílai.",
+        "meaning": "Uống coca đi. Anh đợi em một lát, em quay lại ngay."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn06",
+        "speaker": "小刚",
+        "hanzi": "小丽，你去哪儿？你去哪儿我就去哪儿。",
+        "pinyin": "Xiǎolì, nǐ qù nǎr? Nǐ qù nǎr wǒ jiù qù nǎr.",
+        "meaning": "Tiểu Lệ, em đi đâu thế? Em đi đâu thì anh đi đó."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue03_turn07",
+        "speaker": "小丽",
+        "hanzi": "我去洗手间。",
+        "pinyin": "Wǒ qù xǐshǒujiān.",
+        "meaning": "Em đi nhà vệ sinh."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit8_dialogue04",
+    "title": "Tại nhà Châu Minh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit8_dialogue04_turn01",
+        "speaker": "老同学",
+        "hanzi": "快五年了，你几乎没变化。",
+        "pinyin": "Kuài wǔ nián le, nǐ jīhū méi biànhuà.",
+        "meaning": "Gần 5 năm rồi, cậu hầu như chẳng thay đổi gì cả."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue04_turn02",
+        "speaker": "周太太",
+        "hanzi": "谁说的？我胖了，以前的衣服都不能穿了。",
+        "pinyin": "Shéi shuō de? Wǒ pàng le, yǐqián de yīfu dōu bù néng chuān le.",
+        "meaning": "Ai bảo thế? Tớ béo lên rồi, quần áo trước đây đều không mặc vừa nữa."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue04_turn03",
+        "speaker": "老同学",
+        "hanzi": "健康最重要，胖瘦没关系。",
+        "pinyin": "Jiànkāng zuì zhòngyào, pàng shòu méi guānxi.",
+        "meaning": "Sức khỏe là quan trọng nhất, béo gầy không thành vấn đề."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue04_turn04",
+        "speaker": "周太太",
+        "hanzi": "是呀，想吃什么就吃什么。",
+        "pinyin": "Shì ya, xiǎng chī shénme jiù chī shénme.",
+        "meaning": "Đúng vậy, muốn ăn gì thì ăn nấy."
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue04_turn05",
+        "speaker": "老同学",
+        "hanzi": "你做饭还是周明做饭？",
+        "pinyin": "Nǐ zuò fàn háishi Zhōu Míng zuò fàn?",
+        "meaning": "Cậu nấu cơm hay Châu Minh nấu cơm?"
+      },
+      {
+        "turn_id": "hsk3_unit8_dialogue04_turn06",
+        "speaker": "周太太",
+        "hanzi": "我做，我想吃什么就做什么，想吃多少就做多少。",
+        "pinyin": "Wǒ zuò, wǒ xiǎng chī shénme jiù zuò shénme, xiǎng chī duōshao jiù zuò duōshao.",
+        "meaning": "Tớ nấu, tớ muốn ăn gì thì nấu nấy, muốn ăn bao nhiêu thì nấu bấy nhiêu."
+      }
+    ]
+  }
+]

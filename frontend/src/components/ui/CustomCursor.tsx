@@ -45,6 +45,7 @@ export const CustomCursor: React.FC = () => {
     let curX = -300;
     let curY = -300;
     let isActiveTarget = false;
+    let lastTarget: EventTarget | null = null;
     let rafId = 0;
 
     const applyTint = () => {
@@ -54,35 +55,56 @@ export const CustomCursor: React.FC = () => {
     };
     applyTint();
 
-    const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      const target = e.target as HTMLElement | null;
-      isActiveTarget = Boolean(target && target.closest(INTERACTIVE_SELECTOR));
-    };
-
-    const onLeave = () => {
-      isActiveTarget = false;
-    };
-
     const tick = () => {
-      curX += (mouseX - curX) * 0.18;
-      curY += (mouseY - curY) * 0.18;
+      const dx = mouseX - curX;
+      const dy = mouseY - curY;
+      curX += dx * 0.22;
+      curY += dy * 0.22;
 
       if (sheenRef.current) {
         sheenRef.current.style.opacity = isActiveTarget ? '1' : '0';
         sheenRef.current.style.transform = `translate3d(${curX - 75}px, ${curY - 75}px, 0)`;
       }
-      rafId = requestAnimationFrame(tick);
+
+      // Dừng vòng lặp rAF khi chuột đã dừng yên để tránh ngốn CPU/GPU 60-144fps không tải
+      if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (e.target !== lastTarget) {
+        lastTarget = e.target;
+        const target = e.target as HTMLElement | null;
+        isActiveTarget = Boolean(target && target.closest(INTERACTIVE_SELECTOR));
+      }
+      scheduleTick();
+    };
+
+    const onLeave = () => {
+      isActiveTarget = false;
+      lastTarget = null;
+      if (sheenRef.current) {
+        sheenRef.current.style.opacity = '0';
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('hashchange', applyTint);
     document.addEventListener('mouseleave', onLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('hashchange', applyTint);
       document.removeEventListener('mouseleave', onLeave);
@@ -93,8 +115,7 @@ export const CustomCursor: React.FC = () => {
     <div
       ref={sheenRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[45] w-[150px] h-[150px] rounded-full opacity-0 transition-opacity duration-300 hidden md:block"
-      style={{ filter: 'blur(20px)' }}
+      className="pointer-events-none fixed top-0 left-0 z-[45] w-[150px] h-[150px] rounded-full opacity-0 transition-opacity duration-300 hidden md:block will-change-transform"
     />
   );
 };

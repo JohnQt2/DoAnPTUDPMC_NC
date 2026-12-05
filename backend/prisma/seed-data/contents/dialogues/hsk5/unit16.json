@@ -1,0 +1,37 @@
+[
+  {
+    "dialogue_id": "hsk5_unit16_dialogue01",
+    "title": "Cân nặng và việc ăn kiêng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit16_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "据报道，医学专家进行了一项新研究，研究发现：由于人们在一周内的营养摄入和饮食模式会影响到他们的体重变化，因此节食者的体重会在一周内上下波动。",
+        "pinyin": "Jù bàodào, yīxué zhuānjiā jìnxíng le yí xiàng xīn yánjiū, yánjiū fāxiàn: yóuyú rénmen zài yì zhōu nèi de yíngyǎng shèrù hé yǐnshí móshì huì yǐngxiǎngdào tāmen de tǐzhòng biànhuà, yīncǐ jiéshízhě de tǐzhòng huì zài yì zhōu nèi shàngxià bōdòng.",
+        "meaning": "Theo đưa tin, các chuyên gia y học đã tiến hành một nghiên cứu mới và phát hiện ra rằng: do lượng dinh dưỡng hấp thu và mô hình ăn uống của mọi người trong một tuần sẽ ảnh hưởng đến sự thay đổi cân nặng của họ, vì vậy cân nặng của người ăn kiêng sẽ dao động lên xuống trong vòng một tuần."
+      },
+      {
+        "turn_id": "hsk5_unit16_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "总共有80名年龄在25—62岁之间的成年人参与了这项研究。研究人员根据他们的相对体重变化将其分为三种类型：体重减轻者、体重增加者和体重保持者。这些成年人在每天起床之后、早餐之前称一下自己的体重，为了保证可靠性，只有那些至少连续7天以上称过体重的人才会被纳入分析。对这些志愿者的跟踪调查时间最短为15天，最长为330天。",
+        "pinyin": "Zǒnggòng yǒu bāshí míng niánlíng zài èrshíwǔ dào liùshí'èr suì zhījiān de chéngniánrén cānyù le zhè xiàng yánjiū. Yánjiū rényuán gēnjù tāmen de xiāngduì tǐzhòng biànhuà jiāng qí fēnwéi sān zhǒng lèixíng: tǐzhòng jiǎnqīngzhě, tǐzhòng zēngjiāzhě hé tǐzhòng bǎochízhě. Zhèxiē chéngniánrén zài měitiān qǐchuáng zhīhòu, zǎocān zhīqián chēng yíxià zìjǐ de tǐzhòng, wèile bǎozhèng kěkàoxìng, zhǐyǒu nàxiē zhìshǎo liánxù qī tiān yǐshàng chēngguo tǐzhòng de rén cái huì bèi nàrù fēnxī. Duì zhèxiē zhìyuànzhě de gēnzōng diàochá shíjiān zuìduǎn wéi shíwǔ tiān, zuìcháng wéi sānbǎi sānshí tiān.",
+        "meaning": "Tổng cộng có 80 người trưởng thành ở độ tuổi từ 25 đến 62 đã tham gia vào nghiên cứu này. Các nhân viên nghiên cứu căn cứ vào sự thay đổi cân nặng tương đối của họ để chia thành ba nhóm đối tượng: người giảm cân, người tăng cân và người giữ cân. Những người trưởng thành này cân trọng lượng cơ thể mình vào mỗi ngày sau khi thức dậy và trước bữa ăn sáng; để đảm bảo tính đáng tin cậy, chỉ những người cân liên tục ít nhất từ 7 ngày trở lên mới được đưa vào phân tích. Thời gian theo dõi điều tra đối với những tình nguyện viên này ngắn nhất là 15 ngày và dài nhất là 330 ngày."
+      },
+      {
+        "turn_id": "hsk5_unit16_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "研究成果显示：这些人的体重变化表现出清晰的模式，即周末之后体重升高，在工作日体重减轻（周五达到最低点）。研究人员还意外地发现，体重减轻者和体重增加者在体重波动模式上存在着明显不同。体重减轻者会表现出较强的补偿模式，即在周末之后体重立即下降，这一下降趋势直至周五结束；而体重增加者每天的体重都会存在差异，他们在工作日的体重并无明显减轻。",
+        "pinyin": "Yánjiū chéngguǒ xiǎnshì: zhèxiē rén de tǐzhòng biànhuà biǎoxiànchū qīngxī de móshì, jí zhōumò zhīhòu tǐzhòng shēnggāo, zài gōngzuòrì tǐzhòng jiǎnqīng (zhōuwǔ dádào zuìdīdiǎn). Yánjiū rényuán hái yìwài de fāxiàn, tǐzhòng jiǎnqīngzhě hé tǐzhòng zēngjiāzhě zài tǐzhòng bōdòng móshì shang cúnzàizhe míngxiǎn bùtóng. Tǐzhòng jiǎnqīngzhě huì biǎoxiànchū jiào qiáng de bǔcháng móshì, jí zài zhōumò zhīhòu tǐzhòng lìjí xiàjiàng, zhè yí xiàjiàng qūshì zhízhì zhōuwǔ jiéshù; ér tǐzhòng zēngjiāzhě měitiān de tǐzhòng dōu huì cúnzài chāyì, tāmen zài gōngzuòrì de tǐzhòng bìng wú míngxiǎn jiǎnqīng.",
+        "meaning": "Kết quả nghiên cứu cho thấy: sự thay đổi cân nặng của những người này thể hiện một quy luật rõ rệt, tức là cân nặng tăng lên sau dịp cuối tuần và giảm đi vào các ngày làm việc trong tuần (đạt mức thấp nhất vào thứ Sáu). Các nhà nghiên cứu cũng bất ngờ phát hiện ra rằng, giữa người giảm cân và người tăng cân tồn tại sự khác biệt rõ rệt về mô hình dao động cân nặng. Người giảm cân thể hiện cơ chế bù đắp khá mạnh, nghĩa là cân nặng lập tức giảm xuống sau cuối tuần và xu hướng giảm này kéo dài cho đến hết thứ Sáu; trong khi đó cân nặng mỗi ngày của người tăng cân đều có sự chênh lệch và trọng lượng của họ không hề giảm rõ rệt vào các ngày trong tuần."
+      },
+      {
+        "turn_id": "hsk5_unit16_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "这项联合多所医学院校所做的研究发现，除了个别人以外，多数人体重的增加会从周六开始，而体重减轻则会从周二开始，特别是对于那些体重减轻者和体重保持者来说更是如此。它表明人们的体重变化在一周内会显示出一种明显的规律，工作日和周末体重的临时变化应该被视为正常现象，而非真正的体重增加，这是由于人们在周末会有更多的时间外出就餐。周末对饮食稍微有些放纵影响不大，但为了能成功减轻体重，想要变苗条的节食者应注意到这种变化规律，周末之后不要再找任何吃美食的借口，应及时采取措施阻止这一上升趋势。",
+        "pinyin": "Zhè xiàng liánhé duō suǒ yīxué yuànxiào suǒ zuò de yánjiū fāxiàn, chúle gèbié rén yǐwài, duōshù rén tǐzhòng de zēngjiā huì cóng zhōuliù kāishǐ, ér tǐzhòng jiǎnqīng zé huì cóng zhōu'èr kāishǐ, tèbié shì duìyú nàxiē tǐzhòng jiǎnqīngzhě hé tǐzhòng bǎochízhě lái shuō gèng shì rúcǐ. Tā biǎomíng rénmen de tǐzhòng biànhuà zài yì zhōu nèi huì xiǎnshìchū yì zhǒng míngxiǎn de guīlǜ, gōngzuòrì hé zhōumò tǐzhòng de línshí biànhuà yīnggāi bèi shìwéi zhèngcháng xiànxiàng, ér fēi zhēnzhèng de tǐzhòng zēngjiā, zhè shì yóuyú rénmen zài zhōumò huì yǒu gèng duō de shíjiān wàichū jiùcān. Zhōumò duì yǐnshí shāowēi yǒuxiē fàngzòng yǐngxiǎng bú dà, dàn wèile néng chénggōng jiǎnqīng tǐzhòng, xiǎngyào biàn miáotiao de jiéshízhě yīng zhùyìdào zhè zhǒng biànhuà guīlǜ, zhōumò zhīhòu búyào zài zhǎo rènhé chī měishí de jièkǒu, yīng jíshí cǎiqǔ cuòshī zǔzhǐ zhè yí shàngshēng qūshì.",
+        "meaning": "Nghiên cứu được thực hiện bởi sự liên kết giữa nhiều trường đại học y khoa này phát hiện ra rằng, ngoại trừ một vài trường hợp cá biệt, cân nặng của đa số mọi người sẽ bắt đầu tăng từ thứ Bảy và bắt đầu giảm từ thứ Ba, đặc biệt điều này càng đúng hơn đối với những người đang giảm cân và giữ cân. Điều đó chứng tỏ sự thay đổi cân nặng của con người trong một tuần sẽ bộc lộ một quy luật rõ ràng; sự thay đổi tạm thời về cân nặng giữa ngày thường và cuối tuần nên được xem là hiện tượng bình thường chứ không phải tăng cân thực sự, nguyên nhân là do vào cuối tuần mọi người có nhiều thời gian đi ăn bên ngoài hơn. Việc buông thả ăn uống đôi chút vào cuối tuần không gây ảnh hưởng lớn, nhưng để có thể giảm cân thành công, những người ăn kiêng muốn có vóc dáng thon thả nên chú ý đến quy luật biến đổi này, sau cuối tuần đừng tìm bất cứ cái cớ nào để ăn đồ ngon nữa mà cần kịp thời áp dụng biện pháp ngăn chặn xu hướng tăng cân này."
+      }
+    ]
+  }
+]

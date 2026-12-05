@@ -14,7 +14,40 @@ export interface IRedisService {
 }
 
 class MemoryRedisStore implements IRedisService {
+  private static readonly MAX_ENTRIES = 10000;
+  private static readonly SWEEP_INTERVAL_MS = 2 * 60 * 1000; // Dọn key hết hạn mỗi 2 phút
   private store = new Map<string, { value: string; expiresAt?: number }>();
+  private sweepTimer: NodeJS.Timeout | null = null;
+
+  constructor() {
+    this.sweepTimer = setInterval(() => this.sweepExpired(), MemoryRedisStore.SWEEP_INTERVAL_MS);
+    if (typeof this.sweepTimer.unref === 'function') {
+      this.sweepTimer.unref();
+    }
+  }
+
+  private sweepExpired(): void {
+    const now = Date.now();
+    for (const [key, entry] of this.store.entries()) {
+      if (entry.expiresAt && now > entry.expiresAt) {
+        this.store.delete(key);
+      }
+    }
+  }
+
+  private evictIfNeeded(): void {
+    if (this.store.size < MemoryRedisStore.MAX_ENTRIES) return;
+    this.sweepExpired();
+    if (this.store.size < MemoryRedisStore.MAX_ENTRIES) return;
+    // LRU eviction: xóa 10% key cũ nhất theo thứ tự Map insertion
+    const removeCount = Math.max(1, Math.floor(MemoryRedisStore.MAX_ENTRIES * 0.1));
+    let removed = 0;
+    for (const key of this.store.keys()) {
+      this.store.delete(key);
+      removed++;
+      if (removed >= removeCount) break;
+    }
+  }
 
   async get(key: string): Promise<string | null> {
     const entry = this.store.get(key);
@@ -23,11 +56,19 @@ class MemoryRedisStore implements IRedisService {
       this.store.delete(key);
       return null;
     }
+    // Touch key for LRU freshness
+    this.store.delete(key);
+    this.store.set(key, entry);
     return entry.value;
   }
 
   async set(key: string, value: string, ttlSeconds?: number): Promise<void> {
     const expiresAt = ttlSeconds ? Date.now() + ttlSeconds * 1000 : undefined;
+    if (!this.store.has(key)) {
+      this.evictIfNeeded();
+    } else {
+      this.store.delete(key);
+    }
     this.store.set(key, { value, expiresAt });
   }
 

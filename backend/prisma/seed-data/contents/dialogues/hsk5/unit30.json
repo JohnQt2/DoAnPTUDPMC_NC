@@ -1,0 +1,37 @@
+[
+  {
+    "dialogue_id": "hsk5_unit30_dialogue01",
+    "title": "Cạnh tranh giúp thị trường hiệu quả hơn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit30_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "西班牙人特别喜欢吃沙丁鱼。但沙丁鱼对离开大海后的环境极不适应，运输就成了问题。鱼上岸后，过不了多久就会死去。而死掉的沙丁鱼口感很差，作为商品销售，价格就会便宜很多。如果上岸时沙丁鱼还活着，鱼的卖价可以涨很多倍。",
+        "pinyin": "Xībānyárén tèbié xǐhuan chī shādīngyú. Dàn shādīngyú duì líkāi dàhǎi hòu de huánjìng jí bú shìyìng, yùnshū jiù chéng le wèntí. Yú shàng'àn hòu, guòbuliǎo duō jiǔ jiù huì sǐqù. Ér sǐdiào de shādīngyú kǒugǎn hěn chà, zuòwéi shāngpǐn xiāoshòu, jiàgé jiù huì piányi hěn duō. Rúguǒ shàng'àn shí shādīngyú hái huózhe, yú de màijià kěyǐ zhǎng hěn duō bèi.",
+        "meaning": "Người Tây Ban Nha đặc biệt thích ăn cá mòi. Nhưng cá mòi cực kỳ không thích nghi với môi trường sau khi rời khỏi biển cả, nên việc vận chuyển trở thành một vấn đề lớn. Sau khi cá được đưa lên bờ, chẳng qua được bao lâu là sẽ chết. Mà cá mòi đã chết thì hương vị rất tệ, đem bán như một loại hàng hóa thì giá cả sẽ rẻ hơn rất nhiều. Nếu lúc lên bờ cá mòi vẫn còn sống, giá bán của cá có thể tăng lên gấp nhiều lần."
+      },
+      {
+        "turn_id": "hsk5_unit30_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "为了延长沙丁鱼的存活期，减少经济损失，渔民们想了很多办法，但情况仍然没有得到太大的改善。后来一位渔民无意中发现了一种巧妙而实用的方法：把几条沙丁鱼的天敌鲇鱼放进装鱼的设备中。因为鲇鱼是食肉鱼，无法和沙丁鱼和平共处，它会四处游动寻找小鱼吃，对沙丁鱼构成威胁。为了逃避天敌，沙丁鱼自然会不断地加速游动，从而保持了旺盛的生命力，存活的比例大大提高。",
+        "pinyin": "Wèile yáncháng shādīngyú de cúnhuóqī, jiǎnshǎo jīngjì sǔnshī, yúmínmen xiǎng le hěn duō bànfǎ, dàn qíngkuàng réngrán méiyǒu dédào tài dà de gǎishàn. Hòulái yí wèi yúmín wúyì zhōng fāxiàn le yì zhǒng qiǎomiào ér shíyòng de fāngfǎ: bǎ jǐ tiáo shādīngyú de tiāndí niányú fàngjìn zhuāng yú de shèbèi zhōng. Yīnwèi niányú shì shíròuyú, wúfǎ hé shādīngyú hépíng gòngchǔ, tā huì sìchù yóudòng xúnzhǎo xiǎoyú chī, duì shādīngyú gòuchéng wēixié. Wèile táobì tiāndí, shādīngyú zìrán huì búduàn de jiāsù yóudòng, cóng'ér bǎochí le wàngshèng de shēngmìnglì, cúnhuó de bǐlì dàdà tígāo.",
+        "meaning": "Để kéo dài thời gian sống sót của cá mòi và giảm bớt tổn thất kinh tế, các ngư dân đã nghĩ ra rất nhiều cách, nhưng tình hình vẫn không có được sự cải thiện đáng kể nào. Về sau, một ngư dân vô tình phát hiện ra một phương pháp khéo léo mà thiết thực: thả vài con cá nheo là kẻ thù tự nhiên của cá mòi vào trong thiết bị chứa cá. Bởi vì cá nheo là loài cá ăn thịt, không thể chung sống hòa bình với cá mòi, nó sẽ bơi lội khắp nơi tìm kiếm cá nhỏ để ăn, tạo thành mối đe dọa đối với cá mòi. Để trốn tránh kẻ thù tự nhiên, cá mòi tự nhiên sẽ không ngừng tăng tốc bơi lội, nhờ đó duy trì được sức sống dồi dào, tỷ lệ sống sót được nâng cao vượt bậc."
+      },
+      {
+        "turn_id": "hsk5_unit30_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "看到这里，你有什么感想和体会呢？其实，这在经济学上被称为“鲇鱼效应”。鲇鱼效应对于市场经济以及现代企业管理都有着重要的启发作用。这个概念的核心是：一个市场如果能采取一种措施，刺激企业活跃起来，就能使企业获得足够的活力，在市场中积极参与竞争而不至于落后，同时这样反过来又能促使市场更为高效。",
+        "pinyin": "Kàndào zhèlǐ, nǐ yǒu shénme gǎnxiǎng hé tǐhuì ne? Qíshí, zhè zài jīngjìxué shang bèi chēngwéi “niányú xiàoyìng”. Niányú xiàoyìng duìyú shìchǎng jīngjì yǐjí xiàndài qǐyè guǎnlǐ dōu yǒuzhe zhòngyào de qǐfā zuòyòng. Zhège gàiniàn de héxīn shì: yí ge shìchǎng rúguǒ néng cǎiqǔ yì zhǒng cuòshī, cìjī qǐyè huóyuè qǐlái, jiù néng shǐ qǐyè huòdé zúgòu de huólì, zài shìchǎng zhōng jījí cānyù jìngzhēng ér bú zhìyú luòhòu, tóngshí zhèyàng fǎnguolái yòu néng cùshǐ shìchǎng gèng wéi gāoxiào.",
+        "meaning": "Đọc đến đây, bạn có cảm tưởng và nhận thức gì? Thực ra, điều này trong kinh tế học được gọi là “hiệu ứng cá nheo”. Hiệu ứng cá nheo có tác dụng gợi mở quan trọng đối với nền kinh tế thị trường cũng như quản trị doanh nghiệp hiện đại. Phần cốt lõi của khái niệm này là: nếu một thị trường có thể áp dụng một biện pháp nào đó để kích thích các doanh nghiệp hoạt động sôi nổi lên, thì sẽ giúp doanh nghiệp có được nguồn sức sống dồi dào, tích cực tham gia cạnh tranh trên thị trường mà không đến mức bị tụt hậu, đồng thời điều này ngược lại cũng có thể thúc đẩy thị trường vận hành hiệu quả hơn."
+      },
+      {
+        "turn_id": "hsk5_unit30_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "从本质上说，“鲇鱼效应”使得企业和员工产生一种危机感，其实就是一种压力效应。很多研究发现，适度的压力有利于我们保持良好的状态，更加有助于挖掘我们的潜力，从而提高个人的工作效率。比如运动员每到参加比赛，尤其是决赛时，一定要将自己调整到接近最佳状态，让自己感到适度的压力，如果他不紧张、没压力感，则不利于出成绩。因此，“鲇鱼效应”的确对挖掘员工潜力、提高企业活力具有积极的意义。",
+        "pinyin": "Cóng běnzhì shang shuō, “niányú xiàoyìng” shǐdé qǐyè hé yuángōng chǎnshēng yì zhǒng wēijīgǎn, qíshí jiùshì yì zhǒng yālì xiàoyìng. Hěn duō yánjiū fāxiàn, shìdù de yālì yǒulì yú wǒmen bǎochí liánghǎo de zhuàngtài, gèngjiā yǒuzhù yú wājué wǒmen de qiánlì, cóng'ér tígāo gèrén de gōngzuò xiàolǜ. Bǐrú yùndòngyuán měi dào cānjiā bǐsài, yóuqí shì juésài shí, yídìng yào jiāng zìjǐ tiáozhěng dào jiējìn zuìjiā zhuàngtài, ràng zìjǐ gǎndào shìdù de yālì, rúguǒ tā bù jǐnzhāng, méi yālìgǎn, zé bú lìyú chū chéngjì. Yīncǐ, “niányú xiàoyìng” díquè duì wājué yuángōng qiánlì, tígāo qǐyè huólì jùyǒu jījí de yìyì.",
+        "meaning": "Xét về bản chất, “hiệu ứng cá nheo” khiến cho doanh nghiệp và nhân viên nảy sinh một loại cảm giác khủng hoảng, kỳ thực chính là một dạng hiệu ứng áp lực. Nhiều nghiên cứu phát hiện ra rằng, áp lực ở mức độ vừa phải có lợi cho việc chúng ta duy trì trạng thái tốt, càng giúp ích cho việc khai phá tiềm lực của bản thân, từ đó nâng cao hiệu suất công việc cá nhân. Ví dụ như vận động viên mỗi khi tham gia thi đấu, đặc biệt là lúc thi đấu chung kết, nhất định phải điều chỉnh bản thân đạt gần tới trạng thái tốt nhất, khiến mình cảm nhận được áp lực vừa phải; nếu người đó không căng thẳng, không có cảm giác áp lực thì sẽ không có lợi cho việc đạt thành tích. Do đó, “hiệu ứng cá nheo” đích thực mang ý nghĩa tích cực đối với việc khai thác tiềm năng của nhân viên và nâng cao sức sống cho doanh nghiệp."
+      }
+    ]
+  }
+]

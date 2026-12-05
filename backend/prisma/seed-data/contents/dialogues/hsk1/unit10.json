@@ -1,0 +1,107 @@
+[
+  {
+    "dialogue_id": "hsk1_unit10_dialogue01",
+    "title": "Trong văn phòng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit10_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "桌子上有什么？",
+        "pinyin": "Zhuōzi shang yǒu shénme?",
+        "meaning": "Trên bàn có gì vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "桌子上有一个电脑和一本书。",
+        "pinyin": "Zhuōzi shang yǒu yí ge diànnǎo hé yì běn shū.",
+        "meaning": "Có một chiếc máy vi tính và một quyển sách."
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "杯子在哪儿？",
+        "pinyin": "Bēizi zài nǎr?",
+        "meaning": "Vậy cái ly đâu?"
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "杯子在桌子里。",
+        "pinyin": "Bēizi zài zhuōzi li.",
+        "meaning": "Ở trong bàn."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit10_dialogue02",
+    "title": "Ở phòng tập thể dục",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit10_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "前面那个人叫什么名字？",
+        "pinyin": "Qiánmiàn nàge rén jiào shénme míngzi?",
+        "meaning": "Người ở phía trước tên gì vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "她叫王方，在医院工作。",
+        "pinyin": "Tā jiào Wáng Fāng, zài yīyuàn gōngzuò.",
+        "meaning": "Cô ấy tên là Vương Phương, làm việc ở bệnh viện."
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "后面那个人呢？他叫什么名字？",
+        "pinyin": "Hòumiàn nàge rén ne? Tā jiào shénme míngzi?",
+        "meaning": "Còn người ở phía sau? Anh ấy tên gì?"
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "他叫谢朋，在商店工作。",
+        "pinyin": "Tā jiào Xiè Péng, zài shāngdiàn gōngzuò.",
+        "meaning": "Anh ấy tên Tạ Bằng, làm việc ở cửa hàng."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit10_dialogue03",
+    "title": "Ở thư viện",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit10_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "这儿有人吗？",
+        "pinyin": "Zhèr yǒu rén ma?",
+        "meaning": "Chỗ này có ai ngồi chưa?"
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "没有。",
+        "pinyin": "Méi yǒu.",
+        "meaning": "Chưa."
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "我能坐这儿吗？",
+        "pinyin": "Wǒ néng zuò zhèr ma?",
+        "meaning": "Tôi có thể ngồi ở đây được không?"
+      },
+      {
+        "turn_id": "hsk1_unit10_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "请坐。",
+        "pinyin": "Qǐng zuò.",
+        "meaning": "Được, xin mời."
+      }
+    ]
+  }
+]

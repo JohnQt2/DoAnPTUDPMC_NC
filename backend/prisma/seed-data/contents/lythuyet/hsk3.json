@@ -1,0 +1,527 @@
+[
+  {
+    "id": "lythuyet_hsk3_unit1_1",
+    "unit": 1,
+    "stt": 1,
+    "tieu_de_viet": "Bổ ngữ chỉ kết quả 好",
+    "ly_thuyet_viet": "Bổ ngữ chỉ kết quả 好 được dùng sau động từ để diễn tả hành động được hoàn thành và làm cho người ta cảm thấy hài lòng. Hãy so sánh hai câu: 我吃完了 và 我吃好了. Câu thứ nhất chỉ diễn tả hành động đã được hoàn thành, câu thứ hai cho biết người nói không những đã ăn xong mà còn rất hài lòng về bữa ăn.",
+    "vi_du": [
+      "我早就想好了，请你吃饭、看电影、喝咖啡。",
+      "是啊，我已经找好饭馆儿了，电影票也买好了。",
+      "我还没想好要不要跟你去呢。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit1_2",
+    "unit": 1,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc diễn tả sự phủ định: 一……也/都+不/没……",
+    "ly_thuyet_viet": "Cấu trúc “一 + lượng từ + danh từ + 也/都 + 不/没 + động từ” được dùng để diễn tả sự phủ định hoàn toàn. Đôi lúc 一 + lượng từ cũng có thể được thay bằng 一点儿. Khi vị ngữ là tính từ, cấu trúc “一点儿也/都 + 不 + tính từ” thường được dùng để diễn tả sự phủ định hoàn toàn.",
+    "vi_du": [
+      "你怎么一点儿也不着急？",
+      "那也不能一直玩儿啊。",
+      "南方太热了，北方好一些，不冷也不热。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit1_3",
+    "unit": 1,
+    "stt": 3,
+    "tieu_de_viet": "Liên từ 那",
+    "ly_thuyet_viet": "那 được dùng ở đầu câu để chỉ kết quả hay nhận xét dựa vào nội dung được đề cập trước đó.",
+    "vi_du": [
+      "那也不能一直玩儿啊。",
+      "那你们谁大？",
+      "那很方便啊。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit2_1",
+    "unit": 2,
+    "stt": 1,
+    "tieu_de_viet": "Bổ ngữ chỉ phương hướng đơn giản",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, “động từ + 来/去” được dùng để chỉ phương hướng của hành động, 来 chỉ hướng tiến về phía người nói còn 去 chỉ hướng rời xa người nói. Các động từ thường dùng nhất là: 上, 下, 进, 出, 回, 过, 起 và một số động từ mà chúng ta đã học như 买, 带, 搬. Nếu tân ngữ là danh từ chỉ nơi chốn thì ta phải đặt tân ngữ trước 来/去. Nếu tân ngữ là danh từ chỉ sự vật thì ta có thể đặt tân ngữ trước hoặc sau 来/去.",
+    "vi_du": [
+      "休息一下吧。",
+      "我现在腿也疼，脚也疼。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit2_2",
+    "unit": 2,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc diễn tả hai hành động xảy ra liên tiếp",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, cấu trúc “động từ 1 + 了……就 + động từ 2……” được dùng để diễn tả hai hành động xảy ra liên tiếp, hành động thứ hai nối tiếp ngay sau hành động thứ nhất. Nếu câu có hai chủ ngữ thì ta đặt chủ ngữ thứ hai trước 就.",
+    "vi_du": [
+      "休息一下吧。",
+      "我现在腿也疼，脚也疼。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit2_3",
+    "unit": 2,
+    "stt": 3,
+    "tieu_de_viet": "Câu hỏi có cấu trúc: 能……吗?",
+    "ly_thuyet_viet": "能……吗 được dùng trong câu hỏi tu từ. Nếu thành phần đứng giữa 能 và 吗 có hình thức khẳng định thì cách diễn đạt này mang nghĩa phủ định, nếu thành phần đứng giữa 能 và 吗 có hình thức phủ định thì cách diễn đạt này mang nghĩa khẳng định.",
+    "vi_du": [
+      "你每天晚上吃了饭就睡觉，也不出去走走，能不胖吗？",
+      "下个月我去旅游，你能跟我一起去吗？",
+      "您能再说说吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit3_1",
+    "unit": 3,
+    "stt": 1,
+    "tieu_de_viet": "还是 và 或者",
+    "ly_thuyet_viet": "还是 và 或者 được dùng để diễn tả sự lựa chọn. Thông thường 还是 được dùng trong câu hỏi còn 或者 được dùng trong câu trần thuật. Đối với những câu có mệnh đề mang hình thức nghi vấn, ta chỉ được dùng 还是 trong mệnh đề đó.",
+    "vi_du": [
+      "明天是晴天还是阴天？",
+      "这些水果真新鲜，我们买西瓜还是苹果？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit3_2",
+    "unit": 3,
+    "stt": 2,
+    "tieu_de_viet": "Cách diễn tả sự tồn tại: Từ/cụm từ chỉ vị trí + động từ + 着 + từ chỉ số đếm + lượng từ + danh từ",
+    "ly_thuyet_viet": "Cấu trúc “từ/cụm từ chỉ vị trí + động từ + 着 + cụm danh từ” diễn tả ý ở nơi nào đó có vật gì. Các động từ thường được dùng trong cấu trúc này là 放, 写, 坐, 住. Thông thường người ta dùng cụm danh từ chỉ sự vật không xác định như 一本书 (một quyển sách), 几个人 (vài người) chứ không dùng cụm danh từ chỉ sự vật xác định như 这本书 (quyển sách này), 周经理 (giám đốc Châu). Dạng phủ định của cấu trúc này là “từ/cụm từ chỉ vị trí + 没 + động từ + 着 + cụm danh từ”, trước cụm danh từ không có lượng từ.",
+    "vi_du": [
+      "这上面写着320元。",
+      "你看，这上面写着“西瓜不甜不要钱”。",
+      "桌子上放着很多饮料，你喝什么？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit3_3",
+    "unit": 3,
+    "stt": 3,
+    "tieu_de_viet": "Trợ động từ 会",
+    "ly_thuyet_viet": "Trợ động từ 会 được dùng trong câu để chỉ khả năng, thường được sử dụng để diễn tả những sự việc chưa xảy ra.",
+    "vi_du": [
+      "天冷了或者工作累了的时候，喝杯热茶会很舒服。",
+      "我喝茶，茶是我的最爱。天冷了或者工作累了的时候，喝杯热茶会很舒服。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit4_1",
+    "unit": 4,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc: 又……又……",
+    "ly_thuyet_viet": "Cấu trúc “又 + tính từ 1 + 又 + tính từ 2” được dùng để nói về hai đặc điểm cùng tồn tại ở một người hay sự vật, chẳng hạn 又高又漂亮 diễn tả rằng người nào đó cao và rất đẹp.",
+    "vi_du": [
+      "那个又高又漂亮的女孩儿是二年级的。",
+      "她又聪明又热情，也很努力。",
+      "好啊，这家超市的蛋糕又便宜又好吃，一块只要2.99元。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit4_2",
+    "unit": 4,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc: Động từ 1 + 着 (+ tân ngữ 1) + động từ 2 (+ tân ngữ 2)",
+    "ly_thuyet_viet": "Cấu trúc “động từ 1 + 着 (+ tân ngữ 1) + động từ 2 (+ tân ngữ 2)” được dùng để diễn tả hai hành động xảy ra cùng lúc, trong đó hành động thứ nhất là hành động đi kèm hoặc cho biết phương thức thực hiện hành động thứ hai. Chẳng hạn, câu 他们站着聊天儿 có nghĩa là họ đang nói chuyện phiếm trong lúc đứng chứ không phải ngồi.",
+    "vi_du": [
+      "旁边那个拿着书笑的人是谁？",
+      "我看她总是笑着回答老师的问题。",
+      "喜欢她的人太多了，你看那些拿着鲜花站在门口的，都是等她的。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit5_1",
+    "unit": 5,
+    "stt": 1,
+    "tieu_de_viet": "Trợ từ chỉ sự thay đổi 了",
+    "ly_thuyet_viet": "Trợ từ ngữ khí 了 được dùng ở cuối câu trần thuật để chỉ sự thay đổi trong một tình huống hoặc sự xuất hiện của một tình huống mới. Chẳng hạn câu 我现在没钱了 diễn tả sự thay đổi là trước kia tôi có tiền nhưng hiện giờ thì không có nữa.",
+    "vi_du": [
+      "我听说你身体不舒服，怎么了？",
+      "前几天有点儿发烧，现在好多了。",
+      "谢谢，我要吃药，不喝茶了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit5_2",
+    "unit": 5,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc: 越来越 + tính từ/động từ chỉ trạng thái tâm lý",
+    "ly_thuyet_viet": "Cấu trúc “越来越 + tính từ/động từ chỉ trạng thái tâm lý” được dùng để chỉ sự thay đổi về mức độ theo thời gian, ví dụ: 越来越冷 (ngày càng lạnh), 越来越喜欢 (ngày càng thích). Lưu ý là bạn không được thêm phó từ chỉ mức độ vào trước tính từ hoặc động từ chỉ trạng thái tâm lý (không được nói 越来越很热, 越来越非常想).",
+    "vi_du": [
+      "我最近越来越胖了。",
+      "我觉得你越来越漂亮了。",
+      "我做的饭越来越好吃，我能少吃吗？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit6_1",
+    "unit": 6,
+    "stt": 1,
+    "tieu_de_viet": "Bổ ngữ chỉ mức độ / trạng thái đơn giản",
+    "ly_thuyet_viet": "Tính từ hoặc động từ lặp lại dùng để miêu tả rõ nét tính chất của sự vật hoặc hành động. Với tính từ đơn âm tiết, khi lặp lại thường thêm 的 ở sau (AA的).",
+    "vi_du": [
+      "草地绿绿的，真漂亮。",
+      "她的眼睛大大的。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit6_2",
+    "unit": 6,
+    "stt": 2,
+    "tieu_de_viet": "Danh từ chỉ thời gian 刚才",
+    "ly_thuyet_viet": "刚才 là danh từ chỉ thời gian, nghĩa là “vừa mới, ban nãy”, chỉ khoảng thời gian vừa mới trôi qua cách lúc nói không lâu, có thể đứng trước hoặc sau chủ ngữ.",
+    "vi_du": [
+      "刚才谁来找我了？",
+      "我刚才去洗手间了。",
+      "眼镜刚才还在桌子上呢。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit7_1",
+    "unit": 7,
+    "stt": 1,
+    "tieu_de_viet": "Cách diễn tả khoảng thời gian",
+    "ly_thuyet_viet": "Để diễn tả hành động/trạng thái xảy ra hoặc kéo dài trong khoảng thời gian bao lâu, người ta thường dùng bổ ngữ chỉ thời lượng như 一刻钟 (mười lăm phút), 半个小时 (nửa giờ), 两天 (hai ngày), 三个月 (ba tháng)... Cấu trúc “chủ ngữ + động từ + 了 + khoảng thời gian + tân ngữ” diễn tả khoảng thời gian mà hành động xảy ra. Cấu trúc “chủ ngữ + động từ + 了 + khoảng thời gian + tân ngữ + 了” diễn tả khoảng thời gian mà hành động đã xảy ra và hành động đó vẫn đang tiếp diễn.",
+    "vi_du": [
+      "那个漂亮的新同事是谁？",
+      "那是小丽。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit7_2",
+    "unit": 7,
+    "stt": 2,
+    "tieu_de_viet": "Cách diễn tả sự hứng thú",
+    "ly_thuyet_viet": "Cấu trúc 对……感兴趣 và 对……有兴趣 thường được dùng để diễn tả sự hứng thú với điều gì đó. Dạng phủ định của chúng là 对……不感兴趣 và 对……没(有)兴趣. Nếu dùng phó từ chỉ mức độ, ta phải đặt nó trước 感兴趣 và 有兴趣, chẳng hạn 很感兴趣, 非常有兴趣.",
+    "vi_du": [
+      "那个漂亮的新同事是谁？",
+      "那是小丽。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit7_3",
+    "unit": 7,
+    "stt": 3,
+    "tieu_de_viet": "Cách diễn tả thời gian với 半, 刻 hoặc 差",
+    "ly_thuyet_viet": "Lưu ý: 一刻钟 chỉ khoảng thời gian, có nghĩa là mười lăm phút. Ví dụ: 我等了你一刻钟 có nghĩa là Em đã đợi anh mười lăm phút rồi.",
+    "vi_du": [
+      "你不是说七点半来接我吗？你迟到了一刻钟。",
+      "已经差一刻八点了！我都在这儿坐了半个小时了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit8_1",
+    "unit": 8,
+    "stt": 1,
+    "tieu_de_viet": "Phân biệt phó từ 又 và 再",
+    "ly_thuyet_viet": "Cả 又 và 再 đều đứng trước động từ biểu thị sự lặp lại của hành động. “又 + động từ” thường chỉ hành động lặp lại đã xảy ra rồi; còn “再 + động từ” thường chỉ hành động lặp lại chưa xảy ra (sẽ xảy ra trong tương lai).",
+    "vi_du": [
+      "昨天他来了，今天他又来了。",
+      "这双鞋太小了，我们再看看别的吧。",
+      "你明天再来吧。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit8_2",
+    "unit": 8,
+    "stt": 2,
+    "tieu_de_viet": "Cách dùng linh hoạt đại từ nghi vấn (hô ứng)",
+    "ly_thuyet_viet": "Hai đại từ nghi vấn giống nhau đứng ở hai vế câu dùng để chỉ cùng một đối tượng không xác định, vế sau thường có phó từ 就 hoặc 也 đứng trước vị ngữ.",
+    "vi_du": [
+      "什么东西便宜我就买什么。",
+      "你去哪儿我就去哪儿。",
+      "谁喜欢这本书我就送给谁。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit9_1",
+    "unit": 9,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc: 越A越B",
+    "ly_thuyet_viet": "Cấu trúc “越A越B” diễn tả ý B thay đổi theo sự biến đổi của A.",
+    "vi_du": [
+      "马可，你的中文越说越好了！",
+      "你总是吃甜的东西，会越吃越胖。",
+      "山越高，路越难走。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit9_2",
+    "unit": 9,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc so sánh (1): A跟B一样(+ tính từ)",
+    "ly_thuyet_viet": "Cấu trúc “A跟B一样” diễn tả ý A và B giống nhau. Nếu muốn chỉ rõ khía cạnh được so sánh, ta thêm tính từ vào sau cấu trúc này, chẳng hạn 一样大 có nghĩa là kích cỡ như nhau. Để có dạng phủ định, ta thêm 不 vào trước 一样.",
+    "vi_du": [
+      "她的汉语说得跟中国人一样好。",
+      "小明，你的眼睛怎么跟大熊猫一样了？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit10_1",
+    "unit": 10,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc so sánh (2): A比B + tính từ + 一点儿/一些/得多/多了",
+    "ly_thuyet_viet": "Những từ như 一点儿, 一些, 得多 hoặc 多了... có thể được dùng sau tính từ trong câu có từ 比 để chỉ mức độ chênh lệch giữa các sự vật. 一点儿 và 一些 chỉ mức độ chênh lệch không lớn, còn 得多 và 多了 chỉ mức độ chênh lệch rất lớn. Hình thức phủ định của cấu trúc này là “A没有B(+这么/那么) + tính từ”.",
+    "vi_du": [
+      "马可比我高，我比马可矮一点儿。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit10_2",
+    "unit": 10,
+    "stt": 2,
+    "tieu_de_viet": "Cách diễn tả số ước lượng (1)",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, hai từ chỉ số đếm liên tiếp có thể được đặt cạnh nhau để diễn tả số ước lượng, chẳng hạn 一二(两) (một hai), 两三 (hai ba), 三四 (ba bốn), 五六 (năm sáu), 七八 (bảy tám), 八九 (tám chín).",
+    "vi_du": [
+      "大山，你和马可谁个子高？",
+      "马可比我高，我比马可矮一点儿。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit11_1",
+    "unit": 11,
+    "stt": 1,
+    "tieu_de_viet": "Câu chữ 把 (1): A 把 B + động từ + thành phần khác",
+    "ly_thuyet_viet": "Câu chữ 把 dùng để nhấn mạnh tác động của chủ ngữ A làm cho đối tượng xác định B thay đổi vị trí hoặc trạng thái. Phủ định và trợ động từ (没, 别, 要, 能...) phải đặt trước 把.",
+    "vi_du": [
+      "请把空调关了吧。",
+      "你把词典借给我用一下吧。",
+      "我没把汉语书带来。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit11_2",
+    "unit": 11,
+    "stt": 2,
+    "tieu_de_viet": "Cách diễn tả số thứ tự",
+    "ly_thuyet_viet": "Thêm tiền tố 第 vào trước số từ để biểu thị thứ tự (thứ nhất, thứ hai...), theo sau thường có lượng từ và danh từ.",
+    "vi_du": [
+      "他是第一个到教室的学生。",
+      "这是我第二次来北京。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit12_1",
+    "unit": 12,
+    "stt": 1,
+    "tieu_de_viet": "才 và 就",
+    "ly_thuyet_viet": "才 và 就 đều có thể được dùng trước động từ để làm trạng ngữ. 就 diễn tả rằng theo quan điểm của người nói thì hành động xảy ra sớm hoặc được thực hiện nhanh chóng/thuận lợi. 才 diễn tả rằng theo quan điểm của người nói thì hành động xảy ra muộn hoặc được thực hiện chậm trễ/không thuận lợi.",
+    "vi_du": [
+      "以前都要12点以后才睡觉。",
+      "一个星期以后才回来？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit12_2",
+    "unit": 12,
+    "stt": 2,
+    "tieu_de_viet": "Câu có từ 把 (2): A把B + động từ + 在/到/给……",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, câu có từ 把 thường được dùng để diễn tả một hành động được thực hiện và có tác động đến người hay sự vật xác định, làm thay đổi vị trí của người hay sự vật đó. Mẫu câu này có cấu trúc là “A 把 B + động từ + 在/到 + vị trí”. Mẫu câu “A 把 B + động từ + 给 + người nào đó” được dùng để diễn tả một hành động làm thay đổi người sở hữu hay sử dụng một vật.",
+    "vi_du": [
+      "那我帮你把衣服放到行李箱里吧。",
+      "我已经把我的照片放在你的包里了。",
+      "司机把我送到机场的时候，我才发现忘记带钱包了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit13_1",
+    "unit": 13,
+    "stt": 1,
+    "tieu_de_viet": "Bổ ngữ chỉ phương hướng dạng kết hợp",
+    "ly_thuyet_viet": "Khi thêm bổ ngữ chỉ phương hướng đơn giản 来 hay 去 vào sau các động từ chỉ phương hướng như 上, 下, 进, 出, 回, 过, 起..., ta có bổ ngữ chỉ phương hướng dạng kết hợp. Nó có thể được dùng làm bổ ngữ của động từ khác để chỉ phương hướng của hành động và miêu tả cụ thể hành động. Các bổ ngữ thường dùng: 上来, 下来, 进来, 出来, 回来, 过来, 起来, 上去, 下去, 进去, 出去, 回去, 过去. Khi tân ngữ là từ chỉ nơi chốn thì phải đặt tân ngữ trước 来/去. Khi tân ngữ chỉ sự vật thông thường thì có thể đặt tân ngữ trước hoặc sau 来/去. Lưu ý: Nếu hành động đã được hoàn thành hoặc thực hiện thì tân ngữ thường được đặt sau 来/去.",
+    "vi_du": [
+      "你终于回来了！",
+      "从哪儿买回来这么多东西啊？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit13_2",
+    "unit": 13,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc: 一边……一边……",
+    "ly_thuyet_viet": "Cấu trúc 一边……一边…… được dùng để diễn tả hai hành động được thực hiện cùng lúc, ví dụ 一边听音乐一边做作业 có nghĩa là vừa nghe nhạc vừa làm bài tập, 一 có thể được lược bỏ.",
+    "vi_du": [
+      "是啊，一边喝咖啡一边说了些过去的事。",
+      "可以一边吃一边看，坐久了还可以站起来休息一会儿。",
+      "刚结婚的时候，我丈夫是中学老师，他喜欢每天早上起床后，一边吃早饭一边看报纸。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit14_1",
+    "unit": 14,
+    "stt": 1,
+    "tieu_de_viet": "Câu chữ 把 (2): A 把 B + động từ + bổ ngữ kết quả / phương hướng",
+    "ly_thuyet_viet": "Cấu trúc “A 把 B + động từ + bổ ngữ kết quả / bổ ngữ phương hướng” diễn tả hành động tác động lên sự vật xác định B và mang lại kết quả cụ thể hoặc làm B dịch chuyển vị trí.",
+    "vi_du": [
+      "我把房间打扫干净了。",
+      "请把水果放进冰箱里去。",
+      "弟弟把牛奶喝完了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit14_2",
+    "unit": 14,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc trình tự: 先……，再/又……，然后……",
+    "ly_thuyet_viet": "Cấu trúc này dùng để liệt kê chuỗi hành động diễn ra theo trình tự thời gian trước sau mạch lạc.",
+    "vi_du": [
+      "我先做作业，再看一会儿电视，然后去睡觉。",
+      "他先洗手，然后再吃饭。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit15_1",
+    "unit": 15,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc 除了……以外，都/还/也……",
+    "ly_thuyet_viet": "Cấu trúc 除了……以外，都…… được dùng để cho biết ngoại trừ thành phần được đề cập thì tất cả các phần còn lại trong một phạm vi nào đó đều có đặc điểm giống nhau. 以外 có thể được lược bỏ. Cấu trúc 除了……以外，还/也…… diễn tả ý vẫn còn có những thành phần khác có đặc điểm giống với thành phần được đề cập trước đó. Trong cấu trúc này, chủ ngữ được đặt ở đầu câu hoặc ở trước 还/也.",
+    "vi_du": [
+      "除了春节、中秋节以外，啤酒节也是这里很重要的一个节日。",
+      "除了父母以外，还有我们自己也能啊。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit15_2",
+    "unit": 15,
+    "stt": 2,
+    "tieu_de_viet": "Đại từ nghi vấn được sử dụng linh hoạt (2)",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, 什么 có thể được dùng làm đại từ chỉ thị để thay thế người hay sự vật không xác định, thể hiện sắc thái lịch sự, lễ phép hơn. Nghĩa của câu không thay đổi khi 什么 được lược bỏ.",
+    "vi_du": [
+      "老师，我来中国留学两年了，但是我的汉语水平提高得一点儿也不快啊。",
+      "你每天认真学习，做练习、完成作业，一直不错啊。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit15_3",
+    "unit": 15,
+    "stt": 3,
+    "tieu_de_viet": "Cách diễn tả mức độ: 极了",
+    "ly_thuyet_viet": "Cấu trúc “tính từ/động từ chỉ trạng thái tâm lý + 极了” có thể được dùng để diễn tả mức độ cao nhất.",
+    "vi_du": [
+      "不用花钱，还有新衣服穿，他满意极了。",
+      "我最近天天上网玩儿游戏，我的成绩差极了。",
+      "有些问题看上去虽然简单，但是解决起来难极了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit16_1",
+    "unit": 16,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc: 如果……(的话)，(chủ ngữ)就……",
+    "ly_thuyet_viet": "Trong cấu trúc này, mệnh đề theo sau 如果 là giả thuyết, mệnh đề theo sau 就 là kết quả có được dựa trên giả thuyết đó. Lưu ý là chủ ngữ của mệnh đề thứ hai phải được đặt trước 就.",
+    "vi_du": [
+      "我年轻的时候也这么想，但是那时候没有钱，如果有钱，就去了。",
+      "如果不舒服，就去医院检查一下吧。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit16_2",
+    "unit": 16,
+    "stt": 2,
+    "tieu_de_viet": "Bổ ngữ chỉ trạng thái có 得",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, 得 có thể được dùng để tạo thành bổ ngữ chỉ trạng thái nhằm miêu tả trạng thái nào đó. Thường thì đứng trước 得 là tính từ hoặc động từ và theo sau 得 là cụm động từ.",
+    "vi_du": [
+      "你说得对，我现在累得下了班就想睡觉。",
+      "别客气，你女儿长得白白的、胖胖的，真可爱！",
+      "你看她鼻子小小的，头发黑黑的，长得像谁？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit16_3",
+    "unit": 16,
+    "stt": 3,
+    "tieu_de_viet": "Tính từ có một âm tiết được lặp lại",
+    "ly_thuyet_viet": "Tính từ có một âm tiết thường được dùng theo cách lặp lại “tính từ + tính từ + 的” để miêu tả đặc trưng của người hay sự vật với mức độ tăng thêm.",
+    "vi_du": [
+      "我不喜欢一直住在同一个城市，想去其他城市看一看。",
+      "我年轻的时候也这么想，但是那时候没有钱，如果有钱，就去了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit17_1",
+    "unit": 17,
+    "stt": 1,
+    "tieu_de_viet": "Động từ có hai âm tiết được lặp lại",
+    "ly_thuyet_viet": "Người ta lặp lại động từ có hai âm tiết với hình thức là ABAB (chẳng hạn 休息休息) khi muốn diễn tả hành động xảy ra trong thời gian ngắn hoặc cho biết ai đó thử làm việc gì.",
+    "vi_du": [
+      "周经理，下个星期我可以请几天假吗？",
+      "你有什么事？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit17_2",
+    "unit": 17,
+    "stt": 2,
+    "tieu_de_viet": "Đại từ nghi vấn được sử dụng linh hoạt (3)",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, các đại từ nghi vấn như 谁, 什么, 怎么 và 哪儿 có thể được dùng để thay thế mọi đối tượng trong một phạm vi nào đó, cho biết tất cả các đối tượng này đều có đặc điểm giống nhau, không có trường hợp ngoại lệ.",
+    "vi_du": [
+      "周经理，下个星期我可以请几天假吗？",
+      "你有什么事？"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit18_1",
+    "unit": 18,
+    "stt": 1,
+    "tieu_de_viet": "Cấu trúc 只要……就……",
+    "ly_thuyet_viet": "只要……，就…… là cấu trúc được dùng để kết nối hai mệnh đề của một câu phức chỉ điều kiện. Theo sau 只要 là mệnh đề diễn tả điều kiện cần thiết, theo sau 就 là mệnh đề diễn tả kết quả tương ứng với điều kiện đó. Chủ ngữ có thể được đặt trước hoặc sau 只要. Nếu có chủ ngữ thứ hai thì ta phải đặt nó trước 就.",
+    "vi_du": [
+      "只要我们多观察，就会发现大自然里到处都是奇妙的事情。",
+      "哭的时候，只要他爸爸学小鸟叫，她马上就安静下来了。",
+      "她就喜欢听她爸爸学鸟叫。哭的时候，只要他爸爸学小鸟叫，她马上就安静下来了。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit18_2",
+    "unit": 18,
+    "stt": 2,
+    "tieu_de_viet": "Giới từ 关于",
+    "ly_thuyet_viet": "关于 được dùng trước danh từ để giới thiệu về đối tượng mà người nói muốn đề cập đến.",
+    "vi_du": [
+      "这是一本关于动物的书，里面讲了很多奇怪又好玩的知识。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit19_1",
+    "unit": 19,
+    "stt": 1,
+    "tieu_de_viet": "Nghĩa mở rộng của bổ ngữ chỉ phương hướng",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, bổ ngữ chỉ phương hướng có thể được dùng sau động từ hoặc tính từ và mang nghĩa khác. 出来 được dùng sau động từ để chỉ sự xuất hiện của sự vật mới; còn diễn tả sự phân biệt, có nghĩa là hiển thị, bộc lộ ra. 下来 được dùng sau một số tính từ hoặc động từ để chỉ sự thay đổi, chẳng hạn từ trạng thái chuyển động sang trạng thái ngừng chuyển động, từ mạnh sang yếu, từ nhanh sang chậm. 起来 được dùng sau động từ để diễn tả (người nào đó) có hồi tưởng/nhớ lại được điều gì đó hay không. Chú ý: 看起来 không mang nghĩa là hồi tưởng/nhớ lại điều gì mà diễn tả sự đánh giá hay ước lượng khía cạnh nào đó bằng cách nhìn ngắm, quan sát. 看上去 cũng thuộc trường hợp này và có nghĩa tương tự 看起来.",
+    "vi_du": [
+      "女儿最近喜欢把头发放在耳朵后面，你知道为什么吗？",
+      "这样可以使她的脸看上去漂亮一些。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit19_2",
+    "unit": 19,
+    "stt": 2,
+    "tieu_de_viet": "使, 叫 và 让",
+    "ly_thuyet_viet": "Trong tiếng Trung Quốc, 使, 叫 và 让 được dùng kết hợp với thành phần kiêm ngữ đứng sau (chỉ đối tượng nào đó) để diễn tả ý khiến cho. Về cơ bản, ba từ này có nghĩa giống nhau nhưng 使 thường được dùng trong văn viết còn 叫 thường được dùng trong văn nói.",
+    "vi_du": [
+      "这样可以使她的脸看上去漂亮一些。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit20_1",
+    "unit": 20,
+    "stt": 1,
+    "tieu_de_viet": "Câu có từ 被",
+    "ly_thuyet_viet": "Câu có từ 被 có thể được dùng để diễn tả nghĩa bị động. Cấu trúc câu là “chủ ngữ + 被/叫/让 + tân ngữ + động từ + các thành phần khác”, trong đó chủ ngữ là đối tượng chịu tác động của hành động còn tân ngữ là chủ thể của hành động. Ta có thể lược bỏ tân ngữ đứng sau từ 被 nhưng không được lược bỏ tân ngữ đứng sau 叫 hay 让. Lưu ý: phó từ phủ định, động từ năng nguyện... phải được đặt trước từ 被.",
+    "vi_du": [
+      "我的照相机被谁拿走了？",
+      "我的男朋友喜欢看足球比赛，我被他影响的。",
+      "我们经常被别人认错。"
+    ]
+  },
+  {
+    "id": "lythuyet_hsk3_unit20_2",
+    "unit": 20,
+    "stt": 2,
+    "tieu_de_viet": "Cấu trúc 只有……，才……",
+    "ly_thuyet_viet": "只有……，才…… được dùng để kết nối hai thành phần của một câu phức chỉ điều kiện, trong đó thành phần đứng sau 只有 diễn tả điều kiện duy nhất còn thành phần đứng sau 才 diễn tả kết quả chỉ xuất hiện trong điều kiện này.",
+    "vi_du": [
+      "看来只有爱，才能让人有变化。",
+      "只有你们的爸爸妈妈才能分出来哪个是哥哥，哪个是弟弟吧。",
+      "所以只有真正做事情的时候，才能了解有多难。"
+    ]
+  }
+]

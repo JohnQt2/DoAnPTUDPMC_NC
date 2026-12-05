@@ -137,6 +137,7 @@ interface ReadAloudPlayerProps {
   showResult?: boolean;
   explanation?: any;
   showAllItems?: boolean;
+  fallbackAudioUrl?: string | null;
 }
 
 export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
@@ -149,6 +150,7 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
   showResult = false,
   explanation,
   showAllItems = false,
+  fallbackAudioUrl = null,
 }) => {
   const instructionZh = prompt?.instructionZh || prompt?.instruction || '朗读下列音节/词语';
   const instructionVi = prompt?.instructionVi || 'Đọc thành tiếng các âm tiết/từ dưới đây';
@@ -237,9 +239,17 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
   }, [isRecording]);
 
   const currentItem = items[currentIndex] || {};
-  const hanziText = currentItem.text || currentItem.hanzi || '';
-  const pinyinText = currentItem.pinyin || '';
-  const audioSource = currentItem.audioUrl || prompt?.sampleAudioUrl || null;
+  const hanziText = String(currentItem.text || currentItem.hanzi || '').normalize('NFC').trim();
+  const pinyinText = String(currentItem.pinyin || '').normalize('NFC').trim();
+  const shouldShowPinyinLine =
+    showPinyin &&
+    Boolean(pinyinText) &&
+    Boolean(hanziText) &&
+    pinyinText.toLowerCase() !== hanziText.toLowerCase();
+  const itemAudioSource = currentItem.audioUrl ? resolveMediaUrl(String(currentItem.audioUrl)) : null;
+  const questionSampleAudio = prompt?.sampleAudioUrl || prompt?.audioUrl || fallbackAudioUrl || null;
+  const supportsSpeechSynthesis =
+    typeof window !== 'undefined' && typeof window.speechSynthesis !== 'undefined';
   const isCurrentItemCompleted = completedIndexes.has(currentIndex);
   const savedItemAnswer = userAnswer?.items?.[String(currentIndex)] || null;
   const latestSavedTranscript =
@@ -254,14 +264,14 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
   const allCompleted = total > 0 && completedCount === total;
   const progressPercent = total > 0 ? Math.round((completedCount / total) * 100) : 0;
 
-  const playSampleAudio = () => {
-    if (!audioSource) return;
+  const playItemSampleAudio = () => {
     if (isRecording) {
       setRecordingAudioNotice(true);
       return;
     }
     setRecordingAudioNotice(false);
-    if (audioRef.current) {
+
+    if (itemAudioSource && audioRef.current) {
       if (isPlayingAudio) {
         audioRef.current.pause();
         audioRef.current.currentTime = 0;
@@ -270,6 +280,20 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
         audioRef.current.play().catch(() => setIsPlayingAudio(false));
         setIsPlayingAudio(true);
       }
+      return;
+    }
+
+    if (supportsSpeechSynthesis) {
+      const rawText = String(hanziText || pinyinText || '').normalize('NFC').trim();
+      if (!rawText) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(rawText);
+      utter.lang = 'zh-CN';
+      utter.rate = 0.85;
+      utter.onend = () => setIsPlayingAudio(false);
+      utter.onerror = () => setIsPlayingAudio(false);
+      setIsPlayingAudio(true);
+      window.speechSynthesis.speak(utter);
     }
   };
 
@@ -353,8 +377,10 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
           {items.map((item, idx) => {
-            const h = item.text || item.hanzi || '';
-            const p = item.pinyin || '';
+            const h = String(item.text || item.hanzi || '').normalize('NFC').trim();
+            const p = String(item.pinyin || '').normalize('NFC').trim();
+            const showDistinctPinyin =
+              showPinyin && Boolean(p) && Boolean(h) && p.toLowerCase() !== h.toLowerCase();
             const isDone = completedIndexes.has(idx);
             return (
               <div
@@ -365,14 +391,14 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
                   }`}
               >
                 <span className="text-[10px] text-slate-400 font-mono mb-1">{idx + 1}</span>
-                {showPinyin && p && (
+                {showDistinctPinyin && (
                   <span className="text-sm font-mono font-medium text-[#D97706] dark:text-amber-400 leading-tight">
                     {p}
                   </span>
                 )}
-                {h && (
+                {(h || p) && (
                   <span className="text-base font-bold font-chinese text-[#1F2937] dark:text-slate-100 mt-0.5">
-                    {h}
+                    {h || p}
                   </span>
                 )}
               </div>
@@ -394,11 +420,12 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Hidden audio element */}
-      {audioSource && (
+      {/* Hidden audio element for item-specific audio only */}
+      {itemAudioSource && (
         <audio
+          key={itemAudioSource}
           ref={audioRef}
-          src={audioSource}
+          src={itemAudioSource}
           onEnded={() => setIsPlayingAudio(false)}
           onError={() => setIsPlayingAudio(false)}
           preload="none"
@@ -425,6 +452,13 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
         </span>
         <span className="text-[11px] font-semibold opacity-80">(0 điểm)</span>
       </div>
+      {questionSampleAudio && (
+        <AudioPlayer
+          key={`ra-sample-${questionId}-${questionSampleAudio}`}
+          src={questionSampleAudio}
+          title="Âm thanh mẫu"
+        />
+      )}
       {compatibilityMode && (
         <p className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs leading-relaxed text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
           Chế độ tương thích cho nội dung Version 1; dữ liệu đã xuất bản và snapshot attempt không bị sửa. Hoạt động này không được chấm phát âm.
@@ -533,39 +567,47 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
               </span>
             </div>
 
-            {/* Pinyin to, rõ ràng */}
-            {showPinyin && pinyinText && (
+            {/* Pinyin to, rõ ràng (ẩn nếu trùng với nội dung chính) */}
+            {shouldShowPinyinLine && (
               <div className="text-xl sm:text-2xl font-mono font-medium text-[#D97706] dark:text-amber-400 select-all tracking-wide">
                 {pinyinText}
               </div>
             )}
 
-            {/* Chữ Hán to, chuẩn font tiếng Trung */}
-            {hanziText ? (
+            {/* Chữ Hán / nội dung chính to, chuẩn font tiếng Trung */}
+            {(hanziText || pinyinText) && (
               <div className="text-3xl sm:text-4xl font-chinese font-bold text-[#1F2937] dark:text-slate-100 select-all leading-tight">
-                {hanziText}
-              </div>
-            ) : (
-              <div className="text-3xl sm:text-4xl font-chinese font-bold text-[#1F2937] dark:text-slate-100 select-all leading-tight">
-                {pinyinText}
+                {hanziText || pinyinText}
               </div>
             )}
 
-            {/* Audio sample button (nếu có audioUrl hoặc sampleAudioUrl) */}
-            {audioSource && (
+            {/* Item-level audio or TTS button (never replays full set/question MP3) */}
+            {(itemAudioSource || (supportsSpeechSynthesis && (hanziText || pinyinText))) && (
               <button
                 type="button"
-                onClick={playSampleAudio}
-                aria-label="Nghe mẫu phát âm"
+                onClick={playItemSampleAudio}
+                aria-label={itemAudioSource ? 'Nghe mẫu mục này' : 'Đọc thử mục này'}
                 aria-disabled={isRecording}
-                title={isRecording ? 'Dừng ghi âm trước khi phát audio mẫu' : 'Nghe mẫu phát âm'}
+                title={
+                  isRecording
+                    ? 'Dừng ghi âm trước khi phát audio mẫu'
+                    : itemAudioSource
+                      ? 'Nghe mẫu mục này'
+                      : 'Đọc thử mục này bằng giọng máy'
+                }
                 className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[44px] ${isPlayingAudio
                   ? 'bg-amber-500 text-white border-amber-600 animate-pulse'
                   : 'bg-[#FAF7F2] dark:bg-slate-800 border-[#F3E8D6] dark:border-slate-700 text-[#D97706] dark:text-amber-400 hover:border-amber-500'
                   } ${isRecording ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 <Volume2 className="w-4 h-4" />
-                <span>{isPlayingAudio ? 'Đang phát mẫu...' : 'Nghe mẫu'}</span>
+                <span>
+                  {isPlayingAudio
+                    ? 'Đang phát...'
+                    : itemAudioSource
+                      ? 'Nghe mẫu'
+                      : 'Đọc thử mục này'}
+                </span>
               </button>
             )}
             {recordingAudioNotice && (
@@ -732,7 +774,8 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   ]
     .filter((v) => typeof v === 'string' && v.trim().length > 0)
     .join(' ');
-  const questionAudioRaw = question?.sourceAudio || prompt?.audioUrl || null;
+  const questionAudioRaw =
+    question?.sourceAudio || prompt?.audioUrl || prompt?.sampleAudioUrl || null;
   const resolvedQuestionAudio = resolveQuestionAudioUrl(questionAudioRaw, exerciseSetAudioUrl);
   const isSameAsSetAudio = Boolean(
     resolvedQuestionAudio && exerciseSetAudioUrl &&
@@ -844,11 +887,19 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
         {showResult && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs text-[#1F2937] space-y-1.5">
-            <div>
-              <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
-              <span className="font-bold text-[#F59E0B]">
-                {isCorrectAns ? 'Đúng (√)' : 'Sai (×)'}
-              </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div>
+                <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
+                <span className="font-bold text-[#F59E0B]">
+                  {isCorrectAns ? 'Đúng (√)' : 'Sai (×)'}
+                </span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#6B7280]">Bạn đã chọn: </span>
+                <span className={`font-semibold ${isCheckedTrue || isCheckedFalse ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`}>
+                  {isCheckedTrue ? 'Đúng (√)' : isCheckedFalse ? 'Sai (×)' : 'Chưa trả lời'}
+                </span>
+              </div>
             </div>
             <div className="pt-1 border-t border-[#F3E8D6]">
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
@@ -909,6 +960,18 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const optionsList: any[] = Array.isArray(prompt.options) ? prompt.options : [];
     const hasAnyImage =
       type === 'IMAGE_CHOICE' || optionsList.some((opt: any) => Boolean(opt?.imageUrl || opt?.image));
+    const normalizedPromptImg = prompt.imageUrl
+      ? (resolveMediaUrl(String(prompt.imageUrl)) || String(prompt.imageUrl)).trim()
+      : '';
+    const promptImageDuplicatesOption =
+      hasAnyImage &&
+      Boolean(normalizedPromptImg) &&
+      optionsList.some((opt: any) => {
+        const rawOptImg = opt?.imageUrl || opt?.image;
+        if (!rawOptImg) return false;
+        const normalizedOptImg = (resolveMediaUrl(String(rawOptImg)) || String(rawOptImg)).trim();
+        return normalizedOptImg === normalizedPromptImg;
+      });
 
     const handleOptionSelect = (optKey: string) => {
       if (readOnly || (!showResult && isMissingAudio)) return;
@@ -943,7 +1006,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           </div>
         )}
 
-        {prompt.imageUrl && (
+        {prompt.imageUrl && !promptImageDuplicatesOption && (
           <div className="w-full max-w-md mx-auto rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#F3E8D6] p-2 flex items-center justify-center">
             <SafeImage
               src={prompt.imageUrl}
@@ -1073,9 +1136,17 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
         {showResult && (
           <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#F3E8D6] text-xs text-[#1F2937] space-y-1.5">
-            <div>
-              <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
-              <span className="font-bold text-[#22C55E]">{correctKeys.join(', ')}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div>
+                <span className="font-semibold text-[#6B7280]">Đáp án chuẩn: </span>
+                <span className="font-bold text-[#22C55E]">{correctKeys.join(', ')}</span>
+              </div>
+              <div>
+                <span className="font-semibold text-[#6B7280]">Bạn đã chọn: </span>
+                <span className={`font-semibold ${selectedKeys.length > 0 ? 'text-[#1F2937]' : 'text-[#6B7280] italic'}`}>
+                  {selectedKeys.length > 0 ? selectedKeys.join(', ') : 'Chưa trả lời'}
+                </span>
+              </div>
             </div>
             <div className="pt-1 border-t border-[#F3E8D6]">
               <span className="font-semibold text-[#1F2937]">Giải thích chi tiết: </span>
@@ -1291,9 +1362,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   if (type === 'READ_ALOUD') {
     return (
       <div className="space-y-4">
-        {questionAudioUrl && !showResult && (
-          <AudioPlayer key={question.id} src={questionAudioUrl} title="Audio câu hỏi" />
-        )}
         <ReadAloudPlayer
           key={question.id}
           questionId={question.id}
@@ -1305,6 +1373,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           showResult={showResult}
           explanation={explanation}
           showAllItems={showAllItems}
+          fallbackAudioUrl={questionAudioUrl}
         />
       </div>
     );

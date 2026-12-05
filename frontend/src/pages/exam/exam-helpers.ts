@@ -395,3 +395,44 @@ export function buildDeliveryBlocks<
   rawBlocks.sort((a, b) => a.sortKey - b.sortKey || a.seq - b.seq);
   return rawBlocks.map(({ seq: _seq, ...rest }) => rest as DeliveryBlock<Q, G>);
 }
+
+/**
+ * Loại bỏ phần tiền tố & nội dung trích ghi âm trong câu hỏi nghe (vd: 'Nghe đoạn ghi âm: "你好！" — Câu này có nghĩa là gì?')
+ * để chỉ hiển thị phần câu hỏi chính trên giao diện làm bài & trang kết quả,
+ * trong khi vẫn giữ nguyên chuỗi gốc cho trình đọc audio/TTS.
+ */
+export function stripListeningTranscriptPrefix(rawContent?: string | null): string {
+  const text = String(rawContent || '').trim();
+  if (!text) return '';
+
+  // Chỉ áp dụng với câu hỏi nghe bắt đầu bằng "[🔊] Nghe..."
+  if (!/^(?:🔊\s*)?nghe\b/i.test(text)) {
+    return text;
+  }
+
+  // Trường hợp 1: '[🔊] Nghe (đoạn ghi âm|câu|hội thoại|...): "..." — <Câu hỏi>'
+  const afterDashMatch = text.match(
+    /^(?:🔊\s*)?nghe[^:]*:\s*(?:"[^"]*"|“[^”]*”)\s*[—–-]\s*(.+)$/i
+  );
+  if (afterDashMatch && afterDashMatch[1]?.trim()) {
+    return afterDashMatch[1].trim();
+  }
+
+  // Trường hợp 2: '[🔊] Nghe ... và <câu hỏi>: "..."' (không có dấu gạch nối sau ngoặc kép)
+  if (/^(?:🔊\s*)?nghe[^:]*?:\s*(?:"[^"]*"|“[^”]*”)\s*$/i.test(text)) {
+    const cleaned = text
+      .replace(/:\s*(?:"[^"]*"|“[^”]*”)\s*$/, '')
+      .replace(/^🔊\s*/, '')
+      .replace(/^nghe\s+(?:đoạn\s+ghi\s+âm|câu(?:\s+sau)?|hội\s+thoại)\s*(?:và\s+)?/i, '')
+      .trim();
+    if (cleaned) {
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+  }
+
+  // Trường hợp 3: Chỉ có tiền tố 'Nghe đoạn ghi âm:' / 'Nghe câu:' / 'Nghe hội thoại:'
+  const prefixOnly = text
+    .replace(/^(?:🔊\s*)?nghe(?:\s+(?:đoạn\s+ghi\s+âm|câu|hội\s+thoại))?\s*[:—–-]\s*/i, '')
+    .trim();
+  return prefixOnly || text;
+}

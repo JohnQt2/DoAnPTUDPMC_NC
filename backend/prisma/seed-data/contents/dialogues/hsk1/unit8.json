@@ -1,0 +1,107 @@
+[
+  {
+    "dialogue_id": "hsk1_unit8_dialogue01",
+    "title": "Ở quán ăn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit8_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "你想喝什么？",
+        "pinyin": "Nǐ xiǎng hē shénme?",
+        "meaning": "Cô muốn uống gì?"
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "我想喝茶。",
+        "pinyin": "Wǒ xiǎng hē chá.",
+        "meaning": "Tôi muốn uống trà."
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "你想吃什么？",
+        "pinyin": "Nǐ xiǎng chī shénme?",
+        "meaning": "Cô muốn dùng món gì?"
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "我想吃米饭。",
+        "pinyin": "Wǒ xiǎng chī mǐfàn.",
+        "meaning": "Tôi muốn ăn cơm."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit8_dialogue02",
+    "title": "Trong phòng khách",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit8_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "下午你想做什么？",
+        "pinyin": "Xiàwǔ nǐ xiǎng zuò shénme?",
+        "meaning": "Buổi chiều bạn muốn làm gì?"
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "下午我想去商店。",
+        "pinyin": "Xiàwǔ wǒ xiǎng qù shāngdiàn.",
+        "meaning": "Mình muốn đến cửa hàng."
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "你想买什么？",
+        "pinyin": "Nǐ xiǎng mǎi shénme?",
+        "meaning": "Bạn muốn mua gì vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "我想买一个杯子。",
+        "pinyin": "Wǒ xiǎng mǎi yí ge bēizi.",
+        "meaning": "Mình muốn mua một cái ly."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit8_dialogue03",
+    "title": "Ở cửa hàng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit8_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "你好！这个杯子多少钱？",
+        "pinyin": "Nǐ hǎo! Zhège bēizi duōshao qián?",
+        "meaning": "Chào cô! Cái ly này bao nhiêu tiền?"
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "28块。",
+        "pinyin": "Èrshíbā kuài.",
+        "meaning": "28 đồng."
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "那个杯子多少钱？",
+        "pinyin": "Nàge bēizi duōshao qián?",
+        "meaning": "Còn cái ly đó?"
+      },
+      {
+        "turn_id": "hsk1_unit8_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "那个杯子18块钱。",
+        "pinyin": "Nàge bēizi shíbā kuài qián.",
+        "meaning": "Ly đó 18 đồng."
+      }
+    ]
+  }
+]

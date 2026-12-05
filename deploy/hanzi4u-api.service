@@ -7,6 +7,9 @@ Type=simple
 User=jenkins
 WorkingDirectory=/var/www/hanzi4u/backend
 Environment=NODE_ENV=production
+Environment="NODE_OPTIONS=--max-old-space-size=450"
+MemoryHigh=550M
+MemoryMax=700M
 ExecStart=/usr/bin/node dist/server.js
 Restart=always
 RestartSec=3

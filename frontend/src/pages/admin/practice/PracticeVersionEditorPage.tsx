@@ -556,6 +556,7 @@ export const PracticeVersionEditorPage: React.FC<{ versionId: number }> = ({ ver
                 collectionId={version.collectionId}
                 versionId={version.id}
                 exerciseSetAudioUrl={activeSet?.audioUrl}
+                exerciseSetSkill={activeSet?.skill}
                 isEditable={isEditable}
                 onSave={handleSaveQuestion}
                 onDelete={handleDeleteQuestion}

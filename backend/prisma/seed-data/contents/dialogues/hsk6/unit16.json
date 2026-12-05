@@ -1,0 +1,65 @@
+[
+  {
+    "dialogue_id": "hsk6_unit16_dialogue01",
+    "title": "Từ Kiện và các nhiếp ảnh gia động vật hoang dã của anh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "中国青海，海拔4500米的山上，3头雪豹正在玩耍。野生动物摄影师们压抑住兴奋，憋住气，全力拍摄雪豹。拍摄完毕，一回头，发现两只藏在山头的雪豹正瞪着眼睛注视着自己，大家相视而笑。",
+        "pinyin": "Zhōngguó Qīnghǎi, hǎibá sìqiān wǔbǎi mǐ de shān shang, sān tóu xuěbào zhèngzài wánshuǎ. Yěshēng dòngwù shèyǐngshīmen yāyìzhù xīngfèn, biēzhù qì, quánlì pāishè xuěbào. Pāishè wánbì, yì huítóu, fāxiàn liǎng zhī cáng zài shāntóu de xuěbào zhèng dèngzhe yǎnjing zhùshìzhe zìjǐ, dàjiā xiāngshì ér xiào.",
+        "meaning": "Ở Thanh Hải, Trung Quốc, trên ngọn núi cao 4.500 mét so với mực nước biển, 3 con báo tuyết đang nô đùa. Các nhiếp ảnh gia động vật hoang dã kìm nén sự phấn khích, nín thở, dốc toàn lực chụp ảnh báo tuyết. Chụp xong, vừa quay đầu lại, họ phát hiện hai con báo tuyết ẩn nấp trên đỉnh núi đang trừng mắt nhìn chằm chằm về phía mình, mọi người nhìn nhau mỉm cười."
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "雪豹，这种皮毛上带着美丽花斑的大型猫科动物正濒临消亡，换句话说，在不久的将来我们很可能再也见不到这种动物。而这些摄影师们是致力于保护野生物种，记录和展示中国生物多样性的“博物学家”。长期风餐露宿在山野，他们不但不觉得苦，反而感到无比的快乐。",
+        "pinyin": "Xuěbào, zhè zhǒng pímáo shang dàizhe měilì huābān de dàxíng māokē dòngwù zhèng bīnlín xiāowáng, huàn jù huà shuō, zài bùjiǔ de jiānglái wǒmen hěn kěnéng zài yě jiànbudào zhè zhǒng dòngwù. Ér zhèxiē shèyǐngshīmen shì zhìlì yú bǎohù yěshēng wùzhǒng, jìlù hé zhǎnshì Zhōngguó shēngwù duōyàngxìng de “bówùxuéjiā”. Chángqī fēngcān-lùsù zài shānyě, tāmen búdàn bù juéde kǔ, fǎn'ér gǎndào wúbǐ de kuàilè.",
+        "meaning": "Báo tuyết, loài động vật họ mèo cỡ lớn mang những đốm hoa văn tuyệt đẹp trên bộ lông này đang đứng trước bờ vực tuyệt chủng, nói cách khác, trong tương lai không xa chúng ta rất có thể sẽ không bao giờ còn được thấy loài vật này nữa. Còn những nhiếp ảnh gia này chính là những “nhà tự nhiên học” dốc sức bảo vệ các loài sinh vật hoang dã, ghi chép và giới thiệu sự đa dạng sinh học của Trung Quốc. Quanh năm ăn gió nằm sương nơi núi rừng hoang dã, họ không những không thấy khổ cực mà trái lại còn cảm thấy vui sướng vô cùng."
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "徐健是摄影师中的领袖人物，IBE的创始人，他拿出8张照片，我认识大熊猫、金丝猴、牦牛和雪豹，另外4种辨认不出，据说，它们是藏狐、赤斑羚、藏羚羊和喜马拉雅旱獭。徐健说：“我们的现状是，人们能识别长颈鹿、大猩猩、河马，知道它们的来历，却不认识藏羚羊，大家对非洲的动物好像比对我们自己国家的动物更为熟悉。”徐健面带苦涩地说：“许多动植物，连一张清楚的照片都没有，大家不认识，怎么指望保护？更严峻的是自然保护区的影像空白，很多特有物种，还没来得及为我们所了解，就消失了。”",
+        "pinyin": "Xú Jiàn shì shèyǐngshī zhōng de lǐngxiù rénwù, IBE de chuàngshǐrén, tā náchū bā zhāng zhàopiàn, wǒ rènshi dàxióngmāo, jīnsīhóu, máoniú hé xuěbào, lìngwài sì zhǒng biànrèn bù chū, jùshuō, tāmen shì zànghú, chìbānlíng, zànglíngyáng hé Xǐmǎlāyǎ hàntǎ. Xú Jiàn shuō: “Wǒmen de xiànzhuàng shì, rénmen néng shíbié chángjǐnglù, dàxīngxing, hémǎ, zhīdào tāmen de láilì, què bú rènshi zànglíngyáng, dàjiā duì Fēizhōu de dòngwù hǎoxiàng bǐ duì wǒmen zìjǐ guójiā de dòngwù gèng wéi shúxi.” Xú Jiàn miàndài kǔsè de shuō: “Xǔduō dòngzhíwù, lián yì zhāng qīngchu de zhàopiàn dōu méiyǒu, dàjiā bú rènshi, zěnme zhǐwàng bǎohù? Gèng yánjùn de shì zìrán bǎohùqū de yǐngxiàng kòngbái, hěn duō tèyǒu wùzhǒng, hái méi láidejí wèi wǒmen suǒ liǎojiě, jiù xiāoshī le.”",
+        "meaning": "Từ Kiện là nhân vật đứng đầu trong giới nhiếp ảnh gia, người sáng lập IBE, anh lấy ra 8 bức ảnh, tôi nhận ra gấu trúc lớn, voọc mũi hếch vàng, bò Tây Tạng và báo tuyết, còn 4 loài khác thì không nhận ra được, nghe nói chúng là cáo Tây Tạng, sơn dương đỏ, linh dương Tây Tạng và macmot Himalaya. Từ Kiện nói: “Thực trạng của chúng ta hiện nay là mọi người có thể nhận diện hươu cao cổ, khỉ đột, hà mã, biết nguồn gốc của chúng, nhưng lại không biết linh dương Tây Tạng, mọi người dường như quen thuộc với động vật châu Phi hơn là động vật của chính đất nước mình.” Từ Kiện vẻ mặt cay đắng nói: “Rất nhiều loài động thực vật, đến một bức ảnh rõ nét cũng không có, mọi người không biết đến chúng thì trông mong gì vào việc bảo vệ? Nghiêm trọng hơn là khoảng trống về tư liệu hình ảnh của các khu bảo tồn thiên nhiên, rất nhiều loài đặc hữu còn chưa kịp để chúng ta tìm hiểu thì đã biến mất rồi.”"
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "徐健和他的朋友曾苦苦琢磨，怎样为野生动物保护尽一份责任。他们不分昼夜地奔波，渴望拍出足以使人疯狂的照片，吸引大家心甘情愿地去购买，以便支撑他们深入野外的巨大开支，但摄影作品不是畅销书，摄影师报酬很低，这样的想法，几近童话。",
+        "pinyin": "Xú Jiàn hé tā de péngyou céng kǔkǔ zuómo, zěnyàng wèi yěshēng dòngwù bǎohù jìn yí fèn zérèn. Tāmen bùfēn-zhòuyè de bēnbō, kěwàng pāichū zúyǐ shǐ rén fēngkuáng de zhàopiàn, xīyǐn dàjiā xīngān-qíngyuàn de qù gòumǎi, yǐbiàn zhīchēng tāmen shēnrù yěwài de jùdà kāizhī, dàn shèyǐng zuòpǐn bú shì chàngxiāoshū, shèyǐngshī bàochou hěn dī, zhèyàng de xiǎngfǎ, jǐjìn tónghuà.",
+        "meaning": "Từ Kiện và những người bạn của anh từng suy nghĩ nát óc xem làm thế nào để đóng góp một phần trách nhiệm cho việc bảo vệ động vật hoang dã. Họ bôn ba không kể ngày đêm, khao khát chụp được những bức ảnh đủ sức khiến người ta phát cuồng, thu hút mọi người cam tâm tình nguyện bỏ tiền ra mua, nhằm trang trải cho khoản chi phí khổng lồ khi họ đi sâu vào vùng hoang dã, nhưng tác phẩm nhiếp ảnh không phải là sách bán chạy, thù lao của nhiếp ảnh gia rất thấp, suy nghĩ như vậy gần như là chuyện cổ tích."
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "于是徐健成立了社会企业IBE，为保护区、政府等各类课题提供服务，他们的工作是建立野生动植物影像库，立体还原一个地区的生态多样性。",
+        "pinyin": "Yúshì Xú Jiàn chénglì le shèhuì qǐyè IBE, wèi bǎohùqū, zhèngfǔ děng gè lèi kètí tígōng fúwù, tāmen de gōngzuò shì jiànlì yěshēng dòngzhíwù yǐngxiàngkù, lìtǐ huányuán yí ge dìqū de shēngtài duōyàngxìng.",
+        "meaning": "Thế là Từ Kiện đã thành lập doanh nghiệp xã hội IBE, cung cấp dịch vụ cho các đề tài thuộc nhiều lĩnh vực của các khu bảo tồn, chính phủ..., công việc của họ là xây dựng kho tư liệu hình ảnh động thực vật hoang dã, tái hiện một cách sống động và đa chiều sự đa dạng sinh thái của một khu vực."
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "IBE的摄影师个个是名副其实的博物学家，不但有高超的摄影技术，还有非同一般的专业素质。他们分散在全国各地，徐健一发出号召，大家立刻聚在一起。实践证实，这种集合式工作成效显著，用户也很喜欢他们的作品。",
+        "pinyin": "IBE de shèyǐngshī gègè shì míngfùqíshí de bówùxuéjiā, búdàn yǒu gāochāo de shèyǐng jìshù, hái yǒu fēitóng-yìbān de zhuānyè sùzhì. Tāmen fēnsàn zài quánguó gèdì, Xú Jiàn yì fāchū hàozhào, dàjiā lìkè jù zài yìqǐ. Shíjiàn zhèngshí, zhè zhǒng jíhéshì gōngzuò chéngxiào xiǎnzhù, yònghù yě hěn xǐhuan tāmen de zuòpǐn.",
+        "meaning": "Các nhiếp ảnh gia của IBE ai nấy đều là những nhà tự nhiên học danh xứng với thực, không chỉ có kỹ thuật nhiếp ảnh cao siêu mà còn có tố chất chuyên môn phi thường. Họ phân tán ở khắp mọi miền đất nước, hễ Từ Kiện phát đi lời hiệu triệu là mọi người lập tức tập hợp lại. Thực tiễn đã chứng minh, phương thức làm việc tập hợp này mang lại hiệu quả rõ rệt, người dùng cũng rất yêu thích các tác phẩm của họ."
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "IBE的作品带有浓厚的科考性质，每张照片都有详细的数据可供使用，比如精确统计的动物数量。一次在梅里雪山遇见大紫胸鹦鹉群，摄影师在Photoshop上一个一个地数，统计出1500只的精确数据，之后权威专家表示，这是有记录以来，近30年此地区出现的最大规模鹦鹉越冬群。拍摄同时，他们还进行物种鉴别、动物行为分析等。项目结束后，他们还会向当地保护区提交一份环境评估调查报告。",
+        "pinyin": "IBE de zuòpǐn dàiyǒu nónghòu de kēkǎo xìngzhì, měi zhāng zhàopiàn dōu yǒu xiángxì de shùjù kě gōng shǐyòng, bǐrú jīngquè tǒngjì de dòngwù shùliàng. Yí cì zài Méilǐ Xuěshān yùjiàn dà zǐxiōng yīngwǔ qún, shèyǐngshī zài Photoshop shang yí ge yí ge de shǔ, tǒngjì chū yìqiān wǔbǎi zhī de jīngquè shùjù, zhīhòu quánwēi zhuānjiā biǎoshì, zhè shì yǒu jìlù yǐlái, jìn sānshí nián cǐ dìqū chūxiàn de zuì dà guīmó yīngwǔ yuèdōngqún. Pāishè tóngshí, tāmen hái jìnxíng wùzhǒng jiànbié, dòngwù xíngwéi fēnxī děng. Xiàngmù jiéshù hòu, tāmen hái huì xiàng dāngdì bǎohùqū tíjiāo yí fèn huánjìng pínggū diàochá bàogào.",
+        "meaning": "Các tác phẩm của IBE mang đậm tính chất khảo sát khoa học, mỗi bức ảnh đều có số liệu chi tiết để đưa vào sử dụng, ví dụ như thống kê chính xác số lượng động vật. Một lần bắt gặp đàn vẹt ngực tím lớn ở núi tuyết Mai Lý, nhiếp ảnh gia đã đếm từng con một trên Photoshop, thống kê ra con số chính xác là 1.500 con, sau đó các chuyên gia uy tín cho biết, đây là đàn vẹt trú đông quy mô lớn nhất xuất hiện tại khu vực này trong gần 30 năm qua kể từ khi có ghi chép. Đồng thời với việc chụp ảnh, họ còn tiến hành giám định loài, phân tích hành vi động vật... Sau khi dự án kết thúc, họ còn nộp một bản báo cáo điều tra đánh giá môi trường cho khu bảo tồn địa phương."
+      },
+      {
+        "turn_id": "hsk6_unit16_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "如今，徐健和他的队伍天天在路上忙碌着。",
+        "pinyin": "Rújīn, Xú Jiàn hé tā de duìwu tiāntiān zài lùshang mánglùzhe.",
+        "meaning": "Ngày nay, Từ Kiện và đội ngũ của anh ngày nào cũng bận rộn trên những nẻo đường."
+      }
+    ]
+  }
+]

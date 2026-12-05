@@ -1,0 +1,156 @@
+[
+  {
+    "dialogue_id": "hsk3_unit20_dialogue01",
+    "title": "Trong phòng giải lao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit20_dialogue01_turn01",
+        "speaker": "小丽",
+        "hanzi": "我的照相机被谁拿走了？怎么找不到了？",
+        "pinyin": "Wǒ de zhàoxiàngjī bèi shéi názǒu le? Zěnme zhǎo bú dào le?",
+        "meaning": "Máy ảnh của tôi bị ai cầm đi rồi? Sao tìm không thấy nữa?"
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue01_turn02",
+        "speaker": "同事",
+        "hanzi": "你再找找。是不是没带来？",
+        "pinyin": "Nǐ zài zhǎozhao. Shì bu shì méi dài lái?",
+        "meaning": "Bạn tìm lại xem. Có phải chưa mang theo không?"
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue01_turn03",
+        "speaker": "小丽",
+        "hanzi": "我找了，没找到啊。",
+        "pinyin": "Wǒ zhǎo le, méi zhǎodào a.",
+        "meaning": "Tôi tìm rồi, không tìm thấy mà."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue01_turn04",
+        "speaker": "同事",
+        "hanzi": "别难过，再买一个吧，公司东门外不就有一个大商场吗？",
+        "pinyin": "Bié nánguò, zài mǎi yí ge ba, gōngsī dōngmén wài bú jiù yǒu yí ge dà shāngchǎng ma?",
+        "meaning": "Đừng buồn nữa, mua cái khác đi, ngoài cổng phía đông công ty chẳng phải có một trung tâm thương mại lớn sao?"
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue01_turn05",
+        "speaker": "小丽",
+        "hanzi": "但是我这个月信用卡里的钱已经花得差不多了。",
+        "pinyin": "Dànshì wǒ zhège yuè xìnyòngkǎ lǐ de qián yǐjīng huā de chàbuduō le.",
+        "meaning": "Nhưng tiền trong thẻ tín dụng tháng này của tôi đã tiêu gần hết rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit20_dialogue02",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit20_dialogue02_turn01",
+        "speaker": "小明",
+        "hanzi": "你怎么突然关心起体育来了？",
+        "pinyin": "Nǐ zěnme tūrán guānxīn qǐ tǐyù lái le?",
+        "meaning": "Sao tự nhiên cậu lại bắt đầu quan tâm đến thể thao thế?"
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue02_turn02",
+        "speaker": "朋友",
+        "hanzi": "我的男朋友喜欢看足球比赛，我被他影响的。",
+        "pinyin": "Wǒ de nánpéngyou xǐhuan kàn zúqiú bǐsài, wǒ bèi tā yǐngxiǎng de.",
+        "meaning": "Bạn trai tớ thích xem thi đấu bóng đá, tớ bị anh ấy ảnh hưởng đấy."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue02_turn03",
+        "speaker": "小明",
+        "hanzi": "看来只有爱，才能让人有变化。",
+        "pinyin": "Kànlái zhǐyǒu ài, cái néng ràng rén yǒu biànhuà.",
+        "meaning": "Xem ra chỉ có tình yêu mới có thể khiến con người ta thay đổi."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue02_turn04",
+        "speaker": "朋友",
+        "hanzi": "是啊，为了和他的爱好一样，我天天看球赛。",
+        "pinyin": "Shì a, wèile hé tā de àihào yíyàng, wǒ tiāntiān kàn qiúsài.",
+        "meaning": "Đúng vậy, để có sở thích giống anh ấy, ngày nào tớ cũng xem thi đấu bóng."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue02_turn05",
+        "speaker": "小明",
+        "hanzi": "除了足球，他还影响你什么了？",
+        "pinyin": "Chúle zúqiú, tā hái yǐngxiǎng nǐ shénme le?",
+        "meaning": "Ngoài bóng đá ra, anh ấy còn ảnh hưởng gì đến cậu nữa không?"
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue02_turn06",
+        "speaker": "朋友",
+        "hanzi": "我最近天天上网玩儿游戏，我的成绩差极了。",
+        "pinyin": "Wǒ zuìjìn tiāntiān shàngwǎng wánr yóuxì, wǒ de chéngjì chà jí le.",
+        "meaning": "Gần đây ngày nào tớ cũng lên mạng chơi game, thành tích của tớ kém vô cùng."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit20_dialogue03",
+    "title": "Ở quán ăn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit20_dialogue03_turn01",
+        "speaker": "朋友",
+        "hanzi": "那个拿着碗吃饭的人是你哥哥吗？他和你长得真像。",
+        "pinyin": "Nàge názhe wǎn chī fàn de rén shì nǐ gēge ma? Tā hé nǐ zhǎng de zhēn xiàng.",
+        "meaning": "Người đang cầm bát ăn cơm kia là anh trai của cậu à? Anh ấy và cậu trông giống nhau thật đấy."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue03_turn02",
+        "speaker": "大卫",
+        "hanzi": "我们经常被别人认错。",
+        "pinyin": "Wǒmen jīngcháng bèi biérén rèncuò.",
+        "meaning": "Chúng tớ thường xuyên bị người khác nhận nhầm."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue03_turn03",
+        "speaker": "朋友",
+        "hanzi": "只有你们的爸爸妈妈才能分出来哪个是哥哥，哪个是弟弟吧。",
+        "pinyin": "Zhǐyǒu nǐmen de bàba māma cái néng fēn chūlái nǎge shì gēge, nǎge shì dìdi ba.",
+        "meaning": "Chắc chỉ có bố mẹ của hai cậu mới phân biệt được ai là anh, ai là em nhỉ."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue03_turn04",
+        "speaker": "大卫",
+        "hanzi": "除了父母以外，还有我们自己也能啊。",
+        "pinyin": "Chúle fùmǔ yǐwài, hái yǒu wǒmen zìjǐ yě néng a.",
+        "meaning": "Ngoài bố mẹ ra thì còn có chính bản thân bọn tớ cũng phân biệt được mà."
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue03_turn05",
+        "speaker": "朋友",
+        "hanzi": "你们两个除了长得像，还有什么相同的地方？",
+        "pinyin": "Nǐmen liǎng ge chúle zhǎng de xiàng, hái yǒu shénme xiāngtóng de dìfang?",
+        "meaning": "Hai người các cậu ngoài ngoại hình giống nhau ra, còn có điểm gì giống nhau nữa không?"
+      },
+      {
+        "turn_id": "hsk3_unit20_dialogue03_turn06",
+        "speaker": "大卫",
+        "hanzi": "我们住在同一个楼、同一个房间……",
+        "pinyin": "Wǒmen zhù zài tóng yí ge lóu, tóng yí ge fángjiān……",
+        "meaning": "Bọn tớ sống trong cùng một tòa nhà, cùng một căn phòng……"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit20_dialogue04",
+    "title": "Bài đọc",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit20_dialogue04_turn01",
+        "speaker": "Narrator",
+        "hanzi": "年轻人遇到难题，常常很着急，不知道怎么办。其实，不同的问题有不同的解决办法。有些问题看上去很难，但是做起来非常简单，所以得试着做做。有些问题看上去虽然简单，但是解决起来难极了。所以只有真正做事情的时候，才能了解有多难。不过，我们一定要相信：多么难的问题，都会被解决的。",
+        "pinyin": "Niánqīngrén yùdào nántí, chángcháng hěn zháojí, bù zhīdào zěnme bàn. Qíshí, bù tóng de wèntí yǒu bù tóng de jiějué bànfǎ. Yǒuxiē wèntí kàn shàngqù hěn nán, dànshì zuò qǐlái fēicháng jiǎndān, suǒyǐ děi shìzhe zuòzuo. Yǒuxiē wèntí kàn shàngqù suīrán jiǎndān, dànshì jiějué qǐlái nán jí le. Suǒyǐ zhǐyǒu zhēnzhèng zuò shìqing de shíhou, cái néng liǎojiě yǒu duō nán. Búguò, wǒmen yídìng yào xiāngxìn: duōme nán de wèntí, dōu huì bèi jiějué de.",
+        "meaning": "Người trẻ tuổi khi gặp phải vấn đề khó thường rất lo lắng, không biết phải làm thế nào. Thực ra, những vấn đề khác nhau sẽ có những cách giải quyết khác nhau. Có những vấn đề trông có vẻ rất khó, nhưng khi bắt tay vào làm lại vô cùng đơn giản, vì vậy phải thử làm xem sao. Có những vấn đề trông tuy đơn giản, nhưng khi giải quyết lại khó vô cùng. Vì thế chỉ khi thật sự bắt tay vào làm việc, mới có thể hiểu được khó đến mức nào. Tuy nhiên, chúng ta nhất định phải tin rằng: vấn đề khó đến bao nhiêu rồi cũng đều sẽ được giải quyết."
+      }
+    ]
+  }
+]

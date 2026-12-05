@@ -1,0 +1,65 @@
+[
+  {
+    "dialogue_id": "hsk6_unit14_dialogue01",
+    "title": "Vác nồi cơm điện đi chụp ảnh Bắc Cực",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "王建男大学毕业做过摄影记者、新闻评论员、编辑，50岁做了社长。追求完美的性格，使他领导的报社成为中国报业改革的典型，每天都会有一拨拨同行前来考察访问。就在王建男事业达到高峰的时候，他毅然决定离开报社：他累了，身心疲惫，他想做自己愿意做的事，力所能及地开拓新的生活。",
+        "pinyin": "Wáng Jiànnán dàxué bìyè zuòguo shèyǐng jìzhě, xīnwén pínglùnyuán, biānjí, wǔshí suì zuò le shèzhǎng. Zhuīqiú wánměi de xìnggé, shǐ tā lǐngdǎo de bàoshè chéngwéi Zhōngguó bàoyè gǎigé de diǎnxíng, měitiān dōu huì yǒu yì bōbō tóngháng qiánlái kǎochá fǎngwèn. Jiù zài Wáng Jiànnán shìyè dádào gāofēng de shíhou, tā yìrán juédìng líkāi bàoshè: tā lèi le, shēnxīn píbèi, tā xiǎng zuò zìjǐ yuànyì zuò de shì, lìsuǒnéngjí de kāituò xīn de shēnghuó.",
+        "meaning": "Vương Kiến Nam sau khi tốt nghiệp đại học từng làm phóng viên nhiếp ảnh, bình luận viên thời sự, biên tập viên, đến năm 50 tuổi thì làm tổng biên tập. Tính cách theo đuổi sự hoàn hảo đã giúp tòa soạn do ông lãnh đạo trở thành điển hình của công cuộc cải cách ngành báo chí Trung Quốc, mỗi ngày đều có từng đoàn đồng nghiệp tìm đến khảo sát, tham quan. Ngay lúc sự nghiệp của Vương Kiến Nam đạt đến đỉnh cao, ông đã kiên quyết rời khỏi tòa soạn: ông mệt rồi, cả thể xác lẫn tinh thần đều mệt mỏi, ông muốn làm những việc mình thích, mở ra một cuộc sống mới trong khả năng của bản thân."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "没有了职务，王建男像是从捆绑状态中被释放出来，一身轻松。他先是办了家企业；不久他跨洋过海，到了加拿大；再后来，他恋上了北极。",
+        "pinyin": "Méiyǒu le zhíwù, Wáng Jiànnán xiàng shì cóng kǔnbǎng zhuàngtài zhōng bèi shìfàng chūlái, yìshēn qīngsōng. Tā xiān shì bàn le jiā qǐyè; bùjiǔ tā kuà yáng guò hǎi, dào le Jiānádà; zài hòulái, tā liàn shàng le Běijí.",
+        "meaning": "Không còn chức vụ, Vương Kiến Nam giống như được giải thoát khỏi trạng thái bị trói buộc, toàn thân nhẹ nhõm. Đầu tiên ông mở một doanh nghiệp; không lâu sau ông vượt biển sang Canada; sau đó nữa, ông lại đem lòng yêu mến Bắc Cực."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "以前他一直认为去北极不是普通人的事，记者出身的妻子鼓励他说，年轻人自驾都能去，咱们怎么不行？于是，他们出发了。",
+        "pinyin": "Yǐqián tā yìzhí rènwéi qù Běijí bú shì pǔtōngrén de shì, jìzhě chūshēn de qīzi gǔdòng tā shuō, niánqīngrén zìjià dōu néng qù, zánmen zěnme bù xíng? Yúshì, tāmen chūfā le.",
+        "meaning": "Trước đây ông vẫn luôn cho rằng đi Bắc Cực không phải là chuyện của người bình thường, người vợ xuất thân là phóng viên đã cổ vũ ông rằng, thanh niên tự lái xe còn đi được, sao chúng ta lại không thể? Thế là, họ lên đường."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "因纽特人的传奇，是鼓舞他们夫妇勇闯北极的最大动力。一路上，王建男头脑中全是书本中对北极的描述：大约4000年前，最后一批跨过白令海峡的亚裔族群，向美洲进发，途中遭遇印第安人的围堵，最终退进气候恶劣的北极圈，住雪屋、用长矛打猎，他们遇到过想象中难以度过的灾难，最后在饥饿、风暴、严寒中奇迹般地生存下来，成为北极最大的原住民部族……",
+        "pinyin": "Yīnniǔtèrén de chuánqí, shì gǔwǔ tāmen fūfù yǒngchuǎng Běijí de zuì dà dònglì. Yílù shang, Wáng Jiànnán tóunǎo zhōng quán shì shūběn zhōng duì Běijí de miáoshù: dàyuē sìqiān nián qián, zuìhòu yì pī kuàguò Báilìng Hǎixiá de Yàyì zúqún, xiàng Měizhōu jìnfā, túzhōng zāoyù Yìndì'ānrén de wéidǔ, zuìzhōng tuìjìn qìhòu èliè de Běijíquān, zhù xuěwū, yòng chángmáo dǎliè, tāmen yùdàoguo xiǎngxiàng zhōng nányǐ dùguò de zāinàn, zuìhòu zài jī'è, fēngbào, yánhán zhōng qíjì bān de shēngcún xiàlái, chéngwéi Běijí zuì dà de yuánzhùmín bùzú……",
+        "meaning": "Truyền thuyết về người Inuit là động lực lớn nhất cổ vũ vợ chồng họ dũng cảm tiến vào Bắc Cực. Suốt dọc đường, trong đầu Vương Kiến Nam toàn là những mô tả về Bắc Cực trong sách vở: khoảng 4.000 năm trước, nhóm người gốc Á cuối cùng vượt qua eo biển Bering để tiến về châu Mỹ, giữa đường gặp phải sự bao vây ngăn chặn của người da đỏ, cuối cùng phải rút lui vào vòng Bắc Cực có khí hậu khắc nghiệt, sống trong nhà tuyết, dùng giáo dài săn bắn, họ từng gặp phải những tai ương khó lòng vượt qua nổi trong tưởng tượng, cuối cùng vẫn sống sót một cách kỳ diệu giữa đói khát, bão tố và giá rét, trở thành bộ tộc bản địa lớn nhất Bắc Cực..."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "到了北极，他们惊奇地发现，现实和文字记载中因纽特人的生活差别竟是如此之大：因纽特村落家家屋内温暖如春，家电齐全，户户都能上网；连锁超市里卖的是包装食品，年轻人穿着时髦的衣裳，潇洒而快活。记者的职业本能让王建男产生了这样的冲动：用我的照片让世人知道，北极的过去和现在相差多么遥远。老照片已成为了古董，那时的北极已经不复存在。",
+        "pinyin": "Dào le Běijí, tāmen jīngqí de fāxiàn, xiànshí hé wénzì jìzǎi zhōng Yīnniǔtèrén de shēnghuó chābié jìng shì rúcǐ zhī dà: Yīnniǔtè cūnluò jiājiā wūnèi wēnnuǎn rú chūn, jiādiàn qíquán, hùhù dōu néng shàngwǎng; liánsuǒ chāoshì lǐ mài de shì bāozhuāng shípǐn, niánqīngrén chuānzhe shímáo de yīshang, xiāosǎ ér kuàihuo. Jìzhě de zhíyè běnnéng ràng Wáng Jiànnán chǎnshēng le zhèyàng de chōngdòng: yòng wǒ de zhàopiàn ràng shìrén zhīdào, Běijí de guòqù hé xiànzài xiāng chà duōme yáoyuǎn. Lǎo zhàopiàn yǐ chéngwéi le gǔdǒng, nàshí de Běijí yǐjīng bú fù cúnzài.",
+        "meaning": "Đến Bắc Cực, họ kinh ngạc phát hiện ra rằng sự khác biệt giữa thực tế và cuộc sống của người Inuit trong các ghi chép văn tự lại lớn đến thế: trong các ngôi làng của người Inuit, nhà nào nhà nấy bên trong ấm áp như mùa xuân, đồ điện gia dụng đầy đủ, hộ nào cũng có thể lên mạng; trong các siêu thị chuỗi bán toàn thực phẩm đóng gói, thanh niên mặc quần áo thời thượng, phong khoáng và vui vẻ. Bản năng nghề nghiệp của một phóng viên đã khiến Vương Kiến Nam nảy sinh sự thôi thúc: dùng những bức ảnh của mình để cho người đời biết quá khứ và hiện tại của Bắc Cực cách xa nhau đến nhường nào. Những bức ảnh cũ đã trở thành đồ cổ, Bắc Cực của thời đó nay đã không còn tồn tại nữa."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "从此，王建男不再在意自然风光和千奇百怪的动植物，只专注于人文。他的镜头中有捕捉动物的妇女，有赤道血统的北极姑娘……他的采访专题是“北极人文圈”，他知道抢救因纽特人生活中正在消失的东西刻不容缓。",
+        "pinyin": "Cóngcǐ, Wáng Jiànnán bú zài zàiyì zìrán fēngguāng hé qiānqí-bǎiguài de dòngzhíwù, zhǐ zhuānzhù yú rénwén. Tā de jìngtóu zhōng yǒu bǔzhuō dòngwù de fùnǚ, yǒu chìdào xuètǒng de Běijí gūniang…… Tā de cǎifǎng zhuāntí shì “Běijí Rénwénquān”, tā zhīdào qiǎngjiù Yīnniǔtèrén shēnghuó zhōng zhèngzài xiāoshī de dōngxi kèbùrónghuǎn.",
+        "meaning": "Từ đó, Vương Kiến Nam không còn để tâm đến phong cảnh thiên nhiên và các loài động thực vật kỳ lạ nữa, mà chỉ tập trung vào yếu tố nhân văn. Trong ống kính của ông có những người phụ nữ đang săn bắt động vật, có những cô gái Bắc Cực mang dòng máu xích đạo... Chuyên đề phỏng vấn của ông là “Vòng nhân văn Bắc Cực”, ông biết rằng việc cứu vãn những thứ đang dần biến mất trong cuộc sống của người Inuit là điều vô cùng cấp bách, không thể chậm trễ."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "他和妻子往返北极17次，支出很大，他们处处精打细算，千方百计节省开支，免得多年的储蓄减少得太快，即使穿越辽阔的无人区，他们也只租用最便宜的汽车；发烧、腹泻什么的，也多数是自带药品解决，他们带着饭锅、面条、自制肉酱，时常煮一锅面条，放点儿蔬菜和肉酱，将就将就是一餐。",
+        "pinyin": "Tā hé qīzi wǎngfǎn Běijí shíqī cì, zhīchū hěn dà, tāmen chùchù jīngdǎ-xìsuàn, qiānfāng-bǎijì jiéshěng kāizhī, miǎnde duōnián de chǔxù jiǎnshǎo de tài kuài, jíshǐ chuānyuè liáokuò de wúrénqū, tāmen yě zhǐ zūyòng zuì piányi de qìchē; fāshāo, fùxiè shénme de, yě duōshù shì zìdài yàopǐn jiějué, tāmen dàizhe fànguō, miàntiáo, zìzhì ròujiàng, shícháng zhǔ yì guō miàntiáo, fàng diǎnr shūcài hé ròujiàng, jiāngjiu jiāngjiu shì yì cān.",
+        "meaning": "Ông và vợ đã đi về Bắc Cực 17 lần, chi phí rất lớn, họ tính toán chi li ở khắp mọi nơi, tìm đủ mọi cách tiết kiệm chi tiêu, để tránh khoản tiền tiết kiệm nhiều năm giảm đi quá nhanh, ngay cả khi băng qua vùng không người rộng lớn, họ cũng chỉ thuê chiếc ô tô rẻ nhất; bị sốt, tiêu chảy hay gì đó cũng đa phần tự mang thuốc theo để giải quyết, họ mang theo nồi cơm điện, mì sợi, sốt thịt tự làm, thường xuyên nấu một nồi mì, bỏ thêm chút rau xanh và sốt thịt, ăn tạm qua loa cũng xong một bữa."
+      },
+      {
+        "turn_id": "hsk6_unit14_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "日子艰苦是艰苦，可是王建男却很有幸福感，他愿意自己支配自己的生命，执着地要为历史留下些印迹。",
+        "pinyin": "Rìzi jiānkǔ shì jiānkǔ, kěshì Wáng Jiànnán què hěn yǒu xìngfúgǎn, tā yuànyì zìjǐ zhīpèi zìjǐ de shēngmìng, zhízhuó de yào wèi lìshǐ liúxià xiē yìnjì.",
+        "meaning": "Cuộc sống gian khổ thì có gian khổ thật, nhưng Vương Kiến Nam lại cảm thấy rất hạnh phúc, ông bằng lòng tự mình làm chủ cuộc đời mình, kiên trì muốn để lại đôi chút dấu ấn cho lịch sử."
+      }
+    ]
+  }
+]

@@ -1,0 +1,2431 @@
+[
+  {
+    "hanzi_id": "hsk3_u1_hanzi01",
+    "character": "一",
+    "char_type": "independent",
+    "pinyin": "yī",
+    "meaning": "số 1",
+    "stroke_count": 1,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Chữ số “một”."
+    ],
+    "examples": [
+      {
+        "word": "一",
+        "pinyin": "yī",
+        "meaning": "một"
+      },
+      {
+        "word": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "meaning": "một chút, một ít"
+      },
+      {
+        "word": "一起",
+        "pinyin": "yìqǐ",
+        "meaning": "cùng, cùng nhau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi02",
+    "character": "二",
+    "char_type": "independent",
+    "pinyin": "èr",
+    "meaning": "số 2",
+    "stroke_count": 2,
+    "radical": "二",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Chữ số “hai”."
+    ],
+    "examples": [
+      {
+        "word": "二",
+        "pinyin": "èr",
+        "meaning": "hai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi03",
+    "character": "三",
+    "char_type": "independent",
+    "pinyin": "sān",
+    "meaning": "số 3",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Chữ số “ba”."
+    ],
+    "examples": [
+      {
+        "word": "三",
+        "pinyin": "sān",
+        "meaning": "ba"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi04",
+    "character": "上",
+    "char_type": "independent",
+    "pinyin": "shàng",
+    "meaning": "phía trên",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Ở phía trên đường chân trời."
+    ],
+    "examples": [
+      {
+        "word": "上",
+        "pinyin": "shàng",
+        "meaning": "trên"
+      },
+      {
+        "word": "上午",
+        "pinyin": "shàngwǔ",
+        "meaning": "buổi sáng"
+      },
+      {
+        "word": "早上",
+        "pinyin": "zǎoshang",
+        "meaning": "buổi sáng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi05",
+    "character": "下",
+    "char_type": "independent",
+    "pinyin": "xià",
+    "meaning": "phía dưới",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Ở phía dưới đường chân trời."
+    ],
+    "examples": [
+      {
+        "word": "下午",
+        "pinyin": "xiàwǔ",
+        "meaning": "buổi chiều"
+      },
+      {
+        "word": "下面",
+        "pinyin": "xiàmiàn",
+        "meaning": "phía dưới, bên dưới"
+      },
+      {
+        "word": "下雨",
+        "pinyin": "xiàyǔ",
+        "meaning": "mưa, đổ mưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi06",
+    "character": "本",
+    "char_type": "independent",
+    "pinyin": "běn",
+    "meaning": "gốc cây, rễ cây",
+    "stroke_count": 5,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Một chấm được thêm vào phần dưới của chữ 木 để chỉ rễ cây."
+    ],
+    "examples": [
+      {
+        "word": "本",
+        "pinyin": "běn",
+        "meaning": "quyển, cuốn (lượng từ cho sách)"
+      },
+      {
+        "word": "笔记本(电脑)",
+        "pinyin": "bǐjìběn (diànnǎo)",
+        "meaning": "máy tính xách tay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi07",
+    "character": "末",
+    "char_type": "independent",
+    "pinyin": "mò",
+    "meaning": "ngọn cây",
+    "stroke_count": 5,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Chữ chỉ sự (指事字).",
+      "Một chấm được thêm vào phần trên của chữ 木 để chỉ ngọn cây."
+    ],
+    "examples": [
+      {
+        "word": "周末",
+        "pinyin": "zhōumò",
+        "meaning": "cuối tuần"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi08",
+    "character": "游",
+    "char_type": "compound",
+    "pinyin": "yóu",
+    "meaning": "bơi, du lịch",
+    "stroke_count": 12,
+    "radical": "氵",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 游客 (yóukè — du khách).",
+      "Tạo từ 旅游 + 客人."
+    ],
+    "examples": [
+      {
+        "word": "游客",
+        "pinyin": "yóukè",
+        "meaning": "du khách"
+      },
+      {
+        "word": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "du lịch"
+      },
+      {
+        "word": "游泳",
+        "pinyin": "yóuyǒng",
+        "meaning": "bơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi09",
+    "character": "地",
+    "char_type": "compound",
+    "pinyin": "dì",
+    "meaning": "đất, địa phương",
+    "stroke_count": 6,
+    "radical": "土",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 外地 (wàidì — nơi khác, ngoài địa phương).",
+      "Tạo từ 外边 + 地方."
+    ],
+    "examples": [
+      {
+        "word": "外地",
+        "pinyin": "wàidì",
+        "meaning": "nơi khác, ngoài địa phương"
+      },
+      {
+        "word": "地图",
+        "pinyin": "dìtú",
+        "meaning": "bản đồ"
+      },
+      {
+        "word": "地方",
+        "pinyin": "dìfang",
+        "meaning": "chỗ, nơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u1_hanzi10",
+    "character": "北",
+    "char_type": "compound",
+    "pinyin": "běi",
+    "meaning": "phía bắc",
+    "stroke_count": 5,
+    "radical": "匕",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 北门 (běimén — cổng phía bắc).",
+      "Tạo từ 北方 + 门."
+    ],
+    "examples": [
+      {
+        "word": "北门",
+        "pinyin": "běimén",
+        "meaning": "cổng phía bắc"
+      },
+      {
+        "word": "北方",
+        "pinyin": "běifāng",
+        "meaning": "phía bắc, miền bắc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u2_hanzi01",
+    "character": "楼",
+    "char_type": "compound",
+    "pinyin": "lóu",
+    "meaning": "tòa nhà, lầu",
+    "stroke_count": 13,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 办公楼 (bàngōnglóu — tòa nhà văn phòng).",
+      "Tạo từ 办公室 + 大楼."
+    ],
+    "examples": [
+      {
+        "word": "办公楼",
+        "pinyin": "bàngōnglóu",
+        "meaning": "tòa nhà văn phòng"
+      },
+      {
+        "word": "楼",
+        "pinyin": "lóu",
+        "meaning": "tòa nhà, lầu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u2_hanzi02",
+    "character": "外",
+    "char_type": "compound",
+    "pinyin": "wài",
+    "meaning": "bên ngoài",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 外出 (wàichū — ra ngoài).",
+      "Tạo từ 外边 + 出去."
+    ],
+    "examples": [
+      {
+        "word": "外出",
+        "pinyin": "wàichū",
+        "meaning": "ra ngoài"
+      },
+      {
+        "word": "外面",
+        "pinyin": "wàimiàn",
+        "meaning": "bên ngoài"
+      },
+      {
+        "word": "外",
+        "pinyin": "wài",
+        "meaning": "ngoài"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u2_hanzi03",
+    "character": "觉",
+    "char_type": "compound",
+    "pinyin": "jiào",
+    "meaning": "giấc ngủ",
+    "stroke_count": 9,
+    "radical": "见",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 午觉 (wǔjiào — giấc ngủ trưa).",
+      "Tạo từ 中午 + 睡觉."
+    ],
+    "examples": [
+      {
+        "word": "午觉",
+        "pinyin": "wǔjiào",
+        "meaning": "giấc ngủ trưa"
+      },
+      {
+        "word": "睡觉",
+        "pinyin": "shuìjiào",
+        "meaning": "ngủ"
+      },
+      {
+        "word": "觉得",
+        "pinyin": "juéde",
+        "meaning": "cảm thấy / cho rằng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u3_hanzi01",
+    "character": "鲜",
+    "char_type": "compound",
+    "pinyin": "xiān",
+    "meaning": "tươi",
+    "stroke_count": 14,
+    "radical": "鱼",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 鲜奶 (xiānnǎi — sữa tươi).",
+      "Tạo từ 新鲜 + 牛奶."
+    ],
+    "examples": [
+      {
+        "word": "鲜奶",
+        "pinyin": "xiānnǎi",
+        "meaning": "sữa tươi"
+      },
+      {
+        "word": "新鲜",
+        "pinyin": "xīnxiān",
+        "meaning": "tươi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u3_hanzi02",
+    "character": "饮",
+    "char_type": "compound",
+    "pinyin": "yǐn",
+    "meaning": "uống, đồ uống",
+    "stroke_count": 7,
+    "radical": "饣",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 冷饮 (lěngyǐn — đồ uống lạnh).",
+      "Tạo từ 冷 + 饮料."
+    ],
+    "examples": [
+      {
+        "word": "冷饮",
+        "pinyin": "lěngyǐn",
+        "meaning": "đồ uống lạnh"
+      },
+      {
+        "word": "饮料",
+        "pinyin": "yǐnliào",
+        "meaning": "đồ uống, thức uống"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u3_hanzi03",
+    "character": "面",
+    "char_type": "compound",
+    "pinyin": "miàn",
+    "meaning": "bề mặt, phía",
+    "stroke_count": 9,
+    "radical": "面",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 上面 (shàngmiàn — phía trên).",
+      "Tạo từ 上边 + 前面."
+    ],
+    "examples": [
+      {
+        "word": "上面",
+        "pinyin": "shàngmiàn",
+        "meaning": "phía trên"
+      },
+      {
+        "word": "下面",
+        "pinyin": "xiàmiàn",
+        "meaning": "phía dưới, bên dưới"
+      },
+      {
+        "word": "前面",
+        "pinyin": "qiánmiàn",
+        "meaning": "phía trước"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u4_hanzi01",
+    "character": "孩",
+    "char_type": "compound",
+    "pinyin": "hái",
+    "meaning": "trẻ em, đứa bé",
+    "stroke_count": 9,
+    "radical": "子",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 女孩 (nǚhái — bé gái, cô gái).",
+      "Tạo từ 女 + 孩子."
+    ],
+    "examples": [
+      {
+        "word": "女孩",
+        "pinyin": "nǚhái",
+        "meaning": "bé gái, cô gái"
+      },
+      {
+        "word": "孩子",
+        "pinyin": "háizi",
+        "meaning": "trẻ em / con"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u4_hanzi02",
+    "character": "客",
+    "char_type": "compound",
+    "pinyin": "kè",
+    "meaning": "khách",
+    "stroke_count": 9,
+    "radical": "宀",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 做客 (zuòkè — đi làm khách, đến thăm).",
+      "Tạo từ 做 + 客人."
+    ],
+    "examples": [
+      {
+        "word": "做客",
+        "pinyin": "zuòkè",
+        "meaning": "đi làm khách, đến thăm"
+      },
+      {
+        "word": "不客气",
+        "pinyin": "bú kèqi",
+        "meaning": "đừng khách sáo, không có gì"
+      },
+      {
+        "word": "客人",
+        "pinyin": "kèrén",
+        "meaning": "khách, khách hàng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u4_hanzi03",
+    "character": "花",
+    "char_type": "compound",
+    "pinyin": "huā",
+    "meaning": "hoa, bông hoa",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 鲜花 (xiānhuā — hoa tươi).",
+      "Tạo từ 新鲜 + 花."
+    ],
+    "examples": [
+      {
+        "word": "鲜花",
+        "pinyin": "xiānhuā",
+        "meaning": "hoa tươi"
+      },
+      {
+        "word": "花花",
+        "pinyin": "Huāhua",
+        "meaning": "Hoa Hoa (tên một con mèo)"
+      },
+      {
+        "word": "花",
+        "pinyin": "huā",
+        "meaning": "hoa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi01",
+    "character": "明",
+    "char_type": "compound",
+    "pinyin": "míng",
+    "meaning": "sáng, sáng rực",
+    "stroke_count": 8,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [
+      "Chữ hội ý (会意字).",
+      "Mặt trời và mặt trăng kết hợp với nhau có nghĩa là sáng rực."
+    ],
+    "examples": [
+      {
+        "word": "明天",
+        "pinyin": "míngtiān",
+        "meaning": "ngày mai"
+      },
+      {
+        "word": "周明",
+        "pinyin": "Zhōu Míng",
+        "meaning": "Châu Minh (tên người)"
+      },
+      {
+        "word": "聪明",
+        "pinyin": "cōngming",
+        "meaning": "thông minh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi02",
+    "character": "休",
+    "char_type": "compound",
+    "pinyin": "xiū",
+    "meaning": "nghỉ ngơi",
+    "stroke_count": 6,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [
+      "Chữ hội ý (会意字).",
+      "Một người đang tựa lưng vào cây nghỉ ngơi."
+    ],
+    "examples": [
+      {
+        "word": "休息",
+        "pinyin": "xiūxi",
+        "meaning": "nghỉ ngơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi03",
+    "character": "从",
+    "char_type": "compound",
+    "pinyin": "cóng",
+    "meaning": "theo, đi theo",
+    "stroke_count": 4,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [
+      "Chữ hội ý (会意字).",
+      "Một người đi theo người khác."
+    ],
+    "examples": [
+      {
+        "word": "从",
+        "pinyin": "cóng",
+        "meaning": "từ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi04",
+    "character": "看",
+    "char_type": "compound",
+    "pinyin": "kàn",
+    "meaning": "nhìn",
+    "stroke_count": 9,
+    "radical": "目",
+    "radical_info": null,
+    "notes": [
+      "Chữ hội ý (会意字).",
+      "Một người che bàn tay phía trên mắt để nhìn ra xa."
+    ],
+    "examples": [
+      {
+        "word": "看",
+        "pinyin": "kàn",
+        "meaning": "xem, đọc, nhìn"
+      },
+      {
+        "word": "看见",
+        "pinyin": "kànjiàn",
+        "meaning": "nhìn thấy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi05",
+    "character": "听",
+    "char_type": "compound",
+    "pinyin": "tīng",
+    "meaning": "nghe",
+    "stroke_count": 7,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 听说 (tīngshuō — nghe nói).",
+      "Tạo từ 听 + 说."
+    ],
+    "examples": [
+      {
+        "word": "听说",
+        "pinyin": "tīngshuō",
+        "meaning": "nghe nói"
+      },
+      {
+        "word": "听",
+        "pinyin": "tīng",
+        "meaning": "nghe"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi06",
+    "character": "点",
+    "char_type": "compound",
+    "pinyin": "diǎn",
+    "meaning": "chút, điểm",
+    "stroke_count": 9,
+    "radical": "灬",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 有点儿 (yǒudiǎnr — hơi, một chút).",
+      "Tạo từ 有 + 一点儿."
+    ],
+    "examples": [
+      {
+        "word": "有点儿",
+        "pinyin": "yǒudiǎnr",
+        "meaning": "hơi, một chút"
+      },
+      {
+        "word": "点",
+        "pinyin": "diǎn",
+        "meaning": "giờ"
+      },
+      {
+        "word": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "meaning": "một chút, một ít"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u5_hanzi07",
+    "character": "草",
+    "char_type": "compound",
+    "pinyin": "cǎo",
+    "meaning": "cỏ",
+    "stroke_count": 9,
+    "radical": "艹",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 草地 (cǎodì — bãi cỏ).",
+      "Tạo từ 草 + 地方."
+    ],
+    "examples": [
+      {
+        "word": "草地",
+        "pinyin": "cǎodì",
+        "meaning": "bãi cỏ"
+      },
+      {
+        "word": "草",
+        "pinyin": "cǎo",
+        "meaning": "cỏ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u6_hanzi01",
+    "character": "校",
+    "char_type": "compound",
+    "pinyin": "xiào",
+    "meaning": "trường học",
+    "stroke_count": 10,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 校园 (xiàoyuán — khuôn viên trường).",
+      "Tạo từ 学校 + 公园."
+    ],
+    "examples": [
+      {
+        "word": "校园",
+        "pinyin": "xiàoyuán",
+        "meaning": "khuôn viên trường"
+      },
+      {
+        "word": "学校",
+        "pinyin": "xuéxiào",
+        "meaning": "trường học"
+      },
+      {
+        "word": "校长",
+        "pinyin": "xiàozhǎng",
+        "meaning": "hiệu trưởng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u6_hanzi02",
+    "character": "桌",
+    "char_type": "compound",
+    "pinyin": "zhuō",
+    "meaning": "cái bàn",
+    "stroke_count": 10,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 饭桌 (fànzhuō — bàn ăn).",
+      "Tạo từ 吃饭 + 桌子."
+    ],
+    "examples": [
+      {
+        "word": "饭桌",
+        "pinyin": "fànzhuō",
+        "meaning": "bàn ăn"
+      },
+      {
+        "word": "桌子",
+        "pinyin": "zhuōzi",
+        "meaning": "cái bàn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u6_hanzi03",
+    "character": "园",
+    "char_type": "compound",
+    "pinyin": "yuán",
+    "meaning": "vườn, công viên",
+    "stroke_count": 7,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 花园 (huāyuán — vườn hoa).",
+      "Tạo từ 鲜花 + 公园."
+    ],
+    "examples": [
+      {
+        "word": "花园",
+        "pinyin": "huāyuán",
+        "meaning": "vườn hoa"
+      },
+      {
+        "word": "公园",
+        "pinyin": "gōngyuán",
+        "meaning": "công viên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u7_hanzi01",
+    "character": "后",
+    "char_type": "compound",
+    "pinyin": "hòu",
+    "meaning": "sau, phía sau",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 以后 (yǐhòu — sau này, sau đó).",
+      "Tạo từ 以前 + 后边."
+    ],
+    "examples": [
+      {
+        "word": "以后",
+        "pinyin": "yǐhòu",
+        "meaning": "sau này, sau đó"
+      },
+      {
+        "word": "后面",
+        "pinyin": "hòumiàn",
+        "meaning": "phía sau"
+      },
+      {
+        "word": "后",
+        "pinyin": "hòu",
+        "meaning": "sau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u7_hanzi02",
+    "character": "候",
+    "char_type": "compound",
+    "pinyin": "hòu",
+    "meaning": "thời điểm, lúc",
+    "stroke_count": 10,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 到时候 (dào shíhou — đến lúc đó).",
+      "Tạo từ 到 + 时候."
+    ],
+    "examples": [
+      {
+        "word": "到时候",
+        "pinyin": "dào shíhou",
+        "meaning": "đến lúc đó"
+      },
+      {
+        "word": "时候",
+        "pinyin": "shíhou",
+        "meaning": "lúc, khi, thời gian"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u7_hanzi03",
+    "character": "迎",
+    "char_type": "compound",
+    "pinyin": "yíng",
+    "meaning": "đón, nghênh đón",
+    "stroke_count": 7,
+    "radical": "辶",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 迎接 (yíngjiē — đón tiếp).",
+      "Tạo từ 欢迎 + 接."
+    ],
+    "examples": [
+      {
+        "word": "迎接",
+        "pinyin": "yíngjiē",
+        "meaning": "đón tiếp"
+      },
+      {
+        "word": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "hoan nghênh / chào mừng"
+      },
+      {
+        "word": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "hoan nghênh, chào mừng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u8_hanzi01",
+    "character": "试",
+    "char_type": "compound",
+    "pinyin": "shì",
+    "meaning": "thử, thi",
+    "stroke_count": 8,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 面试 (miànshì — phỏng vấn).",
+      "Tạo từ 见面 + 考试."
+    ],
+    "examples": [
+      {
+        "word": "面试",
+        "pinyin": "miànshì",
+        "meaning": "phỏng vấn"
+      },
+      {
+        "word": "考试",
+        "pinyin": "kǎoshì",
+        "meaning": "thi / kỳ thi"
+      },
+      {
+        "word": "试",
+        "pinyin": "shì",
+        "meaning": "thử"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u8_hanzi02",
+    "character": "自",
+    "char_type": "compound",
+    "pinyin": "zì",
+    "meaning": "tự mình",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 自学 (zìxué — tự học).",
+      "Tạo từ 自己 + 学习."
+    ],
+    "examples": [
+      {
+        "word": "自学",
+        "pinyin": "zìxué",
+        "meaning": "tự học"
+      },
+      {
+        "word": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "xe đạp"
+      },
+      {
+        "word": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "xe đạp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u8_hanzi03",
+    "character": "婚",
+    "char_type": "compound",
+    "pinyin": "hūn",
+    "meaning": "hôn nhân, cưới",
+    "stroke_count": 11,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 离婚 (líhūn — ly hôn).",
+      "Tạo từ 离开 + 结婚."
+    ],
+    "examples": [
+      {
+        "word": "离婚",
+        "pinyin": "líhūn",
+        "meaning": "ly hôn"
+      },
+      {
+        "word": "结婚",
+        "pinyin": "jié hūn",
+        "meaning": "kết hôn, cưới"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi01",
+    "character": "妈",
+    "char_type": "compound",
+    "pinyin": "mā",
+    "meaning": "mẹ",
+    "stroke_count": 6,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trái–phải, phần hình bên trái, phần thanh bên phải (左形右声).",
+      "Phần hình: 女. Phần thanh: 马 (mǎ)."
+    ],
+    "examples": [
+      {
+        "word": "妈妈",
+        "pinyin": "māma",
+        "meaning": "mẹ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi02",
+    "character": "住",
+    "char_type": "compound",
+    "pinyin": "zhù",
+    "meaning": "ở, sống",
+    "stroke_count": 7,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trái–phải, phần hình bên trái, phần thanh bên phải (左形右声).",
+      "Phần hình: 亻. Phần thanh: 主 (zhǔ)."
+    ],
+    "examples": [
+      {
+        "word": "住",
+        "pinyin": "zhù",
+        "meaning": "ở, cư trú"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi03",
+    "character": "放",
+    "char_type": "compound",
+    "pinyin": "fàng",
+    "meaning": "đặt, để",
+    "stroke_count": 8,
+    "radical": "攵",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trái–phải, phần hình bên phải, phần thanh bên trái (右形左声).",
+      "Phần hình: 攵. Phần thanh: 方 (fāng)."
+    ],
+    "examples": [
+      {
+        "word": "放",
+        "pinyin": "fàng",
+        "meaning": "đặt, để"
+      },
+      {
+        "word": "放心",
+        "pinyin": "fàng xīn",
+        "meaning": "yên tâm"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi04",
+    "character": "邻",
+    "char_type": "compound",
+    "pinyin": "lín",
+    "meaning": "hàng xóm, láng giềng",
+    "stroke_count": 7,
+    "radical": "阝",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trái–phải, phần hình bên phải, phần thanh bên trái (右形左声).",
+      "Phần hình: 阝. Phần thanh: 令 (lìng)."
+    ],
+    "examples": [
+      {
+        "word": "邻居",
+        "pinyin": "línjū",
+        "meaning": "láng giềng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi05",
+    "character": "课",
+    "char_type": "compound",
+    "pinyin": "kè",
+    "meaning": "bài học, giờ học",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 课间 (kèjiān — giờ giải lao).",
+      "Tạo từ 上课 + 中间."
+    ],
+    "examples": [
+      {
+        "word": "课间",
+        "pinyin": "kèjiān",
+        "meaning": "giờ giải lao"
+      },
+      {
+        "word": "课",
+        "pinyin": "kè",
+        "meaning": "bài học / tiết học"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi06",
+    "character": "路",
+    "char_type": "compound",
+    "pinyin": "lù",
+    "meaning": "con đường",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 山路 (shānlù — đường núi).",
+      "Tạo từ 爬山 + 路上."
+    ],
+    "examples": [
+      {
+        "word": "山路",
+        "pinyin": "shānlù",
+        "meaning": "đường núi"
+      },
+      {
+        "word": "路",
+        "pinyin": "lù",
+        "meaning": "đường"
+      },
+      {
+        "word": "路口",
+        "pinyin": "lùkǒu",
+        "meaning": "ngã đường / giao lộ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u9_hanzi07",
+    "character": "赛",
+    "char_type": "compound",
+    "pinyin": "sài",
+    "meaning": "thi đấu",
+    "stroke_count": 14,
+    "radical": "贝",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 参赛 (cānsài — tham gia thi đấu).",
+      "Tạo từ 参加 + 比赛."
+    ],
+    "examples": [
+      {
+        "word": "参赛",
+        "pinyin": "cānsài",
+        "meaning": "tham gia thi đấu"
+      },
+      {
+        "word": "比赛",
+        "pinyin": "bǐsài",
+        "meaning": "cuộc thi đấu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u10_hanzi01",
+    "character": "换",
+    "char_type": "compound",
+    "pinyin": "huàn",
+    "meaning": "đổi, thay đổi",
+    "stroke_count": 10,
+    "radical": "扌",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 换季 (huànjì — đổi mùa).",
+      "Tạo từ 换 + 季节."
+    ],
+    "examples": [
+      {
+        "word": "换季",
+        "pinyin": "huànjì",
+        "meaning": "đổi mùa"
+      },
+      {
+        "word": "换",
+        "pinyin": "huàn",
+        "meaning": "đổi, thay thế"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u10_hanzi02",
+    "character": "土",
+    "char_type": "compound",
+    "pinyin": "tǔ",
+    "meaning": "đất",
+    "stroke_count": 3,
+    "radical": "土",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 地面 (dìmiàn — mặt đất).",
+      "Tạo từ 地方 + 上面."
+    ],
+    "examples": [
+      {
+        "word": "地面",
+        "pinyin": "dìmiàn",
+        "meaning": "mặt đất"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u10_hanzi03",
+    "character": "主",
+    "char_type": "compound",
+    "pinyin": "zhǔ",
+    "meaning": "chính, chủ",
+    "stroke_count": 5,
+    "radical": "丶",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 主菜 (zhǔcài — món chính).",
+      "Tạo từ 主要 + 菜."
+    ],
+    "examples": [
+      {
+        "word": "主菜",
+        "pinyin": "zhǔcài",
+        "meaning": "món chính"
+      },
+      {
+        "word": "主要",
+        "pinyin": "zhǔyào",
+        "meaning": "chủ yếu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u11_hanzi01",
+    "character": "典",
+    "char_type": "compound",
+    "pinyin": "diǎn",
+    "meaning": "từ điển, chuẩn mực",
+    "stroke_count": 8,
+    "radical": "八",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 字典 (zìdiǎn — từ điển chữ).",
+      "Tạo từ 字 + 词典."
+    ],
+    "examples": [
+      {
+        "word": "字典",
+        "pinyin": "zìdiǎn",
+        "meaning": "từ điển chữ"
+      },
+      {
+        "word": "词典",
+        "pinyin": "cídiǎn",
+        "meaning": "từ điển"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u11_hanzi02",
+    "character": "动",
+    "char_type": "compound",
+    "pinyin": "dòng",
+    "meaning": "chuyển động, vận động",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 运动会 (yùndònghuì — hội thi thể thao).",
+      "Tạo từ 运动 + 会议."
+    ],
+    "examples": [
+      {
+        "word": "运动会",
+        "pinyin": "yùndònghuì",
+        "meaning": "hội thi thể thao"
+      },
+      {
+        "word": "运动",
+        "pinyin": "yùndòng",
+        "meaning": "vận động / thể thao"
+      },
+      {
+        "word": "动物",
+        "pinyin": "dòngwù",
+        "meaning": "động vật, loài vật"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u11_hanzi03",
+    "character": "会",
+    "char_type": "compound",
+    "pinyin": "huì",
+    "meaning": "cuộc họp, hội",
+    "stroke_count": 6,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 开会 (kāihuì — họp).",
+      "Tạo từ 开 + 会议."
+    ],
+    "examples": [
+      {
+        "word": "开会",
+        "pinyin": "kāihuì",
+        "meaning": "họp"
+      },
+      {
+        "word": "会",
+        "pinyin": "huì",
+        "meaning": "biết (thông qua học tập), sẽ"
+      },
+      {
+        "word": "一会儿",
+        "pinyin": "yìhuìr",
+        "meaning": "chốc lát, một lát"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u12_hanzi01",
+    "character": "包",
+    "char_type": "compound",
+    "pinyin": "bāo",
+    "meaning": "túi, bao, ví",
+    "stroke_count": 5,
+    "radical": "勹",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 钱包 (qiánbāo — ví tiền).",
+      "Tạo từ 钱 + 包."
+    ],
+    "examples": [
+      {
+        "word": "钱包",
+        "pinyin": "qiánbāo",
+        "meaning": "ví tiền"
+      },
+      {
+        "word": "面包",
+        "pinyin": "miànbāo",
+        "meaning": "bánh mì"
+      },
+      {
+        "word": "包",
+        "pinyin": "bāo",
+        "meaning": "cặp, túi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u12_hanzi02",
+    "character": "邮",
+    "char_type": "compound",
+    "pinyin": "yóu",
+    "meaning": "bưu điện, thư từ",
+    "stroke_count": 7,
+    "radical": "阝",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 电子邮箱 (diànzǐ yóuxiāng — hộp thư điện tử).",
+      "Tạo từ 电子邮件 + 行李箱."
+    ],
+    "examples": [
+      {
+        "word": "电子邮箱",
+        "pinyin": "diànzǐ yóuxiāng",
+        "meaning": "hộp thư điện tử"
+      },
+      {
+        "word": "电子邮件",
+        "pinyin": "diànzǐ yóujiàn",
+        "meaning": "email"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u12_hanzi03",
+    "character": "箱",
+    "char_type": "compound",
+    "pinyin": "xiāng",
+    "meaning": "hòm, rương, vali",
+    "stroke_count": 15,
+    "radical": "竹",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 箱子 (xiāngzi — cái hòm, vali).",
+      "Tạo từ 行李箱 + 杯子."
+    ],
+    "examples": [
+      {
+        "word": "箱子",
+        "pinyin": "xiāngzi",
+        "meaning": "cái hòm, vali"
+      },
+      {
+        "word": "行李箱",
+        "pinyin": "xínglixiāng",
+        "meaning": "hành lý, vali"
+      },
+      {
+        "word": "冰箱",
+        "pinyin": "bīngxiāng",
+        "meaning": "tủ lạnh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi01",
+    "character": "爸",
+    "char_type": "compound",
+    "pinyin": "bà",
+    "meaning": "bố",
+    "stroke_count": 8,
+    "radical": "父",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trên–dưới, phần hình ở phía trên, phần thanh ở phía dưới (上形下声).",
+      "Phần hình: 父. Phần thanh: 巴 (bā)."
+    ],
+    "examples": [
+      {
+        "word": "爸爸",
+        "pinyin": "bàba",
+        "meaning": "bố, ba"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi02",
+    "character": "苹",
+    "char_type": "compound",
+    "pinyin": "píng",
+    "meaning": "táo (trong 苹果)",
+    "stroke_count": 8,
+    "radical": "艹",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trên–dưới, phần hình ở phía trên, phần thanh ở phía dưới (上形下声).",
+      "Phần hình: 艹. Phần thanh: 平 (píng)."
+    ],
+    "examples": [
+      {
+        "word": "苹果",
+        "pinyin": "píngguǒ",
+        "meaning": "quả táo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi03",
+    "character": "想",
+    "char_type": "compound",
+    "pinyin": "xiǎng",
+    "meaning": "nghĩ, muốn",
+    "stroke_count": 13,
+    "radical": "心",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trên–dưới, phần thanh ở phía trên, phần hình ở phía dưới (下形上声).",
+      "Phần hình: 心. Phần thanh: 相 (xiāng)."
+    ],
+    "examples": [
+      {
+        "word": "想",
+        "pinyin": "xiǎng",
+        "meaning": "muốn, nhớ, nghĩ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi04",
+    "character": "努",
+    "char_type": "compound",
+    "pinyin": "nǔ",
+    "meaning": "cố gắng (trong 努力)",
+    "stroke_count": 7,
+    "radical": "力",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trên–dưới, phần thanh ở phía trên, phần hình ở phía dưới (下形上声).",
+      "Phần hình: 力. Phần thanh: 奴 (nú)."
+    ],
+    "examples": [
+      {
+        "word": "努力",
+        "pinyin": "nǔlì",
+        "meaning": "hăng hái, tích cực làm việc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi05",
+    "character": "酒",
+    "char_type": "compound",
+    "pinyin": "jiǔ",
+    "meaning": "rượu",
+    "stroke_count": 10,
+    "radical": "酉",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 红酒 (hóngjiǔ — rượu vang đỏ).",
+      "Tạo từ 红 + 啤酒."
+    ],
+    "examples": [
+      {
+        "word": "红酒",
+        "pinyin": "hóngjiǔ",
+        "meaning": "rượu vang đỏ"
+      },
+      {
+        "word": "啤酒",
+        "pinyin": "píjiǔ",
+        "meaning": "bia, rượu bia"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi06",
+    "character": "班",
+    "char_type": "compound",
+    "pinyin": "bān",
+    "meaning": "lớp, ca làm việc",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 班长 (bānzhǎng — lớp trưởng).",
+      "Tạo từ 班 + 校长."
+    ],
+    "examples": [
+      {
+        "word": "班长",
+        "pinyin": "bānzhǎng",
+        "meaning": "lớp trưởng"
+      },
+      {
+        "word": "上班",
+        "pinyin": "shàngbān",
+        "meaning": "đi làm"
+      },
+      {
+        "word": "班",
+        "pinyin": "bān",
+        "meaning": "lớp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u13_hanzi07",
+    "character": "遇",
+    "char_type": "compound",
+    "pinyin": "yù",
+    "meaning": "gặp gỡ",
+    "stroke_count": 12,
+    "radical": "辶",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 遇见 (yùjiàn — gặp, tình cờ gặp).",
+      "Tạo từ 遇到 + 看见."
+    ],
+    "examples": [
+      {
+        "word": "遇见",
+        "pinyin": "yùjiàn",
+        "meaning": "gặp, tình cờ gặp"
+      },
+      {
+        "word": "遇到",
+        "pinyin": "yùdào",
+        "meaning": "tình cờ gặp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u14_hanzi01",
+    "character": "单",
+    "char_type": "compound",
+    "pinyin": "dān",
+    "meaning": "danh sách, đơn",
+    "stroke_count": 8,
+    "radical": "十",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 名单 (míngdān — danh sách).",
+      "Tạo từ 名字 + 菜单."
+    ],
+    "examples": [
+      {
+        "word": "名单",
+        "pinyin": "míngdān",
+        "meaning": "danh sách"
+      },
+      {
+        "word": "菜单",
+        "pinyin": "càidān",
+        "meaning": "thực đơn"
+      },
+      {
+        "word": "简单",
+        "pinyin": "jiǎndān",
+        "meaning": "đơn giản"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u14_hanzi02",
+    "character": "音",
+    "char_type": "compound",
+    "pinyin": "yīn",
+    "meaning": "âm thanh",
+    "stroke_count": 9,
+    "radical": "音",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 读音 (dúyīn — cách đọc).",
+      "Tạo từ 读 + 声音."
+    ],
+    "examples": [
+      {
+        "word": "读音",
+        "pinyin": "dúyīn",
+        "meaning": "cách đọc"
+      },
+      {
+        "word": "音乐",
+        "pinyin": "yīnyuè",
+        "meaning": "âm nhạc"
+      },
+      {
+        "word": "声音",
+        "pinyin": "shēngyīn",
+        "meaning": "âm thanh, tiếng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u14_hanzi03",
+    "character": "买",
+    "char_type": "compound",
+    "pinyin": "mǎi",
+    "meaning": "mua, thanh toán",
+    "stroke_count": 6,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 买单 (mǎidān — thanh toán).",
+      "Tạo từ 买 + 菜单."
+    ],
+    "examples": [
+      {
+        "word": "买单",
+        "pinyin": "mǎidān",
+        "meaning": "thanh toán"
+      },
+      {
+        "word": "买",
+        "pinyin": "mǎi",
+        "meaning": "mua"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u15_hanzi01",
+    "character": "节",
+    "char_type": "compound",
+    "pinyin": "jié",
+    "meaning": "lễ hội, dịp lễ",
+    "stroke_count": 5,
+    "radical": "艹",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 电影节 (diànyǐngjié — liên hoan phim).",
+      "Tạo từ 电影 + 节日."
+    ],
+    "examples": [
+      {
+        "word": "电影节",
+        "pinyin": "diànyǐngjié",
+        "meaning": "liên hoan phim"
+      },
+      {
+        "word": "季节",
+        "pinyin": "jìjié",
+        "meaning": "mùa"
+      },
+      {
+        "word": "节目",
+        "pinyin": "jiémù",
+        "meaning": "chương trình (truyền hình)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u15_hanzi02",
+    "character": "春",
+    "char_type": "compound",
+    "pinyin": "chūn",
+    "meaning": "mùa xuân",
+    "stroke_count": 9,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 春节 (chūnjié — Tết Xuân (Tết Nguyên đán)).",
+      "Tạo từ 春天 + 节日."
+    ],
+    "examples": [
+      {
+        "word": "春节",
+        "pinyin": "chūnjié",
+        "meaning": "Tết Xuân (Tết Nguyên đán)"
+      },
+      {
+        "word": "春(天)",
+        "pinyin": "chūn (tiān)",
+        "meaning": "(mùa) xuân"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u15_hanzi03",
+    "character": "化",
+    "char_type": "compound",
+    "pinyin": "huà",
+    "meaning": "hóa, biến đổi",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 文化节 (wénhuàjié — lễ hội văn hóa).",
+      "Tạo từ 文化 + 节日."
+    ],
+    "examples": [
+      {
+        "word": "文化节",
+        "pinyin": "wénhuàjié",
+        "meaning": "lễ hội văn hóa"
+      },
+      {
+        "word": "变化",
+        "pinyin": "biànhuà",
+        "meaning": "thay đổi"
+      },
+      {
+        "word": "文化",
+        "pinyin": "wénhuà",
+        "meaning": "văn hóa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u16_hanzi01",
+    "character": "词",
+    "char_type": "compound",
+    "pinyin": "cí",
+    "meaning": "từ ngữ",
+    "stroke_count": 7,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 词语 (cíyǔ — từ ngữ).",
+      "Tạo từ 词典 + 汉语."
+    ],
+    "examples": [
+      {
+        "word": "词语",
+        "pinyin": "cíyǔ",
+        "meaning": "từ ngữ"
+      },
+      {
+        "word": "词典",
+        "pinyin": "cídiǎn",
+        "meaning": "từ điển"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u16_hanzi02",
+    "character": "鞋",
+    "char_type": "compound",
+    "pinyin": "xié",
+    "meaning": "giày",
+    "stroke_count": 15,
+    "radical": "革",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 运动鞋 (yùndòngxié — giày thể thao).",
+      "Tạo từ 运动 + 皮鞋."
+    ],
+    "examples": [
+      {
+        "word": "运动鞋",
+        "pinyin": "yùndòngxié",
+        "meaning": "giày thể thao"
+      },
+      {
+        "word": "皮鞋",
+        "pinyin": "píxié",
+        "meaning": "giày da"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u16_hanzi03",
+    "character": "检",
+    "char_type": "compound",
+    "pinyin": "jiǎn",
+    "meaning": "kiểm tra",
+    "stroke_count": 11,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 体检 (tǐjiǎn — khám sức khỏe).",
+      "Tạo từ 身体 + 检查."
+    ],
+    "examples": [
+      {
+        "word": "体检",
+        "pinyin": "tǐjiǎn",
+        "meaning": "khám sức khỏe"
+      },
+      {
+        "word": "检查",
+        "pinyin": "jiǎnchá",
+        "meaning": "kiểm tra, khám"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi01",
+    "character": "园",
+    "char_type": "compound",
+    "pinyin": "yuán",
+    "meaning": "vườn, công viên",
+    "stroke_count": 7,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trong–ngoài, phần hình ở bên ngoài, phần thanh ở bên trong (外形内声).",
+      "Phần hình: 囗. Phần thanh: 元 (yuán)."
+    ],
+    "examples": [
+      {
+        "word": "公园",
+        "pinyin": "gōngyuán",
+        "meaning": "công viên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi02",
+    "character": "病",
+    "char_type": "compound",
+    "pinyin": "bìng",
+    "meaning": "bệnh",
+    "stroke_count": 10,
+    "radical": "疒",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trong–ngoài, phần hình ở bên ngoài, phần thanh ở bên trong (外形内声).",
+      "Phần hình: 疒. Phần thanh: 丙 (bǐng)."
+    ],
+    "examples": [
+      {
+        "word": "生病",
+        "pinyin": "shēngbìng",
+        "meaning": "bị bệnh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi03",
+    "character": "问",
+    "char_type": "compound",
+    "pinyin": "wèn",
+    "meaning": "hỏi",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trong–ngoài, phần hình ở bên trong, phần thanh ở bên ngoài (内形外声).",
+      "Phần hình: 口. Phần thanh: 门 (mén)."
+    ],
+    "examples": [
+      {
+        "word": "问",
+        "pinyin": "wèn",
+        "meaning": "hỏi"
+      },
+      {
+        "word": "问",
+        "pinyin": "wèn",
+        "meaning": "hỏi"
+      },
+      {
+        "word": "问题",
+        "pinyin": "wèntí",
+        "meaning": "vấn đề / câu hỏi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi04",
+    "character": "闻",
+    "char_type": "compound",
+    "pinyin": "wén",
+    "meaning": "nghe thấy; ngửi",
+    "stroke_count": 9,
+    "radical": "耳",
+    "radical_info": null,
+    "notes": [
+      "Chữ hình thanh, cấu trúc trong–ngoài, phần hình ở bên trong, phần thanh ở bên ngoài (内形外声).",
+      "Phần hình: 耳. Phần thanh: 门 (mén)."
+    ],
+    "examples": [
+      {
+        "word": "新闻",
+        "pinyin": "xīnwén",
+        "meaning": "tin tức"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi05",
+    "character": "假",
+    "char_type": "compound",
+    "pinyin": "jià",
+    "meaning": "kỳ nghỉ",
+    "stroke_count": 11,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 婚假 (hūnjià — nghỉ cưới).",
+      "Tạo từ 结婚 + 请假."
+    ],
+    "examples": [
+      {
+        "word": "婚假",
+        "pinyin": "hūnjià",
+        "meaning": "nghỉ cưới"
+      },
+      {
+        "word": "请假",
+        "pinyin": "qǐng jià",
+        "meaning": "xin nghỉ phép"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi06",
+    "character": "办",
+    "char_type": "compound",
+    "pinyin": "bàn",
+    "meaning": "làm, giải quyết",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 怎么办 (zěnme bàn — làm thế nào, phải làm sao).",
+      "Tạo từ 怎么 + 办法."
+    ],
+    "examples": [
+      {
+        "word": "怎么办",
+        "pinyin": "zěnme bàn",
+        "meaning": "làm thế nào, phải làm sao"
+      },
+      {
+        "word": "办公室",
+        "pinyin": "bàngōngshì",
+        "meaning": "văn phòng"
+      },
+      {
+        "word": "办法",
+        "pinyin": "bànfǎ",
+        "meaning": "cách, biện pháp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u17_hanzi07",
+    "character": "爱",
+    "char_type": "compound",
+    "pinyin": "ài",
+    "meaning": "yêu, thích",
+    "stroke_count": 10,
+    "radical": "爫",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 喜爱 (xǐ’ài — yêu thích).",
+      "Tạo từ 喜欢 + 爱好."
+    ],
+    "examples": [
+      {
+        "word": "喜爱",
+        "pinyin": "xǐ’ài",
+        "meaning": "yêu thích"
+      },
+      {
+        "word": "爱",
+        "pinyin": "ài",
+        "meaning": "yêu, thích"
+      },
+      {
+        "word": "可爱",
+        "pinyin": "kě'ài",
+        "meaning": "đáng yêu, dễ thương"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u18_hanzi01",
+    "character": "物",
+    "char_type": "compound",
+    "pinyin": "wù",
+    "meaning": "vật, sự vật",
+    "stroke_count": 8,
+    "radical": "牜",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 动物园 (dòngwùyuán — vườn thú).",
+      "Tạo từ 动物 + 公园."
+    ],
+    "examples": [
+      {
+        "word": "动物园",
+        "pinyin": "dòngwùyuán",
+        "meaning": "vườn thú"
+      },
+      {
+        "word": "礼物",
+        "pinyin": "lǐwù",
+        "meaning": "quà biếu, quà tặng"
+      },
+      {
+        "word": "动物",
+        "pinyin": "dòngwù",
+        "meaning": "động vật, loài vật"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u18_hanzi02",
+    "character": "名",
+    "char_type": "compound",
+    "pinyin": "míng",
+    "meaning": "tên",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 人名 (rénmíng — tên người).",
+      "Tạo từ 人 + 名字."
+    ],
+    "examples": [
+      {
+        "word": "人名",
+        "pinyin": "rénmíng",
+        "meaning": "tên người"
+      },
+      {
+        "word": "名字",
+        "pinyin": "míngzi",
+        "meaning": "tên"
+      },
+      {
+        "word": "有名",
+        "pinyin": "yǒumíng",
+        "meaning": "có tiếng, nổi tiếng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u18_hanzi03",
+    "character": "信",
+    "char_type": "compound",
+    "pinyin": "xìn",
+    "meaning": "tin tưởng, thư",
+    "stroke_count": 9,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 自信 (zìxìn — tự tin).",
+      "Tạo từ 自己 + 相信."
+    ],
+    "examples": [
+      {
+        "word": "自信",
+        "pinyin": "zìxìn",
+        "meaning": "tự tin"
+      },
+      {
+        "word": "相信",
+        "pinyin": "xiāngxìn",
+        "meaning": "tin, tin tưởng"
+      },
+      {
+        "word": "信用卡",
+        "pinyin": "xìnyòngkǎ",
+        "meaning": "thẻ tín dụng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u19_hanzi01",
+    "character": "前",
+    "char_type": "compound",
+    "pinyin": "qián",
+    "meaning": "phía trước, trước đây",
+    "stroke_count": 9,
+    "radical": "刂",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 前年 (qiánnián — năm kia).",
+      "Tạo từ 以前 + 年."
+    ],
+    "examples": [
+      {
+        "word": "前年",
+        "pinyin": "qiánnián",
+        "meaning": "năm kia"
+      },
+      {
+        "word": "前面",
+        "pinyin": "qiánmiàn",
+        "meaning": "phía trước"
+      },
+      {
+        "word": "前",
+        "pinyin": "qián",
+        "meaning": "trước"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u19_hanzi02",
+    "character": "过",
+    "char_type": "compound",
+    "pinyin": "guò",
+    "meaning": "đi qua, trải qua",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 路过 (lùguò — đi ngang qua).",
+      "Tạo từ 走路 + 经过."
+    ],
+    "examples": [
+      {
+        "word": "路过",
+        "pinyin": "lùguò",
+        "meaning": "đi ngang qua"
+      },
+      {
+        "word": "过",
+        "pinyin": "guò",
+        "meaning": "trải qua / qua"
+      },
+      {
+        "word": "过去",
+        "pinyin": "guòqù",
+        "meaning": "quá khứ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u19_hanzi03",
+    "character": "服",
+    "char_type": "compound",
+    "pinyin": "fú",
+    "meaning": "trang phục, quần áo",
+    "stroke_count": 8,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 运动服 (yùndòngfú — quần áo thể thao).",
+      "Tạo từ 运动 + 衣服."
+    ],
+    "examples": [
+      {
+        "word": "运动服",
+        "pinyin": "yùndòngfú",
+        "meaning": "quần áo thể thao"
+      },
+      {
+        "word": "衣服",
+        "pinyin": "yīfu",
+        "meaning": "quần áo"
+      },
+      {
+        "word": "服务员",
+        "pinyin": "fúwùyuán",
+        "meaning": "nhân viên phục vụ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u20_hanzi01",
+    "character": "碗",
+    "char_type": "compound",
+    "pinyin": "wǎn",
+    "meaning": "cái bát, chén",
+    "stroke_count": 13,
+    "radical": "石",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 碗筷 (wǎnkuài — bát đũa).",
+      "Tạo từ 碗 + 筷子."
+    ],
+    "examples": [
+      {
+        "word": "碗筷",
+        "pinyin": "wǎnkuài",
+        "meaning": "bát đũa"
+      },
+      {
+        "word": "碗",
+        "pinyin": "wǎn",
+        "meaning": "bát"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u20_hanzi02",
+    "character": "卡",
+    "char_type": "compound",
+    "pinyin": "kǎ",
+    "meaning": "thẻ",
+    "stroke_count": 5,
+    "radical": "卜",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 房卡 (fángkǎ — thẻ phòng).",
+      "Tạo từ 房间 + 信用卡."
+    ],
+    "examples": [
+      {
+        "word": "房卡",
+        "pinyin": "fángkǎ",
+        "meaning": "thẻ phòng"
+      },
+      {
+        "word": "信用卡",
+        "pinyin": "xìnyòngkǎ",
+        "meaning": "thẻ tín dụng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk3_u20_hanzi03",
+    "character": "东",
+    "char_type": "compound",
+    "pinyin": "dōng",
+    "meaning": "phía đông",
+    "stroke_count": 5,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [
+      "Từ ghép mở rộng: 东北 (dōngběi — đông bắc).",
+      "Tạo từ 东 + 北方."
+    ],
+    "examples": [
+      {
+        "word": "东北",
+        "pinyin": "dōngběi",
+        "meaning": "đông bắc"
+      },
+      {
+        "word": "东西",
+        "pinyin": "dōngxi",
+        "meaning": "đồ đạc, thứ, món đồ"
+      },
+      {
+        "word": "东",
+        "pinyin": "dōng",
+        "meaning": "phía đông"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  }
+]

@@ -15,7 +15,6 @@ import {
   Target,
   ChevronDown,
   ChevronUp,
-  BrainCircuit,
   Lightbulb,
   Check,
   AlertCircle,
@@ -31,8 +30,6 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
   const [loading, setLoading] = useState(true);
   const [selectedFilter, setSelectedFilter] = useState<'ALL' | 'WRONG' | 'CORRECT'>('ALL');
   const [expandedQuestions, setExpandedQuestions] = useState<Record<number, boolean>>({});
-  const [aiAnalyzingId, setAiAnalyzingId] = useState<number | null>(null);
-  const [aiExplanations, setAiExplanations] = useState<Record<number, string>>({});
 
   useEffect(() => {
     api
@@ -122,26 +119,6 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
       updated[q.id] = expand;
     });
     setExpandedQuestions(updated);
-  };
-
-  // Kiến trúc sẵn sàng tích hợp AI giải thích cho câu sai
-  const handleRequestAiExplanation = (q: any) => {
-    setAiAnalyzingId(q.id);
-    setTimeout(() => {
-      let promptSnippet = '';
-      if (q.prompt?.wordZh) promptSnippet += `từ "${q.prompt.wordZh}" (${q.prompt.wordPinyin || ''})`;
-      else if (q.prompt?.sentence) promptSnippet += `câu "${q.prompt.sentence}"`;
-      else if (q.prompt?.questionText) promptSnippet += `nội dung "${q.prompt.questionText}"`;
-
-      const aiText = `[Phân tích AI]: Với ${promptSnippet || 'câu hỏi này'}, đáp án của bạn là "${
-        typeof q.userAnswer === 'object' ? JSON.stringify(q.userAnswer) : q.userAnswer || 'chưa trả lời'
-      }". Đáp án chính xác là "${
-        typeof q.correctAnswer === 'object' ? q.correctAnswer.value || JSON.stringify(q.correctAnswer) : q.correctAnswer
-      }". Điểm cốt lõi cần lưu ý: chú ý ngữ nghĩa thực tế và quy tắc kết hợp ngữ âm / ngữ cảnh giao tiếp trong bài.`;
-
-      setAiExplanations((prev) => ({ ...prev, [q.id]: aiText }));
-      setAiAnalyzingId(null);
-    }, 800);
   };
 
   const filteredQuestions = (result.questions || []).filter((q: any) => {
@@ -382,8 +359,11 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
       <div className="space-y-4">
         {filteredQuestions.map((q: any, idx: number) => {
           const isExpanded = !!expandedQuestions[q.id];
-          const hasAiExp = !!aiExplanations[q.id];
-          const isAnalyzing = aiAnalyzingId === q.id;
+          const isUnanswered =
+            q.userAnswer === null ||
+            q.userAnswer === undefined ||
+            (typeof q.userAnswer === 'string' && q.userAnswer.trim() === '') ||
+            (Array.isArray(q.userAnswer) && q.userAnswer.length === 0);
 
           return (
             <div
@@ -414,6 +394,10 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                     <span className="flex items-center gap-1 text-xs font-bold text-[#22C55E] px-2.5 py-1 rounded-lg bg-[#ECFDF5] border border-[#22C55E]/30">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Đúng (+{q.earnedScore}đ)
                     </span>
+                  ) : isUnanswered ? (
+                    <span className="flex items-center gap-1 text-xs font-bold text-[#D97706] px-2.5 py-1 rounded-lg bg-[#FFF7E6] border border-[#F59E0B]/30">
+                      <AlertCircle className="w-3.5 h-3.5" /> Chưa trả lời (0đ)
+                    </span>
                   ) : (
                     <span className="flex items-center gap-1 text-xs font-bold text-[#EF4444] px-2.5 py-1 rounded-lg bg-[#FEF2F2] border border-[#EF4444]/30">
                       <XCircle className="w-3.5 h-3.5" /> Sai (0đ)
@@ -442,33 +426,6 @@ export const PracticeResultPage: React.FC<PracticeResultPageProps> = ({ attemptI
                     correctAnswer={q.correctAnswer}
                     explanation={q.explanation}
                   />
-
-                  {/* Nút yêu cầu AI giải thích tự động cho các câu sai (Chuẩn bị kiến trúc AI, không áp dụng READ_ALOUD) */}
-                  {!q.isCorrect && q.type !== 'READ_ALOUD' && (
-                    <div className="pt-3 border-t border-[#F3E8D6]">
-                      {!hasAiExp ? (
-                        <button
-                          type="button"
-                          onClick={() => handleRequestAiExplanation(q)}
-                          disabled={isAnalyzing}
-                          className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#FAF7F2] hover:bg-[#FFF7E6] text-[#D97706] border border-[#F59E0B]/30 transition-all disabled:opacity-50"
-                        >
-                          <BrainCircuit className="w-4 h-4 text-[#F59E0B]" />
-                          <span>{isAnalyzing ? 'AI đang phân tích câu sai...' : 'Hỏi trợ lý AI phân tích lỗi sai'}</span>
-                        </button>
-                      ) : (
-                        <div className="p-4 rounded-xl bg-[#FFF7E6] border border-[#F59E0B]/30 space-y-2">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#D97706]">
-                            <BrainCircuit className="w-4 h-4 text-[#F59E0B]" />
-                            <span>Trợ lý AI phân tích tự động</span>
-                          </div>
-                          <p className="text-xs text-[#1F2937] leading-relaxed">
-                            {aiExplanations[q.id]}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
               )}
             </div>

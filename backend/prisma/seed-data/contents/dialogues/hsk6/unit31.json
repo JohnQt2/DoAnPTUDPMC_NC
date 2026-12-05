@@ -1,0 +1,177 @@
+[
+  {
+    "dialogue_id": "hsk6_unit31_dialogue01",
+    "title": "Học vấn của việc vận động",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "王老师，欢迎您到我们节目来做客。今天来的都是您的忠实观众，大家特别愿意和您这样的大专家进行交流。",
+        "pinyin": "Wáng lǎoshī, huānyíng nín dào wǒmen jiémù lái zuòkè. Jīntiān lái de dōu shì nín de zhōngshí guānzhòng, dàjiā tèbié yuànyì hé nín zhèyàng de dà zhuānjiā jìnxíng jiāoliú.",
+        "meaning": "Thầy Vương, hoan nghênh thầy đến làm khách mời trong chương trình của chúng tôi. Những người đến hôm nay đều là khán giả trung thành của thầy, mọi người đặc biệt mong muốn được giao lưu với một chuyên gia lớn như thầy."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "“专家”不敢当，有这样的机会，我也很高兴。",
+        "pinyin": "“Zhuānjiā” bù gǎndāng, yǒu zhèyàng de jīhuì, wǒ yě hěn gāoxìng.",
+        "meaning": "“Chuyên gia” thì tôi không dám nhận, có cơ hội như thế này, tôi cũng rất vui."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "那天采访您，在公园走廊那儿，您和您徒弟是练气功还是练太极剑呢？",
+        "pinyin": "Nà tiān cǎifǎng nín, zài gōngyuán zǒuláng nàr, nín hé nín túdì shì liàn qìgōng háishi liàn tàijíjiàn ne?",
+        "meaning": "Hôm đó phỏng vấn thầy ở chỗ hành lang công viên, thầy và đệ tử của thầy đang luyện khí công hay luyện thái cực kiếm vậy ạ?"
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "哦，不是徒弟，是气功协会的气功爱好者。",
+        "pinyin": "Ò, bú shì túdì, shì qìgōng xiéhuì de qìgōng àihàozhě.",
+        "meaning": "Ồ, không phải đệ tử đâu, mà là những người yêu thích khí công của hiệp hội khí công."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn05",
+        "speaker": "A",
+        "hanzi": "你们的气功不是那种力量一爆发，能瞬间把好几块砖就给劈开的啊？",
+        "pinyin": "Nǐmen de qìgōng bú shì nà zhǒng lìliàng yí bàofā, néng shùnjiān bǎ hǎojǐ kuài zhuān jiù gěi pīkāi de a?",
+        "meaning": "Khí công của các thầy không phải là loại sức mạnh vừa bùng phát ra là có thể chẻ đôi mấy viên gạch ngay trong chớp mắt à?"
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn06",
+        "speaker": "B",
+        "hanzi": "那只是气功的一种。气功还是中国独特的健身方法之一，可以增强体质，促进慢性病康复，还可以辅助治疗某些疾病。",
+        "pinyin": "Nà zhǐ shì qìgōng de yì zhǒng. Qìgōng háishi Zhōngguó dútè de jiànshēn fāngfǎ zhī yī, kěyǐ zēngqiáng tǐzhì, cùjìn mànxìngbìng kāngfù, hái kěyǐ fǔzhù zhìliáo mǒuxiē jíbìng.",
+        "meaning": "Đó chỉ là một loại của khí công thôi. Khí công còn là một trong những phương pháp rèn luyện sức khỏe độc đáo của Trung Quốc, có thể tăng cường thể chất, thúc đẩy quá trình hồi phục bệnh mãn tính, còn có thể hỗ trợ điều trị một số bệnh tật."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn07",
+        "speaker": "A",
+        "hanzi": "看来我是误解气功了。最近有个调查，广大群众的健身意识在逐年提升。对于健康，您能对我们说点儿什么吗？",
+        "pinyin": "Kànlái wǒ shì wùjiě qìgōng le. Zuìjìn yǒu ge diàochá, guǎngdà qúnzhòng de jiànshēn yìshí zài zhúnián tíshēng. Duìyú jiànkāng, nín néng duì wǒmen shuō diǎnr shénme ma?",
+        "meaning": "Xem ra tôi đã hiểu lầm khí công rồi. Gần đây có một cuộc khảo sát cho thấy ý thức rèn luyện sức khỏe của đông đảo quần chúng đang nâng cao qua từng năm. Về vấn đề sức khỏe, thầy có thể chia sẻ đôi điều với chúng tôi được không?"
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn08",
+        "speaker": "B",
+        "hanzi": "健康的新概念不仅是不生病，还包括心理健康和社会交往方面的能力，甚至有人提出健康五要素，包括身体、情绪、智力、精神和社交，这五个方面共同构成健康的完美状态。有句名言：生命在于运动，其实健康也在于运动。当然要达到预期效果，怎样运动很重要。",
+        "pinyin": "Jiànkāng de xīn gàiniàn bùjǐn shì bù shēngbìng, hái bāokuò xīnlǐ jiànkāng hé shèhuì jiāowǎng fāngmiàn de nénglì, shènzhì yǒurén tíchū jiànkāng wǔ yàosù, bāokuò shēntǐ, qíngxù, zhìlì, jīngshén hé shèjiāo, zhè wǔ ge fāngmiàn gòngtóng gòuchéng jiànkāng de wánměi zhuàngtài. Yǒu jù míngyán: shēngmìng zàiyú yùndòng, qíshí jiànkāng yě zàiyú yùndòng. Dāngrán yào dádào yùqī xiàoguǒ, zěnyàng yùndòng hěn zhòngyào.",
+        "meaning": "Khái niệm mới về sức khỏe không chỉ là không mắc bệnh, mà còn bao gồm sức khỏe tâm lý và năng lực về mặt giao tiếp xã hội, thậm chí có người còn đưa ra năm yếu tố của sức khỏe, bao gồm thể chất, cảm xúc, trí tuệ, tinh thần và giao tiếp xã hội, năm phương diện này cùng nhau tạo nên trạng thái hoàn mỹ của sức khỏe. Có một câu danh ngôn rằng: sự sống nằm ở sự vận động, thực ra sức khỏe cũng nằm ở sự vận động. Đương nhiên để đạt được hiệu quả như mong đợi thì vận động như thế nào rất quan trọng."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn09",
+        "speaker": "A",
+        "hanzi": "那您就着重跟我们谈谈运动的学问吧。",
+        "pinyin": "Nà nín jiù zhuózhòng gēn wǒmen tántan yùndòng de xuéwèn ba.",
+        "meaning": "Vậy thầy hãy tập trung nói với chúng tôi về những kiến thức chuyên sâu trong việc vận động đi ạ."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn10",
+        "speaker": "B",
+        "hanzi": "要健康，首要问题是勤于运用大脑，人的大脑不用也会生锈。大家知道，人脑左半球主管抽象思维，右半球主管形象思维，二者有分工有联系。左右脑交替使用，思维可以放射出新的火花。著名科学家钱学森的夫人是音乐家，钱学森的很多重要科学理论不是端端正正地坐在桌子前面想出来的，而是听过音乐之后冒出来的。科学运用左右脑，工作的高效和防止脑衰就成为了可能。大脑潜力巨大，它是人体衰退最慢的器官。一些养生著作中指出，人用脑越勤，大脑各神经细胞之间的联系越多，形成的条件反射也越多。",
+        "pinyin": "Yào jiànkāng, shǒuyào wèntí shì qínyú yùnyòng dànǎo, rén de dànǎo bú yòng yě huì shēngxiù. Dàjiā zhīdào, rénnǎo zuǒ bànqiú zhǔguǎn chōuxiàng sīwéi, yòu bànqiú zhǔguǎn xíngxiàng sīwéi, èrzhě yǒu fēngōng yǒu liánxì. Zuǒyòunǎo jiāotì shǐyòng, sīwéi kěyǐ fàngshè chū xīn de huǒhuā. Zhùmíng kēxuéjiā Qián Xuésēn de fūrén shì yīnyuèjiā, Qián Xuésēn de hěn duō zhòngyào kēxué lǐlùn bú shì duānduānzhèngzhèng de zuò zài zhuōzi qiánmiàn xiǎng chūlái de, ér shì tīngguo yīnyuè zhīhòu mào chūlái de. Kēxué yùnyòng zuǒyòunǎo, gōngzuò de gāoxiào hé fángzhǐ nǎoshuāi jiù chéngwéi le kěnéng. Dànǎo qiánlì jùdà, tā shì réntǐ shuāituì zuì màn de qìguān. Yìxiē yǎngshēng zhùzuò zhōng zhǐchū, rén yòngnǎo yuè qín, dànǎo gè shénjīng xìbāo zhījiān de liánxì yuè duō, xíngchéng de tiáojiàn fǎnshè yě yuè duō.",
+        "meaning": "Muốn khỏe mạnh, vấn đề hàng đầu là phải chăm chỉ vận dụng đại não, đại não của con người không dùng cũng sẽ bị gỉ sét. Mọi người đều biết, bán cầu não trái của con người phụ trách tư duy trừu tượng, bán cầu não phải phụ trách tư duy hình tượng, hai bên vừa có sự phân công vừa có sự liên hệ. Sử dụng luân phiên não trái và não phải, tư duy có thể phát ra những tia lửa mới. Phu nhân của nhà khoa học nổi tiếng Tiền Học Sâm là một nhà âm nhạc, rất nhiều lý thuyết khoa học quan trọng của Tiền Học Sâm không phải do ngồi ngay ngắn trước bàn mà nghĩ ra, mà là nảy ra sau khi nghe nhạc. Vận dụng khoa học não trái và não phải thì hiệu quả cao trong công việc và việc phòng chống suy thoái não sẽ trở thành hiện thực. Tiềm năng của đại não vô cùng lớn, nó là cơ quan suy thoái chậm nhất của cơ thể người. Một số tác phẩm dưỡng sinh chỉ ra rằng, con người càng chăm dùng não, sự liên kết giữa các tế bào thần kinh trong não càng nhiều, các phản xạ có điều kiện được hình thành cũng càng nhiều."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn11",
+        "speaker": "A",
+        "hanzi": "大脑就像我们身体的指挥中心，大脑不健康，人就谈不上健康。",
+        "pinyin": "Dànǎo jiù xiàng wǒmen shēntǐ de zhǐhuī zhōngxīn, dànǎo bú jiànkāng, rén jiù tánbushàng jiànkāng.",
+        "meaning": "Đại não giống như trung tâm chỉ huy của cơ thể chúng ta vậy, đại não không khỏe mạnh thì con người không thể nói đến chuyện khỏe mạnh được."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn12",
+        "speaker": "B",
+        "hanzi": "对。其次呢，运动贵在坚持。懒惰是人天生的弱点，所以不要迁就自己，要以坚定的意志，坚韧的精神克服惰性，下狠心咬牙坚持，绝不能半途而废。",
+        "pinyin": "Duì. Qícì ne, yùndòng guì zài jiānchí. Lǎnduò shì rén tiānshēng de ruòdiǎn, suǒyǐ bú yào qiānjiù zìjǐ, yào yǐ jiāndìng de yìzhì, jiānrèn de jīngshén kèfú duòxìng, xià hěnxīn yǎoyá jiānchí, jué bù néng bàntú'érfèi.",
+        "meaning": "Đúng vậy. Thứ hai là, vận động quý ở sự kiên trì. Lười biếng là nhược điểm bẩm sinh của con người, vì vậy đừng nuông chiều bản thân, phải lấy ý chí kiên định, tinh thần kiên trì bền bỉ để khắc phục tính ỳ, hạ quyết tâm lớn nghiến răng kiên trì, tuyệt đối không được bỏ cuộc giữa chừng."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn13",
+        "speaker": "A",
+        "hanzi": "王老师，您怎么好像在说我呢？我就不想虐待自己，所以很难坚持。",
+        "pinyin": "Wáng lǎoshī, nín zěnme hǎoxiàng zài shuō wǒ ne? Wǒ jiù bù xiǎng nüèdài zìjǐ, suǒyǐ hěn nán jiānchí.",
+        "meaning": "Thầy Vương, sao thầy nói nghe cứ như đang nói em vậy? Em thì không muốn hành hạ bản thân, cho nên rất khó kiên trì."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn14",
+        "speaker": "B",
+        "hanzi": "怎么会是虐待呢？你以后联系我，我带你锻炼。咱们有计划，有落实。运动健身归根到底是自己的事，胡乱对付其实是在骗自己，坚持运动也是培养人的意志力、完善人格的过程。",
+        "pinyin": "Zěnme huì shì nüèdài ne? Nǐ yǐhòu liánxì wǒ, wǒ dài nǐ duànliàn. Zánmen yǒu jìhuà, yǒu luòshí. Yùndòng jiànshēn guīgēn-dàodǐ shì zìjǐ de shì, húluàn duìfu qíshí shì zài piàn zìjǐ, jiānchí yùndòng yě shì péiyǎng rén de yìzhìlì, wánshàn réngé de guòchéng.",
+        "meaning": "Sao lại là hành hạ được chứ? Sau này cậu liên hệ với tôi, tôi sẽ dẫn cậu đi tập luyện. Chúng ta có kế hoạch, có thực hiện đầy đủ. Vận động rèn luyện sức khỏe suy cho cùng là việc của bản thân mình, đối phó qua loa thực chất là đang tự lừa dối chính mình, kiên trì vận động cũng là quá trình bồi dưỡng ý chí và hoàn thiện nhân cách của con người."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn15",
+        "speaker": "A",
+        "hanzi": "看来运动真不是小事，还间接体现着我们的品行呢。",
+        "pinyin": "Kànlái yùndòng zhēn bú shì xiǎoshì, hái jiànjiē tǐxiànzhe wǒmen de pǐnxíng ne.",
+        "meaning": "Xem ra vận động thực sự không phải chuyện nhỏ, còn gián tiếp thể hiện phẩm hạnh của chúng ta nữa."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn16",
+        "speaker": "B",
+        "hanzi": "另外，冬季健身好处很多，可以提高人的御寒能力；冬天阳光中的紫外线对人体有消毒作用，还能促进对钙的吸收；冬天空气中二氧化碳浓度比夏天低，所以冬天运动对身体更为有利；运动还可以使人心情舒畅。许多保健食品都宣扬能够促进健康，其实运动才是维护健康最好的方法。",
+        "pinyin": "Lìngwài, dōngjì jiànshēn hǎochu hěn duō, kěyǐ tígāo rén de yùhán nénglì; dōngtiān yángguāng zhōng de zǐwàixiàn duì réntǐ yǒu xiāodú zuòyòng, hái néng cùjìn duì gài de xīshōu; dōngtiān kōngqì zhōng èryǎnghuàtàn nóngdù bǐ xiàtiān dī, suǒyǐ dōngtiān yùndòng duì shēntǐ gèng wéi yǒulì; yùndòng hái kěyǐ shǐ rén xīnqíng shūchàng. Xǔduō bǎojiàn shípǐn dōu xuānyáng nénggòu cùjìn jiànkāng, qíshí yùndòng cái shì wéihù jiànkāng zuì hǎo de fāngfǎ.",
+        "meaning": "Ngoài ra, rèn luyện sức khỏe vào mùa đông có rất nhiều lợi ích, có thể nâng cao khả năng chống rét của con người; tia tử ngoại trong ánh nắng mặt trời mùa đông có tác dụng khử trùng đối với cơ thể người, còn có thể thúc đẩy quá trình hấp thụ canxi; nồng độ khí cacbonic trong không khí mùa đông thấp hơn mùa hè, vì vậy vận động vào mùa đông càng có lợi hơn cho cơ thể; vận động còn có thể khiến tâm trạng con người khoan khoái dễ chịu. Rất nhiều thực phẩm bảo vệ sức khỏe đều quảng cáo có thể tăng cường sức khỏe, thực ra vận động mới là phương pháp tốt nhất để duy trì sức khỏe."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn17",
+        "speaker": "A",
+        "hanzi": "运动对皮肤是不是也有好处？",
+        "pinyin": "Yùndòng duì pífū shì bu shì yě yǒu hǎochu?",
+        "meaning": "Vận động có phải cũng có lợi cho làn da không ạ?"
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn18",
+        "speaker": "B",
+        "hanzi": "运动能令全身排汗，毛孔内的垃圾及多余油脂会被排走，皮肤自然会更好。",
+        "pinyin": "Yùndòng néng lìng quánshēn páihàn, máokǒng nèi de lājī jí duōyú yóuzhī huì bèi páizǒu, pífū zìrán huì gèng hǎo.",
+        "meaning": "Vận động có thể khiến toàn thân đổ mồ hôi, chất cặn bã và dầu thừa bên trong lỗ chân lông sẽ được đào thải ra ngoài, làn da tự nhiên sẽ đẹp hơn."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn19",
+        "speaker": "A",
+        "hanzi": "运动是不是也要讲究科学？",
+        "pinyin": "Yùndòng shì bu shì yě yào jiǎngjiu kēxué?",
+        "meaning": "Vận động có phải cũng cần phải chú trọng tính khoa học không ạ?"
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn20",
+        "speaker": "B",
+        "hanzi": "当然。运动健身要循序渐进，不要急于求成；不适合自己身体状况的剧烈运动或大幅度动作尽量别勉强。",
+        "pinyin": "Dāngrán. Yùndòng jiànshēn yào xúnxù-jiànjìn, bú yào jíyú-qiúchéng; bú shìhé zìjǐ shēntǐ zhuàngkuàng de jùliè yùndòng huò dà fúdù dòngzuò jǐnliàng bié miǎnqiǎng.",
+        "meaning": "Đương nhiên rồi. Vận động rèn luyện sức khỏe phải tiến dần từng bước, đừng nóng lòng muốn thành công; những bài vận động dữ dội hoặc động tác có biên độ lớn không phù hợp với tình trạng cơ thể mình thì cố gắng đừng miễn cưỡng."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn21",
+        "speaker": "A",
+        "hanzi": "运动之后，我们常常觉得又渴又饿，运动和饮食之间有什么讲究吗？",
+        "pinyin": "Yùndòng zhīhòu, wǒmen chángcháng juéde yòu kě yòu è, yùndòng hé yǐnshí zhījiān yǒu shénme jiǎngjiu ma?",
+        "meaning": "Sau khi vận động, chúng ta thường cảm thấy vừa khát vừa đói, giữa vận động và ăn uống có những nguyên tắc gì cần chú ý không ạ?"
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn22",
+        "speaker": "B",
+        "hanzi": "锻炼后是肌肉细胞的“进食时间”，它们渴望得到足够的蛋白质、水和维生素。运动后的两小时，是补充营养的最佳时机。",
+        "pinyin": "Duànliàn hòu shì jīròu xìbāo de “jìnshí shíjiān”, tāmen kěwàng dédào zúgòu de dànbáizhì, shuǐ hé wéishēngsù. Yùndòng hòu de liǎng xiǎoshí, shì bǔchōng yíngyǎng de zuì jiā shíjī.",
+        "meaning": "Sau khi tập luyện là “thời gian ăn uống” của các tế bào cơ bắp, chúng khao khát nhận được đầy đủ protein, nước và vitamin. Hai tiếng sau khi vận động chính là thời điểm tốt nhất để bổ sung dinh dưỡng."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn23",
+        "speaker": "A",
+        "hanzi": "王老师，您真不愧是这方面的专家，以后要是能定期和您做些交流就好了。",
+        "pinyin": "Wáng lǎoshī, nín zhēn búkuì shì zhè fāngmiàn de zhuānjiā, yǐhòu yàoshi néng dìngqī hé nín zuò xiē jiāoliú jiù hǎo le.",
+        "meaning": "Thầy Vương, thầy quả không hổ danh là chuyên gia trong lĩnh vực này, sau này nếu có thể định kỳ giao lưu đôi chút với thầy thì tốt quá."
+      },
+      {
+        "turn_id": "hsk6_unit31_dialogue01_turn24",
+        "speaker": "B",
+        "hanzi": "这是我的联系方式，以后我们可以多联系。希望大家回去以后坚持锻炼，多多保重。",
+        "pinyin": "Zhè shì wǒ de liánxì fāngshì, yǐhòu wǒmen kěyǐ duō liánxì. Xīwàng dàjiā huíqù yǐhòu jiānchí duànliàn, duōduō bǎozhòng.",
+        "meaning": "Đây là phương thức liên lạc của tôi, sau này chúng ta có thể liên lạc nhiều hơn. Hy vọng mọi người sau khi trở về sẽ kiên trì rèn luyện, giữ gìn sức khỏe thật tốt."
+      }
+    ]
+  }
+]

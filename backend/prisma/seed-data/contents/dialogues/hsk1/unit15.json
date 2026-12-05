@@ -1,0 +1,107 @@
+[
+  {
+    "dialogue_id": "hsk1_unit15_dialogue01",
+    "title": "Ở bàn ăn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit15_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "你和李小姐是什么时候认识的？",
+        "pinyin": "Nǐ hé Lǐ xiǎojiě shì shénme shíhou rènshi de?",
+        "meaning": "Cô và cô Lý quen nhau khi nào vậy?"
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "我们是2011年9月认识的。",
+        "pinyin": "Wǒmen shì èr líng yī yī nián jiǔ yuè rènshi de.",
+        "meaning": "Chúng tôi quen nhau vào tháng 9 năm 2011."
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "你们在哪儿认识的？",
+        "pinyin": "Nǐmen zài nǎr rènshi de?",
+        "meaning": "Thế các cô quen nhau ở đâu?"
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "我们是在学校认识的，她是我大学同学。",
+        "pinyin": "Wǒmen shì zài xuéxiào rènshi de, tā shì wǒ dàxué tóngxué.",
+        "meaning": "Ở trường. Cô ấy học chung lớp với tôi ở đại học."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit15_dialogue02",
+    "title": "Trước khách sạn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit15_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "你们是怎么来饭店的？",
+        "pinyin": "Nǐmen shì zěnme lái fàndiàn de?",
+        "meaning": "Anh chị đến khách sạn bằng cách nào?"
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "我们是坐出租车来的。",
+        "pinyin": "Wǒmen shì zuò chūzūchē lái de.",
+        "meaning": "Chúng tôi đi taxi đến."
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "李先生呢？",
+        "pinyin": "Lǐ xiānsheng ne?",
+        "meaning": "Còn ông Lý thì sao?"
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "他是和朋友一起开车来的。",
+        "pinyin": "Tā shì hé péngyou yìqǐ kāi chē lái de.",
+        "meaning": "Ông ấy và bạn cùng lái xe đến đây."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk1_unit15_dialogue03",
+    "title": "Trong công ty",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk1_unit15_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "很高兴认识您！李小姐。",
+        "pinyin": "Hěn gāoxìng rènshi nín! Lǐ xiǎojiě.",
+        "meaning": "Cô Lý, rất vui được biết cô."
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "认识你我也很高兴！",
+        "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng!",
+        "meaning": "Tôi cũng rất vui được biết anh!"
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "听张先生说，您是坐飞机来北京的？",
+        "pinyin": "Tīng Zhāng xiānsheng shuō, nín shì zuò fēijī lái Běijīng de?",
+        "meaning": "Nghe ông Trương nói cô đáp máy bay đến Bắc Kinh, phải vậy không?"
+      },
+      {
+        "turn_id": "hsk1_unit15_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "是的。",
+        "pinyin": "Shì de.",
+        "meaning": "Đúng vậy."
+      }
+    ]
+  }
+]

@@ -35,7 +35,7 @@ export const STUDENT_SIDEBAR_ITEMS = [
   { label: 'Từ vựng', hash: '#/vocab', icon: BookOpen },
   { label: 'Bảng chữ cái', hash: '#/speak-learn', icon: Languages },
   { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare },
-  { label: 'Đề thi', hash: '#/exams', icon: FileText },
+  { label: 'Đề thi và Luyện tập', hash: '#/exams', icon: FileText },
   { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy },
   { label: 'Tiến độ', hash: '#/progress', icon: TrendingUp },
 ];
@@ -293,11 +293,9 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
                 onClick={onSelect}
                 className="flex items-center gap-2.5 min-w-0 flex-1"
               >
-                <div className="w-8 h-8 rounded-full bg-[#c5283d] flex items-center justify-center text-white font-bold text-xs shrink-0">
-                  A
-                </div>
+                <UserAvatar avatarUrl={user.avatarUrl} displayName={user.displayName} size="sm" />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#1C1917] truncate">{user.displayName || 'Admin ChinaEa...'}</p>
+                  <p className="text-xs font-bold text-[#1C1917] truncate">{user.displayName || user.email}</p>
                   <p className="text-[10px] text-[#78716C] truncate">
                     {isAdmin ? 'Quản trị viên' : 'Học viên'}
                   </p>
@@ -411,7 +409,7 @@ export const Sidebar: React.FC<{
       {/* Desktop Floating Sculpted Liquid Glass Sidebar (Collapsible like Image 3) */}
       <aside
         className={`hidden lg:flex lg:flex-col ${collapsed ? 'lg:w-[78px]' : 'lg:w-[245px]'
-          } lg:fixed lg:top-3 lg:bottom-3 lg:left-3 lg:rounded-[28px] bg-white border border-[#1C1917]/8 shadow-[0_12px_36px_-12px_rgba(28,25,23,0.08)] z-40 transition-[width] duration-300 ease-out`}
+          } lg:fixed lg:top-3 lg:bottom-3 lg:left-3 lg:rounded-[28px] liquid-sidebar z-40 transition-[width] duration-300 ease-out`}
       >
         {onToggleCollapse && (
           <button

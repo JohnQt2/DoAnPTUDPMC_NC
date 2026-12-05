@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit14_dialogue01",
+    "title": "Lý Tiến sắp đi công tác, Vương Tĩnh và Lý Tiến đang trò chuyện",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit14_dialogue01_turn01",
+        "speaker": "王静",
+        "hanzi": "这是明天你出差要带的毛巾、牙膏和牙刷，把它们放到箱子里吧。",
+        "pinyin": "Zhè shì míngtiān nǐ chūchāi yào dài de máojīn, yágāo hé yáshuā, bǎ tāmen fàngdào xiāngzi lǐ ba.",
+        "meaning": "Đây là khăn mặt, kem đánh răng và bàn chải đánh răng ngày mai anh đi công tác cần mang theo, cất chúng vào trong vali đi anh."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue01_turn02",
+        "speaker": "李进",
+        "hanzi": "不用拿这些，宾馆都会免费提供的。再说，箱子已经够重的了！",
+        "pinyin": "Bú yòng ná zhèxiē, bīnguǎn dōu huì miǎnfèi tígōng de. Zàishuō, xiāngzi yǐjīng gòu zhòng de le!",
+        "meaning": "Không cần mang mấy thứ này đâu, khách sạn đều cung cấp miễn phí cả mà. Hơn nữa, vali đã đủ nặng lắm rồi!"
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue01_turn03",
+        "speaker": "王静",
+        "hanzi": "我当然知道宾馆里有。你不是一直说要保护环境吗？现在就从身边的小事做起吧。",
+        "pinyin": "Wǒ dāngrán zhīdào bīnguǎn lǐ yǒu. Nǐ bú shì yìzhí shuō yào bǎohù huánjìng ma? Xiànzài jiù cóng shēnbiān de xiǎoshì zuò qǐ ba.",
+        "meaning": "Em đương nhiên biết trong khách sạn có. Chẳng phải anh luôn nói là phải bảo vệ môi trường sao? Bây giờ hãy bắt đầu làm từ những việc nhỏ ngay bên cạnh mình đi."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue01_turn04",
+        "speaker": "李进",
+        "hanzi": "行，没问题。我明天上午10点的飞机，你能开车把我送到机场吗？",
+        "pinyin": "Xíng, méi wèntí. Wǒ míngtiān shàngwǔ shí diǎn de fēijī, nǐ néng kāi chē bǎ wǒ sòngdào jīchǎng ma?",
+        "meaning": "Được, không thành vấn đề. Ngày mai anh bay chuyến 10 giờ sáng, em có thể lái xe đưa anh ra sân bay được không?"
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue01_turn05",
+        "speaker": "王静",
+        "hanzi": "那个时间路上堵车多严重啊！你还是坐地铁去机场吧。这样不仅省油钱，而且还不会污染空气。",
+        "pinyin": "Nàge shíjiān lù shang dǔ chē duō yánzhòng a! Nǐ háishi zuò dìtiě qù jīchǎng ba. Zhèyàng bùjǐn shěng yóuqián, érqiě hái bú huì wūrǎn kōngqì.",
+        "meaning": "Giờ đó ngoài đường kẹt xe nghiêm trọng biết bao nhiêu! Anh vẫn nên đi tàu điện ngầm ra sân bay đi. Làm như vậy không những tiết kiệm tiền xăng, mà còn không làm ô nhiễm không khí nữa."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue01_turn06",
+        "speaker": "李进",
+        "hanzi": "好，那就听你的。",
+        "pinyin": "Hǎo, nà jiù tīng nǐ de.",
+        "meaning": "Được, vậy thì nghe theo em."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit14_dialogue02",
+    "title": "Quản lý và nhân viên phục vụ đang trao đổi về công việc",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit14_dialogue02_turn01",
+        "speaker": "经理",
+        "hanzi": "小王，卫生间怎么那么脏啊？这会给客人留下不好的印象，快去打扫一下。",
+        "pinyin": "Xiǎowáng, wèishēngjiān zěnme nàme zāng a? Zhè huì gěi kèrén liúxià bù hǎo de yìnxiàng, kuài qù dǎsǎo yíxià.",
+        "meaning": "Tiểu Vương, nhà vệ sinh sao lại bẩn thế kia? Điều này sẽ để lại ấn tượng không tốt cho khách hàng đấy, mau đi dọn dẹp một chút đi."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue02_turn02",
+        "speaker": "服务员",
+        "hanzi": "经理，实在抱歉。今天店里太忙了，我还没来得及打扫。",
+        "pinyin": "Jīnglǐ, shízài bàoqiàn. Jīntiān diàn lǐ tài máng le, wǒ hái méi láidejí dǎsǎo.",
+        "meaning": "Thưa quản lý, thật sự xin lỗi. Hôm nay trong quán bận quá, tôi vẫn chưa kịp dọn dẹp ạ."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue02_turn03",
+        "speaker": "经理",
+        "hanzi": "那张桌子下面还有一些空饮料瓶子和纸盒子。",
+        "pinyin": "Nà zhāng zhuōzi xiàmiàn hái yǒu yìxiē kōng yǐnliào píngzi hé zhǐhézi.",
+        "meaning": "Dưới gầm chiếc bàn kia vẫn còn một ít chai nước uống rỗng và hộp giấy nữa."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue02_turn04",
+        "speaker": "服务员",
+        "hanzi": "好的，我马上就去把它们扔掉。",
+        "pinyin": "Hǎo de, wǒ mǎshàng jiù qù bǎ tāmen rēngdiào.",
+        "meaning": "Vâng ạ, tôi đi vứt chúng đi ngay lập tức."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue02_turn05",
+        "speaker": "经理",
+        "hanzi": "以后你一定得注意这个问题，不管客人多多，生意多忙，我们都要保证餐厅干净卫生。",
+        "pinyin": "Yǐhòu nǐ yídìng děi zhùyì zhège wèntí, bùguǎn kèrén duō duō, shēngyi duō máng, wǒmen dōu yào bǎozhèng cāntīng gānjìng wèishēng.",
+        "meaning": "Sau này cậu nhất định phải chú ý vấn đề này, bất kể khách đông đến đâu, việc kinh doanh bận rộn thế nào, chúng ta đều phải đảm bảo nhà hàng sạch sẽ vệ sinh."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue02_turn06",
+        "speaker": "服务员",
+        "hanzi": "经理您放心，我一定以最快的速度完成。不过咱们真的应该再多招聘几个服务员了。",
+        "pinyin": "Jīnglǐ nín fàngxīn, wǒ yídìng yǐ zuì kuài de sùdù wánchéng. Búguò zánmen zhēn de yīnggāi zài duō zhāopìn jǐ ge fúwùyuán le.",
+        "meaning": "Quản lý cứ yên tâm, tôi nhất định sẽ hoàn thành với tốc độ nhanh nhất. Nhưng mà nhà hàng mình thật sự nên tuyển thêm vài nhân viên phục vụ nữa rồi ạ."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit14_dialogue03",
+    "title": "Tôn Nguyệt và Vương Tĩnh đang nói chuyện về việc bảo vệ môi trường",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit14_dialogue03_turn01",
+        "speaker": "孙月",
+        "hanzi": "早上听新闻说明天有一个叫“地球一小时”的活动，你对这个活动了解吗？",
+        "pinyin": "Zǎoshang tīng xīnwén shuō míngtiān yǒu yí ge jiào “Dìqiú Yì Xiǎoshí” de huódòng, nǐ duì zhège huódòng liǎojiě ma?",
+        "meaning": "Sáng nay nghe tin tức nói ngày mai có một hoạt động tên là “Giờ Trái Đất”, cậu có hiểu rõ về hoạt động này không?"
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue03_turn02",
+        "speaker": "王静",
+        "hanzi": "这个活动年年都有，最早是从2007年开始的。明天晚上很多人都会关灯一小时，支持这个活动。你没看到门口的通知吗？我们公司也参加。",
+        "pinyin": "Zhège huódòng niánnián dōu yǒu, zuì zǎo shì cóng èrlínglíngqī nián kāishǐ de. Míngtiān wǎnshang hěn duō rén dōu huì guān dēng yì xiǎoshí, zhīchí zhège huódòng. Nǐ méi kàndào ménkǒu de tōngzhī ma? Wǒmen gōngsī yě cānjiā.",
+        "meaning": "Hoạt động này năm nào cũng có, sớm nhất là bắt đầu từ năm 2007. Tối mai rất nhiều người sẽ tắt đèn một tiếng đồng hồ để ủng hộ hoạt động này. Cậu không nhìn thấy thông báo ở cửa ra vào à? Công ty mình cũng tham gia đấy."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue03_turn03",
+        "speaker": "孙月",
+        "hanzi": "真的吗？太好了！既然明天晚上公司会关灯停电，那么我们肯定不用加班了。",
+        "pinyin": "Zhēn de ma? Tài hǎo le! Jìrán míngtiān wǎnshang gōngsī huì guān dēng tíngdiàn, nàme wǒmen kěndìng bú yòng jiābān le.",
+        "meaning": "Thật sao? Tuyệt quá! Đã vậy tối mai công ty sẽ tắt đèn cắt điện, thế thì bọn mình chắc chắn không phải tăng ca rồi."
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue03_turn04",
+        "speaker": "王静",
+        "hanzi": "看你得意的样子！还以为你高兴是为了支持环保，原来是因为不用加班啊！",
+        "pinyin": "Kàn nǐ déyì de yàngzi! Hái yǐwéi nǐ gāoxìng shì wèile zhīchí huánbǎo, yuánlái shì yīnwèi bú yòng jiābān a!",
+        "meaning": "Nhìn bộ dạng đắc chí của cậu kìa! Cứ tưởng cậu vui là vì ủng hộ bảo vệ môi trường, hóa ra là vì không phải tăng ca à!"
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue03_turn05",
+        "speaker": "孙月",
+        "hanzi": "环境保护我当然也支持了！对了，为什么会有这么一个活动啊？",
+        "pinyin": "Huánjìng bǎohù wǒ dāngrán yě zhīchí le! Duì le, wèi shénme huì yǒu zhème yí ge huódòng a?",
+        "meaning": "Bảo vệ môi trường đương nhiên là tớ cũng ủng hộ rồi! À đúng rồi, tại sao lại có một hoạt động như thế này vậy?"
+      },
+      {
+        "turn_id": "hsk4_unit14_dialogue03_turn06",
+        "speaker": "王静",
+        "hanzi": "其实目的挺简单的，就是提醒人们节约用电，希望引起人们对气候变暖问题的关注。",
+        "pinyin": "Qíshí mùdì tǐng jiǎndān de, jiùshì tíxǐng rénmen jiéyuē yòng diàn, xīwàng yǐnqǐ rénmen duì qìhòu biàn nuǎn wèntí de guānzhù.",
+        "meaning": "Thực ra mục đích rất đơn giản, chính là nhắc nhở mọi người tiết kiệm điện, hy vọng khơi dậy sự quan tâm của mọi người đối với vấn đề biến đổi khí hậu nóng lên toàn cầu."
+      }
+    ]
+  }
+]

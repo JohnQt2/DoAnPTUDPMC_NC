@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Play, Pause, RotateCcw, RotateCw, Volume2, AlertCircle, RefreshCw } from 'lucide-react';
+import { resolveMediaUrl } from '../../lib/api';
 
 interface AudioPlayerProps {
   src: string;
@@ -22,6 +23,11 @@ export function formatAudioTime(seconds: number): string {
 }
 
 export const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, title, className = '' }) => {
+  const resolvedSrc = src
+    ? /^(blob:|data:|https?:\/\/)/i.test(src.trim())
+      ? src.trim()
+      : resolveMediaUrl(src.trim())
+    : '';
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -187,7 +193,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, title, className 
     >
       <audio
         ref={audioRef}
-        src={src}
+        src={resolvedSrc || undefined}
         preload="metadata"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}

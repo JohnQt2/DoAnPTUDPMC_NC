@@ -10,11 +10,13 @@ import {
 import { resolveMediaUrl } from '../../lib/api';
 import { ListeningAudioPlayer } from './components/ListeningAudioPlayer';
 import { ExamChineseText } from './components/ExamChineseText';
+import { MatchingGroupQuestion, MatchingChildQuestion } from './components/MatchingGroupQuestion';
 import { SectionDraft } from './TeacherExamManager';
 import {
   normalizeMcqOptions,
   formatAnswerDisplay,
   formatQuestionTypeLabel,
+  buildDeliveryBlocks,
 } from './exam-helpers';
 
 export interface TeacherDemoModalProps {
@@ -97,19 +99,41 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
   if (!open) return null;
 
   const totalDurationMinutes = sections.reduce((sum, s) => sum + (Number(s.duration_minutes) || 0), 0);
-  const totalQuestionsCount = sections.reduce(
-    (sum, s) => sum + s.questions.filter((q) => !q.is_example).length,
-    0
-  );
-  const totalExamplesCount = sections.reduce(
-    (sum, s) => sum + s.questions.filter((q) => Boolean(q.is_example)).length,
-    0
-  );
-  const totalExamScore = sections.reduce(
-    (sum, s) =>
-      sum + s.questions.reduce((qSum, q) => qSum + (q.is_example ? 0 : Number(q.points) || 0), 0),
-    0
-  );
+  const totalQuestionsCount = sections.reduce((sum, s) => {
+    const flatReal = s.questions.filter((q) => !q.is_example).length;
+    const groupReal = (s.question_groups || []).reduce(
+      (gs, g) => gs + ((g.questions || []).filter((q: any) => !q.is_example).length),
+      0
+    );
+    return sum + flatReal + groupReal;
+  }, 0);
+  const totalExamplesCount = sections.reduce((sum, s) => {
+    const flatEx = s.questions.filter((q) => Boolean(q.is_example)).length;
+    const groupEx = (s.question_groups || []).reduce(
+      (gs, g) =>
+        gs +
+        (g.questions || []).filter((q: any) => Boolean(q.is_example)).length +
+        (g.example ? 1 : 0),
+      0
+    );
+    return sum + flatEx + groupEx;
+  }, 0);
+  const totalExamScore = sections.reduce((sum, s) => {
+    const flatPts = s.questions.reduce(
+      (qSum, q) => qSum + (q.is_example ? 0 : Number(q.points) || 0),
+      0
+    );
+    const groupPts = (s.question_groups || []).reduce(
+      (gs, g) =>
+        gs +
+        (g.questions || []).reduce(
+          (qSum: number, q: any) => qSum + (q.is_example ? 0 : Number(q.points) || 0),
+          0
+        ),
+      0
+    );
+    return sum + flatPts + groupPts;
+  }, 0);
 
   const handleResetDemo = () => {
     setDemoActiveSectionIndex(0);
@@ -226,7 +250,7 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
             ref={questionListScrollRef}
             className="flex-1 min-h-0 overflow-y-auto scroll-smooth px-6 py-6"
           >
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
               {/* Thông tin tóm tắt đề & Đồng hồ đồng bộ (Phần hiện tại / Toàn bài) */}
               <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between text-xs text-rose-900 gap-3">
                 <div className="space-y-1">
@@ -280,13 +304,46 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                     </div>
 
                     <div className="space-y-4">
-                      {/* Danh sách câu hỏi cuộn dọc */}
-                      <div className="space-y-3.5">
-                        {sec.questions.map((q, qIdx) => {
-                          const isExample = Boolean(q.is_example);
-                          return (
+                      {/* Danh sách câu hỏi & nhóm ghép nối xen kẽ cuộn dọc */}
+                      <div className="space-y-4">
+                        {buildDeliveryBlocks(sec.questions, sec.question_groups || []).map(
+                          (block, blockIdx) => {
+                            if (block.kind === 'group') {
+                              const childItems: MatchingChildQuestion[] = (block.questions || []).map(
+                                (cq, cIdx) => ({
+                                  id: cq.id || (blockIdx + 1) * 1000 + cIdx + 1,
+                                  questionNumber: cq.question_number,
+                                  isExample: Boolean(cq.is_example),
+                                  subPartLabel: cq.sub_part_label,
+                                  promptText: cq.prompt_text,
+                                  imageUrl: cq.image_url || null,
+                                  audioUrl: cq.audio_url || null,
+                                  points: cq.is_example ? 0 : Number(cq.points) || 5,
+                                  correctOptionId: cq.correct_option_id || null,
+                                  correctAnswer: cq.correct_answer || null,
+                                  explanation: cq.explanation || null,
+                                })
+                              );
+
+                              return (
+                                <MatchingGroupQuestion
+                                  key={`demo-grp-${block.group.id || block.group.client_id || blockIdx}`}
+                                  group={block.group}
+                                  childQuestions={childItems}
+                                  sectionType={sec.section_type}
+                                  mode="demo"
+                                  activeAudioTarget={activeAudioTarget}
+                                  onActiveAudioChange={setActiveAudioTarget}
+                                />
+                              );
+                            }
+
+                            const q = block.question;
+                            const qIdx = blockIdx;
+                            const isExample = Boolean(q.is_example);
+                            return (
                           <div
-                            key={qIdx}
+                            key={`demo-flat-${q.id || qIdx}`}
                             className={`p-4 rounded-2xl border shadow-sm space-y-3 text-xs ${
                               isExample
                                 ? 'bg-amber-50/55 border-amber-200'

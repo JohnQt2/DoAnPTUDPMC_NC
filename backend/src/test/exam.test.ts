@@ -1236,6 +1236,655 @@ async function runExamTests() {
     assert.strictEqual(resQs[2].earnedPoints, 30);
     console.log('  ✔ Đáp án camelCase (TRUE_FALSE + MCQ) được lưu, chấm đúng 100/100 điểm và hiển thị đầy đủ trên kết quả.');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 13: NHÓM CÂU HỎI DÙNG CHUNG ĐÁP ÁN (QUESTION GROUP), TRỘN ĐỀ, SNAPSHOT & CHẤM THEO OPTION_ID
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 13] KIỂM THỬ QUESTION GROUP (CRUD, XEN KẼ, TRỘN ĐỀ, BẢO MẬT SNAPSHOT, CHẤM OPTION_ID)');
+
+    // 13.1 Lưu nháp cho phép câu phẳng & QuestionGroup đang nhập dở (trống nội dung, chưa chọn correct_option_id)
+    const draftGroupRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `QG_DRAFT_${timestamp}`,
+        title: 'Đề nháp QuestionGroup nhập dở',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'DRAFT',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Nghe hiểu nháp',
+            order_index: 1,
+            duration_minutes: 15,
+            audio_url: '/uploads/exams/qg-listening.mp3',
+            questions: [
+              {
+                question_number: 1,
+                order_index: 1,
+                sub_part_label: 'Phần 1',
+                question_type: 'TRUE_FALSE',
+                prompt_text: '', // Trống nội dung lúc nháp vẫn cho phép
+                correct_answer: '',
+                points: 10,
+              },
+            ],
+            question_groups: [
+              {
+                position: 2,
+                group_type: 'MATCHING_IMAGE',
+                title: 'Phần 2 · Câu 2–4',
+                instruction: 'Nghe và chọn tranh tương ứng',
+                shared_options: [
+                  { option_id: 'opt_1', label: 'A', image_url: '/uploads/exams/pic-a.png' },
+                  { option_id: 'opt_2', label: 'B', image_url: '/uploads/exams/pic-b.png' },
+                ],
+                questions: [
+                  {
+                    question_number: 2,
+                    sub_part_label: 'Phần 2',
+                    question_type: 'MCQ',
+                    prompt_text: '',
+                    correct_option_id: null, // Chưa chọn đáp án khi lưu nháp
+                    points: 10,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(draftGroupRes.status, 201, 'Lưu nháp QuestionGroup chưa hoàn chỉnh phải trả về 201');
+    const draftGroupExamId: number = ((await draftGroupRes.json()) as any).data.id;
+    extraExamIds.push(draftGroupExamId);
+
+    // Thử xuất bản đề nháp đang thiếu correct_option_id -> phải bị chặn 400
+    const publishIncompleteGroupRes = await fetch(
+      `${baseUrl}/api/exams/${draftGroupExamId}/publish`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${teacherToken}`,
+        },
+        body: JSON.stringify({ status: 'PUBLISHED' }),
+      }
+    );
+    assert.strictEqual(
+      publishIncompleteGroupRes.status,
+      400,
+      'Xuất bản đề có câu con chưa chọn correct_option_id phải bị chặn (400)'
+    );
+
+    // Kiểm tra chặn correct_option_id trỏ vào phương án ví dụ (is_example = true) hoặc không tồn tại
+    const badExamplePtrRes = await fetch(`${baseUrl}/api/exams/${draftGroupExamId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `QG_DRAFT_${timestamp}`,
+        title: 'Đề nháp QuestionGroup',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'DRAFT',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [],
+            question_groups: [
+              {
+                position: 1,
+                group_type: 'MATCHING_TEXT',
+                title: 'Nhóm đọc',
+                instruction: 'Chọn câu phù hợp',
+                shared_options: [
+                  { option_id: 'opt_real', label: 'A', text: '谢谢你' },
+                  { option_id: 'opt_ex', label: 'B', text: '不客气', is_example: true },
+                ],
+                questions: [
+                  {
+                    question_number: 1,
+                    sub_part_label: 'Nhóm đọc',
+                    question_type: 'MCQ',
+                    prompt_text: 'Câu 1',
+                    correct_option_id: 'opt_ex', // Trỏ vào is_example -> phải bị chặn
+                    points: 10,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(
+      badExamplePtrRes.status,
+      400,
+      'correct_option_id trỏ vào option is_example = true phải bị chặn (400)'
+    );
+    console.log('  ✔ Validate Draft vs Publish & chặn correct_option_id trỏ vào phương án ví dụ hoạt động chuẩn xác.');
+
+    // 13.2 Tạo & xuất bản đề hỗn hợp xen kẽ: Câu phẳng #1 -> QuestionGroup (câu 2–4) -> Câu phẳng #5 (kèm ảnh-only & audio chung phần Nghe)
+    const mixedGroupPayload = {
+      code: `QG_MIX_${timestamp}`,
+      title: 'Đề HSK 1 hỗn hợp Câu phẳng & QuestionGroup',
+      hsk_level: 1,
+      pass_score: 60,
+      status: 'PUBLISHED',
+      shuffle_questions: true,
+      shuffle_options: true,
+      sections: [
+        {
+          section_type: 'LISTENING',
+          title: 'Nghe hiểu · 听力',
+          order_index: 1,
+          duration_minutes: 20,
+          audio_url: '/uploads/exams/hsk1-full-listening.mp3',
+          questions: [
+            // Câu 1 (phẳng trước nhóm): MCQ chỉ có ảnh ở phương án A/B/C, trống prompt_text/audio_url riêng -> vẫn hợp lệ khi PUBLISHED vì section đã có audio chung
+            {
+              question_number: 1,
+              order_index: 1,
+              sub_part_label: 'Phần 1 · câu 1',
+              question_type: 'MCQ',
+              prompt_text: '',
+              options: [
+                { key: 'A', text: '', imageUrl: '/uploads/exams/q1-a.png' },
+                { key: 'B', text: '', imageUrl: '/uploads/exams/q1-b.png' },
+                { key: 'C', text: '', imageUrl: '/uploads/exams/q1-c.png' },
+              ],
+              correct_answer: 'B',
+              points: 20,
+            },
+            // Câu 5 (phẳng sau nhóm)
+            {
+              question_number: 5,
+              order_index: 5,
+              sub_part_label: 'Phần 3 · câu 5',
+              question_type: 'TRUE_FALSE',
+              prompt_text: '他去医院工作。',
+              correct_answer: 'FALSE',
+              points: 20,
+            },
+          ],
+          question_groups: [
+            {
+              position: 2, // Xen giữa câu 1 và câu 5!
+              group_type: 'MATCHING_IMAGE',
+              title: 'Phần 2 · Nghe hội thoại chọn tranh',
+              instruction: 'Mỗi câu hỏi chỉ nghe 1 lần, chọn bức tranh A–D phù hợp (F là ví dụ).',
+              shared_options: [
+                { option_id: 'opt_tea', label: 'A', text: '喝茶', pinyin: 'hē chá', image_url: '/uploads/exams/tea.png', is_example: false },
+                { option_id: 'opt_book', label: 'B', text: '看书', pinyin: 'kàn shū', image_url: '/uploads/exams/book.png', is_example: false },
+                { option_id: 'opt_school', label: 'C', text: '去学校', pinyin: 'qù xuéxiào', image_url: '/uploads/exams/school.png', is_example: false },
+                { option_id: 'opt_cat_ex', label: 'D', text: '小猫', pinyin: 'xiǎo māo', image_url: '/uploads/exams/cat.png', is_example: true },
+              ],
+              example: {
+                prompt_text: '这只小猫很漂亮。',
+                pinyin: 'Zhè zhī xiǎo māo hěn piàoliang.',
+                answer_option_id: 'opt_tea', // Ví dụ chọn 1 option thật để kiểm tra answer_label tự cập nhật theo shuffle_options
+              },
+              questions: [
+                {
+                  question_number: 2,
+                  sub_part_label: 'Phần 2 · câu 2–4',
+                  question_type: 'MCQ',
+                  prompt_text: '', // Trống nội dung riêng vẫn được phép khi phần Nghe đã có audio chung
+                  correct_option_id: 'opt_tea',
+                  points: 20,
+                },
+                {
+                  question_number: 3,
+                  sub_part_label: 'Phần 2 · câu 2–4',
+                  question_type: 'MCQ',
+                  prompt_text: 'Bức tranh đọc sách',
+                  correct_option_id: 'opt_book',
+                  points: 20,
+                },
+                {
+                  question_number: 4,
+                  sub_part_label: 'Phần 2 · câu 2–4',
+                  question_type: 'MCQ',
+                  prompt_text: 'Bức tranh đi học',
+                  correct_option_id: 'opt_school',
+                  points: 20,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+
+    const createMixRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify(mixedGroupPayload),
+    });
+    assert.strictEqual(createMixRes.status, 201, 'Tạo & xuất bản đề hỗn hợp câu phẳng + QuestionGroup phải thành công');
+    const createMixJson: any = await createMixRes.json();
+    const mixExamId: number = createMixJson.data.id;
+    extraExamIds.push(mixExamId);
+
+    // Đọc lại chi tiết đề kiểm tra thứ tự xen kẽ (position=2, Q1 order=1, Q2..4 order=2..4, Q5 order=5)
+    const getMixRes = await fetch(`${baseUrl}/api/exams/${mixExamId}`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(getMixRes.status, 200);
+    const getMixJson: any = await getMixRes.json();
+    const adminSec0 = getMixJson.data.sections[0];
+    assert.strictEqual(getMixJson.data.shuffle_questions, true);
+    assert.strictEqual(getMixJson.data.shuffle_options, true);
+    assert.strictEqual(adminSec0.question_groups.length, 1);
+    assert.strictEqual(adminSec0.question_groups[0].position, 2);
+    assert.strictEqual(adminSec0.questions.length, 5);
+    assert.strictEqual(adminSec0.questions[0].group_id, null);
+    assert.strictEqual(adminSec0.questions[0].order_index, 1);
+    assert.ok(adminSec0.questions[1].group_id && adminSec0.questions[2].group_id && adminSec0.questions[3].group_id);
+    assert.strictEqual(adminSec0.questions[4].group_id, null);
+    assert.strictEqual(adminSec0.questions[4].order_index, 5);
+    console.log('  ✔ Đã tạo, xuất bản và đọc lại đề hỗn hợp với thứ tự xen kẽ câu phẳng -> QuestionGroup -> câu phẳng.');
+
+    // 13.3 Học sinh bắt đầu làm bài -> kiểm tra tính nguyên vẹn khối nhóm, trộn shared_options, ẩn đáp án, và chấm theo option_id
+    const startMixRes = await fetch(`${baseUrl}/api/exams/${mixExamId}/start`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(startMixRes.status, 200);
+    const startMixJson: any = await startMixRes.json();
+    const mixAttemptId: number = startMixJson.data.attemptId;
+    const stuSec0 = startMixJson.data.sections[0];
+
+    // Kiểm tra bảo mật: KHÔNG có câu hỏi nào trong phòng thi làm lộ correct_option_id / correct_answer / is_correct
+    assert.strictEqual(stuSec0.questions.length, 5);
+    for (const q of stuSec0.questions) {
+      assert.strictEqual(q.correct_option_id, undefined, 'Không được lộ correct_option_id khi đang thi');
+      assert.strictEqual(q.correctOptionId, undefined, 'Không được lộ correctOptionId khi đang thi');
+      assert.strictEqual(q.correct_answer, undefined, 'Không được lộ correct_answer khi đang thi');
+      assert.strictEqual(q.correctAnswer, undefined, 'Không được lộ correctAnswer khi đang thi');
+      assert.strictEqual(q.is_correct, undefined, 'Không được lộ is_correct khi đang thi');
+      assert.strictEqual(q.isCorrect, undefined, 'Không được lộ isCorrect khi đang thi');
+    }
+
+    // Kiểm tra tính nguyên vẹn (atomic block): toàn bộ các câu có cùng group_id phải nằm liền kề nhau thành 1 khối
+    const groupIndices = stuSec0.questions
+      .map((q: any, idx: number) => (q.group_id ? idx : -1))
+      .filter((idx: number) => idx !== -1);
+    assert.strictEqual(groupIndices.length, 3, 'Nhóm phải có đủ 3 câu con');
+    assert.strictEqual(
+      groupIndices[2] - groupIndices[0],
+      2,
+      'Các câu con của QuestionGroup phải nằm liền kề nguyên khối, không bị tách rời bởi câu phẳng khi trộn đề'
+    );
+
+    // Kiểm tra shared_options sau trộn: option is_example giữ nguyên ở vị trí cuối (D), nhãn A..D gán tuần tự, example.answer_label khớp opt_tea
+    const deliveredGroup = stuSec0.question_groups[0];
+    assert.strictEqual(deliveredGroup.shared_options.length, 4);
+    assert.deepStrictEqual(
+      deliveredGroup.shared_options.map((o: any) => o.label),
+      ['A', 'B', 'C', 'D']
+    );
+    assert.strictEqual(deliveredGroup.shared_options[3].option_id, 'opt_cat_ex');
+    assert.strictEqual(deliveredGroup.shared_options[3].is_example, true);
+    const teaOptInSnapshot = deliveredGroup.shared_options.find((o: any) => o.option_id === 'opt_tea');
+    assert.ok(teaOptInSnapshot);
+    assert.strictEqual(
+      deliveredGroup.example.answer_label,
+      teaOptInSnapshot.label,
+      'example.answer_label phải tự ánh xạ theo nhãn mới của answer_option_id sau khi trộn shared_options'
+    );
+
+    // Xác định câu nào trong snapshot tương ứng câu gốc nào bằng prompt_text / question_type
+    const qChildTea = stuSec0.questions.find((q: any) => q.group_id && !q.prompt_text); // Q2: correct = opt_tea (20đ)
+    const qChildBook = stuSec0.questions.find((q: any) => q.group_id && q.prompt_text === 'Bức tranh đọc sách'); // Q3: correct = opt_book (20đ)
+    const qChildSchool = stuSec0.questions.find((q: any) => q.group_id && q.prompt_text === 'Bức tranh đi học'); // Q4: correct = opt_school (20đ)
+    const qFlatMcq = stuSec0.questions.find((q: any) => !q.group_id && q.question_type === 'MCQ'); // Q1: correct = B (20đ)
+    const qFlatTf = stuSec0.questions.find((q: any) => !q.group_id && q.question_type === 'TRUE_FALSE'); // Q5: correct = FALSE (20đ)
+
+    // Học sinh lưu nháp 1 câu nhóm bằng selected_option_id qua PATCH /answers
+    const saveGroupDraftRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${mixAttemptId}/answers`,
+      {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+        body: JSON.stringify({
+          questionId: qChildTea.id,
+          selectedOptionId: 'opt_tea',
+          isFlagged: false,
+        }),
+      }
+    );
+    assert.strictEqual(saveGroupDraftRes.status, 200);
+    const saveGroupDraftJson: any = await saveGroupDraftRes.json();
+    assert.strictEqual(saveGroupDraftJson.data.selectedOptionId, 'opt_tea');
+    assert.strictEqual(saveGroupDraftJson.data.userAnswer, teaOptInSnapshot.label);
+
+    // Học sinh nộp phần thi: chọn đúng opt_book, chọn SAI opt_tea cho câu opt_school, đúng câu phẳng Q1 ('B') & Q5 ('FALSE') -> tổng 80/100đ
+    const submitMixRes = await fetch(
+      `${baseUrl}/api/exams/attempts/${mixAttemptId}/sections/${stuSec0.id}/submit`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${studentToken}`,
+        },
+        body: JSON.stringify({
+          answers: [
+            { questionId: qChildBook.id, selectedOptionId: 'opt_book' },
+            { questionId: qChildSchool.id, selectedOptionId: 'opt_tea' }, // cố ý chọn sai
+            { questionId: qFlatMcq.id, userAnswer: 'B' },
+            { questionId: qFlatTf.id, userAnswer: 'FALSE' },
+          ],
+        }),
+      }
+    );
+    assert.strictEqual(submitMixRes.status, 200);
+    const submitMixJson: any = await submitMixRes.json();
+    assert.strictEqual(submitMixJson.data.isCompleted, true);
+    assert.strictEqual(
+      submitMixJson.data.totalScore,
+      80,
+      'Chấm điểm theo option_id phải đạt chính xác 80/100 (4 câu đúng x 20đ, 1 câu chọn sai option_id = 0đ)'
+    );
+
+    // Kiểm tra kết quả trả về từ delivery_snapshot
+    const mixResultRes = await fetch(`${baseUrl}/api/exams/attempts/${mixAttemptId}/result`, {
+      headers: { Authorization: `Bearer ${studentToken}` },
+    });
+    assert.strictEqual(mixResultRes.status, 200);
+    const mixResultJson: any = await mixResultRes.json();
+    const mixResSec = mixResultJson.data.sections[0];
+    assert.strictEqual(mixResSec.question_groups.length, 1);
+    assert.deepStrictEqual(
+      mixResSec.question_groups[0].shared_options.map((o: any) => o.option_id),
+      deliveredGroup.shared_options.map((o: any) => o.option_id),
+      'Kết quả phải giữ nguyên snapshot thứ tự shared_options lúc học sinh làm bài'
+    );
+    const resChildTea = mixResSec.questions.find((q: any) => q.id === qChildTea.id);
+    const resChildSchool = mixResSec.questions.find((q: any) => q.id === qChildSchool.id);
+    assert.strictEqual(resChildTea.selected_option_id, 'opt_tea');
+    assert.strictEqual(resChildTea.correct_option_id, 'opt_tea');
+    assert.strictEqual(resChildTea.is_correct, true);
+    assert.strictEqual(resChildTea.earned_points, 20);
+    assert.strictEqual(resChildSchool.selected_option_id, 'opt_tea');
+    assert.strictEqual(resChildSchool.correct_option_id, 'opt_school');
+    assert.strictEqual(resChildSchool.is_correct, false);
+    assert.strictEqual(resChildSchool.earned_points, 0);
+    console.log('  ✔ Trộn đề nguyên khối, ẩn đáp án khi thi, chấm chính xác theo option_id và giữ snapshot ở kết quả đều đạt 100%.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 14: KIỂM THỬ RULE TÁCH DRAFT VS PUBLISHED & HSK 1-2 NGHE CHỌN ẢNH (CÂU 6-10)
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 14] KIỂM THỬ TÁCH DRAFT VS PUBLISHED & HSK 1-2 NGHE CHỌN ẢNH (CÂU 6-10)');
+
+    // 14.1 Lưu nháp đề thi đang soạn dở: trống prompt_text, trống audio, các phương án A-D đều rỗng
+    const unfinishedDraftRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `DRAFT_UNFINISHED_${timestamp}`,
+        title: 'Đề nháp soạn dở chưa điền đủ',
+        hsk_level: 1,
+        pass_score: 120,
+        status: 'DRAFT',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Phần 1: Nghe',
+            order_index: 1,
+            duration_minutes: 15,
+            audio_url: '',
+            questions: [
+              {
+                question_number: 1,
+                question_type: 'MCQ',
+                prompt_text: '',
+                options: [
+                  { key: 'A', text: '' },
+                  { key: 'B', text: '' },
+                  { key: 'C', text: '' },
+                  { key: 'D', text: '' },
+                ],
+                correct_answer: '',
+                points: 5,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(
+      unfinishedDraftRes.status,
+      201,
+      'Lưu nháp câu hỏi đang soạn dở (trống prompt, trống audio, trống phương án) phải thành công (201)'
+    );
+    const unfinishedDraftId: number = ((await unfinishedDraftRes.json()) as any).data.id;
+    extraExamIds.push(unfinishedDraftId);
+
+    // 14.2 Thử xuất bản bản nháp rỗng -> phải bị chặn 400
+    const badPubDraftRes = await fetch(`${baseUrl}/api/exams/${unfinishedDraftId}/publish`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({ status: 'PUBLISHED' }),
+    });
+    assert.strictEqual(
+      badPubDraftRes.status,
+      400,
+      'Xuất bản đề đang thiếu audio/phương án phải bị chặn (400)'
+    );
+
+    // 14.3 Cập nhật & Xuất bản theo điều kiện (a), (b), (c):
+    // - Câu 6 (Listening + section audio + options có ảnh, trống prompt_text) -> hợp lệ theo điều kiện (b)
+    // - QuestionGroup ở Listening (section audio + câu con trống prompt_text/image_url/audio_url) -> hợp lệ theo điều kiện (c)
+    // - QuestionGroup ở Reading (câu con có prompt_text) -> hợp lệ
+    const validHsk12UpdateRes = await fetch(`${baseUrl}/api/exams/${unfinishedDraftId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `HSK12_IMG_${timestamp}`,
+        title: 'Đề HSK 1 Nghe chọn ảnh Câu 6-10 + Group Nghe & Đọc',
+        hsk_level: 1,
+        pass_score: 120,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'LISTENING',
+            title: 'Phần 1: Nghe hiểu',
+            order_index: 1,
+            duration_minutes: 15,
+            audio_url: '/uploads/exams/hsk1-listening.mp3',
+            questions: [
+              {
+                question_number: 1,
+                order_index: 1,
+                question_type: 'MCQ',
+                prompt_text: '',
+                options: [
+                  { key: 'A', text: '', imageUrl: '/uploads/exams/q6-a.png' },
+                  { key: 'B', text: '', imageUrl: '/uploads/exams/q6-b.png' },
+                  { key: 'C', text: '', imageUrl: '/uploads/exams/q6-c.png' },
+                ],
+                correct_answer: 'B',
+                points: 5,
+              },
+            ],
+            question_groups: [
+              {
+                position: 2,
+                group_type: 'MATCHING_IMAGE',
+                title: 'Phần 3 · Nghe nối tranh (câu 11-15)',
+                instruction: 'Nghe và chọn bức tranh phù hợp',
+                shared_options: [
+                  { option_id: 'l_opt_1', label: 'A', text: '喝水', image_url: '/uploads/exams/water.png' },
+                  { option_id: 'l_opt_2', label: 'B', text: '米饭', image_url: '/uploads/exams/rice.png' },
+                ],
+                questions: [
+                  {
+                    question_number: 2,
+                    question_type: 'MCQ',
+                    prompt_text: '',
+                    correct_option_id: 'l_opt_2',
+                    points: 5,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            section_type: 'READING',
+            title: 'Phần 2: Đọc hiểu',
+            order_index: 2,
+            duration_minutes: 15,
+            questions: [],
+            question_groups: [
+              {
+                position: 1,
+                group_type: 'MATCHING_IMAGE',
+                title: 'Phần đọc ghép tranh',
+                instruction: 'Chọn bức tranh phù hợp',
+                shared_options: [
+                  { option_id: 'r_opt_1', label: 'A', text: '苹果', image_url: '/uploads/exams/apple.png' },
+                  { option_id: 'r_opt_2', label: 'B', text: '猫', image_url: '/uploads/exams/cat.png' },
+                ],
+                questions: [
+                  {
+                    question_number: 3,
+                    question_type: 'MCQ',
+                    prompt_text: '我喜欢吃苹果。',
+                    correct_option_id: 'r_opt_1',
+                    points: 5,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(
+      validHsk12UpdateRes.status,
+      200,
+      'Xuất bản HSK 1-2 Nghe chọn ảnh + QuestionGroup Nghe (trống prompt khi có section audio) + QuestionGroup Đọc (có prompt) phải thành công (200)'
+    );
+
+    // 14.4 Reading câu phẳng trống prompt_text/image/audio khi Xuất bản -> vẫn phải bị chặn (400)
+    const badReadingFlatRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `BAD_READ_${timestamp}`,
+        title: 'Đề Đọc câu phẳng rỗng khi Publish',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Phần Đọc',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [
+              {
+                question_number: 1,
+                question_type: 'MCQ',
+                prompt_text: '',
+                options: [
+                  { key: 'A', text: 'A text' },
+                  { key: 'B', text: 'B text' },
+                ],
+                correct_answer: 'A',
+                points: 5,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(
+      badReadingFlatRes.status,
+      400,
+      'Reading câu phẳng thiếu cả prompt_text, image_url và audio_url khi Publish phải bị chặn (400)'
+    );
+
+    // 14.5 Reading QuestionGroup có câu con trống cả prompt_text và image_url khi Publish -> phải bị chặn (400)
+    const badReadingGroupRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `BAD_READ_QG_${timestamp}`,
+        title: 'Đề Đọc QuestionGroup câu con rỗng khi Publish',
+        hsk_level: 1,
+        pass_score: 60,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Phần Đọc',
+            order_index: 1,
+            duration_minutes: 15,
+            questions: [],
+            question_groups: [
+              {
+                position: 1,
+                group_type: 'MATCHING_IMAGE',
+                title: 'Nhóm đọc thiếu nội dung câu con',
+                instruction: 'Chọn tranh đúng',
+                shared_options: [
+                  { option_id: 'bad_rg_1', label: 'A', text: '苹果', image_url: '/uploads/exams/apple.png' },
+                  { option_id: 'bad_rg_2', label: 'B', text: '猫', image_url: '/uploads/exams/cat.png' },
+                ],
+                questions: [
+                  {
+                    question_number: 1,
+                    question_type: 'MCQ',
+                    prompt_text: '',
+                    correct_option_id: 'bad_rg_1',
+                    points: 5,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(
+      badReadingGroupRes.status,
+      400,
+      'Reading QuestionGroup có câu con trống prompt_text và image_url khi Publish phải bị chặn (400)'
+    );
+    console.log('  ✔ Đã xác minh tách rule DRAFT vs PUBLISHED, hợp lệ Nghe (câu 6-10 + Group) và chặn câu con READING rỗng khi Publish!');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');

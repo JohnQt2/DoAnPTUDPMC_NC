@@ -5,6 +5,7 @@ import { celebrateSuccess } from '../../lib/celebration';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
 import { PathMap, PathNode } from '../../components/PathMap';
 import { PinyinMiniQuizModal } from './PinyinMiniQuizModal';
+import { ShadowingPracticeView } from './ShadowingPracticeView';
 import { GlassCard, SpotlightCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
 import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import {
@@ -26,6 +27,7 @@ import {
   Waves,
   Grid,
   Route,
+  Languages,
   X,
 } from 'lucide-react';
 
@@ -76,6 +78,12 @@ function groupBy<T extends { group: string }>(items: T[]): Array<[string, T[]]> 
 }
 
 export const PinyinPage: React.FC = () => {
+  const [learnSection, setLearnSection] = useState<'PINYIN' | 'SHADOWING'>(() => {
+    if (typeof window !== 'undefined' && /tab=shadowing/i.test(window.location.hash)) {
+      return 'SHADOWING';
+    }
+    return 'PINYIN';
+  });
   const [tab, setTab] = useState<'PATH' | 'ALPHABET' | 'TONE' | 'MINIMAL_PAIRS'>('PATH');
   const [alphabetSub, setAlphabetSub] = useState<'ALL' | 'INITIAL' | 'FINAL' | 'WHOLE'>('ALL');
   const [dbGuides, setDbGuides] = useState<Record<string, string>>({});
@@ -403,36 +411,112 @@ export const PinyinPage: React.FC = () => {
         initial={{ opacity: 0, y: 10, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.44, ease: CALM_EASE }}
-        className="relative overflow-hidden rounded-[28px] p-6 sm:p-8 bg-gradient-to-br from-[#FCFBF8]/95 via-[#FBF4E7]/92 to-[#F9ECEE]/90 border border-[#C41E3A]/15 backdrop-blur-md shadow-[0_14px_38px_-14px_rgba(28,25,23,0.12),inset_0_1.5px_1px_rgba(255,255,255,0.96)]"
+        className="relative overflow-hidden rounded-[28px] p-6 sm:p-8 bg-gradient-to-br from-[#FCFBF8]/95 via-[#FBF4E7]/92 to-[#F9ECEE]/90 dark:from-[#1B1316] dark:via-[#221519] dark:to-[#1C1215] border border-[#C41E3A]/15 backdrop-blur-md shadow-[0_14px_38px_-14px_rgba(28,25,23,0.12),inset_0_1.5px_1px_rgba(255,255,255,0.96)]"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#C41E3A]/15 text-xs font-extrabold uppercase tracking-wider text-[#C41E3A]">
-              <Mic className="w-3.5 h-3.5 text-[#D4A017]" />
-              Bảng chữ cái Pinyin tiếng Trung chuẩn
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 border border-[#C41E3A]/15 text-xs font-extrabold uppercase tracking-wider text-[#C41E3A] dark:text-rose-300">
+              <Languages className="w-3.5 h-3.5 text-[#D4A017]" />
+              Học nói nền tảng • Pinyin & Đọc câu mẫu HSK 1–6
             </span>
-            <h1 className="text-2xl sm:text-4xl font-display font-extrabold text-[#1C1917] tracking-tight">
-              Pinyin và 4 Thanh điệu
+            <h1 className="text-2xl sm:text-4xl font-display font-extrabold text-[#1C1917] dark:text-white tracking-tight">
+              Học nói & Phát âm chuẩn
             </h1>
-            <p className="text-sm text-[#57534E] leading-relaxed">
-              Đầy đủ <strong className="text-[#1C1917]">23 thanh mẫu</strong>, <strong className="text-[#1C1917]">24 vận mẫu</strong>, <strong className="text-[#1C1917]">16 âm tiết đọc thẳng</strong>, 4 thanh điệu và luyện nghe phân biệt cặp âm dễ nhầm.
+            <p className="text-sm text-[#57534E] dark:text-stone-300 leading-relaxed">
+              Bắt đầu từ <strong className="text-[#1C1917] dark:text-white">63 âm Pinyin & 4 thanh điệu</strong>, sau đó luyện <strong className="text-[#1C1917] dark:text-white">72 câu nói theo mẫu</strong> phủ đủ 6 cấp độ HSK theo từng chủ đề.
             </p>
           </div>
           <ShimmerButton href="#/speak-practice" className="shrink-0">
             <Mic className="w-4 h-4" />
-            <span>Sang mục Luyện nói</span>
+            <span>Sang Phòng hội thoại</span>
             <ArrowRight className="w-4 h-4" />
           </ShimmerButton>
         </div>
       </motion.div>
 
-      {/* Main Sliding Tabs */}
+      {/* 2-Section Primary Switcher: Pinyin & Thanh điệu vs. Học nói theo mẫu */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.46, delay: 0.1, ease: CALM_EASE }}
-        className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl glass-light w-fit mx-auto"
+        transition={{ duration: 0.44, delay: 0.06, ease: CALM_EASE }}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
       >
+        <button
+          type="button"
+          onClick={() => setLearnSection('PINYIN')}
+          className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-center gap-3.5 ${
+            learnSection === 'PINYIN'
+              ? 'bg-gradient-to-r from-[#C41E3A] to-[#A51730] text-white border-[#C41E3A] shadow-lg shadow-[#C41E3A]/20'
+              : 'bg-[#FFFDF9] dark:bg-[#1B1316] text-[#1C1917] dark:text-white border-[#1C1917]/10 dark:border-white/10 hover:border-[#C41E3A]/40'
+          }`}
+        >
+          <span
+            className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+              learnSection === 'PINYIN'
+                ? 'bg-white/20 text-white'
+                : 'bg-[#FAF3E6] dark:bg-amber-500/15 text-[#C41E3A] dark:text-rose-300'
+            }`}
+          >
+            <Languages className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <span className="text-sm sm:text-base font-display font-extrabold block">
+              1. Pinyin & 4 Thanh điệu
+            </span>
+            <p
+              className={`text-xs mt-0.5 truncate ${
+                learnSection === 'PINYIN' ? 'text-white/85' : 'text-[#57534E] dark:text-stone-400'
+              }`}
+            >
+              23 thanh mẫu · 24 vận mẫu · biến điệu · phân biệt cặp âm
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setLearnSection('SHADOWING')}
+          className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-center gap-3.5 ${
+            learnSection === 'SHADOWING'
+              ? 'bg-gradient-to-r from-[#C41E3A] to-[#A51730] text-white border-[#C41E3A] shadow-lg shadow-[#C41E3A]/20'
+              : 'bg-[#FFFDF9] dark:bg-[#1B1316] text-[#1C1917] dark:text-white border-[#1C1917]/10 dark:border-white/10 hover:border-[#C41E3A]/40'
+          }`}
+        >
+          <span
+            className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+              learnSection === 'SHADOWING'
+                ? 'bg-white/20 text-white'
+                : 'bg-[#FAF3E6] dark:bg-amber-500/15 text-[#C41E3A] dark:text-rose-300'
+            }`}
+          >
+            <Mic className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <span className="text-sm sm:text-base font-display font-extrabold block">
+              2. Học nói theo mẫu (HSK 1–6)
+            </span>
+            <p
+              className={`text-xs mt-0.5 truncate ${
+                learnSection === 'SHADOWING' ? 'text-white/85' : 'text-[#57534E] dark:text-stone-400'
+              }`}
+            >
+              72 câu chuẩn · 6 cấp độ × 6 chủ đề · giọng Neural & chấm âm
+            </p>
+          </div>
+        </button>
+      </motion.div>
+
+      {learnSection === 'SHADOWING' ? (
+        <ShadowingPracticeView />
+      ) : (
+        <>
+          {/* Main Sliding Tabs */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.46, delay: 0.1, ease: CALM_EASE }}
+            className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl glass-light w-fit mx-auto"
+          >
         {tabs.map((t) => {
           const Icon = t.icon;
           const active = tab === t.key;
@@ -994,6 +1078,8 @@ export const PinyinPage: React.FC = () => {
           />
         )}
       </AnimatePresence>
+        </>
+      )}
     </div>
   );
 };

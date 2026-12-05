@@ -33,7 +33,7 @@ export const STUDENT_SIDEBAR_ITEMS = [
   { label: 'Hôm nay', hash: '#/today', icon: Home },
   { label: 'Lộ trình', hash: '#/courses', icon: Route },
   { label: 'Từ vựng', hash: '#/vocab', icon: BookOpen },
-  { label: 'Bảng chữ cái', hash: '#/speak-learn', icon: Languages },
+  { label: 'Học nói', hash: '#/speak-learn', icon: Languages },
   { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare },
   { label: 'Đề thi và Luyện tập', hash: '#/exams', icon: FileText },
   { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy },

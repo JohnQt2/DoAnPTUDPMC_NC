@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
 import { PathMap, PathNode } from '../../components/PathMap';
 import { celebrateSuccess } from '../../lib/celebration';
+import { useStudyTimeTracker } from '../../hooks/useStudyTimeTracker';
+import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import {
   ChineseVoiceId,
   playChineseTts,
@@ -54,6 +56,7 @@ const TOPIC_ICONS: Record<ShadowingTopicId, React.ComponentType<{ className?: st
 };
 
 export const SpeakingPracticePage: React.FC = () => {
+  useStudyTimeTracker('SPEAKING');
   const [mode, setMode] = useState<'path' | 'shadowing' | 'roleplay'>('path');
   const [levelFilter, setLevelFilter] = useState<'ALL' | ShadowingLevel>('ALL');
   const [topicFilter, setTopicFilter] = useState<'ALL' | ShadowingTopicId>('ALL');
@@ -322,7 +325,12 @@ export const SpeakingPracticePage: React.FC = () => {
   return (
     <div className={`${mode === 'path' ? 'max-w-5xl' : 'max-w-6xl'} mx-auto py-8 px-4 sm:px-6 space-y-6`}>
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, ease: CALM_EASE }}
+        className="flex flex-col md:flex-row md:items-center justify-between gap-4"
+      >
         <div>
           <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#1C1917] dark:text-white flex items-center gap-2.5 tracking-tight">
             <span className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C41E3A] to-[#A51730] text-white flex items-center justify-center shadow-md shadow-[#C41E3A]/20">
@@ -351,13 +359,14 @@ export const SpeakingPracticePage: React.FC = () => {
                     resetFeedbackState();
                     setMode(m.id);
                   }}
-                  className={`relative px-4 py-2 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ${
+                  className={`relative px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ${
                     active ? 'text-white' : 'text-[#57534E] dark:text-stone-300 hover:text-[#1C1917]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="speaking-mode-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       className="absolute inset-0 rounded-xl bg-[#C41E3A] shadow-sm shadow-[#C41E3A]/25"
                     />
                   )}
@@ -367,23 +376,56 @@ export const SpeakingPracticePage: React.FC = () => {
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
 
+      <AnimatePresence mode="wait">
       {mode === 'path' ? (
-        <div className="max-w-2xl mx-auto space-y-12 pb-20">
-          {speakingPath.sections.map((sec) => (
-            <PathMap
+        <motion.div
+          key="speaking-path"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.42, ease: CALM_EASE }}
+          className="max-w-2xl mx-auto space-y-12 pb-20"
+        >
+          {speakingPath.sections.map((sec, secIdx) => (
+            <motion.div
               key={sec.title}
-              title={sec.title}
-              nodes={sec.nodes}
-              onHeaderAction={() => setMode('shadowing')}
-            />
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.45,
+                delay: staggerDelay(secIdx, 0.08, 0.24, 0.04),
+                ease: CALM_EASE,
+              }}
+            >
+              <PathMap
+                title={sec.title}
+                nodes={sec.nodes}
+                onHeaderAction={() => setMode('shadowing')}
+              />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       ) : mode === 'roleplay' ? (
-        <DialogueRoomsView onBackToPath={() => setMode('path')} />
+        <motion.div
+          key="speaking-roleplay"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.36, ease: CALM_EASE }}
+        >
+          <DialogueRoomsView onBackToPath={() => setMode('path')} />
+        </motion.div>
       ) : (
-        <div className="space-y-6 pb-16">
+        <motion.div
+          key="speaking-shadowing"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.36, ease: CALM_EASE }}
+          className="space-y-6 pb-16"
+        >
           {/* Top Navigation + Progress */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
@@ -915,8 +957,9 @@ export const SpeakingPracticePage: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 };

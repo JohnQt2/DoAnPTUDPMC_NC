@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { api } from '../../lib/api';
 import { getCached, setCached } from '../../lib/cache';
 import { celebrateSuccess } from '../../lib/celebration';
+import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import { HanziCanvas } from '../../components/HanziCanvas';
 import { FALLBACK_STARTER_CHARACTERS } from '../../components/hanziStrokes.data';
 import { GlassCard } from '../../components/ui';
@@ -126,7 +128,12 @@ export const CharacterPracticePage: React.FC = () => {
 
       {/* Main Content Layout: Left Character Picker, Right Interactive Canvas */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <GlassCard className="lg:col-span-5 rounded-[28px] p-5 space-y-4">
+        <GlassCard
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: CALM_EASE }}
+          className="lg:col-span-5 rounded-[28px] p-5 space-y-4"
+        >
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search className="pointer-events-none w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
             <input
@@ -138,22 +145,23 @@ export const CharacterPracticePage: React.FC = () => {
             />
           </form>
 
-          {isLoading ? (
-            <div className="space-y-2.5">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-16 rounded-2xl glass-card-grid animate-pulse" />
-              ))}
-            </div>
-          ) : (
+          {isLoading ? null : (
             <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1 no-scrollbar">
-              {characters.map((c) => {
+              {characters.map((c, idx) => {
                 const isSelected = selectedChar?.charId === c.charId;
                 const isDone = completedIds.includes(c.charId);
                 const isMulti = String(c.character || '').length > 1;
                 return (
-                  <button
+                  <motion.button
                     key={c.charId}
                     type="button"
+                    initial={{ opacity: 0, scale: 0.94, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                      duration: 0.36,
+                      delay: staggerDelay(idx, 0.03, 0.24),
+                      ease: CALM_EASE,
+                    }}
                     onClick={() => setSelectedChar(c)}
                     className={`w-full p-3 rounded-2xl flex items-center justify-between gap-2 text-left transition-colors cursor-pointer border ${
                       isSelected
@@ -195,14 +203,19 @@ export const CharacterPracticePage: React.FC = () => {
                         {c.strokesCount} nét
                       </span>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
           )}
         </GlassCard>
 
-        <div className="lg:col-span-7 flex flex-col items-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.44, delay: 0.06, ease: CALM_EASE }}
+          className="lg:col-span-7 flex flex-col items-center"
+        >
           {selectedChar ? (
             <HanziCanvas
               character={selectedChar.character}
@@ -221,7 +234,7 @@ export const CharacterPracticePage: React.FC = () => {
               Chọn một chữ Hán bên trái để bắt đầu luyện viết.
             </GlassCard>
           )}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

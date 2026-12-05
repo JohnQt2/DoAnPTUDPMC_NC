@@ -9,6 +9,7 @@ import { mailerService } from '../../shared/mail/mailer.service';
 import { webPushService } from '../../shared/push/web-push.service';
 import { studyReminderJob } from '../../jobs/study-reminder.job';
 import { srsService } from '../srs/srs.service';
+import { sessionPlannerService } from '../study/session-planner.service';
 
 function redactPracticeQuestionAuditValue(value: string | null) {
   if (!value) return null;
@@ -233,6 +234,16 @@ export class UserService {
       daily_study_minutes: userProfile?.daily_study_minutes || activeRoadmapData?.dailyCommitmentMins || 15,
       daily_commitment_mins: userProfile?.daily_study_minutes || activeRoadmapData?.dailyCommitmentMins || 15,
       dailyCommitmentMins: userProfile?.daily_study_minutes || activeRoadmapData?.dailyCommitmentMins || 15,
+      daily_new_vocab_limit:
+        userProfile?.daily_new_vocab_limit ||
+        RoadmapRuleEngine.suggestDailyVocabLimit(
+          userProfile?.daily_study_minutes || activeRoadmapData?.dailyCommitmentMins || 15
+        ),
+      dailyNewVocabLimit:
+        userProfile?.daily_new_vocab_limit ||
+        RoadmapRuleEngine.suggestDailyVocabLimit(
+          userProfile?.daily_study_minutes || activeRoadmapData?.dailyCommitmentMins || 15
+        ),
       reminder_time: user.notificationSettings?.reminder_time || user.profile?.reminder_time || '20:00',
       reminderTime: user.notificationSettings?.reminder_time || user.profile?.reminder_time || '20:00',
       daily_reminder_time: user.notificationSettings?.reminder_time || user.profile?.reminder_time || '20:00',
@@ -548,6 +559,8 @@ export class UserService {
       bio?: string | null;
       daily_study_minutes?: number;
       daily_commitment_mins?: number;
+      daily_new_vocab_limit?: number;
+      dailyNewVocabLimit?: number;
       goal?: string;
       target_goal?: string;
       expected_duration?: string;
@@ -598,6 +611,7 @@ export class UserService {
     const goal = data.goal || data.target_goal;
     const level = data.current_level || data.starting_level;
     const studyMins = data.daily_study_minutes ?? data.daily_commitment_mins;
+    const vocabLimit = data.daily_new_vocab_limit ?? data.dailyNewVocabLimit;
     const weeks = data.expected_weeks || data.expectedWeeks || data.target_weeks || data.targetWeeks;
     const expectedDuration = data.expected_duration || (weeks ? `${weeks} tuần` : undefined);
     const reminderTime = data.reminder_time || data.reminderTime;
@@ -623,6 +637,7 @@ export class UserService {
       data.phone !== undefined ||
       data.bio !== undefined ||
       studyMins !== undefined ||
+      vocabLimit !== undefined ||
       goal !== undefined ||
       expectedDuration !== undefined ||
       weeks !== undefined ||
@@ -637,6 +652,7 @@ export class UserService {
           phone: data.phone || null,
           bio: data.bio || null,
           daily_study_minutes: studyMins || 15,
+          daily_new_vocab_limit: vocabLimit || RoadmapRuleEngine.suggestDailyVocabLimit(studyMins || 15),
           goal: goal || null,
           expected_duration: expectedDuration || null,
           expected_weeks: weeks || null,
@@ -646,6 +662,7 @@ export class UserService {
           ...(data.phone !== undefined ? { phone: data.phone } : {}),
           ...(data.bio !== undefined ? { bio: data.bio } : {}),
           ...(studyMins !== undefined ? { daily_study_minutes: studyMins } : {}),
+          ...(vocabLimit !== undefined ? { daily_new_vocab_limit: vocabLimit } : {}),
           ...(goal !== undefined ? { goal } : {}),
           ...(expectedDuration !== undefined ? { expected_duration: expectedDuration } : {}),
           ...(weeks !== undefined ? { expected_weeks: weeks } : {}),
@@ -653,9 +670,10 @@ export class UserService {
         },
       });
 
-      // If daily study mins, goal, level, weeks, or expectedDuration was updated, also reflect in active roadmap
+      // If daily study mins, vocabLimit, goal, level, weeks, or expectedDuration was updated, also reflect in active roadmap
       if (
         studyMins !== undefined ||
+        vocabLimit !== undefined ||
         goal !== undefined ||
         level !== undefined ||
         weeks !== undefined ||
@@ -665,12 +683,16 @@ export class UserService {
           where: { user_id: userId, is_active: true },
           data: {
             ...(studyMins !== undefined ? { daily_commitment_mins: studyMins } : {}),
+            ...(vocabLimit !== undefined ? { daily_new_vocab_limit: vocabLimit } : {}),
             ...(goal !== undefined ? { target_goal: goal } : {}),
             ...(level !== undefined ? { starting_level: level } : {}),
             ...(weeks !== undefined ? { expected_weeks: weeks } : {}),
             ...(expectedDuration !== undefined ? { expected_duration: expectedDuration } : {}),
           },
         });
+        await sessionPlannerService
+          .getOrCreateCurrentSession(userId, { repackPending: true })
+          .catch(() => {});
       }
     }
 
@@ -760,6 +782,8 @@ export class UserService {
       // 3.0. Lưu / cập nhật (upsert) đầy đủ thông tin khảo sát vào bảng user_profiles theo userId
       const surveyWeeks = data.expected_weeks || data.target_weeks || data.expectedWeeks || data.targetWeeks;
       const durationStr = data.expected_duration || (surveyWeeks ? `${surveyWeeks} tuần` : '8 tuần');
+      const dailyVocabLimit = data.daily_new_vocab_limit || matched.suggestedDailyVocabLimit;
+      const targetFinishDate = new Date(matched.estimatedFinishDate);
 
       const surveyProfile = await tx.userProfiles.upsert({
         where: { user_id: userId },
@@ -770,6 +794,7 @@ export class UserService {
           expected_duration: durationStr,
           expected_weeks: surveyWeeks || null,
           daily_study_minutes: data.daily_study_minutes || matched.dailyCommitmentMins,
+          daily_new_vocab_limit: dailyVocabLimit,
         },
         update: {
           goal: data.goal || data.target_goal,
@@ -777,6 +802,7 @@ export class UserService {
           expected_duration: durationStr,
           ...(surveyWeeks !== undefined ? { expected_weeks: surveyWeeks } : {}),
           daily_study_minutes: data.daily_study_minutes || matched.dailyCommitmentMins,
+          daily_new_vocab_limit: dailyVocabLimit,
         },
       });
 
@@ -794,8 +820,10 @@ export class UserService {
           starting_level: data.starting_level,
           target_goal: data.target_goal,
           daily_commitment_mins: matched.dailyCommitmentMins,
+          daily_new_vocab_limit: dailyVocabLimit,
           expected_weeks: surveyWeeks || null,
           expected_duration: durationStr,
+          target_finish_date: targetFinishDate,
           is_active: true,
         },
         include: { course: true },
@@ -974,6 +1002,9 @@ export class UserService {
       };
     });
 
+    // Khởi tạo ngay BUỔI 1 cho lộ trình vừa thiết lập theo đúng ngân sách phút
+    await sessionPlannerService.getOrCreateCurrentSession(userId).catch(() => {});
+
     return result;
   }
 
@@ -1030,10 +1061,19 @@ export class UserService {
       startingLevel: matched.startingLevel,
       targetGoal: matched.targetGoal,
       dailyCommitmentMins: matched.dailyCommitmentMins,
+      suggestedDailyVocabLimit: matched.suggestedDailyVocabLimit,
       reminderTime: matched.reminderTime,
       estimatedDays: matched.estimatedDays,
+      estimatedWeeks: matched.estimatedWeeks,
       lessonsPerWeek: matched.lessonsPerWeek,
       totalLessons: matched.totalLessons,
+      totalTrackDurationMins: matched.totalTrackDurationMins,
+      trackLevels: matched.trackLevels,
+      trackCourses: matched.trackCourses,
+      recommendedDailyMins: matched.recommendedDailyMins,
+      feasibilityStatus: matched.feasibilityStatus,
+      feasibilityMessage: matched.feasibilityMessage,
+      estimatedFinishDate: matched.estimatedFinishDate,
       targetWeeks: data.expected_weeks || data.target_weeks || data.expectedWeeks || data.targetWeeks || Math.ceil(matched.estimatedDays / 7),
       target_weeks: data.expected_weeks || data.target_weeks || data.expectedWeeks || data.targetWeeks || Math.ceil(matched.estimatedDays / 7),
       learningFocus: matched.learningFocus,
@@ -1721,7 +1761,7 @@ export class UserService {
    * - Luyện viết chữ Hán / Pinyin đạt: +10 XP
    * - Ôn thẻ nhớ SRS: +5 XP / thẻ
    */
-  async getWeeklyLeaderboard(currentUserId: number) {
+  async getWeeklyLeaderboard(currentUserId: number, period: 'weekly' | 'alltime' = 'weekly') {
     const now = new Date();
     const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon, ...
     const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
@@ -1881,6 +1921,12 @@ export class UserService {
     });
 
     ranked.sort((a, b) => {
+      if (period === 'alltime') {
+        if (b.totalXp !== a.totalXp) return b.totalXp - a.totalXp;
+        if (b.completedLessons !== a.completedLessons) return b.completedLessons - a.completedLessons;
+        if (b.streak !== a.streak) return b.streak - a.streak;
+        return a.userId - b.userId;
+      }
       if (b.weeklyXp !== a.weeklyXp) return b.weeklyXp - a.weeklyXp;
       if (b.streak !== a.streak) return b.streak - a.streak;
       if (b.totalXp !== a.totalXp) return b.totalXp - a.totalXp;
@@ -1896,6 +1942,7 @@ export class UserService {
     const leaders = withRanks.slice(0, 20);
 
     return {
+      period,
       weekStart: weekStart.toISOString(),
       weekEnd: weekEnd.toISOString(),
       totalParticipants: withRanks.length,

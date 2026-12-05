@@ -77,13 +77,13 @@ export const HanziLogoMark: React.FC<{
 export const HanziLogo: React.FC<HanziLogoProps> = ({
   variant = 'light',
   size = 'md',
-  showSubtitle = true,
+  showSubtitle = false,
   subtitle = 'HỌC TIẾNG TRUNG HSK',
   className = '',
 }) => {
   const isDark = variant === 'dark';
   const markSize = { sm: 'w-8 h-8', md: 'w-9 h-9', lg: 'w-11 h-11' }[size];
-  const titleSize = { sm: 'text-[15px]', md: 'text-[18px]', lg: 'text-[22px]' }[size];
+  const titleSize = { sm: 'text-[18px]', md: 'text-[22px]', lg: 'text-[26px]' }[size];
   const subSize = { sm: 'text-[8.5px]', md: 'text-[9.5px]', lg: 'text-[10.5px]' }[size];
 
   return (
@@ -92,20 +92,20 @@ export const HanziLogo: React.FC<HanziLogoProps> = ({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-display font-extrabold tracking-[-0.03em]',
+            'font-display font-extrabold tracking-[-0.03em] leading-none',
             titleSize,
-            isDark ? 'text-white' : 'text-[#181415]'
+            isDark ? 'text-white' : 'text-[#181415] dark:text-white'
           )}
         >
           Hanzi
-          <span className={isDark ? 'text-[#E6BE4C]' : 'text-[#C41E3A]'}>4U</span>
+          <span className={isDark ? 'text-[#E6BE4C]' : 'text-[#C41E3A] dark:text-rose-400'}>4U</span>
         </span>
         {showSubtitle && (
           <span
             className={cn(
-              'font-mono font-semibold uppercase tracking-[0.18em] mt-1',
+              'font-mono font-semibold uppercase tracking-[0.18em] mt-1 truncate',
               subSize,
-              isDark ? 'text-white/55' : 'text-[#5F5658]'
+              isDark ? 'text-white/55' : 'text-[#5F5658] dark:text-slate-400'
             )}
           >
             {subtitle}

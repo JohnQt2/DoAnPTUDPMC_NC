@@ -1,6 +1,7 @@
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
 import { assessmentService } from '../assessment/assessment.service';
+import { sessionPlannerService } from '../study/session-planner.service';
 import {
   CreateCourseInput,
   UpdateCourseInput,
@@ -444,7 +445,10 @@ export class CurriculumService {
         },
         // LessonVocabularies (Lessons ↔ Characters) hiện rỗng — từ vựng được lấy qua UnitVocabulary bên dưới
         tests: {
-          where: { is_published: true },
+          where: {
+            is_published: true,
+            testQuestions: { some: {} },
+          },
           select: { test_id: true, title: true, test_type: true, passing_score: true, time_limit_mins: true },
         },
       },
@@ -776,6 +780,39 @@ export class CurriculumService {
       })
     );
 
+    // Tìm bài học kế tiếp trên lộ trình cùng khóa học để gợi ý chuyển tiếp khi học lẻ theo bài
+    let nextLessonRecord = await prisma.lessons.findFirst({
+      where: {
+        chapter_id: lesson.chapter_id,
+        order_index: { gt: lesson.order_index },
+        status: 'PUBLISHED',
+      },
+      orderBy: { order_index: 'asc' },
+      select: { lesson_id: true, title: true },
+    });
+
+    if (!nextLessonRecord) {
+      const nextChap = await prisma.chapters.findFirst({
+        where: {
+          course_id: lesson.chapter.course_id,
+          order_index: { gt: lesson.chapter.order_index },
+          lessons: { some: { status: 'PUBLISHED' } },
+        },
+        orderBy: { order_index: 'asc' },
+        include: {
+          lessons: {
+            where: { status: 'PUBLISHED' },
+            orderBy: { order_index: 'asc' },
+            take: 1,
+            select: { lesson_id: true, title: true },
+          },
+        },
+      });
+      if (nextChap && nextChap.lessons.length > 0) {
+        nextLessonRecord = nextChap.lessons[0];
+      }
+    }
+
     return {
       lessonId: lesson.lesson_id,
       title: lesson.title,
@@ -783,6 +820,9 @@ export class CurriculumService {
       estimatedDurationMins: lesson.estimated_duration_mins,
       status: lesson.status,
       userProgress,
+      nextCourseLesson: nextLessonRecord
+        ? { lessonId: nextLessonRecord.lesson_id, title: nextLessonRecord.title }
+        : null,
       chapter: {
         chapterId: lesson.chapter.chapter_id,
         title: lesson.chapter.title,
@@ -884,6 +924,8 @@ export class CurriculumService {
       },
     });
 
+    await sessionPlannerService.onLessonActivity(userId, lessonId, { completed: false });
+
     return {
       lessonId: updated.lesson_id,
       status: updated.status,
@@ -891,6 +933,144 @@ export class CurriculumService {
       highestScore: updated.highest_score || 0,
       lastStudiedAt: updated.last_studied_at,
       completedAt: updated.completed_at,
+    };
+  }
+
+  /**
+   * Đánh dấu hoàn thành bài học trực tiếp (dành cho các bài không có bài test bắt buộc)
+   * và mở khóa bài học kế tiếp trong lộ trình.
+   */
+  async completeLesson(userId: number, lessonId: number) {
+    const lesson = await prisma.lessons.findUnique({
+      where: { lesson_id: lessonId },
+      include: {
+        chapter: true,
+        tests: {
+          where: {
+            is_published: true,
+            testQuestions: { some: {} },
+          },
+          select: { test_id: true, passing_score: true },
+        },
+      },
+    });
+
+    if (!lesson) {
+      throw AppError.notFound('Bài học không tồn tại.');
+    }
+
+    const unlockStatus = await assessmentService.checkLessonUnlockStatus(userId, lessonId);
+    if (!unlockStatus.isUnlocked) {
+      throw AppError.forbidden(
+        unlockStatus.reason || 'Bài học này đang bị khóa.',
+        'LESSON_LOCKED',
+        unlockStatus
+      );
+    }
+
+    const existing = await prisma.userLessonProgress.findUnique({
+      where: {
+        user_id_lesson_id: {
+          user_id: userId,
+          lesson_id: lessonId,
+        },
+      },
+    });
+
+    if (lesson.tests.length > 0 && !existing?.is_completed) {
+      throw AppError.badRequest(
+        `Bài học này có bài kiểm tra cuối bài. Hãy hoàn thành bài kiểm tra (đạt tối thiểu ${lesson.tests[0].passing_score}%) để qua bài.`
+      );
+    }
+
+    const now = new Date();
+    const updated = await prisma.userLessonProgress.upsert({
+      where: {
+        user_id_lesson_id: {
+          user_id: userId,
+          lesson_id: lessonId,
+        },
+      },
+      create: {
+        user_id: userId,
+        lesson_id: lessonId,
+        status: 'COMPLETED',
+        is_completed: true,
+        highest_score: 100,
+        completed_at: now,
+        last_studied_at: now,
+      },
+      update: {
+        status: 'COMPLETED',
+        is_completed: true,
+        completed_at: existing?.completed_at || now,
+        last_studied_at: now,
+      },
+    });
+
+    // Mở khóa bài PUBLISHED kế tiếp trong cùng khóa học nếu có
+    let nextLesson = await prisma.lessons.findFirst({
+      where: {
+        chapter_id: lesson.chapter_id,
+        order_index: { gt: lesson.order_index },
+        status: 'PUBLISHED',
+      },
+      orderBy: { order_index: 'asc' },
+    });
+
+    if (!nextLesson) {
+      const nextChapter = await prisma.chapters.findFirst({
+        where: {
+          course_id: lesson.chapter.course_id,
+          order_index: { gt: lesson.chapter.order_index },
+          lessons: { some: { status: 'PUBLISHED' } },
+        },
+        orderBy: { order_index: 'asc' },
+        include: {
+          lessons: {
+            where: { status: 'PUBLISHED' },
+            orderBy: { order_index: 'asc' },
+            take: 1,
+          },
+        },
+      });
+      if (nextChapter && nextChapter.lessons.length > 0) {
+        nextLesson = nextChapter.lessons[0];
+      }
+    }
+
+    if (nextLesson) {
+      await prisma.userLessonProgress.upsert({
+        where: {
+          user_id_lesson_id: {
+            user_id: userId,
+            lesson_id: nextLesson.lesson_id,
+          },
+        },
+        create: {
+          user_id: userId,
+          lesson_id: nextLesson.lesson_id,
+          status: 'UNLOCKED',
+          is_completed: false,
+          highest_score: 0,
+          last_studied_at: now,
+        },
+        update: {},
+      });
+    }
+
+    await sessionPlannerService.onLessonActivity(userId, lessonId, {
+      completed: true,
+      score: updated.highest_score || 100,
+    });
+
+    const todayOverview = await sessionPlannerService.getTodayOverview(userId);
+
+    return {
+      lessonId: updated.lesson_id,
+      isCompleted: true,
+      nextLessonId: nextLesson?.lesson_id ?? null,
+      session: todayOverview.session,
     };
   }
 

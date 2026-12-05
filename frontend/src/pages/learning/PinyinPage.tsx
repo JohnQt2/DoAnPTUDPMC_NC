@@ -6,6 +6,7 @@ import { PitchVisualizer } from '../../components/PitchVisualizer';
 import { PathMap, PathNode } from '../../components/PathMap';
 import { PinyinMiniQuizModal } from './PinyinMiniQuizModal';
 import { GlassCard, SpotlightCard, BorderBeam, ShimmerButton, NumberTicker } from '../../components/ui';
+import { CALM_EASE, staggerDelay } from '../../lib/motionPresets';
 import {
   PINYIN_INITIALS_DATA,
   PINYIN_FINALS_DATA,
@@ -347,12 +348,19 @@ export const PinyinPage: React.FC = () => {
     { key: 'MINIMAL_PAIRS' as const, label: 'Luyện nghe phân biệt', icon: Headphones },
   ];
 
-  const renderCharCard = (item: PinyinCharItem) => {
+  const renderCharCard = (item: PinyinCharItem, idx = 0) => {
     const isSelected = activeChar.syllable === item.syllable && activeChar.category === item.category;
     return (
-      <button
+      <motion.button
         key={`${item.category}-${item.syllable}`}
         type="button"
+        initial={{ opacity: 0, scale: 0.82 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{
+          duration: 0.38,
+          delay: Math.min(idx * 0.02, 0.28),
+          ease: CALM_EASE,
+        }}
         onClick={() => handleSelectChar(item)}
         className={`p-3 rounded-2xl border text-center transition-colors duration-150 cursor-pointer group ${
           isSelected
@@ -384,14 +392,19 @@ export const PinyinPage: React.FC = () => {
         >
           {item.vnHint}
         </span>
-      </button>
+      </motion.button>
     );
   };
 
   return (
     <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 space-y-7">
       {/* Warm Porcelain & Crimson Frosted Hero Header */}
-      <div className="relative overflow-hidden rounded-[28px] p-6 sm:p-8 bg-gradient-to-br from-[#FCFBF8]/95 via-[#FBF4E7]/90 to-[#F9ECEE]/88 border border-[#C41E3A]/15 backdrop-blur-2xl shadow-[0_14px_38px_-14px_rgba(28,25,23,0.12),inset_0_1.5px_1px_rgba(255,255,255,0.96)]">
+      <motion.div
+        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.44, ease: CALM_EASE }}
+        className="relative overflow-hidden rounded-[28px] p-6 sm:p-8 bg-gradient-to-br from-[#FCFBF8]/95 via-[#FBF4E7]/92 to-[#F9ECEE]/90 border border-[#C41E3A]/15 backdrop-blur-md shadow-[0_14px_38px_-14px_rgba(28,25,23,0.12),inset_0_1.5px_1px_rgba(255,255,255,0.96)]"
+      >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#C41E3A]/15 text-xs font-extrabold uppercase tracking-wider text-[#C41E3A]">
@@ -411,10 +424,15 @@ export const PinyinPage: React.FC = () => {
             <ArrowRight className="w-4 h-4" />
           </ShimmerButton>
         </div>
-      </div>
+      </motion.div>
 
       {/* Main Sliding Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl glass-light w-fit mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.46, delay: 0.1, ease: CALM_EASE }}
+        className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl glass-light w-fit mx-auto"
+      >
         {tabs.map((t) => {
           const Icon = t.icon;
           const active = tab === t.key;
@@ -439,7 +457,7 @@ export const PinyinPage: React.FC = () => {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       <AnimatePresence mode="wait">
         {/* TAB 0: WINDING PINYIN PATH (Images 1 & 2) */}
@@ -550,6 +568,11 @@ export const PinyinPage: React.FC = () => {
 
             {/* Section 1: 23 Thanh mẫu */}
             {(alphabetSub === 'ALL' || alphabetSub === 'INITIAL') && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, delay: 0.08, ease: CALM_EASE }}
+              >
               <GlassCard className="p-5 sm:p-6 rounded-[28px] space-y-5">
                 <div className="flex items-center justify-between border-b border-white/75 pb-3">
                   <div>
@@ -578,10 +601,16 @@ export const PinyinPage: React.FC = () => {
                   ))}
                 </div>
               </GlassCard>
+              </motion.div>
             )}
 
             {/* Section 2: 24 Vận mẫu */}
             {(alphabetSub === 'ALL' || alphabetSub === 'FINAL') && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, delay: 0.16, ease: CALM_EASE }}
+              >
               <GlassCard className="p-5 sm:p-6 rounded-[28px] space-y-5">
                 <div className="flex items-center justify-between border-b border-white/75 pb-3">
                   <div>
@@ -610,10 +639,16 @@ export const PinyinPage: React.FC = () => {
                   ))}
                 </div>
               </GlassCard>
+              </motion.div>
             )}
 
             {/* Section 3: 16 Âm tiết đọc thẳng */}
             {(alphabetSub === 'ALL' || alphabetSub === 'WHOLE') && (
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, delay: 0.24, ease: CALM_EASE }}
+              >
               <GlassCard className="p-5 sm:p-6 rounded-[28px] space-y-4">
                 <div className="flex items-center justify-between border-b border-white/75 pb-3">
                   <div>
@@ -633,6 +668,7 @@ export const PinyinPage: React.FC = () => {
                   {PINYIN_WHOLE_SYLLABLES_DATA.map(renderCharCard)}
                 </div>
               </GlassCard>
+              </motion.div>
             )}
           </motion.div>
         )}
@@ -641,10 +677,10 @@ export const PinyinPage: React.FC = () => {
         {tab === 'TONE' && (
           <motion.div
             key="tab-tone"
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.36, ease: CALM_EASE }}
             className="space-y-7"
           >
             <GlassCard className="p-5 bg-gradient-to-r from-amber-50/70 via-white/60 to-rose-50/70 border-white/85 text-sm text-slate-800 leading-relaxed">
@@ -653,10 +689,29 @@ export const PinyinPage: React.FC = () => {
             </GlassCard>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <PitchVisualizer tone={1} contour="55 - Cao bằng" syllable="mā (Mẹ)" />
-              <PitchVisualizer tone={2} contour="35 - Lên cao" syllable="má (Cây gai)" />
-              <PitchVisualizer tone={3} contour="214 - Xuống rồi lên" syllable="mǎ (Con ngựa)" />
-              <PitchVisualizer tone={4} contour="51 - Dứt khoát" syllable="mà (Mắng)" />
+              {[
+                { tone: 1 as const, contour: '55 - Cao bằng', syllable: 'mā (Mẹ)' },
+                { tone: 2 as const, contour: '35 - Lên cao', syllable: 'má (Cây gai)' },
+                { tone: 3 as const, contour: '214 - Xuống rồi lên', syllable: 'mǎ (Con ngựa)' },
+                { tone: 4 as const, contour: '51 - Dứt khoát', syllable: 'mà (Mắng)' },
+              ].map((tItem, tIdx) => (
+                <motion.div
+                  key={tItem.tone}
+                  initial={{ opacity: 0, scale: 0.9, y: 14 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{
+                    duration: 0.44,
+                    delay: staggerDelay(tIdx, 0.065, 0.26, 0.05),
+                    ease: CALM_EASE,
+                  }}
+                >
+                  <PitchVisualizer
+                    tone={tItem.tone}
+                    contour={tItem.contour}
+                    syllable={tItem.syllable}
+                  />
+                </motion.div>
+              ))}
             </div>
 
             {/* Tone Sandhi Section */}

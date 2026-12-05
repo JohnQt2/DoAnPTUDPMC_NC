@@ -120,7 +120,8 @@ export class UserController {
   getWeeklyLeaderboard = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const userId = req.user!.userId;
-      const leaderboard = await userService.getWeeklyLeaderboard(userId);
+      const period = String(req.query.period || 'weekly').toLowerCase() === 'alltime' ? 'alltime' : 'weekly';
+      const leaderboard = await userService.getWeeklyLeaderboard(userId, period);
       res.status(200).json({
         success: true,
         data: leaderboard,

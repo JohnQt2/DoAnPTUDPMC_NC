@@ -75,7 +75,7 @@ export class StudyReminderJob {
     const dayStartStr = `${vnTime.studyDate}T00:00:00+07:00`;
     const dayStartDate = new Date(dayStartStr);
 
-    const [lessonProg, submission, srsItem, practice] = await Promise.all([
+    const [lessonProg, submission, srsItem, practice, dailyLog] = await Promise.all([
       prisma.userLessonProgress.findFirst({
         where: {
           user_id: userId,
@@ -100,9 +100,17 @@ export class StudyReminderJob {
           practiced_at: { gte: dayStartDate },
         },
       }),
+      prisma.userDailyStudyLog.findUnique({
+        where: {
+          UQ_User_StudyDate: {
+            user_id: userId,
+            study_date: vnTime.studyDate,
+          },
+        },
+      }),
     ]);
 
-    return Boolean(lessonProg || submission || srsItem || practice);
+    return Boolean(lessonProg || submission || srsItem || practice || dailyLog?.streak_kept);
   }
 
   /**
@@ -227,7 +235,7 @@ export class StudyReminderJob {
           }
         }
 
-        // Lấy thông tin bài học gợi ý & từ vựng cần ôn (chỉ query khi user khớp mốc nhắc)
+        // Lấy thông tin bài học gợi ý & ưu tiên từ BUỔI N đang hoạt động (chỉ query khi user khớp mốc nhắc)
         const activeRoadmap = await prisma.userRoadmaps.findFirst({
           where: { user_id: u.user_id, is_active: true },
           select: { course: { select: { title: true } } },
@@ -235,20 +243,35 @@ export class StudyReminderJob {
         let lessonTitle = activeRoadmap?.course?.title || 'Khóa học tiếng Trung HSK';
         let lessonId: number | undefined = undefined;
 
-        // Lấy bài học UNLOCKED tiếp theo chưa xong
-        const nextLessonProgress = await prisma.userLessonProgress.findFirst({
-          where: {
-            user_id: u.user_id,
-            status: { in: ['IN_PROGRESS', 'UNLOCKED'] },
-            is_completed: false,
-          },
-          include: { lesson: true },
-          orderBy: { lesson: { order_index: 'asc' } },
+        const activeSession = await prisma.userLearningSession.findFirst({
+          where: { user_id: u.user_id, status: 'ACTIVE' },
+          include: { items: { orderBy: { order_index: 'asc' } } },
+          orderBy: { session_number: 'desc' },
         });
 
-        if (nextLessonProgress) {
-          lessonTitle = nextLessonProgress.lesson.title;
-          lessonId = nextLessonProgress.lesson.lesson_id;
+        const nextSessionItem = activeSession?.items.find((it) => it.status !== 'COMPLETED');
+        if (nextSessionItem) {
+          const remainingCount = activeSession!.items.filter((it) => it.status !== 'COMPLETED').length;
+          lessonTitle = `Buổi ${activeSession!.session_number} (${remainingCount} phần · ~${activeSession!.estimated_total_mins}p): ${nextSessionItem.title}`;
+          if (nextSessionItem.lesson_id) {
+            lessonId = nextSessionItem.lesson_id;
+          }
+        } else {
+          // Fallback: lấy bài học UNLOCKED tiếp theo chưa xong
+          const nextLessonProgress = await prisma.userLessonProgress.findFirst({
+            where: {
+              user_id: u.user_id,
+              status: { in: ['IN_PROGRESS', 'UNLOCKED'] },
+              is_completed: false,
+            },
+            include: { lesson: true },
+            orderBy: { lesson: { order_index: 'asc' } },
+          });
+
+          if (nextLessonProgress) {
+            lessonTitle = nextLessonProgress.lesson.title;
+            lessonId = nextLessonProgress.lesson.lesson_id;
+          }
         }
 
         // Lấy 3-5 thẻ từ vựng đến hạn ôn

@@ -241,10 +241,18 @@ export const TARGET_TIMELINE_OPTIONS = [
 ];
 
 export const DAILY_COMMITMENT_OPTIONS = [
-  { mins: 15, hoursLabel: '15 phút', title: '15 phút / ngày', tag: 'Nhẹ nhàng', pace: '~1 bài / 2 ngày' },
-  { mins: 30, hoursLabel: '30 phút', title: '30 phút / ngày', tag: 'Khuyên dùng', pace: '1–2 bài / ngày' },
-  { mins: 45, hoursLabel: '45 phút', title: '45 phút / ngày', tag: 'Tăng tốc', pace: '2–3 bài / ngày' },
-  { mins: 60, hoursLabel: '1 giờ', title: '60 phút / ngày', tag: 'Chuyên tâm', pace: '3–4 bài / ngày' },
-  { mins: 90, hoursLabel: '1.5 giờ', title: '90 phút / ngày', tag: 'Luyện thi', pace: '4–5 bài / ngày' },
-  { mins: 120, hoursLabel: '2 giờ', title: '120 phút / ngày', tag: 'Cấp tốc', pace: '5–6 bài / ngày' },
+  { mins: 15, hoursLabel: '15 phút', title: '15 phút / ngày', tag: 'Nhẹ nhàng', pace: '1 bài ngắn / buổi', vocabHint: '5 từ mới/ngày' },
+  { mins: 30, hoursLabel: '30 phút', title: '30 phút / ngày', tag: 'Khuyên dùng', pace: '1–2 bài / buổi', vocabHint: '10 từ mới/ngày' },
+  { mins: 45, hoursLabel: '45 phút', title: '45 phút / ngày', tag: 'Tăng tốc', pace: '2–3 bài / buổi', vocabHint: '15 từ mới/ngày' },
+  { mins: 60, hoursLabel: '1 giờ', title: '60 phút / ngày', tag: 'Chuyên tâm', pace: '3–4 bài / buổi', vocabHint: '20 từ mới/ngày' },
+  { mins: 90, hoursLabel: '1.5 giờ', title: '90 phút / ngày', tag: 'Luyện thi', pace: '4–5 bài / buổi', vocabHint: '25 từ mới/ngày' },
+  { mins: 120, hoursLabel: '2 giờ', title: '120 phút / ngày', tag: 'Cấp tốc', pace: '5–6 bài / buổi', vocabHint: '30 từ mới/ngày' },
+];
+
+export const DAILY_NEW_VOCAB_OPTIONS = [
+  { count: 5, label: '5 từ/ngày', desc: 'Nhẹ nhàng — hợp khi bận rộn' },
+  { count: 10, label: '10 từ/ngày', desc: 'Vừa phải — mức mặc định cân bằng' },
+  { count: 15, label: '15 từ/ngày', desc: 'Ổn định — tăng vốn từ nhanh' },
+  { count: 20, label: '20 từ/ngày', desc: 'Dồn dập — cần ôn đều mỗi ngày' },
+  { count: 30, label: '30 từ/ngày', desc: 'Cấp tốc — phù hợp giai đoạn luyện thi' },
 ];

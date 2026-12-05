@@ -16,6 +16,7 @@ import { assessmentRoutes } from './modules/assessment/assessment.routes';
 import { srsRoutes } from './modules/srs/srs.routes';
 import { contentRoutes } from './modules/content/content.routes';
 import { examRoutes } from './modules/exam/exam.routes';
+import { studyRoutes } from './modules/study/study.routes';
 import { userController } from './modules/user/user.controller';
 import { authenticate } from './shared/middleware/auth.middleware';
 
@@ -94,6 +95,7 @@ app.use('/api/v1/curriculum', curriculumRoutes);
 app.use('/api/v1/learning', learningRoutes);
 app.use('/api/v1/assessment', assessmentRoutes);
 app.use('/api/v1/srs', srsRoutes);
+app.use('/api/v1/study', studyRoutes);
 
 // Exam Module — Phân hệ Luyện thi thử HSK 1–6 (Thi tuần tự từng phần)
 app.use('/api/v1/exams', examRoutes);

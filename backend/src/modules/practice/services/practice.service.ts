@@ -1,6 +1,7 @@
 import { prisma } from '../../../shared/database/prisma.client';
 import { AppError } from '../../../shared/errors/app-error';
 import { LegacyReadAloudAnswerSchema, ReadAloudAnswerSchema } from '../dto/practice.dto';
+import { studyTrackerService } from '../../study/study-tracker.service';
 
 function parsePracticePrompt(rawPrompt: string): Record<string, any> {
   try {
@@ -1011,6 +1012,10 @@ export class PracticeService {
         });
       }
     });
+
+    await studyTrackerService
+      .incrementDailyLog(userId, { exercisesCompleted: 1, deltaSeconds: 60 })
+      .catch(() => {});
 
     return this.getAttemptResult(userId, attemptId);
   }

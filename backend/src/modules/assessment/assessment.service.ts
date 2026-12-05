@@ -9,6 +9,8 @@ import {
   UpdateTestInput,
   SubmitTestInput,
 } from './assessment.dto';
+import { sessionPlannerService } from '../study/session-planner.service';
+import { studyTrackerService } from '../study/study-tracker.service';
 
 export class AssessmentService {
   // ─── Question Bank (UC12) ──────────────────────────────────────────
@@ -515,6 +517,7 @@ export class AssessmentService {
     // 2. Fetch Question Snapshot if sessionToken exists, or retrieve from test
     let questionsForGrading: Array<{
       question_id: number;
+      content?: string;
       correct_answer: string;
       explanation: string | null;
       options_json?: string | null;
@@ -547,6 +550,7 @@ export class AssessmentService {
       if (!test) throw AppError.notFound('Bài kiểm tra không tồn tại.');
       questionsForGrading = test.testQuestions.map((tq) => ({
         question_id: tq.question.question_id,
+        content: tq.question.content,
         correct_answer: tq.question.correct_answer,
         explanation: tq.question.explanation,
         options_json: tq.question.options_json,
@@ -582,9 +586,14 @@ export class AssessmentService {
     let correctCount = 0;
     const evaluatedDetails: Array<{
       question_id: number;
+      questionId: number;
+      content: string;
       user_answer: string;
+      userAnswer: string;
       correct_answer: string;
+      correctAnswer: string;
       is_correct: boolean;
+      isCorrect: boolean;
       explanation: string | null;
     }> = [];
 
@@ -595,9 +604,14 @@ export class AssessmentService {
 
       evaluatedDetails.push({
         question_id: q.question_id,
+        questionId: q.question_id,
+        content: q.content || '',
         user_answer: userAns,
+        userAnswer: userAns,
         correct_answer: q.correct_answer,
+        correctAnswer: q.correct_answer,
         is_correct: isCorrect,
+        isCorrect,
         explanation: q.explanation,
       });
     }
@@ -846,6 +860,21 @@ export class AssessmentService {
       };
     });
 
+    // Đồng bộ kết quả vào Buổi học hôm nay & Nhật ký ngày (non-blocking)
+    if (test.lesson_id) {
+      await sessionPlannerService.onLessonActivity(userId, test.lesson_id, {
+        completed: result.isPassed,
+        score: result.score,
+      });
+    } else {
+      await studyTrackerService
+        .incrementDailyLog(userId, {
+          exercisesCompleted: 1,
+          deltaSeconds: Math.min(300, Math.max(30, data.duration_seconds || 60)),
+        })
+        .catch(() => {});
+    }
+
     return result;
   }
 
@@ -1023,7 +1052,16 @@ export class AssessmentService {
     const submission = await prisma.testSubmissions.findFirst({
       where: { submission_id: submissionId, user_id: userId },
       include: {
-        test: true,
+        test: {
+          include: {
+            lesson: {
+              select: {
+                lesson_id: true,
+                title: true,
+              },
+            },
+          },
+        },
         details: {
           include: {
             question: {
@@ -1038,7 +1076,11 @@ export class AssessmentService {
 
     return {
       submissionId: submission.submission_id,
+      testId: submission.test.test_id,
       testTitle: submission.test.title,
+      testType: submission.test.test_type,
+      lessonId: submission.test.lesson_id,
+      lessonTitle: submission.test.lesson?.title || null,
       score: submission.score,
       isPassed: submission.is_passed,
       passingScore: submission.test.passing_score,

@@ -1,0 +1,198 @@
+[
+  {
+    "dialogue_id": "hsk3_unit7_dialogue01",
+    "title": "Trong văn phòng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit7_dialogue01_turn01",
+        "speaker": "同事",
+        "hanzi": "那个漂亮的新同事是谁？",
+        "pinyin": "Nàge piàoliang de xīn tóngshì shì shéi?",
+        "meaning": "Người đồng nghiệp mới xinh đẹp kia là ai thế?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue01_turn02",
+        "speaker": "小刚",
+        "hanzi": "那是小丽。",
+        "pinyin": "Nà shì Xiǎolì.",
+        "meaning": "Đó là Tiểu Lệ."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue01_turn03",
+        "speaker": "同事",
+        "hanzi": "她刚来北京吗？",
+        "pinyin": "Tā gāng lái Běijīng ma?",
+        "meaning": "Cô ấy mới đến Bắc Kinh à?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue01_turn04",
+        "speaker": "小刚",
+        "hanzi": "不，她在北京工作三年了。",
+        "pinyin": "Bù, tā zài Běijīng gōngzuò sān nián le.",
+        "meaning": "Không, cô ấy làm việc ở Bắc Kinh được ba năm rồi."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue01_turn05",
+        "speaker": "同事",
+        "hanzi": "以前她在哪儿工作？",
+        "pinyin": "Yǐqián tā zài nǎr gōngzuò?",
+        "meaning": "Trước đây cô ấy làm việc ở đâu?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue01_turn06",
+        "speaker": "小刚",
+        "hanzi": "她在银行工作了两年以后来的我们公司。",
+        "pinyin": "Tā zài yínháng gōngzuòle liǎng nián yǐhòu lái de wǒmen gōngsī.",
+        "meaning": "Cô ấy làm việc ở ngân hàng được hai năm rồi mới chuyển đến công ty chúng ta."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit7_dialogue02",
+    "title": "Trong phòng giải lao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit7_dialogue02_turn01",
+        "speaker": "同事",
+        "hanzi": "周末你跟小丽去哪儿玩儿了？",
+        "pinyin": "Zhōumò nǐ gēn Xiǎolì qù nǎr wánr le?",
+        "meaning": "Cuối tuần cậu với Tiểu Lệ đi đâu chơi thế?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue02_turn02",
+        "speaker": "小刚",
+        "hanzi": "我们去唱歌了。",
+        "pinyin": "Wǒmen qù chàng gē le.",
+        "meaning": "Bọn mình đi hát karaoke."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue02_turn03",
+        "speaker": "同事",
+        "hanzi": "你们唱了多久？",
+        "pinyin": "Nǐmen chàngle duō jiǔ?",
+        "meaning": "Hai người hát bao lâu?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue02_turn04",
+        "speaker": "小刚",
+        "hanzi": "我们唱了两个小时歌，晚上还去听音乐会了。",
+        "pinyin": "Wǒmen chàngle liǎng ge xiǎoshí gē, wǎnshang hái qù tīng yīnyuèhuì le.",
+        "meaning": "Bọn mình hát hai tiếng đồng hồ, buổi tối còn đi nghe buổi hòa nhạc nữa."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue02_turn05",
+        "speaker": "同事",
+        "hanzi": "你们都对音乐感兴趣吗？",
+        "pinyin": "Nǐmen dōu duì yīnyuè gǎn xìngqù ma?",
+        "meaning": "Cả hai người đều có hứng thú với âm nhạc à?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue02_turn06",
+        "speaker": "小刚",
+        "hanzi": "她对音乐感兴趣，我对她更感兴趣。",
+        "pinyin": "Tā duì yīnyuè gǎn xìngqù, wǒ duì tā gèng gǎn xìngqù.",
+        "meaning": "Cô ấy có hứng thú với âm nhạc, còn mình thì có hứng thú với cô ấy hơn."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit7_dialogue03",
+    "title": "Trong phòng giải lao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit7_dialogue03_turn01",
+        "speaker": "小刚",
+        "hanzi": "我跟小丽下个月结婚，到时候欢迎你来。",
+        "pinyin": "Wǒ gēn Xiǎolì xià ge yuè jié hūn, dào shíhou huānyíng nǐ lái.",
+        "meaning": "Tháng sau mình với Tiểu Lệ kết hôn rồi, đến lúc đó hoan nghênh cậu tới dự nhé."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue03_turn02",
+        "speaker": "同事",
+        "hanzi": "什么？结婚？",
+        "pinyin": "Shénme? Jié hūn?",
+        "meaning": "Cái gì? Kết hôn ư?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue03_turn03",
+        "speaker": "小刚",
+        "hanzi": "对啊，突然吗？",
+        "pinyin": "Duì a, tūrán ma?",
+        "meaning": "Đúng vậy, bất ngờ lắm à?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue03_turn04",
+        "speaker": "同事",
+        "hanzi": "你们不是刚认识吗？",
+        "pinyin": "Nǐmen bú shì gāng rènshi ma?",
+        "meaning": "Chẳng phải hai người mới quen nhau thôi sao?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue03_turn05",
+        "speaker": "小刚",
+        "hanzi": "我跟她都认识五年了。",
+        "pinyin": "Wǒ gēn tā dōu rènshi wǔ nián le.",
+        "meaning": "Mình với cô ấy quen nhau được năm năm rồi đấy."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue03_turn06",
+        "speaker": "同事",
+        "hanzi": "你跟她结婚，那我怎么办啊？",
+        "pinyin": "Nǐ gēn tā jié hūn, nà wǒ zěnme bàn a?",
+        "meaning": "Cậu kết hôn với cô ấy rồi, thế thì mình phải làm sao đây?"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit7_dialogue04",
+    "title": "Ở trước cửa công ty",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit7_dialogue04_turn01",
+        "speaker": "小丽",
+        "hanzi": "你看看手表，怎么迟到了？",
+        "pinyin": "Nǐ kànkan shǒubiǎo, zěnme chídào le?",
+        "meaning": "Anh nhìn đồng hồ xem, sao lại đến muộn thế?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue04_turn02",
+        "speaker": "小刚",
+        "hanzi": "没迟到啊。",
+        "pinyin": "Méi chídào a.",
+        "meaning": "Anh đâu có đến muộn."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue04_turn03",
+        "speaker": "小丽",
+        "hanzi": "你不是说七点半来接我吗？你迟到了一刻钟。",
+        "pinyin": "Nǐ bú shì shuō qī diǎn bàn lái jiē wǒ ma? Nǐ chídàole yí kè zhōng.",
+        "meaning": "Chẳng phải anh nói 7 giờ rưỡi tới đón em sao? Anh đến muộn mất 15 phút rồi."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue04_turn04",
+        "speaker": "小刚",
+        "hanzi": "现在不是七点半吗？",
+        "pinyin": "Xiànzài bú shì qī diǎn bàn ma?",
+        "meaning": "Bây giờ chẳng phải là 7 giờ rưỡi sao?"
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue04_turn05",
+        "speaker": "小丽",
+        "hanzi": "已经差一刻八点了！我都在这儿坐了半个小时了。",
+        "pinyin": "Yǐjīng chà yí kè bā diǎn le! Wǒ dōu zài zhèr zuòle bàn ge xiǎoshí le.",
+        "meaning": "Đã 8 giờ kém 15 rồi! Em ngồi đợi ở đây suốt nửa tiếng đồng hồ rồi đấy."
+      },
+      {
+        "turn_id": "hsk3_unit7_dialogue04_turn06",
+        "speaker": "小刚",
+        "hanzi": "不是我迟到了，是你的表快了一刻钟。",
+        "pinyin": "Bú shì wǒ chídào le, shì nǐ de biǎo kuàile yí kè zhōng.",
+        "meaning": "Không phải anh đến muộn đâu, mà là đồng hồ của em chạy nhanh mất 15 phút đấy."
+      }
+    ]
+  }
+]

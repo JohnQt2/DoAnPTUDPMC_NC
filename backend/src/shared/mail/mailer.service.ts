@@ -9,6 +9,7 @@ export interface SmtpConfig {
   port: number;
   user: string;
   pass: string;
+  from: string;
 }
 
 export interface MailSendResult {
@@ -73,22 +74,25 @@ const SMTP_TIMEOUT_MS = 12000;
 
 export class MailerService {
   private readonly SYSTEM_SENDER_NAME = 'Hanzi4U';
-  private readonly SYSTEM_SENDER_EMAIL = 'hieuhoanghuu436@gmail.com';
 
   /**
-   * Đọc cấu hình SMTP mới nhất. Bỏ qua giá trị rỗng / giá trị mẫu của .env.example
-   * để không ghi đè cấu hình hợp lệ.
+   * Đọc cấu hình SMTP mới nhất từ backend/.env (KHÔNG hardcode mật khẩu trong mã nguồn).
+   * Bỏ qua giá trị rỗng / giá trị mẫu của .env.example.
    */
   getSmtpConfig(): SmtpConfig {
     // Đọc lại .env mới nhất phòng trường hợp file .env vừa được cập nhật mà chưa restart server
     dotenv.config({ override: true });
 
-    const user = cleanEnvValue(process.env.SMTP_USER) || env.SMTP_USER || this.SYSTEM_SENDER_EMAIL;
+    const user = cleanEnvValue(process.env.SMTP_USER) || env.SMTP_USER || '';
     const pass = (cleanEnvValue(process.env.SMTP_PASS) || env.SMTP_PASS || '').replace(/\s+/g, '');
     const host = cleanEnvValue(process.env.SMTP_HOST) || env.SMTP_HOST || 'smtp.gmail.com';
     const port = parseInt(cleanEnvValue(process.env.SMTP_PORT) || String(env.SMTP_PORT || 465), 10);
+    const from =
+      cleanEnvValue(process.env.SMTP_FROM) ||
+      env.SMTP_FROM ||
+      (user ? `${this.SYSTEM_SENDER_NAME} <${user}>` : '');
 
-    return { host, port, user, pass };
+    return { host, port, user, pass, from };
   }
 
   /**
@@ -149,7 +153,7 @@ export class MailerService {
         ?.join('\r\n') || '';
 
     const mail: MailContent = {
-      from: `${this.SYSTEM_SENDER_NAME} <${config.user}>`,
+      from: config.from || `${this.SYSTEM_SENDER_NAME} <${config.user}>`,
       to: toEmail,
       subject: encodedSubject,
       messageId,
@@ -307,7 +311,7 @@ export class MailerService {
         ?.join('\r\n') || '';
 
     const mail: MailContent = {
-      from: `${this.SYSTEM_SENDER_NAME} <${config.user}>`,
+      from: config.from || `${this.SYSTEM_SENDER_NAME} <${config.user}>`,
       to: toEmail,
       subject: encodedSubject,
       messageId,
@@ -359,13 +363,13 @@ export class MailerService {
     const alternatePort = config.port === 465 ? 587 : 465;
     const ports = config.host === 'smtp.gmail.com' ? [config.port, alternatePort] : [config.port];
 
-    if (!config.pass) {
+    if (!config.user || !config.pass) {
       return {
         ok: false,
         errorCode: 'SMTP_NOT_CONFIGURED',
         errorReason:
-          'Chưa cấu hình SMTP_PASS (App Password Gmail 16 ký tự) trong backend/.env. Xem hướng dẫn trong README.',
-        rawMessage: 'SMTP_PASS is empty',
+          'Chưa cấu hình SMTP_USER / SMTP_PASS (App Password Gmail 16 ký tự) trong backend/.env. Xem hướng dẫn trong backend/.env.example và README.md.',
+        rawMessage: 'SMTP_USER or SMTP_PASS is empty',
       };
     }
 

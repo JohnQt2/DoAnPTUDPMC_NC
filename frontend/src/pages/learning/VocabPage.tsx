@@ -1,11 +1,17 @@
-import React, { useState, useEffect, useMemo, useCallback, useTransition } from 'react';
-import { motion } from 'framer-motion';
-import { api } from '../../lib/api';
-import { getCached, setCached } from '../../lib/cache';
-import { celebrateSuccess } from '../../lib/celebration';
-import { SrsReviewPage } from '../srs/SrsReviewPage';
-import { CharacterPracticePage } from '../learning/CharacterPracticePage';
-import { GlassCard, NumberTicker } from '../../components/ui';
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useTransition,
+} from "react";
+import { motion } from "framer-motion";
+import { api } from "../../lib/api";
+import { getCached, setCached } from "../../lib/cache";
+import { celebrateSuccess } from "../../lib/celebration";
+import { SrsReviewPage } from "../srs/SrsReviewPage";
+import { CharacterPracticePage } from "../learning/CharacterPracticePage";
+import { GlassCard, NumberTicker } from "../../components/ui";
 import {
   BookOpen,
   PenTool,
@@ -17,7 +23,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface VocabEntry {
   vocabularyId: string;
@@ -31,13 +37,13 @@ interface VocabEntry {
 }
 
 const LEVEL_COLORS: Record<string, string> = {
-  ALL: 'from-[#C41E3A] to-[#A51730]',
-  HSK1: 'from-[#D97706] to-[#B45309]',
-  HSK2: 'from-[#157A57] to-[#116145]',
-  HSK3: 'from-[#D95B18] to-[#B4460E]',
-  HSK4: 'from-[#C41E3A] to-[#9E162E]',
-  HSK5: 'from-[#184375] to-[#12325A]',
-  HSK6: 'from-[#5A1063] to-[#430B4A]',
+  ALL: "from-[#C41E3A] to-[#A51730]",
+  HSK1: "from-[#D97706] to-[#B45309]",
+  HSK2: "from-[#157A57] to-[#116145]",
+  HSK3: "from-[#D95B18] to-[#B4460E]",
+  HSK4: "from-[#C41E3A] to-[#9E162E]",
+  HSK5: "from-[#184375] to-[#12325A]",
+  HSK6: "from-[#5A1063] to-[#430B4A]",
 };
 
 const PAGE_SIZE = 12;
@@ -67,11 +73,13 @@ const VocabFlashcard = React.memo(
         onClick={() => onToggleFlip(v.vocabularyId)}
         className="perspective-1000 h-[212px] cursor-pointer select-none group"
       >
-        <div className={`relative w-full h-full flip-3d-inner ${isFlipped ? 'rotate-y-180' : ''}`}>
+        <div
+          className={`relative w-full h-full flip-3d-inner ${isFlipped ? "rotate-y-180" : ""}`}
+        >
           {/* FRONT FACE */}
           <div
             className={`absolute inset-0 backface-hidden rounded-[26px] glass-card-grid p-5 flex flex-col justify-between ${
-              isMastered ? 'ring-2 ring-emerald-400/70' : ''
+              isMastered ? "ring-2 ring-emerald-400/70" : ""
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -79,7 +87,7 @@ const VocabFlashcard = React.memo(
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white bg-gradient-to-r ${lvlGrad} shadow-sm`}
                 >
-                  {v.hskLevel.replace('HSK', 'HSK ')}
+                  {v.hskLevel.replace("HSK", "HSK ")}
                 </span>
                 {v.wordType && (
                   <span className="px-2 py-0.5 rounded-full bg-white/75 border border-white text-slate-600 text-[10px] font-semibold">
@@ -95,8 +103,8 @@ const VocabFlashcard = React.memo(
                   title="Đánh dấu đã thuộc"
                   className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-200 cursor-pointer ${
                     isMastered
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-white/75 hover:bg-emerald-600 text-slate-400 hover:text-white border border-white'
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "bg-white/75 hover:bg-emerald-600 text-slate-400 hover:text-white border border-white"
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
@@ -116,8 +124,12 @@ const VocabFlashcard = React.memo(
               <p className="font-hanzi-serif text-4xl font-bold text-[#1C1917] tracking-wide">
                 {v.word}
               </p>
-              <p className="text-[14px] font-pinyin font-bold text-[#C41E3A]">{v.pinyin}</p>
-              <p className="text-sm font-semibold text-[#57534E]">{v.meaning}</p>
+              <p className="text-[14px] font-pinyin font-bold text-[#C41E3A]">
+                {v.pinyin}
+              </p>
+              <p className="text-sm font-semibold text-[#57534E]">
+                {v.meaning}
+              </p>
             </div>
 
             <p className="text-[10.5px] font-medium text-slate-400 text-center flex items-center justify-center gap-1">
@@ -159,11 +171,19 @@ const VocabFlashcard = React.memo(
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                {firstEx.py && <p className="text-[11.5px] font-pinyin text-[#C41E3A]">{firstEx.py}</p>}
-                {firstEx.vi && <p className="text-[11px] text-[#57534E]">{firstEx.vi}</p>}
+                {firstEx.py && (
+                  <p className="text-[11.5px] font-pinyin text-[#C41E3A]">
+                    {firstEx.py}
+                  </p>
+                )}
+                {firstEx.vi && (
+                  <p className="text-[11px] text-[#57534E]">{firstEx.vi}</p>
+                )}
               </div>
             ) : (
-              <p className="text-sm font-semibold text-slate-800 text-center">{v.meaning}</p>
+              <p className="text-sm font-semibold text-slate-800 text-center">
+                {v.meaning}
+              </p>
             )}
 
             <p className="text-[10.5px] font-medium text-slate-400 text-center flex items-center justify-center gap-1">
@@ -174,20 +194,22 @@ const VocabFlashcard = React.memo(
         </div>
       </div>
     );
-  }
+  },
 );
 
-export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = ({
-  initialTab = 'bank',
-}) => {
-  const [tab, setTab] = useState<'bank' | 'srs' | 'writing'>(initialTab);
-  const [levelFilter, setLevelFilter] = useState<string>('HSK1');
-  const [searchInput, setSearchInput] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+export const VocabPage: React.FC<{
+  initialTab?: "bank" | "srs" | "writing";
+}> = ({ initialTab = "bank" }) => {
+  const [tab, setTab] = useState<"bank" | "srs" | "writing">(initialTab);
+  const [levelFilter, setLevelFilter] = useState<string>("HSK1");
+  const [searchInput, setSearchInput] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [vocabList, setVocabList] = useState<VocabEntry[]>(
-    () => getCached<VocabEntry[]>('vocab:HSK1:') || []
+    () => getCached<VocabEntry[]>("vocab:v2:HSK1:") || [],
   );
-  const [loadingBank, setLoadingBank] = useState(() => !getCached<VocabEntry[]>('vocab:HSK1:'));
+  const [loadingBank, setLoadingBank] = useState(
+    () => !getCached<VocabEntry[]>("vocab:v2:HSK1:"),
+  );
   const [page, setPage] = useState(1);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
   const [masteredIds, setMasteredIds] = useState<Record<string, boolean>>({});
@@ -200,8 +222,8 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
   }, [searchInput]);
 
   useEffect(() => {
-    if (tab !== 'bank') return;
-    const cacheKey = `vocab:${levelFilter}:${debouncedSearch.toLowerCase()}`;
+    if (tab !== "bank") return;
+    const cacheKey = `vocab:v2:${levelFilter}:${debouncedSearch.toLowerCase()}`;
     const cached = getCached<VocabEntry[]>(cacheKey);
     setPage(1);
 
@@ -216,11 +238,10 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
     if (vocabList.length === 0) setLoadingBank(true);
 
     api
-      .get<VocabEntry[]>('/curriculum/vocabularies', {
+      .get<VocabEntry[]>("/curriculum/vocabularies", {
         params: {
-          level: levelFilter === 'ALL' ? undefined : levelFilter,
+          level: levelFilter === "ALL" ? undefined : levelFilter,
           search: debouncedSearch || undefined,
-          limit: 160,
         },
       })
       .then((res) => {
@@ -249,10 +270,10 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
 
   const speakWord = useCallback((text: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
+    u.lang = "zh-CN";
     u.rate = 0.85;
     window.speechSynthesis.speak(u);
   }, []);
@@ -269,9 +290,11 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
       if (nextVal) {
         const total = Object.values(next).filter(Boolean).length;
         celebrateSuccess(
-          total % 5 === 0 ? `Xuất sắc! Đã thuộc ${total} từ vựng` : `Đã thuộc “${v.word}” (+5 XP)`,
-          total % 5 === 0 ? 'confetti' : 'sparkle',
-          `${v.pinyin} — ${v.meaning}`
+          total % 5 === 0
+            ? `Xuất sắc! Đã thuộc ${total} từ vựng`
+            : `Đã thuộc “${v.word}” (+5 XP)`,
+          total % 5 === 0 ? "confetti" : "sparkle",
+          `${v.pinyin} — ${v.meaning}`,
         );
       }
       return next;
@@ -279,9 +302,9 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
   }, []);
 
   const tabs = [
-    { id: 'bank' as const, label: 'Kho HSK 1–6', icon: Library },
-    { id: 'srs' as const, label: 'Ôn thẻ nhớ', icon: BookOpen },
-    { id: 'writing' as const, label: 'Tập viết Hán tự', icon: PenTool },
+    { id: "bank" as const, label: "Kho HSK 1–6", icon: Library },
+    { id: "srs" as const, label: "Ôn thẻ nhớ", icon: BookOpen },
+    { id: "writing" as const, label: "Tập viết Hán tự", icon: PenTool },
   ];
 
   return (
@@ -296,7 +319,8 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
             <span>Từ vựng & Chữ Hán HSK 1–6</span>
           </h1>
           <p className="text-sm text-[#57534E] mt-1">
-            Tra cứu từ vựng HSK 1–6 theo cấp độ, ôn thẻ nhớ và luyện viết chữ Hán.
+            Tra cứu từ vựng HSK 1–6 theo cấp độ, ôn thẻ nhớ và luyện viết chữ
+            Hán.
           </p>
         </div>
 
@@ -311,13 +335,13 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
                 type="button"
                 onClick={() => startTransition(() => setTab(item.id))}
                 className={`relative flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold whitespace-nowrap transition-colors duration-200 cursor-pointer ${
-                  active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
+                  active ? "text-white" : "text-[#57534E] hover:text-[#1C1917]"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="vocab-liquid-tab"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     className="absolute inset-0 rounded-full bg-[#C41E3A] shadow-sm shadow-[#C41E3A]/25"
                   />
                 )}
@@ -330,11 +354,13 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
       </div>
 
       {/* Tab Body — Instant SWR cached + 12 memoized cards/page */}
-      {tab === 'bank' && (
+      {tab === "bank" && (
         <div className="space-y-6">
           <GlassCard className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[26px]">
             <div className="flex flex-wrap items-center gap-1.5">
-              {(['ALL', 'HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'] as const).map((lvl) => {
+              {(
+                ["ALL", "HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"] as const
+              ).map((lvl) => {
                 const active = levelFilter === lvl;
                 return (
                   <button
@@ -344,10 +370,10 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
                     className={`px-3.5 py-2 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer whitespace-nowrap border ${
                       active
                         ? `bg-gradient-to-r ${LEVEL_COLORS[lvl]} text-white border-transparent shadow-sm`
-                        : 'bg-white/75 hover:bg-white text-[#57534E] hover:text-[#1C1917] border-[#1C1917]/10'
+                        : "bg-white/75 hover:bg-white text-[#57534E] hover:text-[#1C1917] border-[#1C1917]/10"
                     }`}
                   >
-                    {lvl === 'ALL' ? 'Tất cả' : lvl.replace('HSK', 'HSK ')}
+                    {lvl === "ALL" ? "Tất cả" : lvl.replace("HSK", "HSK ")}
                   </button>
                 );
               })}
@@ -373,12 +399,16 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
           {loadingBank ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="h-[212px] rounded-[26px] glass-card-grid animate-pulse" />
+                <div
+                  key={i}
+                  className="h-[212px] rounded-[26px] glass-card-grid animate-pulse"
+                />
               ))}
             </div>
           ) : visibleVocab.length === 0 ? (
             <GlassCard className="p-12 text-center text-slate-500 text-sm">
-              Không tìm thấy từ vựng phù hợp. Hãy thử đổi từ khóa hoặc cấp độ HSK.
+              Không tìm thấy từ vựng phù hợp. Hãy thử đổi từ khóa hoặc cấp độ
+              HSK.
             </GlassCard>
           ) : (
             <>
@@ -426,8 +456,8 @@ export const VocabPage: React.FC<{ initialTab?: 'bank' | 'srs' | 'writing' }> = 
         </div>
       )}
 
-      {tab === 'srs' && <SrsReviewPage />}
-      {tab === 'writing' && <CharacterPracticePage />}
+      {tab === "srs" && <SrsReviewPage />}
+      {tab === "writing" && <CharacterPracticePage />}
     </div>
   );
 };

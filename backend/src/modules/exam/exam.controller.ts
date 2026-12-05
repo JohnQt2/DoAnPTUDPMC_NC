@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { examService } from './exam.service';
 import { AppError } from '../../shared/errors/app-error';
 import { mediaStorageService } from '../../shared/storage/media-storage.service';
+import { recordAdminAuditLog } from '../../shared/audit/audit-log.service';
 
 export class ExamController {
   /**
@@ -82,6 +83,14 @@ export class ExamController {
     try {
       const userId = (req as any).user?.user_id || (req as any).user?.userId;
       const data = await examService.saveExam(req.body, userId);
+      void recordAdminAuditLog({
+        req,
+        userId,
+        actionType: 'CREATE_EXAM',
+        targetEntity: 'Exam',
+        targetId: data.id,
+        newValue: { code: data.code, title: data.title, hskLevel: data.hsk_level, status: data.status },
+      });
 
       res.status(201).json({
         success: true,
@@ -105,6 +114,14 @@ export class ExamController {
 
       const userId = (req as any).user?.user_id || (req as any).user?.userId;
       const data = await examService.saveExam(req.body, userId, examId);
+      void recordAdminAuditLog({
+        req,
+        userId,
+        actionType: 'UPDATE_EXAM',
+        targetEntity: 'Exam',
+        targetId: data.id,
+        newValue: { code: data.code, title: data.title, hskLevel: data.hsk_level, status: data.status },
+      });
 
       res.json({
         success: true,
@@ -137,6 +154,13 @@ export class ExamController {
       }
 
       const data = await examService.publishExam(examId, status);
+      void recordAdminAuditLog({
+        req,
+        actionType: data.status === 'PUBLISHED' ? 'PUBLISH_EXAM' : 'UNPUBLISH_EXAM',
+        targetEntity: 'Exam',
+        targetId: data.id,
+        newValue: { code: data.code, title: data.title, status: data.status },
+      });
 
       res.json({
         success: true,
@@ -152,12 +176,40 @@ export class ExamController {
   }
 
   /**
+   * POST /api/exams/:id/duplicate - Nhân bản đề thi (tạo bản sao DRAFT)
+   */
+  async duplicateExam(req: Request, res: Response, next: NextFunction) {
+    try {
+      const examId = parseInt(req.params.examId || req.params.id, 10);
+      if (!examId || isNaN(examId)) {
+        throw AppError.badRequest('ID đề thi không hợp lệ.');
+      }
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.duplicateExam(examId, userId);
+
+      res.status(201).json({
+        success: true,
+        message: 'Đã nhân bản đề thi thành công ở trạng thái Bản nháp.',
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
    * DELETE /api/exams/:id - Xóa đề thi
    */
   async deleteExam(req: Request, res: Response, next: NextFunction) {
     try {
       const examId = parseInt(req.params.examId || req.params.id, 10);
       await examService.deleteExam(examId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'DELETE_EXAM',
+        targetEntity: 'Exam',
+        targetId: examId,
+      });
 
       res.json({
         success: true,
@@ -257,6 +309,47 @@ export class ExamController {
   }
 
   /**
+   * POST /api/exams/attempts/:attemptId/cancel - Học sinh chủ động hủy lượt thi đang làm
+   */
+  async cancelAttempt(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      if (!attemptId || isNaN(attemptId)) {
+        throw AppError.badRequest('ID lượt thi không hợp lệ.');
+      }
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.cancelAttempt(attemptId, userId);
+
+      res.json({
+        success: true,
+        message: 'Đã hủy lần làm bài thi.',
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/attempts/:attemptId/status - Kiểm tra nhanh trạng thái phiên thi
+   */
+  async getAttemptStatus(req: Request, res: Response, next: NextFunction) {
+    try {
+      const attemptId = parseInt(req.params.attemptId, 10);
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+
+      const data = await examService.getAttemptHeartbeat(attemptId, userId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
    * GET /api/exams/attempts/:attemptId - Lấy trạng thái phòng thi an toàn
    */
   async getAttemptState(req: Request, res: Response, next: NextFunction) {
@@ -295,7 +388,7 @@ export class ExamController {
   }
 
   /**
-   * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play - Ghi nhận lượt nghe audio (tối đa 2 lượt)
+   * POST /api/exams/attempts/:attemptId/sections/:sectionId/audio-play - Ghi nhận lượt nghe audio (chỉ nghe 1 lần)
    */
   async recordAudioPlay(req: Request, res: Response, next: NextFunction) {
     try {
@@ -349,6 +442,23 @@ export class ExamController {
       const userId = (req as any).user?.user_id || (req as any).user?.userId;
 
       const data = await examService.getAttemptResult(attemptId, userId);
+
+      res.json({
+        success: true,
+        data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  /**
+   * GET /api/exams/my-attempts - Toàn bộ lịch sử các lượt thi đã hoàn tất của học viên
+   */
+  async getAllUserAttempts(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = (req as any).user?.user_id || (req as any).user?.userId;
+      const data = await examService.getAllUserAttempts(userId);
 
       res.json({
         success: true,

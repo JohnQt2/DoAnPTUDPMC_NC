@@ -1,0 +1,30 @@
+[
+  {
+    "dialogue_id": "hsk5_unit35_dialogue01",
+    "title": "Thực vật cũng biết đổ mồ hôi",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit35_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "炎热的夏天，人运动后会出汗，吃完冰激凌会觉得凉快。其实根据生物学常识，植物在高温下也会“出汗”，这种现象在科学上被称为蒸腾作用。",
+        "pinyin": "Yánrè de xiàtiān, rén yùndòng hòu huì chūhàn, chīwán bīngjīlíng huì juéde liángkuai. Qíshí gēnjù shēngwùxué chángshí, zhíwù zài gāowēn xià yě huì “chūhàn”, zhè zhǒng xiànxiàng zài kēxué shang bèi chēngwéi zhēngténg zuòyòng.",
+        "meaning": "Vào mùa hè oi bức, con người sau khi vận động sẽ đổ mồ hôi, ăn xong que kem sẽ thấy mát mẻ. Thực ra theo kiến thức sinh học thông thường, thực vật dưới nhiệt độ cao cũng biết “đổ mồ hôi”, hiện tượng này trong khoa học được gọi là sự thoát hơi nước."
+      },
+      {
+        "turn_id": "hsk5_unit35_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "我们可以做一个简单的测验：用透明玻璃罩或塑料袋罩住一截枝干，过一会儿内壁就会凝结出一层水珠。原来，树根吸收的水分，绝大部分会通过茎内像管子一样的通道输送到叶片并散发到空气中。",
+        "pinyin": "Wǒmen kěyǐ zuò yí ge jiǎndān de cèyàn: yòng tòumíng bōlizhào huò sùliàodài zhàozhù yì jié zhīgàn, guò yíhuìr nèibì jiù huì níngjié chū yì céng shuǐzhū. Yuánlái, shùgēn xīshōu de shuǐfèn, juédàbùfen huì tōngguò jīng nèi xiàng guǎnzi yíyàng de tōngdào shūsòng dào yèpiàn bìng sànfā dào kōngqì zhōng.",
+        "meaning": "Chúng ta có thể làm một phép thử đơn giản: dùng chụp thủy tinh trong suốt hoặc túi nilon bọc kín một nhánh cành cây, một lát sau thành trong sẽ ngưng tụ một lớp giọt nước. Hóa ra phần lớn lượng nước mà rễ cây hấp thụ sẽ đi qua các đường dẫn giống như ống nước bên trong thân cây lên tới phiến lá rồi tỏa ra không khí."
+      },
+      {
+        "turn_id": "hsk5_unit35_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "水分蒸发会带走大量热量，防止叶片被烈日灼伤，同时还能补充空气湿度，让大片树林下格外荫凉。累了的时候赶快走进树荫下休息，疲劳的肌肉很快就能恢复活力，根本不用担心中暑。",
+        "pinyin": "Shuǐfèn zhēngfā huì dàizǒu dàliàng rèliàng, fángzhǐ yèpiàn bèi lièrì zhuóshāng, tóngshí hái néng bǔchōng kōngqì shīdù, ràng dà piàn shùlín xià géwài yīnliáng. Lèi le de shíhou gǎnkuài zǒujìn shùyīn xià xiūxi, píláo de jīròu hěn kuài jiù néng huīfù huólì, gēnběn búyòng dānxīn zhòngshǔ.",
+        "meaning": "Nước bốc hơi sẽ mang đi một lượng nhiệt lớn, ngăn không cho phiến lá bị nắng gắt thiêu đốt, đồng thời còn bổ sung độ ẩm cho không khí giúp dưới những cánh rừng lớn đặc biệt râm mát. Lúc mệt mỏi chỉ cần mau chóng bước vào dưới bóng cây nghỉ ngơi, cơ bắp rã rời sẽ nhanh chóng phục hồi sức sống, hoàn toàn không phải lo bị say nắng."
+      }
+    ]
+  }
+]

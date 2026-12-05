@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { assessmentService } from './assessment.service';
+import { recordAdminAuditLog } from '../../shared/audit/audit-log.service';
 import {
   CreateQuestionDto,
   UpdateQuestionDto,
@@ -32,6 +33,17 @@ export class AssessmentController {
     try {
       const dto = CreateQuestionDto.parse(req.body);
       const question = await assessmentService.createQuestion(dto);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'CREATE_QUESTION',
+        targetEntity: 'Questions',
+        targetId: question.question_id,
+        newValue: {
+          level: question.difficulty_level,
+          skill: question.skill_category,
+          content: String(question.content || '').slice(0, 80),
+        },
+      });
       res.status(201).json({ success: true, data: question });
     } catch (err) {
       next(err);
@@ -43,6 +55,17 @@ export class AssessmentController {
       const qId = parseInt(req.params.id, 10);
       const dto = UpdateQuestionDto.parse(req.body);
       const question = await assessmentService.updateQuestion(qId, dto);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'UPDATE_QUESTION',
+        targetEntity: 'Questions',
+        targetId: question.question_id,
+        newValue: {
+          level: question.difficulty_level,
+          skill: question.skill_category,
+          content: String(question.content || '').slice(0, 80),
+        },
+      });
       res.status(200).json({ success: true, data: question });
     } catch (err) {
       next(err);
@@ -53,6 +76,12 @@ export class AssessmentController {
     try {
       const qId = parseInt(req.params.id, 10);
       await assessmentService.deleteQuestion(qId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'DELETE_QUESTION',
+        targetEntity: 'Questions',
+        targetId: qId,
+      });
       res.status(200).json({ success: true, data: { message: 'Đã xóa câu hỏi thành công.' } });
     } catch (err) {
       next(err);

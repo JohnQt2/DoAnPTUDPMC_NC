@@ -94,8 +94,37 @@ export function errorHandler(
     return;
   }
 
+  // Handle Multer Errors (e.g. LIMIT_FILE_SIZE)
+  if (err && err.name === 'MulterError') {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      res.status(400).json({
+        success: false,
+        error: {
+          message: 'Dung lượng file vượt quá giới hạn cho phép (tối đa 5 MiB).',
+          code: 'FILE_TOO_LARGE',
+        },
+      });
+      return;
+    }
+
+    res.status(400).json({
+      success: false,
+      error: {
+        message: `Lỗi tải file: ${err.message}`,
+        code: err.code || 'UPLOAD_ERROR',
+      },
+    });
+    return;
+  }
+
   // Handle Prisma Known Request Error
   if (err?.code === 'P2002') {
+    console.error('[Prisma P2002]', {
+      method: req.method,
+      url: req.originalUrl,
+      model: err.meta?.modelName,
+      target: err.meta?.target,
+    });
     const target = Array.isArray(err.meta?.target)
       ? err.meta.target.join(', ')
       : String(err.meta?.target || '').trim();

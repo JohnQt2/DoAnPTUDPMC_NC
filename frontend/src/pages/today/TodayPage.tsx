@@ -19,7 +19,7 @@ export const TodayPage: React.FC = () => {
   const { user } = useAuth();
   const [roadmap, setRoadmap] = useState<any>(null);
   const [progress, setProgress] = useState<any>(null);
-  const [nextLessonId, setNextLessonId] = useState<number>(1);
+  const [nextLessonId, setNextLessonId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -29,13 +29,40 @@ export const TodayPage: React.FC = () => {
           api.get<any>('/users/roadmap').catch(() => null),
           api.get<any>('/users/me/progress').catch(() => null),
         ]);
-        setRoadmap(rm?.roadmap || rm || null);
+        const roadmapData = rm?.roadmap || rm || null;
+        setRoadmap(roadmapData);
         setProgress(prog || null);
-        if (rm?.recommendedFirstLessonId) {
-          setNextLessonId(rm.recommendedFirstLessonId);
-        } else if (rm?.lessons?.length > 0) {
-          const next = rm.lessons.find((l: any) => !l.isCompleted) || rm.lessons[0];
-          setNextLessonId(next.lessonId || next.lesson_id || 1);
+
+        const milestoneLessons = Array.isArray(roadmapData?.weeklyMilestones)
+          ? roadmapData.weeklyMilestones.flatMap((m: any) => m.lessons || [])
+          : [];
+        const firstUncompletedMilestone =
+          milestoneLessons.find((l: any) => !l.isCompleted) || milestoneLessons[0];
+
+        let resolvedLessonId: number | null =
+          roadmapData?.currentLesson?.lessonId ||
+          roadmapData?.current_lesson?.lessonId ||
+          prog?.next_recommended_lesson?.lesson_id ||
+          prog?.nextRecommendedLesson?.lesson_id ||
+          roadmapData?.recommendedFirstLessonId ||
+          firstUncompletedMilestone?.lessonId ||
+          null;
+
+        if (!resolvedLessonId) {
+          const courses = await api.get<any[]>('/curriculum/courses').catch(() => []);
+          const firstCourse = Array.isArray(courses) ? courses[0] : null;
+          if (firstCourse?.courseId) {
+            const detail = await api
+              .get<any>(`/curriculum/courses/${firstCourse.courseId}`)
+              .catch(() => null);
+            const firstChapter = detail?.chapters?.[0];
+            const firstLesson = firstChapter?.lessons?.[0];
+            resolvedLessonId = firstLesson?.lessonId || firstLesson?.lesson_id || null;
+          }
+        }
+
+        if (resolvedLessonId) {
+          setNextLessonId(resolvedLessonId);
         }
       } finally {
         setLoading(false);
@@ -46,7 +73,13 @@ export const TodayPage: React.FC = () => {
 
   const dailyMins = roadmap?.daily_commitment_mins || 15;
   const targetGoal = roadmap?.target_goal || 'HSK1';
-  const completedLessons = progress?.completedLessonsCount ?? progress?.completedLessons ?? 0;
+  const completedLessons =
+    progress?.course_progress?.completed_lessons ??
+    progress?.course_progress?.completedLessons ??
+    roadmap?.completed_lessons_count ??
+    progress?.completedLessonsCount ??
+    progress?.completedLessons ??
+    0;
 
   const dailyActions = [
     {
@@ -128,7 +161,7 @@ export const TodayPage: React.FC = () => {
           </div>
 
           <ShimmerButton
-            href={`#/lessons/${nextLessonId}`}
+            href={nextLessonId ? `#/lessons/${nextLessonId}` : '#/courses'}
             size="lg"
             className="shrink-0"
           >

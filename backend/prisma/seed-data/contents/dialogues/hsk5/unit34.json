@@ -1,0 +1,30 @@
+[
+  {
+    "dialogue_id": "hsk5_unit34_dialogue01",
+    "title": "Nghệ thuật chăm sóc bộ lông của loài chim",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit34_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "鸟类的羽毛一旦干燥或沾染寄生昆虫，就会影响飞行。动物学家通过长期观察概括出许多有趣的现象：像知更鸟这样的林间小鸟，竟然懂得用特殊的方法给羽毛“护肤”。",
+        "pinyin": "Niǎolèi de yǔmáo yídàn gānzào huò zhānrǎn jìshēng kūnchóng, jiù huì yǐngxiǎng fēixíng. Dòngwùxuéjiā tōngguò chángqī guānchá gàikuò chū xǔduō yǒuqù de xiànxiàng: xiàng zhīgēngniǎo zhèyàng de línjiān xiǎoniǎo, jìngrán dǒngde yòng tèshū de fāngfǎ gěi yǔmáo “hùfū”.",
+        "meaning": "Bộ lông của loài chim một khi bị khô xơ hoặc nhiễm côn trùng ký sinh sẽ ảnh hưởng đến việc bay lượn. Qua quá trình quan sát lâu dài, các nhà động vật học đã khái quát được nhiều hiện tượng thú vị: những chú chim nhỏ trong rừng như chim cổ đỏ hóa ra lại biết dùng phương pháp đặc biệt để “dưỡng da” cho bộ lông."
+      },
+      {
+        "turn_id": "hsk5_unit34_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "它们会飞到蚂蚁窝旁，用嘴啄起蚂蚁，反复在翅膀上来回涂抹。蚂蚁分泌出的蚁酸就像天然肥皂一样，能杀灭羽毛间的害虫，让翅膀重新变得光滑亮丽。",
+        "pinyin": "Tāmen huì fēidào mǎyǐwō páng, yòng zuǐ zhuóqǐ mǎyǐ, fǎnfù zài chìbǎng shang láihuí túmǒ. Mǎyǐ fēnmì chū de yǐsuān jiù xiàng tiānrán féizào yíyàng, néng shāmiè yǔmáo jiān de hàichóng, ràng chìbǎng chóngxīn biànde guānghuá liànglì.",
+        "meaning": "Chúng sẽ bay đến cạnh tổ kiến, dùng mỏ gắp kiến lên rồi chà xát qua lại nhiều lần trên đôi cánh. Axit fomic do kiến tiết ra giống như bánh xà phòng tự nhiên, có thể tiêu diệt lũ sâu bọ ký sinh giữa các lớp lông, giúp đôi cánh trở nên bóng mượt trở lại."
+      },
+      {
+        "turn_id": "hsk5_unit34_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "洗完“蚂蚁浴”后，小鸟还会飞到清澈的池塘边接受清水的洗礼，抖开翅膀晒干阳光。总之，爱惜羽毛对鸟儿而言不仅是为了美丽，更是生存的需要。",
+        "pinyin": "Xǐwán “mǎyǐyù” hòu, xiǎoniǎo hái huì fēidào qīngchè de chítáng biān jiēshòu qīngshuǐ de xǐlǐ, dǒukāi chìbǎng shàigān yángguāng. Zǒngzhī, àixī yǔmáo duì niǎor éryán bùjǐn shì wèile měilì, gèng shì shēngcún de xūyào.",
+        "meaning": "Sau khi tắm xong “bồn tắm kiến”, chú chim nhỏ còn bay tới bên bờ ao trong vắt để đón nhận sự gột rửa của làn nước mát, giũ rộng đôi cánh phơi khô dưới ánh nắng. Tóm lại, việc quý trọng bộ lông đối với loài chim không chỉ vì vẻ đẹp mà còn là nhu cầu thiết yếu để sinh tồn."
+      }
+    ]
+  }
+]

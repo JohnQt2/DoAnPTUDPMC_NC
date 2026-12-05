@@ -2,6 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --practice-primary: #D5203F;
+  --practice-primary-hover: #B91834;
+  --practice-primary-soft: #FFF1F3;
+  --practice-accent: #F59E0B;
+  --practice-accent-soft: #FFF7E6;
+  --practice-background: #F8F7F4;
+  --practice-surface: #FFFFFF;
+  --practice-border: #E8E5E1;
+  --practice-text: #192033;
+  --practice-text-secondary: #64748B;
+  --practice-text-muted: #94A3B8;
+  --practice-success: #16A36A;
+  --practice-success-soft: #ECFDF5;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+#root {
+  max-width: none;
+  padding: 0;
+  text-align: initial;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -46,146 +84,139 @@ input[type='submit'],
    WARM XUAN-PAPER & PORCELAIN LIQUID GLASS — UNIFIED WITH GUEST EDITORIAL THEME
    ═══════════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* Complete Translucent Warm Porcelain Liquid Glass Panel */
+  /* Complete Translucent Warm Porcelain Panel (Zero heavy blur overdraw for silky 60-120fps scrolling) */
   .glass-light {
     background: linear-gradient(
       142deg,
-      rgba(252, 251, 248, 0.82) 0%,
-      rgba(255, 254, 251, 0.62) 50%,
-      rgba(250, 246, 239, 0.76) 100%
+      rgba(255, 254, 251, 0.94) 0%,
+      rgba(253, 251, 247, 0.90) 50%,
+      rgba(250, 246, 239, 0.93) 100%
     );
-    backdrop-filter: blur(22px) saturate(145%);
-    -webkit-backdrop-filter: blur(22px) saturate(145%);
     border: 1px solid rgba(28, 25, 23, 0.08);
     box-shadow:
-      0 12px 32px -12px rgba(28, 25, 23, 0.09),
-      0 3px 10px -3px rgba(196, 30, 58, 0.04),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-      inset 0 -1px 2px rgba(212, 160, 23, 0.08);
+      0 8px 24px -12px rgba(28, 25, 23, 0.08),
+      0 2px 8px -3px rgba(196, 30, 58, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Ultra-Light 120fps Porcelain Glass for Dense Grids (Vocab, Pinyin, Hanzi) */
+  /* Ultra-Light 120fps Porcelain Card for Dense Grids (Vocab, Pinyin, Hanzi) */
   .glass-card-grid {
     background: linear-gradient(
       145deg,
-      rgba(252, 251, 248, 0.86) 0%,
-      rgba(255, 254, 251, 0.68) 52%,
-      rgba(250, 246, 239, 0.80) 100%
+      rgba(255, 254, 251, 0.96) 0%,
+      rgba(252, 250, 246, 0.92) 52%,
+      rgba(250, 246, 239, 0.94) 100%
     );
-    backdrop-filter: blur(10px) saturate(135%);
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
     border: 1px solid rgba(28, 25, 23, 0.08);
     box-shadow:
-      0 8px 22px -10px rgba(28, 25, 23, 0.08),
-      0 2px 6px -2px rgba(28, 25, 23, 0.04),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+      0 6px 18px -10px rgba(28, 25, 23, 0.08),
+      0 2px 5px -2px rgba(28, 25, 23, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
     transition:
-      background 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-card-grid:hover {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(252, 250, 246, 0.84) 52%,
-      rgba(250, 245, 236, 0.90) 100%
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(252, 250, 246, 0.95) 52%,
+      rgba(250, 245, 236, 0.96) 100%
     );
     border-color: rgba(196, 30, 58, 0.22);
     box-shadow:
-      0 14px 30px -10px rgba(196, 30, 58, 0.11),
-      0 4px 12px -4px rgba(212, 160, 23, 0.09),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 12px 26px -10px rgba(196, 30, 58, 0.11),
+      0 4px 10px -4px rgba(212, 160, 23, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Calm Zero-Jitter Liquid Hover Bloom */
+  /* Calm Zero-Jitter Hover Bloom */
   .glass-light-hover {
     transition:
-      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      background 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-light-hover:hover {
     background: linear-gradient(
       142deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(252, 250, 246, 0.80) 50%,
-      rgba(250, 245, 236, 0.88) 100%
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(252, 250, 246, 0.94) 50%,
+      rgba(250, 245, 236, 0.96) 100%
     );
     border-color: rgba(196, 30, 58, 0.20);
     box-shadow:
-      0 16px 36px -12px rgba(28, 25, 23, 0.12),
-      0 6px 16px -6px rgba(196, 30, 58, 0.08),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 14px 32px -12px rgba(28, 25, 23, 0.11),
+      0 5px 14px -6px rgba(196, 30, 58, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Floating Sculpted Warm Porcelain Liquid Glass Sidebar */
+  /* Floating Sculpted Warm Porcelain Sidebar (lightweight blur) */
   .liquid-sidebar {
     background: linear-gradient(
       165deg,
-      rgba(252, 251, 248, 0.84) 0%,
-      rgba(250, 247, 241, 0.68) 55%,
-      rgba(252, 250, 246, 0.80) 100%
+      rgba(253, 252, 249, 0.94) 0%,
+      rgba(250, 247, 241, 0.92) 55%,
+      rgba(252, 250, 246, 0.94) 100%
     );
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(28, 25, 23, 0.09);
     box-shadow:
-      0 18px 46px -14px rgba(28, 25, 23, 0.11),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
-      inset 1.5px 0 2px rgba(255, 255, 255, 0.72);
+      0 14px 36px -14px rgba(28, 25, 23, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
   }
 
-  /* Liquid Glass Modal */
+  /* Lightweight Frosted Modal */
   .liquid-modal {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(252, 250, 246, 0.90) 55%,
-      rgba(250, 245, 238, 0.94) 100%
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(252, 250, 246, 0.95) 55%,
+      rgba(250, 245, 238, 0.97) 100%
     );
-    backdrop-filter: blur(30px) saturate(155%);
-    -webkit-backdrop-filter: blur(30px) saturate(155%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(28, 25, 23, 0.10);
     box-shadow:
-      0 26px 64px -12px rgba(28, 25, 23, 0.18),
-      0 8px 24px -8px rgba(196, 30, 58, 0.08),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 22px 54px -12px rgba(28, 25, 23, 0.16),
+      0 6px 20px -8px rgba(196, 30, 58, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Liquid Glass Floating Reward / Notice Toast */
+  /* Floating Reward / Notice Toast */
   .liquid-toast {
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(252, 249, 244, 0.90) 100%
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(252, 249, 244, 0.95) 100%
     );
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(28, 25, 23, 0.10);
     box-shadow:
-      0 18px 42px -12px rgba(28, 25, 23, 0.14),
-      0 6px 18px -6px rgba(196, 30, 58, 0.08),
-      inset 0 2px 2px rgba(255, 255, 255, 1);
+      0 14px 36px -12px rgba(28, 25, 23, 0.13),
+      0 5px 14px -6px rgba(196, 30, 58, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
   }
 
-  /* Dark Liquid Glass (Landing & Login) */
+  /* Dark Glass (Landing & Login — lightweight blur) */
   .glass-dark {
     background: linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0.05) 50%,
-      rgba(255, 255, 255, 0.10) 100%
+      rgba(28, 20, 26, 0.78) 0%,
+      rgba(22, 16, 22, 0.70) 50%,
+      rgba(26, 18, 24, 0.76) 100%
     );
-    backdrop-filter: blur(24px) saturate(195%);
-    -webkit-backdrop-filter: blur(24px) saturate(195%);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
-      0 18px 54px -8px rgba(0, 0, 0, 0.48),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+      0 16px 44px -8px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 
   .glass-dark-hover {
@@ -211,10 +242,46 @@ body,
 }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+#root {
+  max-width: none;
+  padding: 0;
+  text-align: initial;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+/* Custom visible scrollbar dành cho khung soạn thảo đề thi HSK & textarea nội dung dài */
+.exam-custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c3bc #f5f2ec;
+}
+.exam-custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-track {
+  background: #f5f2ec;
+  border-radius: 9999px;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #c7c3bc;
+  border-radius: 9999px;
+  border: 1px solid #f5f2ec;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #9c968d;
 }
 
 html.landing-lock,
@@ -238,7 +305,6 @@ html.landing-lock body::-webkit-scrollbar {
     radial-gradient(ellipse 56% 52% at 50% 42%, rgba(255, 252, 245, 0.72) 0%, transparent 66%),
     radial-gradient(ellipse 54% 48% at 90% 92%, rgba(21, 122, 87, 0.065) 0%, transparent 62%),
     radial-gradient(ellipse 54% 48% at 10% 90%, rgba(212, 160, 23, 0.10) 0%, transparent 62%);
-  background-attachment: fixed;
 }
 
 /* ── Chinese TianZiGe Grid Pattern (Imperial Crimson #C41E3A) ── */
@@ -698,4 +764,18 @@ html.dark .tianzige-grid {
     transform: none !important;
     opacity: 1 !important;
   }
+}
+
+/* Giữ nền sáng chuẩn cho chế độ toàn màn hình (Fullscreen) khi làm bài thi HSK */
+html:fullscreen,
+html:-webkit-full-screen,
+.exam-fullscreen-root:fullscreen,
+.exam-fullscreen-root:-webkit-full-screen {
+  background-color: #FAF7F7;
+  color: #0F172A;
+}
+
+html:fullscreen::backdrop,
+.exam-fullscreen-root:fullscreen::backdrop {
+  background-color: #FAF7F7;
 }

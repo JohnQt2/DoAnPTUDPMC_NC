@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
-import { formatAnswerDisplay } from '../exam/exam-helpers';
+import { formatAnswerDisplay, stripListeningTranscriptPrefix } from '../exam/exam-helpers';
 import { celebrateSuccess } from '../../lib/celebration';
 import { GlassCard, BorderBeam, NumberTicker, ShimmerButton } from '../../components/ui';
 import {
@@ -166,7 +166,9 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
                   <span className="text-xs font-bold text-gray-500 uppercase">
                     Câu {idx + 1}
                   </span>
-                  <h3 className="text-base font-bold text-gray-900">{detail.content}</h3>
+                  <h3 className="text-base font-bold text-gray-900">
+                    {stripListeningTranscriptPrefix(detail.content)}
+                  </h3>
                 </div>
 
                 <div className="shrink-0 mt-1">

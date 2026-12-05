@@ -1,0 +1,8067 @@
+[
+  {
+    "hanzi_id": "hsk1_u1_tapviet01",
+    "character": "你",
+    "char_type": "compound",
+    "pinyin": "nǐ",
+    "meaning": "bạn, anh, chị (ngôi thứ 2 số ít)",
+    "stroke_count": 7,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "你",
+        "pinyin": "nǐ",
+        "meaning": "bạn, anh, chị"
+      },
+      {
+        "word": "你们",
+        "pinyin": "nǐmen",
+        "meaning": "các bạn, các anh chị"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet02",
+    "character": "好",
+    "char_type": "compound",
+    "pinyin": "hǎo",
+    "meaning": "tốt, khỏe, đẹp",
+    "stroke_count": 6,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "好",
+        "pinyin": "hǎo",
+        "meaning": "tốt, khỏe"
+      },
+      {
+        "word": "好吃",
+        "pinyin": "hǎochī",
+        "meaning": "ngon"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet03",
+    "character": "您",
+    "char_type": "compound",
+    "pinyin": "nín",
+    "meaning": "ngài, ông, bà (kính trọng của 你)",
+    "stroke_count": 11,
+    "radical": "心",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "您",
+        "pinyin": "nín",
+        "meaning": "ngài, ông, bà (kính trọng)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet04",
+    "character": "们",
+    "char_type": "compound",
+    "pinyin": "men",
+    "meaning": "các, chúng (hậu tố chỉ số nhiều)",
+    "stroke_count": 5,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "你们",
+        "pinyin": "nǐmen",
+        "meaning": "các bạn, các anh chị"
+      },
+      {
+        "word": "我们",
+        "pinyin": "wǒmen",
+        "meaning": "chúng tôi, chúng ta"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet05",
+    "character": "对",
+    "char_type": "compound",
+    "pinyin": "duì",
+    "meaning": "đúng, đối với",
+    "stroke_count": 5,
+    "radical": "又",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "对不起",
+        "pinyin": "duìbuqǐ",
+        "meaning": "xin lỗi"
+      },
+      {
+        "word": "对",
+        "pinyin": "duì",
+        "meaning": "đối với"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet06",
+    "character": "不",
+    "char_type": "independent",
+    "pinyin": "bù",
+    "meaning": "không",
+    "stroke_count": 4,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "对不起",
+        "pinyin": "duìbuqǐ",
+        "meaning": "xin lỗi"
+      },
+      {
+        "word": "不",
+        "pinyin": "bù",
+        "meaning": "không"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet07",
+    "character": "起",
+    "char_type": "compound",
+    "pinyin": "qǐ",
+    "meaning": "dậy, lên, bắt đầu",
+    "stroke_count": 10,
+    "radical": "走",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "对不起",
+        "pinyin": "duìbuqǐ",
+        "meaning": "xin lỗi"
+      },
+      {
+        "word": "一起",
+        "pinyin": "yìqǐ",
+        "meaning": "cùng, cùng nhau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet08",
+    "character": "没",
+    "char_type": "compound",
+    "pinyin": "méi",
+    "meaning": "không, chưa",
+    "stroke_count": 7,
+    "radical": "氵",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "没关系",
+        "pinyin": "méi guānxi",
+        "meaning": "không sao, không có gì"
+      },
+      {
+        "word": "没有",
+        "pinyin": "méiyǒu",
+        "meaning": "không có, chưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet09",
+    "character": "关",
+    "char_type": "compound",
+    "pinyin": "guān",
+    "meaning": "đóng, liên quan",
+    "stroke_count": 6,
+    "radical": "丷",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "没关系",
+        "pinyin": "méi guānxi",
+        "meaning": "không sao, không có gì"
+      },
+      {
+        "word": "关",
+        "pinyin": "guān",
+        "meaning": "tắt, đóng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u1_tapviet10",
+    "character": "系",
+    "char_type": "compound",
+    "pinyin": "xì",
+    "meaning": "hệ, mối quan hệ",
+    "stroke_count": 7,
+    "radical": "丿",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "没关系",
+        "pinyin": "méi guānxi",
+        "meaning": "không sao, không có gì"
+      },
+      {
+        "word": "关系",
+        "pinyin": "guānxì",
+        "meaning": "quan hệ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_tapviet01",
+    "character": "谢",
+    "char_type": "compound",
+    "pinyin": "xiè",
+    "meaning": "cảm ơn",
+    "stroke_count": 12,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "谢谢",
+        "pinyin": "xièxie",
+        "meaning": "cảm ơn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_tapviet02",
+    "character": "客",
+    "char_type": "compound",
+    "pinyin": "kè",
+    "meaning": "khách",
+    "stroke_count": 9,
+    "radical": "宀",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "不客气",
+        "pinyin": "bú kèqi",
+        "meaning": "đừng khách sáo, không có gì"
+      },
+      {
+        "word": "客人",
+        "pinyin": "kèrén",
+        "meaning": "khách, khách hàng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_tapviet03",
+    "character": "气",
+    "char_type": "independent",
+    "pinyin": "qì",
+    "meaning": "khí, hơi, tức giận",
+    "stroke_count": 4,
+    "radical": "气",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "不客气",
+        "pinyin": "bú kèqi",
+        "meaning": "đừng khách sáo, không có gì"
+      },
+      {
+        "word": "天气",
+        "pinyin": "tiānqì",
+        "meaning": "thời tiết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_tapviet04",
+    "character": "再",
+    "char_type": "compound",
+    "pinyin": "zài",
+    "meaning": "lại, nữa",
+    "stroke_count": 6,
+    "radical": "冂",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "再见",
+        "pinyin": "zàijiàn",
+        "meaning": "tạm biệt, hẹn gặp lại"
+      },
+      {
+        "word": "再",
+        "pinyin": "zài",
+        "meaning": "lại / lần nữa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u2_tapviet05",
+    "character": "见",
+    "char_type": "independent",
+    "pinyin": "jiàn",
+    "meaning": "gặp, thấy",
+    "stroke_count": 4,
+    "radical": "见",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "再见",
+        "pinyin": "zàijiàn",
+        "meaning": "tạm biệt, hẹn gặp lại"
+      },
+      {
+        "word": "看见",
+        "pinyin": "kànjiàn",
+        "meaning": "nhìn thấy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet01",
+    "character": "叫",
+    "char_type": "compound",
+    "pinyin": "jiào",
+    "meaning": "gọi, tên là",
+    "stroke_count": 5,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "叫",
+        "pinyin": "jiào",
+        "meaning": "gọi, tên là"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet02",
+    "character": "什",
+    "char_type": "independent",
+    "pinyin": "shén",
+    "meaning": "gì (trong 什么)",
+    "stroke_count": 4,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "什么",
+        "pinyin": "shénme",
+        "meaning": "gì, cái gì"
+      },
+      {
+        "word": "为什么",
+        "pinyin": "wèishénme",
+        "meaning": "tại sao"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet03",
+    "character": "么",
+    "char_type": "independent",
+    "pinyin": "me",
+    "meaning": "trợ từ (trong 什么)",
+    "stroke_count": 3,
+    "radical": "丿",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "什么",
+        "pinyin": "shénme",
+        "meaning": "gì, cái gì"
+      },
+      {
+        "word": "怎么",
+        "pinyin": "zěnme",
+        "meaning": "như thế nào, sao"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet04",
+    "character": "名",
+    "char_type": "compound",
+    "pinyin": "míng",
+    "meaning": "tên, danh",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "名字",
+        "pinyin": "míngzi",
+        "meaning": "tên"
+      },
+      {
+        "word": "有名",
+        "pinyin": "yǒumíng",
+        "meaning": "có tiếng, nổi tiếng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet05",
+    "character": "字",
+    "char_type": "compound",
+    "pinyin": "zì",
+    "meaning": "chữ",
+    "stroke_count": 6,
+    "radical": "宀",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "名字",
+        "pinyin": "míngzi",
+        "meaning": "tên"
+      },
+      {
+        "word": "汉字",
+        "pinyin": "Hànzì",
+        "meaning": "chữ Hán"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet06",
+    "character": "我",
+    "char_type": "compound",
+    "pinyin": "wǒ",
+    "meaning": "tôi, tao, tớ",
+    "stroke_count": 7,
+    "radical": "戈",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "我",
+        "pinyin": "wǒ",
+        "meaning": "tôi, mình"
+      },
+      {
+        "word": "我们",
+        "pinyin": "wǒmen",
+        "meaning": "chúng tôi, chúng ta"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet07",
+    "character": "是",
+    "char_type": "compound",
+    "pinyin": "shì",
+    "meaning": "là, đúng",
+    "stroke_count": 9,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "是",
+        "pinyin": "shì",
+        "meaning": "là"
+      },
+      {
+        "word": "但是",
+        "pinyin": "dànshì",
+        "meaning": "nhưng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet08",
+    "character": "老",
+    "char_type": "compound",
+    "pinyin": "lǎo",
+    "meaning": "già, cũ, thầy (trong 老师)",
+    "stroke_count": 6,
+    "radical": "老",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "老师",
+        "pinyin": "lǎoshī",
+        "meaning": "giáo viên, thầy/cô giáo"
+      },
+      {
+        "word": "老",
+        "pinyin": "lǎo",
+        "meaning": "già, cũ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet09",
+    "character": "师",
+    "char_type": "compound",
+    "pinyin": "shī",
+    "meaning": "thầy, sư",
+    "stroke_count": 6,
+    "radical": "巾",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "老师",
+        "pinyin": "lǎoshī",
+        "meaning": "giáo viên, thầy/cô giáo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet10",
+    "character": "吗",
+    "char_type": "compound",
+    "pinyin": "ma",
+    "meaning": "không (trợ từ nghi vấn cuối câu)",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "吗",
+        "pinyin": "ma",
+        "meaning": "không (trợ từ nghi vấn)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet11",
+    "character": "学",
+    "char_type": "compound",
+    "pinyin": "xué",
+    "meaning": "học",
+    "stroke_count": 8,
+    "radical": "子",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "学生",
+        "pinyin": "xuésheng",
+        "meaning": "học sinh, sinh viên"
+      },
+      {
+        "word": "同学",
+        "pinyin": "tóngxué",
+        "meaning": "bạn học, bạn cùng lớp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet12",
+    "character": "生",
+    "char_type": "compound",
+    "pinyin": "shēng",
+    "meaning": "sinh, sống, học sinh",
+    "stroke_count": 5,
+    "radical": "生",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "学生",
+        "pinyin": "xuésheng",
+        "meaning": "học sinh, sinh viên"
+      },
+      {
+        "word": "医生",
+        "pinyin": "yīshēng",
+        "meaning": "bác sĩ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u3_tapviet13",
+    "character": "人",
+    "char_type": "independent",
+    "pinyin": "rén",
+    "meaning": "người",
+    "stroke_count": 2,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "人",
+        "pinyin": "rén",
+        "meaning": "người"
+      },
+      {
+        "word": "客人",
+        "pinyin": "kèrén",
+        "meaning": "khách, khách hàng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet01",
+    "character": "她",
+    "char_type": "compound",
+    "pinyin": "tā",
+    "meaning": "cô ấy, bà ấy, chị ấy",
+    "stroke_count": 6,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "她",
+        "pinyin": "tā",
+        "meaning": "cô ấy, bà ấy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet02",
+    "character": "谁",
+    "char_type": "compound",
+    "pinyin": "shéi / shuí",
+    "meaning": "ai",
+    "stroke_count": 10,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "谁",
+        "pinyin": "shéi",
+        "meaning": "ai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet03",
+    "character": "的",
+    "char_type": "compound",
+    "pinyin": "de",
+    "meaning": "của (trợ từ kết cấu)",
+    "stroke_count": 8,
+    "radical": "白",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "的",
+        "pinyin": "de",
+        "meaning": "của (trợ từ kết cấu)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet04",
+    "character": "汉",
+    "char_type": "compound",
+    "pinyin": "hàn",
+    "meaning": "Hán (tiếng Hán, dân tộc Hán)",
+    "stroke_count": 5,
+    "radical": "氵",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "汉语",
+        "pinyin": "Hànyǔ",
+        "meaning": "tiếng Hán, tiếng Trung"
+      },
+      {
+        "word": "汉字",
+        "pinyin": "Hànzì",
+        "meaning": "chữ Hán"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet05",
+    "character": "语",
+    "char_type": "compound",
+    "pinyin": "yǔ",
+    "meaning": "ngôn ngữ, tiếng",
+    "stroke_count": 9,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "汉语",
+        "pinyin": "Hànyǔ",
+        "meaning": "tiếng Hán, tiếng Trung"
+      },
+      {
+        "word": "词语",
+        "pinyin": "cíyǔ",
+        "meaning": "từ ngữ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet06",
+    "character": "哪",
+    "char_type": "compound",
+    "pinyin": "nǎ",
+    "meaning": "nào",
+    "stroke_count": 9,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "哪",
+        "pinyin": "nǎ",
+        "meaning": "nào"
+      },
+      {
+        "word": "哪儿",
+        "pinyin": "nǎr",
+        "meaning": "đâu, ở đâu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet07",
+    "character": "国",
+    "char_type": "compound",
+    "pinyin": "guó",
+    "meaning": "nước, quốc gia",
+    "stroke_count": 8,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "国",
+        "pinyin": "guó",
+        "meaning": "nước, quốc gia"
+      },
+      {
+        "word": "国家",
+        "pinyin": "guójiā",
+        "meaning": "đất nước, quốc gia"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet08",
+    "character": "呢",
+    "char_type": "compound",
+    "pinyin": "ne",
+    "meaning": "thế, nhỉ, vậy (trợ từ ngữ khí)",
+    "stroke_count": 8,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "呢",
+        "pinyin": "ne",
+        "meaning": "thế, còn (trợ từ nghi vấn)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet09",
+    "character": "他",
+    "char_type": "compound",
+    "pinyin": "tā",
+    "meaning": "anh ấy, ông ấy",
+    "stroke_count": 5,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "他",
+        "pinyin": "tā",
+        "meaning": "anh ấy, ông ấy"
+      },
+      {
+        "word": "其他",
+        "pinyin": "qítā",
+        "meaning": "cái khác"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet10",
+    "character": "同",
+    "char_type": "compound",
+    "pinyin": "tóng",
+    "meaning": "cùng, đồng",
+    "stroke_count": 6,
+    "radical": "冂",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "同学",
+        "pinyin": "tóngxué",
+        "meaning": "bạn học, bạn cùng lớp"
+      },
+      {
+        "word": "同事",
+        "pinyin": "tóngshì",
+        "meaning": "đồng nghiệp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet11",
+    "character": "朋",
+    "char_type": "compound",
+    "pinyin": "péng",
+    "meaning": "bạn (trong 朋友)",
+    "stroke_count": 8,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "朋友",
+        "pinyin": "péngyou",
+        "meaning": "bạn bè, người bạn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u4_tapviet12",
+    "character": "友",
+    "char_type": "independent",
+    "pinyin": "yǒu",
+    "meaning": "bạn bè, hữu",
+    "stroke_count": 4,
+    "radical": "又",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "朋友",
+        "pinyin": "péngyou",
+        "meaning": "bạn bè, người bạn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet01",
+    "character": "家",
+    "char_type": "compound",
+    "pinyin": "jiā",
+    "meaning": "nhà, gia đình",
+    "stroke_count": 10,
+    "radical": "宀",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "家",
+        "pinyin": "jiā",
+        "meaning": "nhà, gia đình"
+      },
+      {
+        "word": "大家",
+        "pinyin": "dàjiā",
+        "meaning": "mọi người"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet02",
+    "character": "有",
+    "char_type": "compound",
+    "pinyin": "yǒu",
+    "meaning": "có",
+    "stroke_count": 6,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "有",
+        "pinyin": "yǒu",
+        "meaning": "có"
+      },
+      {
+        "word": "没有",
+        "pinyin": "méiyǒu",
+        "meaning": "không có, chưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet03",
+    "character": "口",
+    "char_type": "independent",
+    "pinyin": "kǒu",
+    "meaning": "miệng, nhân khẩu (lượng từ cho người trong gia đình)",
+    "stroke_count": 3,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "口",
+        "pinyin": "kǒu",
+        "meaning": "nhân khẩu (lượng từ chỉ người trong nhà)"
+      },
+      {
+        "word": "路口",
+        "pinyin": "lùkǒu",
+        "meaning": "ngã đường / giao lộ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet04",
+    "character": "女",
+    "char_type": "independent",
+    "pinyin": "nǚ",
+    "meaning": "nữ, con gái",
+    "stroke_count": 3,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "女儿",
+        "pinyin": "nǚ'ér",
+        "meaning": "con gái"
+      },
+      {
+        "word": "女",
+        "pinyin": "nǚ",
+        "meaning": "nữ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet05",
+    "character": "儿",
+    "char_type": "independent",
+    "pinyin": "ér",
+    "meaning": "con, nhi",
+    "stroke_count": 2,
+    "radical": "儿",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "女儿",
+        "pinyin": "nǚ'ér",
+        "meaning": "con gái"
+      },
+      {
+        "word": "那儿",
+        "pinyin": "nàr",
+        "meaning": "chỗ đó, ở kia"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet06",
+    "character": "几",
+    "char_type": "independent",
+    "pinyin": "jǐ",
+    "meaning": "mấy, vài",
+    "stroke_count": 2,
+    "radical": "几",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "几",
+        "pinyin": "jǐ",
+        "meaning": "mấy, bao nhiêu"
+      },
+      {
+        "word": "几乎",
+        "pinyin": "jīhū",
+        "meaning": "hầu như, gần như"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet07",
+    "character": "岁",
+    "char_type": "compound",
+    "pinyin": "suì",
+    "meaning": "tuổi",
+    "stroke_count": 6,
+    "radical": "山",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "岁",
+        "pinyin": "suì",
+        "meaning": "tuổi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet08",
+    "character": "了",
+    "char_type": "independent",
+    "pinyin": "le",
+    "meaning": "rồi (trợ từ động thái/ngữ khí)",
+    "stroke_count": 2,
+    "radical": "亅",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "了",
+        "pinyin": "le",
+        "meaning": "rồi (trợ từ ngữ khí/động thái)"
+      },
+      {
+        "word": "了解",
+        "pinyin": "liǎojiě",
+        "meaning": "hiểu rõ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet09",
+    "character": "今",
+    "char_type": "independent",
+    "pinyin": "jīn",
+    "meaning": "nay, hiện tại",
+    "stroke_count": 4,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "今年",
+        "pinyin": "jīnnián",
+        "meaning": "năm nay"
+      },
+      {
+        "word": "今天",
+        "pinyin": "jīntiān",
+        "meaning": "hôm nay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet10",
+    "character": "年",
+    "char_type": "compound",
+    "pinyin": "nián",
+    "meaning": "năm",
+    "stroke_count": 6,
+    "radical": "干",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "今年",
+        "pinyin": "jīnnián",
+        "meaning": "năm nay"
+      },
+      {
+        "word": "年",
+        "pinyin": "nián",
+        "meaning": "năm"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet11",
+    "character": "多",
+    "char_type": "compound",
+    "pinyin": "duō",
+    "meaning": "nhiều, bao nhiêu",
+    "stroke_count": 6,
+    "radical": "夕",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "多",
+        "pinyin": "duō",
+        "meaning": "bao nhiêu, nhiều"
+      },
+      {
+        "word": "多少",
+        "pinyin": "duōshao",
+        "meaning": "bao nhiêu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet12",
+    "character": "大",
+    "char_type": "independent",
+    "pinyin": "dà",
+    "meaning": "to, lớn",
+    "stroke_count": 3,
+    "radical": "大",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "大",
+        "pinyin": "dà",
+        "meaning": "lớn, to"
+      },
+      {
+        "word": "大学",
+        "pinyin": "dàxué",
+        "meaning": "đại học"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet13",
+    "character": "一",
+    "char_type": "independent",
+    "pinyin": "yī",
+    "meaning": "một",
+    "stroke_count": 1,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "一",
+        "pinyin": "yī",
+        "meaning": "một"
+      },
+      {
+        "word": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "meaning": "một chút, một ít"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet14",
+    "character": "二",
+    "char_type": "independent",
+    "pinyin": "èr",
+    "meaning": "hai",
+    "stroke_count": 2,
+    "radical": "二",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "二",
+        "pinyin": "èr",
+        "meaning": "hai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet15",
+    "character": "三",
+    "char_type": "independent",
+    "pinyin": "sān",
+    "meaning": "ba",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "三",
+        "pinyin": "sān",
+        "meaning": "ba"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet16",
+    "character": "四",
+    "char_type": "compound",
+    "pinyin": "sì",
+    "meaning": "bốn",
+    "stroke_count": 5,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "四",
+        "pinyin": "sì",
+        "meaning": "bốn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet17",
+    "character": "五",
+    "char_type": "independent",
+    "pinyin": "wǔ",
+    "meaning": "năm (số 5)",
+    "stroke_count": 4,
+    "radical": "二",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "五",
+        "pinyin": "wǔ",
+        "meaning": "năm (5)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet18",
+    "character": "六",
+    "char_type": "independent",
+    "pinyin": "liù",
+    "meaning": "sáu",
+    "stroke_count": 4,
+    "radical": "亠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "六",
+        "pinyin": "liù",
+        "meaning": "sáu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet19",
+    "character": "七",
+    "char_type": "independent",
+    "pinyin": "qī",
+    "meaning": "bảy",
+    "stroke_count": 2,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "七",
+        "pinyin": "qī",
+        "meaning": "bảy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet20",
+    "character": "八",
+    "char_type": "independent",
+    "pinyin": "bā",
+    "meaning": "tám",
+    "stroke_count": 2,
+    "radical": "八",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "八",
+        "pinyin": "bā",
+        "meaning": "tám"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet21",
+    "character": "九",
+    "char_type": "independent",
+    "pinyin": "jiǔ",
+    "meaning": "chín",
+    "stroke_count": 2,
+    "radical": "丿",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "九",
+        "pinyin": "jiǔ",
+        "meaning": "chín"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u5_tapviet22",
+    "character": "十",
+    "char_type": "independent",
+    "pinyin": "shí",
+    "meaning": "mười",
+    "stroke_count": 2,
+    "radical": "十",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "十",
+        "pinyin": "shí",
+        "meaning": "mười"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet01",
+    "character": "会",
+    "char_type": "compound",
+    "pinyin": "huì",
+    "meaning": "biết, sẽ, hội",
+    "stroke_count": 6,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "会",
+        "pinyin": "huì",
+        "meaning": "biết (thông qua học tập), sẽ"
+      },
+      {
+        "word": "一会儿",
+        "pinyin": "yìhuìr",
+        "meaning": "chốc lát, một lát"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet02",
+    "character": "说",
+    "char_type": "compound",
+    "pinyin": "shuō",
+    "meaning": "nói",
+    "stroke_count": 9,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "说",
+        "pinyin": "shuō",
+        "meaning": "nói"
+      },
+      {
+        "word": "说话",
+        "pinyin": "shuōhuà",
+        "meaning": "nói chuyện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet03",
+    "character": "妈",
+    "char_type": "compound",
+    "pinyin": "mā",
+    "meaning": "mẹ, má",
+    "stroke_count": 6,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "妈妈",
+        "pinyin": "māma",
+        "meaning": "mẹ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet04",
+    "character": "菜",
+    "char_type": "compound",
+    "pinyin": "cài",
+    "meaning": "rau, món ăn",
+    "stroke_count": 11,
+    "radical": "艹",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "菜",
+        "pinyin": "cài",
+        "meaning": "món ăn, rau"
+      },
+      {
+        "word": "菜单",
+        "pinyin": "càidān",
+        "meaning": "thực đơn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet05",
+    "character": "很",
+    "char_type": "compound",
+    "pinyin": "hěn",
+    "meaning": "rất",
+    "stroke_count": 9,
+    "radical": "彳",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "很",
+        "pinyin": "hěn",
+        "meaning": "rất"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet06",
+    "character": "吃",
+    "char_type": "compound",
+    "pinyin": "chī",
+    "meaning": "ăn",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "好吃",
+        "pinyin": "hǎochī",
+        "meaning": "ngon"
+      },
+      {
+        "word": "吃",
+        "pinyin": "chī",
+        "meaning": "ăn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet07",
+    "character": "做",
+    "char_type": "compound",
+    "pinyin": "zuò",
+    "meaning": "làm, nấu",
+    "stroke_count": 11,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "做",
+        "pinyin": "zuò",
+        "meaning": "làm, nấu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet08",
+    "character": "写",
+    "char_type": "compound",
+    "pinyin": "xiě",
+    "meaning": "viết",
+    "stroke_count": 5,
+    "radical": "冖",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "写",
+        "pinyin": "xiě",
+        "meaning": "viết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet09",
+    "character": "怎",
+    "char_type": "compound",
+    "pinyin": "zěn",
+    "meaning": "thế nào (trong 怎么)",
+    "stroke_count": 9,
+    "radical": "心",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "怎么",
+        "pinyin": "zěnme",
+        "meaning": "như thế nào, sao"
+      },
+      {
+        "word": "怎么样",
+        "pinyin": "zěnmeyàng",
+        "meaning": "như thế nào"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u6_tapviet10",
+    "character": "读",
+    "char_type": "compound",
+    "pinyin": "dú",
+    "meaning": "đọc",
+    "stroke_count": 10,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "读",
+        "pinyin": "dú",
+        "meaning": "đọc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet01",
+    "character": "请",
+    "char_type": "compound",
+    "pinyin": "qǐng",
+    "meaning": "mời, xin",
+    "stroke_count": 10,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "请",
+        "pinyin": "qǐng",
+        "meaning": "mời, xin"
+      },
+      {
+        "word": "请假",
+        "pinyin": "qǐng jià",
+        "meaning": "xin nghỉ phép"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet02",
+    "character": "问",
+    "char_type": "compound",
+    "pinyin": "wèn",
+    "meaning": "hỏi",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "问",
+        "pinyin": "wèn",
+        "meaning": "hỏi"
+      },
+      {
+        "word": "问",
+        "pinyin": "wèn",
+        "meaning": "hỏi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet03",
+    "character": "天",
+    "char_type": "independent",
+    "pinyin": "tiān",
+    "meaning": "ngày, trời",
+    "stroke_count": 4,
+    "radical": "大",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "今天",
+        "pinyin": "jīntiān",
+        "meaning": "hôm nay"
+      },
+      {
+        "word": "昨天",
+        "pinyin": "zuótiān",
+        "meaning": "hôm qua"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet04",
+    "character": "号",
+    "char_type": "compound",
+    "pinyin": "hào",
+    "meaning": "ngày, số, hiệu",
+    "stroke_count": 5,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "号",
+        "pinyin": "hào",
+        "meaning": "ngày (trong tháng), số"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet05",
+    "character": "月",
+    "char_type": "independent",
+    "pinyin": "yuè",
+    "meaning": "tháng, trăng",
+    "stroke_count": 4,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "月",
+        "pinyin": "yuè",
+        "meaning": "tháng"
+      },
+      {
+        "word": "月亮",
+        "pinyin": "yuèliang",
+        "meaning": "mặt trăng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet06",
+    "character": "星",
+    "char_type": "compound",
+    "pinyin": "xīng",
+    "meaning": "ngôi sao, tuần (trong 星期)",
+    "stroke_count": 9,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "星期",
+        "pinyin": "xīngqī",
+        "meaning": "tuần, thứ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet07",
+    "character": "期",
+    "char_type": "compound",
+    "pinyin": "qī",
+    "meaning": "kỳ, thời kỳ (trong 星期)",
+    "stroke_count": 12,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "星期",
+        "pinyin": "xīngqī",
+        "meaning": "tuần, thứ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet08",
+    "character": "昨",
+    "char_type": "compound",
+    "pinyin": "zuó",
+    "meaning": "hôm qua (trong 昨天)",
+    "stroke_count": 9,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "昨天",
+        "pinyin": "zuótiān",
+        "meaning": "hôm qua"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet09",
+    "character": "明",
+    "char_type": "compound",
+    "pinyin": "míng",
+    "meaning": "sáng, ngày mai (trong 明天)",
+    "stroke_count": 8,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "明天",
+        "pinyin": "míngtiān",
+        "meaning": "ngày mai"
+      },
+      {
+        "word": "周明",
+        "pinyin": "Zhōu Míng",
+        "meaning": "Châu Minh (tên người)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet10",
+    "character": "去",
+    "char_type": "compound",
+    "pinyin": "qù",
+    "meaning": "đi",
+    "stroke_count": 5,
+    "radical": "厶",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "去",
+        "pinyin": "qù",
+        "meaning": "đi"
+      },
+      {
+        "word": "去年",
+        "pinyin": "qùnián",
+        "meaning": "năm ngoái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet11",
+    "character": "校",
+    "char_type": "compound",
+    "pinyin": "xiào",
+    "meaning": "trường học (trong 学校)",
+    "stroke_count": 10,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "学校",
+        "pinyin": "xuéxiào",
+        "meaning": "trường học"
+      },
+      {
+        "word": "校长",
+        "pinyin": "xiàozhǎng",
+        "meaning": "hiệu trưởng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet12",
+    "character": "看",
+    "char_type": "compound",
+    "pinyin": "kàn",
+    "meaning": "nhìn, xem, đọc",
+    "stroke_count": 9,
+    "radical": "目",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "看",
+        "pinyin": "kàn",
+        "meaning": "xem, đọc, nhìn"
+      },
+      {
+        "word": "看见",
+        "pinyin": "kànjiàn",
+        "meaning": "nhìn thấy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u7_tapviet13",
+    "character": "书",
+    "char_type": "independent",
+    "pinyin": "shū",
+    "meaning": "sách",
+    "stroke_count": 4,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "书",
+        "pinyin": "shū",
+        "meaning": "sách"
+      },
+      {
+        "word": "秘书",
+        "pinyin": "mìshū",
+        "meaning": "thư ký"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet01",
+    "character": "想",
+    "char_type": "compound",
+    "pinyin": "xiǎng",
+    "meaning": "muốn, nghĩ, nhớ",
+    "stroke_count": 13,
+    "radical": "心",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "想",
+        "pinyin": "xiǎng",
+        "meaning": "muốn, nhớ, nghĩ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet02",
+    "character": "喝",
+    "char_type": "compound",
+    "pinyin": "hē",
+    "meaning": "uống",
+    "stroke_count": 12,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "喝",
+        "pinyin": "hē",
+        "meaning": "uống"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet03",
+    "character": "茶",
+    "char_type": "compound",
+    "pinyin": "chá",
+    "meaning": "trà",
+    "stroke_count": 9,
+    "radical": "艹",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "茶",
+        "pinyin": "chá",
+        "meaning": "trà"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet04",
+    "character": "米",
+    "char_type": "compound",
+    "pinyin": "mǐ",
+    "meaning": "gạo, mét",
+    "stroke_count": 6,
+    "radical": "米",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "米饭",
+        "pinyin": "mǐfàn",
+        "meaning": "cơm"
+      },
+      {
+        "word": "米",
+        "pinyin": "mǐ",
+        "meaning": "mét"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet05",
+    "character": "饭",
+    "char_type": "compound",
+    "pinyin": "fàn",
+    "meaning": "cơm, bữa ăn",
+    "stroke_count": 7,
+    "radical": "饣",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "米饭",
+        "pinyin": "mǐfàn",
+        "meaning": "cơm"
+      },
+      {
+        "word": "吃饭",
+        "pinyin": "chīfàn",
+        "meaning": "ăn cơm"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet06",
+    "character": "下",
+    "char_type": "independent",
+    "pinyin": "xià",
+    "meaning": "dưới, xuống, sau",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "下午",
+        "pinyin": "xiàwǔ",
+        "meaning": "buổi chiều"
+      },
+      {
+        "word": "下面",
+        "pinyin": "xiàmiàn",
+        "meaning": "phía dưới, bên dưới"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet07",
+    "character": "午",
+    "char_type": "independent",
+    "pinyin": "wǔ",
+    "meaning": "buổi trưa",
+    "stroke_count": 4,
+    "radical": "十",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "下午",
+        "pinyin": "xiàwǔ",
+        "meaning": "buổi chiều"
+      },
+      {
+        "word": "中午",
+        "pinyin": "zhōngwǔ",
+        "meaning": "buổi trưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet08",
+    "character": "商",
+    "char_type": "compound",
+    "pinyin": "shāng",
+    "meaning": "thương, buôn bán (trong 商店)",
+    "stroke_count": 11,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "商店",
+        "pinyin": "shāngdiàn",
+        "meaning": "cửa hàng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet09",
+    "character": "店",
+    "char_type": "compound",
+    "pinyin": "diàn",
+    "meaning": "cửa hàng, tiệm",
+    "stroke_count": 8,
+    "radical": "广",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "商店",
+        "pinyin": "shāngdiàn",
+        "meaning": "cửa hàng"
+      },
+      {
+        "word": "饭店",
+        "pinyin": "fàndiàn",
+        "meaning": "nhà hàng, khách sạn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet10",
+    "character": "买",
+    "char_type": "compound",
+    "pinyin": "mǎi",
+    "meaning": "mua",
+    "stroke_count": 6,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "买",
+        "pinyin": "mǎi",
+        "meaning": "mua"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet11",
+    "character": "个",
+    "char_type": "independent",
+    "pinyin": "gè",
+    "meaning": "cái, chiếc, người (lượng từ phổ biến)",
+    "stroke_count": 3,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "个",
+        "pinyin": "gè",
+        "meaning": "cái, chiếc (lượng từ phổ biến)"
+      },
+      {
+        "word": "个子",
+        "pinyin": "gèzi",
+        "meaning": "vóc dáng, thân hình"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet12",
+    "character": "杯",
+    "char_type": "compound",
+    "pinyin": "bēi",
+    "meaning": "cốc, chén, ly",
+    "stroke_count": 8,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "杯子",
+        "pinyin": "bēizi",
+        "meaning": "cốc, ly"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet13",
+    "character": "子",
+    "char_type": "independent",
+    "pinyin": "zi",
+    "meaning": "con, cái (hậu tố danh từ)",
+    "stroke_count": 3,
+    "radical": "子",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "杯子",
+        "pinyin": "bēizi",
+        "meaning": "cốc, ly"
+      },
+      {
+        "word": "椅子",
+        "pinyin": "yǐzi",
+        "meaning": "ghế"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet14",
+    "character": "这",
+    "char_type": "compound",
+    "pinyin": "zhè",
+    "meaning": "này, đây",
+    "stroke_count": 7,
+    "radical": "辶",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "这",
+        "pinyin": "zhè",
+        "meaning": "này, đây"
+      },
+      {
+        "word": "这儿",
+        "pinyin": "zhèr",
+        "meaning": "ở đây, chỗ này"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet15",
+    "character": "少",
+    "char_type": "independent",
+    "pinyin": "shǎo",
+    "meaning": "ít, thiếu",
+    "stroke_count": 4,
+    "radical": "小",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "多少",
+        "pinyin": "duōshao",
+        "meaning": "bao nhiêu"
+      },
+      {
+        "word": "不少",
+        "pinyin": "bù shǎo",
+        "meaning": "không ít, khá nhiều"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet16",
+    "character": "钱",
+    "char_type": "compound",
+    "pinyin": "qián",
+    "meaning": "tiền",
+    "stroke_count": 10,
+    "radical": "钅",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "钱",
+        "pinyin": "qián",
+        "meaning": "tiền"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet17",
+    "character": "块",
+    "char_type": "compound",
+    "pinyin": "kuài",
+    "meaning": "đồng (đơn vị tiền tệ), miếng, cục",
+    "stroke_count": 7,
+    "radical": "土",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "块",
+        "pinyin": "kuài",
+        "meaning": "đồng (đơn vị tiền tệ), miếng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u8_tapviet18",
+    "character": "那",
+    "char_type": "compound",
+    "pinyin": "nà",
+    "meaning": "kia, đó, vậy",
+    "stroke_count": 6,
+    "radical": "阝",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "那",
+        "pinyin": "nà",
+        "meaning": "kia, đó"
+      },
+      {
+        "word": "那儿",
+        "pinyin": "nàr",
+        "meaning": "chỗ đó, ở kia"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet01",
+    "character": "小",
+    "char_type": "independent",
+    "pinyin": "xiǎo",
+    "meaning": "nhỏ, bé",
+    "stroke_count": 3,
+    "radical": "小",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "小",
+        "pinyin": "xiǎo",
+        "meaning": "nhỏ, bé"
+      },
+      {
+        "word": "小姐",
+        "pinyin": "xiǎojiě",
+        "meaning": "cô, tiểu thư"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet02",
+    "character": "猫",
+    "char_type": "compound",
+    "pinyin": "māo",
+    "meaning": "con mèo",
+    "stroke_count": 11,
+    "radical": "犭",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "猫",
+        "pinyin": "māo",
+        "meaning": "mèo"
+      },
+      {
+        "word": "熊猫",
+        "pinyin": "xióngmāo",
+        "meaning": "gấu trúc, panda"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet03",
+    "character": "在",
+    "char_type": "compound",
+    "pinyin": "zài",
+    "meaning": "ở, đang",
+    "stroke_count": 6,
+    "radical": "土",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "在",
+        "pinyin": "zài",
+        "meaning": "ở, tại; đang"
+      },
+      {
+        "word": "现在",
+        "pinyin": "xiànzài",
+        "meaning": "bây giờ, hiện tại"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet04",
+    "character": "狗",
+    "char_type": "compound",
+    "pinyin": "gǒu",
+    "meaning": "con chó",
+    "stroke_count": 8,
+    "radical": "犭",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "狗",
+        "pinyin": "gǒu",
+        "meaning": "chó"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet05",
+    "character": "椅",
+    "char_type": "compound",
+    "pinyin": "yǐ",
+    "meaning": "cái ghế (trong 椅子)",
+    "stroke_count": 12,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "椅子",
+        "pinyin": "yǐzi",
+        "meaning": "ghế"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet06",
+    "character": "面",
+    "char_type": "compound",
+    "pinyin": "miàn",
+    "meaning": "mặt, phía, mì",
+    "stroke_count": 9,
+    "radical": "面",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "下面",
+        "pinyin": "xiàmiàn",
+        "meaning": "phía dưới, bên dưới"
+      },
+      {
+        "word": "前面",
+        "pinyin": "qiánmiàn",
+        "meaning": "phía trước"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet07",
+    "character": "工",
+    "char_type": "independent",
+    "pinyin": "gōng",
+    "meaning": "công việc, thợ (trong 工作)",
+    "stroke_count": 3,
+    "radical": "工",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "工作",
+        "pinyin": "gōngzuò",
+        "meaning": "làm việc; công việc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet08",
+    "character": "作",
+    "char_type": "compound",
+    "pinyin": "zuò",
+    "meaning": "làm, tác (trong 工作)",
+    "stroke_count": 7,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "工作",
+        "pinyin": "gōngzuò",
+        "meaning": "làm việc; công việc"
+      },
+      {
+        "word": "作业",
+        "pinyin": "zuòyè",
+        "meaning": "bài tập về nhà"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet09",
+    "character": "医",
+    "char_type": "compound",
+    "pinyin": "yī",
+    "meaning": "y, chữa bệnh, bác sĩ",
+    "stroke_count": 7,
+    "radical": "匚",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "医院",
+        "pinyin": "yīyuàn",
+        "meaning": "bệnh viện"
+      },
+      {
+        "word": "医生",
+        "pinyin": "yīshēng",
+        "meaning": "bác sĩ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet10",
+    "character": "院",
+    "char_type": "compound",
+    "pinyin": "yuàn",
+    "meaning": "viện, sân (trong 医院)",
+    "stroke_count": 9,
+    "radical": "阝",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "医院",
+        "pinyin": "yīyuàn",
+        "meaning": "bệnh viện"
+      },
+      {
+        "word": "出院",
+        "pinyin": "chūyuàn",
+        "meaning": "xuất viện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u9_tapviet11",
+    "character": "爸",
+    "char_type": "compound",
+    "pinyin": "bà",
+    "meaning": "bố, ba, cha",
+    "stroke_count": 8,
+    "radical": "父",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "爸爸",
+        "pinyin": "bàba",
+        "meaning": "bố, ba"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet01",
+    "character": "桌",
+    "char_type": "compound",
+    "pinyin": "zhuō",
+    "meaning": "cái bàn (trong 桌子)",
+    "stroke_count": 10,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "桌子",
+        "pinyin": "zhuōzi",
+        "meaning": "cái bàn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet02",
+    "character": "上",
+    "char_type": "independent",
+    "pinyin": "shàng",
+    "meaning": "trên, lên",
+    "stroke_count": 3,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "上",
+        "pinyin": "shàng",
+        "meaning": "trên"
+      },
+      {
+        "word": "上午",
+        "pinyin": "shàngwǔ",
+        "meaning": "buổi sáng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet03",
+    "character": "电",
+    "char_type": "compound",
+    "pinyin": "diàn",
+    "meaning": "điện",
+    "stroke_count": 5,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "电脑",
+        "pinyin": "diànnǎo",
+        "meaning": "máy tính"
+      },
+      {
+        "word": "电影",
+        "pinyin": "diànyǐng",
+        "meaning": "phim, điện ảnh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet04",
+    "character": "脑",
+    "char_type": "compound",
+    "pinyin": "nǎo",
+    "meaning": "não, máy tính (trong 电脑)",
+    "stroke_count": 10,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "电脑",
+        "pinyin": "diànnǎo",
+        "meaning": "máy tính"
+      },
+      {
+        "word": "笔记本(电脑)",
+        "pinyin": "bǐjìběn (diànnǎo)",
+        "meaning": "máy tính xách tay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet05",
+    "character": "和",
+    "char_type": "compound",
+    "pinyin": "hé",
+    "meaning": "và, với, hòa",
+    "stroke_count": 8,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "和",
+        "pinyin": "hé",
+        "meaning": "và, với"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet06",
+    "character": "本",
+    "char_type": "compound",
+    "pinyin": "běn",
+    "meaning": "quyển, cuốn (lượng từ cho sách), gốc",
+    "stroke_count": 5,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "本",
+        "pinyin": "běn",
+        "meaning": "quyển, cuốn (lượng từ cho sách)"
+      },
+      {
+        "word": "笔记本(电脑)",
+        "pinyin": "bǐjìběn (diànnǎo)",
+        "meaning": "máy tính xách tay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet07",
+    "character": "里",
+    "char_type": "compound",
+    "pinyin": "lǐ",
+    "meaning": "trong, bên trong",
+    "stroke_count": 7,
+    "radical": "里",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "里",
+        "pinyin": "lǐ",
+        "meaning": "bên trong"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet08",
+    "character": "前",
+    "char_type": "compound",
+    "pinyin": "qián",
+    "meaning": "trước, phía trước",
+    "stroke_count": 9,
+    "radical": "刂",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "前面",
+        "pinyin": "qiánmiàn",
+        "meaning": "phía trước"
+      },
+      {
+        "word": "前",
+        "pinyin": "qián",
+        "meaning": "trước"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet09",
+    "character": "后",
+    "char_type": "compound",
+    "pinyin": "hòu",
+    "meaning": "sau, phía sau",
+    "stroke_count": 6,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "后面",
+        "pinyin": "hòumiàn",
+        "meaning": "phía sau"
+      },
+      {
+        "word": "后",
+        "pinyin": "hòu",
+        "meaning": "sau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet10",
+    "character": "能",
+    "char_type": "compound",
+    "pinyin": "néng",
+    "meaning": "có thể, năng lực",
+    "stroke_count": 10,
+    "radical": "厶",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "能",
+        "pinyin": "néng",
+        "meaning": "có thể"
+      },
+      {
+        "word": "可能",
+        "pinyin": "kěnéng",
+        "meaning": "có thể / có lẽ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u10_tapviet11",
+    "character": "坐",
+    "char_type": "compound",
+    "pinyin": "zuò",
+    "meaning": "ngồi",
+    "stroke_count": 7,
+    "radical": "土",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "坐",
+        "pinyin": "zuò",
+        "meaning": "ngồi, đi (phương tiện)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet01",
+    "character": "现",
+    "char_type": "compound",
+    "pinyin": "xiàn",
+    "meaning": "hiện tại (trong 现在)",
+    "stroke_count": 8,
+    "radical": "王",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "现在",
+        "pinyin": "xiànzài",
+        "meaning": "bây giờ, hiện tại"
+      },
+      {
+        "word": "发现",
+        "pinyin": "fāxiàn",
+        "meaning": "phát hiện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet02",
+    "character": "点",
+    "char_type": "compound",
+    "pinyin": "diǎn",
+    "meaning": "giờ, điểm, một chút",
+    "stroke_count": 9,
+    "radical": "灬",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "点",
+        "pinyin": "diǎn",
+        "meaning": "giờ"
+      },
+      {
+        "word": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "meaning": "một chút, một ít"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet03",
+    "character": "分",
+    "char_type": "independent",
+    "pinyin": "fēn",
+    "meaning": "phút, chia, phân",
+    "stroke_count": 4,
+    "radical": "刀",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "分",
+        "pinyin": "fēn",
+        "meaning": "phút"
+      },
+      {
+        "word": "分钟",
+        "pinyin": "fēnzhōng",
+        "meaning": "phút (thời lượng)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet04",
+    "character": "中",
+    "char_type": "independent",
+    "pinyin": "zhōng",
+    "meaning": "giữa, trung (trong 中午, 中国)",
+    "stroke_count": 4,
+    "radical": "丨",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "中午",
+        "pinyin": "zhōngwǔ",
+        "meaning": "buổi trưa"
+      },
+      {
+        "word": "中文",
+        "pinyin": "Zhōngwén",
+        "meaning": "tiếng Trung Quốc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet05",
+    "character": "时",
+    "char_type": "compound",
+    "pinyin": "shí",
+    "meaning": "thời, giờ (trong 时候)",
+    "stroke_count": 7,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "时候",
+        "pinyin": "shíhou",
+        "meaning": "lúc, khi, thời gian"
+      },
+      {
+        "word": "时间",
+        "pinyin": "shíjiān",
+        "meaning": "thời gian"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet06",
+    "character": "候",
+    "char_type": "compound",
+    "pinyin": "hou",
+    "meaning": "lúc, chờ đợi (trong 时候)",
+    "stroke_count": 10,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "时候",
+        "pinyin": "shíhou",
+        "meaning": "lúc, khi, thời gian"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet07",
+    "character": "回",
+    "char_type": "compound",
+    "pinyin": "huí",
+    "meaning": "về, quay lại",
+    "stroke_count": 6,
+    "radical": "囗",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "回",
+        "pinyin": "huí",
+        "meaning": "về, quay lại"
+      },
+      {
+        "word": "回来",
+        "pinyin": "huílái",
+        "meaning": "quay về, trở lại"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet08",
+    "character": "影",
+    "char_type": "compound",
+    "pinyin": "yǐng",
+    "meaning": "bóng, phim (trong 电影)",
+    "stroke_count": 15,
+    "radical": "彡",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "电影",
+        "pinyin": "diànyǐng",
+        "meaning": "phim, điện ảnh"
+      },
+      {
+        "word": "影响",
+        "pinyin": "yǐngxiǎng",
+        "meaning": "ảnh hưởng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u11_tapviet09",
+    "character": "住",
+    "char_type": "compound",
+    "pinyin": "zhù",
+    "meaning": "ở, sống, cư trú",
+    "stroke_count": 7,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "住",
+        "pinyin": "zhù",
+        "meaning": "ở, cư trú"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet01",
+    "character": "样",
+    "char_type": "compound",
+    "pinyin": "yàng",
+    "meaning": "dáng vẻ, kiểu, mẫu (trong 怎么样)",
+    "stroke_count": 10,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "怎么样",
+        "pinyin": "zěnmeyàng",
+        "meaning": "như thế nào"
+      },
+      {
+        "word": "一样",
+        "pinyin": "yíyàng",
+        "meaning": "giống nhau, như nhau"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet02",
+    "character": "太",
+    "char_type": "independent",
+    "pinyin": "tài",
+    "meaning": "quá, lắm",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "太",
+        "pinyin": "tài",
+        "meaning": "quá, lắm"
+      },
+      {
+        "word": "太太",
+        "pinyin": "tàitai",
+        "meaning": "bà"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet03",
+    "character": "热",
+    "char_type": "compound",
+    "pinyin": "rè",
+    "meaning": "nóng",
+    "stroke_count": 10,
+    "radical": "灬",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "热",
+        "pinyin": "rè",
+        "meaning": "nóng"
+      },
+      {
+        "word": "热情",
+        "pinyin": "rèqíng",
+        "meaning": "nhiệt tình"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet04",
+    "character": "冷",
+    "char_type": "compound",
+    "pinyin": "lěng",
+    "meaning": "lạnh",
+    "stroke_count": 7,
+    "radical": "冫",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "冷",
+        "pinyin": "lěng",
+        "meaning": "lạnh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet05",
+    "character": "雨",
+    "char_type": "compound",
+    "pinyin": "yǔ",
+    "meaning": "mưa",
+    "stroke_count": 8,
+    "radical": "雨",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "下雨",
+        "pinyin": "xiàyǔ",
+        "meaning": "mưa, đổ mưa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet06",
+    "character": "姐",
+    "char_type": "compound",
+    "pinyin": "jiě",
+    "meaning": "chị gái (trong 姐姐)",
+    "stroke_count": 8,
+    "radical": "女",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "小姐",
+        "pinyin": "xiǎojiě",
+        "meaning": "cô, tiểu thư"
+      },
+      {
+        "word": "姐姐",
+        "pinyin": "jiějie",
+        "meaning": "chị gái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet07",
+    "character": "来",
+    "char_type": "compound",
+    "pinyin": "lái",
+    "meaning": "đến, tới",
+    "stroke_count": 7,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "来",
+        "pinyin": "lái",
+        "meaning": "đến, tới"
+      },
+      {
+        "word": "回来",
+        "pinyin": "huílái",
+        "meaning": "quay về, trở lại"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet08",
+    "character": "身",
+    "char_type": "compound",
+    "pinyin": "shēn",
+    "meaning": "thân thể, mình (trong 身体)",
+    "stroke_count": 7,
+    "radical": "身",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "身体",
+        "pinyin": "shēntǐ",
+        "meaning": "cơ thể, sức khỏe"
+      },
+      {
+        "word": "身体",
+        "pinyin": "shēntǐ",
+        "meaning": "cơ thể / sức khỏe"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet09",
+    "character": "体",
+    "char_type": "compound",
+    "pinyin": "tǐ",
+    "meaning": "cơ thể, thể (trong 身体)",
+    "stroke_count": 7,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "身体",
+        "pinyin": "shēntǐ",
+        "meaning": "cơ thể, sức khỏe"
+      },
+      {
+        "word": "身体",
+        "pinyin": "shēntǐ",
+        "meaning": "cơ thể / sức khỏe"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet10",
+    "character": "爱",
+    "char_type": "compound",
+    "pinyin": "ài",
+    "meaning": "yêu, thích",
+    "stroke_count": 10,
+    "radical": "爫",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "爱",
+        "pinyin": "ài",
+        "meaning": "yêu, thích"
+      },
+      {
+        "word": "可爱",
+        "pinyin": "kě'ài",
+        "meaning": "đáng yêu, dễ thương"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet11",
+    "character": "些",
+    "char_type": "compound",
+    "pinyin": "xiē",
+    "meaning": "một vài, một số",
+    "stroke_count": 8,
+    "radical": "二",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "些",
+        "pinyin": "xiē",
+        "meaning": "một số, một vài"
+      },
+      {
+        "word": "这些",
+        "pinyin": "zhèxiē",
+        "meaning": "những... này"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet12",
+    "character": "水",
+    "char_type": "independent",
+    "pinyin": "shuǐ",
+    "meaning": "nước",
+    "stroke_count": 4,
+    "radical": "水",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "水果",
+        "pinyin": "shuǐguǒ",
+        "meaning": "trái cây, hoa quả"
+      },
+      {
+        "word": "水",
+        "pinyin": "shuǐ",
+        "meaning": "nước"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u12_tapviet13",
+    "character": "果",
+    "char_type": "compound",
+    "pinyin": "guǒ",
+    "meaning": "quả, trái cây (trong 水果)",
+    "stroke_count": 8,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "水果",
+        "pinyin": "shuǐguǒ",
+        "meaning": "trái cây, hoa quả"
+      },
+      {
+        "word": "苹果",
+        "pinyin": "píngguǒ",
+        "meaning": "quả táo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet01",
+    "character": "喂",
+    "char_type": "compound",
+    "pinyin": "wèi",
+    "meaning": "a lô (khi nghe điện thoại)",
+    "stroke_count": 12,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "喂",
+        "pinyin": "wèi",
+        "meaning": "a lô"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet02",
+    "character": "也",
+    "char_type": "independent",
+    "pinyin": "yě",
+    "meaning": "cũng",
+    "stroke_count": 3,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "也",
+        "pinyin": "yě",
+        "meaning": "cũng"
+      },
+      {
+        "word": "也",
+        "pinyin": "yě",
+        "meaning": "cũng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet03",
+    "character": "习",
+    "char_type": "independent",
+    "pinyin": "xí",
+    "meaning": "tập, học tập (trong 学习)",
+    "stroke_count": 3,
+    "radical": "乛",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "学习",
+        "pinyin": "xuéxí",
+        "meaning": "học, học tập"
+      },
+      {
+        "word": "复习",
+        "pinyin": "fùxí",
+        "meaning": "ôn tập"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet04",
+    "character": "睡",
+    "char_type": "compound",
+    "pinyin": "shuì",
+    "meaning": "ngủ (trong 睡觉)",
+    "stroke_count": 13,
+    "radical": "目",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "睡觉",
+        "pinyin": "shuìjiào",
+        "meaning": "ngủ"
+      },
+      {
+        "word": "睡着",
+        "pinyin": "shuì zháo",
+        "meaning": "ngủ được"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet05",
+    "character": "觉",
+    "char_type": "compound",
+    "pinyin": "jiào / jué",
+    "meaning": "giấc ngủ, cảm thấy",
+    "stroke_count": 9,
+    "radical": "见",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "睡觉",
+        "pinyin": "shuìjiào",
+        "meaning": "ngủ"
+      },
+      {
+        "word": "觉得",
+        "pinyin": "juéde",
+        "meaning": "cảm thấy / cho rằng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet06",
+    "character": "视",
+    "char_type": "compound",
+    "pinyin": "shì",
+    "meaning": "nhìn, tivi (trong 电视)",
+    "stroke_count": 8,
+    "radical": "礻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "电视",
+        "pinyin": "diànshì",
+        "meaning": "ti-vi, truyền hình"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet07",
+    "character": "喜",
+    "char_type": "compound",
+    "pinyin": "xǐ",
+    "meaning": "vui, thích (trong 喜欢)",
+    "stroke_count": 12,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "喜欢",
+        "pinyin": "xǐhuan",
+        "meaning": "thích"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet08",
+    "character": "欢",
+    "char_type": "compound",
+    "pinyin": "huān",
+    "meaning": "vui vẻ, thích (trong 喜欢)",
+    "stroke_count": 6,
+    "radical": "又",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "喜欢",
+        "pinyin": "xǐhuan",
+        "meaning": "thích"
+      },
+      {
+        "word": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "hoan nghênh / chào mừng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet09",
+    "character": "给",
+    "char_type": "compound",
+    "pinyin": "gěi",
+    "meaning": "cho, đưa cho",
+    "stroke_count": 9,
+    "radical": "纟",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "给",
+        "pinyin": "gěi",
+        "meaning": "cho, tới"
+      },
+      {
+        "word": "给",
+        "pinyin": "gěi",
+        "meaning": "cho"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet10",
+    "character": "打",
+    "char_type": "compound",
+    "pinyin": "dǎ",
+    "meaning": "đánh, gọi (điện thoại)",
+    "stroke_count": 5,
+    "radical": "扌",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "打电话",
+        "pinyin": "dǎ diànhuà",
+        "meaning": "gọi điện thoại"
+      },
+      {
+        "word": "打篮球",
+        "pinyin": "dǎ lánqiú",
+        "meaning": "chơi bóng rổ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet11",
+    "character": "话",
+    "char_type": "compound",
+    "pinyin": "huà",
+    "meaning": "lời nói, tiếng nói (trong 电话)",
+    "stroke_count": 8,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "打电话",
+        "pinyin": "dǎ diànhuà",
+        "meaning": "gọi điện thoại"
+      },
+      {
+        "word": "说话",
+        "pinyin": "shuōhuà",
+        "meaning": "nói chuyện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u13_tapviet12",
+    "character": "吧",
+    "char_type": "compound",
+    "pinyin": "ba",
+    "meaning": "nhé, đi, nhỉ (trợ từ ngữ khí)",
+    "stroke_count": 7,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "吧",
+        "pinyin": "ba",
+        "meaning": "nhé, đi, nhỉ (trợ từ ngữ khí)"
+      },
+      {
+        "word": "吧",
+        "pinyin": "ba",
+        "meaning": "nhé / đi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet01",
+    "character": "东",
+    "char_type": "compound",
+    "pinyin": "dōng",
+    "meaning": "đông, đồ vật (trong 东西)",
+    "stroke_count": 5,
+    "radical": "一",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "东西",
+        "pinyin": "dōngxi",
+        "meaning": "đồ đạc, thứ, món đồ"
+      },
+      {
+        "word": "东",
+        "pinyin": "dōng",
+        "meaning": "phía đông"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet02",
+    "character": "西",
+    "char_type": "compound",
+    "pinyin": "xī",
+    "meaning": "tây, đồ vật (trong 东西)",
+    "stroke_count": 6,
+    "radical": "西",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "东西",
+        "pinyin": "dōngxi",
+        "meaning": "đồ đạc, thứ, món đồ"
+      },
+      {
+        "word": "西瓜",
+        "pinyin": "xīguā",
+        "meaning": "dưa hấu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet03",
+    "character": "苹",
+    "char_type": "compound",
+    "pinyin": "píng",
+    "meaning": "táo (trong 苹果)",
+    "stroke_count": 8,
+    "radical": "艹",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "苹果",
+        "pinyin": "píngguǒ",
+        "meaning": "quả táo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet04",
+    "character": "先",
+    "char_type": "compound",
+    "pinyin": "xiān",
+    "meaning": "trước, tiên sinh (trong 先生)",
+    "stroke_count": 6,
+    "radical": "儿",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "先生",
+        "pinyin": "xiānsheng",
+        "meaning": "ông, ngài, chồng"
+      },
+      {
+        "word": "先",
+        "pinyin": "xiān",
+        "meaning": "trước, trước hết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet05",
+    "character": "开",
+    "char_type": "independent",
+    "pinyin": "kāi",
+    "meaning": "mở, lái (xe)",
+    "stroke_count": 4,
+    "radical": "廾",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "开",
+        "pinyin": "kāi",
+        "meaning": "lái (xe), mở"
+      },
+      {
+        "word": "开始",
+        "pinyin": "kāishǐ",
+        "meaning": "bắt đầu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet06",
+    "character": "车",
+    "char_type": "independent",
+    "pinyin": "chē",
+    "meaning": "xe",
+    "stroke_count": 4,
+    "radical": "车",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "车",
+        "pinyin": "chē",
+        "meaning": "xe"
+      },
+      {
+        "word": "出租车",
+        "pinyin": "chūzūchē",
+        "meaning": "xe taxi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet07",
+    "character": "钟",
+    "char_type": "compound",
+    "pinyin": "zhōng",
+    "meaning": "đồng hồ, phút (trong 分钟)",
+    "stroke_count": 9,
+    "radical": "钅",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "分钟",
+        "pinyin": "fēnzhōng",
+        "meaning": "phút (thời lượng)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet08",
+    "character": "衣",
+    "char_type": "compound",
+    "pinyin": "yī",
+    "meaning": "áo, quần áo (trong 衣服)",
+    "stroke_count": 6,
+    "radical": "衣",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "衣服",
+        "pinyin": "yīfu",
+        "meaning": "quần áo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet09",
+    "character": "服",
+    "char_type": "compound",
+    "pinyin": "fu",
+    "meaning": "trang phục, quần áo (trong 衣服)",
+    "stroke_count": 8,
+    "radical": "月",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "衣服",
+        "pinyin": "yīfu",
+        "meaning": "quần áo"
+      },
+      {
+        "word": "服务员",
+        "pinyin": "fúwùyuán",
+        "meaning": "nhân viên phục vụ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet10",
+    "character": "漂",
+    "char_type": "compound",
+    "pinyin": "piào",
+    "meaning": "xinh đẹp (trong 漂亮)",
+    "stroke_count": 14,
+    "radical": "氵",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "漂亮",
+        "pinyin": "piàoliang",
+        "meaning": "đẹp, xinh đẹp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet11",
+    "character": "亮",
+    "char_type": "compound",
+    "pinyin": "liang",
+    "meaning": "sáng, đẹp (trong 漂亮)",
+    "stroke_count": 9,
+    "radical": "亠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "漂亮",
+        "pinyin": "piàoliang",
+        "meaning": "đẹp, xinh đẹp"
+      },
+      {
+        "word": "月亮",
+        "pinyin": "yuèliang",
+        "meaning": "mặt trăng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet12",
+    "character": "啊",
+    "char_type": "compound",
+    "pinyin": "a",
+    "meaning": "a, à (trợ từ ngữ khí)",
+    "stroke_count": 10,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "啊",
+        "pinyin": "a",
+        "meaning": "à, ồ (trợ từ cảm thán)"
+      },
+      {
+        "word": "啊",
+        "pinyin": "a",
+        "meaning": "được dùng ở cuối câu để khẳng định hay biện minh cho điều gì"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u14_tapviet13",
+    "character": "都",
+    "char_type": "compound",
+    "pinyin": "dōu",
+    "meaning": "đều",
+    "stroke_count": 10,
+    "radical": "阝",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "都",
+        "pinyin": "dōu",
+        "meaning": "đều, tất cả"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet01",
+    "character": "认",
+    "char_type": "independent",
+    "pinyin": "rèn",
+    "meaning": "nhận, quen biết (trong 认识)",
+    "stroke_count": 4,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "认识",
+        "pinyin": "rènshi",
+        "meaning": "quen, quen biết"
+      },
+      {
+        "word": "认真",
+        "pinyin": "rènzhēn",
+        "meaning": "nghiêm túc, chăm chỉ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet02",
+    "character": "识",
+    "char_type": "compound",
+    "pinyin": "shi",
+    "meaning": "biết, kiến thức (trong 认识)",
+    "stroke_count": 7,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "认识",
+        "pinyin": "rènshi",
+        "meaning": "quen, quen biết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet03",
+    "character": "出",
+    "char_type": "compound",
+    "pinyin": "chū",
+    "meaning": "ra, xuất",
+    "stroke_count": 5,
+    "radical": "凵",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "出租车",
+        "pinyin": "chūzūchē",
+        "meaning": "xe taxi"
+      },
+      {
+        "word": "出院",
+        "pinyin": "chūyuàn",
+        "meaning": "xuất viện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet04",
+    "character": "租",
+    "char_type": "compound",
+    "pinyin": "zū",
+    "meaning": "thuê (trong 出租车)",
+    "stroke_count": 10,
+    "radical": "禾",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "出租车",
+        "pinyin": "chūzūchē",
+        "meaning": "xe taxi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet05",
+    "character": "高",
+    "char_type": "compound",
+    "pinyin": "gāo",
+    "meaning": "cao",
+    "stroke_count": 10,
+    "radical": "高",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "高兴",
+        "pinyin": "gāoxìng",
+        "meaning": "vui, vui mừng"
+      },
+      {
+        "word": "高",
+        "pinyin": "gāo",
+        "meaning": "cao"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet06",
+    "character": "兴",
+    "char_type": "compound",
+    "pinyin": "xìng",
+    "meaning": "vui mừng, hứng thú (trong 高兴)",
+    "stroke_count": 6,
+    "radical": "八",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "高兴",
+        "pinyin": "gāoxìng",
+        "meaning": "vui, vui mừng"
+      },
+      {
+        "word": "感兴趣",
+        "pinyin": "gǎn xìngqù",
+        "meaning": "có hứng thú, thích"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet07",
+    "character": "听",
+    "char_type": "compound",
+    "pinyin": "tīng",
+    "meaning": "nghe",
+    "stroke_count": 7,
+    "radical": "口",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "听",
+        "pinyin": "tīng",
+        "meaning": "nghe"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet08",
+    "character": "飞",
+    "char_type": "independent",
+    "pinyin": "fēi",
+    "meaning": "bay",
+    "stroke_count": 3,
+    "radical": "飞",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "飞机",
+        "pinyin": "fēijī",
+        "meaning": "máy bay"
+      },
+      {
+        "word": "起飞",
+        "pinyin": "qǐfēi",
+        "meaning": "cất cánh (máy bay)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk1_u15_tapviet09",
+    "character": "机",
+    "char_type": "compound",
+    "pinyin": "jī",
+    "meaning": "máy móc, máy bay (trong 飞机)",
+    "stroke_count": 6,
+    "radical": "木",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "飞机",
+        "pinyin": "fēijī",
+        "meaning": "máy bay"
+      },
+      {
+        "word": "机场",
+        "pinyin": "jīchǎng",
+        "meaning": "sân bay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet01",
+    "character": "旅",
+    "char_type": "compound",
+    "pinyin": "lǚ",
+    "meaning": "du lịch, lữ hành (trong 旅游)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "du lịch"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet02",
+    "character": "游",
+    "char_type": "compound",
+    "pinyin": "yóu",
+    "meaning": "bơi, dạo chơi (trong 旅游)",
+    "stroke_count": 12,
+    "radical": "氵",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "旅游",
+        "pinyin": "lǚyóu",
+        "meaning": "du lịch"
+      },
+      {
+        "word": "游泳",
+        "pinyin": "yóuyǒng",
+        "meaning": "bơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet03",
+    "character": "得",
+    "char_type": "compound",
+    "pinyin": "de",
+    "meaning": "được, trợ từ kết cấu (trong 觉得)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "觉得",
+        "pinyin": "juéde",
+        "meaning": "cảm thấy / cho rằng"
+      },
+      {
+        "word": "得",
+        "pinyin": "de",
+        "meaning": "trợ từ bổ ngữ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet04",
+    "character": "最",
+    "char_type": "compound",
+    "pinyin": "zuì",
+    "meaning": "nhất",
+    "stroke_count": 12,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "最",
+        "pinyin": "zuì",
+        "meaning": "nhất"
+      },
+      {
+        "word": "最近",
+        "pinyin": "zuìjìn",
+        "meaning": "gần đây, dạo này"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet05",
+    "character": "为",
+    "char_type": "independent",
+    "pinyin": "wèi",
+    "meaning": "vì, cho (trong 为什么)",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "为什么",
+        "pinyin": "wèishénme",
+        "meaning": "tại sao"
+      },
+      {
+        "word": "因为",
+        "pinyin": "yīnwèi",
+        "meaning": "bởi vì"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet06",
+    "character": "运",
+    "char_type": "compound",
+    "pinyin": "yùn",
+    "meaning": "vận chuyển, vận động (trong 运动)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "运动",
+        "pinyin": "yùndòng",
+        "meaning": "vận động / thể thao"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet07",
+    "character": "动",
+    "char_type": "compound",
+    "pinyin": "dòng",
+    "meaning": "chuyển động, động (trong 运动)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "运动",
+        "pinyin": "yùndòng",
+        "meaning": "vận động / thể thao"
+      },
+      {
+        "word": "动物",
+        "pinyin": "dòngwù",
+        "meaning": "động vật, loài vật"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet08",
+    "character": "踢",
+    "char_type": "compound",
+    "pinyin": "tī",
+    "meaning": "đá",
+    "stroke_count": 15,
+    "radical": "足",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "踢足球",
+        "pinyin": "tī zúqiú",
+        "meaning": "đá bóng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet09",
+    "character": "足",
+    "char_type": "compound",
+    "pinyin": "zú",
+    "meaning": "chân, đủ (trong 足球)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "踢足球",
+        "pinyin": "tī zúqiú",
+        "meaning": "đá bóng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet10",
+    "character": "球",
+    "char_type": "compound",
+    "pinyin": "qiú",
+    "meaning": "quả bóng, cầu",
+    "stroke_count": 11,
+    "radical": "王",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "踢足球",
+        "pinyin": "tī zúqiú",
+        "meaning": "đá bóng"
+      },
+      {
+        "word": "打篮球",
+        "pinyin": "dǎ lánqiú",
+        "meaning": "chơi bóng rổ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet11",
+    "character": "要",
+    "char_type": "compound",
+    "pinyin": "yào",
+    "meaning": "muốn, cần, phải",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "要",
+        "pinyin": "yào",
+        "meaning": "muốn / cần"
+      },
+      {
+        "word": "重要",
+        "pinyin": "zhòngyào",
+        "meaning": "quan trọng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet12",
+    "character": "新",
+    "char_type": "compound",
+    "pinyin": "xīn",
+    "meaning": "mới",
+    "stroke_count": 13,
+    "radical": "斤",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "新",
+        "pinyin": "xīn",
+        "meaning": "mới"
+      },
+      {
+        "word": "新年",
+        "pinyin": "xīnnián",
+        "meaning": "năm mới"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet13",
+    "character": "它",
+    "char_type": "compound",
+    "pinyin": "tā",
+    "meaning": "nó (đại từ chỉ vật, động vật)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "它",
+        "pinyin": "tā",
+        "meaning": "nó"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet14",
+    "character": "眼",
+    "char_type": "compound",
+    "pinyin": "yǎn",
+    "meaning": "mắt (trong 眼睛)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "眼睛",
+        "pinyin": "yǎnjing",
+        "meaning": "mắt"
+      },
+      {
+        "word": "眼镜",
+        "pinyin": "yǎnjìng",
+        "meaning": "mắt kính"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u1_tapviet15",
+    "character": "睛",
+    "char_type": "compound",
+    "pinyin": "jing",
+    "meaning": "con ngươi, mắt (trong 眼睛)",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "眼睛",
+        "pinyin": "yǎnjing",
+        "meaning": "mắt"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet01",
+    "character": "病",
+    "char_type": "compound",
+    "pinyin": "bìng",
+    "meaning": "bệnh, ốm",
+    "stroke_count": 10,
+    "radical": "疒",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "生病",
+        "pinyin": "shēngbìng",
+        "meaning": "bị bệnh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet02",
+    "character": "每",
+    "char_type": "compound",
+    "pinyin": "měi",
+    "meaning": "mỗi, mọi",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "每",
+        "pinyin": "měi",
+        "meaning": "mỗi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet03",
+    "character": "早",
+    "char_type": "compound",
+    "pinyin": "zǎo",
+    "meaning": "sớm, buổi sáng",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "早上",
+        "pinyin": "zǎoshang",
+        "meaning": "buổi sáng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet04",
+    "character": "跑",
+    "char_type": "compound",
+    "pinyin": "pǎo",
+    "meaning": "chạy",
+    "stroke_count": 12,
+    "radical": "足",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "跑步",
+        "pinyin": "pǎobù",
+        "meaning": "chạy bộ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet05",
+    "character": "步",
+    "char_type": "compound",
+    "pinyin": "bù",
+    "meaning": "bước (trong 跑步)",
+    "stroke_count": 7,
+    "radical": "止",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "跑步",
+        "pinyin": "pǎobù",
+        "meaning": "chạy bộ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet06",
+    "character": "床",
+    "char_type": "compound",
+    "pinyin": "chuáng",
+    "meaning": "cái giường",
+    "stroke_count": 7,
+    "radical": "广",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "起床",
+        "pinyin": "qǐchuáng",
+        "meaning": "thức dậy / ra khỏi giường"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet07",
+    "character": "药",
+    "char_type": "compound",
+    "pinyin": "yào",
+    "meaning": "thuốc",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "药",
+        "pinyin": "yào",
+        "meaning": "thuốc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet08",
+    "character": "知",
+    "char_type": "compound",
+    "pinyin": "zhī",
+    "meaning": "biết (trong 知道)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "知道",
+        "pinyin": "zhīdào",
+        "meaning": "biết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet09",
+    "character": "道",
+    "char_type": "compound",
+    "pinyin": "dào",
+    "meaning": "đường, đạo, biết (trong 知道)",
+    "stroke_count": 12,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "知道",
+        "pinyin": "zhīdào",
+        "meaning": "biết"
+      },
+      {
+        "word": "街道",
+        "pinyin": "jiēdào",
+        "meaning": "đường, đường phố"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet10",
+    "character": "休",
+    "char_type": "compound",
+    "pinyin": "xiū",
+    "meaning": "nghỉ ngơi (trong 休息)",
+    "stroke_count": 6,
+    "radical": "亻",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "休息",
+        "pinyin": "xiūxi",
+        "meaning": "nghỉ ngơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet11",
+    "character": "息",
+    "char_type": "compound",
+    "pinyin": "xi",
+    "meaning": "nghỉ, hơi thở (trong 休息)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "休息",
+        "pinyin": "xiūxi",
+        "meaning": "nghỉ ngơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet12",
+    "character": "忙",
+    "char_type": "compound",
+    "pinyin": "máng",
+    "meaning": "bận rộn",
+    "stroke_count": 6,
+    "radical": "忄",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "忙",
+        "pinyin": "máng",
+        "meaning": "bận"
+      },
+      {
+        "word": "帮忙",
+        "pinyin": "bāng máng",
+        "meaning": "giúp, giúp đỡ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u2_tapviet13",
+    "character": "间",
+    "char_type": "compound",
+    "pinyin": "jiān",
+    "meaning": "giữa, gian, thời gian (trong 时间)",
+    "stroke_count": 7,
+    "radical": "门",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "时间",
+        "pinyin": "shíjiān",
+        "meaning": "thời gian"
+      },
+      {
+        "word": "房间",
+        "pinyin": "fángjiān",
+        "meaning": "căn phòng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet01",
+    "character": "手",
+    "char_type": "independent",
+    "pinyin": "shǒu",
+    "meaning": "tay",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "手表",
+        "pinyin": "shǒubiǎo",
+        "meaning": "đồng hồ đeo tay"
+      },
+      {
+        "word": "手机",
+        "pinyin": "shǒujī",
+        "meaning": "điện thoại di động"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet02",
+    "character": "表",
+    "char_type": "compound",
+    "pinyin": "biǎo",
+    "meaning": "đồng hồ đeo tay, biểu bảng",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "手表",
+        "pinyin": "shǒubiǎo",
+        "meaning": "đồng hồ đeo tay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet03",
+    "character": "千",
+    "char_type": "independent",
+    "pinyin": "qiān",
+    "meaning": "nghìn",
+    "stroke_count": 3,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "千",
+        "pinyin": "qiān",
+        "meaning": "nghìn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet04",
+    "character": "报",
+    "char_type": "compound",
+    "pinyin": "bào",
+    "meaning": "báo chí, báo cáo (trong 报纸)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "报纸",
+        "pinyin": "bàozhǐ",
+        "meaning": "báo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet05",
+    "character": "纸",
+    "char_type": "compound",
+    "pinyin": "zhǐ",
+    "meaning": "giấy",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "报纸",
+        "pinyin": "bàozhǐ",
+        "meaning": "báo"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet06",
+    "character": "送",
+    "char_type": "compound",
+    "pinyin": "sòng",
+    "meaning": "tặng, tiễn, giao",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "送",
+        "pinyin": "sòng",
+        "meaning": "tặng / đưa / tiễn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet07",
+    "character": "牛",
+    "char_type": "independent",
+    "pinyin": "niú",
+    "meaning": "con bò",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "牛奶",
+        "pinyin": "niúnǎi",
+        "meaning": "sữa bò"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet08",
+    "character": "奶",
+    "char_type": "compound",
+    "pinyin": "nǎi",
+    "meaning": "sữa, bà (trong 牛奶)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "牛奶",
+        "pinyin": "niúnǎi",
+        "meaning": "sữa bò"
+      },
+      {
+        "word": "奶奶",
+        "pinyin": "nǎinai",
+        "meaning": "bà nội"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet09",
+    "character": "房",
+    "char_type": "compound",
+    "pinyin": "fáng",
+    "meaning": "nhà, phòng (trong 房间)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "房间",
+        "pinyin": "fángjiān",
+        "meaning": "căn phòng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet10",
+    "character": "丈",
+    "char_type": "independent",
+    "pinyin": "zhàng",
+    "meaning": "chồng (trong 丈夫)",
+    "stroke_count": 3,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "丈夫",
+        "pinyin": "zhàngfu",
+        "meaning": "chồng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet11",
+    "character": "夫",
+    "char_type": "independent",
+    "pinyin": "fu",
+    "meaning": "chồng, người đàn ông (trong 丈夫)",
+    "stroke_count": 4,
+    "radical": "大",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "丈夫",
+        "pinyin": "zhàngfu",
+        "meaning": "chồng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet12",
+    "character": "旁",
+    "char_type": "compound",
+    "pinyin": "páng",
+    "meaning": "bên cạnh (trong 旁边)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "旁边",
+        "pinyin": "pángbiān",
+        "meaning": "bên cạnh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet13",
+    "character": "边",
+    "char_type": "compound",
+    "pinyin": "biān",
+    "meaning": "bên, phía, cạnh",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "旁边",
+        "pinyin": "pángbiān",
+        "meaning": "bên cạnh"
+      },
+      {
+        "word": "左边",
+        "pinyin": "zuǒbian",
+        "meaning": "bên trái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet14",
+    "character": "真",
+    "char_type": "compound",
+    "pinyin": "zhēn",
+    "meaning": "thật, chân thật",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "真",
+        "pinyin": "zhēn",
+        "meaning": "thật / thực sự"
+      },
+      {
+        "word": "认真",
+        "pinyin": "rènzhēn",
+        "meaning": "nghiêm túc, chăm chỉ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet15",
+    "character": "粉",
+    "char_type": "compound",
+    "pinyin": "fěn",
+    "meaning": "màu hồng, phấn, bột",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "粉色",
+        "pinyin": "fěnsè",
+        "meaning": "màu hồng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet16",
+    "character": "色",
+    "char_type": "compound",
+    "pinyin": "sè",
+    "meaning": "màu sắc",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "粉色",
+        "pinyin": "fěnsè",
+        "meaning": "màu hồng"
+      },
+      {
+        "word": "颜色",
+        "pinyin": "yánsè",
+        "meaning": "màu sắc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet17",
+    "character": "颜",
+    "char_type": "compound",
+    "pinyin": "yán",
+    "meaning": "màu sắc, nhan sắc (trong 颜色)",
+    "stroke_count": 15,
+    "radical": "页",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "颜色",
+        "pinyin": "yánsè",
+        "meaning": "màu sắc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet18",
+    "character": "左",
+    "char_type": "compound",
+    "pinyin": "zuǒ",
+    "meaning": "bên trái",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "左边",
+        "pinyin": "zuǒbian",
+        "meaning": "bên trái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u3_tapviet19",
+    "character": "红",
+    "char_type": "compound",
+    "pinyin": "hóng",
+    "meaning": "màu đỏ",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "红色",
+        "pinyin": "hóngsè",
+        "meaning": "màu đỏ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet01",
+    "character": "日",
+    "char_type": "independent",
+    "pinyin": "rì",
+    "meaning": "ngày, mặt trời (trong 生日)",
+    "stroke_count": 4,
+    "radical": "日",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "生日",
+        "pinyin": "shēngrì",
+        "meaning": "sinh nhật"
+      },
+      {
+        "word": "日",
+        "pinyin": "rì",
+        "meaning": "ngày"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet02",
+    "character": "快",
+    "char_type": "compound",
+    "pinyin": "kuài",
+    "meaning": "nhanh, vui vẻ (trong 快乐)",
+    "stroke_count": 7,
+    "radical": "忄",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "快乐",
+        "pinyin": "kuàilè",
+        "meaning": "vui vẻ"
+      },
+      {
+        "word": "快",
+        "pinyin": "kuài",
+        "meaning": "nhanh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet03",
+    "character": "乐",
+    "char_type": "compound",
+    "pinyin": "lè",
+    "meaning": "vui vẻ (trong 快乐)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "快乐",
+        "pinyin": "kuàilè",
+        "meaning": "vui vẻ"
+      },
+      {
+        "word": "音乐",
+        "pinyin": "yīnyuè",
+        "meaning": "âm nhạc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet04",
+    "character": "接",
+    "char_type": "compound",
+    "pinyin": "jiē",
+    "meaning": "đón, nhận, tiếp",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "接",
+        "pinyin": "jiē",
+        "meaning": "đón / nhận"
+      },
+      {
+        "word": "接",
+        "pinyin": "jiē",
+        "meaning": "đón"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet05",
+    "character": "晚",
+    "char_type": "compound",
+    "pinyin": "wǎn",
+    "meaning": "buổi tối, muộn",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "晚上",
+        "pinyin": "wǎnshang",
+        "meaning": "buổi tối"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet06",
+    "character": "非",
+    "char_type": "compound",
+    "pinyin": "fēi",
+    "meaning": "không, phi (trong 非常)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "非常",
+        "pinyin": "fēicháng",
+        "meaning": "rất / vô cùng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet07",
+    "character": "常",
+    "char_type": "compound",
+    "pinyin": "cháng",
+    "meaning": "thường, rất (trong 非常)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "非常",
+        "pinyin": "fēicháng",
+        "meaning": "rất / vô cùng"
+      },
+      {
+        "word": "经常",
+        "pinyin": "jīngcháng",
+        "meaning": "thường xuyên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet08",
+    "character": "始",
+    "char_type": "compound",
+    "pinyin": "shǐ",
+    "meaning": "bắt đầu (trong 开始)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "开始",
+        "pinyin": "kāishǐ",
+        "meaning": "bắt đầu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet09",
+    "character": "已",
+    "char_type": "independent",
+    "pinyin": "yǐ",
+    "meaning": "đã (trong 已经)",
+    "stroke_count": 3,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "已经",
+        "pinyin": "yǐjīng",
+        "meaning": "đã"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet10",
+    "character": "经",
+    "char_type": "compound",
+    "pinyin": "jīng",
+    "meaning": "trải qua, đã (trong 已经)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "已经",
+        "pinyin": "yǐjīng",
+        "meaning": "đã"
+      },
+      {
+        "word": "经常",
+        "pinyin": "jīngcháng",
+        "meaning": "thường xuyên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet11",
+    "character": "长",
+    "char_type": "independent",
+    "pinyin": "cháng",
+    "meaning": "dài",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "长",
+        "pinyin": "cháng",
+        "meaning": "dài"
+      },
+      {
+        "word": "长",
+        "pinyin": "zhǎng",
+        "meaning": "lớn lên / trưởng thành"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet12",
+    "character": "两",
+    "char_type": "compound",
+    "pinyin": "liǎng",
+    "meaning": "hai (dùng trước lượng từ)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "两",
+        "pinyin": "liǎng",
+        "meaning": "hai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet13",
+    "character": "帮",
+    "char_type": "compound",
+    "pinyin": "bāng",
+    "meaning": "giúp đỡ",
+    "stroke_count": 9,
+    "radical": "巾",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "帮",
+        "pinyin": "bāng",
+        "meaning": "giúp"
+      },
+      {
+        "word": "帮助",
+        "pinyin": "bāngzhù",
+        "meaning": "giúp đỡ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet14",
+    "character": "介",
+    "char_type": "independent",
+    "pinyin": "jiè",
+    "meaning": "giới thiệu (trong 介绍)",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "介绍",
+        "pinyin": "jièshào",
+        "meaning": "giới thiệu"
+      },
+      {
+        "word": "中介",
+        "pinyin": "zhōngjiè",
+        "meaning": "môi giới"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u4_tapviet15",
+    "character": "绍",
+    "char_type": "compound",
+    "pinyin": "shào",
+    "meaning": "giới thiệu (trong 介绍)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "介绍",
+        "pinyin": "jièshào",
+        "meaning": "giới thiệu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet01",
+    "character": "外",
+    "char_type": "compound",
+    "pinyin": "wài",
+    "meaning": "ngoài, bên ngoài",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "外面",
+        "pinyin": "wàimiàn",
+        "meaning": "bên ngoài"
+      },
+      {
+        "word": "外",
+        "pinyin": "wài",
+        "meaning": "ngoài"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet02",
+    "character": "准",
+    "char_type": "compound",
+    "pinyin": "zhǔn",
+    "meaning": "chuẩn, chuẩn bị (trong 准备)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "准备",
+        "pinyin": "zhǔnbèi",
+        "meaning": "chuẩn bị"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet03",
+    "character": "备",
+    "char_type": "compound",
+    "pinyin": "bèi",
+    "meaning": "chuẩn bị (trong 准备)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "准备",
+        "pinyin": "zhǔnbèi",
+        "meaning": "chuẩn bị"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet04",
+    "character": "就",
+    "char_type": "compound",
+    "pinyin": "jiù",
+    "meaning": "thì, liền, ngay",
+    "stroke_count": 12,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "就",
+        "pinyin": "jiù",
+        "meaning": "liền / thì"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet05",
+    "character": "鱼",
+    "char_type": "compound",
+    "pinyin": "yú",
+    "meaning": "con cá",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "鱼",
+        "pinyin": "yú",
+        "meaning": "cá"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet06",
+    "character": "件",
+    "char_type": "compound",
+    "pinyin": "jiàn",
+    "meaning": "chiếc, bộ, việc (lượng từ cho quần áo, sự việc)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "件",
+        "pinyin": "jiàn",
+        "meaning": "chiếc / cái"
+      },
+      {
+        "word": "电子邮件",
+        "pinyin": "diànzǐ yóujiàn",
+        "meaning": "email"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet07",
+    "character": "还",
+    "char_type": "compound",
+    "pinyin": "hái",
+    "meaning": "vẫn, còn",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "还",
+        "pinyin": "hái",
+        "meaning": "còn / khá"
+      },
+      {
+        "word": "还是",
+        "pinyin": "háishi",
+        "meaning": "hay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet08",
+    "character": "可",
+    "char_type": "compound",
+    "pinyin": "kě",
+    "meaning": "có thể, khả (trong 可以)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "可以",
+        "pinyin": "kěyǐ",
+        "meaning": "có thể / được"
+      },
+      {
+        "word": "可能",
+        "pinyin": "kěnéng",
+        "meaning": "có thể / có lẽ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet09",
+    "character": "以",
+    "char_type": "independent",
+    "pinyin": "yǐ",
+    "meaning": "lấy, dùng, có thể (trong 可以, 以后)",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "可以",
+        "pinyin": "kěyǐ",
+        "meaning": "có thể / được"
+      },
+      {
+        "word": "以后",
+        "pinyin": "yǐhòu",
+        "meaning": "sau này / sau đó"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet10",
+    "character": "错",
+    "char_type": "compound",
+    "pinyin": "cuò",
+    "meaning": "sai, tốt (trong 不错)",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "不错",
+        "pinyin": "búcuò",
+        "meaning": "không tồi / khá tốt"
+      },
+      {
+        "word": "错",
+        "pinyin": "cuò",
+        "meaning": "sai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet11",
+    "character": "考",
+    "char_type": "compound",
+    "pinyin": "kǎo",
+    "meaning": "thi, kiểm tra (trong 考试)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "考试",
+        "pinyin": "kǎoshì",
+        "meaning": "thi / kỳ thi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet12",
+    "character": "试",
+    "char_type": "compound",
+    "pinyin": "shì",
+    "meaning": "thử, thi (trong 考试)",
+    "stroke_count": 8,
+    "radical": "讠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "考试",
+        "pinyin": "kǎoshì",
+        "meaning": "thi / kỳ thi"
+      },
+      {
+        "word": "试",
+        "pinyin": "shì",
+        "meaning": "thử"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet13",
+    "character": "意",
+    "char_type": "compound",
+    "pinyin": "yì",
+    "meaning": "ý nghĩa, ý (trong 意思)",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "意思",
+        "pinyin": "yìsi",
+        "meaning": "ý nghĩa"
+      },
+      {
+        "word": "有意思",
+        "pinyin": "yǒu yìsi",
+        "meaning": "thú vị"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet14",
+    "character": "思",
+    "char_type": "compound",
+    "pinyin": "si",
+    "meaning": "suy nghĩ, ý (trong 意思)",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "意思",
+        "pinyin": "yìsi",
+        "meaning": "ý nghĩa"
+      },
+      {
+        "word": "有意思",
+        "pinyin": "yǒu yìsi",
+        "meaning": "thú vị"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet15",
+    "character": "咖",
+    "char_type": "compound",
+    "pinyin": "kā",
+    "meaning": "cà phê (trong 咖啡)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "咖啡",
+        "pinyin": "kāfēi",
+        "meaning": "cà phê"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u5_tapviet16",
+    "character": "啡",
+    "char_type": "compound",
+    "pinyin": "fēi",
+    "meaning": "cà phê (trong 咖啡)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "咖啡",
+        "pinyin": "kāfēi",
+        "meaning": "cà phê"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet01",
+    "character": "门",
+    "char_type": "independent",
+    "pinyin": "mén",
+    "meaning": "cửa, cổng",
+    "stroke_count": 3,
+    "radical": "门",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "门",
+        "pinyin": "mén",
+        "meaning": "cửa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet02",
+    "character": "自",
+    "char_type": "compound",
+    "pinyin": "zì",
+    "meaning": "tự, bản thân (trong 自行车)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "xe đạp"
+      },
+      {
+        "word": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "xe đạp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet03",
+    "character": "行",
+    "char_type": "compound",
+    "pinyin": "xíng",
+    "meaning": "đi, được (trong 自行车)",
+    "stroke_count": 6,
+    "radical": "彳",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "自行车",
+        "pinyin": "zìxíngchē",
+        "meaning": "xe đạp"
+      },
+      {
+        "word": "银行",
+        "pinyin": "yínháng",
+        "meaning": "ngân hàng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet04",
+    "character": "羊",
+    "char_type": "compound",
+    "pinyin": "yáng",
+    "meaning": "con cừu, con dê",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "羊肉",
+        "pinyin": "yángròu",
+        "meaning": "thịt dê"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet05",
+    "character": "肉",
+    "char_type": "compound",
+    "pinyin": "ròu",
+    "meaning": "thịt",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "羊肉",
+        "pinyin": "yángròu",
+        "meaning": "thịt dê"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet06",
+    "character": "条",
+    "char_type": "compound",
+    "pinyin": "tiáo",
+    "meaning": "con, chiếc, sợi (lượng từ cho vật dài, quần, cá)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "面条",
+        "pinyin": "miàntiáo",
+        "meaning": "mì sợi"
+      },
+      {
+        "word": "条",
+        "pinyin": "tiáo",
+        "meaning": "(được dùng cho quần, váy...) cái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet07",
+    "character": "篮",
+    "char_type": "compound",
+    "pinyin": "lán",
+    "meaning": "cái rổ, bóng rổ (trong 篮球)",
+    "stroke_count": 16,
+    "radical": "竹",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "打篮球",
+        "pinyin": "dǎ lánqiú",
+        "meaning": "chơi bóng rổ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet08",
+    "character": "因",
+    "char_type": "compound",
+    "pinyin": "yīn",
+    "meaning": "bởi vì, nguyên nhân (trong 因为)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "因为",
+        "pinyin": "yīnwèi",
+        "meaning": "bởi vì"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet09",
+    "character": "所",
+    "char_type": "compound",
+    "pinyin": "suǒ",
+    "meaning": "cho nên, nơi chốn (trong 所以)",
+    "stroke_count": 8,
+    "radical": "斤",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "所以",
+        "pinyin": "suǒyǐ",
+        "meaning": "cho nên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet10",
+    "character": "泳",
+    "char_type": "compound",
+    "pinyin": "yǒng",
+    "meaning": "bơi lội (trong 游泳)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "游泳",
+        "pinyin": "yóuyǒng",
+        "meaning": "bơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet11",
+    "character": "公",
+    "char_type": "independent",
+    "pinyin": "gōng",
+    "meaning": "công cộng, chung (trong 公斤)",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "公斤",
+        "pinyin": "gōngjīn",
+        "meaning": "kilôgam"
+      },
+      {
+        "word": "公司",
+        "pinyin": "gōngsī",
+        "meaning": "công ty"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u6_tapviet12",
+    "character": "斤",
+    "char_type": "independent",
+    "pinyin": "jīn",
+    "meaning": "cân (0,5 kg)",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "公斤",
+        "pinyin": "gōngjīn",
+        "meaning": "kilôgam"
+      },
+      {
+        "word": "公斤",
+        "pinyin": "gōngjīn",
+        "meaning": "kilôgram"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet01",
+    "character": "教",
+    "char_type": "compound",
+    "pinyin": "jiào / jiāo",
+    "meaning": "dạy, giáo dục (trong 教室)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "教室",
+        "pinyin": "jiàoshì",
+        "meaning": "phòng học"
+      },
+      {
+        "word": "教",
+        "pinyin": "jiāo",
+        "meaning": "dạy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet02",
+    "character": "室",
+    "char_type": "compound",
+    "pinyin": "shì",
+    "meaning": "phòng (trong 教室)",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "教室",
+        "pinyin": "jiàoshì",
+        "meaning": "phòng học"
+      },
+      {
+        "word": "办公室",
+        "pinyin": "bàngōngshì",
+        "meaning": "văn phòng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet03",
+    "character": "场",
+    "char_type": "compound",
+    "pinyin": "chǎng",
+    "meaning": "sân, bãi (trong 机场)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "机场",
+        "pinyin": "jīchǎng",
+        "meaning": "sân bay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet04",
+    "character": "路",
+    "char_type": "compound",
+    "pinyin": "lù",
+    "meaning": "con đường",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "路",
+        "pinyin": "lù",
+        "meaning": "đường"
+      },
+      {
+        "word": "路口",
+        "pinyin": "lùkǒu",
+        "meaning": "ngã đường / giao lộ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet05",
+    "character": "离",
+    "char_type": "compound",
+    "pinyin": "lí",
+    "meaning": "cách, rời xa",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "离",
+        "pinyin": "lí",
+        "meaning": "cách"
+      },
+      {
+        "word": "离开",
+        "pinyin": "lí kāi",
+        "meaning": "rời khỏi, tách khỏi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet06",
+    "character": "司",
+    "char_type": "compound",
+    "pinyin": "sī",
+    "meaning": "công ty, quản lý (trong 公司)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "公司",
+        "pinyin": "gōngsī",
+        "meaning": "công ty"
+      },
+      {
+        "word": "司机",
+        "pinyin": "sījī",
+        "meaning": "tài xế"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet07",
+    "character": "远",
+    "char_type": "compound",
+    "pinyin": "yuǎn",
+    "meaning": "xa",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "远",
+        "pinyin": "yuǎn",
+        "meaning": "xa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet08",
+    "character": "共",
+    "char_type": "compound",
+    "pinyin": "gòng",
+    "meaning": "chung, cộng (trong 公共汽车)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "公共汽车",
+        "pinyin": "gōnggòng qìchē",
+        "meaning": "xe buýt"
+      },
+      {
+        "word": "一共",
+        "pinyin": "yígòng",
+        "meaning": "tổng cộng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet09",
+    "character": "汽",
+    "char_type": "compound",
+    "pinyin": "qì",
+    "meaning": "hơi nước, xe hơi (trong 公共汽车)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "公共汽车",
+        "pinyin": "gōnggòng qìchē",
+        "meaning": "xe buýt"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet10",
+    "character": "慢",
+    "char_type": "compound",
+    "pinyin": "màn",
+    "meaning": "chậm",
+    "stroke_count": 14,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "慢",
+        "pinyin": "màn",
+        "meaning": "chậm"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet11",
+    "character": "过",
+    "char_type": "compound",
+    "pinyin": "guò",
+    "meaning": "qua, từng",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "过",
+        "pinyin": "guò",
+        "meaning": "trải qua / qua"
+      },
+      {
+        "word": "过去",
+        "pinyin": "guòqù",
+        "meaning": "quá khứ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet12",
+    "character": "走",
+    "char_type": "compound",
+    "pinyin": "zǒu",
+    "meaning": "đi bộ, đi",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "走",
+        "pinyin": "zǒu",
+        "meaning": "đi / đi bộ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u7_tapviet13",
+    "character": "到",
+    "char_type": "compound",
+    "pinyin": "dào",
+    "meaning": "đến, tới",
+    "stroke_count": 8,
+    "radical": "刂",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "到",
+        "pinyin": "dào",
+        "meaning": "đến"
+      },
+      {
+        "word": "迟到",
+        "pinyin": "chídào",
+        "meaning": "đến muộn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet01",
+    "character": "让",
+    "char_type": "compound",
+    "pinyin": "ràng",
+    "meaning": "nhường, bảo, khiến",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "让",
+        "pinyin": "ràng",
+        "meaning": "để / cho phép"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet02",
+    "character": "告",
+    "char_type": "compound",
+    "pinyin": "gào",
+    "meaning": "bảo, nói cho biết (trong 告诉)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "告诉",
+        "pinyin": "gàosu",
+        "meaning": "nói cho biết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet03",
+    "character": "诉",
+    "char_type": "compound",
+    "pinyin": "su",
+    "meaning": "kể, nói (trong 告诉)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "告诉",
+        "pinyin": "gàosu",
+        "meaning": "nói cho biết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet04",
+    "character": "等",
+    "char_type": "compound",
+    "pinyin": "děng",
+    "meaning": "đợi, chờ",
+    "stroke_count": 12,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "等",
+        "pinyin": "děng",
+        "meaning": "đợi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet05",
+    "character": "找",
+    "char_type": "compound",
+    "pinyin": "zhǎo",
+    "meaning": "tìm, trả lại tiền thừa",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "找",
+        "pinyin": "zhǎo",
+        "meaning": "tìm"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet06",
+    "character": "事",
+    "char_type": "compound",
+    "pinyin": "shì",
+    "meaning": "việc, sự việc (trong 事情)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "事情",
+        "pinyin": "shìqing",
+        "meaning": "sự việc"
+      },
+      {
+        "word": "同事",
+        "pinyin": "tóngshì",
+        "meaning": "đồng nghiệp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet07",
+    "character": "情",
+    "char_type": "compound",
+    "pinyin": "qing",
+    "meaning": "tình cảm, sự việc (trong 事情)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "事情",
+        "pinyin": "shìqing",
+        "meaning": "sự việc"
+      },
+      {
+        "word": "热情",
+        "pinyin": "rèqíng",
+        "meaning": "nhiệt tình"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet08",
+    "character": "务",
+    "char_type": "compound",
+    "pinyin": "wù",
+    "meaning": "công việc, phục vụ (trong 服务员)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "服务员",
+        "pinyin": "fúwùyuán",
+        "meaning": "nhân viên phục vụ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet09",
+    "character": "员",
+    "char_type": "compound",
+    "pinyin": "yuán",
+    "meaning": "nhân viên, thành viên (trong 服务员)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "服务员",
+        "pinyin": "fúwùyuán",
+        "meaning": "nhân viên phục vụ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet10",
+    "character": "白",
+    "char_type": "compound",
+    "pinyin": "bái",
+    "meaning": "màu trắng",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "白",
+        "pinyin": "bái",
+        "meaning": "màu trắng"
+      },
+      {
+        "word": "明白",
+        "pinyin": "míngbai",
+        "meaning": "rõ ràng, dễ hiểu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet11",
+    "character": "黑",
+    "char_type": "compound",
+    "pinyin": "hēi",
+    "meaning": "màu đen",
+    "stroke_count": 12,
+    "radical": "灬",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "黑",
+        "pinyin": "hēi",
+        "meaning": "màu đen"
+      },
+      {
+        "word": "黑板",
+        "pinyin": "hēibǎn",
+        "meaning": "bảng đen"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u8_tapviet12",
+    "character": "贵",
+    "char_type": "compound",
+    "pinyin": "guì",
+    "meaning": "đắt, quý",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "贵",
+        "pinyin": "guì",
+        "meaning": "đắt"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet01",
+    "character": "从",
+    "char_type": "independent",
+    "pinyin": "cóng",
+    "meaning": "từ",
+    "stroke_count": 4,
+    "radical": "人",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "从",
+        "pinyin": "cóng",
+        "meaning": "từ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet02",
+    "character": "跳",
+    "char_type": "compound",
+    "pinyin": "tiào",
+    "meaning": "nhảy (trong 跳舞)",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "跳舞",
+        "pinyin": "tiàowǔ",
+        "meaning": "nhảy múa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet03",
+    "character": "舞",
+    "char_type": "compound",
+    "pinyin": "wǔ",
+    "meaning": "múa, khiêu vũ (trong 跳舞)",
+    "stroke_count": 14,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "跳舞",
+        "pinyin": "tiàowǔ",
+        "meaning": "nhảy múa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet04",
+    "character": "第",
+    "char_type": "compound",
+    "pinyin": "dì",
+    "meaning": "thứ (tiền tố chỉ số thứ tự, vd: 第一)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "第一",
+        "pinyin": "dì-yī",
+        "meaning": "thứ nhất / đầu tiên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet05",
+    "character": "希",
+    "char_type": "compound",
+    "pinyin": "xī",
+    "meaning": "hy vọng (trong 希望)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "希望",
+        "pinyin": "xīwàng",
+        "meaning": "hy vọng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet06",
+    "character": "望",
+    "char_type": "compound",
+    "pinyin": "wàng",
+    "meaning": "mong, nhìn (trong 希望)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "希望",
+        "pinyin": "xīwàng",
+        "meaning": "hy vọng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet07",
+    "character": "题",
+    "char_type": "compound",
+    "pinyin": "tí",
+    "meaning": "câu hỏi, đề bài (trong 问题)",
+    "stroke_count": 15,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "问题",
+        "pinyin": "wèntí",
+        "meaning": "vấn đề / câu hỏi"
+      },
+      {
+        "word": "题",
+        "pinyin": "tí",
+        "meaning": "đề / câu hỏi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet08",
+    "character": "迎",
+    "char_type": "compound",
+    "pinyin": "yíng",
+    "meaning": "đón tiếp (trong 欢迎)",
+    "stroke_count": 7,
+    "radical": "辶",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "hoan nghênh / chào mừng"
+      },
+      {
+        "word": "欢迎",
+        "pinyin": "huānyíng",
+        "meaning": "hoan nghênh, chào mừng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet09",
+    "character": "班",
+    "char_type": "compound",
+    "pinyin": "bān",
+    "meaning": "lớp, ca làm việc (trong 上班)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "上班",
+        "pinyin": "shàngbān",
+        "meaning": "đi làm"
+      },
+      {
+        "word": "班",
+        "pinyin": "bān",
+        "meaning": "lớp"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet10",
+    "character": "懂",
+    "char_type": "compound",
+    "pinyin": "dǒng",
+    "meaning": "hiểu",
+    "stroke_count": 15,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "懂",
+        "pinyin": "dǒng",
+        "meaning": "hiểu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u9_tapviet11",
+    "character": "完",
+    "char_type": "compound",
+    "pinyin": "wán",
+    "meaning": "xong, hoàn thành",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "完",
+        "pinyin": "wán",
+        "meaning": "xong / hoàn thành"
+      },
+      {
+        "word": "完成",
+        "pinyin": "wán chéng",
+        "meaning": "hoàn thành"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet01",
+    "character": "课",
+    "char_type": "compound",
+    "pinyin": "kè",
+    "meaning": "bài học, tiết học",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "课",
+        "pinyin": "kè",
+        "meaning": "bài học / tiết học"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet02",
+    "character": "助",
+    "char_type": "compound",
+    "pinyin": "zhù",
+    "meaning": "giúp đỡ (trong 帮助)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "帮助",
+        "pinyin": "bāngzhù",
+        "meaning": "giúp đỡ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet03",
+    "character": "别",
+    "char_type": "compound",
+    "pinyin": "bié",
+    "meaning": "đừng, khác",
+    "stroke_count": 7,
+    "radical": "刂",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "别",
+        "pinyin": "bié",
+        "meaning": "đừng"
+      },
+      {
+        "word": "特别",
+        "pinyin": "tèbié",
+        "meaning": "vô cùng, rất"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet04",
+    "character": "哥",
+    "char_type": "compound",
+    "pinyin": "gē",
+    "meaning": "anh trai (trong 哥哥)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "哥哥",
+        "pinyin": "gēge",
+        "meaning": "anh trai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet05",
+    "character": "鸡",
+    "char_type": "compound",
+    "pinyin": "jī",
+    "meaning": "con gà (trong 鸡蛋)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "鸡蛋",
+        "pinyin": "jīdàn",
+        "meaning": "trứng gà"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet06",
+    "character": "蛋",
+    "char_type": "compound",
+    "pinyin": "dàn",
+    "meaning": "trứng (trong 鸡蛋)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "鸡蛋",
+        "pinyin": "jīdàn",
+        "meaning": "trứng gà"
+      },
+      {
+        "word": "蛋糕",
+        "pinyin": "dàngāo",
+        "meaning": "bánh kem"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet07",
+    "character": "瓜",
+    "char_type": "compound",
+    "pinyin": "guā",
+    "meaning": "dưa (trong 西瓜)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "西瓜",
+        "pinyin": "xīguā",
+        "meaning": "dưa hấu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet08",
+    "character": "正",
+    "char_type": "compound",
+    "pinyin": "zhèng",
+    "meaning": "đang, chính (trong 正在)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "正在",
+        "pinyin": "zhèngzài",
+        "meaning": "đang"
+      },
+      {
+        "word": "真正",
+        "pinyin": "zhēnzhèng",
+        "meaning": "thật sự"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u10_tapviet09",
+    "character": "洗",
+    "char_type": "compound",
+    "pinyin": "xǐ",
+    "meaning": "rửa, giặt",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "洗",
+        "pinyin": "xǐ",
+        "meaning": "rửa / giặt"
+      },
+      {
+        "word": "洗手间",
+        "pinyin": "xǐshǒujiān",
+        "meaning": "nhà vệ sinh"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet01",
+    "character": "唱",
+    "char_type": "compound",
+    "pinyin": "chàng",
+    "meaning": "hát (trong 唱歌)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "唱歌",
+        "pinyin": "chànggē",
+        "meaning": "hát"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet02",
+    "character": "歌",
+    "char_type": "compound",
+    "pinyin": "gē",
+    "meaning": "bài hát (trong 唱歌)",
+    "stroke_count": 14,
+    "radical": "欠",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "唱歌",
+        "pinyin": "chànggē",
+        "meaning": "hát"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet03",
+    "character": "男",
+    "char_type": "compound",
+    "pinyin": "nán",
+    "meaning": "nam, con trai",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "男",
+        "pinyin": "nán",
+        "meaning": "nam"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet04",
+    "character": "孩",
+    "char_type": "compound",
+    "pinyin": "hái",
+    "meaning": "trẻ con (trong 孩子)",
+    "stroke_count": 9,
+    "radical": "子",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "孩子",
+        "pinyin": "háizi",
+        "meaning": "trẻ em / con"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet05",
+    "character": "右",
+    "char_type": "compound",
+    "pinyin": "yòu",
+    "meaning": "bên phải (trong 右边)",
+    "stroke_count": 5,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "右边",
+        "pinyin": "yòubian",
+        "meaning": "bên phải"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet06",
+    "character": "比",
+    "char_type": "independent",
+    "pinyin": "bǐ",
+    "meaning": "so, hơn, so sánh",
+    "stroke_count": 4,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "比",
+        "pinyin": "bǐ",
+        "meaning": "so với"
+      },
+      {
+        "word": "比赛",
+        "pinyin": "bǐsài",
+        "meaning": "cuộc thi đấu"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet07",
+    "character": "便",
+    "char_type": "compound",
+    "pinyin": "pián / biàn",
+    "meaning": "rẻ (trong 便宜), thuận tiện",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "便宜",
+        "pinyin": "piányi",
+        "meaning": "rẻ"
+      },
+      {
+        "word": "方便",
+        "pinyin": "fāngbiàn",
+        "meaning": "thuận tiện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet08",
+    "character": "宜",
+    "char_type": "compound",
+    "pinyin": "yi",
+    "meaning": "rẻ, thích hợp (trong 便宜)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "便宜",
+        "pinyin": "piányi",
+        "meaning": "rẻ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u11_tapviet09",
+    "character": "姓",
+    "char_type": "compound",
+    "pinyin": "xìng",
+    "meaning": "họ (tên họ)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "姓",
+        "pinyin": "xìng",
+        "meaning": "họ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet01",
+    "character": "妻",
+    "char_type": "compound",
+    "pinyin": "qī",
+    "meaning": "vợ (trong 妻子)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "妻子",
+        "pinyin": "qīzi",
+        "meaning": "vợ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet02",
+    "character": "雪",
+    "char_type": "compound",
+    "pinyin": "xuě",
+    "meaning": "tuyết (trong 下雪)",
+    "stroke_count": 11,
+    "radical": "雨",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "雪",
+        "pinyin": "xuě",
+        "meaning": "tuyết"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet03",
+    "character": "零",
+    "char_type": "compound",
+    "pinyin": "líng",
+    "meaning": "số không (0)",
+    "stroke_count": 13,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "零",
+        "pinyin": "líng",
+        "meaning": "số không"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet04",
+    "character": "度",
+    "char_type": "compound",
+    "pinyin": "dù",
+    "meaning": "độ (nhiệt độ)",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "度",
+        "pinyin": "dù",
+        "meaning": "độ"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet05",
+    "character": "穿",
+    "char_type": "compound",
+    "pinyin": "chuān",
+    "meaning": "mặc (quần áo), đi (giày)",
+    "stroke_count": 9,
+    "radical": "穴",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "穿",
+        "pinyin": "chuān",
+        "meaning": "mặc"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet06",
+    "character": "进",
+    "char_type": "compound",
+    "pinyin": "jìn",
+    "meaning": "vào, tiến vào",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "进",
+        "pinyin": "jìn",
+        "meaning": "vào"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet07",
+    "character": "弟",
+    "char_type": "compound",
+    "pinyin": "dì",
+    "meaning": "em trai (trong 弟弟)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "弟弟",
+        "pinyin": "dìdi",
+        "meaning": "em trai"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u12_tapviet08",
+    "character": "近",
+    "char_type": "compound",
+    "pinyin": "jìn",
+    "meaning": "gần",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "近",
+        "pinyin": "jìn",
+        "meaning": "gần"
+      },
+      {
+        "word": "最近",
+        "pinyin": "zuìjìn",
+        "meaning": "gần đây, dạo này"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet01",
+    "character": "着",
+    "char_type": "compound",
+    "pinyin": "zhe",
+    "meaning": "đang (trợ từ động thái)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "着",
+        "pinyin": "zhe",
+        "meaning": "trợ từ chỉ trạng thái đang tiếp diễn"
+      },
+      {
+        "word": "着急",
+        "pinyin": "zháojí",
+        "meaning": "lo lắng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet02",
+    "character": "拿",
+    "char_type": "compound",
+    "pinyin": "ná",
+    "meaning": "cầm, lấy",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "拿",
+        "pinyin": "ná",
+        "meaning": "cầm / lấy"
+      },
+      {
+        "word": "拿",
+        "pinyin": "ná",
+        "meaning": "cầm, lấy"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet03",
+    "character": "铅",
+    "char_type": "compound",
+    "pinyin": "qiān",
+    "meaning": "chì (trong 铅笔)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "铅笔",
+        "pinyin": "qiānbǐ",
+        "meaning": "bút chì"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet04",
+    "character": "笔",
+    "char_type": "compound",
+    "pinyin": "bǐ",
+    "meaning": "bút (trong 铅笔)",
+    "stroke_count": 10,
+    "radical": "竹",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "铅笔",
+        "pinyin": "qiānbǐ",
+        "meaning": "bút chì"
+      },
+      {
+        "word": "笔记本(电脑)",
+        "pinyin": "bǐjìběn (diànnǎo)",
+        "meaning": "máy tính xách tay"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet05",
+    "character": "笑",
+    "char_type": "compound",
+    "pinyin": "xiào",
+    "meaning": "cười",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "笑",
+        "pinyin": "xiào",
+        "meaning": "cười"
+      },
+      {
+        "word": "杨笑笑",
+        "pinyin": "Yáng Xiàoxiao",
+        "meaning": "Dương Tiếu Tiếu (tên người)"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet06",
+    "character": "宾",
+    "char_type": "compound",
+    "pinyin": "bīn",
+    "meaning": "khách (trong 宾馆)",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "宾馆",
+        "pinyin": "bīnguǎn",
+        "meaning": "khách sạn"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet07",
+    "character": "馆",
+    "char_type": "compound",
+    "pinyin": "guǎn",
+    "meaning": "quán, khách sạn (trong 宾馆)",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "宾馆",
+        "pinyin": "bīnguǎn",
+        "meaning": "khách sạn"
+      },
+      {
+        "word": "图书馆",
+        "pinyin": "túshūguǎn",
+        "meaning": "thư viện"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet08",
+    "character": "直",
+    "char_type": "compound",
+    "pinyin": "zhí",
+    "meaning": "thẳng, luôn (trong 一直)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "一直",
+        "pinyin": "yìzhí",
+        "meaning": "luôn luôn / thẳng"
+      },
+      {
+        "word": "一直",
+        "pinyin": "yìzhí",
+        "meaning": "suốt, liên tục"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u13_tapviet09",
+    "character": "往",
+    "char_type": "compound",
+    "pinyin": "wǎng",
+    "meaning": "về phía, hướng tới",
+    "stroke_count": 8,
+    "radical": "彳",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "往",
+        "pinyin": "wǎng",
+        "meaning": "về phía"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet01",
+    "character": "但",
+    "char_type": "compound",
+    "pinyin": "dàn",
+    "meaning": "nhưng (trong 但是)",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "但是",
+        "pinyin": "dànshì",
+        "meaning": "nhưng"
+      },
+      {
+        "word": "不但……而且……",
+        "pinyin": "búdàn……érqiě……",
+        "meaning": "không những... mà còn..."
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet02",
+    "character": "虽",
+    "char_type": "compound",
+    "pinyin": "suī",
+    "meaning": "tuy, mặc dù (trong 虽然)",
+    "stroke_count": 9,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "虽然",
+        "pinyin": "suīrán",
+        "meaning": "mặc dù"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet03",
+    "character": "然",
+    "char_type": "compound",
+    "pinyin": "rán",
+    "meaning": "nhiên, vậy (trong 虽然)",
+    "stroke_count": 12,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "虽然",
+        "pinyin": "suīrán",
+        "meaning": "mặc dù"
+      },
+      {
+        "word": "当然",
+        "pinyin": "dāngrán",
+        "meaning": "đương nhiên, dĩ nhiên"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet04",
+    "character": "次",
+    "char_type": "compound",
+    "pinyin": "cì",
+    "meaning": "lần",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "次",
+        "pinyin": "cì",
+        "meaning": "lần"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet05",
+    "character": "玩",
+    "char_type": "compound",
+    "pinyin": "wán",
+    "meaning": "chơi",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "玩儿",
+        "pinyin": "wánr",
+        "meaning": "chơi"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet06",
+    "character": "晴",
+    "char_type": "compound",
+    "pinyin": "qíng",
+    "meaning": "nắng, tạnh ráo",
+    "stroke_count": 12,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "晴",
+        "pinyin": "qíng",
+        "meaning": "trời nắng / quang đãng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u14_tapviet07",
+    "character": "百",
+    "char_type": "compound",
+    "pinyin": "bǎi",
+    "meaning": "trăm",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "百",
+        "pinyin": "bǎi",
+        "meaning": "trăm"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u15_tapviet01",
+    "character": "票",
+    "char_type": "compound",
+    "pinyin": "piào",
+    "meaning": "vé",
+    "stroke_count": 11,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "票",
+        "pinyin": "piào",
+        "meaning": "vé"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u15_tapviet02",
+    "character": "火",
+    "char_type": "independent",
+    "pinyin": "huǒ",
+    "meaning": "lửa, tàu hỏa (trong 火车)",
+    "stroke_count": 4,
+    "radical": "火",
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "火车站",
+        "pinyin": "huǒchēzhàn",
+        "meaning": "ga tàu hỏa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u15_tapviet03",
+    "character": "站",
+    "char_type": "compound",
+    "pinyin": "zhàn",
+    "meaning": "trạm, ga, đứng",
+    "stroke_count": 10,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "火车站",
+        "pinyin": "huǒchēzhàn",
+        "meaning": "ga tàu hỏa"
+      },
+      {
+        "word": "站",
+        "pinyin": "zhàn",
+        "meaning": "đứng"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u15_tapviet04",
+    "character": "更",
+    "char_type": "compound",
+    "pinyin": "gèng",
+    "meaning": "càng, hơn",
+    "stroke_count": 7,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "更",
+        "pinyin": "gèng",
+        "meaning": "càng / hơn nữa"
+      },
+      {
+        "word": "更",
+        "pinyin": "gèng",
+        "meaning": "càng, hơn nữa"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u15_tapviet05",
+    "character": "妹",
+    "char_type": "compound",
+    "pinyin": "mèi",
+    "meaning": "em gái (trong 妹妹)",
+    "stroke_count": 8,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "妹妹",
+        "pinyin": "mèimei",
+        "meaning": "em gái"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  },
+  {
+    "hanzi_id": "hsk2_u15_tapviet06",
+    "character": "阴",
+    "char_type": "compound",
+    "pinyin": "yīn",
+    "meaning": "âm u, râm mát (trong 阴天)",
+    "stroke_count": 6,
+    "radical": null,
+    "radical_info": null,
+    "notes": [],
+    "examples": [
+      {
+        "word": "阴",
+        "pinyin": "yīn",
+        "meaning": "trời âm u / nhiều mây"
+      }
+    ],
+    "character_audio_path": null,
+    "stroke_svg_path": null
+  }
+]

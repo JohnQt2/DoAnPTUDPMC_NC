@@ -31,9 +31,10 @@ export const MeshBackground: React.FC<MeshBackgroundProps> = ({
     );
   }
 
+  // Dark variant
   return (
-    <div className={cn('relative overflow-hidden bg-[#120714] text-white', className)}>
-      {/* Vibrant Static Multi-Hue Asian Aurora Backdrop (120fps smooth behind Liquid Glass!) */}
+    <div className={cn('relative min-h-screen overflow-x-clip bg-[#120714] text-white', className)}>
+      {/* Vibrant Static Multi‑Hue Asian Aurora Backdrop (120fps smooth behind Liquid Glass!) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -73,7 +74,9 @@ export const MeshBackground: React.FC<MeshBackgroundProps> = ({
         </div>
       )}
 
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10">
+        {children}
+      </div>
     </div>
   );
 };

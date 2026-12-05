@@ -4,6 +4,7 @@ import { api } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { appConfirm, appNotice } from '../../lib/dialog';
 import { GlassCard, BorderBeam, ShimmerButton } from '../../components/ui';
+import { stripListeningTranscriptPrefix } from '../exam/exam-helpers';
 import {
   CheckCircle2,
   ArrowRight,
@@ -589,7 +590,7 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                 <div className="p-6 rounded-2xl bg-white dark:bg-[#141c26] border border-slate-200/90 dark:border-white/10 shadow-sm space-y-3">
                   <div className="flex items-start justify-between gap-4">
                     <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">
-                      {currentQuestion.content}
+                      {stripListeningTranscriptPrefix(currentQuestion.content)}
                     </p>
                     {!isListeningSection && (
                       <button

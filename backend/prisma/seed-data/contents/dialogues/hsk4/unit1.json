@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk4_unit1_dialogue01",
+    "title": "Tôn Nguyệt và Vương Tĩnh nói chuyện về bạn trai của Vương Tĩnh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit1_dialogue01_turn01",
+        "speaker": "孙月",
+        "hanzi": "听说你男朋友李进跟你是同一个学校的，是你同学吗？",
+        "pinyin": "Tīngshuō nǐ nánpéngyou Lǐ Jìn gēn nǐ shì tóng yí ge xuéxiào de, shì nǐ tóngxué ma?",
+        "meaning": "Nghe nói bạn trai của cậu là Lý Tiến học cùng trường với cậu, cậu ấy là bạn học cùng lớp với cậu à?"
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue01_turn02",
+        "speaker": "王静",
+        "hanzi": "是的，他学的是新闻，我学的是法律，我和他不是一个班。",
+        "pinyin": "Shì de, tā xué de shì xīnwén, wǒ xué de shì fǎlǜ, wǒ hé tā bú shì yí ge bān.",
+        "meaning": "Đúng vậy, cậu ấy học ngành báo chí, tớ học ngành luật, tớ và cậu ấy không học cùng một lớp."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue01_turn03",
+        "speaker": "孙月",
+        "hanzi": "那你们俩是怎么认识的？",
+        "pinyin": "Nà nǐmen liǎ shì zěnme rènshi de?",
+        "meaning": "Vậy hai người quen nhau như thế nào?"
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue01_turn04",
+        "speaker": "王静",
+        "hanzi": "我们是在一次足球比赛中认识的。我们班跟他们班比赛，他一个人踢进两个球，我对他印象很深，后来就慢慢熟悉了。",
+        "pinyin": "Wǒmen shì zài yí cì zúqiú bǐsài zhōng rènshi de. Wǒmen bān gēn tāmen bān bǐsài, tā yí ge rén tījìn liǎng ge qiú, wǒ duì tā yìnxiàng hěn shēn, hòulái jiù mànmàn shúxī le.",
+        "meaning": "Bọn tớ quen nhau trong một trận thi đấu bóng đá. Lớp tớ đấu với lớp cậu ấy, một mình cậu ấy sút vào hai bàn, tớ có ấn tượng rất sâu sắc với cậu ấy, sau này thì dần dần quen thân hơn."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue01_turn05",
+        "speaker": "孙月",
+        "hanzi": "你为什么喜欢他？",
+        "pinyin": "Nǐ wèi shénme xǐhuan tā?",
+        "meaning": "Tại sao cậu lại thích cậu ấy?"
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue01_turn06",
+        "speaker": "王静",
+        "hanzi": "他不仅足球踢得好，性格也不错。",
+        "pinyin": "Tā bùjǐn zúqiú tī de hǎo, xìnggé yě búcuò.",
+        "meaning": "Cậu ấy không những đá bóng giỏi mà tính cách cũng rất tốt."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit1_dialogue02",
+    "title": "Vương Tĩnh nói với thầy Lý về chuyện cô sắp kết hôn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit1_dialogue02_turn01",
+        "speaker": "王静",
+        "hanzi": "李老师，我下个月5号就要结婚了。",
+        "pinyin": "Lǐ lǎoshī, wǒ xià ge yuè wǔ hào jiù yào jiéhūn le.",
+        "meaning": "Thầy Lý ơi, mùng 5 tháng sau em sắp kết hôn rồi ạ."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue02_turn02",
+        "speaker": "李老师",
+        "hanzi": "你是在开玩笑吧？你们不是才认识一个月？",
+        "pinyin": "Nǐ shì zài kāi wánxiào ba? Nǐmen bú shì cái rènshi yí ge yuè?",
+        "meaning": "Em đang đùa đấy à? Chẳng phải hai đứa mới quen nhau có một tháng sao?"
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue02_turn03",
+        "speaker": "王静",
+        "hanzi": "虽然我们认识的时间不长，但我从来没这么快乐过。",
+        "pinyin": "Suīrán wǒmen rènshi de shíjiān bù cháng, dàn wǒ cónglái méi zhème kuàilè guo.",
+        "meaning": "Tuy thời gian bọn em quen nhau không dài, nhưng từ trước đến nay em chưa bao giờ vui vẻ đến thế."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue02_turn04",
+        "speaker": "李老师",
+        "hanzi": "两个人在一起，最好能有共同的兴趣和爱好。",
+        "pinyin": "Liǎng ge rén zài yìqǐ, zuìhǎo néng yǒu gòngtóng de xìngqù hé àihào.",
+        "meaning": "Hai người ở bên nhau, tốt nhất là có thể có chung hứng thú và sở thích."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue02_turn05",
+        "speaker": "王静",
+        "hanzi": "我们有很多共同的爱好，经常一起打球、唱歌、做菜。",
+        "pinyin": "Wǒmen yǒu hěn duō gòngtóng de àihào, jīngcháng yìqǐ dǎ qiú, chàng gē, zuò cài.",
+        "meaning": "Bọn em có rất nhiều sở thích chung, thường xuyên cùng nhau chơi bóng, ca hát, nấu ăn."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue02_turn06",
+        "speaker": "李老师",
+        "hanzi": "看来你真的找到适合你的人了。祝你们幸福！",
+        "pinyin": "Kànlái nǐ zhēn de zhǎodào shìhé nǐ de rén le. Zhù nǐmen xìngfú!",
+        "meaning": "Xem ra em thật sự tìm được người phù hợp với mình rồi. Chúc hai em hạnh phúc!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk4_unit1_dialogue03",
+    "title": "Cô Cao và thầy Lý nói chuyện về cuộc sống sau khi kết hôn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk4_unit1_dialogue03_turn01",
+        "speaker": "高老师",
+        "hanzi": "听说您跟妻子结婚快二十年了？",
+        "pinyin": "Tīngshuō nín gēn qīzi jiéhūn kuài èrshí nián le?",
+        "meaning": "Nghe nói thầy và vợ đã kết hôn gần hai mươi năm rồi ạ?"
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue03_turn02",
+        "speaker": "李老师",
+        "hanzi": "到6月9号，我们就结婚二十年了。这么多年，我们的生活一直挺幸福的。",
+        "pinyin": "Dào liù yuè jiǔ hào, wǒmen jiù jiéhūn èrshí nián le. Zhème duō nián, wǒmen de shēnghuó yìzhí tǐng xìngfú de.",
+        "meaning": "Đến mùng 9 tháng 6 này là chúng tôi kết hôn tròn hai mươi năm rồi. Bao nhiêu năm qua, cuộc sống của chúng tôi vẫn luôn rất hạnh phúc."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue03_turn03",
+        "speaker": "高老师",
+        "hanzi": "我和丈夫刚结婚的时候，每天都觉得很新鲜，在一起有说不完的话。但是现在……",
+        "pinyin": "Wǒ hé zhàngfu gāng jiéhūn de shíhou, měi tiān dōu juéde hěn xīnxiān, zài yìqǐ yǒu shuō bu wán de huà. Dànshì xiànzài……",
+        "meaning": "Lúc em và chồng mới kết hôn, ngày nào cũng cảm thấy rất mới mẻ, ở bên nhau có biết bao chuyện nói không hết. Nhưng bây giờ……"
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue03_turn04",
+        "speaker": "李老师",
+        "hanzi": "两个人共同生活，只有浪漫和新鲜感是不够的。",
+        "pinyin": "Liǎng ge rén gòngtóng shēnghuó, zhǐyǒu làngmàn hé xīnxiāngǎn shì bú gòu de.",
+        "meaning": "Hai người cùng chung sống, chỉ có sự lãng mạn và cảm giác mới mẻ thôi là chưa đủ đâu."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue03_turn05",
+        "speaker": "高老师",
+        "hanzi": "您说得对！我现在每天看到的都是他的缺点。",
+        "pinyin": "Nín shuō de duì! Wǒ xiànzài měi tiān kàndào de dōu shì tā de quēdiǎn.",
+        "meaning": "Thầy nói đúng ạ! Bây giờ ngày nào em nhìn thấy cũng toàn là khuyết điểm của anh ấy."
+      },
+      {
+        "turn_id": "hsk4_unit1_dialogue03_turn06",
+        "speaker": "李老师",
+        "hanzi": "两个人在一起时间长了，就会有很多问题。只有接受了他的缺点，你们才能更好地一起生活。",
+        "pinyin": "Liǎng ge rén zài yìqǐ shíjiān cháng le, jiù huì yǒu hěn duō wèntí. Zhǐyǒu jiēshòu le tā de quēdiǎn, nǐmen cái néng gèng hǎo de yìqǐ shēnghuó.",
+        "meaning": "Hai người ở bên nhau thời gian dài rồi thì sẽ nảy sinh rất nhiều vấn đề. Chỉ khi chấp nhận được khuyết điểm của đối phương thì hai người mới có thể chung sống với nhau tốt hơn."
+      }
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "dialogue_id": "hsk2_unit7_dialogue01",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit7_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "大卫回来了吗？",
+        "pinyin": "Dàwèi huílai le ma?",
+        "meaning": "David về chưa vậy?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "没有，他还在教室学习呢。",
+        "pinyin": "Méiyǒu, tā hái zài jiàoshì xuéxí ne.",
+        "meaning": "Chưa, anh ấy còn đang học trong lớp."
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "已经9点多了，他怎么还在学习？",
+        "pinyin": "Yǐjīng jiǔ diǎn duō le, tā zěnme hái zài xuéxí?",
+        "meaning": "Đã hơn 9 giờ rồi, sao còn đang học?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "明天有考试，他说今天要好好准备。",
+        "pinyin": "Míngtiān yǒu kǎoshì, tā shuō jīntiān yào hǎohāo zhǔnbèi.",
+        "meaning": "Ngày mai có bài kiểm tra, anh ấy nói hôm nay phải chuẩn bị thật tốt."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit7_dialogue02",
+    "title": "Trên đường ra sân bay",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit7_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "你现在在哪儿呢？",
+        "pinyin": "Nǐ xiànzài zài nǎr ne?",
+        "meaning": "Hiện giờ anh đang ở đâu vậy?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "在去机场的路上。你已经到了吗？",
+        "pinyin": "Zài qù jīchǎng de lùshang. Nǐ yǐjīng dàole ma?",
+        "meaning": "Đang trên đường ra sân bay. Em đến chưa?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "我下飞机了。你还有多长时间能到这儿？",
+        "pinyin": "Wǒ xià fēijī le. Nǐ hái yǒu duō cháng shíjiān néng dào zhèr?",
+        "meaning": "Em xuống máy bay rồi. Còn bao lâu nữa anh mới đến đây?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "二十分钟就到。",
+        "pinyin": "Èrshí fēnzhōng jiù dào.",
+        "meaning": "20 phút nữa."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit7_dialogue03",
+    "title": "Ở phòng tập thể dục",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit7_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "你家离公司远吗？",
+        "pinyin": "Nǐ jiā lí gōngsī yuǎn ma?",
+        "meaning": "Nhà chị có ở xa công ty không?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "很远，坐公共汽车要一个多小时呢！",
+        "pinyin": "Hěn yuǎn, zuò gōnggòng qìchē yào yí ge duō xiǎoshí ne!",
+        "meaning": "Rất xa, đi xe buýt phải mất hơn một giờ đồng hồ!"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "坐公共汽车太慢了，你怎么不开车？",
+        "pinyin": "Zuò gōnggòng qìchē tài màn le, nǐ zěnme bù kāi chē?",
+        "meaning": "Đi xe buýt thì chậm quá, sao chị không lái xe?"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "开车也不快，路上车太多了！",
+        "pinyin": "Kāi chē yě bú kuài, lùshang chē tài duō le!",
+        "meaning": "Lái xe cũng chẳng nhanh được, trên đường có quá nhiều xe!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit7_dialogue04",
+    "title": "Trên đường",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit7_dialogue04_turn01",
+        "speaker": "A",
+        "hanzi": "今天晚上我们一起吃饭吧，给你过生日。",
+        "pinyin": "Jīntiān wǎnshang wǒmen yìqǐ chī fàn ba, gěi nǐ guò shēngrì.",
+        "meaning": "Tối nay chúng ta cùng đi ăn cơm nhé, mừng sinh nhật bạn đó."
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue04_turn02",
+        "speaker": "B",
+        "hanzi": "今天？离我的生日还有一个多星期呢！",
+        "pinyin": "Jīntiān? Lí wǒ de shēngrì hái yǒu yí ge duō xīngqī ne!",
+        "meaning": "Hôm nay à? Còn hơn một tuần nữa mới đến sinh nhật của mình mà!"
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue04_turn03",
+        "speaker": "A",
+        "hanzi": "下个星期我要去北京，今天过吧。",
+        "pinyin": "Xià ge xīngqī wǒ yào qù Běijīng, jīntiān guò ba.",
+        "meaning": "Tuần sau mình sẽ đi Bắc Kinh nên ăn mừng hôm nay đi."
+      },
+      {
+        "turn_id": "hsk2_unit7_dialogue04_turn04",
+        "speaker": "B",
+        "hanzi": "好吧，离这儿不远有一个中国饭馆，走几分钟就到了。",
+        "pinyin": "Hǎo ba, lí zhèr bù yuǎn yǒu yí ge Zhōngguó fànguǎn, zǒu jǐ fēnzhōng jiù dào le.",
+        "meaning": "Được thôi, gần đây có một quán ăn Trung Quốc, đi bộ vài phút là đến rồi."
+      }
+    ]
+  }
+]

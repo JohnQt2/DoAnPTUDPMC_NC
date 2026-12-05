@@ -1,0 +1,142 @@
+[
+  {
+    "dialogue_id": "hsk2_unit13_dialogue01",
+    "title": "Trong văn phòng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit13_dialogue01_turn01",
+        "speaker": "A",
+        "hanzi": "门开着呢，请进。",
+        "pinyin": "Mén kāi zhe ne, qǐng jìn.",
+        "meaning": "Cửa đang mở, mời vào."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue01_turn02",
+        "speaker": "B",
+        "hanzi": "请问，张先生在吗？",
+        "pinyin": "Qǐngwèn, Zhāng xiānsheng zài ma?",
+        "meaning": "Cho tôi hỏi là ông Trương có ở đây không."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue01_turn03",
+        "speaker": "A",
+        "hanzi": "他出去了。你下午再来吧。",
+        "pinyin": "Tā chūqu le. Nǐ xiàwǔ zài lái ba.",
+        "meaning": "Ông ấy ra ngoài rồi. Cô hãy quay lại vào buổi chiều nhé."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue01_turn04",
+        "speaker": "B",
+        "hanzi": "好的，谢谢！",
+        "pinyin": "Hǎo de, xièxie!",
+        "meaning": "Được, cám ơn cô!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit13_dialogue02",
+    "title": "Trong văn phòng",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit13_dialogue02_turn01",
+        "speaker": "A",
+        "hanzi": "那个正在说话的女孩儿是谁？",
+        "pinyin": "Nàge zhèngzài shuōhuà de nǚháir shì shéi?",
+        "meaning": "Cô gái đang nói chuyện là ai vậy?"
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue02_turn02",
+        "speaker": "B",
+        "hanzi": "我知道她的名字，她姓杨，叫杨笑笑，她姐姐是我同学。",
+        "pinyin": "Wǒ zhīdào tā de míngzi, tā xìng Yáng, jiào Yáng Xiàoxiao, tā jiějie shì wǒ tóngxué.",
+        "meaning": "Mình biết tên cô ấy. Cô ấy họ Dương, tên là Dương Tiếu Tiếu. Chị cô ấy là bạn học của mình."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue02_turn03",
+        "speaker": "A",
+        "hanzi": "那个手里拿着铅笔的呢？",
+        "pinyin": "Nàge shǒu li názhe qiānbǐ de ne?",
+        "meaning": "Còn cô gái đang cầm bút chì trong tay thì sao?"
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue02_turn04",
+        "speaker": "B",
+        "hanzi": "我不认识。",
+        "pinyin": "Wǒ bú rènshi.",
+        "meaning": "Mình không biết cô ấy."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit13_dialogue03",
+    "title": "Ở sân vận động",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit13_dialogue03_turn01",
+        "speaker": "A",
+        "hanzi": "听说你有女朋友了？我认识她吗？",
+        "pinyin": "Tīngshuō nǐ yǒu nǚpéngyou le? Wǒ rènshi tā ma?",
+        "meaning": "Nghe nói cậu đã có bạn gái rồi, phải vậy không? Mình có biết cô ấy không nhỉ?"
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue03_turn02",
+        "speaker": "B",
+        "hanzi": "就是我们班那个长着两个大眼睛，非常爱笑的女孩儿。",
+        "pinyin": "Jiù shì wǒmen bān nàge zhǎngzhe liǎng ge dà yǎnjing, fēicháng ài xiào de nǚháir.",
+        "meaning": "Đó là cô gái có đôi mắt to và rất hay cười. Cô ấy học ở lớp bọn mình đấy."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue03_turn03",
+        "speaker": "A",
+        "hanzi": "她不是有男朋友吗？",
+        "pinyin": "Tā bú shì yǒu nánpéngyou ma?",
+        "meaning": "Chẳng phải cô ấy đã có bạn trai rồi sao?"
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue03_turn04",
+        "speaker": "B",
+        "hanzi": "那个已经是她的前男友了。",
+        "pinyin": "Nàge yǐjīng shì tā de qián nányǒu le.",
+        "meaning": "Người đó là bạn trai cũ rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk2_unit13_dialogue04",
+    "title": "Trên đường",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk2_unit13_dialogue04_turn01",
+        "speaker": "A",
+        "hanzi": "请问，这儿离新京宾馆远吗？",
+        "pinyin": "Qǐngwèn, zhèr lí Xīnjīng Bīnguǎn yuǎn ma?",
+        "meaning": "Cho tôi hỏi là khách sạn Tân Kinh có ở xa chỗ này không."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue04_turn02",
+        "speaker": "B",
+        "hanzi": "不远，走路二十分钟就到。",
+        "pinyin": "Bù yuǎn, zǒu lù èrshí fēnzhōng jiù dào.",
+        "meaning": "Không xa đâu, đi bộ 20 phút là đến rồi."
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue04_turn03",
+        "speaker": "A",
+        "hanzi": "你能告诉我怎么走吗？",
+        "pinyin": "Nǐ néng gàosu wǒ zěnme zǒu ma?",
+        "meaning": "Anh có thể cho tôi biết đi thế nào không?"
+      },
+      {
+        "turn_id": "hsk2_unit13_dialogue04_turn04",
+        "speaker": "B",
+        "hanzi": "从这儿一直往前走，到了前面的路口再往右走。",
+        "pinyin": "Cóng zhèr yìzhí wǎng qián zǒu, dàole qiánmiàn de lùkǒu zài wǎng yòu zǒu.",
+        "meaning": "Từ đây đi thẳng về phía trước, đến giao lộ thì rẽ phải."
+      }
+    ]
+  }
+]

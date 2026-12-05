@@ -95,8 +95,13 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const getRedirectTarget = (isNewUser?: boolean): string => {
-    return isNewUser ? '#/onboarding' : '#/today';
+  const getRedirectTarget = (roleOrIsNew?: string | boolean, isNewUser?: boolean): string => {
+    const role = typeof roleOrIsNew === 'string' ? roleOrIsNew : undefined;
+    const isNew = typeof roleOrIsNew === 'boolean' ? roleOrIsNew : isNewUser;
+    if (role === 'ADMIN' || role === 'CONTENT_EDITOR') {
+      return '#/admin/courses';
+    }
+    return isNew ? '#/onboarding' : '#/today';
   };
 
   // Sync authTab whenever URL hash changes (handles clicking Navbar links while on #/login)
@@ -292,7 +297,7 @@ export const LoginPage: React.FC = () => {
         password,
       });
       login(res.accessToken, res.user);
-      window.location.hash = getRedirectTarget();
+      window.location.hash = getRedirectTarget(res.user?.role);
     } catch (err: any) {
       const code = err.data?.error?.code || null;
       setErrorCode(code);
@@ -639,15 +644,21 @@ export const LoginPage: React.FC = () => {
   const dustLayerRef = useRef<HTMLDivElement>(null);
   const mouseTargetRef = useRef({ x: 0, y: 0 });
   const mouseCurrentRef = useRef({ x: 0, y: 0 });
+  const scheduleParallaxRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    if (reduced || coarse) return;
+
     let rafId = 0;
     const tick = () => {
-      rafId = requestAnimationFrame(tick);
       const cur = mouseCurrentRef.current;
       const tgt = mouseTargetRef.current;
-      cur.x += (tgt.x - cur.x) * 0.065;
-      cur.y += (tgt.y - cur.y) * 0.065;
+      const dx = tgt.x - cur.x;
+      const dy = tgt.y - cur.y;
+      cur.x += dx * 0.085;
+      cur.y += dy * 0.085;
 
       if (bgLayerRef.current) {
         const bx = (cur.x * -18).toFixed(2);
@@ -662,13 +673,24 @@ export const LoginPage: React.FC = () => {
         beamLayerRef.current.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
       }
       if (dustLayerRef.current) {
-        const dx = (cur.x * 36).toFixed(2);
-        const dy = (cur.y * 22).toFixed(2);
-        dustLayerRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        const dx2 = (cur.x * 36).toFixed(2);
+        const dy2 = (cur.y * 22).toFixed(2);
+        dustLayerRef.current.style.transform = `translate3d(${dx2}px, ${dy2}px, 0)`;
+      }
+
+      if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
       }
     };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    scheduleParallaxRef.current = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      scheduleParallaxRef.current = null;
+    };
   }, []);
 
   return (
@@ -676,6 +698,7 @@ export const LoginPage: React.FC = () => {
       onPointerMove={(e) => {
         mouseTargetRef.current.x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
         mouseTargetRef.current.y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        scheduleParallaxRef.current?.();
       }}
       className="relative flex-1 flex items-center justify-center py-4 sm:py-6 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#FAF8F6]"
     >

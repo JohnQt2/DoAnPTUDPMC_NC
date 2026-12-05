@@ -19,6 +19,8 @@ import { examRoutes } from './modules/exam/exam.routes';
 import { userController } from './modules/user/user.controller';
 import { authenticate } from './shared/middleware/auth.middleware';
 
+import { practiceRoutes, practiceAdminRoutes } from './modules/practice';
+
 export const app = express();
 
 // Security Hardening: Hide Express signature, trust Nginx proxy hop, attach standard security headers
@@ -55,6 +57,10 @@ app.use(
 app.use(cookieParser());
 app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ extended: true, limit: '20mb' }));
+
+// Static Media Serving for Workbook Practice & Assets
+app.use('/media', express.static(path.join(__dirname, '../public/media')));
+app.use('/public', express.static(path.join(__dirname, '../public')));
 
 // Health Check Endpoint (UC16)
 app.get('/api/v1/health', async (req, res) => {
@@ -145,5 +151,11 @@ app.use(
   })
 );
 
+// Workbook Practice CMS Admin Module (Must be mounted before dynamic /practice routes)
+app.use('/api/v1/practice/admin', practiceAdminRoutes);
+
+// Workbook Practice Module (HSK1-HSK6)
+app.use('/api/v1/practice', practiceRoutes);
+app.use('/practice', practiceRoutes);
 // Global Error Handler
 app.use(errorHandler);

@@ -1,7 +1,16 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api, resolveMediaUrl } from '../../lib/api';
-import { formatAnswerDisplay, formatQuestionTypeLabel } from '../exam/exam-helpers';
+import {
+  formatAnswerDisplay,
+  formatQuestionTypeLabel,
+  requestExamFullscreen,
+  exitExamFullscreen,
+  lockExamEscapeKey,
+  unlockExamEscapeKey,
+  mergeLegacyChineseAndPinyin,
+} from '../exam/exam-helpers';
+import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from '../exam/components/ExamChineseText';
 import { useAuth } from '../../context/AuthContext';
 import { getCached, setCached } from '../../lib/cache';
 import {
@@ -31,6 +40,8 @@ import {
   BookOpen,
   PenTool,
   RefreshCw,
+  Maximize2,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface TestSummary {
@@ -108,9 +119,15 @@ interface AttemptDetailData {
     section_id: number;
     section_type: string;
     question_type: string;
+    group_id?: number | null;
+    group_title?: string | null;
     prompt_text?: string | null;
     user_answer?: string | null;
     correct_answer?: string | null;
+    selected_label?: string | null;
+    selected_option_text?: string | null;
+    correct_label?: string | null;
+    correct_option_text?: string | null;
     sample_answer?: string | null;
     explanation?: string | null;
     is_correct: boolean;
@@ -121,8 +138,10 @@ interface AttemptDetailData {
 }
 
 const HSK_LEVELS = ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'] as const;
+const HSK_FILTER_TABS = ['ALL', ...HSK_LEVELS] as const;
 
 const LEVEL_GRADIENTS: Record<string, string> = {
+  ALL: 'from-[#1C1917] to-[#44403C]',
   HSK1: 'from-[#D97706] to-[#B45309]',
   HSK2: 'from-[#157A57] to-[#116145]',
   HSK3: 'from-[#D95B18] to-[#B4460E]',
@@ -152,12 +171,13 @@ function readModeFromHash(fallback: 'MOCK_EXAM' | 'WORKBOOK' | null): 'MOCK_EXAM
 }
 
 function readLevelFromHash(): string {
-  if (typeof window === 'undefined') return 'HSK1';
+  if (typeof window === 'undefined') return 'ALL';
   const raw = window.location.hash || '';
-  if (!raw.includes('?')) return 'HSK1';
+  if (!raw.includes('?')) return 'ALL';
   const lvl = new URLSearchParams(raw.split('?')[1]).get('level')?.toUpperCase().replace(/\s+/g, '');
+  if (lvl === 'ALL') return 'ALL';
   if (lvl && (HSK_LEVELS as readonly string[]).includes(lvl)) return lvl;
-  return 'HSK1';
+  return 'ALL';
 }
 
 function formatDateTime(iso?: string | null): string {
@@ -250,25 +270,59 @@ function normalizeAttemptDetail(raw: any): AttemptDetailData | null {
     ? raw.answers.filter((q: any) => !q?.is_example && !q?.isExample)
     : sections.flatMap((sec: any) => {
       const secType = String(sec?.section_type ?? sec?.sectionType ?? '').toUpperCase();
+      const rawGroups = Array.isArray(sec?.question_groups)
+        ? sec.question_groups
+        : Array.isArray(sec?.questionGroups)
+          ? sec.questionGroups
+          : [];
+      const groupMap = new Map<number, any>();
+      const sharedOptMap = new Map<string, any>();
+      rawGroups.forEach((g: any) => {
+        if (g?.id) groupMap.set(Number(g.id), g);
+        const sOpts = Array.isArray(g?.shared_options)
+          ? g.shared_options
+          : Array.isArray(g?.sharedOptions)
+            ? g.sharedOptions
+            : [];
+        sOpts.forEach((opt: any) => {
+          if (opt?.option_id) sharedOptMap.set(String(opt.option_id), opt);
+        });
+      });
+
       const qs = Array.isArray(sec?.questions)
         ? sec.questions.filter((q: any) => !q?.is_example && !q?.isExample)
         : [];
-      return qs.map((q: any) => ({
-        question_id: Number(q?.id ?? q?.question_id ?? 0),
-        question_number: Number(q?.question_number ?? q?.questionNumber ?? 0),
-        section_id: Number(sec?.id ?? 0),
-        section_type: secType,
-        question_type: String(q?.question_type ?? q?.questionType ?? 'MCQ'),
-        prompt_text: q?.prompt_text ?? q?.promptText ?? null,
-        user_answer: q?.user_answer ?? q?.userAnswer ?? null,
-        correct_answer: q?.correct_answer ?? q?.correctAnswer ?? null,
-        sample_answer: q?.sample_answer ?? null,
-        explanation: q?.explanation ?? null,
-        is_correct: Boolean(q?.is_correct ?? q?.isCorrect),
-        earned_score: Number(q?.earned_points ?? q?.earnedPoints ?? q?.earned_score ?? 0),
-        max_points: Number(q?.points ?? q?.max_points ?? 0),
-        teacher_feedback: q?.teacher_feedback ?? null,
-      }));
+      return qs.map((q: any) => {
+        const gid = q?.group_id ?? q?.groupId ?? null;
+        const grp = gid ? groupMap.get(Number(gid)) : null;
+        const selOptId = q?.selected_option_id ?? q?.selectedOptionId ?? null;
+        const corrOptId = q?.correct_option_id ?? q?.correctOptionId ?? null;
+        const selOpt = selOptId ? sharedOptMap.get(String(selOptId)) : null;
+        const corrOpt = corrOptId ? sharedOptMap.get(String(corrOptId)) : null;
+
+        return {
+          question_id: Number(q?.id ?? q?.question_id ?? 0),
+          question_number: Number(q?.question_number ?? q?.questionNumber ?? 0),
+          section_id: Number(sec?.id ?? 0),
+          section_type: secType,
+          question_type: String(q?.question_type ?? q?.questionType ?? 'MCQ'),
+          group_id: gid,
+          group_title: grp?.title || null,
+          prompt_text: q?.prompt_text ?? q?.promptText ?? null,
+          user_answer: (q?.user_answer ?? q?.userAnswer ?? selOpt?.label ?? null) as string | null,
+          correct_answer: (q?.correct_answer ?? q?.correctAnswer ?? corrOpt?.label ?? null) as string | null,
+          selected_label: selOpt?.label ?? q?.user_answer ?? q?.userAnswer ?? null,
+          selected_option_text: selOpt ? (mergeLegacyChineseAndPinyin(selOpt.text, selOpt.pinyin).trim() || null) : null,
+          correct_label: corrOpt?.label ?? q?.correct_answer ?? q?.correctAnswer ?? null,
+          correct_option_text: corrOpt ? (mergeLegacyChineseAndPinyin(corrOpt.text, corrOpt.pinyin).trim() || null) : null,
+          sample_answer: q?.sample_answer ?? null,
+          explanation: q?.explanation ?? null,
+          is_correct: Boolean(q?.is_correct ?? q?.isCorrect),
+          earned_score: Number(q?.earned_points ?? q?.earnedPoints ?? q?.earned_score ?? 0),
+          max_points: Number(q?.points ?? q?.max_points ?? 0),
+          teacher_feedback: q?.teacher_feedback ?? null,
+        };
+      });
     });
 
   const correctCount = Number(
@@ -333,6 +387,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const [refreshing, setRefreshing] = useState(false);
   const [justRefreshed, setJustRefreshed] = useState(false);
   const [startingExamId, setStartingExamId] = useState<number | null>(null);
+  const [pendingExamConfirm, setPendingExamConfirm] = useState<{
+    examId: number;
+    title: string;
+    durationMinutes?: number;
+    questionsCount?: number;
+    code?: string;
+  } | null>(null);
+  const [readyModalError, setReadyModalError] = useState<string | null>(null);
 
   // Interactive Attempt Detail Review Modal (powered by GET /exams/attempts/:attemptId)
   const [attemptModalOpen, setAttemptModalOpen] = useState(false);
@@ -374,52 +436,91 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
       setTests(tList);
       setSubmissions(sList);
 
-      // Load real attempt breakdowns (Listening / Reading / Writing) for exams the student has attempted
-      const attemptedExams = mList.filter((ex) => ex.user_attempts_count > 0).slice(0, 10);
-      if (attemptedExams.length > 0) {
-        const attemptGroups = await Promise.all(
-          attemptedExams.map(async (ex) => {
-            const list = await api.get<any[]>(`/exams/${ex.id}/my-attempts`).catch(() => []);
-            if (!Array.isArray(list)) return [];
-            return list
-              .filter((att) => !att?.status || att.status === 'COMPLETED')
-              .map((att): ExamAttemptSummary => {
-                const attSections = Array.isArray(att.sections) ? att.sections : [];
-                const sumSec = (t: string) =>
-                  attSections
-                    .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
-                    .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
-                const totalScore = Number(att.total_score ?? 0);
-                return {
-                  id: att.id,
-                  exam_id: ex.id,
-                  exam_code: ex.code,
-                  exam_title: ex.title,
-                  hsk_level: normalizeHskLevel(ex.hsk_level),
-                  max_score: ex.total_score || 100,
-                  listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
-                  reading_score: Number(att.reading_score ?? sumSec('READING')),
-                  writing_score: Number(att.writing_score ?? sumSec('WRITING')),
-                  total_score: totalScore,
-                  correct_count: Number(att.correct_count || 0),
-                  wrong_count: Number(att.wrong_count || 0),
-                  is_passed: Boolean(att.is_passed ?? totalScore >= ex.pass_score),
-                  started_at: att.started_at,
-                  submitted_at: att.completed_at ?? att.submitted_at ?? null,
-                };
-              });
+      // Tải toàn bộ lịch sử làm bài đã hoàn tất (bảo toàn ngay cả khi đề được thu hồi về DRAFT, lọc bỏ CANCELLED)
+      const allMyAttempts = await api.get<any[]>('/exams/my-attempts').catch(() => null);
+      if (Array.isArray(allMyAttempts)) {
+        const mappedHistory = allMyAttempts
+          .filter((att) => ['COMPLETED', 'SUBMITTED', 'GRADED'].includes(String(att?.status || '')))
+          .map((att): ExamAttemptSummary => {
+            const attSections = Array.isArray(att.sections) ? att.sections : [];
+            const sumSec = (t: string) =>
+              attSections
+                .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
+                .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
+            const totalScore = Number(att.total_score ?? 0);
+            const passScore = Number(att.pass_score ?? 120);
+            return {
+              id: att.id,
+              exam_id: att.exam_id,
+              exam_code: att.exam_code || '',
+              exam_title: att.exam_title || 'Đề thi thử HSK',
+              hsk_level: normalizeHskLevel(att.hsk_level),
+              max_score: Number(att.max_score || 100),
+              listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
+              reading_score: Number(att.reading_score ?? sumSec('READING')),
+              writing_score: Number(att.writing_score ?? sumSec('WRITING')),
+              total_score: totalScore,
+              correct_count: Number(att.correct_count || 0),
+              wrong_count: Number(att.wrong_count || 0),
+              is_passed: Boolean(att.is_passed ?? totalScore >= passScore),
+              started_at: att.started_at,
+              submitted_at: att.completed_at ?? att.submitted_at ?? null,
+            };
           })
-        );
-        const flatAttempts = attemptGroups
-          .flat()
           .sort(
             (a, b) =>
               new Date(b.submitted_at || b.started_at).getTime() -
               new Date(a.submitted_at || a.started_at).getTime()
           );
-        setExamAttempts(flatAttempts);
+        setExamAttempts(mappedHistory);
       } else {
-        setExamAttempts([]);
+        // Fallback nếu endpoint tổng hợp không khả dụng
+        const attemptedExams = mList.filter((ex) => ex.user_attempts_count > 0).slice(0, 10);
+        if (attemptedExams.length > 0) {
+          const attemptGroups = await Promise.all(
+            attemptedExams.map(async (ex) => {
+              const list = await api.get<any[]>(`/exams/${ex.id}/my-attempts`).catch(() => []);
+              if (!Array.isArray(list)) return [];
+              return list
+                .filter((att) => ['COMPLETED', 'SUBMITTED', 'GRADED'].includes(String(att?.status || '')))
+                .map((att): ExamAttemptSummary => {
+                  const attSections = Array.isArray(att.sections) ? att.sections : [];
+                  const sumSec = (t: string) =>
+                    attSections
+                      .filter((s: any) => String(s?.section_type ?? '').toUpperCase() === t)
+                      .reduce((acc: number, s: any) => acc + Number(s?.score ?? 0), 0);
+                  const totalScore = Number(att.total_score ?? 0);
+                  return {
+                    id: att.id,
+                    exam_id: ex.id,
+                    exam_code: ex.code,
+                    exam_title: ex.title,
+                    hsk_level: normalizeHskLevel(ex.hsk_level),
+                    max_score: ex.total_score || 100,
+                    listening_score: Number(att.listening_score ?? sumSec('LISTENING')),
+                    reading_score: Number(att.reading_score ?? sumSec('READING')),
+                    writing_score: Number(att.writing_score ?? sumSec('WRITING')),
+                    total_score: totalScore,
+                    correct_count: Number(att.correct_count || 0),
+                    wrong_count: Number(att.wrong_count || 0),
+                    is_passed: Boolean(att.is_passed ?? totalScore >= ex.pass_score),
+                    started_at: att.started_at,
+                    submitted_at: att.completed_at ?? att.submitted_at ?? null,
+                  };
+                });
+            })
+          );
+          const flatAttempts = attemptGroups
+            .flat()
+            .sort(
+              (a, b) =>
+                new Date(b.submitted_at || b.started_at).getTime() -
+                new Date(a.submitted_at || a.started_at).getTime()
+            );
+          setExamAttempts(flatAttempts);
+        } else {
+          setExamAttempts([]);
+        }
       }
     } finally {
       setLoading(false);
@@ -432,18 +533,49 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   }, []);
 
   useEffect(() => {
+    let lastLoadedAt = Date.now();
     loadAllExamData();
+    const reloadIfStale = () => {
+      if (Date.now() - lastLoadedAt < 10000) return;
+      lastLoadedAt = Date.now();
+      void loadAllExamData(false);
+    };
+    const onFocus = () => reloadIfStale();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        reloadIfStale();
+      }
+    };
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        lastLoadedAt = Date.now();
+        void loadAllExamData(false);
+      }
+    }, 60000);
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [loadAllExamData]);
 
-  // Close Attempt Detail Modal on Escape
+  // Close Modals on Escape
   useEffect(() => {
-    if (!attemptModalOpen) return;
+    if (!attemptModalOpen && !pendingExamConfirm) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAttemptModalOpen(false);
+      if (e.key !== 'Escape') return;
+      if (pendingExamConfirm && startingExamId === null) {
+        setPendingExamConfirm(null);
+        setReadyModalError(null);
+        return;
+      }
+      if (attemptModalOpen) setAttemptModalOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [attemptModalOpen]);
+  }, [attemptModalOpen, pendingExamConfirm, startingExamId]);
 
   const openAttemptDetail = async (attemptId: number) => {
     setAttemptModalOpen(true);
@@ -462,22 +594,53 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     }
   };
 
-  const handleStartExam = async (examId: number) => {
+  const openReadyConfirmModal = (exam: {
+    examId: number;
+    title: string;
+    durationMinutes?: number;
+    questionsCount?: number;
+    code?: string;
+  }) => {
     if (startingExamId !== null) return;
+    setReadyModalError(null);
+    setPendingExamConfirm(exam);
+  };
+
+  const handleConfirmStartExam = async () => {
+    if (!pendingExamConfirm || startingExamId !== null) return;
+    const examId = pendingExamConfirm.examId;
+    // Phải gọi ĐỒNG BỘ trên document.documentElement ngay dòng đầu tiên của click handler trước mọi setState/await
+    const fsPromise = requestExamFullscreen();
+    const startApiPromise = api.post<any>(`/exams/${examId}/start`);
+
     setStartingExamId(examId);
-    let targetHash = `#/exams/${examId}`;
-    try {
-      const startRes = await api.post<any>(`/exams/${examId}/start`);
-      const attemptId = Number(startRes?.attemptId ?? startRes?.data?.attemptId ?? 0);
-      if (Number.isFinite(attemptId) && attemptId > 0) {
-        targetHash = `#/exams/attempt/${attemptId}`;
+    setReadyModalError(null);
+
+    const [fsResult, apiResult] = await Promise.allSettled([fsPromise, startApiPromise]);
+
+    if (apiResult.status === 'fulfilled') {
+      if (fsResult.status === 'fulfilled' && fsResult.value) {
+        await lockExamEscapeKey();
       }
-    } catch (err) {
-      console.error('Failed to pre-start exam:', err);
-    } finally {
+      const startRes = apiResult.value;
+      const attemptId = Number(startRes?.attemptId ?? startRes?.data?.attemptId ?? 0);
+      const targetHash =
+        Number.isFinite(attemptId) && attemptId > 0
+          ? `#/exams/attempt/${attemptId}`
+          : `#/exams/${examId}`;
       setStartingExamId(null);
+      setPendingExamConfirm(null);
       window.location.hash = targetHash;
+      return;
     }
+
+    console.error('Failed to pre-start exam:', apiResult.reason);
+    unlockExamEscapeKey();
+    void exitExamFullscreen();
+    setStartingExamId(null);
+    setReadyModalError(
+      (apiResult.reason as any)?.message || 'Không thể khởi tạo phiên thi. Vui lòng thử lại.'
+    );
   };
 
   const openLatestAttemptForExam = async (examId: number) => {
@@ -488,8 +651,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
     }
     try {
       const list = await api.get<any[]>(`/exams/${examId}/my-attempts`);
-      if (Array.isArray(list) && list.length > 0) {
-        openAttemptDetail(list[0].id);
+      if (Array.isArray(list)) {
+        const validAttempt = list.find((att) =>
+          ['COMPLETED', 'SUBMITTED', 'GRADED'].includes(String(att?.status || ''))
+        );
+        if (validAttempt) {
+          openAttemptDetail(validAttempt.id);
+        }
       }
     } catch (err) {
       console.error('Failed to fetch exam attempts:', err);
@@ -508,8 +676,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredExamItems = useMemo(() => {
-    return examItems.filter((ex) => {
-      if (normalizeHskLevel(ex.hsk_level) !== selectedLevel.toUpperCase()) return false;
+    const items = examItems.filter((ex) => {
+      if (selectedLevel !== 'ALL' && normalizeHskLevel(ex.hsk_level) !== selectedLevel.toUpperCase()) {
+        return false;
+      }
       if (!normalizedQuery) return true;
       return (
         (ex.title || '').toLowerCase().includes(normalizedQuery) ||
@@ -517,12 +687,19 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         (ex.description || '').toLowerCase().includes(normalizedQuery)
       );
     });
+    return items.sort((a, b) => {
+      const lvlA = parseInt(normalizeHskLevel(a.hsk_level).replace(/\D/g, ''), 10) || 1;
+      const lvlB = parseInt(normalizeHskLevel(b.hsk_level).replace(/\D/g, ''), 10) || 1;
+      return lvlA - lvlB;
+    });
   }, [examItems, selectedLevel, normalizedQuery]);
 
   const filteredLegacyTests = useMemo(() => {
     const base = section === 'MOCK_EXAM' ? legacyMockTests : workbookTests;
     return base.filter((t) => {
-      if ((t.level || '').toUpperCase() !== selectedLevel.toUpperCase()) return false;
+      if (selectedLevel !== 'ALL' && (t.level || '').toUpperCase() !== selectedLevel.toUpperCase()) {
+        return false;
+      }
       if (!normalizedQuery) return true;
       return (t.title || '').toLowerCase().includes(normalizedQuery);
     });
@@ -530,6 +707,11 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
   const getLevelCount = (lvl: string) => {
     const upper = lvl.toUpperCase();
+    if (upper === 'ALL') {
+      return section === 'MOCK_EXAM'
+        ? examItems.length + legacyMockTests.length
+        : workbookTests.length;
+    }
     if (section === 'MOCK_EXAM') {
       const examCount = examItems.filter((ex) => normalizeHskLevel(ex.hsk_level) === upper).length;
       const legacyCount = legacyMockTests.filter((t) => (t.level || '').toUpperCase() === upper).length;
@@ -614,7 +796,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
           {/* Card 2: Luyện tập */}
           <button
             type="button"
-            onClick={() => enterSection('WORKBOOK')}
+            onClick={() => {
+              window.location.hash = '#/exams/workbook';
+            }}
             className="group relative overflow-hidden rounded-[26px] p-7 sm:p-8 text-left bg-white dark:bg-[#141a22] border border-slate-200/90 dark:border-white/10 hover:border-[#C41E3A]/60 shadow-sm hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[276px]"
           >
             {/* Top-right decorative corner arc */}
@@ -702,8 +886,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             onClick={() => loadAllExamData(true)}
             disabled={refreshing}
             className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full glass-light border text-xs font-bold transition-all cursor-pointer disabled:opacity-65 ${justRefreshed
-                ? 'border-emerald-300 text-emerald-700 dark:border-emerald-700 dark:text-emerald-300 bg-emerald-50/75 dark:bg-emerald-950/35'
-                : 'border-[#1C1917]/10 dark:border-white/12 text-slate-600 hover:text-[#1C1917] hover:bg-white'
+              ? 'border-emerald-300 text-emerald-700 dark:border-emerald-700 dark:text-emerald-300 bg-emerald-50/75 dark:bg-emerald-950/35'
+              : 'border-[#1C1917]/10 dark:border-white/12 text-slate-600 hover:text-[#1C1917] hover:bg-white'
               }`}
           >
             {justRefreshed ? (
@@ -721,7 +905,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
           <button
             type="button"
-            onClick={() => enterSection(isMockSection ? 'WORKBOOK' : 'MOCK_EXAM')}
+            onClick={() => {
+              if (isMockSection) {
+                window.location.hash = '#/exams/workbook';
+              } else {
+                enterSection('MOCK_EXAM');
+              }
+            }}
             className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full glass-light border border-[#C41E3A]/20 dark:border-rose-400/25 text-xs font-bold text-[#C41E3A] dark:text-rose-300 hover:bg-[#C41E3A]/8 dark:hover:bg-rose-950/35 cursor-pointer transition-colors"
           >
             <span>Chuyển sang {isMockSection ? 'Luyện tập' : 'Mô phỏng thi thật'}</span>
@@ -729,18 +919,19 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         </div>
       </div>
 
-      {/* HSK 1–6 Level Pills + Quick Code/Title Search */}
+      {/* Tất cả + HSK 1–6 Level Pills + Quick Code/Title Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl glass-light w-fit">
-          {HSK_LEVELS.map((lvl) => {
+        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl glass-light w-fit">
+          {HSK_FILTER_TABS.map((lvl) => {
             const active = selectedLevel === lvl;
             const countInLevel = getLevelCount(lvl);
+            const tabLabel = lvl === 'ALL' ? 'Tất cả' : lvl.replace('HSK', 'HSK ');
             return (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => setSelectedLevel(lvl)}
-                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-colors cursor-pointer ${active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
+                className={`relative px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-colors cursor-pointer ${active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
                   }`}
               >
                 {active && (
@@ -751,7 +942,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   />
                 )}
                 <span className="relative z-10">
-                  {lvl.replace('HSK', 'HSK ')}{' '}
+                  {tabLabel}{' '}
                   <span className={active ? 'opacity-90' : 'opacity-50'}>({countInLevel})</span>
                 </span>
               </button>
@@ -793,8 +984,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
           <FileText className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">
             {searchQuery
-              ? `Không tìm thấy đề phù hợp với "${searchQuery}" ở cấp độ ${selectedLevel.replace('HSK', 'HSK ')}.`
-              : `Chưa có bộ đề cho ${selectedLevel.replace('HSK', 'HSK ')} trong phân khu này.`}
+              ? `Không tìm thấy đề phù hợp với "${searchQuery}"${selectedLevel === 'ALL' ? '.' : ` ở cấp độ ${selectedLevel.replace('HSK', 'HSK ')}.`}`
+              : selectedLevel === 'ALL'
+                ? 'Chưa có bộ đề nào trong phân khu này.'
+                : `Chưa có bộ đề cho ${selectedLevel.replace('HSK', 'HSK ')} trong phân khu này.`}
           </p>
           {searchQuery && (
             <button
@@ -802,7 +995,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               onClick={() => setSearchQuery('')}
               className="text-xs font-bold text-[#C41E3A] hover:underline cursor-pointer"
             >
-              Hiển thị tất cả đề {selectedLevel.replace('HSK', 'HSK ')}
+              {selectedLevel === 'ALL'
+                ? 'Hiển thị tất cả đề'
+                : `Hiển thị tất cả đề ${selectedLevel.replace('HSK', 'HSK ')}`}
             </button>
           )}
         </GlassCard>
@@ -820,6 +1015,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             {isMockSection &&
               filteredExamItems.map((ex) => {
                 const lvlKey = normalizeHskLevel(ex.hsk_level);
+                const lvlShort = `H${lvlKey.replace(/\D/g, '') || '1'}`;
                 const lvlGrad = LEVEL_GRADIENTS[lvlKey] || LEVEL_GRADIENTS.HSK1;
                 const uniqueSkills = Array.from(new Set(ex.section_types || []));
 
@@ -830,17 +1026,24 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad}`}
-                        >
-                          {ex.code} • {lvlKey.replace('HSK', 'HSK ')}
-                        </span>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-7 h-7 rounded-lg text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad} flex items-center justify-center shrink-0 shadow-xs`}
+                          >
+                            {lvlShort}
+                          </span>
+                          <span
+                            className={`px-3 py-1 rounded-full text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad}`}
+                          >
+                            {ex.code} • {lvlKey.replace('HSK', 'HSK ')}
+                          </span>
+                        </div>
 
                         {ex.user_best_score !== null && (
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${ex.user_passed
-                                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                                : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
                               }`}
                           >
                             Cao nhất: {formatScore(ex.user_best_score)}/{formatScore(ex.total_score)}đ
@@ -890,7 +1093,15 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                         )}
 
                         <ShimmerButton
-                          onClick={() => handleStartExam(ex.id)}
+                          onClick={() =>
+                            openReadyConfirmModal({
+                              examId: ex.id,
+                              title: ex.title,
+                              durationMinutes: ex.duration_minutes,
+                              questionsCount: ex.questions_count,
+                              code: ex.code,
+                            })
+                          }
                           disabled={startingExamId === ex.id}
                           size="sm"
                           className="rounded-xl"
@@ -924,8 +1135,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       {exam.userBestScore !== null && (
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${exam.userPassed
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
                             }`}
                         >
                           Cao nhất: {Math.round(exam.userBestScore)}%
@@ -1025,8 +1236,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   </div>
                   <span
                     className={`px-3 py-1 rounded-xl text-sm font-black shrink-0 tabular-nums ${att.is_passed
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                      : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
                       }`}
                   >
                     {formatScore(att.total_score)}/{formatScore(att.max_score)}
@@ -1060,8 +1271,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   </div>
                   <span
                     className={`px-3 py-1 rounded-xl text-sm font-black shrink-0 ${passed
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                      : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
                       }`}
                   >
                     {score}%
@@ -1103,8 +1314,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                     {attemptDetail && (
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${attemptDetail.is_passed
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
                           }`}
                       >
                         {attemptDetail.is_passed ? 'Đã đạt' : 'Chưa đạt'}
@@ -1198,8 +1409,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                           type="button"
                           onClick={() => setAttemptFilter(tab.id)}
                           className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${attemptFilter === tab.id
-                              ? 'bg-[#C41E3A] text-white'
-                              : 'bg-white/75 dark:bg-slate-800 text-slate-600 hover:bg-white'
+                            ? 'bg-[#C41E3A] text-white'
+                            : 'bg-white/75 dark:bg-slate-800 text-slate-600 hover:bg-white'
                             }`}
                         >
                           {tab.label}
@@ -1218,8 +1429,8 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                           <div
                             key={q.question_id}
                             className={`p-3.5 rounded-2xl border space-y-1.5 ${q.is_correct
-                                ? 'bg-emerald-50/45 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/50'
-                                : 'bg-rose-50/45 dark:bg-rose-950/20 border-rose-200/70 dark:border-rose-800/50'
+                              ? 'bg-emerald-50/45 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/50'
+                              : 'bg-rose-50/45 dark:bg-rose-950/20 border-rose-200/70 dark:border-rose-800/50'
                               }`}
                           >
                             <div className="flex items-center justify-between gap-2">
@@ -1235,7 +1446,12 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 text-slate-500">
                                   {SKILL_VI[q.section_type] || q.section_type}
                                 </span>
-                                {q.question_type && (
+                                {q.group_id && (
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                    {q.group_title || 'Nhóm ghép nối'}
+                                  </span>
+                                )}
+                                {q.question_type && !q.group_id && (
                                   <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 text-slate-500">
                                     {formatQuestionTypeLabel(q.question_type)}
                                   </span>
@@ -1246,27 +1462,51 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                               </span>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs pl-6">
+                            {q.prompt_text && (
+                              <ExamChineseText
+                                as="p"
+                                text={q.prompt_text}
+                                className="text-xs font-medium text-slate-800 pl-6"
+                              />
+                            )}
+
+                            <div className="flex flex-wrap items-start gap-x-4 gap-y-1 text-xs pl-6">
                               <span className="text-slate-600">
                                 Bạn chọn:{' '}
-                                <strong className={q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}>
-                                  {formatAnswerDisplay(q.user_answer, q.question_type)}
+                                <strong
+                                  style={EXAM_CHINESE_FONT_STYLE}
+                                  className={`whitespace-pre-line break-words ${q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}
+                                >
+                                  {q.group_id && q.selected_label
+                                    ? `${q.selected_label}${q.selected_option_text ? ` (${q.selected_option_text})` : ''}`
+                                    : formatAnswerDisplay(q.user_answer, q.question_type)}
                                 </strong>
                               </span>
-                              {(q.correct_answer || q.sample_answer) && (
+                              {(q.correct_answer || q.sample_answer || q.correct_label) && (
                                 <span className="text-slate-600">
                                   Đáp án chuẩn:{' '}
-                                  <strong className="text-emerald-700 dark:text-emerald-300">
-                                    {formatAnswerDisplay(q.correct_answer || q.sample_answer, q.question_type)}
+                                  <strong
+                                    style={EXAM_CHINESE_FONT_STYLE}
+                                    className="whitespace-pre-line break-words text-emerald-700 dark:text-emerald-300"
+                                  >
+                                    {q.group_id && q.correct_label
+                                      ? `${q.correct_label}${q.correct_option_text ? ` (${q.correct_option_text})` : ''}`
+                                      : formatAnswerDisplay(q.correct_answer || q.sample_answer, q.question_type)}
                                   </strong>
                                 </span>
                               )}
                             </div>
 
                             {q.explanation && (
-                              <p className="text-[11px] text-slate-500 pl-6 leading-relaxed">
-                                Giải thích: {q.explanation}
-                              </p>
+                              <div className="ml-6 mt-1.5 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/60 text-xs text-slate-700 dark:text-slate-200">
+                                <span className="font-bold text-amber-900 dark:text-amber-300 block mb-0.5">
+                                  💡 Giải thích:
+                                </span>
+                                <ExamChineseText
+                                  text={q.explanation}
+                                  className="whitespace-pre-line break-words leading-relaxed"
+                                />
+                              </div>
                             )}
 
                             {q.teacher_feedback && (
@@ -1302,8 +1542,15 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                     <ShimmerButton
                       onClick={() => {
                         const targetExamId = attemptDetail.exam_id;
+                        const matched = examItems.find((e) => e.id === targetExamId);
                         setAttemptModalOpen(false);
-                        void handleStartExam(targetExamId);
+                        openReadyConfirmModal({
+                          examId: targetExamId,
+                          title: matched?.title || attemptDetail.exam_title,
+                          durationMinutes: matched?.duration_minutes,
+                          questionsCount: matched?.questions_count,
+                          code: matched?.code || attemptDetail.exam_code,
+                        });
                       }}
                       size="sm"
                       className="rounded-xl"
@@ -1314,6 +1561,114 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   </div>
                 </div>
               )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL XÁC NHẬN SẴN SÀNG LÀM BÀI THI (TOÀN MÀN HÌNH) */}
+      <AnimatePresence>
+        {pendingExamConfirm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-md flex items-center justify-center p-4"
+            onClick={() => {
+              if (startingExamId === null) {
+                setPendingExamConfirm(null);
+                setReadyModalError(null);
+              }
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 shadow-2xl p-6 sm:p-7 space-y-5"
+            >
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-rose-100 text-[#BE123C] flex items-center justify-center shrink-0">
+                  <Maximize2 className="w-5 h-5" />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <h3 className="text-lg font-display font-extrabold text-slate-900 dark:text-white leading-snug">
+                    Sẵn sàng làm bài thi?
+                  </h3>
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                    {pendingExamConfirm.title}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-slate-500 font-medium">
+                    {pendingExamConfirm.code && (
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                        {pendingExamConfirm.code}
+                      </span>
+                    )}
+                    {pendingExamConfirm.durationMinutes !== undefined && (
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-rose-500" />
+                        Thời lượng: {pendingExamConfirm.durationMinutes} phút
+                      </span>
+                    )}
+                    {pendingExamConfirm.questionsCount !== undefined && (
+                      <span>• {pendingExamConfirm.questionsCount} câu</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-700/40 p-4 space-y-2.5 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#BE123C] shrink-0 mt-0.5" />
+                  <span>
+                    Bài thi sẽ được thực hiện ở <strong>chế độ toàn màn hình</strong> để đảm bảo tập trung và tránh gián đoạn.
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlarmClock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <span>
+                    Đồng hồ sẽ bắt đầu đếm ngược ngay khi bạn xác nhận sẵn sàng.
+                  </span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <span>
+                    Trong quá trình làm bài, nếu bạn rời khỏi bài thi, lần làm bài sẽ bị hủy và không lưu các đáp án đã chọn.
+                  </span>
+                </div>
+              </div>
+
+              {readyModalError && (
+                <div className="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700">
+                  {readyModalError}
+                </div>
+              )}
+
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={startingExamId !== null}
+                  onClick={() => {
+                    setPendingExamConfirm(null);
+                    setReadyModalError(null);
+                  }}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-800 hover:bg-slate-50 text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Quay lại
+                </button>
+                <button
+                  type="button"
+                  disabled={startingExamId !== null}
+                  onClick={handleConfirmStartExam}
+                  className="px-5 py-2.5 rounded-xl bg-[#BE123C] hover:bg-rose-800 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-1.5"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>{startingExamId !== null ? 'Đang chuẩn bị...' : 'Sẵn sàng làm bài'}</span>
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

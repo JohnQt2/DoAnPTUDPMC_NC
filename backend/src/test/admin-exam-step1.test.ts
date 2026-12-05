@@ -118,7 +118,7 @@ async function runAdminExamStep1Tests() {
     assert.strictEqual(resBadDuration.status, 400, 'Section duration < 1 phải trả về 400');
     console.log('  ✔ Chặn phần thi có thời gian <= 0 phút (400 Bad Request).');
 
-    // 1.5 MCQ có ít hơn 2 lựa chọn
+    // 1.5 MCQ có ít hơn 2 lựa chọn (khi xuất bản)
     const resMcqTooFew = await fetch(`${baseUrl}/api/exams`, {
       method: 'POST',
       headers: {
@@ -129,6 +129,7 @@ async function runAdminExamStep1Tests() {
         code: `MCQ_FEW_${timestamp}`,
         title: 'Đề MCQ thiếu lựa chọn',
         hsk_level: 1,
+        status: 'PUBLISHED',
         sections: [
           {
             section_type: 'READING',
@@ -149,10 +150,10 @@ async function runAdminExamStep1Tests() {
         ],
       }),
     });
-    assert.strictEqual(resMcqTooFew.status, 400, 'MCQ ít hơn 2 lựa chọn phải trả về 400');
-    console.log('  ✔ Chặn câu hỏi MCQ có ít hơn 2 lựa chọn (400 Bad Request).');
+    assert.strictEqual(resMcqTooFew.status, 400, 'MCQ ít hơn 2 lựa chọn khi xuất bản phải trả về 400');
+    console.log('  ✔ Chặn câu hỏi MCQ có ít hơn 2 lựa chọn khi xuất bản (400 Bad Request).');
 
-    // 1.6 MCQ có lựa chọn rỗng cả text lẫn imageUrl
+    // 1.6 MCQ có lựa chọn rỗng cả text lẫn imageUrl (khi xuất bản)
     const resMcqEmptyOpt = await fetch(`${baseUrl}/api/exams`, {
       method: 'POST',
       headers: {
@@ -163,6 +164,7 @@ async function runAdminExamStep1Tests() {
         code: `MCQ_EMPTY_${timestamp}`,
         title: 'Đề MCQ lựa chọn rỗng',
         hsk_level: 1,
+        status: 'PUBLISHED',
         sections: [
           {
             section_type: 'READING',
@@ -186,8 +188,8 @@ async function runAdminExamStep1Tests() {
         ],
       }),
     });
-    assert.strictEqual(resMcqEmptyOpt.status, 400, 'Lựa chọn rỗng phải trả về 400');
-    console.log('  ✔ Chặn câu hỏi MCQ có lựa chọn rỗng cả text và hình ảnh (400 Bad Request).');
+    assert.strictEqual(resMcqEmptyOpt.status, 400, 'Lựa chọn rỗng khi xuất bản phải trả về 400');
+    console.log('  ✔ Chặn câu hỏi MCQ có lựa chọn rỗng cả text và hình ảnh khi xuất bản (400 Bad Request).');
 
     // 1.7 MCQ có correct_answer không khớp key nào
     const resMcqInvalidAns = await fetch(`${baseUrl}/api/exams`, {

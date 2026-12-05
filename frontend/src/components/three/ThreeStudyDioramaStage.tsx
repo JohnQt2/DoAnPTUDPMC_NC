@@ -578,12 +578,35 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
     // ══════════════════════════════════════════════════════════════════════════
     const tonesGroup = new THREE.Group();
     rootRig.add(tonesGroup);
+    const hasTonesScene = enabledScenes.includes(0);
+    const tonesDisposables: Array<{ dispose: () => void }> = [];
+    const toneColors = [0x157a57, 0xc41e3a, 0xb8860b, 0x2c2524];
+    const toneMeshes: Array<{
+      mesh: THREE.Mesh;
+      mat: THREE.MeshStandardMaterial;
+      baseZ: number;
+      curve: THREE.CatmullRomCurve3;
+    }> = [];
+    const waveBars: Array<{
+      u: number;
+      x: number;
+      barMesh: THREE.Mesh;
+      barMat: THREE.MeshStandardMaterial;
+      capMesh: THREE.Mesh;
+      currentY: number;
+    }> = [];
+    const pitchOrbGroup = new THREE.Group();
+    let orbMat: THREE.MeshStandardMaterial | null = null;
+    let haloRing1: THREE.Mesh | null = null;
+    let haloRing2: THREE.Mesh | null = null;
 
+    if (hasTonesScene) {
     const brassStageMat = new THREE.MeshStandardMaterial({
       color: 0xc89d42,
       metalness: 0.78,
       roughness: 0.26,
     });
+    tonesDisposables.push(brassStageMat);
 
     // Architectural Base Plinth & Side Bridge Pillars (Guqin acoustic resonator bridge)
     const plinthGeo = new THREE.BoxGeometry(4.45, 0.08, 0.56);
@@ -592,17 +615,20 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
       metalness: 0.2,
       roughness: 0.42,
     });
+    tonesDisposables.push(plinthGeo, plinthMat);
     const plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
     plinthMesh.position.set(0, -1.36, 0);
     tonesGroup.add(plinthMesh);
 
     const plinthGoldTrimGeo = new THREE.BoxGeometry(4.52, 0.025, 0.6);
+    tonesDisposables.push(plinthGoldTrimGeo);
     const plinthGoldTrim = new THREE.Mesh(plinthGoldTrimGeo, brassStageMat);
     plinthGoldTrim.position.set(0, -1.31, 0);
     tonesGroup.add(plinthGoldTrim);
 
     // Left & Right Vertical Pitch Scale Posts (Cao độ 1 → 5)
     const postGeo = new THREE.CylinderGeometry(0.026, 0.026, 2.55, 16);
+    tonesDisposables.push(postGeo);
     [-2.14, 2.14].forEach((px) => {
       const post = new THREE.Mesh(postGeo, brassStageMat);
       post.position.set(px, -0.05, -0.18);
@@ -618,6 +644,7 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
       opacity: isLight ? 0.28 : 0.22,
     });
     const pegGeo = new THREE.SphereGeometry(0.042, 14, 14);
+    tonesDisposables.push(railGeo, railMat, pegGeo);
     [-1.04, -0.52, 0, 0.52, 1.04].forEach((ry) => {
       const r = new THREE.Mesh(railGeo, railMat);
       r.position.set(0, ry, -0.18);
@@ -660,14 +687,6 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
       ]),
     ];
 
-    const toneColors = [0x157a57, 0xc41e3a, 0xb8860b, 0x2c2524];
-    const toneMeshes: Array<{
-      mesh: THREE.Mesh;
-      mat: THREE.MeshStandardMaterial;
-      baseZ: number;
-      curve: THREE.CatmullRomCurve3;
-    }> = [];
-
     toneCurves.forEach((curve, idx) => {
       const tubeGeo = new THREE.TubeGeometry(curve, 72, 0.058, 20, false);
       const mat = new THREE.MeshStandardMaterial({
@@ -688,14 +707,7 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
     const BAR_COUNT = 28;
     const barGeo = new THREE.CylinderGeometry(0.036, 0.036, 1, 16);
     const capGeo = new THREE.SphereGeometry(0.052, 16, 16);
-    const waveBars: Array<{
-      u: number;
-      x: number;
-      barMesh: THREE.Mesh;
-      barMat: THREE.MeshStandardMaterial;
-      capMesh: THREE.Mesh;
-      currentY: number;
-    }> = [];
+    tonesDisposables.push(barGeo, capGeo);
 
     for (let i = 0; i < BAR_COUNT; i++) {
       const u = i / (BAR_COUNT - 1);
@@ -722,11 +734,10 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
     }
 
     // Luminous Travelling Pitch Orb + Dual Gyroscopic Sonic Halo Rings
-    const pitchOrbGroup = new THREE.Group();
     tonesGroup.add(pitchOrbGroup);
 
     const orbGeo = new THREE.SphereGeometry(0.145, 28, 28);
-    const orbMat = new THREE.MeshStandardMaterial({
+    orbMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.16,
       metalness: 0.15,
@@ -737,13 +748,15 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
     pitchOrbGroup.add(pitchOrb);
 
     const haloRing1Geo = new THREE.TorusGeometry(0.24, 0.014, 14, 48);
-    const haloRing1 = new THREE.Mesh(haloRing1Geo, brassStageMat);
+    haloRing1 = new THREE.Mesh(haloRing1Geo, brassStageMat);
     pitchOrbGroup.add(haloRing1);
 
     const haloRing2Geo = new THREE.TorusGeometry(0.32, 0.009, 12, 48);
-    const haloRing2 = new THREE.Mesh(haloRing2Geo, brassStageMat);
+    haloRing2 = new THREE.Mesh(haloRing2Geo, brassStageMat);
     haloRing2.rotation.x = Math.PI / 2.4;
     pitchOrbGroup.add(haloRing2);
+    tonesDisposables.push(orbGeo, orbMat, haloRing1Geo, haloRing2Geo);
+    }
 
     // ══════════════════════════════════════════════════════════════════════════
     // SCENE 1: REFINED TIANZIGE MATTE PORCELAIN & WALNUT CALLIGRAPHY SLAB
@@ -1203,7 +1216,7 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
       rootRig.rotation.y += (dragRotY - rootRig.rotation.y) * Math.min(1, dt * 8);
       rootRig.rotation.x += (dragRotX - rootRig.rotation.x) * Math.min(1, dt * 8);
 
-      if (tonesGroup.visible) {
+      if (hasTonesScene && tonesGroup.visible && toneMeshes.length > 0 && orbMat && haloRing1 && haloRing2) {
         const activeToneIdx = Math.min(3, Math.max(0, st.activeToneIdx));
         const activeTone = toneMeshes[activeToneIdx] || toneMeshes[0];
         const activeColor = new THREE.Color(toneColors[activeToneIdx]);
@@ -1337,25 +1350,12 @@ export const ThreeStudyDioramaStage: React.FC<ThreeStudyDioramaStageProps> = ({
       tabletMatRef.current = null;
       tabletBackMatRef.current = null;
 
-      plinthGeo.dispose();
-      plinthMat.dispose();
-      plinthGoldTrimGeo.dispose();
-      postGeo.dispose();
-      pegGeo.dispose();
-      railGeo.dispose();
-      railMat.dispose();
-      barGeo.dispose();
-      capGeo.dispose();
+      tonesDisposables.forEach((d) => d.dispose());
       waveBars.forEach((wb) => wb.barMat.dispose());
       toneMeshes.forEach((tm) => {
         tm.mesh.geometry.dispose();
         tm.mat.dispose();
       });
-      orbGeo.dispose();
-      orbMat.dispose();
-      haloRing1Geo.dispose();
-      haloRing2Geo.dispose();
-      brassStageMat.dispose();
       tabletGeo.dispose();
       tabletFaceMat.map?.dispose();
       tabletFaceMat.dispose();

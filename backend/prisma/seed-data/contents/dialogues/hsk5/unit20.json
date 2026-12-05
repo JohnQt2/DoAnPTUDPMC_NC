@@ -1,0 +1,44 @@
+[
+  {
+    "dialogue_id": "hsk5_unit20_dialogue01",
+    "title": "Sạp truyện tranh thiếu nhi",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk5_unit20_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "小人书，是一种以书的形式出版的连环画。在二十世纪五六十年代，那时候生活很单调，没有网络，没有动画片，读小人书是儿童最主要的娱乐之一。不仅小孩子爱看，还有无数的青少年和大人也爱看。",
+        "pinyin": "Xiǎorénshū, shì yì zhǒng yǐ shū de xíngshì chūbǎn de liánhuánhuà. Zài èrshí shìjì wǔ-liùshí niándài, nà shíhou shēnghuó hěn dāndiào, méiyǒu wǎngluò, méiyǒu dònghuàpiàn, dú xiǎorénshū shì értóng zuì zhǔyào de yúlè zhī yī. Bùjǐn xiǎo háizi ài kàn, hái yǒu wúshù de qīng-shàonián hé dàren yě ài kàn.",
+        "meaning": "Truyện tranh thiếu nhi (tiểu nhân thư) là một loại truyện tranh liên hoàn được xuất bản dưới hình thức sách. Vào những năm 50, 60 của thế kỷ XX, hồi đó cuộc sống rất đơn điệu, không có mạng internet, không có phim hoạt hình, đọc truyện tranh thiếu nhi là một trong những thú vui giải trí chủ yếu nhất của trẻ em. Không chỉ trẻ nhỏ thích xem, mà còn có vô số thanh thiếu niên và người lớn cũng thích xem."
+      },
+      {
+        "turn_id": "hsk5_unit20_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "随着小人书的流行，出现了从事租书业务的小人书摊，这对于那些想看又买不起书的人来说，只用很少的钱就能看一本，毫无疑问是件大好事。",
+        "pinyin": "Suízhe xiǎorénshū de liúxíng, chūxiàn le cóngshì zūshū yèwù de xiǎorénshūtān, zhè duìyú nàxiē xiǎng kàn yòu mǎibuqǐ shū de rén lái shuō, zhǐ yòng hěn shǎo de qián jiù néng kàn yì běn, háowú yíwèn shì jiàn dà hǎoshì.",
+        "meaning": "Cùng với sự thịnh hành của truyện tranh thiếu nhi, những sạp truyện tranh làm dịch vụ cho thuê sách đã xuất hiện; điều này đối với những người muốn xem nhưng lại không mua nổi sách mà nói, chỉ cần bỏ ra rất ít tiền là có thể đọc được một cuốn, không nghi ngờ gì chính là một chuyện tốt lớn."
+      },
+      {
+        "turn_id": "hsk5_unit20_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "记得小时候，我家附近就有个小人书摊，就是一进街口靠墙的一个小棚子，里面用几块砖头支着粗糙的木头板子供人们坐着看书。棚子里有一张床板摆着各种题材的小人书，墙边还拉了几根绳子，一本本书翻开搭在上面，五颜六色的，很好看。为了减少损坏程度，每本小人书都用牛皮纸加了层封皮，封皮上用毛笔写上书名，整齐漂亮的毛笔字能充分地显示出书摊主人的文化水平。摊主是位上了年纪、身材瘦小的老人，总是穿着一件灰色长衫，静静地坐在一边，陪着看书的人们。",
+        "pinyin": "Jìde xiǎoshíhou, wǒ jiā fùjìn jiù yǒu ge xiǎorénshūtān, jiùshì yí jìn jiēkǒu kào qiáng de yí ge xiǎo péngzi, lǐmiàn yòng jǐ kuài zhuāntóu zhīzhe cūcāo de mùtou bǎnzi gōng rénmen zuòzhe kànshū. Péngzi lǐ yǒu yì zhāng chuángbǎn bǎizhe gèzhǒng tícái de xiǎorénshū, qiáng biān hái lā le jǐ gēn shéngzi, yì běnběn shū fānkāi dā zài shàngmiàn, wǔyán-liùsè de, hěn hǎokàn. Wèile jiǎnshǎo sǔnhuài chéngdù, měi běn xiǎorénshū dōu yòng niúpízhǐ jiā le céng fēngpí, fēngpí shang yòng máobǐ xiěshàng shūmíng, zhěngqí piàoliang de máobǐzì néng chōngfèn de xiǎnshì chū shūtān zhǔrén de wénhuà shuǐpíng. Tānzhǔ shì wèi shàng le niánji, shēncái shòuxiǎo de lǎorén, zǒngshì chuānzhe yí jiàn huīsè chángshān, jìngjìng de zuò zài yìbiān, péizhe kànshū de rénmen.",
+        "meaning": "Nhớ hồi còn nhỏ, gần nhà tôi có một sạp truyện tranh thiếu nhi, đó chỉ là một cái lều nhỏ tựa vào tường ngay đầu ngõ, bên trong dùng mấy viên gạch kê những tấm ván gỗ thô ráp cho mọi người ngồi đọc sách. Trong lều có một tấm ván giường bày đủ các đề tài truyện tranh khác nhau, bên tường còn giăng mấy sợi dây thừng, từng cuốn từng cuốn sách được lật mở vắt lên trên đó, đủ mọi màu sắc, trông rất đẹp mắt. Để giảm bớt mức độ hư hỏng, mỗi cuốn truyện tranh đều được bọc thêm một lớp bìa bằng giấy xi măng, trên bìa dùng bút lông viết tên sách, những nét chữ bút lông ngay ngắn xinh đẹp có thể thể hiện đầy đủ trình độ văn hóa của chủ sạp sách. Chủ sạp là một ông lão đã có tuổi, dáng người gầy nhỏ, luôn mặc một chiếc áo dài màu xám, lặng lẽ ngồi một bên, bầu bạn cùng những người đang đọc sách."
+      },
+      {
+        "turn_id": "hsk5_unit20_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "在这里看书的人大部分是附近住户的孩子，也有一些喜欢小人书的成人。租借小人书很便宜，在摊里看，每册1分钱，选好书坐下就看，看完连书带钱交给摊主；假如借走回家看，则每本每天2分钱，挑好书后交给摊主，摊主仔细地将租书人的姓名、地址和所借小人书的书名登记在本子上，收了租金就可以拿走了，第二天还书时再把记录一个一个地画掉，还书手续就算是办理好了。印象中似乎没有什么押金，全凭信用。我每天放学回家总要经过这家书摊，都要进去看看。",
+        "pinyin": "Zài zhèlǐ kànshū de rén dàbùfen shì fùjìn zhùhù de háizi, yě yǒu yìxiē xǐhuan xiǎorénshū de chéngrén. Zūjiè xiǎorénshū hěn piányi, zài tān lǐ kàn, měi cè yì fēn qián, xuǎnhǎo shū zuòxià jiù kàn, kànwán lián shū dài qián jiāogěi tānzhǔ; jiǎrú jièzǒu huíjiā kàn, zé měi běn měitiān liǎng fēn qián, tiāohǎo shū hòu jiāogěi tānzhǔ, tānzhǔ zǐxì de jiāng zūshūrén de xìngmíng, dìzhǐ hé suǒ jiè xiǎorénshū de shūmíng dēngjì zài běnzi shang, shōu le zūjīn jiù kěyǐ názǒu le, dì-èr tiān huánshū shí zài bǎ jìlù yí ge yí ge de huàdiào, huánshū shǒuxù jiù suànshì bànlǐ hǎo le. Yìnxiàng zhōng sìhū méiyǒu shénme yājīn, quán píng xìnyòng. Wǒ měitiān fàngxué huíjiā zǒng yào jīngguò zhè jiā shūtān, dōu yào jìnqù kànkan.",
+        "meaning": "Người đọc sách ở đây phần lớn là trẻ con của các hộ dân lân cận, cũng có một số người lớn thích truyện tranh thiếu nhi. Thuê truyện tranh rất rẻ, đọc tại sạp thì mỗi cuốn 1 xu, chọn xong sách ngồi xuống là đọc, đọc xong đưa cả sách lẫn tiền cho chủ sạp; nếu mượn mang về nhà đọc thì mỗi cuốn mỗi ngày 2 xu, chọn xong sách đưa cho chủ sạp, chủ sạp cẩn thận ghi họ tên, địa chỉ của người thuê và tên cuốn truyện tranh được mượn vào sổ, thu tiền thuê xong là có thể mang đi, ngày hôm sau lúc trả sách lại gạch bỏ từng dòng ghi chép đi, thủ tục trả sách coi như đã làm xong. Trong ký ức của tôi dường như chẳng có tiền đặt cọc gì cả, hoàn toàn dựa vào chữ tín. Mỗi ngày tan học về nhà tôi luôn đi ngang qua sạp sách này và lần nào cũng vào xem một chút."
+      },
+      {
+        "turn_id": "hsk5_unit20_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "然而，这种影响了数代人的小人书，如今只能在北京的潘家园、护国寺等地的旧书摊上找到，一些印刷精美、有特色的作品则身价大涨，成了收藏品，甚至进了博物馆。小人书和小人书摊已成为历史的记忆。",
+        "pinyin": "Rán'ér, zhè zhǒng yǐngxiǎng le shù dài rén de xiǎorénshū, rújīn zhǐ néng zài Běijīng de Pānjiāyuán, Hùguósì děng dì de jiùshūtān shang zhǎodào, yìxiē yìnshuā jīngměi, yǒu tèsè de zuòpǐn zé shēnjià dà zhǎng, chéng le shōucángpǐn, shènzhì jìn le bówùguǎn. Xiǎorénshū hé xiǎorénshūtān yǐ chéngwéi lìshǐ de jìyì.",
+        "meaning": "Tuy nhiên, loại truyện tranh thiếu nhi từng ảnh hưởng đến bao thế hệ này, ngày nay chỉ có thể tìm thấy ở những sạp sách cũ tại Phan Gia Viên, Hộ Quốc Tự ở Bắc Kinh; một số tác phẩm in ấn tinh xảo, mang nét đặc sắc riêng thì giá trị tăng vọt, trở thành vật phẩm sưu tầm, thậm chí còn được đưa vào viện bảo tàng. Truyện tranh thiếu nhi và những sạp truyện tranh đã trở thành ký ức của lịch sử."
+      }
+    ]
+  }
+]

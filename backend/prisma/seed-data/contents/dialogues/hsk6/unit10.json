@@ -1,0 +1,51 @@
+[
+  {
+    "dialogue_id": "hsk6_unit10_dialogue01",
+    "title": "Thức ăn Trung Quốc trong xu thế toàn cầu hóa",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit10_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "任何一个民族的饮食都不仅仅为饮食，它蕴藏着这个民族的精神与特征，传达着这个民族的文化传统。中国的饮食文化历经几千年，始终具有魅力，是因为它不仅民族特性鲜明，而且善于吸收不同国家、不同区域、不同民族的优异之处，以至辉煌至今。",
+        "pinyin": "Rènhé yí ge mínzú de yǐnshí dōu bù jǐnjǐn wèi yǐnshí, tā yùncángzhe zhège mínzú de jīngshén yǔ tèzhēng, chuándázhe zhège mínzú de wénhuà chuántǒng. Zhōngguó de yǐnshí wénhuà lìjīng jǐ qiān nián, shǐzhōng jùyǒu mèilì, shì yīnwèi tā bùjǐn mínzú tèxìng xiānmíng, érqiě shànyú xīshōu bùtóng guójiā, bùtóng qūyù, bùtóng mínzú de yōuyì zhī chù, yǐzhì huīhuáng zhìjīn.",
+        "meaning": "Ẩm thực của bất kỳ dân tộc nào cũng không chỉ đơn thuần là chuyện ăn uống, nó còn ẩn chứa tinh thần và đặc trưng của dân tộc đó, truyền tải truyền thống văn hóa của dân tộc ấy. Văn hóa ẩm thực Trung Quốc trải qua hàng nghìn năm lịch sử mà vẫn luôn giữ được sức hút, là bởi nó không chỉ mang đặc tính dân tộc rõ nét, mà còn khéo léo tiếp thu những điểm ưu việt của các quốc gia, khu vực và dân tộc khác nhau, để rồi rực rỡ huy hoàng cho đến tận ngày nay."
+      },
+      {
+        "turn_id": "hsk6_unit10_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "中国文化的核心是一个“和”字。“和”包含“中和”“和谐”之意。“中和”的意思就是折中、调和性质不同的事物。",
+        "pinyin": "Zhōngguó wénhuà de héxīn shì yí ge “hé” zì. “Hé” bāohán “zhōnghé” “héxié” zhī yì. “Zhōnghé” de yìsi jiùshì zhézhōng, tiáohé xìngzhì bùtóng de shìwù.",
+        "meaning": "Cốt lõi của văn hóa Trung Quốc nằm ở một chữ “Hòa”. Chữ “Hòa” bao hàm ý nghĩa của “trung hòa” và “hài hòa”. “Trung hòa” có nghĩa là dung hòa, điều hòa những sự vật có tính chất khác nhau."
+      },
+      {
+        "turn_id": "hsk6_unit10_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "原本中华饮食中的大量食物来自辽阔的土地，高山上的飞禽走兽，湖泊、小溪中的一条鱼，丘陵上种植的一棵菜，经过精心构思，巧妙烹饪，即便仅为一餐素食，也可以让你尽享人间美味。汉唐以后，中亚及东南亚的食物进入了中华饮食体系，极大地丰富了中国食物的品种；近代，西方饮食思想与方式得到认可，具有现代特征的中华饮食形态逐渐形成。",
+        "pinyin": "Yuánběn Zhōnghuá yǐnshí zhōng de dàliàng shíwù láizì liáokuò de tǔdì, gāoshān shang de fēiqín-zǒushòu, húpō, xiǎoxī zhōng de yì tiáo yú, qiūlíng shang zhòngzhí de yì kē cài, jīngguò jīngxīn gòusī, qiǎomiào pēngrèn, jíbiàn jǐn wèi yì cān sùshí, yě kěyǐ ràng nǐ jìnxiǎng rénjiān měiwèi. Hàn Táng yǐhòu, Zhōngyà jí Dōngnányà de shíwù jìnrù le Zhōnghuá yǐnshí tǐxì, jídà de fēngfù le Zhōngguó shíwù de pǐnzhǒng; jìndài, Xīfāng yǐnshí sīxiǎng yǔ fāngshì dédào rènkě, jùyǒu xiàndài tèzhēng de Zhōnghuá yǐnshí xíngtài zhújiàn xíngchéng.",
+        "meaning": "Vốn dĩ phần lớn thực phẩm trong ẩm thực Trung Hoa đều bắt nguồn từ vùng đất đai bao la rộng lớn: chim bay thú chạy trên núi cao, con cá dưới hồ nước hay khe suối nhỏ, ngọn rau trồng trên đồi núi; qua sự sắp đặt công phu và chế biến khéo léo, cho dù chỉ là một bữa cơm chay cũng có thể khiến bạn tận hưởng hết mỹ vị nhân gian. Sau thời Hán - Đường, thực phẩm từ Trung Á và Đông Nam Á du nhập vào hệ thống ẩm thực Trung Hoa, làm phong phú vượt bậc chủng loại thức ăn của Trung Quốc; thời cận đại, tư tưởng và phương thức ăn uống phương Tây được chấp nhận, hình thái ẩm thực Trung Hoa mang đặc trưng hiện đại dần dần được hình thành."
+      },
+      {
+        "turn_id": "hsk6_unit10_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "在食材栽培方面，中华饮食坚持以本国产物为基本原料，同时合理引进、培育外来品种，比如咖啡、柠檬、芒果等，凡是历史不够悠久的外来食品，人们一般从食物名称上就能立即清晰地分辨出它的洋身份。至于中餐中使用频率最高的葱、姜、蒜等调料，因其进入中华饮食年代久远，许多中国人甚至把它当成了正宗的中国食材。在加工过程中，中国人照样可以用中国方式烹饪外来食材，使它美味诱人。而这一切得力于中国人能够充分认识异域食物的内在价值，以开放性的思维和灵感，创新式地把外来食物改变为中国饮食成分。",
+        "pinyin": "Zài shícái zāipéi fāngmiàn, Zhōnghuá yǐnshí jiānchí yǐ běnguó chǎnwù wéi jīběn yuánliào, tóngshí hélǐ yǐnjìn, péiyù wàilái pǐnzhǒng, bǐrú kāfēi, níngméng, mángguǒ děng, fánshì lìshǐ búgòu yōujiǔ de wàilái shípǐn, rénmen yìbān cóng shíwù míngchēng shang jiù néng lìjí qīngxī de fēnbiàn chū tā de yáng shēnfèn. Zhìyú Zhōngcān zhōng shǐyòng pínlǜ zuì gāo de cōng, jiāng, suàn děng tiáoliào, yīn qí jìnrù Zhōnghuá yǐnshí niándài jiǔyuǎn, xǔduō Zhōngguórén shènzhì bǎ tā dàngchéng le zhèngzōng de Zhōngguó shícái. Zài jiāgōng guòchéng zhōng, Zhōngguórén zhàoyàng kěyǐ yòng Zhōngguó fāngshì pēngrèn wàilái shícái, shǐ tā měiwèi yòurén. Ér zhè yíqiè délì yú Zhōngguórén nénggòu chōngfèn rènshi yìyù shíwù de nèizài jiàzhí, yǐ kāifàngxìng de sīwéi hé línggǎn, chuàngxīnshì de bǎ wàilái shíwù gǎibiàn wéi Zhōngguó yǐnshí chéngfèn.",
+        "meaning": "Về phương diện trồng trọt nguyên liệu, ẩm thực Trung Hoa kiên trì lấy sản vật trong nước làm nguyên liệu cơ bản, đồng thời du nhập và gây giống hợp lý các chủng loại ngoại lai, ví dụ như cà phê, chanh vàng, xoài...; phàm là những thực phẩm ngoại nhập có lịch sử chưa đủ lâu đời, mọi người thường chỉ cần nhìn tên gọi món ăn là có thể lập tức phân biệt rõ nguồn gốc nước ngoài của nó. Còn đối với các gia vị được sử dụng với tần suất cao nhất trong món Trung như hành, gừng, tỏi, do chúng du nhập vào ẩm thực Trung Hoa từ rất lâu đời nên nhiều người Trung Quốc thậm chí còn coi chúng là nguyên liệu chính gốc của Trung Quốc. Trong quá trình chế biến, người Trung Quốc vẫn có thể nấu nướng nguyên liệu ngoại nhập theo phong cách Trung Hoa, khiến chúng trở nên thơm ngon hấp dẫn. Tất cả điều này có được là nhờ người Trung Quốc có thể nhận thức đầy đủ giá trị nội tại của món ăn xứ lạ, với tư duy cởi mở và nguồn cảm hứng sáng tạo, khéo léo biến đổi thực phẩm ngoại lai thành một phần của ẩm thực Trung Hoa."
+      },
+      {
+        "turn_id": "hsk6_unit10_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "在就餐方式上，中华饮食文化同样显示着不排斥异域文化的态度，比如中餐“合餐制”的形成。先秦至唐代，中国采用分餐方式就餐。南北朝时期，一种可随意折叠起来、称作胡床的坐具和一种较大的餐桌开始在中原地区流行，这些器具的推广，打破了跪坐而食的局限，形成了围坐合餐的形式。当然，对“合餐制”的全面接受与文化认同，根本上与“和”文化是相通的。",
+        "pinyin": "Zài jiùcān fāngshì shang, Zhōnghuá yǐnshí wénhuà tóngyàng xiǎnshìzhe bù páichì yìyù wénhuà de tàidu, bǐrú Zhōngcān “hécānzhì” de xíngchéng. Xiān-Qín zhì Tángdài, Zhōngguó cǎiyòng fēncān fāngshì jiùcān. Nánběicháo shíqī, yì zhǒng kě suíyì zhédié qǐlái, chēngzuò húchuáng de zuòjù hé yì zhǒng jiàodà de cānzhuō kāishǐ zài Zhōngyuán dìqū liúxíng, zhèxiē qìjù de tuīguǎng, dǎpò le guìzuò ér shí de júxiàn, xíngchéng le wéizuò hécān de xíngshì. Dāngrán, duì “hécānzhì” de quánmiàn jiēshòu yǔ wénhuà rèntóng, gēnběn shang yǔ “hé” wénhuà shì xiāngtōng de.",
+        "meaning": "Về phương thức dùng bữa, văn hóa ẩm thực Trung Hoa cũng thể hiện thái độ không bài xích văn hóa ngoại lai, ví dụ như sự hình thành của chế độ “ăn chung mâm” (hợp xan chế) trong bữa ăn Trung Quốc. Từ thời Tiên Tần đến đời Đường, Trung Quốc áp dụng hình thức chia phần ăn riêng. Thời Nam Bắc triều, một loại ghế ngồi có thể xếp gọn tùy ý gọi là “hồ sàng” cùng với một loại bàn ăn cỡ lớn bắt đầu thịnh hành ở vùng Trung Nguyên; việc phổ biến các vật dụng này đã phá vỡ giới hạn của lối ngồi quỳ ăn uống, hình thành nên hình thức quây quần ăn chung một mâm. Dĩ nhiên, sự đón nhận toàn diện và đồng thuận văn hóa đối với “chế độ ăn chung” về căn bản cũng tương thông với văn hóa chữ “Hòa”."
+      },
+      {
+        "turn_id": "hsk6_unit10_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "可以说，中华饮食文化自诞生之日起，就面向世界，边继承，边改革，不断引进新元素，这也是其充满活力的奥秘所在。",
+        "pinyin": "Kěyǐ shuō, Zhōnghuá yǐnshí wénhuà zì dànshēng zhī rì qǐ, jiù miànxiàng shìjiè, biān jìchéng, biān gǎigé, búduàn yǐnjìn xīn yuánsù, zhè yě shì qí chōngmǎn huólì de àomì suǒzài.",
+        "meaning": "Có thể nói, văn hóa ẩm thực Trung Hoa ngay từ ngày mới ra đời đã hướng ra thế giới, vừa kế thừa vừa cải cách, không ngừng du nhập những yếu tố mới mẻ, và đây cũng chính là bí quyết giúp nền ẩm thực ấy luôn tràn đầy sức sống."
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "dialogue_id": "hsk6_unit29_dialogue01",
+    "title": "Bản ghi nhớ về tiếng cười",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn01",
+        "speaker": "Narrator",
+        "hanzi": "（一）大脑能“听”出笑声的真假",
+        "pinyin": "(Yī) Dànǎo néng “tīng” chū xiàoshēng de zhēnjiǎ",
+        "meaning": "(1) Đại não có thể “nghe” ra thật giả của tiếng cười"
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn02",
+        "speaker": "Narrator",
+        "hanzi": "真是岂有此理，难道我们听到庸俗、不上档次的笑话假笑两声、敷衍一下也不可以吗？可是，好像确实不行。诸位，如果你不想难堪，不想让别人发现你发出的是虚伪、违背心意的笑声，你可以回避，可以不表态，可以把话题岔开，可以装聋装哑，但不要画蛇添足，违心地笑。因为只要你笑，不管你多机灵，不管你掩饰得多么周密，别人都能看出你的笑是真心实意，还是虚情假意、装模作样。有人不禁要问，人是通过什么途径识别“笑”背后的真实情感呢？研究者发现，我们在听到发自内心的笑声和虚假的笑声时，大脑会呈现出完全不同的反应。",
+        "pinyin": "Zhēn shì qǐyǒucǐlǐ, nándào wǒmen tīngdào yōngsú, bú shàng dàngcì de xiàohua jiǎxiào liǎng shēng, fūyǎn yíxià yě bù kěyǐ ma? Kěshì, hǎoxiàng quèshí bù xíng. Zhūwèi, rúguǒ nǐ bù xiǎng nánkān, bù xiǎng ràng biérén fāxiàn nǐ fāchū de shì xūwěi, wéibèi xīnyì de xiàoshēng, nǐ kěyǐ huíbì, kěyǐ bù biǎotài, kěyǐ bǎ huàtí chàkāi, kěyǐ zhuānglóng-zhuāngyǎ, dàn búyào huàshé-tiānzú, wéixīn de xiào. Yīnwèi zhǐyào nǐ xiào, bùguǎn nǐ duō jīling, bùguǎn nǐ yǎnshì de duōme zhōumì, biérén dōu néng kànchū nǐ de xiào shì zhēnxīn-shíyì, háishi xūqíng-jiǎyì, zhuāngmú-zuòyàng. Yǒurén bùjīn yào wèn, rén shì tōngguò shénme tújìng shíbié “xiào” bèihòu de zhēnshí qínggǎn ne? Yánjiūzhě fāxiàn, wǒmen zài tīngdào fāzì nèixīn de xiàoshēng hé xūjiǎ de xiàoshēng shí, dànǎo huì chéngxiàn chū wánquán bùtóng de fǎnyìng.",
+        "meaning": "Thật là vô lý hết sức, lẽ nào khi nghe những câu chuyện cười tầm thường, kém sang, chúng ta cười gượng hai tiếng, cho qua chuyện một chút cũng không được sao? Thế nhưng, dường như đúng là không được thật. Các vị ạ, nếu bạn không muốn lâm vào cảnh khó xử, không muốn để người khác phát hiện ra tiếng cười mình phát ra là giả dối, trái với lòng mình, bạn có thể né tránh, có thể không bày tỏ thái độ, có thể lái chủ đề sang hướng khác, có thể giả câm giả điếc, nhưng đừng vẽ rắn thêm chân, cười một cách gượng gạo trái lòng. Bởi vì chỉ cần bạn cười, bất kể bạn lanh lợi đến đâu, bất kể bạn che đậy chu đáo đến mức nào, người khác đều có thể nhìn ra nụ cười của bạn là chân thành thật dạ, hay là giả nhân giả nghĩa, làm bộ làm tịch. Có người không khỏi thắc mắc, con người nhận biết cảm xúc thật sự đằng sau “nụ cười” thông qua con đường nào? Các nhà nghiên cứu phát hiện ra rằng, khi chúng ta nghe thấy tiếng cười xuất phát từ tận đáy lòng và tiếng cười giả tạo, đại não sẽ biểu hiện ra những phản ứng hoàn toàn khác nhau."
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn03",
+        "speaker": "Narrator",
+        "hanzi": "假笑声会激活大脑中用于破译情感信息的特定区域，同时大脑会自动分析假笑的缘故，假笑者想隐瞒什么，以及假笑者的意向；诚挚的笑声则会激活大脑中与快乐和积极情绪相关的区域。为了证实这一理论，一丝不苟的研究者让志愿者倾听网站视频中的笑声，同时记录他们大脑的反应，并将志愿者听到真笑与假笑时大脑的反应做对比。测试结果一目了然，志愿者在预先未被告知测试目的的情况下，仅凭直觉就能准确地分辨出假笑声。天呀，人的大脑中竟然深藏着一双能够探测他人喜悦之情真伪的眼睛！",
+        "pinyin": "Jiǎxiàoshēng huì jīhuó dànǎo zhōng yòngyú pòyì qínggǎn xìnxī de tèdìng qūyù, tóngshí dànǎo huì zìdòng fēnxī jiǎxiào de yuángù, jiǎxiàozhě xiǎng yǐnmán shénme, yǐjí jiǎxiàozhě de yìxiàng; chéngzhì de xiàoshēng zé huì jīhuó dànǎo zhōng yǔ kuàilè hé jījí qíngxù xiāngguān de qūyù. Wèile zhèngshí zhè yì lǐlùn, yìsī-bùgǒu de yánjiūzhě ràng zhìyuànzhě qīngtīng wǎngzhàn shìpín zhōng de xiàoshēng, tóngshí jìlù tāmen dànǎo de fǎnyìng, bìng jiāng zhìyuànzhě tīngdào zhēnxiào yǔ jiǎxiào shí dànǎo de fǎnyìng zuò duìbǐ. Cèshì jiéguǒ yímù-liǎorán, zhìyuànzhě zài yùxiān wèi bèi gàozhī cèshì mùdì de qíngkuàng xià, jǐn píng zhíjué jiù néng zhǔnquè de fēnbiàn chū jiǎxiàoshēng. Tiān ya, rén de dànǎo zhōng jìngrán shēncángzhe yì shuāng nénggòu tàncè tārén xǐyuè zhī qíng zhēnwěi de yǎnjing!",
+        "meaning": "Tiếng cười giả sẽ kích hoạt vùng đặc biệt trong đại não dùng để giải mã thông tin cảm xúc, đồng thời đại não sẽ tự động phân tích nguyên nhân của tiếng cười giả, kẻ cười giả đang muốn che giấu điều gì, cũng như ý đồ của kẻ cười giả; còn tiếng cười chân thành sẽ kích hoạt vùng liên quan đến niềm vui và cảm xúc tích cực trong đại não. Để chứng thực lý thuyết này, các nhà nghiên cứu tỉ mỉ cẩn trọng đã cho các tình nguyện viên lắng nghe tiếng cười trong các video trên mạng, đồng thời ghi lại phản ứng đại não của họ, và đem phản ứng của đại não khi tình nguyện viên nghe tiếng cười thật với tiếng cười giả ra so sánh. Kết quả thử nghiệm rõ như ban ngày, trong tình huống không được thông báo trước về mục đích thí nghiệm, các tình nguyện viên chỉ dựa vào trực giác cũng có thể phân biệt chính xác tiếng cười giả. Trời ạ, trong đại não con người hóa ra lại ẩn giấu một đôi mắt có khả năng dò xét thật giả của niềm vui nơi người khác!"
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn04",
+        "speaker": "Narrator",
+        "hanzi": "研究者指出：“人类大脑对于笑声中所隐含的社会和情感信息非常敏感，这不完全是智商问题。当志愿者听到笑声时，会开启大脑中与心智相关的区域，从而获知他人的情感或精神状态，有些志愿者还动用了大脑中控制运动和感知的部分，进而更精准地提炼出真假笑声背后的信息。”",
+        "pinyin": "Yánjiūzhě zhǐchū: “Rénlèi dànǎo duìyú xiàoshēng zhōng suǒ yǐnhán de shèhuì hé qínggǎn xìnxī fēicháng mǐngǎn, zhè bù wánquán shì zhìshāng wèntí. Dāng zhìyuànzhě tīngdào xiàoshēng shí, huì kāiqǐ dànǎo zhōng yǔ xīnzhì xiāngguān de qūyù, cóng'ér huòzhī tārén de qínggǎn huò jīngshén zhuàngtài, yǒuxiē zhìyuànzhě hái dòngyòng le dànǎo zhōng kòngzhì yùndòng hé gǎnzhī de bùfen, jìn'ér gèng jīngzhǔn de tíliàn chū zhēnjiǎ xiàoshēng bèihòu de xìnxī.”",
+        "meaning": "Nhà nghiên cứu chỉ ra rằng: “Đại não con người vô cùng nhạy cảm với những thông tin xã hội và cảm xúc ẩn chứa trong tiếng cười, điều này không hoàn toàn là vấn đề chỉ số thông minh. Khi tình nguyện viên nghe thấy tiếng cười, vùng liên quan đến tâm trí trong đại não sẽ được mở ra, từ đó nắm bắt được trạng thái cảm xúc hoặc tinh thần của người khác, một số tình nguyện viên còn huy động cả phần kiểm soát vận động và cảm giác trong đại não, qua đó chắt lọc chính xác hơn thông tin đằng sau tiếng cười thật giả.”"
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn05",
+        "speaker": "Narrator",
+        "hanzi": "（二）笑未必是最佳良药",
+        "pinyin": "(Èr) Xiào wèibì shì zuì jiā liángyào",
+        "meaning": "(2) Cười chưa chắc đã là liều thuốc tiên tốt nhất"
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn06",
+        "speaker": "Narrator",
+        "hanzi": "中国人喜欢听相声，因为它逗笑。",
+        "pinyin": "Zhōngguórén xǐhuan tīng xiàngsheng, yīnwèi tā dòuxiào.",
+        "meaning": "Người Trung Quốc thích nghe tấu hài, bởi vì nó gây cười."
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn07",
+        "speaker": "Narrator",
+        "hanzi": "“笑有益于健康”几乎得到了全世界的认可，“笑一笑十年少”“一笑解千愁”不仅被大家认可，甚至被一些人当作生活的座右铭。中国人深信开怀大笑也好，哈哈傻笑也罢，哪怕是私下里偷偷地笑，都会是生活中最通用，而且管用的治病良方。",
+        "pinyin": "“Xiào yǒuyì yú jiànkāng” jīhū dédào le quán shìjiè de rènkě, “xiào yi xiào shí nián shào” “yí xiào jiě qiān chóu” bùjǐn bèi dàjiā rènkě, shènzhì bèi yìxiē rén dàngzuò shēnghuó de zuòyòumíng. Zhōngguórén shēnxìn kāihuái dàxiào yě hǎo, hāhā shǎxiào yě bà, nǎpà shì sīxià lǐ tōutōu de xiào, dōu huì shì shēnghuó zhōng zuì tōngyòng, érqiě guǎnyòng de zhìbìng liángfāng.",
+        "meaning": "“Cười có lợi cho sức khỏe” gần như nhận được sự công nhận của toàn thế giới, “một nụ cười bằng mười thang thuốc bổ” hay “một nụ cười xua tan ngàn nỗi sầu” không chỉ được mọi người tán thành, mà thậm chí còn được một số người coi là phương châm sống. Người Trung Quốc tin sâu sắc rằng dù là cười sảng khoái hay cười ngây ngô ha hả, cho dù là cười thầm lén lút một mình, thì tất cả đều là phương thuốc chữa bệnh phổ biến và công hiệu nhất trong cuộc sống."
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn08",
+        "speaker": "Narrator",
+        "hanzi": "有研究证实，笑可以调节情绪，可以促进血液循环和腹肌收缩，100次捧腹大笑所吸收的氧气相当于用桨划船10分钟的吸氧量。有人做过这样的试验，开怀大笑一整天，可以燃烧掉2000卡路里，从而帮助消耗脂肪，减轻体重，同时，笑有助于缓解动脉硬化，有助于消除紧张感，这就是笑有利于健康的实质性的证据。",
+        "pinyin": "Yǒu yánjiū zhèngshí, xiào kěyǐ tiáojié qíngxù, kěyǐ cùjìn xuèyè xúnhuán hé fùjī shōusuō, yìbǎi cì pěngfù-dàxiào suǒ xīshōu de yǎngqì xiāngdāngyú yòng jiǎng huáchuán shí fēnzhōng de xīyǎngliàng. Yǒurén zuòguo zhèyàng de shìyàn, kāihuái dàxiào yì zhěng tiān, kěyǐ ránshāodiào liǎngqiān kǎlùlǐ, cóng'ér bāngzhù xiāohào zhīfáng, jiǎnqīng tǐzhòng, tóngshí, xiào yǒuzhù yú huǎnjiě dòngmài yìnghuà, yǒuzhù yú xiāochú jǐnzhānggǎn, zhè jiùshì xiào yǒulì yú jiànkāng de shízhìxìng de zhèngjù.",
+        "meaning": "Có nghiên cứu chứng minh rằng, cười có thể điều tiết cảm xúc, có thể thúc đẩy tuần hoàn máu và sự co bóp của cơ bụng, 100 lần cười ngặt nghẽo ôm bụng hấp thụ lượng oxy tương đương với lượng oxy hít vào khi chèo thuyền bằng mái chèo trong 10 phút. Có người từng làm thử nghiệm thế này: cười sảng khoái suốt cả một ngày có thể đốt cháy 2.000 calo, từ đó giúp tiêu hao mỡ thừa, giảm cân nặng; đồng thời, cười giúp làm dịu chứng xơ cứng động mạch, giúp xóa tan cảm giác căng thẳng, đây chính là những bằng chứng thực chất cho thấy tiếng cười có lợi cho sức khỏe."
+      },
+      {
+        "turn_id": "hsk6_unit29_dialogue01_turn09",
+        "speaker": "Narrator",
+        "hanzi": "然而，笑，真的是人生旅途中的最佳良药吗？答案似乎不是那么肯定。有研究人员表示，笑也不是有百益而无一害的，有时它还会产生副作用。有医生就碰到过这样的案例：有人在肆无忌惮地笑过后因心跳加速而昏迷，而大笑到“几乎笑破肚皮”可能会导致岔气，心脏不舒服，甚至损坏人体健康。新的研究结果对笑“有百益而无一害”的观点提出了挑战，似乎更倾向于笑不是坏事，但分寸要掌握得恰到好处。可是多数人还是深信，笑的是非无须探讨，任何形式的幽默，伤害风险都不高，其收益则是显而易见的，况且，真是好朋友在一起，高兴了，起起哄，或是遇到了开心事，哪里还顾得上斟酌分寸掌握得恰当不恰当呢？",
+        "pinyin": "Rán'ér, xiào, zhēnde shì rénshēng lǚtú zhōng de zuì jiā liángyào ma? Dá'àn sìhū bú shì nàme kěndìng. Yǒu yánjiū rényuán biǎoshì, xiào yě bú shì yǒu bǎi yì ér wú yí hài de, yǒushí tā hái huì chǎnshēng fùzuòyòng. Yǒu yīshēng jiù pèngdàoguo zhèyàng de ànlì: yǒurén zài sìwú-jìdàn de xiào guòhòu yīn xīntiào jiāsù ér hūnmí, ér dàxiào dào “jīhū xiàopò dùpí” kěnéng huì dǎozhì chàqì, xīnzàng bù shūfu, shènzhì sǔnhuài réntǐ jiànkāng. Xīn de yánjiū jiéguǒ duì xiào “yǒu bǎi yì ér wú yí hài” de guāndiǎn tíchū le tiǎozhàn, sìhū gèng qīngxiàng yú xiào bú shì huàishì, dàn fēncun yào zhǎngwò de qiàdào-hǎochù. Kěshì duōshù rén háishi shēnxìn, xiào de shìfēi wúxū tàntǎo, rènhé xíngshì de yōumò, shānghài fēngxiǎn dōu bù gāo, qí shōuyì zé shì xiǎn'éryìjiàn de, kuàngqiě, zhēn shì hǎo péngyou zài yìqǐ, gāoxìng le, qǐqihòng, huòshì yùdào le kāixīn shì, nǎlǐ hái gùdeshang zhēnzhuó fēncun zhǎngwò de qiàdàng bú qiàdàng ne?",
+        "meaning": "Tuy nhiên, cười có thực sự là liều thuốc tiên tốt nhất trên hành trình cuộc đời không? Câu trả lời dường như không chắc chắn đến thế. Có nhân viên nghiên cứu cho biết, cười cũng không phải là có trăm cái lợi mà không có một cái hại nào, đôi khi nó còn gây ra tác dụng phụ. Có bác sĩ từng gặp phải trường hợp thế này: có người sau khi cười thả ga không kiêng nể gì thì bị hôn mê do tim đập quá nhanh, còn cười lớn đến mức “gần như vỡ cả bụng” có thể dẫn đến xóc hông, tim khó chịu, thậm chí làm tổn hại sức khỏe con người. Kết quả nghiên cứu mới đã đặt ra thách thức đối với quan điểm cười “có trăm cái lợi mà không có một cái hại nào”, dường như nghiêng về phía cho rằng cười không phải chuyện xấu, nhưng cần phải nắm bắt chừng mực cho thật vừa vặn. Thế nhưng đa số mọi người vẫn tin chắc rằng, chuyện đúng sai của việc cười không cần phải bàn cãi, bất kỳ hình thức hài hước nào cũng đều có rủi ro gây hại không cao, còn lợi ích của nó thì lại rõ rành rành; huống chi, khi những người bạn thân thực sự ở bên nhau, vui lên rồi hò reo trêu đùa, hoặc gặp phải chuyện vui vẻ, thì làm sao còn tâm trí đâu mà cân nhắc xem chừng mực đã nắm bắt thỏa đáng hay chưa nữa?"
+      }
+    ]
+  }
+]

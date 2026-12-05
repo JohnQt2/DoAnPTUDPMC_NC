@@ -1,0 +1,149 @@
+[
+  {
+    "dialogue_id": "hsk3_unit14_dialogue01",
+    "title": "Ở nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit14_dialogue01_turn01",
+        "speaker": "周太太",
+        "hanzi": "客人就要来了，你怎么还不打扫房间啊？",
+        "pinyin": "Kèrén jiù yào lái le, nǐ zěnme hái bù dǎsǎo fángjiān a?",
+        "meaning": "Khách sắp đến rồi, sao anh vẫn chưa quét dọn phòng thế?"
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue01_turn02",
+        "speaker": "周明",
+        "hanzi": "别着急，我让孩子们打扫呢，客人来的时候，他们会把房间打扫干净。",
+        "pinyin": "Bié zháojí, wǒ ràng háizimen dǎsǎo ne, kèrén lái de shíhou, tāmen huì bǎ fángjiān dǎsǎo gānjìng.",
+        "meaning": "Đừng vội, anh bảo bọn trẻ quét dọn rồi, lúc khách đến chúng sẽ dọn dẹp phòng sạch sẽ."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue01_turn03",
+        "speaker": "周太太",
+        "hanzi": "那你也不能看电视啊。",
+        "pinyin": "Nà nǐ yě bù néng kàn diànshì a.",
+        "meaning": "Thế thì anh cũng không thể ngồi xem tivi được."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue01_turn04",
+        "speaker": "周明",
+        "hanzi": "你让我做什么？",
+        "pinyin": "Nǐ ràng wǒ zuò shénme?",
+        "meaning": "Em bảo anh làm gì nào?"
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue01_turn05",
+        "speaker": "周太太",
+        "hanzi": "先把茶和杯子放好，然后把冰箱里的西瓜拿出来。",
+        "pinyin": "Xiān bǎ chá hé bēizi fànghǎo, ránhòu bǎ bīngxiāng lǐ de xīguā ná chūlai.",
+        "meaning": "Trước tiên hãy xếp trà và cốc cho ngay ngắn, sau đó lấy dưa hấu trong tủ lạnh ra."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue01_turn06",
+        "speaker": "周明",
+        "hanzi": "太热了，我还是先把空调打开吧。",
+        "pinyin": "Tài rè le, wǒ háishi xiān bǎ kōngtiáo dǎkāi ba.",
+        "meaning": "Nóng quá, anh vẫn nên bật điều hòa lên trước đã."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit14_dialogue02",
+    "title": "Nói chuyện qua điện thoại",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit14_dialogue02_turn01",
+        "speaker": "同事",
+        "hanzi": "你在忙什么呢？刚才打你的手机你也不接。",
+        "pinyin": "Nǐ zài máng shénme ne? Gāngcái dǎ nǐ de shǒujī nǐ yě bù jiē.",
+        "meaning": "Cậu đang bận gì thế? Vừa nãy gọi di động cho cậu mà cậu cũng không nghe máy."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue02_turn02",
+        "speaker": "小刚",
+        "hanzi": "对不起，我刚洗了个澡，没听见。有什么事吗？",
+        "pinyin": "Duìbuqǐ, wǒ gāng xǐ le ge zǎo, méi tīngjiàn. Yǒu shénme shì ma?",
+        "meaning": "Xin lỗi, mình vừa đi tắm nên không nghe thấy. Có chuyện gì thế?"
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue02_turn03",
+        "speaker": "同事",
+        "hanzi": "我想问问你公司里的一些事情。",
+        "pinyin": "Wǒ xiǎng wènwen nǐ gōngsī lǐ de yìxiē shìqing.",
+        "meaning": "Mình muốn hỏi cậu một vài chuyện ở công ty."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue02_turn04",
+        "speaker": "小刚",
+        "hanzi": "你先等一下，我去把电视关了。",
+        "pinyin": "Nǐ xiān děng yíxià, wǒ qù bǎ diànshì guān le.",
+        "meaning": "Cậu đợi một chút nhé, mình đi tắt tivi đã."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue02_turn05",
+        "speaker": "同事",
+        "hanzi": "没关系，你先把电视节目看完吧，然后再给我回电话。",
+        "pinyin": "Méi guānxi, nǐ xiān bǎ diànshì jiémù kànwán ba, ránhòu zài gěi wǒ huí diànhuà.",
+        "meaning": "Không sao đâu, cậu cứ xem hết chương trình tivi trước đi, sau đó gọi lại cho mình cũng được."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit14_dialogue03",
+    "title": "Tại nhà bạn Minh",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit14_dialogue03_turn01",
+        "speaker": "同学",
+        "hanzi": "今晚的月亮真漂亮，像白色的盘子一样。",
+        "pinyin": "Jīnwǎn de yuèliang zhēn piàoliang, xiàng báisè de pánzi yíyàng.",
+        "meaning": "Ánh trăng tối nay đẹp thật đấy, giống hệt như chiếc đĩa màu trắng vậy."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue03_turn02",
+        "speaker": "小明",
+        "hanzi": "是啊，外边也不刮风，我们坐在外边一边看月亮一边吃东西，怎么样？",
+        "pinyin": "Shì a, wàibian yě bù guā fēng, wǒmen zuò zài wàibian yìbiān kàn yuèliang yìbiān chī dōngxi, zěnmeyàng?",
+        "meaning": "Đúng vậy, bên ngoài cũng không có gió, chúng ta ngồi ở ngoài vừa ngắm trăng vừa ăn đồ ăn nhé, thấy sao?"
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue03_turn03",
+        "speaker": "同学",
+        "hanzi": "好啊，我先把桌椅搬出去，然后你把水果拿过来，我们听叔叔阿姨讲讲他们年轻时候的故事。",
+        "pinyin": "Hǎo a, wǒ xiān bǎ zhuōyǐ bān chūqu, ránhòu nǐ bǎ shuǐguǒ ná guòlai, wǒmen tīng shūshu āyí jiǎngjiang tāmen niánqīng shíhou de gùshi.",
+        "meaning": "Được đấy, mình bê bàn ghế ra ngoài trước, sau đó cậu mang trái cây ra nhé, chúng ta nghe cô chú kể chuyện thời trẻ của hai người."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue03_turn04",
+        "speaker": "小明",
+        "hanzi": "太好了！记得给大山打个电话，让他马上过来。",
+        "pinyin": "Tài hǎo le! Jìde gěi Dàshān dǎ ge diànhuà, ràng tā mǎshàng guòlai.",
+        "meaning": "Tuyệt quá! Nhớ gọi điện cho Đại Sơn, bảo cậu ấy sang đây ngay nhé."
+      },
+      {
+        "turn_id": "hsk3_unit14_dialogue03_turn05",
+        "speaker": "同学",
+        "hanzi": "不用打了，你听外边的声音，一定是大山。",
+        "pinyin": "Búyòng dǎ le, nǐ tīng wàibian de shēngyīn, yídìng shì Dàshān.",
+        "meaning": "Không cần gọi đâu, cậu nghe tiếng ở bên ngoài kìa, chắc chắn là Đại Sơn rồi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit14_dialogue04",
+    "title": "Cách làm cơm trái cây",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit14_dialogue04_turn01",
+        "speaker": "Narrator",
+        "hanzi": "你吃过水果饭吗？你在饭馆儿的菜单上见过水果饭吗？你想学着做水果饭吗？其实做水果饭很简单，先把米饭做好，然后再把一块块新鲜的水果放进去，水果饭就做好了。你可以做苹果饭、香蕉饭，要是你愿意，还可以做西瓜饭。多吃新鲜水果对身体好。",
+        "pinyin": "Nǐ chī guo shuǐguǒfàn ma? Nǐ zài fànguǎnr de càidān shang jiàn guo shuǐguǒfàn ma? Nǐ xiǎng xuézhe zuò shuǐguǒfàn ma? Qíshí zuò shuǐguǒfàn hěn jiǎndān, xiān bǎ mǐfàn zuòhǎo, ránhòu zài bǎ yí kuàikuài xīnxiān de shuǐguǒ fàng jìnqu, shuǐguǒfàn jiù zuòhǎo le. Nǐ kěyǐ zuò píngguǒfàn, xiāngjiāofàn, yàoshi nǐ yuànyì, hái kěyǐ zuò xīguāfàn. Duō chī xīnxiān shuǐguǒ duì shēntǐ hǎo.",
+        "meaning": "Bạn đã từng ăn cơm trái cây chưa? Bạn đã từng thấy món cơm trái cây trên thực đơn của nhà hàng chưa? Bạn có muốn học làm cơm trái cây không? Thật ra làm cơm trái cây rất đơn giản, trước tiên nấu chín cơm, sau đó cho từng miếng trái cây tươi vào, thế là món cơm trái cây đã làm xong rồi. Bạn có thể làm cơm táo, cơm chuối, nếu thích thì còn có thể làm cơm dưa hấu nữa. Ăn nhiều trái cây tươi rất tốt cho sức khỏe."
+      }
+    ]
+  }
+]

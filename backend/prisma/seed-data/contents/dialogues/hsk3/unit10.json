@@ -1,0 +1,198 @@
+[
+  {
+    "dialogue_id": "hsk3_unit10_dialogue01",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit10_dialogue01_turn01",
+        "speaker": "朋友",
+        "hanzi": "大山，你和马可谁个子高？",
+        "pinyin": "Dàshān, nǐ hé Mǎkě shéi gèzi gāo?",
+        "meaning": "Đại Sơn, cậu và Marco ai cao hơn?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue01_turn02",
+        "speaker": "大山",
+        "hanzi": "马可比我高，我比马可矮一点儿。",
+        "pinyin": "Mǎkě bǐ wǒ gāo, wǒ bǐ Mǎkě ǎi yìdiǎnr.",
+        "meaning": "Marco cao hơn mình, mình thấp hơn Marco một chút."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue01_turn03",
+        "speaker": "朋友",
+        "hanzi": "那你们谁大？",
+        "pinyin": "Nà nǐmen shéi dà?",
+        "meaning": "Thế hai cậu ai lớn tuổi hơn?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue01_turn04",
+        "speaker": "大山",
+        "hanzi": "我比马可大两岁。",
+        "pinyin": "Wǒ bǐ Mǎkě dà liǎng suì.",
+        "meaning": "Mình lớn hơn Marco hai tuổi."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue01_turn05",
+        "speaker": "朋友",
+        "hanzi": "你们谁的汉语说得更好？",
+        "pinyin": "Nǐmen shéi de Hànyǔ shuō de gèng hǎo?",
+        "meaning": "Hai cậu ai nói tiếng Hán giỏi hơn?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue01_turn06",
+        "speaker": "大山",
+        "hanzi": "马可比我说得好一些，我的汉语没有他好。",
+        "pinyin": "Mǎkě bǐ wǒ shuō de hǎo yìxiē, wǒ de Hànyǔ méiyǒu tā hǎo.",
+        "meaning": "Marco nói giỏi hơn mình một chút, tiếng Hán của mình không giỏi bằng cậu ấy."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit10_dialogue02",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit10_dialogue02_turn01",
+        "speaker": "小明",
+        "hanzi": "我喜欢历史课、体育课，不喜欢数学课。",
+        "pinyin": "Wǒ xǐhuan lìshǐ kè, tǐyù kè, bù xǐhuan shùxué kè.",
+        "meaning": "Mình thích môn Lịch sử, môn Thể dục, không thích môn Toán."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue02_turn02",
+        "speaker": "同学",
+        "hanzi": "为什么？数学也很有意思啊。",
+        "pinyin": "Wèishénme? Shùxué yě hěn yǒu yìsi a.",
+        "meaning": "Tại sao thế? Môn Toán cũng rất thú vị mà."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue02_turn03",
+        "speaker": "小明",
+        "hanzi": "我觉得数学比历史难多了，我听不懂。",
+        "pinyin": "Wǒ juéde shùxué bǐ lìshǐ nán duō le, wǒ tīng bu dǒng.",
+        "meaning": "Mình thấy môn Toán khó hơn môn Lịch sử nhiều, mình nghe không hiểu."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue02_turn04",
+        "speaker": "同学",
+        "hanzi": "别担心，我可以帮你。",
+        "pinyin": "Bié dānxīn, wǒ kěyǐ bāng nǐ.",
+        "meaning": "Đừng lo lắng, mình có thể giúp cậu."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue02_turn05",
+        "speaker": "小明",
+        "hanzi": "好啊，我们每天学多长时间？",
+        "pinyin": "Hǎo a, wǒmen měitiān xué duō cháng shíjiān?",
+        "meaning": "Được đấy, mỗi ngày chúng ta học bao lâu?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue02_turn06",
+        "speaker": "同学",
+        "hanzi": "一两个小时吧。",
+        "pinyin": "Yì liǎng ge xiǎoshí ba.",
+        "meaning": "Khoảng một hai tiếng nhé."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit10_dialogue03",
+    "title": "Trong phòng giải lao",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit10_dialogue03_turn01",
+        "speaker": "同事",
+        "hanzi": "你最近比以前来得早多了，搬家了？",
+        "pinyin": "Nǐ zuìjìn bǐ yǐqián lái de zǎo duō le, bānjiā le?",
+        "meaning": "Gần đây bạn đến sớm hơn trước đây nhiều, chuyển nhà rồi à?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue03_turn02",
+        "speaker": "小丽",
+        "hanzi": "是啊，你不知道？我上个月就搬家了，走路二十分钟就到。",
+        "pinyin": "Shì a, nǐ bù zhīdào? Wǒ shàng ge yuè jiù bānjiā le, zǒulù èrshí fēnzhōng jiù dào.",
+        "meaning": "Đúng vậy, bạn không biết à? Tháng trước mình chuyển nhà rồi, đi bộ hai mươi phút là tới."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue03_turn03",
+        "speaker": "同事",
+        "hanzi": "那很方便啊。",
+        "pinyin": "Nà hěn fāngbiàn a.",
+        "meaning": "Thế thì tiện quá nhỉ."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue03_turn04",
+        "speaker": "小丽",
+        "hanzi": "我还打算买辆自行车，骑车七八分钟就能到。",
+        "pinyin": "Wǒ hái dǎsuàn mǎi liàng zìxíngchē, qíchē qī bā fēnzhōng jiù néng dào.",
+        "meaning": "Mình còn định mua một chiếc xe đạp, đạp xe bảy tám phút là có thể tới nơi."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue03_turn05",
+        "speaker": "同事",
+        "hanzi": "你不是有一辆吗？",
+        "pinyin": "Nǐ bú shì yǒu yí liàng ma?",
+        "meaning": "Chẳng phải bạn có một chiếc rồi sao?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue03_turn06",
+        "speaker": "小丽",
+        "hanzi": "那辆太旧了，要换一辆，很便宜，两三百块钱。",
+        "pinyin": "Nà liàng tài jiù le, yào huàn yí liàng, hěn piányi, liǎng sānbǎi kuài qián.",
+        "meaning": "Chiếc đó cũ quá rồi, phải đổi một chiếc khác, rẻ lắm, chỉ hai ba trăm tệ thôi."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit10_dialogue04",
+    "title": "Đang xem nhà",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit10_dialogue04_turn01",
+        "speaker": "大山",
+        "hanzi": "这两个地方的房子一样吗？",
+        "pinyin": "Zhè liǎng ge dìfang de fángzi yíyàng ma?",
+        "meaning": "Nhà ở hai nơi này có giống nhau không?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue04_turn02",
+        "speaker": "中介",
+        "hanzi": "不一样。您看，学校外边的房子比学校里边的大一些。",
+        "pinyin": "Bù yíyàng. Nín kàn, xuéxiào wàibian de fángzi bǐ xuéxiào lǐbian de dà yìxiē.",
+        "meaning": "Không giống nhau đâu. Anh xem, nhà ở bên ngoài trường lớn hơn nhà ở bên trong trường một chút."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue04_turn03",
+        "speaker": "大山",
+        "hanzi": "大小没关系，主要是环境，哪个更安静？",
+        "pinyin": "Dàxiǎo méi guānxi, zhǔyào shì huánjìng, nǎge gèng ānjìng?",
+        "meaning": "Lớn nhỏ không quan trọng, chủ yếu là môi trường xung quanh, nơi nào yên tĩnh hơn?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue04_turn04",
+        "speaker": "中介",
+        "hanzi": "学校里边的没有学校外边的那么安静。",
+        "pinyin": "Xuéxiào lǐbian de méiyǒu xuéxiào wàibian de nàme ānjìng.",
+        "meaning": "Bên trong trường không yên tĩnh bằng bên ngoài trường."
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue04_turn05",
+        "speaker": "大山",
+        "hanzi": "哪个方便一些呢？",
+        "pinyin": "Nǎge fāngbiàn yìxiē ne?",
+        "meaning": "Thế nơi nào thuận tiện hơn?"
+      },
+      {
+        "turn_id": "hsk3_unit10_dialogue04_turn06",
+        "speaker": "中介",
+        "hanzi": "学校里边比学校外边方便，附近有三四个车站。",
+        "pinyin": "Xuéxiào lǐbian bǐ xuéxiào wàibian fāngbiàn, fùjìn yǒu sān sì ge chēzhàn.",
+        "meaning": "Bên trong trường thuận tiện hơn bên ngoài trường, gần đây có ba bốn trạm xe buýt."
+      }
+    ]
+  }
+]

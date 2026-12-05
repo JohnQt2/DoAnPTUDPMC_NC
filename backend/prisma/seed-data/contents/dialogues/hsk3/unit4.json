@@ -1,0 +1,198 @@
+[
+  {
+    "dialogue_id": "hsk3_unit4_dialogue01",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit4_dialogue01_turn01",
+        "speaker": "小明",
+        "hanzi": "这是你们比赛的照片吗？",
+        "pinyin": "Zhè shì nǐmen bǐsài de zhàopiàn ma?",
+        "meaning": "Đây là ảnh chụp cuộc thi đấu của các cậu à?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue01_turn02",
+        "speaker": "马可",
+        "hanzi": "是，这是我们比赛后照的。",
+        "pinyin": "Shì, zhè shì wǒmen bǐsài hòu zhào de.",
+        "meaning": "Đúng vậy, đây là ảnh chụp sau khi bọn mình thi đấu xong."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue01_turn03",
+        "speaker": "小明",
+        "hanzi": "照得不错，你们都是一个年级的吗？",
+        "pinyin": "Zhào de búcuò, nǐmen dōu shì yí ge niánjí de ma?",
+        "meaning": "Chụp đẹp đấy, các cậu đều học cùng một khóa à?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue01_turn04",
+        "speaker": "马可",
+        "hanzi": "不是。那个又高又漂亮的女孩儿是二年级的。",
+        "pinyin": "Bú shì. Nàge yòu gāo yòu piàoliang de nǚháir shì èr niánjí de.",
+        "meaning": "Không phải. Cô gái vừa cao vừa xinh đẹp kia là sinh viên năm hai."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue01_turn05",
+        "speaker": "小明",
+        "hanzi": "旁边那个拿着书笑的人是谁？",
+        "pinyin": "Pángbiān nàge názhe shū xiào de rén shì shéi?",
+        "meaning": "Còn người đang cầm sách cười đứng bên cạnh là ai thế?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue01_turn06",
+        "speaker": "马可",
+        "hanzi": "那是我！",
+        "pinyin": "Nà shì wǒ!",
+        "meaning": "Đó là mình đấy!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit4_dialogue02",
+    "title": "Trong lớp học",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit4_dialogue02_turn01",
+        "speaker": "小丽",
+        "hanzi": "你觉得小红怎么样？",
+        "pinyin": "Nǐ juéde Xiǎohóng zěnmeyàng?",
+        "meaning": "Cậu thấy Tiểu Hồng thế nào?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue02_turn02",
+        "speaker": "同学",
+        "hanzi": "她又聪明又热情，也很努力。",
+        "pinyin": "Tā yòu cōngming yòu rèqíng, yě hěn nǔlì.",
+        "meaning": "Cô ấy vừa thông minh vừa nhiệt tình, lại còn rất chăm chỉ nữa."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue02_turn03",
+        "speaker": "小丽",
+        "hanzi": "我看她总是笑着回答老师的问题。",
+        "pinyin": "Wǒ kàn tā zǒngshì xiàozhe huídá lǎoshī de wèntí.",
+        "meaning": "Mình thấy cô ấy lúc nào cũng mỉm cười khi trả lời câu hỏi của thầy cô."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue02_turn04",
+        "speaker": "同学",
+        "hanzi": "她对每个人都笑，也常常对我笑。",
+        "pinyin": "Tā duì měi ge rén dōu xiào, yě chángcháng duì wǒ xiào.",
+        "meaning": "Cô ấy cười với tất cả mọi người, và cũng thường xuyên cười với mình nữa."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue02_turn05",
+        "speaker": "小丽",
+        "hanzi": "你是不是喜欢她啊？",
+        "pinyin": "Nǐ shì bu shì xǐhuan tā a?",
+        "meaning": "Có phải cậu thích cô ấy rồi không?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue02_turn06",
+        "speaker": "同学",
+        "hanzi": "喜欢她的人太多了，你看那些拿着鲜花站在门口的，都是等她的。",
+        "pinyin": "Xǐhuan tā de rén tài duō le, nǐ kàn nàxiē názhe xiānhuā zhàn zài ménkǒu de, dōu shì děng tā de.",
+        "meaning": "Người thích cô ấy nhiều lắm, cậu nhìn những người cầm hoa tươi đứng ở cổng kia kìa, đều là đang đợi cô ấy đấy."
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit4_dialogue03",
+    "title": "Ở trước cửa siêu thị",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit4_dialogue03_turn01",
+        "speaker": "小刚",
+        "hanzi": "我有点儿饿了，我们进超市买点儿东西吧。",
+        "pinyin": "Wǒ yǒudiǎnr è le, wǒmen jìn chāoshì mǎi diǎnr dōngxi ba.",
+        "meaning": "Anh hơi đói rồi, chúng ta vào siêu thị mua chút đồ ăn đi."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue03_turn02",
+        "speaker": "小丽",
+        "hanzi": "好啊，这家超市的蛋糕又便宜又好吃，一块只要2.99元。",
+        "pinyin": "Hǎo a, zhè jiā chāoshì de dàngāo yòu piányi yòu hǎochī, yí kuài zhǐ yào liǎng kuài jiǔ máo jiǔ.",
+        "meaning": "Được đấy, bánh kem ở siêu thị này vừa rẻ vừa ngon, một miếng chỉ có 2,99 đồng thôi."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue03_turn03",
+        "speaker": "小刚",
+        "hanzi": "我们买两块儿，回家吃着蛋糕看电视，怎么样？",
+        "pinyin": "Wǒmen mǎi liǎng kuàir, huí jiā chīzhe dàngāo kàn diànshì, zěnmeyàng?",
+        "meaning": "Chúng ta mua hai miếng, về nhà vừa ăn bánh kem vừa xem tivi, được không?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue03_turn04",
+        "speaker": "小丽",
+        "hanzi": "好啊，我再去买一些喝的。",
+        "pinyin": "Hǎo a, wǒ zài qù mǎi yìxiē hē de.",
+        "meaning": "Được thôi, để em đi mua thêm một ít đồ uống nữa."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue03_turn05",
+        "speaker": "小刚",
+        "hanzi": "喝着咖啡吃蛋糕，太好了！",
+        "pinyin": "Hēzhe kāfēi chī dàngāo, tài hǎo le!",
+        "meaning": "Vừa uống cà phê vừa ăn bánh kem, tuyệt quá rồi!"
+      }
+    ]
+  },
+  {
+    "dialogue_id": "hsk3_unit4_dialogue04",
+    "title": "Ở quán ăn",
+    "tts_lang": "zh-CN",
+    "turns": [
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn01",
+        "speaker": "经理",
+        "hanzi": "您好！您找谁？",
+        "pinyin": "Nín hǎo! Nín zhǎo shéi?",
+        "meaning": "Xin chào! Ông tìm ai ạ?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn02",
+        "speaker": "客人",
+        "hanzi": "你们这儿是不是有一个又年轻又漂亮的服务员？",
+        "pinyin": "Nǐmen zhèr shì bu shì yǒu yí ge yòu niánqīng yòu piàoliang de fúwùyuán?",
+        "meaning": "Ở chỗ các anh có phải có một cô nhân viên phục vụ vừa trẻ trung vừa xinh đẹp không?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn03",
+        "speaker": "经理",
+        "hanzi": "我们这儿年轻、漂亮的服务员有很多。",
+        "pinyin": "Wǒmen zhèr niánqīng, piàoliang de fúwùyuán yǒu hěn duō.",
+        "meaning": "Nhân viên phục vụ trẻ trung, xinh đẹp ở chỗ chúng tôi có rất nhiều ạ."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn04",
+        "speaker": "客人",
+        "hanzi": "她工作又认真又热情。",
+        "pinyin": "Tā gōngzuò yòu rènzhēn yòu rèqíng.",
+        "meaning": "Cô ấy làm việc vừa nghiêm túc lại vừa nhiệt tình."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn05",
+        "speaker": "经理",
+        "hanzi": "您能再说说吗？",
+        "pinyin": "Nín néng zài shuōshuo ma?",
+        "meaning": "Ông có thể mô tả thêm một chút được không ạ?"
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn06",
+        "speaker": "客人",
+        "hanzi": "她总是笑着跟客人说话。",
+        "pinyin": "Tā zǒngshì xiàozhe gēn kèrén shuōhuà.",
+        "meaning": "Cô ấy lúc nào cũng mỉm cười khi nói chuyện với khách hàng."
+      },
+      {
+        "turn_id": "hsk3_unit4_dialogue04_turn07",
+        "speaker": "经理",
+        "hanzi": "啊，我知道了，你说的是李小美吧？",
+        "pinyin": "A, wǒ zhīdào le, nǐ shuō de shì Lǐ Xiǎoměi ba?",
+        "meaning": "À, tôi biết rồi, người ông nói là Lý Tiểu Mỹ phải không ạ?"
+      }
+    ]
+  }
+]

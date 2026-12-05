@@ -41,6 +41,8 @@ export const UpdateProfileDto = z
       .positive('Thời gian học mỗi ngày phải lớn hơn 0.')
       .optional(),
     daily_commitment_mins: z.coerce.number().int().positive().optional(),
+    daily_new_vocab_limit: z.coerce.number().int().min(5).max(50).optional(),
+    dailyNewVocabLimit: z.coerce.number().int().min(5).max(50).optional(),
     goal: z.string().min(1, 'Mục tiêu học không được để trống.').optional(),
     target_goal: z.string().optional(),
     expected_duration: z.string().min(1, 'Thời gian học dự kiến không được để trống.').optional(),
@@ -151,6 +153,8 @@ export const OnboardingSurveyDto = z
       .positive('Thời gian rảnh mỗi ngày phải lớn hơn 0.')
       .optional(),
     daily_commitment_mins: z.coerce.number().int().positive().optional(),
+    daily_new_vocab_limit: z.coerce.number().int().min(5).max(50).optional(),
+    dailyNewVocabLimit: z.coerce.number().int().min(5).max(50).optional(),
     reminder_time: z
       .string()
       .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Khung giờ nhắc học phải có định dạng HH:mm (ví dụ 20:00).')
@@ -258,6 +262,7 @@ export const OnboardingSurveyDto = z
       starting_level: normalizedStartingLevel,
       daily_study_minutes: mins,
       daily_commitment_mins: mins,
+      daily_new_vocab_limit: data.daily_new_vocab_limit ?? data.dailyNewVocabLimit,
       expected_duration: durationStr,
       expectedDuration: durationStr,
       target_weeks: weeks,

@@ -2,6 +2,7 @@ import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
 import { calculateSM2, ratingToQuality, previewNextIntervals } from '../../shared/utils/sm2';
 import { ReviewSrsCardInput } from './srs.dto';
+import { sessionPlannerService } from '../study/session-planner.service';
 
 export class SrsService {
   /**
@@ -24,9 +25,15 @@ export class SrsService {
       },
     });
 
-    // If user has few due items, also suggest unstudied characters up to limit
+    // If user has few due items, also suggest unstudied characters respecting user's daily_new_vocab_limit
     let unstudiedChars: any[] = [];
-    if (dueItems.length < 5) {
+    const userProfile = await prisma.userProfiles.findUnique({
+      where: { user_id: userId },
+      select: { daily_new_vocab_limit: true },
+    });
+    const newVocabCap = Math.min(30, Math.max(5, userProfile?.daily_new_vocab_limit || 10));
+
+    if (dueItems.length < limit) {
       const existingCharIds = (
         await prisma.userSrsItems.findMany({
           where: { user_id: userId },
@@ -34,13 +41,16 @@ export class SrsService {
         })
       ).map((item) => item.char_id);
 
-      unstudiedChars = await prisma.characters.findMany({
-        where: {
-          char_id: { notIn: existingCharIds.length > 0 ? existingCharIds : [0] },
-        },
-        take: Math.min(10, limit - dueItems.length),
-        include: { audioResource: true },
-      });
+      const newSlots = Math.min(newVocabCap, Math.max(0, limit - dueItems.length));
+      if (newSlots > 0) {
+        unstudiedChars = await prisma.characters.findMany({
+          where: {
+            char_id: { notIn: existingCharIds.length > 0 ? existingCharIds : [0] },
+          },
+          take: newSlots,
+          include: { audioResource: true },
+        });
+      }
     }
 
     const cards = dueItems.map((item) => {
@@ -169,6 +179,9 @@ export class SrsService {
         mistakes_count: quality < 3 ? 1 : 0,
       },
     });
+
+    // Đồng bộ lượt ôn SRS vào Nhật ký ngày & Buổi học hôm nay
+    await sessionPlannerService.onSrsReviewActivity(userId);
 
     return {
       srsId: updated.srs_id,

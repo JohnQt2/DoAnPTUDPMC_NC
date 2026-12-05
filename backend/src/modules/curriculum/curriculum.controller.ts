@@ -205,9 +205,23 @@ export class CurriculumController {
       res.status(200).json({
         success: true,
         data: {
-          message: 'Ghi nhận tiến độ học bài thành công.',
+          message: 'Đã lưu tiến độ bài học.',
           ...result,
         },
+      });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  completeLesson = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const lessonId = parseInt(req.params.id || req.params.lessonId, 10);
+      const userId = req.user!.userId;
+      const result = await curriculumService.completeLesson(userId, lessonId);
+      res.status(200).json({
+        success: true,
+        data: result,
       });
     } catch (err) {
       next(err);

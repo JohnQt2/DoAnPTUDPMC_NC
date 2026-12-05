@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const RecordPracticeDto = z.object({
-  practice_type: z.enum(['PINYIN', 'TONE', 'MINIMAL_PAIR', 'HANZI_STROKE'], {
+  practice_type: z.enum(['PINYIN', 'TONE', 'MINIMAL_PAIR', 'HANZI_STROKE', 'SPEAKING'], {
     errorMap: () => ({ message: 'Loại bài luyện tập không hợp lệ.' }),
   }),
   char_id: z.number().int().positive().optional(),

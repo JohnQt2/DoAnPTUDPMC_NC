@@ -23,6 +23,7 @@ router.delete('/chapters/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'
 router.get('/lessons/:id', authenticate, curriculumController.getLessonDetail);
 router.post('/lessons/:id/progress', authenticate, curriculumController.recordLessonProgress);
 router.post('/lessons/:lessonId/progress', authenticate, curriculumController.recordLessonProgress);
+router.post('/lessons/:id/complete', authenticate, curriculumController.completeLesson);
 router.post('/lessons', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), curriculumController.createLesson);
 router.put('/lessons/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), curriculumController.updateLesson);
 router.delete('/lessons/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), curriculumController.deleteLesson);

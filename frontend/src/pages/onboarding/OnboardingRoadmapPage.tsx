@@ -127,6 +127,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
   const [targetGoal, setTargetGoal] = useState<TargetGoal>('HSK1');
   const [targetWeeks, setTargetWeeks] = useState<number>(8);
   const [dailyCommitmentMins, setDailyCommitmentMins] = useState<number>(30);
+  const [dailyNewVocabLimit, setDailyNewVocabLimit] = useState<number>(10);
   const [reminderTime, setReminderTime] = useState<string>('20:00');
 
   const [previewData, setPreviewData] = useState<RoadmapPreviewData | null>(null);
@@ -216,6 +217,15 @@ export const OnboardingRoadmapPage: React.FC = () => {
         setDailyCommitmentMins(normalizeDailyMins(savedMins));
       }
 
+      const savedVocabLimit =
+        rmData?.dailyNewVocabLimit ||
+        rmData?.daily_new_vocab_limit ||
+        profileRes?.daily_new_vocab_limit ||
+        userProfile?.daily_new_vocab_limit;
+      if (savedVocabLimit && Number(savedVocabLimit) >= 5) {
+        setDailyNewVocabLimit(Number(savedVocabLimit));
+      }
+
       // Extract saved reminder time
       const savedReminder =
         rmData?.reminderTime ||
@@ -259,6 +269,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
         starting_level: startingLevel,
         target_goal: targetGoal,
         daily_commitment_mins: dailyCommitmentMins,
+        daily_new_vocab_limit: dailyNewVocabLimit,
         target_weeks: targetWeeks,
         targetWeeks: targetWeeks,
         expected_weeks: targetWeeks,
@@ -361,6 +372,8 @@ export const OnboardingRoadmapPage: React.FC = () => {
           setTargetWeeks={setTargetWeeks}
           dailyCommitmentMins={dailyCommitmentMins}
           setDailyCommitmentMins={setDailyCommitmentMins}
+          dailyNewVocabLimit={dailyNewVocabLimit}
+          setDailyNewVocabLimit={setDailyNewVocabLimit}
           reminderTime={reminderTime}
           setReminderTime={setReminderTime}
           isGeneratingPreview={isGeneratingPreview}

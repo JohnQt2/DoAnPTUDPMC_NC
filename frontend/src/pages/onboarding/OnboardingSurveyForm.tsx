@@ -8,8 +8,15 @@ import {
   Calendar,
   SkipForward,
   Sparkles,
+  BookOpen,
+  Compass,
+  AlertCircle,
 } from 'lucide-react';
 import { GlassCard, ShimmerButton } from '../../components/ui';
+import {
+  evaluateClientStudyFeasibility,
+  suggestDailyVocabLimit,
+} from '../../lib/studyApi';
 import {
   StartingLevel,
   TargetGoal,
@@ -18,6 +25,7 @@ import {
   TARGET_GOAL_OPTIONS,
   TARGET_TIMELINE_OPTIONS,
   DAILY_COMMITMENT_OPTIONS,
+  DAILY_NEW_VOCAB_OPTIONS,
 } from './onboarding.constants';
 
 interface OnboardingSurveyFormProps {
@@ -31,6 +39,8 @@ interface OnboardingSurveyFormProps {
   setTargetWeeks: (weeks: number) => void;
   dailyCommitmentMins: number;
   setDailyCommitmentMins: (mins: number) => void;
+  dailyNewVocabLimit: number;
+  setDailyNewVocabLimit: (count: number) => void;
   reminderTime: string;
   setReminderTime: (time: string) => void;
   isGeneratingPreview: boolean;
@@ -85,6 +95,8 @@ export const OnboardingSurveyForm: React.FC<OnboardingSurveyFormProps> = ({
   setTargetWeeks,
   dailyCommitmentMins,
   setDailyCommitmentMins,
+  dailyNewVocabLimit,
+  setDailyNewVocabLimit,
   reminderTime,
   setReminderTime,
   isGeneratingPreview,
@@ -93,6 +105,12 @@ export const OnboardingSurveyForm: React.FC<OnboardingSurveyFormProps> = ({
   onSkipSurvey,
 }) => {
   const stepInfo = STEP_TITLES[surveyStep];
+  const feasibility = evaluateClientStudyFeasibility(
+    startingLevel,
+    targetGoal,
+    targetWeeks,
+    dailyCommitmentMins
+  );
 
   return (
     <GlassCard className="p-6 sm:p-8 space-y-6 rounded-[28px]">
@@ -253,7 +271,7 @@ export const OnboardingSurveyForm: React.FC<OnboardingSurveyFormProps> = ({
           </div>
         )}
 
-        {/* STEP 4: Daily Study Time & Reminder */}
+        {/* STEP 4: Daily Study Time, Feasibility Check, New Vocab & Reminder */}
         {surveyStep === 4 && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
@@ -263,8 +281,11 @@ export const OnboardingSurveyForm: React.FC<OnboardingSurveyFormProps> = ({
                   <button
                     key={item.mins}
                     type="button"
-                    onClick={() => setDailyCommitmentMins(item.mins)}
-                    className={`text-left p-4 rounded-[22px] border-2 transition-[background,border-color,box-shadow] duration-200 cursor-pointer flex flex-col justify-between gap-3 min-h-[112px] ${optionCardStyle(isSelected)}`}
+                    onClick={() => {
+                      setDailyCommitmentMins(item.mins);
+                      setDailyNewVocabLimit(suggestDailyVocabLimit(item.mins));
+                    }}
+                    className={`text-left p-4 rounded-[22px] border-2 transition-[background,border-color,box-shadow] duration-200 cursor-pointer flex flex-col justify-between gap-3 min-h-[118px] ${optionCardStyle(isSelected)}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-bold text-primary-700 bg-primary-50 px-2.5 py-0.5 rounded-full">
@@ -283,6 +304,75 @@ export const OnboardingSurveyForm: React.FC<OnboardingSurveyFormProps> = ({
               })}
             </div>
 
+            {/* Live Multi-HSK Track & 2-Way Feasibility Banner */}
+            <div
+              className={`p-4 rounded-2xl border space-y-2.5 ${
+                feasibility.status === 'UNREALISTIC'
+                  ? 'bg-amber-50/90 border-amber-300/80 text-amber-950'
+                  : feasibility.status === 'INTENSIVE'
+                    ? 'bg-rose-50/80 border-rose-200 text-rose-950'
+                    : 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-extrabold">
+                  {feasibility.status === 'UNREALISTIC' || feasibility.status === 'INTENSIVE' ? (
+                    <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                  ) : (
+                    <Compass className="w-4 h-4 text-emerald-600 shrink-0" />
+                  )}
+                  <span>
+                    Chuỗi lộ trình: {feasibility.trackLevels.join(' → ')} · Dự kiến xong {feasibility.etaLabel}
+                  </span>
+                </div>
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 border border-black/10">
+                  ~{feasibility.estimatedWeeks} tuần
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed opacity-90">{feasibility.message}</p>
+              {(feasibility.status === 'INTENSIVE' || feasibility.status === 'UNREALISTIC') &&
+                feasibility.recommendedDailyMins !== dailyCommitmentMins && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDailyCommitmentMins(feasibility.recommendedDailyMins);
+                      setDailyNewVocabLimit(suggestDailyVocabLimit(feasibility.recommendedDailyMins));
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FCFBF8] border border-amber-300 text-xs font-bold text-[#A51730] shadow-xs cursor-pointer transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Áp dụng gợi ý {feasibility.recommendedDailyMins} phút/ngày</span>
+                  </button>
+                )}
+            </div>
+
+            {/* Daily New Vocab Quota (SRS) */}
+            <div className="p-4 rounded-2xl bg-white/65 border border-white/85 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-gray-900">Số từ mới mỗi ngày (SRS)</h4>
+                  <p className="text-xs text-gray-500">
+                    Mở bao nhiêu từ hôm nay thì gần bấy nhiêu từ đến hạn ôn trong 1–2 ngày tới
+                  </p>
+                </div>
+              </div>
+              <select
+                value={dailyNewVocabLimit}
+                onChange={(e) => setDailyNewVocabLimit(Number(e.target.value))}
+                aria-label="Số từ mới mỗi ngày"
+                className="px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-gray-900 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+              >
+                {DAILY_NEW_VOCAB_OPTIONS.map((opt) => (
+                  <option key={opt.count} value={opt.count}>
+                    {opt.label} ({opt.desc.split(' — ')[0]})
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <div className="p-4 rounded-2xl bg-white/65 border border-white/85 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center shrink-0">
@@ -290,7 +380,7 @@ export const OnboardingSurveyForm: React.FC<OnboardingSurveyFormProps> = ({
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-gray-900">Giờ nhắc học hằng ngày</h4>
-                  <p className="text-xs text-gray-500">Gửi thông báo nhắc học đúng giờ</p>
+                  <p className="text-xs text-gray-500">Gửi thông báo nhắc đúng bài học hôm nay</p>
                 </div>
               </div>
               <input

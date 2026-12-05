@@ -87,15 +87,17 @@ export async function requestPushSubscription(): Promise<{
 export async function unsubscribeWebPush(): Promise<boolean> {
   if ('serviceWorker' in navigator) {
     try {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
-      if (sub) {
-        await sub.unsubscribe();
-        await api.delete('/users/push/unsubscribe').catch(() => null);
+      const reg = await navigator.serviceWorker.getRegistration('/');
+      if (reg && 'pushManager' in reg) {
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) {
+          await sub.unsubscribe();
+        }
       }
+      await api.delete('/users/push/unsubscribe').catch(() => null);
       return true;
     } catch {
-      return false;
+      return true;
     }
   }
   return true;

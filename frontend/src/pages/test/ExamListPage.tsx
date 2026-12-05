@@ -118,9 +118,15 @@ interface AttemptDetailData {
     section_id: number;
     section_type: string;
     question_type: string;
+    group_id?: number | null;
+    group_title?: string | null;
     prompt_text?: string | null;
     user_answer?: string | null;
     correct_answer?: string | null;
+    selected_label?: string | null;
+    selected_option_text?: string | null;
+    correct_label?: string | null;
+    correct_option_text?: string | null;
     sample_answer?: string | null;
     explanation?: string | null;
     is_correct: boolean;
@@ -260,25 +266,59 @@ function normalizeAttemptDetail(raw: any): AttemptDetailData | null {
     ? raw.answers.filter((q: any) => !q?.is_example && !q?.isExample)
     : sections.flatMap((sec: any) => {
       const secType = String(sec?.section_type ?? sec?.sectionType ?? '').toUpperCase();
+      const rawGroups = Array.isArray(sec?.question_groups)
+        ? sec.question_groups
+        : Array.isArray(sec?.questionGroups)
+          ? sec.questionGroups
+          : [];
+      const groupMap = new Map<number, any>();
+      const sharedOptMap = new Map<string, any>();
+      rawGroups.forEach((g: any) => {
+        if (g?.id) groupMap.set(Number(g.id), g);
+        const sOpts = Array.isArray(g?.shared_options)
+          ? g.shared_options
+          : Array.isArray(g?.sharedOptions)
+            ? g.sharedOptions
+            : [];
+        sOpts.forEach((opt: any) => {
+          if (opt?.option_id) sharedOptMap.set(String(opt.option_id), opt);
+        });
+      });
+
       const qs = Array.isArray(sec?.questions)
         ? sec.questions.filter((q: any) => !q?.is_example && !q?.isExample)
         : [];
-      return qs.map((q: any) => ({
-        question_id: Number(q?.id ?? q?.question_id ?? 0),
-        question_number: Number(q?.question_number ?? q?.questionNumber ?? 0),
-        section_id: Number(sec?.id ?? 0),
-        section_type: secType,
-        question_type: String(q?.question_type ?? q?.questionType ?? 'MCQ'),
-        prompt_text: q?.prompt_text ?? q?.promptText ?? null,
-        user_answer: q?.user_answer ?? q?.userAnswer ?? null,
-        correct_answer: q?.correct_answer ?? q?.correctAnswer ?? null,
-        sample_answer: q?.sample_answer ?? null,
-        explanation: q?.explanation ?? null,
-        is_correct: Boolean(q?.is_correct ?? q?.isCorrect),
-        earned_score: Number(q?.earned_points ?? q?.earnedPoints ?? q?.earned_score ?? 0),
-        max_points: Number(q?.points ?? q?.max_points ?? 0),
-        teacher_feedback: q?.teacher_feedback ?? null,
-      }));
+      return qs.map((q: any) => {
+        const gid = q?.group_id ?? q?.groupId ?? null;
+        const grp = gid ? groupMap.get(Number(gid)) : null;
+        const selOptId = q?.selected_option_id ?? q?.selectedOptionId ?? null;
+        const corrOptId = q?.correct_option_id ?? q?.correctOptionId ?? null;
+        const selOpt = selOptId ? sharedOptMap.get(String(selOptId)) : null;
+        const corrOpt = corrOptId ? sharedOptMap.get(String(corrOptId)) : null;
+
+        return {
+          question_id: Number(q?.id ?? q?.question_id ?? 0),
+          question_number: Number(q?.question_number ?? q?.questionNumber ?? 0),
+          section_id: Number(sec?.id ?? 0),
+          section_type: secType,
+          question_type: String(q?.question_type ?? q?.questionType ?? 'MCQ'),
+          group_id: gid,
+          group_title: grp?.title || null,
+          prompt_text: q?.prompt_text ?? q?.promptText ?? null,
+          user_answer: (q?.user_answer ?? q?.userAnswer ?? selOpt?.label ?? null) as string | null,
+          correct_answer: (q?.correct_answer ?? q?.correctAnswer ?? corrOpt?.label ?? null) as string | null,
+          selected_label: selOpt?.label ?? q?.user_answer ?? q?.userAnswer ?? null,
+          selected_option_text: selOpt?.text || selOpt?.pinyin || null,
+          correct_label: corrOpt?.label ?? q?.correct_answer ?? q?.correctAnswer ?? null,
+          correct_option_text: corrOpt?.text || corrOpt?.pinyin || null,
+          sample_answer: q?.sample_answer ?? null,
+          explanation: q?.explanation ?? null,
+          is_correct: Boolean(q?.is_correct ?? q?.isCorrect),
+          earned_score: Number(q?.earned_points ?? q?.earnedPoints ?? q?.earned_score ?? 0),
+          max_points: Number(q?.points ?? q?.max_points ?? 0),
+          teacher_feedback: q?.teacher_feedback ?? null,
+        };
+      });
     });
 
   const correctCount = Number(
@@ -1370,7 +1410,12 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 text-slate-500">
                                   {SKILL_VI[q.section_type] || q.section_type}
                                 </span>
-                                {q.question_type && (
+                                {q.group_id && (
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                    {q.group_title || 'Nhóm ghép nối'}
+                                  </span>
+                                )}
+                                {q.question_type && !q.group_id && (
                                   <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 text-slate-500">
                                     {formatQuestionTypeLabel(q.question_type)}
                                   </span>
@@ -1396,17 +1441,21 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                                   style={EXAM_CHINESE_FONT_STYLE}
                                   className={q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}
                                 >
-                                  {formatAnswerDisplay(q.user_answer, q.question_type)}
+                                  {q.group_id && q.selected_label
+                                    ? `${q.selected_label}${q.selected_option_text ? ` (${q.selected_option_text})` : ''}`
+                                    : formatAnswerDisplay(q.user_answer, q.question_type)}
                                 </strong>
                               </span>
-                              {(q.correct_answer || q.sample_answer) && (
+                              {(q.correct_answer || q.sample_answer || q.correct_label) && (
                                 <span className="text-slate-600">
                                   Đáp án chuẩn:{' '}
                                   <strong
                                     style={EXAM_CHINESE_FONT_STYLE}
                                     className="text-emerald-700 dark:text-emerald-300"
                                   >
-                                    {formatAnswerDisplay(q.correct_answer || q.sample_answer, q.question_type)}
+                                    {q.group_id && q.correct_label
+                                      ? `${q.correct_label}${q.correct_option_text ? ` (${q.correct_option_text})` : ''}`
+                                      : formatAnswerDisplay(q.correct_answer || q.sample_answer, q.question_type)}
                                   </strong>
                                 </span>
                               )}

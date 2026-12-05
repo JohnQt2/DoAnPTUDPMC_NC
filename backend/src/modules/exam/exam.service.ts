@@ -7,15 +7,63 @@ import {
   SaveExamDto,
   ExamSectionDto,
   ExamQuestionDto,
+  QuestionGroupDto,
+  SharedOptionDto,
+  GroupExampleDto,
   SaveAnswerDto,
   validateSaveExamDto,
   normalizeIncomingAnswerDto,
   normalizeAnswerValueByQuestionType,
   SectionType,
   QuestionType,
+  QuestionGroupType,
+  OPTION_LABEL_KEYS,
 } from './exam.dto';
 
 const COMPLETED_ATTEMPT_STATUSES = ['COMPLETED', 'SUBMITTED', 'GRADED'];
+
+interface DeliverySnapshotBlockFlat {
+  kind: 'flat';
+  question_id: number;
+  display_number: number;
+}
+
+interface DeliverySnapshotBlockGroup {
+  kind: 'group';
+  group_id: number;
+  group_type: QuestionGroupType | string;
+  title: string;
+  instruction: string;
+  shared_options: SharedOptionDto[];
+  example: GroupExampleDto | null;
+  question_ids: number[];
+  display_numbers: Record<string, number>;
+}
+
+type DeliverySnapshotBlock = DeliverySnapshotBlockFlat | DeliverySnapshotBlockGroup;
+
+interface SectionDeliverySnapshot {
+  blocks: DeliverySnapshotBlock[];
+}
+
+function shuffleArrayCopy<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function parseJsonSafe<T>(raw: any, fallback: T): T {
+  if (raw === null || raw === undefined) return fallback;
+  if (typeof raw !== 'string') return raw as T;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
 
 /**
  * Chuẩn hóa đáp án để so khớp chính xác:
@@ -98,12 +146,42 @@ export class ExamService {
       duration_minutes: number;
       audio_url?: string | null;
       questions?: Array<{
+        group_id?: number | null;
         is_example?: boolean | null;
         question_type: string;
         question_number?: number | null;
+        prompt_text?: string | null;
+        image_url?: string | null;
         audio_url?: string | null;
         correct_answer?: string | null;
+        correct_option_id?: string | null;
         options?: any;
+      }>;
+      question_groups?: Array<{
+        title?: string | null;
+        shared_options?: any;
+        example?: any;
+        questions?: Array<{
+          is_example?: boolean | null;
+          question_number?: number | null;
+          prompt_text?: string | null;
+          image_url?: string | null;
+          audio_url?: string | null;
+          correct_option_id?: string | null;
+        }>;
+      }>;
+      questionGroups?: Array<{
+        title?: string | null;
+        shared_options?: any;
+        example?: any;
+        questions?: Array<{
+          is_example?: boolean | null;
+          question_number?: number | null;
+          prompt_text?: string | null;
+          image_url?: string | null;
+          audio_url?: string | null;
+          correct_option_id?: string | null;
+        }>;
       }>;
     }>
   ): void {
@@ -116,26 +194,139 @@ export class ExamService {
     for (let sIdx = 0; sIdx < sections.length; sIdx++) {
       const sec = sections[sIdx];
       const secTitle = sec.title?.trim() || `Phần ${sIdx + 1}`;
+      const secType = String(sec.section_type || '').toUpperCase();
+      const hasSectionAudio = Boolean(sec.audio_url && String(sec.audio_url).trim());
+
       if (!Number.isFinite(Number(sec.duration_minutes)) || Number(sec.duration_minutes) <= 0) {
         throw AppError.badRequest(
           `Thời gian làm bài của "${secTitle}" phải lớn hơn 0 phút trước khi xuất bản.`
         );
       }
 
-      const qs = Array.isArray(sec.questions) ? sec.questions : [];
-      if (qs.length === 0) {
+      const rawGroups = sec.question_groups || sec.questionGroups || [];
+      const allSecQuestions = Array.isArray(sec.questions) ? sec.questions : [];
+      const flatQuestions = allSecQuestions.filter((q) => !q.group_id);
+
+      const groupQuestions: Array<{
+        is_example?: boolean | null;
+        question_number?: number | null;
+        prompt_text?: string | null;
+        image_url?: string | null;
+        audio_url?: string | null;
+        correct_option_id?: string | null;
+        _groupLabel?: string;
+        _sharedOpts?: SharedOptionDto[];
+      }> = [];
+
+      for (let gIdx = 0; gIdx < rawGroups.length; gIdx++) {
+        const g = rawGroups[gIdx];
+        const groupLabel = (g.title && String(g.title).trim()) || `Nhóm #${gIdx + 1}`;
+        const sharedOpts = parseJsonSafe<SharedOptionDto[]>(g.shared_options, []);
+        if (!Array.isArray(sharedOpts) || sharedOpts.length < 2) {
+          throw AppError.badRequest(
+            `${groupLabel} trong "${secTitle}" phải có ít nhất 2 phương án dùng chung trước khi xuất bản.`
+          );
+        }
+        const nonExampleOpts = sharedOpts.filter((o) => !o?.is_example);
+        if (nonExampleOpts.length < 1) {
+          throw AppError.badRequest(
+            `${groupLabel} trong "${secTitle}" phải có ít nhất 1 phương án không phải ví dụ.`
+          );
+        }
+        for (const opt of sharedOpts) {
+          const hasText = Boolean(opt?.text && String(opt.text).trim());
+          const hasPinyin = Boolean(opt?.pinyin && String(opt.pinyin).trim());
+          const hasImg = Boolean((opt?.image_url && String(opt.image_url).trim()) || ((opt as any)?.imageUrl && String((opt as any).imageUrl).trim()));
+          if (!hasText && !hasPinyin && !hasImg) {
+            throw AppError.badRequest(
+              `Phương án ${opt?.label || '?'} trong ${groupLabel} thiếu nội dung chữ Hán/Pinyin hoặc hình ảnh.`
+            );
+          }
+        }
+
+        const optMap = new Map(sharedOpts.map((o) => [String(o.option_id), o]));
+        const parsedEx = parseJsonSafe<GroupExampleDto | null>(g.example, null);
+        if (parsedEx?.answer_option_id && !optMap.has(String(parsedEx.answer_option_id))) {
+          throw AppError.badRequest(
+            `Ví dụ mẫu của ${groupLabel} có answer_option_id không tồn tại trong shared_options.`
+          );
+        }
+
+        // Lấy câu con trực tiếp từ group.questions hoặc lọc từ sec.questions nếu đọc từ Prisma
+        const directQs = Array.isArray(g.questions) && g.questions.length > 0
+          ? g.questions
+          : (g as any).id
+            ? allSecQuestions.filter((q) => q.group_id === (g as any).id)
+            : [];
+
+        if (directQs.length === 0) {
+          throw AppError.badRequest(
+            `${groupLabel} trong "${secTitle}" chưa có câu hỏi con nào trước khi xuất bản.`
+          );
+        }
+
+        for (let cIdx = 0; cIdx < directQs.length; cIdx++) {
+          const cq = directQs[cIdx];
+          const isEx = Boolean(cq.is_example);
+          const cLabel = `${groupLabel} · câu ${isEx ? `mẫu #${cIdx + 1}` : (cq.question_number || cIdx + 1)}`;
+          const cOptId = cq.correct_option_id ? String(cq.correct_option_id).trim() : '';
+          if (!cOptId) {
+            throw AppError.badRequest(
+              `Câu hỏi (${cLabel}) trong "${secTitle}" chưa chọn đáp án đúng (correct_option_id).`
+            );
+          }
+          const matchedOpt = optMap.get(cOptId);
+          if (!matchedOpt) {
+            throw AppError.badRequest(
+              `Câu hỏi (${cLabel}) có correct_option_id "${cOptId}" không thuộc shared_options.`
+            );
+          }
+          if (!isEx && matchedOpt.is_example) {
+            throw AppError.badRequest(
+              `Câu hỏi (${cLabel}) không được chọn phương án ví dụ làm đáp án đúng.`
+            );
+          }
+
+          // Quy tắc nội dung câu con QuestionGroup khi PUBLISHED:
+          // - LISTENING có section audio chung: cho phép để trống prompt_text / image_url / audio_url riêng
+          // - LISTENING không có section audio chung: bắt buộc có prompt_text / image_url / audio_url
+          // - READING / WRITING: bắt buộc mỗi câu con phải có prompt_text hoặc image_url
+          if (!isEx) {
+            const hasPrompt = Boolean(cq.prompt_text && String(cq.prompt_text).trim());
+            const hasImg = Boolean(cq.image_url && String(cq.image_url).trim());
+            const hasAudio = Boolean(cq.audio_url && String(cq.audio_url).trim());
+            if (secType === 'LISTENING') {
+              if (!hasSectionAudio && !hasPrompt && !hasImg && !hasAudio) {
+                throw AppError.badRequest(
+                  `Nội dung ${cLabel} trong "${secTitle}" phải có chữ Hán/Pinyin hoặc hình ảnh/audio.`
+                );
+              }
+            } else if (!hasPrompt && !hasImg) {
+              throw AppError.badRequest(
+                `Nội dung ${cLabel} trong "${secTitle}" phải có chữ Hán/Pinyin hoặc hình ảnh.`
+              );
+            }
+          }
+
+          groupQuestions.push({ ...cq, _groupLabel: groupLabel, _sharedOpts: sharedOpts });
+        }
+      }
+
+      const combinedAllQs = [...flatQuestions, ...groupQuestions];
+      if (combinedAllQs.length === 0) {
         throw AppError.badRequest(
           `Phần thi "${secTitle}" chưa có câu hỏi nào. Không thể xuất bản.`
         );
       }
 
-      const realQs = qs.filter((q) => !q.is_example);
-      totalRealQuestions += realQs.length;
+      const realFlatQs = flatQuestions.filter((q) => !q.is_example);
+      const realGroupQs = groupQuestions.filter((q) => !q.is_example);
+      totalRealQuestions += realFlatQs.length + realGroupQs.length;
 
-      if (String(sec.section_type || '').toUpperCase() === 'LISTENING') {
-        const hasSectionAudio = Boolean(sec.audio_url && String(sec.audio_url).trim());
+      if (secType === 'LISTENING') {
         const allQuestionsHaveAudio =
-          qs.length > 0 && qs.every((q) => Boolean(q.audio_url && String(q.audio_url).trim()));
+          combinedAllQs.length > 0 &&
+          combinedAllQs.every((q) => Boolean(q.audio_url && String(q.audio_url).trim()));
         if (!hasSectionAudio && !allQuestionsHaveAudio) {
           throw AppError.badRequest(
             `Phần Nghe "${secTitle}" chưa có file audio. Vui lòng tải file audio trước khi xuất bản.`
@@ -143,9 +334,10 @@ export class ExamService {
         }
       }
 
-      for (let qIdx = 0; qIdx < qs.length; qIdx++) {
-        const q = qs[qIdx];
-        const qLabel = q.is_example
+      for (let qIdx = 0; qIdx < flatQuestions.length; qIdx++) {
+        const q = flatQuestions[qIdx];
+        const isEx = Boolean(q.is_example);
+        const qLabel = isEx
           ? `câu mẫu #${qIdx + 1}`
           : `câu ${q.question_number || qIdx + 1}`;
         const ans = typeof q.correct_answer === 'string' ? q.correct_answer.trim() : '';
@@ -155,17 +347,32 @@ export class ExamService {
           );
         }
 
+        let parsedOpts: Array<{ key?: string; text?: string; imageUrl?: string; image_url?: string }> = [];
+        if (Array.isArray(q.options)) {
+          parsedOpts = q.options;
+        } else if (typeof q.options === 'string') {
+          parsedOpts = parseJsonSafe(q.options, []);
+        }
+
         const qType = String(q.question_type || '').toUpperCase();
         if (qType === 'MCQ' || qType.startsWith('MCQ_')) {
-          let parsedOpts: Array<{ key?: string }> = [];
-          if (Array.isArray(q.options)) {
-            parsedOpts = q.options;
-          } else if (typeof q.options === 'string') {
-            try {
-              const p = JSON.parse(q.options);
-              if (Array.isArray(p)) parsedOpts = p;
-            } catch {
-              parsedOpts = [];
+          if (parsedOpts.length < 2 || parsedOpts.length > 10) {
+            throw AppError.badRequest(
+              `Câu hỏi (${qLabel}) dạng trắc nghiệm cần từ 2 đến 10 lựa chọn.`
+            );
+          }
+          for (let optIdx = 0; optIdx < parsedOpts.length; optIdx++) {
+            const o = parsedOpts[optIdx];
+            const optKey = String(o?.key || '').trim() || String.fromCharCode(65 + optIdx);
+            const hasOptText = Boolean(o?.text && String(o.text).trim());
+            const hasOptImg = Boolean(
+              (o?.imageUrl && String(o.imageUrl).trim()) ||
+              (o?.image_url && String(o.image_url).trim())
+            );
+            if (!hasOptText && !hasOptImg) {
+              throw AppError.badRequest(
+                `Lựa chọn ${optKey} của ${qLabel} trong "${secTitle}" phải có ít nhất nội dung văn bản hoặc hình ảnh.`
+              );
             }
           }
           const validKeys = parsedOpts.map((o) => String(o?.key || '').trim().toUpperCase());
@@ -175,15 +382,46 @@ export class ExamService {
             upperAns === 'TRUE'
               ? 'A'
               : upperAns === 'FALSE'
-              ? 'B'
-              : keyMatch
-              ? keyMatch[1]
-              : upperAns;
+                ? 'B'
+                : keyMatch
+                  ? keyMatch[1]
+                  : upperAns;
           if (!validKeys.includes(resolvedKey)) {
             throw AppError.badRequest(
               `Đáp án đúng của ${qLabel} ("${ans}") chưa khớp với danh sách lựa chọn [${validKeys.join(', ')}].`
             );
           }
+        }
+
+        // Rule hợp lệ nội dung khi Xuất bản (câu phẳng):
+        // Hợp lệ khi thỏa mãn ít nhất 1 điều kiện:
+        // a) Có prompt_text (chữ Hán/Pinyin), hoặc image_url, hoặc audio_url ở cấp câu hỏi; HOẶC
+        // b) Thuộc phần LISTENING đã có audio_url chung toàn phần VÀ các phương án lựa chọn đã có ảnh hoặc văn bản
+        //    (cho phép HSK 1-2 Nghe Phần 2 câu 6-10 để trống nội dung đề bài).
+        const hasPrompt = Boolean(q.prompt_text && String(q.prompt_text).trim());
+        const hasImg = Boolean(q.image_url && String(q.image_url).trim());
+        const hasAudio = Boolean(q.audio_url && String(q.audio_url).trim());
+        const hasValidOptionsWithContent =
+          parsedOpts.length >= 2 &&
+          parsedOpts.every((o) =>
+            Boolean(
+              (o?.text && String(o.text).trim()) ||
+              (o?.imageUrl && String(o.imageUrl).trim()) ||
+              (o?.image_url && String(o.image_url).trim())
+            )
+          );
+
+        const isValidFlatContent =
+          isEx ||
+          hasPrompt ||
+          hasImg ||
+          hasAudio ||
+          (secType === 'LISTENING' && hasSectionAudio && hasValidOptionsWithContent);
+
+        if (!isValidFlatContent) {
+          throw AppError.badRequest(
+            `Nội dung ${qLabel} trong "${secTitle}" phải có chữ Hán/Pinyin hoặc hình ảnh/audio.`
+          );
         }
       }
     }
@@ -340,6 +578,22 @@ export class ExamService {
         sections: {
           orderBy: { order_index: 'asc' },
           include: {
+            questionGroups: {
+              orderBy: [
+                { position: 'asc' },
+                { id: 'asc' },
+              ],
+              include: {
+                questions: {
+                  orderBy: [
+                    { group_order: 'asc' },
+                    { order_index: 'asc' },
+                    { question_number: 'asc' },
+                    { id: 'asc' },
+                  ],
+                },
+              },
+            },
             questions: {
               orderBy: [
                 { order_index: 'asc' },
@@ -372,6 +626,26 @@ export class ExamService {
       ? await this.getExamAttemptCounts(examId)
       : undefined;
 
+    const mapQuestionOut = (q: any) => ({
+      id: q.id,
+      section_id: q.section_id,
+      group_id: q.group_id ?? null,
+      group_order: q.group_order ?? null,
+      question_number: q.question_number,
+      order_index: q.order_index,
+      is_example: Boolean(q.is_example),
+      sub_part_label: q.sub_part_label,
+      question_type: q.question_type,
+      prompt_text: q.prompt_text,
+      image_url: q.image_url,
+      audio_url: q.audio_url,
+      options: q.options ? parseJsonSafe(q.options, null) : null,
+      correct_answer: q.correct_answer,
+      correct_option_id: q.correct_option_id ?? null,
+      explanation: q.explanation,
+      points: q.is_example ? 0 : q.points,
+    });
+
     return {
       id: exam.id,
       code: exam.code,
@@ -380,6 +654,8 @@ export class ExamService {
       description: exam.description,
       pass_score: exam.pass_score,
       status: exam.status,
+      shuffle_questions: Boolean(exam.shuffle_questions),
+      shuffle_options: Boolean(exam.shuffle_options),
       duration_minutes: totalMinutes,
       total_duration: totalMinutes,
       total_points: totalPoints,
@@ -401,32 +677,39 @@ export class ExamService {
         order_index: s.order_index,
         duration_minutes: s.duration_minutes,
         audio_url: s.audio_url,
-        questions: s.questions.map((q) => ({
-          id: q.id,
-          section_id: q.section_id,
-          question_number: q.question_number,
-          order_index: q.order_index,
-          is_example: Boolean(q.is_example),
-          sub_part_label: q.sub_part_label,
-          question_type: q.question_type,
-          prompt_text: q.prompt_text,
-          image_url: q.image_url,
-          audio_url: q.audio_url,
-          options: q.options ? (typeof q.options === 'string' ? JSON.parse(q.options) : q.options) : null,
-          correct_answer: q.correct_answer,
-          explanation: q.explanation,
-          points: q.is_example ? 0 : q.points,
+        question_groups: s.questionGroups.map((g) => ({
+          id: g.id,
+          exam_id: g.exam_id,
+          section_id: g.section_id,
+          position: g.position,
+          group_type: g.group_type,
+          title: g.title,
+          instruction: g.instruction,
+          shared_options: parseJsonSafe<SharedOptionDto[]>(g.shared_options, []),
+          example: g.example ? parseJsonSafe<GroupExampleDto | null>(g.example, null) : null,
+          questions: g.questions.map(mapQuestionOut),
         })),
+        questions: s.questions.map(mapQuestionOut),
       })),
     };
   }
 
   /**
-   * Thu thập danh sách URL media (/uploads/exams/... hoặc Cloudflare R2) đang gắn trên danh sách section/question
+   * Thu thập danh sách URL media (/uploads/exams/... hoặc Cloudflare R2) đang gắn trên section/group/question
    */
   private collectExamMediaUrls(
     sections: Array<{
       audio_url?: string | null;
+      question_groups?: Array<{
+        shared_options?: any;
+        example?: any;
+        questions?: Array<{ audio_url?: string | null; image_url?: string | null }>;
+      }>;
+      questionGroups?: Array<{
+        shared_options?: any;
+        example?: any;
+        questions?: Array<{ audio_url?: string | null; image_url?: string | null }>;
+      }>;
       questions?: Array<{ audio_url?: string | null; image_url?: string | null; options?: any }>;
     }>
   ): string[] {
@@ -442,21 +725,37 @@ export class ExamService {
         if (mediaStorageService.isManagedExamMediaUrl(q.image_url)) {
           urls.add(q.image_url!.trim().split('?')[0]);
         }
-        let parsedOpts: any[] = [];
-        if (Array.isArray(q.options)) {
-          parsedOpts = q.options;
-        } else if (typeof q.options === 'string') {
-          try {
-            const p = JSON.parse(q.options);
-            if (Array.isArray(p)) parsedOpts = p;
-          } catch {
-            parsedOpts = [];
-          }
-        }
+        const parsedOpts = Array.isArray(q.options)
+          ? q.options
+          : parseJsonSafe<any[]>(q.options, []);
         for (const opt of parsedOpts) {
           const optImg = opt?.imageUrl || opt?.image_url;
           if (mediaStorageService.isManagedExamMediaUrl(optImg)) {
             urls.add(String(optImg).trim().split('?')[0]);
+          }
+        }
+      }
+      const groups = sec.question_groups || sec.questionGroups || [];
+      for (const g of groups) {
+        const sharedOpts = Array.isArray(g.shared_options)
+          ? g.shared_options
+          : parseJsonSafe<any[]>(g.shared_options, []);
+        for (const opt of sharedOpts) {
+          const optImg = opt?.image_url || opt?.imageUrl;
+          if (mediaStorageService.isManagedExamMediaUrl(optImg)) {
+            urls.add(String(optImg).trim().split('?')[0]);
+          }
+        }
+        const exObj = parseJsonSafe<GroupExampleDto | null>(g.example, null);
+        if (exObj?.audio_url && mediaStorageService.isManagedExamMediaUrl(exObj.audio_url)) {
+          urls.add(String(exObj.audio_url).trim().split('?')[0]);
+        }
+        for (const cq of g.questions || []) {
+          if (mediaStorageService.isManagedExamMediaUrl(cq.audio_url)) {
+            urls.add(cq.audio_url!.trim().split('?')[0]);
+          }
+          if (mediaStorageService.isManagedExamMediaUrl(cq.image_url)) {
+            urls.add(cq.image_url!.trim().split('?')[0]);
           }
         }
       }
@@ -484,7 +783,18 @@ export class ExamService {
       },
       select: { id: true },
     });
-    return Boolean(refQ);
+    if (refQ) return true;
+
+    const refGroup = await prisma.examQuestionGroup.findFirst({
+      where: {
+        OR: [
+          { shared_options: { contains: cleanUrl } },
+          { example: { contains: cleanUrl } },
+        ],
+      },
+      select: { id: true },
+    });
+    return Boolean(refGroup);
   }
 
   /**
@@ -551,7 +861,7 @@ export class ExamService {
 
       const oldSections = await prisma.examSection.findMany({
         where: { exam_id: examId },
-        include: { questions: true },
+        include: { questions: true, questionGroups: true },
       });
       previousMediaUrls = this.collectExamMediaUrls(oldSections);
     }
@@ -572,6 +882,8 @@ export class ExamService {
             hsk_level: validated.hsk_level,
             pass_score: validated.pass_score,
             status: validated.status,
+            shuffle_questions: Boolean(validated.shuffle_questions),
+            shuffle_options: Boolean(validated.shuffle_options),
           },
         });
 
@@ -603,12 +915,14 @@ export class ExamService {
             await tx.examQuestion.deleteMany({
               where: { section_id: { in: removedIds } },
             });
+            await tx.examQuestionGroup.deleteMany({
+              where: { section_id: { in: removedIds } },
+            });
             await tx.examSection.deleteMany({
               where: { id: { in: removedIds } },
             });
           }
 
-          // Dịch tạm order_index sang giá trị âm duy nhất (-sec.id) để tránh va chạm P2002 (exam_id, order_index)
           for (const sec of existingSections) {
             if (keptIds.has(sec.id)) {
               await tx.examSection.update({
@@ -618,9 +932,11 @@ export class ExamService {
             }
           }
         } else {
-          // Xóa sạch question trước rồi mới xóa section để tránh va chạm ràng buộc khi tạo lại
           await tx.examQuestion.deleteMany({
             where: { section: { exam_id: examId } },
+          });
+          await tx.examQuestionGroup.deleteMany({
+            where: { exam_id: examId },
           });
           await tx.examSection.deleteMany({
             where: { exam_id: examId },
@@ -636,20 +952,24 @@ export class ExamService {
             hsk_level: validated.hsk_level,
             pass_score: validated.pass_score,
             status: validated.status,
+            shuffle_questions: Boolean(validated.shuffle_questions),
+            shuffle_options: Boolean(validated.shuffle_options),
             created_by: creatorId || null,
           },
         });
         savedExamId = created.id;
-        // Dọn phòng vệ trường hợp SQLite còn sót bản ghi ExamSection/ExamQuestion mồ côi trùng exam_id
         await tx.examQuestion.deleteMany({
           where: { section: { exam_id: savedExamId } },
+        });
+        await tx.examQuestionGroup.deleteMany({
+          where: { exam_id: savedExamId },
         });
         await tx.examSection.deleteMany({
           where: { exam_id: savedExamId },
         });
       }
 
-      // Luôn tự đánh lại order_index tuần tự 1..N trên server cho sections & questions
+      // Luôn tự đánh lại order_index & group.position tuần tự để hỗ trợ xen kẽ câu phẳng và QuestionGroup
       for (let secIdx = 0; secIdx < validated.sections.length; secIdx++) {
         const sec = validated.sections[secIdx];
         const isListening = sec.section_type === 'LISTENING';
@@ -673,6 +993,9 @@ export class ExamService {
           await tx.examQuestion.deleteMany({
             where: { section_id: targetSectionId },
           });
+          await tx.examQuestionGroup.deleteMany({
+            where: { section_id: targetSectionId },
+          });
         } else {
           const createdSec = await tx.examSection.create({
             data: {
@@ -687,19 +1010,51 @@ export class ExamService {
           targetSectionId = createdSec.id;
         }
 
-        if (Array.isArray(sec.questions) && sec.questions.length > 0) {
-          for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
-            const q = sec.questions[qIdx];
+        // Hợp nhất câu phẳng + QuestionGroup theo thứ tự xen kẽ
+        type UnifiedSectionBlock =
+          | { kind: 'flat'; sortKey: number; seq: number; q: ExamQuestionDto }
+          | { kind: 'group'; sortKey: number; seq: number; g: QuestionGroupDto };
+
+        const unifiedBlocks: UnifiedSectionBlock[] = [];
+        let seqCounter = 0;
+
+        for (const q of sec.questions || []) {
+          unifiedBlocks.push({
+            kind: 'flat',
+            sortKey: q.order_index ?? (seqCounter + 1),
+            seq: seqCounter++,
+            q,
+          });
+        }
+        for (const g of sec.question_groups || []) {
+          unifiedBlocks.push({
+            kind: 'group',
+            sortKey: g.position ?? (seqCounter + 1),
+            seq: seqCounter++,
+            g,
+          });
+        }
+
+        unifiedBlocks.sort((a, b) => a.sortKey - b.sortKey || a.seq - b.seq);
+
+        let slotCursor = 1;
+        for (const block of unifiedBlocks) {
+          if (block.kind === 'flat') {
+            const q = block.q;
             const isExample = Boolean(q.is_example);
             const optionsStr = q.options
-              ? (typeof q.options === 'string' ? q.options : JSON.stringify(q.options))
+              ? typeof q.options === 'string'
+                ? q.options
+                : JSON.stringify(q.options)
               : null;
 
             await tx.examQuestion.create({
               data: {
                 section_id: targetSectionId,
+                group_id: null,
+                group_order: null,
                 question_number: q.question_number,
-                order_index: qIdx + 1,
+                order_index: slotCursor++,
                 is_example: isExample,
                 sub_part_label: q.sub_part_label,
                 question_type: q.question_type,
@@ -708,10 +1063,56 @@ export class ExamService {
                 audio_url: isListening ? q.audio_url || null : null,
                 options: optionsStr,
                 correct_answer: q.correct_answer,
+                correct_option_id: null,
                 explanation: q.explanation || null,
                 points: isExample ? 0 : (q.points ?? 5),
               },
             });
+          } else {
+            const g = block.g;
+            const groupPosition = slotCursor;
+            const createdGroup = await tx.examQuestionGroup.create({
+              data: {
+                exam_id: savedExamId!,
+                section_id: targetSectionId,
+                position: groupPosition,
+                group_type: g.group_type,
+                title: g.title || '',
+                instruction: g.instruction || '',
+                shared_options: JSON.stringify(g.shared_options || []),
+                example: g.example ? JSON.stringify(g.example) : null,
+              },
+            });
+
+            const children = g.questions || [];
+            if (children.length === 0) {
+              slotCursor++;
+            } else {
+              for (let cIdx = 0; cIdx < children.length; cIdx++) {
+                const cq = children[cIdx];
+                const isExample = Boolean(cq.is_example);
+                await tx.examQuestion.create({
+                  data: {
+                    section_id: targetSectionId,
+                    group_id: createdGroup.id,
+                    group_order: cIdx + 1,
+                    question_number: cq.question_number,
+                    order_index: slotCursor++,
+                    is_example: isExample,
+                    sub_part_label: cq.sub_part_label || g.title || `Phần ${serverSectionOrder}`,
+                    question_type: 'MCQ',
+                    prompt_text: cq.prompt_text ?? '',
+                    image_url: cq.image_url || null,
+                    audio_url: isListening ? cq.audio_url || null : null,
+                    options: null,
+                    correct_answer: cq.correct_answer || '',
+                    correct_option_id: cq.correct_option_id || null,
+                    explanation: cq.explanation || null,
+                    points: isExample ? 0 : (cq.points ?? 5),
+                  },
+                });
+              }
+            }
           }
         }
       }
@@ -751,7 +1152,12 @@ export class ExamService {
       where: { id: examId },
       include: {
         sections: {
-          include: { questions: true },
+          include: {
+            questions: true,
+            questionGroups: {
+              include: { questions: true },
+            },
+          },
         },
       },
     });
@@ -798,6 +1204,12 @@ export class ExamService {
         sections: {
           orderBy: { order_index: 'asc' },
           include: {
+            questionGroups: {
+              orderBy: [
+                { position: 'asc' },
+                { id: 'asc' },
+              ],
+            },
             questions: {
               orderBy: [
                 { order_index: 'asc' },
@@ -832,6 +1244,8 @@ export class ExamService {
           description: sourceExam.description,
           pass_score: sourceExam.pass_score,
           status: 'DRAFT',
+          shuffle_questions: Boolean(sourceExam.shuffle_questions),
+          shuffle_options: Boolean(sourceExam.shuffle_options),
           created_by: creatorId || sourceExam.created_by || null,
         },
       });
@@ -849,11 +1263,30 @@ export class ExamService {
           },
         });
 
+        const groupIdMap = new Map<number, number>();
+        for (const grp of sec.questionGroups || []) {
+          const clonedGrp = await tx.examQuestionGroup.create({
+            data: {
+              exam_id: clonedExam.id,
+              section_id: clonedSec.id,
+              position: grp.position,
+              group_type: grp.group_type,
+              title: grp.title,
+              instruction: grp.instruction,
+              shared_options: grp.shared_options,
+              example: grp.example,
+            },
+          });
+          groupIdMap.set(grp.id, clonedGrp.id);
+        }
+
         for (let qIdx = 0; qIdx < sec.questions.length; qIdx++) {
           const q = sec.questions[qIdx];
           await tx.examQuestion.create({
             data: {
               section_id: clonedSec.id,
+              group_id: q.group_id ? (groupIdMap.get(q.group_id) ?? null) : null,
+              group_order: q.group_order ?? null,
               question_number: q.question_number,
               sub_part_label: q.sub_part_label,
               question_type: q.question_type,
@@ -862,10 +1295,11 @@ export class ExamService {
               audio_url: q.audio_url,
               options: q.options,
               correct_answer: q.correct_answer,
+              correct_option_id: q.correct_option_id ?? null,
               explanation: q.explanation,
               points: q.is_example ? 0 : q.points,
               is_example: Boolean(q.is_example),
-              order_index: qIdx + 1,
+              order_index: q.order_index || qIdx + 1,
             },
           });
         }
@@ -885,7 +1319,7 @@ export class ExamService {
       where: { id: examId },
       include: {
         sections: {
-          include: { questions: true },
+          include: { questions: true, questionGroups: true },
         },
       },
     });
@@ -954,8 +1388,383 @@ export class ExamService {
   // HỌC VIÊN: BẮT ĐẦU VÀ LÀM BÀI THI TUẦN TỰ TỪNG PHẦN
   // ════════════════════════════════════════════════════════════════════════════
 
+  private buildSectionDeliverySnapshot(
+    sec: {
+      id: number;
+      questions: any[];
+      questionGroups?: any[];
+    },
+    exam: {
+      shuffle_questions?: boolean;
+      shuffle_options?: boolean;
+    },
+    startingDisplayNumber = 1
+  ): { snapshot: SectionDeliverySnapshot; nextNumber: number } {
+    const shuffleQuestions = Boolean(exam.shuffle_questions);
+    const shuffleOptions = Boolean(exam.shuffle_options);
+
+    const flatQs = (sec.questions || [])
+      .filter((q) => !q.group_id)
+      .sort(
+        (a, b) =>
+          (a.order_index || 0) - (b.order_index || 0) ||
+          (a.question_number || 0) - (b.question_number || 0) ||
+          a.id - b.id
+      );
+
+    const groups = [...(sec.questionGroups || [])].sort(
+      (a, b) => (a.position || 0) - (b.position || 0) || a.id - b.id
+    );
+
+    type RawBlock =
+      | { kind: 'flat'; sortKey: number; seq: number; q: any }
+      | { kind: 'group'; sortKey: number; seq: number; g: any; children: any[] };
+
+    const rawBlocks: RawBlock[] = [];
+    let seqCounter = 0;
+
+    for (const q of flatQs) {
+      rawBlocks.push({
+        kind: 'flat',
+        sortKey: q.order_index || seqCounter + 1,
+        seq: seqCounter++,
+        q,
+      });
+    }
+
+    for (const g of groups) {
+      const children = (sec.questions || [])
+        .filter((q) => q.group_id === g.id)
+        .sort(
+          (a, b) =>
+            (a.group_order || 0) - (b.group_order || 0) ||
+            (a.order_index || 0) - (b.order_index || 0) ||
+            (a.question_number || 0) - (b.question_number || 0) ||
+            a.id - b.id
+        );
+      rawBlocks.push({
+        kind: 'group',
+        sortKey: g.position || seqCounter + 1,
+        seq: seqCounter++,
+        g,
+        children,
+      });
+    }
+
+    rawBlocks.sort((a, b) => a.sortKey - b.sortKey || a.seq - b.seq);
+
+    const orderedBlocks = shuffleQuestions ? shuffleArrayCopy(rawBlocks) : rawBlocks;
+    const snapshotBlocks: DeliverySnapshotBlock[] = [];
+    let numberCursor = startingDisplayNumber;
+
+    for (const block of orderedBlocks) {
+      if (block.kind === 'flat') {
+        const isEx = Boolean(block.q.is_example);
+        const displayNumber = shuffleQuestions
+          ? isEx
+            ? 0
+            : numberCursor++
+          : isEx
+            ? 0
+            : block.q.question_number;
+        snapshotBlocks.push({
+          kind: 'flat',
+          question_id: block.q.id,
+          display_number: displayNumber,
+        });
+      } else {
+        const g = block.g;
+        const parsedShared: SharedOptionDto[] = parseJsonSafe<SharedOptionDto[]>(g.shared_options, []).map((o, idx) => ({
+          option_id: String(o.option_id || `opt_${idx}`),
+          label: String(o.label || OPTION_LABEL_KEYS[idx] || String.fromCharCode(65 + idx)),
+          text: o.text || '',
+          pinyin: o.pinyin || '',
+          image_url: o.image_url ?? (o as any).imageUrl ?? null,
+          is_example: Boolean(o.is_example),
+        }));
+
+        let finalSharedOptions: SharedOptionDto[] = parsedShared;
+        if (shuffleOptions && parsedShared.length > 1) {
+          const nonExampleIndices: number[] = [];
+          const nonExampleItems: SharedOptionDto[] = [];
+          parsedShared.forEach((opt, idx) => {
+            if (!opt.is_example) {
+              nonExampleIndices.push(idx);
+              nonExampleItems.push({ ...opt });
+            }
+          });
+          const shuffledNonExample = shuffleArrayCopy(nonExampleItems);
+          const mixed: SharedOptionDto[] = parsedShared.map((opt) => ({ ...opt }));
+          nonExampleIndices.forEach((slotIdx, i) => {
+            mixed[slotIdx] = shuffledNonExample[i];
+          });
+          finalSharedOptions = mixed.map((opt, idx) => ({
+            ...opt,
+            label: OPTION_LABEL_KEYS[idx] || String.fromCharCode(65 + idx),
+          }));
+        } else {
+          finalSharedOptions = parsedShared.map((opt, idx) => ({
+            ...opt,
+            label: OPTION_LABEL_KEYS[idx] || opt.label || String.fromCharCode(65 + idx),
+          }));
+        }
+
+        const parsedExample = parseJsonSafe<GroupExampleDto | null>(g.example, null);
+        let frozenExample: GroupExampleDto | null = null;
+        if (parsedExample) {
+          const exOptId = parsedExample.answer_option_id || null;
+          const matchedExOpt = exOptId
+            ? finalSharedOptions.find((o) => o.option_id === exOptId)
+            : undefined;
+          frozenExample = {
+            ...parsedExample,
+            answer_option_id: exOptId,
+            answer_label: matchedExOpt?.label ?? parsedExample.answer_label ?? null,
+          };
+        }
+
+        const frozenChildren = shuffleQuestions
+          ? shuffleArrayCopy(block.children)
+          : block.children;
+
+        const displayNumbers: Record<string, number> = {};
+        const questionIds: number[] = [];
+        for (const cq of frozenChildren) {
+          const isEx = Boolean(cq.is_example);
+          const displayNumber = shuffleQuestions
+            ? isEx
+              ? 0
+              : numberCursor++
+            : isEx
+              ? 0
+              : cq.question_number;
+          questionIds.push(cq.id);
+          displayNumbers[String(cq.id)] = displayNumber;
+        }
+
+        snapshotBlocks.push({
+          kind: 'group',
+          group_id: g.id,
+          group_type: g.group_type,
+          title: g.title || '',
+          instruction: g.instruction || '',
+          shared_options: finalSharedOptions,
+          example: frozenExample,
+          question_ids: questionIds,
+          display_numbers: displayNumbers,
+        });
+      }
+    }
+
+    return {
+      snapshot: { blocks: snapshotBlocks },
+      nextNumber: numberCursor,
+    };
+  }
+
+  private getSnapshotOptionsMap(
+    deliverySnapshotRaw: string | null | undefined,
+    groupId: number,
+    fallbackGroupSharedOptionsRaw?: string | null
+  ): Map<string, SharedOptionDto> {
+    const snap = parseJsonSafe<SectionDeliverySnapshot | null>(deliverySnapshotRaw, null);
+    if (snap?.blocks) {
+      for (const b of snap.blocks) {
+        if (b.kind === 'group' && b.group_id === groupId) {
+          return new Map(b.shared_options.map((o) => [o.option_id, o]));
+        }
+      }
+    }
+    const liveOpts = parseJsonSafe<SharedOptionDto[]>(fallbackGroupSharedOptionsRaw, []);
+    return new Map(liveOpts.map((o) => [String(o.option_id), o]));
+  }
+
+  private materializeSectionFromSnapshot(
+    sec: {
+      id: number;
+      section_type: string;
+      questions: any[];
+      questionGroups?: any[];
+    },
+    snapshot: SectionDeliverySnapshot,
+    answersMap: Map<
+      number,
+      {
+        user_answer?: string | null;
+        selected_option_id?: string | null;
+        is_flagged?: boolean;
+        is_correct?: boolean | null;
+        earned_points?: number;
+      }
+    >,
+    options: { exposeAnswers: boolean }
+  ) {
+    const { exposeAnswers } = options;
+    const questionById = new Map<number, any>((sec.questions || []).map((q) => [q.id, q]));
+    const questionsOut: any[] = [];
+    const groupsOut: any[] = [];
+    let slotCursor = 1;
+
+    for (const block of snapshot.blocks) {
+      if (block.kind === 'flat') {
+        const q = questionById.get(block.question_id);
+        if (!q) continue;
+        const isExample = Boolean(q.is_example);
+        const saved = isExample ? undefined : answersMap.get(q.id);
+        const parsedOptions = q.options ? parseJsonSafe(q.options, null) : null;
+        const orderIdx = slotCursor++;
+        const qNum = block.display_number;
+
+        questionsOut.push({
+          id: q.id,
+          section_id: q.section_id,
+          sectionId: q.section_id,
+          group_id: null,
+          groupId: null,
+          group_order: null,
+          groupOrder: null,
+          question_number: qNum,
+          questionNumber: qNum,
+          order_index: orderIdx,
+          orderIndex: orderIdx,
+          is_example: isExample,
+          isExample,
+          sub_part_label: q.sub_part_label,
+          subPartLabel: q.sub_part_label,
+          question_type: q.question_type,
+          questionType: q.question_type,
+          prompt_text: q.prompt_text ?? '',
+          promptText: q.prompt_text,
+          image_url: q.image_url,
+          imageUrl: q.image_url,
+          audio_url: sec.section_type === 'LISTENING' ? q.audio_url : null,
+          audioUrl: sec.section_type === 'LISTENING' ? q.audio_url : null,
+          options: parsedOptions,
+          points: isExample ? 0 : q.points,
+          ...(exposeAnswers || isExample
+            ? {
+                correct_answer: q.correct_answer,
+                correctAnswer: q.correct_answer,
+                explanation: q.explanation,
+              }
+            : {}),
+          ...(exposeAnswers
+            ? {
+                is_correct: isExample ? null : (saved?.is_correct ?? false),
+                isCorrect: isExample ? null : (saved?.is_correct ?? false),
+                earned_points: isExample ? 0 : (saved?.earned_points ?? 0),
+                earnedPoints: isExample ? 0 : (saved?.earned_points ?? 0),
+              }
+            : {}),
+          selected_option_id: null,
+          selectedOptionId: null,
+          user_answer: isExample ? q.correct_answer : (saved?.user_answer ?? null),
+          userAnswer: isExample ? q.correct_answer : (saved?.user_answer ?? null),
+          is_flagged: isExample ? false : Boolean(saved?.is_flagged),
+          isFlagged: isExample ? false : Boolean(saved?.is_flagged),
+        });
+      } else {
+        const groupPosition = slotCursor;
+        const optById = new Map(block.shared_options.map((o) => [o.option_id, o]));
+        const blockQuestionIds = (block.question_ids || []).filter((id) => questionById.has(id));
+
+        groupsOut.push({
+          id: block.group_id,
+          section_id: sec.id,
+          sectionId: sec.id,
+          position: groupPosition,
+          group_type: block.group_type,
+          groupType: block.group_type,
+          title: block.title,
+          instruction: block.instruction,
+          shared_options: block.shared_options,
+          sharedOptions: block.shared_options,
+          example: block.example,
+          question_ids: blockQuestionIds,
+          questionIds: blockQuestionIds,
+        });
+
+        blockQuestionIds.forEach((qId, cIdx) => {
+          const q = questionById.get(qId)!;
+          const isExample = Boolean(q.is_example);
+          const saved = isExample ? undefined : answersMap.get(q.id);
+          const orderIdx = slotCursor++;
+          const qNum = block.display_numbers?.[String(q.id)] ?? q.question_number;
+
+          const savedOptionId = saved?.selected_option_id ?? null;
+          const matchedSavedOpt = savedOptionId ? optById.get(savedOptionId) : undefined;
+          const correctOptionId = q.correct_option_id ?? null;
+          const matchedCorrectOpt = correctOptionId ? optById.get(correctOptionId) : undefined;
+
+          const effectiveUserAns = isExample
+            ? (matchedCorrectOpt?.label ?? q.correct_answer)
+            : (matchedSavedOpt?.label ?? saved?.user_answer ?? null);
+          const effectiveCorrectAns = matchedCorrectOpt?.label ?? q.correct_answer;
+
+          questionsOut.push({
+            id: q.id,
+            section_id: q.section_id,
+            sectionId: q.section_id,
+            group_id: block.group_id,
+            groupId: block.group_id,
+            group_order: cIdx + 1,
+            groupOrder: cIdx + 1,
+            question_number: qNum,
+            questionNumber: qNum,
+            order_index: orderIdx,
+            orderIndex: orderIdx,
+            is_example: isExample,
+            isExample,
+            sub_part_label: q.sub_part_label,
+            subPartLabel: q.sub_part_label,
+            question_type: q.question_type,
+            questionType: q.question_type,
+            prompt_text: q.prompt_text ?? '',
+            promptText: q.prompt_text,
+            image_url: q.image_url,
+            imageUrl: q.image_url,
+            audio_url: sec.section_type === 'LISTENING' ? q.audio_url : null,
+            audioUrl: sec.section_type === 'LISTENING' ? q.audio_url : null,
+            options: null,
+            points: isExample ? 0 : q.points,
+            ...(exposeAnswers || isExample
+              ? {
+                  correct_answer: effectiveCorrectAns,
+                  correctAnswer: effectiveCorrectAns,
+                  correct_option_id: correctOptionId,
+                  correctOptionId: correctOptionId,
+                  correct_label: matchedCorrectOpt?.label ?? effectiveCorrectAns,
+                  explanation: q.explanation,
+                }
+              : {}),
+            ...(exposeAnswers
+              ? {
+                  is_correct: isExample ? null : (saved?.is_correct ?? false),
+                  isCorrect: isExample ? null : (saved?.is_correct ?? false),
+                  earned_points: isExample ? 0 : (saved?.earned_points ?? 0),
+                  earnedPoints: isExample ? 0 : (saved?.earned_points ?? 0),
+                  selected_label: matchedSavedOpt?.label ?? saved?.user_answer ?? null,
+                }
+              : {}),
+            selected_option_id: isExample ? correctOptionId : savedOptionId,
+            selectedOptionId: isExample ? correctOptionId : savedOptionId,
+            user_answer: effectiveUserAns,
+            userAnswer: effectiveUserAns,
+            is_flagged: isExample ? false : Boolean(saved?.is_flagged),
+            isFlagged: isExample ? false : Boolean(saved?.is_flagged),
+          });
+        });
+      }
+    }
+
+    return {
+      questions: questionsOut,
+      questionGroups: groupsOut,
+    };
+  }
+
   /**
-   * Khởi tạo hoặc tiếp tục lượt thi (bảo đảm phần 1 là IN_PROGRESS, các phần sau LOCKED)
+   * Khởi tạo hoặc tiếp tục lượt thi (bảo đảm phần 1 là IN_PROGRESS, các phần sau LOCKED + đóng băng delivery_snapshot)
    */
   async startExam(userId: number, examId: number) {
     const exam = await prisma.exam.findUnique({
@@ -963,6 +1772,14 @@ export class ExamService {
       include: {
         sections: {
           orderBy: { order_index: 'asc' },
+          include: {
+            questionGroups: {
+              orderBy: [{ position: 'asc' }, { id: 'asc' }],
+            },
+            questions: {
+              orderBy: [{ order_index: 'asc' }, { question_number: 'asc' }, { id: 'asc' }],
+            },
+          },
         },
       },
     });
@@ -988,7 +1805,7 @@ export class ExamService {
     });
 
     if (!attempt) {
-      // Khởi tạo attempt mới trong transaction
+      // Khởi tạo attempt mới + đóng băng snapshot cho từng phần trong transaction
       attempt = await prisma.$transaction(async (tx) => {
         const firstSection = exam.sections[0];
         const newAttempt = await tx.examAttempt.create({
@@ -1002,10 +1819,17 @@ export class ExamService {
           },
         });
 
-        // Tạo trạng thái khóa cho từng phần: chỉ phần đầu tiên mở (IN_PROGRESS), các phần sau LOCKED
+        let questionNumberCursor = 1;
         for (let idx = 0; idx < exam.sections.length; idx++) {
           const sec = exam.sections[idx];
           const isFirst = idx === 0;
+          const { snapshot, nextNumber } = this.buildSectionDeliverySnapshot(
+            sec,
+            exam,
+            questionNumberCursor
+          );
+          questionNumberCursor = nextNumber;
+
           await tx.examAttemptSection.create({
             data: {
               attempt_id: newAttempt.id,
@@ -1013,6 +1837,7 @@ export class ExamService {
               status: isFirst ? 'IN_PROGRESS' : 'LOCKED',
               started_at: isFirst ? new Date() : null,
               score: 0,
+              delivery_snapshot: JSON.stringify(snapshot),
             },
           });
         }
@@ -1045,6 +1870,9 @@ export class ExamService {
             sections: {
               orderBy: { order_index: 'asc' },
               include: {
+                questionGroups: {
+                  orderBy: [{ position: 'asc' }, { id: 'asc' }],
+                },
                 questions: {
                   orderBy: [
                     { order_index: 'asc' },
@@ -1054,6 +1882,8 @@ export class ExamService {
                   select: {
                     id: true,
                     section_id: true,
+                    group_id: true,
+                    group_order: true,
                     question_number: true,
                     order_index: true,
                     is_example: true,
@@ -1064,8 +1894,9 @@ export class ExamService {
                     audio_url: true,
                     options: true,
                     points: true,
-                    // Chỉ lộ correct_answer & explanation khi câu có is_example === true
+                    // Chỉ lộ correct_* & explanation khi is_example === true (hoặc dùng nội bộ trên server)
                     correct_answer: true,
+                    correct_option_id: true,
                     explanation: true,
                   },
                 },
@@ -1089,10 +1920,14 @@ export class ExamService {
     }
 
     // Map các câu trả lời học viên đã lưu
-    const savedAnswersMap = new Map<number, { user_answer: string | null; is_flagged: boolean }>();
+    const savedAnswersMap = new Map<
+      number,
+      { user_answer: string | null; selected_option_id: string | null; is_flagged: boolean }
+    >();
     for (const ans of attempt.answers) {
       savedAnswersMap.set(ans.question_id, {
         user_answer: ans.user_answer,
+        selected_option_id: ans.selected_option_id ?? null,
         is_flagged: ans.is_flagged,
       });
     }
@@ -1225,6 +2060,31 @@ export class ExamService {
       }
     }
 
+    // Bảo đảm mọi ExamAttemptSection đều có delivery_snapshot đóng băng thứ tự
+    if (attempt.status === 'IN_PROGRESS') {
+      let nextCursor = 1;
+      for (const sec of attempt.exam.sections) {
+        const attSec = attemptSectionMap.get(sec.id);
+        if (attSec && !attSec.delivery_snapshot) {
+          const { snapshot, nextNumber } = this.buildSectionDeliverySnapshot(
+            sec,
+            attempt.exam,
+            nextCursor
+          );
+          nextCursor = nextNumber;
+          const snapStr = JSON.stringify(snapshot);
+          await prisma.examAttemptSection.update({
+            where: { id: attSec.id },
+            data: { delivery_snapshot: snapStr },
+          });
+          attSec.delivery_snapshot = snapStr;
+        } else if (attSec?.delivery_snapshot) {
+          const realCount = sec.questions.filter((q) => !q.is_example).length;
+          nextCursor += realCount;
+        }
+      }
+    }
+
     const safeSections = attempt.exam.sections.map((sec) => {
       const attSec = attemptSectionMap.get(sec.id);
       const isCurrent = sec.id === activeExamSection.id && attSec?.status === 'IN_PROGRESS';
@@ -1238,6 +2098,19 @@ export class ExamService {
         parsedAudioPlayCounts = attSec?.audio_play_counts ? JSON.parse(attSec.audio_play_counts) : {};
       } catch {
         parsedAudioPlayCounts = {};
+      }
+
+      let currentQuestions: any[] = [];
+      let currentGroups: any[] = [];
+      if (isCurrent) {
+        const snapshot =
+          parseJsonSafe<SectionDeliverySnapshot | null>(attSec?.delivery_snapshot, null) ||
+          this.buildSectionDeliverySnapshot(sec, attempt.exam, 1).snapshot;
+        const materialized = this.materializeSectionFromSnapshot(sec, snapshot, savedAnswersMap, {
+          exposeAnswers: false,
+        });
+        currentQuestions = materialized.questions;
+        currentGroups = materialized.questionGroups;
       }
 
       return {
@@ -1264,54 +2137,10 @@ export class ExamService {
         questionsCount: questionCount,
         question_range: `${minQ}–${maxQ}`,
         questionRange: `${minQ}–${maxQ}`,
-        // BẢO MẬT: Chỉ trả câu hỏi nếu phần này đang IN_PROGRESS; chỉ mở correct_answer/explanation với câu mẫu
-        questions: isCurrent
-          ? sec.questions.map((q) => {
-              const isExample = Boolean(q.is_example);
-              const saved = savedAnswersMap.get(q.id);
-              let parsedOptions = null;
-              try {
-                parsedOptions = q.options ? JSON.parse(q.options) : null;
-              } catch {
-                parsedOptions = null;
-              }
-
-              return {
-                id: q.id,
-                section_id: q.section_id,
-                sectionId: q.section_id,
-                question_number: q.question_number,
-                questionNumber: q.question_number,
-                order_index: q.order_index,
-                orderIndex: q.order_index,
-                is_example: isExample,
-                isExample: isExample,
-                sub_part_label: q.sub_part_label,
-                subPartLabel: q.sub_part_label,
-                question_type: q.question_type,
-                questionType: q.question_type,
-                prompt_text: q.prompt_text ?? '',
-                promptText: q.prompt_text,
-                image_url: q.image_url,
-                imageUrl: q.image_url,
-                audio_url: sec.section_type === 'LISTENING' ? q.audio_url : null,
-                audioUrl: sec.section_type === 'LISTENING' ? q.audio_url : null,
-                options: parsedOptions,
-                points: isExample ? 0 : q.points,
-                ...(isExample
-                  ? {
-                      correct_answer: q.correct_answer,
-                      correctAnswer: q.correct_answer,
-                      explanation: q.explanation,
-                    }
-                  : {}),
-                user_answer: isExample ? q.correct_answer : (saved?.user_answer ?? null),
-                userAnswer: isExample ? q.correct_answer : (saved?.user_answer ?? null),
-                is_flagged: isExample ? false : (saved?.is_flagged ?? false),
-                isFlagged: isExample ? false : (saved?.is_flagged ?? false),
-              };
-            })
-          : [],
+        // BẢO MẬT: Chỉ trả câu hỏi & nhóm của phần đang IN_PROGRESS; tuyệt đối ẩn correct_option_id / correct_answer
+        question_groups: currentGroups,
+        questionGroups: currentGroups,
+        questions: currentQuestions,
       };
     });
 
@@ -1354,8 +2183,8 @@ export class ExamService {
       answeredCount: attempt.answers.filter(
         (a) =>
           !exampleQuestionIdSet.has(a.question_id) &&
-          a.user_answer !== null &&
-          a.user_answer !== ''
+          ((a.selected_option_id !== null && a.selected_option_id !== '') ||
+            (a.user_answer !== null && a.user_answer !== ''))
       ).length,
       sections: safeSections,
     };
@@ -1474,7 +2303,7 @@ export class ExamService {
     // Tìm câu hỏi để kiểm tra xem câu hỏi có thuộc phần đang IN_PROGRESS hay không
     const question = await prisma.examQuestion.findUnique({
       where: { id: data.question_id },
-      include: { section: true },
+      include: { section: true, group: true },
     });
 
     if (!question) throw AppError.notFound('Không tìm thấy câu hỏi này.');
@@ -1496,10 +2325,43 @@ export class ExamService {
       }
     }
 
-    const canonicalUserAnswer = normalizeAnswerValueByQuestionType(
-      data.user_answer,
-      question.question_type
-    );
+    let nextSelectedOptionId: string | null | undefined = undefined;
+    let nextUserAnswer: string | null | undefined = undefined;
+
+    if (question.group_id) {
+      const groupOptMap = this.getSnapshotOptionsMap(
+        attemptSec.delivery_snapshot,
+        question.group_id,
+        question.group?.shared_options
+      );
+      const rawOptId =
+        data.selected_option_id !== undefined
+          ? data.selected_option_id
+          : data.user_answer && groupOptMap.has(data.user_answer)
+            ? data.user_answer
+            : undefined;
+
+      if (rawOptId !== undefined) {
+        if (rawOptId === null) {
+          nextSelectedOptionId = null;
+          nextUserAnswer = null;
+        } else {
+          const matchedOpt = groupOptMap.get(rawOptId);
+          if (!matchedOpt) {
+            throw AppError.badRequest(
+              `Phương án "${rawOptId}" không hợp lệ cho nhóm câu hỏi này.`
+            );
+          }
+          nextSelectedOptionId = matchedOpt.option_id;
+          nextUserAnswer = matchedOpt.label;
+        }
+      }
+    } else {
+      nextUserAnswer = normalizeAnswerValueByQuestionType(
+        data.user_answer,
+        question.question_type
+      );
+    }
 
     // Lưu đáp án an toàn
     const answer = await prisma.examAttemptAnswer.upsert({
@@ -1512,11 +2374,13 @@ export class ExamService {
       create: {
         attempt_id: attemptId,
         question_id: data.question_id,
-        user_answer: canonicalUserAnswer !== undefined ? canonicalUserAnswer : null,
+        user_answer: nextUserAnswer !== undefined ? nextUserAnswer : null,
+        selected_option_id: nextSelectedOptionId !== undefined ? nextSelectedOptionId : null,
         is_flagged: data.is_flagged ?? false,
       },
       update: {
-        ...(canonicalUserAnswer !== undefined ? { user_answer: canonicalUserAnswer } : {}),
+        ...(nextUserAnswer !== undefined ? { user_answer: nextUserAnswer } : {}),
+        ...(nextSelectedOptionId !== undefined ? { selected_option_id: nextSelectedOptionId } : {}),
         ...(data.is_flagged !== undefined ? { is_flagged: data.is_flagged } : {}),
       },
     });
@@ -1524,6 +2388,7 @@ export class ExamService {
     return {
       success: true,
       questionId: answer.question_id,
+      selectedOptionId: answer.selected_option_id ?? null,
       userAnswer: answer.user_answer,
       isFlagged: answer.is_flagged,
     };
@@ -1609,7 +2474,10 @@ export class ExamService {
             include: {
               sections: {
                 orderBy: { order_index: 'asc' },
-                include: { questions: true },
+                include: {
+                  questions: true,
+                  questionGroups: true,
+                },
               },
             },
           },
@@ -1638,6 +2506,9 @@ export class ExamService {
 
       const gradableQuestions = currentExamSec.questions.filter((q) => !q.is_example);
       const gradableQuestionById = new Map(gradableQuestions.map((q) => [q.id, q]));
+      const groupById = new Map(
+        (currentExamSec.questionGroups || []).map((g) => [g.id, g])
+      );
 
       // 1. Lưu các đáp án gửi kèm nếu có (chấp nhận cả camelCase lẫn snake_case, bỏ qua câu mẫu)
       if (Array.isArray(payloadAnswers)) {
@@ -1647,10 +2518,44 @@ export class ExamService {
           const targetQ = gradableQuestionById.get(ans.question_id);
           if (!targetQ) continue;
 
-          const canonicalUserAnswer = normalizeAnswerValueByQuestionType(
-            ans.user_answer,
-            targetQ.question_type
-          );
+          let nextSelectedOptionId: string | null | undefined = undefined;
+          let nextUserAnswer: string | null | undefined = undefined;
+
+          if (targetQ.group_id) {
+            const grp = groupById.get(targetQ.group_id);
+            const groupOptMap = this.getSnapshotOptionsMap(
+              attemptSec.delivery_snapshot,
+              targetQ.group_id,
+              grp?.shared_options
+            );
+            const rawOptId =
+              ans.selected_option_id !== undefined
+                ? ans.selected_option_id
+                : ans.user_answer && groupOptMap.has(ans.user_answer)
+                  ? ans.user_answer
+                  : undefined;
+
+            if (rawOptId !== undefined) {
+              if (rawOptId === null) {
+                nextSelectedOptionId = null;
+                nextUserAnswer = null;
+              } else {
+                const matchedOpt = groupOptMap.get(rawOptId);
+                if (!matchedOpt) {
+                  throw AppError.badRequest(
+                    `Phương án "${rawOptId}" không hợp lệ cho câu ${targetQ.question_number}.`
+                  );
+                }
+                nextSelectedOptionId = matchedOpt.option_id;
+                nextUserAnswer = matchedOpt.label;
+              }
+            }
+          } else {
+            nextUserAnswer = normalizeAnswerValueByQuestionType(
+              ans.user_answer,
+              targetQ.question_type
+            );
+          }
 
           await tx.examAttemptAnswer.upsert({
             where: {
@@ -1662,11 +2567,13 @@ export class ExamService {
             create: {
               attempt_id: attemptId,
               question_id: ans.question_id,
-              user_answer: canonicalUserAnswer !== undefined ? canonicalUserAnswer : null,
+              user_answer: nextUserAnswer !== undefined ? nextUserAnswer : null,
+              selected_option_id: nextSelectedOptionId !== undefined ? nextSelectedOptionId : null,
               is_flagged: ans.is_flagged ?? false,
             },
             update: {
-              ...(canonicalUserAnswer !== undefined ? { user_answer: canonicalUserAnswer } : {}),
+              ...(nextUserAnswer !== undefined ? { user_answer: nextUserAnswer } : {}),
+              ...(nextSelectedOptionId !== undefined ? { selected_option_id: nextSelectedOptionId } : {}),
               ...(ans.is_flagged !== undefined ? { is_flagged: ans.is_flagged } : {}),
             },
           });
@@ -1677,15 +2584,27 @@ export class ExamService {
       const allAnswers = await tx.examAttemptAnswer.findMany({
         where: { attempt_id: attemptId },
       });
-      const ansMap = new Map<number, string | null>();
+      const ansMap = new Map<
+        number,
+        { user_answer: string | null; selected_option_id: string | null }
+      >();
       for (const a of allAnswers) {
-        ansMap.set(a.question_id, a.user_answer);
+        ansMap.set(a.question_id, {
+          user_answer: a.user_answer,
+          selected_option_id: a.selected_option_id ?? null,
+        });
       }
 
       let sectionScore = 0;
       for (const q of gradableQuestions) {
-        const userAns = ansMap.get(q.id);
-        const correct = isAnswerCorrect(userAns, q.correct_answer, q.question_type);
+        const saved = ansMap.get(q.id);
+        const userAns = saved?.user_answer ?? null;
+        const selectedOptId = saved?.selected_option_id ?? null;
+
+        const correct = q.group_id
+          ? Boolean(selectedOptId && q.correct_option_id && selectedOptId === q.correct_option_id)
+          : isAnswerCorrect(userAns, q.correct_answer, q.question_type);
+
         const earned = correct ? q.points : 0;
         sectionScore += earned;
 
@@ -1699,7 +2618,8 @@ export class ExamService {
           create: {
             attempt_id: attemptId,
             question_id: q.id,
-            user_answer: userAns ?? null,
+            user_answer: userAns,
+            selected_option_id: selectedOptId,
             is_correct: correct,
             earned_points: earned,
           },
@@ -1825,6 +2745,9 @@ export class ExamService {
             sections: {
               orderBy: { order_index: 'asc' },
               include: {
+                questionGroups: {
+                  orderBy: [{ position: 'asc' }, { id: 'asc' }],
+                },
                 questions: {
                   orderBy: [
                     { order_index: 'asc' },
@@ -1874,53 +2797,25 @@ export class ExamService {
       );
       totalPossibleScore += secPossiblePoints;
 
-      const questionsResult = sec.questions.map((q) => {
-        const isExample = Boolean(q.is_example);
-        const userAns = isExample ? undefined : answersMap.get(q.id);
-        const isCorrect = isExample ? null : (userAns?.is_correct ?? false);
-        if (!isExample) {
-          if (isCorrect) totalCorrect++;
+      // Ưu tiên tái dựng đúng shared_options, nhãn hiển thị & thứ tự từ delivery_snapshot để không lệch lịch sử
+      const snapshot =
+        parseJsonSafe<SectionDeliverySnapshot | null>(attSec?.delivery_snapshot, null) ||
+        this.buildSectionDeliverySnapshot(
+          sec,
+          { shuffle_questions: false, shuffle_options: false },
+          1
+        ).snapshot;
+
+      const materialized = this.materializeSectionFromSnapshot(sec, snapshot, answersMap, {
+        exposeAnswers: true,
+      });
+
+      for (const qRes of materialized.questions) {
+        if (!qRes.is_example) {
+          if (qRes.is_correct) totalCorrect++;
           else totalWrong++;
         }
-
-        let parsedOptions = null;
-        try {
-          parsedOptions = q.options ? JSON.parse(q.options) : null;
-        } catch {
-          parsedOptions = null;
-        }
-
-        return {
-          id: q.id,
-          question_number: q.question_number,
-          questionNumber: q.question_number,
-          order_index: q.order_index,
-          orderIndex: q.order_index,
-          is_example: isExample,
-          isExample: isExample,
-          sub_part_label: q.sub_part_label,
-          subPartLabel: q.sub_part_label,
-          question_type: q.question_type,
-          questionType: q.question_type,
-          prompt_text: q.prompt_text,
-          promptText: q.prompt_text,
-          image_url: q.image_url,
-          imageUrl: q.image_url,
-          audio_url: q.audio_url,
-          audioUrl: q.audio_url,
-          options: parsedOptions,
-          user_answer: isExample ? q.correct_answer : (userAns?.user_answer ?? null),
-          userAnswer: isExample ? q.correct_answer : (userAns?.user_answer ?? null),
-          correct_answer: q.correct_answer,
-          correctAnswer: q.correct_answer,
-          is_correct: isCorrect,
-          isCorrect: isCorrect,
-          earned_points: isExample ? 0 : (userAns?.earned_points ?? 0),
-          earnedPoints: isExample ? 0 : (userAns?.earned_points ?? 0),
-          points: isExample ? 0 : q.points,
-          explanation: q.explanation,
-        };
-      });
+      }
 
       return {
         id: sec.id,
@@ -1934,7 +2829,9 @@ export class ExamService {
         score: attSec?.score || 0,
         possible_points: secPossiblePoints,
         possiblePoints: secPossiblePoints,
-        questions: questionsResult,
+        question_groups: materialized.questionGroups,
+        questionGroups: materialized.questionGroups,
+        questions: materialized.questions,
       };
     });
 

@@ -1885,6 +1885,211 @@ async function runExamTests() {
     );
     console.log('  ✔ Đã xác minh tách rule DRAFT vs PUBLISHED, hợp lệ Nghe (câu 6-10 + Group) và chặn câu con READING rỗng khi Publish!');
 
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 15: KIỂM THỬ VĂN BẢN DÀI GỘP CHỮ HÁN + PINYIN & PHÂN NHÓM CẤP ĐỘ HSK 1-6
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 15] KIỂM THỬ VĂN BẢN DÀI GỘP CHỮ HÁN + PINYIN & LỌC/NHÂN BẢN HSK 1-6');
+
+    const longDialogueSharedOpt =
+      '男：今天天气真好，我们去公园散步吧！\n女：好啊，顺便买两杯咖啡带过去，听说那里的湖边最近新开了一家环境特别好的咖啡店。\nNán: Jīntiān tiānqì zhēn hǎo, wǒmen qù gōngyuán sànbù ba!\nNǚ: Hǎo a, shùnbiàn mǎi liǎng bēi kāfēi dài guòqù.';
+    const longExampleText =
+      '今天下午我们打算先去图书馆借几本关于中国历史和文化的书，然后再一起去食堂吃晚饭。\nJīntiān xiàwǔ wǒmen dǎsuàn xiān qù túshūguǎn jiè jǐ běn shū.';
+    const longChildPrompt =
+      '小王每天早上七点起床后都会先去操场跑步半个小时，然后吃早饭、背二十个汉语生词，再去教室上课。请问小王早上起床后先做什么？\nXiǎo Wáng měitiān zǎoshang qī diǎn qǐchuáng hòu dōu huì xiān qù cāochǎng pǎobù bàn ge xiǎoshí.';
+
+    const hsk4LongRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `HSK4_LONG_${timestamp}`,
+        title: 'Đề HSK 4 đọc đoạn hội thoại dài (gộp Pinyin)',
+        hsk_level: 4,
+        pass_score: 180,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Phần 1: Đọc hiểu HSK 4',
+            order_index: 1,
+            duration_minutes: 30,
+            questions: [],
+            question_groups: [
+              {
+                position: 1,
+                group_type: 'MATCHING_TEXT',
+                title: 'Đọc đoạn hội thoại & ghép ý đúng',
+                instruction: 'Đọc kỹ đoạn hội thoại dài và chọn đáp án tương ứng',
+                shared_options: [
+                  { option_id: 'long_opt_a', label: 'A', text: longDialogueSharedOpt, pinyin: '' },
+                  { option_id: 'long_opt_b', label: 'B', text: '小王每天早上先去跑步锻炼身体，再去背生词和上课。\nXiǎo Wáng měitiān zǎoshang xiān qù pǎobù.' },
+                ],
+                example: {
+                  prompt_text: longExampleText,
+                  pinyin: '',
+                  answer_option_id: 'long_opt_a',
+                },
+                questions: [
+                  {
+                    question_number: 1,
+                    question_type: 'MCQ',
+                    prompt_text: longChildPrompt,
+                    correct_option_id: 'long_opt_b',
+                    points: 10,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(hsk4LongRes.status, 201, 'Lưu đề HSK 4 với đoạn văn dài nhiều dòng (không tách pinyin) phải thành công (201)');
+    const hsk4LongId: number = ((await hsk4LongRes.json()) as any).data.id;
+    extraExamIds.push(hsk4LongId);
+
+    const hsk4DetailRes = await fetch(`${baseUrl}/api/exams/${hsk4LongId}`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(hsk4DetailRes.status, 200);
+    const hsk4Detail: any = ((await hsk4DetailRes.json()) as any).data;
+    assert.strictEqual(hsk4Detail.hsk_level, 4);
+    assert.strictEqual(hsk4Detail.sections[0].question_groups[0].shared_options[0].text, longDialogueSharedOpt);
+    assert.strictEqual(hsk4Detail.sections[0].question_groups[0].example.prompt_text, longExampleText);
+    assert.strictEqual(hsk4Detail.sections[0].question_groups[0].questions[0].prompt_text, longChildPrompt);
+
+    // Tạo thêm 1 đề HSK 6 để kiểm tra lọc theo ?hsk_level=4 và ?hsk_level=6 + Duplicate giữ đúng HSK level
+    const hsk6Res = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `HSK6_TEST_${timestamp}`,
+        title: 'Đề HSK 6 chuẩn',
+        hsk_level: 6,
+        pass_score: 180,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc HSK 6',
+            order_index: 1,
+            duration_minutes: 40,
+            questions: [
+              {
+                question_number: 1,
+                question_type: 'MCQ',
+                prompt_text: '请选出病句。',
+                options: [
+                  { key: 'A', text: '句子A' },
+                  { key: 'B', text: '句子B' },
+                ],
+                correct_answer: 'A',
+                points: 10,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(hsk6Res.status, 201);
+    const hsk6Id: number = ((await hsk6Res.json()) as any).data.id;
+    extraExamIds.push(hsk6Id);
+
+    const filterHsk4Res = await fetch(`${baseUrl}/api/exams/manage?hsk_level=4`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    const filterHsk4List: any[] = ((await filterHsk4Res.json()) as any).data;
+    assert(filterHsk4List.some((e) => e.id === hsk4LongId), 'Lọc hsk_level=4 phải trả về đề HSK 4');
+    assert(!filterHsk4List.some((e) => e.id === hsk6Id), 'Lọc hsk_level=4 không được lẫn đề HSK 6');
+
+    const dupHsk6Res = await fetch(`${baseUrl}/api/exams/${hsk6Id}/duplicate`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(dupHsk6Res.status, 201);
+    const dupHsk6: any = ((await dupHsk6Res.json()) as any).data;
+    extraExamIds.push(dupHsk6.id);
+    assert.strictEqual(dupHsk6.hsk_level, 6, 'Nhân bản đề HSK 6 phải giữ nguyên hsk_level = 6');
+    console.log('  ✔ Lưu văn bản dài gộp chữ Hán + Pinyin và phân nhóm / lọc / nhân bản HSK 1-6 hoạt động 100%.');
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PHẦN 16: KIỂM THỬ LƯU & BẢO TOÀN XUỐNG DÒNG (\n) CHO ĐÁP ÁN DÀI & LỜI GIẢI THÍCH DÀI
+    // ────────────────────────────────────────────────────────────────────────
+    console.log('\n▶ [PHẦN 16] KIỂM THỬ ĐÁP ÁN DÀI & LỜI GIẢI THÍCH DÀI NHIỀU DÒNG (\\n)');
+
+    const multilineMcqOptionA =
+      '男：请问，去火车站怎么走？\n女：一直往前走，到第二个十字路口往左拐就到了。\n(Người nam hỏi đường đi ga tàu, người nữ chỉ đi thẳng tới ngã tư thứ 2 rẽ trái.)';
+    const multilineExplanationLong =
+      '【Transcript】\n男：先生，您点的红烧肉和青菜来了，请慢用。\n女：谢谢！请问洗手间在哪儿？\n男：在餐厅最里面的右边。\n\n【Dịch nghĩa & Ghi chú ngữ pháp】\n- 请慢用 (qǐng màn yòng): Chúc quý khách dùng bữa ngon miệng.\n- Cụm vị trí "在……最里面的右边": Phía bên phải tận cùng bên trong.\n' +
+      'Đoạn giải thích mở rộng chi tiết: '.padEnd(1500, '补充词汇说明与例句解析。');
+    const multilineWritingSample =
+      '星期天早上我常常和朋友一起去公园跑步。\n跑完步以后我们去图书馆看书、学汉语。';
+
+    const longAnsExpRes = await fetch(`${baseUrl}/api/exams`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherToken}`,
+      },
+      body: JSON.stringify({
+        code: `LONG_ANS_EXP_${timestamp}`,
+        title: 'Đề test đáp án và lời giải thích dài nhiều dòng',
+        hsk_level: 5,
+        pass_score: 180,
+        status: 'PUBLISHED',
+        sections: [
+          {
+            section_type: 'READING',
+            title: 'Đọc HSK 5 nhiều dòng',
+            order_index: 1,
+            duration_minutes: 30,
+            questions: [
+              {
+                question_number: 1,
+                question_type: 'MCQ',
+                prompt_text: 'Hãy chọn đáp án phản ánh đúng hội thoại dưới đây:',
+                options: [
+                  { key: 'A', content: multilineMcqOptionA },
+                  { key: 'B', text: '去机场要坐地铁一号线，在人民广场站换乘。\nĐi sân bay đi tuyến metro số 1.' },
+                ],
+                correct_answer: 'A',
+                explanation: multilineExplanationLong,
+                points: 10,
+              },
+              {
+                question_number: 2,
+                question_type: 'WRITING_ESSAY',
+                prompt_text: 'Viết đoạn văn ngắn giới thiệu thói quen cuối tuần.',
+                options: [],
+                correct_answer: multilineWritingSample,
+                explanation: multilineExplanationLong,
+                points: 20,
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    assert.strictEqual(longAnsExpRes.status, 201, 'Lưu đề có đáp án & giải thích dài nhiều dòng phải thành công (201)');
+    const longAnsExpId: number = ((await longAnsExpRes.json()) as any).data.id;
+    extraExamIds.push(longAnsExpId);
+
+    const longDetailRes = await fetch(`${baseUrl}/api/exams/${longAnsExpId}`, {
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.strictEqual(longDetailRes.status, 200);
+    const longDetail: any = ((await longDetailRes.json()) as any).data;
+    const savedSec = longDetail.sections[0];
+    assert.strictEqual(savedSec.questions[0].options[0].text, multilineMcqOptionA, 'options[].content phải giữ nguyên xuống dòng \\n');
+    assert.strictEqual(savedSec.questions[0].explanation, multilineExplanationLong, 'explanation dài >= 1500 ký tự phải giữ nguyên \\n');
+    assert.strictEqual(savedSec.questions[1].correct_answer, multilineWritingSample, 'correct_answer nhiều dòng phải giữ nguyên \\n');
+    console.log('  ✔ Đã xác minh lưu & trả về nguyên vẹn \\n cho options dài, correct_answer nhiều dòng và explanation dài!');
+
     console.log('\n======================================================');
     console.log('✅ TẤT CẢ CÁC BÀI TEST THI THỬ HSK TUẦN TỰ ĐÃ VƯỢT QUA 100%!');
     console.log('======================================================\n');

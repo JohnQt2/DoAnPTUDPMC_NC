@@ -262,6 +262,28 @@ body,
   height: 0;
 }
 
+/* Custom visible scrollbar dành cho khung soạn thảo đề thi HSK & textarea nội dung dài */
+.exam-custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c3bc #f5f2ec;
+}
+.exam-custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-track {
+  background: #f5f2ec;
+  border-radius: 9999px;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #c7c3bc;
+  border-radius: 9999px;
+  border: 1px solid #f5f2ec;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #9c968d;
+}
+
 html.landing-lock,
 html.landing-lock body {
   overflow: hidden !important;

@@ -268,8 +268,16 @@ function normalizeSharedOptions(rawOptions: any, groupLabel: string, status: Exa
     }
     seenIds.add(optionId);
 
-    const text = item.text !== undefined && item.text !== null ? String(item.text).trim() : '';
-    const pinyin = item.pinyin !== undefined && item.pinyin !== null ? String(item.pinyin).trim() : '';
+    const text =
+      item.text !== undefined && item.text !== null
+        ? String(item.text).replace(/\r\n/g, '\n').trim()
+        : item.content !== undefined && item.content !== null
+          ? String(item.content).replace(/\r\n/g, '\n').trim()
+          : '';
+    const pinyin =
+      item.pinyin !== undefined && item.pinyin !== null
+        ? String(item.pinyin).replace(/\r\n/g, '\n').trim()
+        : '';
     const imageUrl = item.image_url
       ? String(item.image_url).trim()
       : item.imageUrl
@@ -396,7 +404,7 @@ function normalizeQuestionItem(
         options: [],
         correct_answer: matchedOpt.label,
         correct_option_id: matchedOpt.option_id,
-        explanation: q.explanation ? String(q.explanation).trim() : null,
+        explanation: q.explanation ? String(q.explanation).replace(/\r\n/g, '\n').trim() : null,
         points,
       };
     }
@@ -417,23 +425,34 @@ function normalizeQuestionItem(
       options: [],
       correct_answer: '',
       correct_option_id: null,
-      explanation: q.explanation ? String(q.explanation).trim() : null,
+      explanation: q.explanation ? String(q.explanation).replace(/\r\n/g, '\n').trim() : null,
       points,
     };
   }
 
   // Câu hỏi phẳng (group_id = null)
-  let correctAnswer = typeof q.correct_answer === 'string' ? q.correct_answer.trim() : '';
+  let correctAnswer =
+    typeof q.correct_answer === 'string'
+      ? q.correct_answer.replace(/\r\n/g, '\n').trim()
+      : '';
 
-  const mapRawOption = (opt: any): QuestionOptionItem => ({
-    key: String(opt?.key || '').trim().toUpperCase(),
-    text: opt?.text ? String(opt.text).trim() : '',
-    imageUrl: opt?.imageUrl
-      ? String(opt.imageUrl).trim()
-      : opt?.image_url
-        ? String(opt.image_url).trim()
-        : null,
-  });
+  const mapRawOption = (opt: any): QuestionOptionItem => {
+    const rawText =
+      opt?.text !== undefined && opt?.text !== null
+        ? opt.text
+        : opt?.content !== undefined && opt?.content !== null
+          ? opt.content
+          : '';
+    return {
+      key: String(opt?.key || '').trim().toUpperCase(),
+      text: rawText ? String(rawText).replace(/\r\n/g, '\n').trim() : '',
+      imageUrl: opt?.imageUrl
+        ? String(opt.imageUrl).trim()
+        : opt?.image_url
+          ? String(opt.image_url).trim()
+          : null,
+    };
+  };
 
   let parsedOptions: QuestionOptionItem[] = [];
   if (Array.isArray(q.options)) {
@@ -602,7 +621,7 @@ function normalizeQuestionItem(
     options: parsedOptions,
     correct_answer: correctAnswer,
     correct_option_id: null,
-    explanation: q.explanation ? String(q.explanation).trim() : null,
+    explanation: q.explanation ? String(q.explanation).replace(/\r\n/g, '\n').trim() : null,
     points,
   };
 }

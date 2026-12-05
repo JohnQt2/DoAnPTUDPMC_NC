@@ -432,30 +432,38 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                                   </div>
                                 </>
                               ) : q.question_type === 'WRITING_FILL' || q.question_type === 'WRITING_ESSAY' ? (
-                                <div className="sm:col-span-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900">
-                                  <strong>{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong>{' '}
-                                  <ExamChineseText text={q.correct_answer} />
+                                <div className="sm:col-span-2 p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 space-y-1">
+                                  <strong className="block">{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong>
+                                  <ExamChineseText
+                                    text={q.correct_answer}
+                                    className="whitespace-pre-line break-words leading-relaxed"
+                                  />
                                 </div>
                               ) : (
                                 (q.question_type.startsWith('MCQ') ? normalizeMcqOptions(q.options) : q.options).map((opt) => (
                                   <div
                                     key={opt.key}
-                                    className={`p-2.5 rounded-xl border flex items-center gap-2 ${q.correct_answer === opt.key
+                                    className={`p-2.5 rounded-xl border flex items-start gap-2 ${q.correct_answer === opt.key
                                       ? 'bg-emerald-50 border-emerald-500 font-semibold text-emerald-800'
                                       : 'bg-stone-50 border-stone-200 text-stone-700'
                                       }`}
                                   >
-                                    <span className="font-bold">{opt.key}.</span>
-                                    {opt.text && <ExamChineseText text={opt.text} className="flex-1" />}
+                                    <span className="font-bold shrink-0 mt-0.5">{opt.key}.</span>
+                                    {opt.text && (
+                                      <ExamChineseText
+                                        text={opt.text}
+                                        className="flex-1 min-w-0 whitespace-pre-line break-words leading-relaxed"
+                                      />
+                                    )}
                                     {opt.imageUrl && (
                                       <img
                                         src={resolveMediaUrl(opt.imageUrl)}
                                         alt="Option"
-                                        className="w-6 h-6 rounded object-cover border border-stone-200"
+                                        className="w-8 h-8 rounded object-cover border border-stone-200 shrink-0"
                                       />
                                     )}
                                     {q.correct_answer === opt.key && (
-                                      <Check className="w-3.5 h-3.5 text-emerald-600 ml-auto" />
+                                      <Check className="w-3.5 h-3.5 text-emerald-600 ml-auto shrink-0 mt-0.5" />
                                     )}
                                   </div>
                                 ))
@@ -464,9 +472,12 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
 
                             {/* Giải thích */}
                             {q.explanation && (
-                              <div className="mt-2 p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px] leading-[1.75]">
-                                <strong>{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong>{' '}
-                                <ExamChineseText text={q.explanation} />
+                              <div className="mt-2 p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px]">
+                                <strong className="block mb-1">{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong>
+                                <ExamChineseText
+                                  text={q.explanation}
+                                  className="whitespace-pre-line break-words leading-relaxed"
+                                />
                               </div>
                             )}
                           </div>

@@ -18,7 +18,19 @@ import {
   createDefaultSharedOptions,
   generateSharedOptionId,
   relabelSharedOptions,
+  mergeLegacyChineseAndPinyin,
 } from './exam-helpers';
+
+const HSK_LIST_LEVELS = [1, 2, 3, 4, 5, 6] as const;
+
+const HSK_BADGE_STYLE: Record<number, string> = {
+  1: 'bg-amber-50 border-amber-200/80 text-amber-800',
+  2: 'bg-emerald-50 border-emerald-200/80 text-emerald-800',
+  3: 'bg-orange-50 border-orange-200/80 text-orange-800',
+  4: 'bg-rose-50 border-rose-200/80 text-rose-800',
+  5: 'bg-sky-50 border-sky-200/80 text-sky-800',
+  6: 'bg-purple-50 border-purple-200/80 text-purple-800',
+};
 
 export { MCQ_KEYS, createDefaultMcqOptions, createDefaultTrueFalseOptions, normalizeMcqOptions };
 export const OPTION_KEYS = MCQ_KEYS;
@@ -253,6 +265,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   const canManageExams = user?.role === 'ADMIN' || user?.role === 'CONTENT_EDITOR';
 
   const [exams, setExams] = useState<any[]>([]);
+  const [selectedListHskFilter, setSelectedListHskFilter] = useState<'ALL' | number>('ALL');
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState<'LIST' | 'EDITOR'>('LIST');
   const [editingExamId, setEditingExamId] = useState<number | null>(null);
@@ -434,13 +447,20 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
     setPlayingAudioUrl(null);
   };
 
-  const handleOpenCreateNew = () => {
+  const handleOpenCreateNew = (overrideLevel?: number) => {
+    const targetLevel =
+      typeof overrideLevel === 'number' && overrideLevel >= 1 && overrideLevel <= 6
+        ? overrideLevel
+        : selectedListHskFilter !== 'ALL'
+          ? selectedListHskFilter
+          : 1;
+
     setEditingExamId(null);
     setEditingAttemptStats({ inProgressCount: 0, completedCount: 0 });
-    setCode(`HSK${hskLevel}-${Date.now().toString().slice(-4)}`);
-    setTitle(`Đề thi thử HSK ${hskLevel} – Chuẩn quốc tế`);
+    setCode(`HSK${targetLevel}-${Date.now().toString().slice(-4)}`);
+    setTitle(`Đề thi thử HSK ${targetLevel} – Chuẩn quốc tế`);
     setDescription('Đề thi gồm các phần thi kỹ năng tuần tự có tính giờ độc lập.');
-    setHskLevel(1);
+    setHskLevel(targetLevel);
     setPassScore(120);
     setStatus('DRAFT');
     setShuffleQuestions(false);
@@ -558,7 +578,13 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
         .map((q: any) => mapQuestionFromApi(q, s.section_type, s.order_index));
 
       const questionGroups: QuestionGroupItem[] = (s.question_groups || []).map((g: any, gIdx: number) => {
-        const sharedOpts = relabelSharedOptions(Array.isArray(g.shared_options) ? g.shared_options : []);
+        const sharedOpts = relabelSharedOptions(
+          (Array.isArray(g.shared_options) ? g.shared_options : []).map((opt: any) => ({
+            ...opt,
+            text: mergeLegacyChineseAndPinyin(opt?.text, opt?.pinyin),
+            pinyin: '',
+          }))
+        );
         const rawChildren = Array.isArray(g.questions)
           ? g.questions
           : (s.questions || []).filter((q: any) => q.group_id === g.id);
@@ -573,8 +599,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
           shared_options: sharedOpts,
           example: g.example
             ? {
-              prompt_text: g.example.prompt_text || '',
-              pinyin: g.example.pinyin || '',
+              prompt_text: mergeLegacyChineseAndPinyin(g.example.prompt_text, g.example.pinyin),
+              pinyin: '',
               audio_url: s.section_type === 'LISTENING' ? g.example.audio_url || '' : '',
               answer_option_id: g.example.answer_option_id ?? null,
               answer_label: g.example.answer_label ?? null,
@@ -712,6 +738,10 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
         throw new Error('Không nhận được dữ liệu đề thi nhân bản.');
       }
       await fetchExams();
+      const dupLvl = Number(duplicated.hsk_level) || 1;
+      if (selectedListHskFilter !== 'ALL' && selectedListHskFilter !== dupLvl) {
+        setSelectedListHskFilter(dupLvl);
+      }
       loadExamIntoEditor(duplicated);
       setMessage({
         text: `Đã nhân bản thành công "${duplicated.title}" ở trạng thái Bản nháp!`,
@@ -1938,7 +1968,11 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
             : 'Đã lưu bản nháp đề thi thành công!';
 
       setMessage({ text: successText, type: 'success' });
+      const savedHskLevel = Number(hskLevel) || 1;
       await fetchExams();
+      if (selectedListHskFilter !== 'ALL') {
+        setSelectedListHskFilter(savedHskLevel);
+      }
       resetEditorForm();
       setViewMode('LIST');
     } catch (err: any) {
@@ -1988,7 +2022,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-stone-900 font-sans pb-24">
+    <div className="h-screen w-full flex flex-col overflow-hidden bg-[#FDFBF7] text-stone-900 font-sans">
       {/* Audio player ẩn phục vụ nghe thử */}
       <audio
         ref={audioPlayerRef}
@@ -2022,8 +2056,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
         </div>
       )}
 
-      {/* HEADER QUẢN TRỊ */}
-      <header className="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80 px-6 py-3.5">
+      {/* HEADER QUẢN TRỊ CỐ ĐỊNH PHÍA TRÊN */}
+      <header className="shrink-0 z-20 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 px-6 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
             {onBack && (
@@ -2138,24 +2172,29 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
             ) : (
               <button
                 type="button"
-                onClick={handleOpenCreateNew}
+                onClick={() => handleOpenCreateNew()}
                 className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-xl bg-rose-700 text-white hover:bg-rose-800 shadow-sm transition-all"
               >
                 <Plus className="w-4 h-4" />
-                <span>Tạo Đề Thi Mới</span>
+                <span>
+                  {selectedListHskFilter === 'ALL'
+                    ? 'Tạo Đề Thi Mới'
+                    : `Tạo Đề HSK ${selectedListHskFilter}`}
+                </span>
               </button>
             )}
           </div>
         </div>
       </header>
 
-      {/* NỘI DUNG CHÍNH */}
-      <main className="max-w-7xl mx-auto px-6 pt-6">
+      {/* NỘI DUNG CHÍNH (VÙNG CUỘN ĐỘC LẬP VỚI THANH CUỘN RÕ RÀNG) */}
+      <main className="flex-1 min-h-0 overflow-y-auto exam-custom-scrollbar px-6 pt-6 pb-16">
+        <div className="max-w-7xl mx-auto">
         {viewMode === 'LIST' ? (
           /* DANH SÁCH ĐỀ THI */
           <div className="space-y-6">
             <div className="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                   <h2 className="text-base font-bold text-stone-900">
                     Danh Sách Đề Thi Thử Hệ Thống
@@ -2173,29 +2212,118 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                 </button>
               </div>
 
+              {/* Thanh phân loại 7 nhóm: Tất cả + HSK 1 → HSK 6 */}
+              <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-stone-100/80 border border-stone-200/70 mb-5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedListHskFilter('ALL')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    selectedListHskFilter === 'ALL'
+                      ? 'bg-stone-900 text-white shadow-xs'
+                      : 'text-stone-600 hover:text-stone-900 hover:bg-white/70'
+                  }`}
+                >
+                  Tất cả ({exams.length})
+                </button>
+                {HSK_LIST_LEVELS.map((lvl) => {
+                  const countInLvl = exams.filter((ex) => Number(ex.hsk_level) === lvl).length;
+                  const isActive = selectedListHskFilter === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setSelectedListHskFilter(lvl)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                        isActive
+                          ? 'bg-rose-700 text-white shadow-xs'
+                          : 'text-stone-600 hover:text-stone-900 hover:bg-white/70'
+                      }`}
+                    >
+                      HSK {lvl} ({countInLvl})
+                    </button>
+                  );
+                })}
+              </div>
+
               {loading && exams.length === 0 ? (
                 <div className="py-12 text-center text-sm text-stone-500">
                   <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-rose-600" />
                   Đang tải danh sách đề thi...
                 </div>
-              ) : exams.length === 0 ? (
-                <div className="py-12 text-center text-stone-500">
-                  <FileText className="w-12 h-12 stroke-[1.2] mx-auto mb-3 text-stone-300" />
-                  <p className="text-sm font-medium">Chưa có đề thi nào trong hệ thống</p>
-                  <p className="text-xs text-stone-400 mt-1 mb-4">
-                    Bắt đầu bằng cách tạo một đề thi thử HSK với các kỹ năng Nghe và Đọc
-                  </p>
-                  <button
-                    onClick={handleOpenCreateNew}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Tạo Đề Thi Mới Ngay</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-1.5">
-                  {exams.map((ex) => {
+              ) : (() => {
+                const filteredExams =
+                  selectedListHskFilter === 'ALL'
+                    ? [...exams].sort(
+                        (a, b) => Number(a.hsk_level || 1) - Number(b.hsk_level || 1)
+                      )
+                    : exams.filter((ex) => Number(ex.hsk_level) === selectedListHskFilter);
+
+                if (filteredExams.length === 0) {
+                  return (
+                    <div className="py-12 text-center text-stone-500">
+                      <FileText className="w-12 h-12 stroke-[1.2] mx-auto mb-3 text-stone-300" />
+                      <p className="text-sm font-medium">
+                        {selectedListHskFilter === 'ALL'
+                          ? 'Chưa có đề thi nào trong hệ thống'
+                          : `Chưa có đề thi nào thuộc HSK ${selectedListHskFilter}`}
+                      </p>
+                      <p className="text-xs text-stone-400 mt-1 mb-4">
+                        Bắt đầu bằng cách tạo một đề thi thử{' '}
+                        {selectedListHskFilter === 'ALL'
+                          ? 'HSK với các kỹ năng Nghe và Đọc'
+                          : `HSK ${selectedListHskFilter}`}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleOpenCreateNew(
+                            selectedListHskFilter === 'ALL' ? 1 : selectedListHskFilter
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold hover:bg-rose-800"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>
+                          {selectedListHskFilter === 'ALL'
+                            ? 'Tạo Đề Thi Mới Ngay'
+                            : `Tạo Đề Thi HSK ${selectedListHskFilter} Ngay`}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                }
+
+                const groupedList =
+                  selectedListHskFilter === 'ALL'
+                    ? HSK_LIST_LEVELS.map((lvl) => ({
+                        lvl,
+                        items: filteredExams.filter((ex) => Number(ex.hsk_level) === lvl),
+                      })).filter((grp) => grp.items.length > 0)
+                    : [{ lvl: selectedListHskFilter, items: filteredExams }];
+
+                return (
+                  <div className="space-y-6">
+                    {groupedList.map((grp) => (
+                      <div key={grp.lvl} className="space-y-2">
+                        {selectedListHskFilter === 'ALL' && (
+                          <div className="flex items-center justify-between px-1 pb-1 border-b border-stone-100">
+                            <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                              HSK {grp.lvl} ({grp.items.length} đề)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenCreateNew(grp.lvl)}
+                              className="text-[11px] font-semibold text-rose-700 hover:underline flex items-center gap-1"
+                            >
+                              <Plus className="w-3 h-3" />
+                              <span>Thêm đề HSK {grp.lvl}</span>
+                            </button>
+                          </div>
+                        )}
+                        <div className="space-y-1.5">
+                          {grp.items.map((ex) => {
+                    const exLvl = Number(ex.hsk_level) || 1;
+                    const badgeStyle = HSK_BADGE_STYLE[exLvl] || HSK_BADGE_STYLE[1];
                     const isOpeningDemo = loadingDemoExamId === ex.id;
                     const inProgressCount = Number(ex.inProgressCount ?? ex.in_progress_count ?? 0);
                     const completedCount = Number(ex.completedCount ?? ex.completed_count ?? 0);
@@ -2210,8 +2338,8 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         className="py-4 px-3.5 rounded-xl border border-stone-100 flex items-center justify-between gap-4 cursor-pointer transition hover:bg-rose-50/30 hover:border-rose-200"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/60 flex items-center justify-center font-bold text-rose-800 text-sm shrink-0">
-                            H{ex.hsk_level}
+                          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center font-bold text-sm shrink-0 ${badgeStyle}`}>
+                            H{exLvl}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
@@ -2360,9 +2488,13 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                         </div>
                       </div>
                     );
-                  })}
-                </div>
-              )}
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         ) : (
@@ -3018,7 +3150,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                       }
                                       placeholder="Nhập nội dung đề bài, chữ Hán, Pinyin hoặc câu chứa chỗ trống..."
                                       style={EXAM_CHINESE_FONT_STYLE}
-                                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75]"
+                                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75] max-h-60 overflow-y-auto resize-y exam-custom-scrollbar"
                                     />
                                   </div>
 
@@ -3242,29 +3374,29 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                     ) : q.question_type === 'WRITING_FILL' ||
                                       q.question_type === 'WRITING_ESSAY' ? (
                                       <div>
-                                        <input
-                                          type="text"
+                                        <textarea
+                                          rows={2}
                                           value={q.correct_answer}
                                           onChange={(e) =>
                                             handleUpdateQuestion(qIdx, { correct_answer: e.target.value })
                                           }
-                                          placeholder="Nhập đáp án chuẩn hoặc từ cần điền..."
+                                          placeholder="Nhập đáp án chuẩn hoặc bài viết mẫu (hỗ trợ nhiều dòng)..."
                                           style={EXAM_CHINESE_FONT_STYLE}
-                                          className="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium leading-[1.75]"
+                                          className="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 font-medium leading-relaxed resize-y overflow-y-auto max-h-44 exam-custom-scrollbar"
                                         />
                                       </div>
                                     ) : (
-                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                         {q.options.map((opt, optIdx) => (
                                           <div
                                             key={opt.key}
-                                            className={`flex items-center gap-2 p-2 rounded-xl border transition-all ${q.correct_answer === opt.key
+                                            className={`flex items-start gap-2 p-2.5 rounded-xl border transition-all ${q.correct_answer === opt.key
                                               ? 'bg-emerald-50/60 border-emerald-400 ring-1 ring-emerald-400'
                                               : 'bg-stone-50/50 border-stone-200'
                                               }`}
                                           >
                                             <label
-                                              className="cursor-pointer flex items-center justify-center w-6 h-6 rounded-full font-bold text-xs"
+                                              className="cursor-pointer flex items-center justify-center w-6 h-6 mt-0.5 rounded-full font-bold text-xs shrink-0"
                                               title="Chọn làm đáp án đúng"
                                             >
                                               <input
@@ -3278,56 +3410,58 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                               />
                                             </label>
 
-                                            <span className="font-bold text-xs text-stone-800 w-4">
+                                            <span className="font-bold text-xs text-stone-800 w-4 pt-1 shrink-0">
                                               {opt.key}.
                                             </span>
 
-                                            <input
-                                              type="text"
+                                            <textarea
+                                              rows={2}
                                               value={opt.text}
                                               onChange={(e) => {
                                                 const updatedOpts = [...q.options];
                                                 updatedOpts[optIdx] = { ...opt, text: e.target.value };
                                                 handleUpdateQuestion(qIdx, { options: updatedOpts });
                                               }}
-                                              placeholder={`Nội dung lựa chọn ${opt.key}...`}
+                                              placeholder={`Nội dung lựa chọn ${opt.key} (nhấn Enter để xuống dòng)...`}
                                               style={EXAM_CHINESE_FONT_STYLE}
-                                              className="flex-1 px-2.5 py-1 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500 leading-[1.75]"
+                                              className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-rose-500 leading-relaxed resize-y overflow-y-auto max-h-44 exam-custom-scrollbar"
                                             />
 
                                             {/* Upload hình ảnh cho từng lựa chọn (HSK 1-2 thường có hình ảnh cho đáp án) */}
-                                            <label className="cursor-pointer p-1 rounded hover:bg-stone-200 text-stone-500" title="Tải ảnh cho lựa chọn này">
-                                              <ImageIcon className="w-3.5 h-3.5" />
-                                              <input
-                                                type="file"
-                                                accept=".jpg,.jpeg,.png,.webp,.gif"
-                                                className="hidden"
-                                                onChange={(e) => {
-                                                  const file = e.target.files?.[0];
-                                                  e.target.value = '';
-                                                  if (file) {
-                                                    handleUploadFile(
-                                                      file,
-                                                      (url) => {
-                                                        const updatedOpts = [...q.options];
-                                                        updatedOpts[optIdx] = { ...opt, imageUrl: url };
-                                                        handleUpdateQuestion(qIdx, { options: updatedOpts });
-                                                      },
-                                                      `opt-${qIdx}-${optIdx}`,
-                                                      'image'
-                                                    );
-                                                  }
-                                                }}
-                                              />
-                                            </label>
+                                            <div className="flex flex-col items-center gap-1.5 pt-0.5 shrink-0">
+                                              <label className="cursor-pointer p-1 rounded hover:bg-stone-200 text-stone-500" title="Tải ảnh cho lựa chọn này">
+                                                <ImageIcon className="w-3.5 h-3.5" />
+                                                <input
+                                                  type="file"
+                                                  accept=".jpg,.jpeg,.png,.webp,.gif"
+                                                  className="hidden"
+                                                  onChange={(e) => {
+                                                    const file = e.target.files?.[0];
+                                                    e.target.value = '';
+                                                    if (file) {
+                                                      handleUploadFile(
+                                                        file,
+                                                        (url) => {
+                                                          const updatedOpts = [...q.options];
+                                                          updatedOpts[optIdx] = { ...opt, imageUrl: url };
+                                                          handleUpdateQuestion(qIdx, { options: updatedOpts });
+                                                        },
+                                                        `opt-${qIdx}-${optIdx}`,
+                                                        'image'
+                                                      );
+                                                    }
+                                                  }}
+                                                />
+                                              </label>
 
-                                            {opt.imageUrl && (
-                                              <img
-                                                src={resolveMediaUrl(opt.imageUrl)}
-                                                alt="Option Preview"
-                                                className="w-6 h-6 rounded object-cover border border-stone-200"
-                                              />
-                                            )}
+                                              {opt.imageUrl && (
+                                                <img
+                                                  src={resolveMediaUrl(opt.imageUrl)}
+                                                  alt="Option Preview"
+                                                  className="w-7 h-7 rounded object-cover border border-stone-200"
+                                                />
+                                              )}
+                                            </div>
                                           </div>
                                         ))}
                                       </div>
@@ -3369,14 +3503,14 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
                                       Lời giải thích / Bản dịch chi tiết (học sinh xem sau khi nộp bài)
                                     </label>
                                     <textarea
-                                      rows={1}
+                                      rows={3}
                                       value={q.explanation || ''}
                                       onChange={(e) =>
                                         handleUpdateQuestion(qIdx, { explanation: e.target.value })
                                       }
-                                      placeholder="Giải thích ngữ pháp, từ vựng hoặc bản dịch câu hỏi..."
+                                      placeholder="Giải thích ngữ pháp, từ vựng, transcript hoặc bản dịch chi tiết câu hỏi (nhấn Enter để xuống dòng)..."
                                       style={EXAM_CHINESE_FONT_STYLE}
-                                      className="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-[1.75]"
+                                      className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-500 leading-relaxed max-h-72 overflow-y-auto resize-y exam-custom-scrollbar"
                                     />
                                   </div>
                                 </div>
@@ -3423,6 +3557,7 @@ export const TeacherExamManager: React.FC<{ onBack?: () => void }> = ({ onBack }
             </div>
           </div>
         )}
+        </div>
       </main>
 
       {/* MODAL XÁC NHẬN (THAY THẾ WINDOW.CONFIRM) */}

@@ -25,6 +25,7 @@ import {
   SharedOptionItem,
   generateSharedOptionId,
   relabelSharedOptions,
+  mergeLegacyChineseAndPinyin,
 } from '../exam-helpers';
 import type { QuestionDraft } from '../TeacherExamManager';
 
@@ -324,8 +325,8 @@ export const TeacherQuestionGroupEditor: React.FC<TeacherQuestionGroupEditorProp
             </h4>
             <p className="text-[11px] text-stone-500">
               {group.group_type === 'MATCHING_IMAGE'
-                ? 'Tải hình ảnh (hoặc chú thích) cho từng phương án. Có thể đánh dấu 1 phương án là Ví dụ mẫu (例如) nếu cần.'
-                : 'Nhập chữ Hán và Pinyin (tùy chọn) cho từng phương án dùng chung.'}
+                ? 'Tải hình ảnh (hoặc chú thích dài chữ Hán / Pinyin) cho từng phương án. Có thể đánh dấu 1 phương án là Ví dụ mẫu (例如) nếu cần.'
+                : 'Nhập nội dung chữ Hán / Pinyin, hội thoại hoặc đoạn văn dài cho từng phương án (hỗ trợ xuống dòng).'}
             </p>
           </div>
           {!isReadOnly && sharedOptions.length < MCQ_KEYS.length && (
@@ -397,30 +398,20 @@ export const TeacherQuestionGroupEditor: React.FC<TeacherQuestionGroupEditorProp
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input
-                    type="text"
-                    value={opt.text || ''}
+                <div>
+                  <textarea
+                    rows={2}
+                    value={mergeLegacyChineseAndPinyin(opt.text, opt.pinyin)}
                     onChange={(e) =>
-                      handleUpdateSharedOption(optIdx, { text: e.target.value })
+                      handleUpdateSharedOption(optIdx, { text: e.target.value, pinyin: '' })
                     }
                     placeholder={
                       group.group_type === 'MATCHING_IMAGE'
-                        ? 'Chú thích chữ Hán (tùy chọn)'
-                        : `Nội dung chữ Hán phương án ${opt.label}`
+                        ? 'Chú thích chữ Hán / Pinyin (tùy chọn, hỗ trợ nhiều dòng)...'
+                        : `Nhập nội dung chữ Hán / Pinyin phương án ${opt.label} (hỗ trợ hội thoại dài, nhiều dòng)...`
                     }
                     style={EXAM_CHINESE_FONT_STYLE}
-                    className="px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                  />
-                  <input
-                    type="text"
-                    value={opt.pinyin || ''}
-                    onChange={(e) =>
-                      handleUpdateSharedOption(optIdx, { pinyin: e.target.value })
-                    }
-                    placeholder="Pinyin (tùy chọn)"
-                    style={EXAM_CHINESE_FONT_STYLE}
-                    className="px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 leading-relaxed resize-y min-h-[60px] max-h-44 overflow-y-auto exam-custom-scrollbar"
                   />
                 </div>
 
@@ -548,45 +539,38 @@ export const TeacherQuestionGroupEditor: React.FC<TeacherQuestionGroupEditorProp
                   className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-amber-950 focus:outline-none focus:ring-1 focus:ring-amber-500"
                 >
                   <option value="">-- Chọn phương án mẫu --</option>
-                  {sharedOptions.map((opt) => (
-                    <option key={opt.option_id} value={opt.option_id}>
-                      {opt.label}
-                      {opt.is_example ? ' (Mẫu)' : ''}
-                      {opt.text ? ` — ${opt.text}` : ''}
-                    </option>
-                  ))}
+                  {sharedOptions.map((opt) => {
+                    const mergedOptPreview = mergeLegacyChineseAndPinyin(opt.text, opt.pinyin)
+                      .replace(/\s+/g, ' ')
+                      .trim();
+                    const shortPreview =
+                      mergedOptPreview.length > 55
+                        ? `${mergedOptPreview.slice(0, 55)}…`
+                        : mergedOptPreview;
+                    return (
+                      <option key={opt.option_id} value={opt.option_id}>
+                        {opt.label}
+                        {opt.is_example ? ' (Mẫu)' : ''}
+                        {shortPreview ? ` — ${shortPreview}` : ''}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 
-              <div>
+              <div className="md:col-span-2">
                 <label className="block text-[11px] font-semibold text-stone-700 mb-1">
-                  Nội dung câu mẫu (Chữ Hán / mô tả)
+                  Nội dung câu mẫu (Chữ Hán / Pinyin)
                 </label>
-                <input
-                  type="text"
-                  value={group.example.prompt_text || ''}
+                <textarea
+                  rows={2}
+                  value={mergeLegacyChineseAndPinyin(group.example.prompt_text, group.example.pinyin)}
                   onChange={(e) =>
-                    handleUpdateGroupExample({ prompt_text: e.target.value })
+                    handleUpdateGroupExample({ prompt_text: e.target.value, pinyin: '' })
                   }
-                  placeholder="VD: 我在看书呢。"
+                  placeholder="Nhập nội dung chữ Hán / Pinyin câu mẫu (hỗ trợ nhiều dòng)..."
                   style={EXAM_CHINESE_FONT_STYLE}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-amber-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-semibold text-stone-700 mb-1">
-                  Pinyin câu mẫu
-                </label>
-                <input
-                  type="text"
-                  value={group.example.pinyin || ''}
-                  onChange={(e) =>
-                    handleUpdateGroupExample({ pinyin: e.target.value })
-                  }
-                  placeholder="VD: Wǒ zài kànshū ne."
-                  style={EXAM_CHINESE_FONT_STYLE}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-amber-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-white text-xs focus:outline-none focus:ring-1 focus:ring-amber-500 leading-[1.75] resize-y min-h-[60px] max-h-60 overflow-y-auto exam-custom-scrollbar"
                 />
               </div>
 
@@ -777,21 +761,21 @@ export const TeacherQuestionGroupEditor: React.FC<TeacherQuestionGroupEditorProp
                       ? '(tùy chọn vì Phần Nghe đã có file audio chung)'
                       : '(nội dung / câu có chỗ trống ___)'}
                   </label>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={3}
                     value={child.prompt_text || ''}
                     onChange={(e) =>
                       onUpdateChildQuestion(cIdx, { prompt_text: e.target.value })
                     }
                     placeholder={
                       group.group_type === 'FILL_BLANK'
-                        ? 'VD: 他昨天去______买东西了。'
+                        ? 'Nhập nội dung chữ Hán / Pinyin (có chỗ trống ______, hỗ trợ nhiều dòng)...'
                         : sectionType === 'LISTENING'
-                        ? 'Để trống hoặc nhập transcript câu nghe...'
-                        : 'Nhập câu văn / chữ Hán câu hỏi con...'
+                        ? 'Để trống hoặc nhập nội dung chữ Hán / Pinyin câu nghe (hỗ trợ hội thoại nhiều dòng)...'
+                        : 'Nhập nội dung chữ Hán / Pinyin câu hỏi con (hỗ trợ đoạn văn dài, hội thoại nhiều dòng)...'
                     }
                     style={EXAM_CHINESE_FONT_STYLE}
-                    className="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-[1.75] resize-y min-h-[72px] max-h-60 overflow-y-auto exam-custom-scrollbar"
                   />
                 </div>
 
@@ -819,18 +803,23 @@ export const TeacherQuestionGroupEditor: React.FC<TeacherQuestionGroupEditorProp
                       }`}
                     >
                       <option value="">-- Chọn đáp án đúng --</option>
-                      {answerableOptions.map((opt) => (
-                        <option key={opt.option_id} value={opt.option_id}>
-                          {opt.label}
-                          {opt.text
-                            ? ` — ${opt.text}`
-                            : opt.pinyin
-                            ? ` — ${opt.pinyin}`
-                            : opt.image_url
-                            ? ' (Hình ảnh)'
-                            : ''}
-                        </option>
-                      ))}
+                      {answerableOptions.map((opt) => {
+                        const optPreview = mergeLegacyChineseAndPinyin(opt.text, opt.pinyin)
+                          .replace(/\s+/g, ' ')
+                          .trim();
+                        const shortOptPreview =
+                          optPreview.length > 55 ? `${optPreview.slice(0, 55)}…` : optPreview;
+                        return (
+                          <option key={opt.option_id} value={opt.option_id}>
+                            {opt.label}
+                            {shortOptPreview
+                              ? ` — ${shortOptPreview}`
+                              : opt.image_url
+                              ? ' (Hình ảnh)'
+                              : ''}
+                          </option>
+                        );
+                      })}
                     </select>
                     {child.correct_option_id && !hasInvalidSelectedOption && (
                       <Check className="w-3.5 h-3.5 text-emerald-600 absolute right-8 top-2 pointer-events-none" />
@@ -929,15 +918,18 @@ export const TeacherQuestionGroupEditor: React.FC<TeacherQuestionGroupEditorProp
               )}
 
               <div>
-                <input
-                  type="text"
+                <label className="block text-[11px] font-semibold text-stone-600 mb-1">
+                  Lời giải thích / Bản dịch chi tiết (học sinh xem sau khi nộp bài)
+                </label>
+                <textarea
+                  rows={3}
                   value={child.explanation || ''}
                   onChange={(e) =>
                     onUpdateChildQuestion(cIdx, { explanation: e.target.value })
                   }
-                  placeholder="Giải thích / Bản dịch đáp án cho câu này (tùy chọn)..."
+                  placeholder="Giải thích ngữ pháp, từ vựng, transcript hoặc bản dịch đáp án (nhấn Enter để xuống dòng)..."
                   style={EXAM_CHINESE_FONT_STYLE}
-                  className="w-full px-2.5 py-1 rounded-lg border border-stone-200 text-[11px] text-stone-700 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-2.5 py-2 rounded-lg border border-stone-200 text-xs text-stone-700 focus:outline-none focus:ring-1 focus:ring-indigo-500 leading-relaxed resize-y max-h-72 overflow-y-auto exam-custom-scrollbar"
                 />
               </div>
             </div>

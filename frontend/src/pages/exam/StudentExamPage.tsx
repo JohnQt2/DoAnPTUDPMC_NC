@@ -1134,7 +1134,7 @@ export const StudentExamPage: React.FC<{
                 onClick={() => {
                   if (!isExample) handleSelectAnswer(tfKey, q.id);
                 }}
-                className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between ${
+                className={`p-4 rounded-2xl border text-left transition-all flex items-start justify-between gap-2 ${
                   isExample
                     ? isSelected
                       ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 cursor-default'
@@ -1144,9 +1144,9 @@ export const StudentExamPage: React.FC<{
                       : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-start gap-3 min-w-0">
                   <span
-                    className={`w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center transition-colors ${
+                    className={`w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                       isSelected
                         ? isExample
                           ? 'bg-emerald-600 text-white'
@@ -1232,7 +1232,7 @@ export const StudentExamPage: React.FC<{
               onClick={() => {
                 if (!isExample) handleSelectAnswer(opt.key, q.id);
               }}
-              className={`p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${
+              className={`p-4 rounded-2xl border text-left transition-all flex items-start justify-between gap-2 ${
                 isExample
                   ? isSelected
                     ? 'border-emerald-500 bg-emerald-50/70 ring-1 ring-emerald-500 cursor-default'
@@ -1242,9 +1242,9 @@ export const StudentExamPage: React.FC<{
                     : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70'
               }`}
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-start gap-3 min-w-0 flex-1">
                 <span
-                  className={`w-7 h-7 rounded-full font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${
+                  className={`w-7 h-7 rounded-full font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                     isSelected
                       ? isExample
                         ? 'bg-emerald-600 text-white'
@@ -1254,11 +1254,11 @@ export const StudentExamPage: React.FC<{
                 >
                   {opt.key}
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   {opt.text && (
                     <ExamChineseText
                       text={opt.text}
-                      className="text-sm font-medium text-slate-900"
+                      className="text-sm font-medium text-slate-900 whitespace-pre-line break-words leading-relaxed"
                     />
                   )}
                   {opt.imageUrl && (
@@ -1271,7 +1271,7 @@ export const StudentExamPage: React.FC<{
                 </div>
               </div>
               {isSelected && (
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0 mt-0.5">
                   {isExample && (
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                       Đáp án mẫu
@@ -1574,8 +1574,12 @@ export const StudentExamPage: React.FC<{
                           </div>
 
                           {q.explanation && (
-                            <div className="p-3 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs leading-[1.75]">
-                              <strong>💡 Giải thích mẫu:</strong> <ExamChineseText text={q.explanation} />
+                            <div className="p-3.5 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200 text-xs">
+                              <strong className="block mb-1">💡 Giải thích mẫu:</strong>
+                              <ExamChineseText
+                                text={q.explanation}
+                                className="whitespace-pre-line break-words leading-relaxed"
+                              />
                             </div>
                           )}
                         </div>
@@ -1664,8 +1668,12 @@ export const StudentExamPage: React.FC<{
 
                       {/* Lời giải thích */}
                       {q.explanation && (
-                        <div className="p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-xs mt-2 leading-[1.75]">
-                          <strong>💡 Lời giải / Bản dịch:</strong> <ExamChineseText text={q.explanation} />
+                        <div className="p-3.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-xs mt-2">
+                          <strong className="block mb-1">💡 Lời giải / Bản dịch:</strong>
+                          <ExamChineseText
+                            text={q.explanation}
+                            className="whitespace-pre-line break-words leading-relaxed"
+                          />
                         </div>
                       )}
                     </div>

@@ -436,3 +436,34 @@ export function stripListeningTranscriptPrefix(rawContent?: string | null): stri
     .trim();
   return prefixOnly || text;
 }
+
+/**
+ * Gộp chữ Hán và Pinyin cũ (nếu có tách ở dữ liệu cũ) thành một chuỗi văn bản thống nhất,
+ * giữ nguyên xuống dòng nhiều dòng (\n). Tránh lặp lại nếu Pinyin đã nằm sẵn trong text.
+ */
+export function mergeLegacyChineseAndPinyin(
+  text?: string | null,
+  pinyin?: string | null
+): string {
+  const cleanText = String(text ?? '').replace(/\r\n/g, '\n');
+  const cleanPinyin = String(pinyin ?? '').replace(/\r\n/g, '\n').trim();
+  if (!cleanPinyin) return cleanText;
+  if (!cleanText.trim()) return cleanPinyin;
+  if (cleanText.includes(cleanPinyin)) return cleanText;
+  return `${cleanText.trimEnd()}\n${cleanPinyin}`;
+}
+
+/**
+ * Kiểm tra xem trường pinyin cũ có cần render tách dòng hay không (chỉ render nếu khác rỗng
+ * và chưa được gộp sẵn bên trong text).
+ */
+export function shouldRenderSeparatePinyin(
+  text?: string | null,
+  pinyin?: string | null
+): boolean {
+  const cleanPinyin = String(pinyin ?? '').trim();
+  if (!cleanPinyin) return false;
+  const cleanText = String(text ?? '').trim();
+  if (!cleanText) return true;
+  return !cleanText.includes(cleanPinyin);
+}

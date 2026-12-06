@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { api } from '../../lib/api';
+import { api, resolveMediaUrl } from '../../lib/api';
 import { studyApi, StudyTodayOverview } from '../../lib/studyApi';
 import { formatAnswerDisplay, stripListeningTranscriptPrefix } from '../exam/exam-helpers';
 import { celebrateSuccess } from '../../lib/celebration';
@@ -273,13 +273,21 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
               }`}
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="space-y-0.5">
+                <div className="space-y-1">
                   <span className="text-[11px] font-bold text-[#78716C] uppercase">
                     Câu {idx + 1}
+                    {detail.subPartLabel ? ` · ${detail.subPartLabel}` : ''}
                   </span>
-                  <h3 className="text-sm sm:text-base font-bold text-[#1C1917]">
+                  <h3 className="text-sm sm:text-base font-bold text-[#1C1917] whitespace-pre-line">
                     {stripListeningTranscriptPrefix(detail.content)}
                   </h3>
+                  {detail.imageUrl && (
+                    <img
+                      src={resolveMediaUrl(detail.imageUrl)}
+                      alt="Hình minh họa"
+                      className="mt-2 max-h-40 rounded-xl border border-[#E6DACB] object-contain"
+                    />
+                  )}
                 </div>
 
                 <div className="shrink-0">
@@ -306,21 +314,21 @@ export const TestResultPage: React.FC<{ submissionId: number }> = ({ submissionI
                   }`}
                 >
                   <span className="text-[#78716C] block mb-0.5">Câu trả lời của bạn</span>
-                  <span className="font-bold text-sm">
+                  <span className="font-bold text-sm whitespace-pre-line">
                     {formatAnswerText(detail.userAnswer, detail.options)}
                   </span>
                 </div>
 
                 <div className="p-3 rounded-xl bg-white/80 border border-[#E6DACB] text-[#1C1917]">
                   <span className="text-[#78716C] block mb-0.5">Đáp án đúng</span>
-                  <span className="font-bold text-sm text-[#157A57]">
+                  <span className="font-bold text-sm text-[#157A57] whitespace-pre-line">
                     {formatAnswerText(detail.correctAnswer, detail.options)}
                   </span>
                 </div>
               </div>
 
               {detail.explanation && (
-                <div className="p-3 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-xs text-[#44403C] leading-relaxed">
+                <div className="p-3 rounded-xl bg-[#FAF6F0] border border-[#E6DACB] text-xs text-[#44403C] leading-relaxed whitespace-pre-line">
                   <strong>Giải thích:</strong> {detail.explanation}
                 </div>
               )}

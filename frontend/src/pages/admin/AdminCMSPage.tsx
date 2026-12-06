@@ -31,12 +31,16 @@ import {
   Sparkles,
   FileText,
   RefreshCw,
+  Volume2,
+  Image as ImageIcon,
+  Clock,
+  Send,
+  RotateCcw,
 } from 'lucide-react';
-
-interface OptionItem {
-  id: string;
-  text: string;
-}
+import { QuestionBankEditor } from './QuestionBankEditor';
+import { TeacherDemoModal } from '../exam/TeacherDemoModal';
+import type { SectionDraft } from '../exam/TeacherExamManager';
+import { formatAnswerDisplay, formatQuestionTypeLabel } from '../exam/exam-helpers';
 
 type UserStatFilter = 'ALL' | 'ACTIVE' | 'STAFF' | 'LOCKED';
 
@@ -60,34 +64,15 @@ const LEVEL_BADGE: Record<string, string> = {
   HSK6: 'bg-[#7e22ce]',
 };
 
-function parseOptionsForEditor(raw: string): OptionItem[] {
-  try {
-    const parsed = JSON.parse(raw || '[]');
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return ['A', 'B', 'C', 'D'].map((letter, idx) => {
-        const item = parsed[idx];
-        if (!item) return { id: letter, text: '' };
-        if (typeof item === 'string') {
-          return { id: letter, text: item.replace(/^[A-Da-d][\.\:\)\s]+/, '') };
-        }
-        return { id: item.id || letter, text: item.text || '' };
-      });
-    }
-  } catch {
-    // fallback
-  }
-  return [
-    { id: 'A', text: '' },
-    { id: 'B', text: '' },
-    { id: 'C', text: '' },
-    { id: 'D', text: '' },
-  ];
-}
-
 const AUDIT_ACTION_META: Record<string, { label: string; tone: string }> = {
   CREATE_QUESTION: { label: 'Tạo câu hỏi', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   UPDATE_QUESTION: { label: 'Cập nhật câu hỏi', tone: 'bg-sky-50 text-sky-700 border-sky-200' },
   DELETE_QUESTION: { label: 'Xóa câu hỏi', tone: 'bg-rose-50 text-rose-700 border-rose-200' },
+  CREATE_QUESTION_SET: { label: 'Tạo bộ câu hỏi', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  UPDATE_QUESTION_SET: { label: 'Cập nhật bộ câu hỏi', tone: 'bg-sky-50 text-sky-700 border-sky-200' },
+  PUBLISH_QUESTION_SET: { label: 'Xuất bản bộ câu hỏi', tone: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  UNPUBLISH_QUESTION_SET: { label: 'Gỡ xuất bản bộ câu hỏi', tone: 'bg-amber-50 text-amber-700 border-amber-200' },
+  DELETE_QUESTION_SET: { label: 'Xóa bộ câu hỏi', tone: 'bg-rose-50 text-rose-700 border-rose-200' },
   CREATE_EXAM: { label: 'Tạo đề thi HSK', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   UPDATE_EXAM: { label: 'Cập nhật đề thi', tone: 'bg-sky-50 text-sky-700 border-sky-200' },
   PUBLISH_EXAM: { label: 'Xuất bản đề thi', tone: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
@@ -222,23 +207,20 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     useRawJson: boolean;
   } | null>(null);
 
-  // Question Create / Edit Modal
-  const [showQuestionModal, setShowQuestionModal] = useState(false);
-  const [editingQuestionId, setEditingQuestionId] = useState<number | null>(null);
-  const [questionForm, setQuestionForm] = useState({
-    question_type: 'MULTIPLE_CHOICE',
-    skill_category: 'READING',
-    difficulty_level: 'HSK1',
-    content: '',
-    options: [
-      { id: 'A', text: '' },
-      { id: 'B', text: '' },
-      { id: 'C', text: '' },
-      { id: 'D', text: '' },
-    ],
-    correct_answer: 'A',
-    explanation: '',
-  });
+  // Question Bank Studio & Sets State
+  const [questionSets, setQuestionSets] = useState<any[]>([]);
+  const [questionBankSubTab, setQuestionBankSubTab] = useState<'questions' | 'sets'>('questions');
+  const [questionSkillFilter, setQuestionSkillFilter] = useState<string>('ALL');
+  const [questionEditorState, setQuestionEditorState] = useState<{
+    mode: 'create-set' | 'edit-set' | 'edit-question';
+    testId?: number;
+    question?: any;
+  } | null>(null);
+  const [demoSetData, setDemoSetData] = useState<{
+    title: string;
+    hskLevel: number;
+    sections: SectionDraft[];
+  } | null>(null);
 
   const showToast = (msg: string) => {
     invalidateCache();
@@ -247,7 +229,7 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
 
   useEffect(() => {
     loadData();
-  }, [tab, adminRoleFilter, questionLevelFilter]);
+  }, [tab, adminRoleFilter, questionLevelFilter, questionSkillFilter]);
 
   const fetchAuditLogsOnly = async (showSpinner = false) => {
     if (!isSuperAdmin) return;
@@ -285,14 +267,24 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
         const data = await api.get<any[]>('/curriculum/courses');
         setCourses(data || []);
       } else if (tab === 'questions') {
-        const data = await api.get<any[]>('/assessment/questions', {
-          params: {
-            difficulty_level: questionLevelFilter === 'ALL' ? undefined : questionLevelFilter,
-            search: questionSearch.trim() || undefined,
-            limit: 100,
-          },
-        });
-        setQuestions(data || []);
+        const [qData, setsData] = await Promise.all([
+          api.get<any[]>('/assessment/questions', {
+            params: {
+              difficulty_level: questionLevelFilter === 'ALL' ? undefined : questionLevelFilter,
+              skill_category: questionSkillFilter === 'ALL' ? undefined : questionSkillFilter,
+              search: questionSearch.trim() || undefined,
+              limit: 200,
+            },
+          }),
+          api.get<any[]>('/assessment/question-sets', {
+            params: {
+              level: questionLevelFilter === 'ALL' ? undefined : questionLevelFilter,
+              search: questionSearch.trim() || undefined,
+            },
+          }),
+        ]);
+        setQuestions(qData || []);
+        setQuestionSets(setsData || []);
       } else if (tab === 'rbac' && isSuperAdmin) {
         const [usersData, logsData] = await Promise.all([
           api.get<any>('/users/admin/all', {
@@ -650,66 +642,68 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
     }
   };
 
-  // ─── QUESTION CRUD ─────────────────────────────────────────────────────
+  // ─── QUESTION BANK STUDIO & CRUD ───────────────────────────────────────
   const openCreateQuestion = () => {
-    setEditingQuestionId(null);
-    setQuestionForm({
-      question_type: 'MULTIPLE_CHOICE',
-      skill_category: 'READING',
-      difficulty_level: 'HSK1',
-      content: '',
-      options: [
-        { id: 'A', text: '' },
-        { id: 'B', text: '' },
-        { id: 'C', text: '' },
-        { id: 'D', text: '' },
-      ],
-      correct_answer: 'A',
-      explanation: '',
-    });
-    setShowQuestionModal(true);
+    setQuestionEditorState({ mode: 'create-set' });
   };
 
   const openEditQuestion = (q: any) => {
-    setEditingQuestionId(q.question_id);
-    setQuestionForm({
-      question_type: q.question_type || 'MULTIPLE_CHOICE',
-      skill_category: q.skill_category || 'READING',
-      difficulty_level: q.difficulty_level || 'HSK1',
-      content: q.content || '',
-      options: parseOptionsForEditor(q.options_json),
-      correct_answer: q.correct_answer || 'A',
-      explanation: q.explanation || '',
-    });
-    setShowQuestionModal(true);
+    setQuestionEditorState({ mode: 'edit-question', question: q });
   };
 
-  const handleSaveQuestion = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const payload = {
-      question_type: questionForm.question_type,
-      skill_category: questionForm.skill_category,
-      difficulty_level: questionForm.difficulty_level,
-      content: questionForm.content,
-      options_json: JSON.stringify(
-        questionForm.options.map((o) => `${o.id}. ${o.text.trim()}`)
-      ),
-      correct_answer: questionForm.correct_answer,
-      explanation: questionForm.explanation,
-    };
+  const openEditQuestionSet = (testId: number) => {
+    setQuestionEditorState({ mode: 'edit-set', testId });
+  };
+
+  const handlePreviewQuestionSet = async (testId: number) => {
     try {
-      if (editingQuestionId) {
-        await api.put(`/assessment/questions/${editingQuestionId}`, payload);
-        showToast('Đã cập nhật câu hỏi và đồng bộ sang Sách bài tập học viên.');
-      } else {
-        await api.post('/assessment/questions', payload);
-        showToast('Đã thêm câu hỏi mới và tự động đồng bộ sang Sách bài tập học viên.');
+      const data = await api.get<any>(`/assessment/question-sets/${testId}`);
+      if (data) {
+        setDemoSetData({
+          title: data.title || 'Bộ câu hỏi HSK',
+          hskLevel: Number(data.hsk_level || 1),
+          sections: (data.sections || []) as SectionDraft[],
+        });
       }
+    } catch (err: any) {
+      appNotice(err.message || 'Không thể tải bản xem thử bộ câu hỏi.', 'error');
+    }
+  };
+
+  const handleToggleQuestionSetPublish = async (setItem: any) => {
+    const nextPublish = !Boolean(setItem.isPublished);
+    try {
+      await api.patch(`/assessment/question-sets/${setItem.testId}/publish`, {
+        is_published: nextPublish,
+      });
       invalidateCache('exams:');
-      setShowQuestionModal(false);
+      showToast(
+        nextPublish
+          ? `Đã xuất bản "${setItem.title}" sang Sách bài tập học viên.`
+          : `Đã chuyển "${setItem.title}" về trạng thái Bản nháp.`
+      );
       loadData();
     } catch (err: any) {
-      appNotice(err.message || 'Lỗi lưu câu hỏi.', 'error');
+      appNotice(err.message || 'Lỗi đổi trạng thái bộ câu hỏi.', 'error');
+    }
+  };
+
+  const handleDeleteQuestionSet = async (setItem: any) => {
+    const ok = await appConfirm({
+      title: 'Xóa bộ câu hỏi?',
+      message: `Bạn có chắc muốn xóa bộ câu hỏi "${setItem.title}"?`,
+      confirmLabel: 'Xóa bộ câu hỏi',
+      cancelLabel: 'Quay lại',
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await api.delete(`/assessment/question-sets/${setItem.testId}`);
+      invalidateCache('exams:');
+      showToast('Đã xóa bộ câu hỏi.');
+      loadData();
+    } catch (err: any) {
+      appNotice(err.message || 'Lỗi xóa bộ câu hỏi.', 'error');
     }
   };
 
@@ -744,6 +738,25 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
       appNotice(err.message || 'Lỗi cập nhật tài khoản.', 'error');
     }
   };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // RENDER: QUESTION BANK FULL EDITOR STUDIO (MATCHING HSK EXAM MANAGER, NO CODE)
+  // ═══════════════════════════════════════════════════════════════════════
+  if (questionEditorState) {
+    return (
+      <QuestionBankEditor
+        mode={questionEditorState.mode}
+        editingTestId={questionEditorState.testId}
+        editingQuestion={questionEditorState.question}
+        onClose={() => setQuestionEditorState(null)}
+        onSaved={(msg) => {
+          setQuestionEditorState(null);
+          showToast(msg);
+          void loadData();
+        }}
+      />
+    );
+  }
 
   // ═══════════════════════════════════════════════════════════════════════
   // RENDER: CURRICULUM & LESSON INTERVENTION STUDIO (WHEN COURSE SELECTED)
@@ -1565,7 +1578,7 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
           </motion.div>
         )}
 
-        {/* ══ TAB 2: QUESTIONS BANK (FULL EDIT + FILTER) ══ */}
+        {/* ══ TAB 2: QUESTIONS BANK (FULL EDIT + FILTER + QUESTION SETS) ══ */}
         {tab === 'questions' && (
           <motion.div
             key="admin-questions"
@@ -1574,7 +1587,35 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-4"
           >
-            <GlassCard className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            {/* Sub-tab switcher: Câu hỏi trong ngân hàng vs Bộ câu hỏi đã biên soạn */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center p-1 rounded-2xl bg-white border border-gray-200 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setQuestionBankSubTab('questions')}
+                  className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    questionBankSubTab === 'questions'
+                      ? 'bg-[#c5283d] text-white shadow-xs'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                >
+                  Danh sách câu hỏi ({questions.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQuestionBankSubTab('sets')}
+                  className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    questionBankSubTab === 'sets'
+                      ? 'bg-[#c5283d] text-white shadow-xs'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
+                >
+                  Bộ câu hỏi đã biên soạn ({questionSets.length})
+                </button>
+              </div>
+            </div>
+
+            <GlassCard className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {['ALL', ...HSK_LEVELS].map((lvl) => (
                   <button
@@ -1591,14 +1632,32 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {questionBankSubTab === 'questions' && (
+                  <select
+                    value={questionSkillFilter}
+                    onChange={(e) => setQuestionSkillFilter(e.target.value)}
+                    className="px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-bold text-gray-700"
+                  >
+                    <option value="ALL">Tất cả kỹ năng</option>
+                    {SKILL_CATEGORIES.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <div className="relative">
                   <Search className="pointer-events-none w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                   <input
                     value={questionSearch}
                     onChange={(e) => setQuestionSearch(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && loadData()}
-                    placeholder="Tìm nội dung câu hỏi..."
+                    placeholder={
+                      questionBankSubTab === 'sets'
+                        ? 'Tìm tên bộ câu hỏi...'
+                        : 'Tìm nội dung câu hỏi...'
+                    }
                     className="pl-9 pr-3 py-2 rounded-xl bg-white border border-gray-200 text-xs w-56"
                   />
                 </div>
@@ -1612,57 +1671,238 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
               </div>
             </GlassCard>
 
-            <GlassCard className="overflow-hidden divide-y divide-gray-200/70">
-              {isLoading ? (
-                <div className="p-10 text-center text-sm text-gray-400">Đang tải ngân hàng đề...</div>
-              ) : questions.length === 0 ? (
-                <div className="p-10 text-center text-sm text-gray-500">Không có câu hỏi nào.</div>
-              ) : (
-                questions.map((q) => (
-                  <div
-                    key={q.question_id}
-                    className="p-4 sm:p-5 hover:bg-white/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-primary-600 to-rose-500 text-white text-[10px] font-black">
-                          {q.difficulty_level}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">
-                          {q.skill_category}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-black">
-                          Đáp án: {q.correct_answer}
-                        </span>
-                      </div>
-                      <p className="text-sm font-bold text-gray-900">{q.content}</p>
-                      {q.explanation && (
-                        <p className="text-xs text-gray-500 line-clamp-1">💡 {q.explanation}</p>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => openEditQuestion(q)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold cursor-pointer"
-                      >
-                        <Pencil className="w-3.5 h-3.5" />
-                        Sửa
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteQuestion(q.question_id)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        Xóa
-                      </button>
-                    </div>
+            {questionBankSubTab === 'questions' ? (
+              <GlassCard className="overflow-hidden divide-y divide-gray-200/70">
+                {isLoading ? (
+                  <div className="p-10 text-center text-sm text-gray-400">
+                    Đang tải ngân hàng câu hỏi...
                   </div>
-                ))
-              )}
-            </GlassCard>
+                ) : questions.length === 0 ? (
+                  <div className="p-10 text-center text-sm text-gray-500">
+                    Không có câu hỏi nào.
+                  </div>
+                ) : (
+                  questions.map((q) => {
+                    const hasAudio = Boolean(q.audioUrl || q.sectionAudioUrl);
+                    const hasImage =
+                      Boolean(q.imageUrl) ||
+                      (Array.isArray(q.options) &&
+                        q.options.some((o: any) => o && typeof o === 'object' && o.imageUrl));
+                    const displayAnswer = formatAnswerDisplay(
+                      q.correct_answer,
+                      q.question_type || 'MCQ'
+                    );
+
+                    return (
+                      <div
+                        key={q.question_id}
+                        className="p-4 sm:p-5 hover:bg-white/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1.5 min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-primary-600 to-rose-500 text-white text-[10px] font-black">
+                              {q.difficulty_level}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">
+                              {q.skill_category}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[10px] font-semibold">
+                              {formatQuestionTypeLabel(q.question_type || 'MCQ')}
+                            </span>
+                            {q.isExample ? (
+                              <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">
+                                例如 · Câu mẫu
+                              </span>
+                            ) : (
+                              typeof q.points === 'number' && (
+                                <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">
+                                  {q.points}đ
+                                </span>
+                              )
+                            )}
+                            {hasAudio && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[10px] font-bold">
+                                <Volume2 className="w-3 h-3" />
+                                Audio
+                              </span>
+                            )}
+                            {hasImage && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[10px] font-bold">
+                                <ImageIcon className="w-3 h-3" />
+                                Hình ảnh
+                              </span>
+                            )}
+                            {q.groupMeta && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 text-[10px] font-bold">
+                                <Layers className="w-3 h-3" />
+                                Ghép nối
+                              </span>
+                            )}
+                            {q.correct_answer && (
+                              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-black">
+                                Đáp án: {displayAnswer}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-sm font-bold text-gray-900 whitespace-pre-line">
+                            {q.content}
+                          </p>
+                          {q.explanation && (
+                            <p className="text-xs text-gray-500 line-clamp-2 whitespace-pre-line">
+                              💡 {q.explanation}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => openEditQuestion(q)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold cursor-pointer"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                            Sửa
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteQuestion(q.question_id)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Xóa
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </GlassCard>
+            ) : (
+              <GlassCard className="overflow-hidden divide-y divide-gray-200/70">
+                {isLoading ? (
+                  <div className="p-10 text-center text-sm text-gray-400">
+                    Đang tải danh sách bộ câu hỏi...
+                  </div>
+                ) : questionSets.length === 0 ? (
+                  <div className="p-10 text-center text-sm text-gray-500 space-y-2">
+                    <p>Chưa có bộ câu hỏi nào.</p>
+                    <button
+                      type="button"
+                      onClick={openCreateQuestion}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c5283d] text-white text-xs font-bold cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Tạo bộ câu hỏi đầu tiên</span>
+                    </button>
+                  </div>
+                ) : (
+                  questionSets.map((setItem) => (
+                    <div
+                      key={setItem.testId}
+                      className="p-4 sm:p-5 hover:bg-white/60 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                    >
+                      <div className="space-y-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-white text-[10px] font-black ${
+                              LEVEL_BADGE[setItem.level] || LEVEL_BADGE.HSK1
+                            }`}
+                          >
+                            {setItem.level}
+                          </span>
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              setItem.isPublished
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {setItem.isPublished ? 'Đã xuất bản' : 'Bản nháp'}
+                          </span>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 text-[10px] font-bold">
+                            <Clock className="w-3 h-3" />
+                            {setItem.timeLimitMins} phút
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">
+                            {setItem.questionsCount} câu
+                            {setItem.examplesCount > 0 ? ` • ${setItem.examplesCount} mẫu` : ''}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+                            {setItem.totalPoints} điểm
+                          </span>
+                          {setItem.hasAudio && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[10px] font-bold">
+                              <Volume2 className="w-3 h-3" />
+                              Audio
+                            </span>
+                          )}
+                          {setItem.hasImages && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[10px] font-bold">
+                              <ImageIcon className="w-3 h-3" />
+                              Hình ảnh
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm font-extrabold text-gray-900">{setItem.title}</p>
+                        {setItem.description && (
+                          <p className="text-xs text-gray-500 line-clamp-1">
+                            {setItem.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => void handlePreviewQuestionSet(setItem.testId)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          Xem Demo
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openEditQuestionSet(setItem.testId)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold cursor-pointer"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                          Chỉnh sửa
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleToggleQuestionSetPublish(setItem)}
+                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                            setItem.isPublished
+                              ? 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                              : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
+                          }`}
+                        >
+                          {setItem.isPublished ? (
+                            <>
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              Về nháp
+                            </>
+                          ) : (
+                            <>
+                              <Send className="w-3.5 h-3.5" />
+                              Xuất bản
+                            </>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteQuestionSet(setItem)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          Xóa
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </GlassCard>
+            )}
           </motion.div>
         )}
 
@@ -2017,135 +2257,16 @@ export const AdminCMSPage: React.FC<{ initialTab?: 'courses' | 'questions' | 'rb
         </div>
       )}
 
-      {/* ── MODAL: CREATE / EDIT QUESTION ── */}
-      {showQuestionModal && (
-        <div className="fixed inset-0 z-50 bg-gray-950/35 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-xl rounded-[28px] liquid-modal p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-display font-extrabold text-gray-900">
-                {editingQuestionId ? 'Chỉnh sửa câu hỏi' : 'Thêm câu hỏi mới'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowQuestionModal(false)}
-                className="p-1.5 rounded-lg hover:bg-white/80 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <form onSubmit={handleSaveQuestion} className="space-y-4">
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Cấp độ HSK</label>
-                  <select
-                    value={questionForm.difficulty_level}
-                    onChange={(e) =>
-                      setQuestionForm({ ...questionForm, difficulty_level: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-bold"
-                  >
-                    {HSK_LEVELS.map((l) => (
-                      <option key={l} value={l}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Kỹ năng</label>
-                  <select
-                    value={questionForm.skill_category}
-                    onChange={(e) =>
-                      setQuestionForm({ ...questionForm, skill_category: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-bold"
-                  >
-                    {SKILL_CATEGORIES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Đáp án đúng</label>
-                  <select
-                    value={questionForm.correct_answer}
-                    onChange={(e) =>
-                      setQuestionForm({ ...questionForm, correct_answer: e.target.value })
-                    }
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs font-bold"
-                  >
-                    {['A', 'B', 'C', 'D'].map((ans) => (
-                      <option key={ans} value={ans}>
-                        Đáp án {ans}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Nội dung câu hỏi</label>
-                <textarea
-                  required
-                  rows={2}
-                  value={questionForm.content}
-                  onChange={(e) => setQuestionForm({ ...questionForm, content: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {questionForm.options.map((opt, idx) => (
-                  <div key={opt.id}>
-                    <label className="block text-xs font-bold text-gray-700 mb-1">
-                      Đáp án {opt.id}
-                    </label>
-                    <input
-                      required
-                      value={opt.text}
-                      onChange={(e) => {
-                        const next = [...questionForm.options];
-                        next[idx] = { ...opt, text: e.target.value };
-                        setQuestionForm({ ...questionForm, options: next });
-                      }}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
-                  Giải thích tiếng Việt
-                </label>
-                <textarea
-                  rows={2}
-                  value={questionForm.explanation}
-                  onChange={(e) =>
-                    setQuestionForm({ ...questionForm, explanation: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowQuestionModal(false)}
-                  className="px-4 py-2 rounded-xl border border-gray-200 text-xs font-bold cursor-pointer"
-                >
-                  Hủy
-                </button>
-                <ShimmerButton type="submit" size="sm" className="rounded-xl">
-                  <Save className="w-3.5 h-3.5" />
-                  <span>{editingQuestionId ? 'Cập nhật câu hỏi' : 'Thêm câu hỏi'}</span>
-                </ShimmerButton>
-              </div>
-            </form>
-          </div>
-        </div>
+      {/* ── DEMO PREVIEW MODAL CHO BỘ CÂU HỎI ── */}
+      {demoSetData && (
+        <TeacherDemoModal
+          open={true}
+          onClose={() => setDemoSetData(null)}
+          title={demoSetData.title}
+          code=""
+          hskLevel={demoSetData.hskLevel}
+          sections={demoSetData.sections}
+        />
       )}
     </div>
   );

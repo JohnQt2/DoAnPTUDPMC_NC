@@ -127,6 +127,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
   const [targetGoal, setTargetGoal] = useState<TargetGoal>('HSK1');
   const [targetWeeks, setTargetWeeks] = useState<number>(8);
   const [dailyCommitmentMins, setDailyCommitmentMins] = useState<number>(30);
+  const [dailyNewVocabLimit, setDailyNewVocabLimit] = useState<number>(10);
   const [reminderTime, setReminderTime] = useState<string>('20:00');
 
   const [previewData, setPreviewData] = useState<RoadmapPreviewData | null>(null);
@@ -148,7 +149,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
       const forceSurvey = rawHash.includes('mode=survey');
 
       const [roadmapRes, progressRes, profileRes] = await Promise.all([
-        api.get<any>('/users/roadmap').catch(() => null),
+        api.get<any>('/users/roadmap?optional=1').catch(() => null),
         api.get<any>('/users/me/progress').catch(() => null),
         api.get<any>('/users/me').catch(() => null),
       ]);
@@ -216,6 +217,15 @@ export const OnboardingRoadmapPage: React.FC = () => {
         setDailyCommitmentMins(normalizeDailyMins(savedMins));
       }
 
+      const savedVocabLimit =
+        rmData?.dailyNewVocabLimit ||
+        rmData?.daily_new_vocab_limit ||
+        profileRes?.daily_new_vocab_limit ||
+        userProfile?.daily_new_vocab_limit;
+      if (savedVocabLimit && Number(savedVocabLimit) >= 5) {
+        setDailyNewVocabLimit(Number(savedVocabLimit));
+      }
+
       // Extract saved reminder time
       const savedReminder =
         rmData?.reminderTime ||
@@ -259,6 +269,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
         starting_level: startingLevel,
         target_goal: targetGoal,
         daily_commitment_mins: dailyCommitmentMins,
+        daily_new_vocab_limit: dailyNewVocabLimit,
         target_weeks: targetWeeks,
         targetWeeks: targetWeeks,
         expected_weeks: targetWeeks,
@@ -325,7 +336,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="w-full min-w-0 max-w-4xl mx-auto py-7 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -361,6 +372,8 @@ export const OnboardingRoadmapPage: React.FC = () => {
           setTargetWeeks={setTargetWeeks}
           dailyCommitmentMins={dailyCommitmentMins}
           setDailyCommitmentMins={setDailyCommitmentMins}
+          dailyNewVocabLimit={dailyNewVocabLimit}
+          setDailyNewVocabLimit={setDailyNewVocabLimit}
           reminderTime={reminderTime}
           setReminderTime={setReminderTime}
           isGeneratingPreview={isGeneratingPreview}

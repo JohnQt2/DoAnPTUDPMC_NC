@@ -8,7 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
-import { HanziLogoMark } from './HanziLogo';
+import { HanziLogo, HanziLogoMark } from './HanziLogo';
 import { UserAvatar } from './ui';
 import {
   Home,
@@ -33,7 +33,7 @@ export const STUDENT_SIDEBAR_ITEMS = [
   { label: 'Hôm nay', hash: '#/today', icon: Home },
   { label: 'Lộ trình', hash: '#/courses', icon: Route },
   { label: 'Từ vựng', hash: '#/vocab', icon: BookOpen },
-  { label: 'Bảng chữ cái', hash: '#/speak-learn', icon: Languages },
+  { label: 'Học nói', hash: '#/speak-learn', icon: Languages },
   { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare },
   { label: 'Đề thi và Luyện tập', hash: '#/exams', icon: FileText },
   { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy },
@@ -147,35 +147,28 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
 
   return (
     <div className="flex flex-col h-full">
-      {/* Brand Logo */}
+      {/* Brand Logo (Unified with Guest Landing Imperial Crimson Seal) */}
       <div className={collapsed ? 'px-3 py-5 flex justify-center' : 'px-5 pt-6 pb-4'}>
         <a
           href={isAdmin ? '#/admin/courses' : '#/today'}
           onClick={onSelect}
           title="Hanzi4U"
-          className="flex items-center gap-3 group"
+          className="relative inline-flex items-center group focus-visible:outline-none min-w-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-[#c5283d] flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
-            汉
-          </div>
-          {!collapsed && (
-            <div className="flex flex-col min-w-0">
-              <span className="font-display font-extrabold text-2xl tracking-tight text-[#1C1917] leading-none truncate">
-                Hanzi<span className="text-[#c5283d]">4U</span>
-              </span>
-              {isAdmin && (
-                <span className="text-[10px] font-bold text-[#78716C] uppercase tracking-wider mt-1 truncate">
-                  TRANG QUẢN TRỊ
-                </span>
-              )}
-            </div>
+          {collapsed ? (
+            <HanziLogoMark
+              variant="light"
+              className="w-9 h-9 transition-transform duration-200 group-hover:scale-105"
+            />
+          ) : (
+            <HanziLogo variant="light" size="md" showSubtitle={false} />
           )}
         </a>
       </div>
 
       {/* Menu Items with Scroll-Immune Liquid Glass Bubble */}
       <nav
-        className="relative flex-1 px-3 flex flex-col gap-1 overflow-y-auto no-scrollbar"
+        className="relative flex-1 px-3 flex flex-col gap-1 overflow-y-auto overscroll-contain no-scrollbar"
         aria-label={isAdmin ? 'Menu quản trị' : 'Menu học tập'}
         onMouseLeave={() => setHoveredHash(null)}
       >
@@ -197,7 +190,7 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
           className="pointer-events-none absolute left-3 right-3 top-0 m-0 rounded-[20px] bg-white/75 dark:bg-white/10 backdrop-blur-md border border-[#1C1917]/8 dark:border-white/15 shadow-[0_6px_18px_-6px_rgba(28,25,23,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.98)] dark:shadow-none will-change-transform"
         />
 
-        {/* Active Liquid Glass Bubble (stretches smoothly like a water droplet while gliding) */}
+        {/* Active Liquid Glass Bubble (Synced with hanzi4u.id.vn & Image 6) */}
         <motion.div
           aria-hidden="true"
           style={{
@@ -212,9 +205,8 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
             opacity: activeVisible ? 1 : 0,
           }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="pointer-events-none absolute left-3 right-3 top-0 m-0 rounded-[18px] overflow-hidden bg-[#c5283d]/8 border border-[#c5283d]/20 will-change-transform"
-        >
-        </motion.div>
+          className="pointer-events-none absolute left-3 right-3 top-0 m-0 rounded-[18px] overflow-hidden bg-white/75 dark:bg-[#c5283d]/18 border border-[#c5283d]/20 dark:border-[#c5283d]/40 shadow-[0_2px_10px_-4px_rgba(197,40,61,0.10)] will-change-transform"
+        />
 
         {menuItems.map((item) => {
           const Icon = item.icon;
@@ -232,20 +224,23 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}
               onMouseEnter={() => setHoveredHash(item.hash)}
-              className={`group/nav relative z-10 flex items-center ${collapsed ? 'justify-center px-0' : 'justify-between px-3.5'
-                } h-11 rounded-[22px] text-[14px] leading-none transition-colors duration-200 ${active
+              className={`group/nav relative z-10 flex items-center ${
+                collapsed ? 'justify-center px-0' : 'justify-between px-3.5'
+              } h-11 rounded-[22px] text-[14px] leading-snug transition-colors duration-200 ${
+                active
                   ? 'text-[#A51730] font-bold'
                   : 'text-[#57534E] font-semibold hover:text-[#1C1917]'
-                }`}
+              }`}
             >
               <span className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3 min-w-0'}`}>
                 <Icon
                   aria-hidden="true"
-                  className={`w-[18px] h-[18px] shrink-0 transition-colors duration-200 ${active ? 'text-[#C41E3A]' : 'text-[#78716C] group-hover/nav:text-[#C41E3A]'
-                    }`}
+                  className={`w-[18px] h-[18px] shrink-0 transition-colors duration-200 ${
+                    active ? 'text-[#C41E3A]' : 'text-[#78716C] group-hover/nav:text-[#C41E3A]'
+                  }`}
                   strokeWidth={active ? 2.25 : 1.9}
                 />
-                {!collapsed && <span className="leading-none truncate">{item.label}</span>}
+                {!collapsed && <span className="leading-normal py-0.5 truncate">{item.label}</span>}
               </span>
               {!collapsed && active && (
                 <motion.span
@@ -260,7 +255,7 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
         })}
       </nav>
 
-      {/* Bottom User Profile & Logout */}
+      {/* Bottom User Profile & Logout (Synced with hanzi4u.id.vn & Image 6) */}
       {user && (
         <div className="p-2 border-t border-[#1C1917]/8">
           {collapsed ? (
@@ -287,7 +282,7 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
               </button>
             </div>
           ) : (
-            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#f7f5f0] border border-[#ece7e2] shadow-sm">
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#f7f5f0] dark:bg-slate-800/75 border border-[#ece7e2] dark:border-white/10 shadow-sm">
               <a
                 href="#/profile"
                 onClick={onSelect}
@@ -297,7 +292,11 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#1C1917] truncate">{user.displayName || user.email}</p>
                   <p className="text-[10px] text-[#78716C] truncate">
-                    {isAdmin ? 'Quản trị viên' : 'Học viên'}
+                    {isAdmin
+                      ? isSuperAdmin
+                        ? 'Quản trị viên'
+                        : 'Biên tập nội dung'
+                      : 'Học viên'}
                   </p>
                 </div>
               </a>
@@ -406,10 +405,11 @@ export const Sidebar: React.FC<{
 
   return (
     <>
-      {/* Desktop Floating Sculpted Liquid Glass Sidebar (Collapsible like Image 3) */}
+      {/* Desktop Floating Sculpted Liquid Glass Sidebar */}
       <aside
-        className={`hidden lg:flex lg:flex-col ${collapsed ? 'lg:w-[78px]' : 'lg:w-[245px]'
-          } lg:fixed lg:top-3 lg:bottom-3 lg:left-3 lg:rounded-[28px] liquid-sidebar z-40 transition-[width] duration-300 ease-out`}
+        className={`hidden lg:flex lg:flex-col ${
+          collapsed ? 'lg:w-[78px]' : 'lg:w-[245px]'
+        } lg:fixed lg:top-3 lg:bottom-3 lg:left-3 lg:rounded-[28px] liquid-sidebar z-40 transition-[width] duration-300 ease-out`}
       >
         {onToggleCollapse && (
           <button
@@ -439,13 +439,10 @@ export const Sidebar: React.FC<{
         </div>
       </aside>
 
-      {/* Mobile Liquid Glass Top Bar */}
-      <header className="lg:hidden sticky top-0 z-40 liquid-sidebar px-4 h-14 flex items-center justify-between">
-        <a href={isAdmin ? '#/admin/courses' : '#/today'} className="flex items-center gap-2">
-          <HanziLogoMark variant="light" className="w-8 h-8 shrink-0" />
-          <span className="font-display font-extrabold text-lg tracking-tight text-[#1C1917]">
-            Hanzi<span className="text-[#C41E3A]">4U</span>
-          </span>
+      {/* Mobile Liquid Glass Top Bar (Safe-area aware for iOS/Android) */}
+      <header className="lg:hidden sticky top-0 z-40 liquid-sidebar px-4 pt-[env(safe-area-inset-top,0px)] min-h-[56px] flex items-center justify-between">
+        <a href={isAdmin ? '#/admin/courses' : '#/today'} className="flex items-center gap-2 focus-visible:outline-none py-2">
+          <HanziLogo variant="light" size="sm" showSubtitle={false} />
           {isAdmin && (
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#C41E3A]/10 text-[#C41E3A] uppercase">
               {isSuperAdmin ? 'Admin' : 'Biên tập'}
@@ -457,7 +454,7 @@ export const Sidebar: React.FC<{
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Mở menu"
-          className="p-2 rounded-xl text-[#57534E] hover:text-[#1C1917] hover:bg-white/80 cursor-pointer"
+          className="w-11 h-11 rounded-xl text-[#57534E] hover:text-[#1C1917] hover:bg-white/80 flex items-center justify-center cursor-pointer"
         >
           <Menu className="w-6 h-6" />
         </button>
@@ -479,7 +476,7 @@ export const Sidebar: React.FC<{
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-              className="relative w-72 max-w-[82vw] bg-[#FCFBF8]/95 dark:bg-[#111722]/96 backdrop-blur-2xl h-full shadow-2xl border-r border-[#1C1917]/10 dark:border-white/10 flex flex-col z-10"
+              className="relative w-72 max-w-[84vw] bg-[#FCFBF8]/96 dark:bg-[#111722]/96 backdrop-blur-xl h-[100dvh] pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] shadow-2xl border-r border-[#1C1917]/10 dark:border-white/10 flex flex-col z-10"
             >
               <button
                 type="button"

@@ -10,6 +10,7 @@ import * as path from "path";
 import { runComprehensiveHskSeed } from "./seed-hsk-full";
 import { seedPracticeFromJson } from "../src/scripts/practice-seed.helper";
 import { ensureDefaultPracticeLevels } from "../src/modules/practice/utils/practice-levels.helper";
+import { ensureHskSeedDataDir } from "../src/scripts/seed-bundle.helper";
 
 const prisma = new PrismaClient();
 
@@ -994,6 +995,7 @@ async function seedLegacyAssessment() {
 
 async function main() {
   console.log("\n🌱 Starting HSK Curriculum Seed...\n");
+  await ensureHskSeedDataDir(SEED_DATA_DIR);
 
   console.log("👤 Phase 0: Default Users");
   await seedUsers();

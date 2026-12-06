@@ -42,7 +42,6 @@ body,
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     overflow-y: auto;
     overflow-x: clip;
     /* Imperial Crimson & Champagne Gold Arrow Cursor (Zero circle, 0ms native hardware latency) */
@@ -53,6 +52,22 @@ body,
     @apply antialiased text-[#1C1917] bg-[#F5F2EC] font-sans selection:bg-[#C41E3A]/15 selection:text-[#A51730];
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  /* Fast zero-delay touch response & clean tap behavior on Android Chrome & iOS Safari */
+  a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea,
+  summary,
+  label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   /* Distinct Editorial Heading Typography (with Noto Sans & Segoe UI for Pinyin carons ǎ/ǐ/ǒ/ǔ) */
@@ -240,26 +255,35 @@ body,
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-}
-
-#root {
-  max-width: none;
-  padding: 0;
-  text-align: initial;
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+/* Custom visible scrollbar dành cho khung soạn thảo đề thi HSK & textarea nội dung dài */
+.exam-custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #c7c3bc #f5f2ec;
+}
+.exam-custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-track {
+  background: #f5f2ec;
+  border-radius: 9999px;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #c7c3bc;
+  border-radius: 9999px;
+  border: 1px solid #f5f2ec;
+}
+.exam-custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #9c968d;
 }
 
 html.landing-lock,
@@ -274,9 +298,18 @@ html.landing-lock body::-webkit-scrollbar {
   display: none;
 }
 
-/* ── Warm Xuan-Paper & Oriental Daylight Silk Backdrop (Unified with Guest Landing/Login) ── */
+/* ── Warm Xuan-Paper & Oriental Daylight Silk Backdrop (GPU-composited fixed layer, zero scroll repaint) ── */
 .workspace-mesh-bg {
   background-color: #f5f2ec;
+}
+
+.workspace-mesh-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateZ(0);
   background-image:
     radial-gradient(ellipse 58% 48% at 6% 8%, rgba(230, 190, 76, 0.14) 0%, transparent 62%),
     radial-gradient(ellipse 52% 46% at 94% 10%, rgba(196, 30, 58, 0.065) 0%, transparent 60%),
@@ -384,11 +417,14 @@ html.dark body {
 
 html.dark .workspace-mesh-bg {
   background-color: #0b0f14;
+  color: #f1f5f9;
+}
+
+html.dark .workspace-mesh-bg::before {
   background-image:
     radial-gradient(ellipse 52% 45% at 8% 8%, rgba(196, 30, 58, 0.18) 0%, transparent 60%),
     radial-gradient(ellipse 48% 44% at 92% 12%, rgba(139, 92, 246, 0.14) 0%, transparent 58%),
     radial-gradient(ellipse 50% 46% at 86% 90%, rgba(16, 185, 129, 0.11) 0%, transparent 60%);
-  color: #f1f5f9;
 }
 
 html.dark .liquid-sidebar {
@@ -741,6 +777,40 @@ html.dark .tianzige-grid {
     transition-delay: 0ms !important;
     transform: none !important;
     opacity: 1 !important;
+  }
+}
+
+/* Mobile iOS Safari & Android Chrome Optimizations */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html,
+  a,
+  button,
+  [role='button'],
+  summary,
+  label[for],
+  select,
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='submit'],
+  .cursor-pointer {
+    cursor: auto !important;
+  }
+}
+
+/* Prevent iOS Safari automatic page zoom when focusing inputs/selects (<16px triggers zoom on iOS) */
+@media screen and (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 

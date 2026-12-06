@@ -1,6 +1,7 @@
 import { prisma } from '../../shared/database/prisma.client';
 import { AppError } from '../../shared/errors/app-error';
 import { RecordPracticeInput } from './learning.dto';
+import { studyTrackerService } from '../study/study-tracker.service';
 
 export class LearningService {
   /**
@@ -184,6 +185,17 @@ export class LearningService {
         },
       });
     }
+
+    const isSpeakingType = ['PINYIN', 'TONE', 'MINIMAL_PAIR', 'SPEAKING'].includes(
+      String(data.practice_type || '').toUpperCase()
+    );
+    await studyTrackerService
+      .incrementDailyLog(userId, {
+        speakingCompleted: isSpeakingType ? 1 : 0,
+        exercisesCompleted: isSpeakingType ? 0 : 1,
+        deltaSeconds: 20,
+      })
+      .catch(() => {});
 
     return {
       practiceId: practice.practice_id,

@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setHasCompletedOnboarding(true);
     }
     try {
-      const roadmapRes = await api.get<any>('/users/roadmap').catch(() => null);
+      const roadmapRes = await api.get<any>('/users/roadmap?optional=1').catch(() => null);
       applyRoadmapResult(userId, roadmapRes);
     } catch {
       setHasCompletedOnboarding(localStorage.getItem(localKey) === '1');
@@ -118,7 +118,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Chạy song song /users/me và /users/roadmap thay vì nối tiếp waterfall
         const [profile, roadmapRes] = await Promise.all([
           api.get<any>('/users/me'),
-          api.get<any>('/users/roadmap').catch(() => null),
+          api.get<any>('/users/roadmap?optional=1').catch(() => null),
         ]);
         const userObj: User = {
           userId: profile.userId,

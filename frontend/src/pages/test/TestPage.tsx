@@ -4,6 +4,7 @@ import { api } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { appConfirm, appNotice } from '../../lib/dialog';
 import { GlassCard, BorderBeam, ShimmerButton } from '../../components/ui';
+import { stripListeningTranscriptPrefix } from '../exam/exam-helpers';
 import {
   CheckCircle2,
   ArrowRight,
@@ -395,24 +396,35 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
   };
 
   // Pre-start confirmation card
+  const lessonBackId = testPreview?.lessonId || testSession?.lessonId || null;
+  const isLessonQuiz = Boolean(lessonBackId);
+  const backHref = lessonBackId ? `#/lessons/${lessonBackId}` : '#/exams';
+
   if (!hasStarted) {
     return (
       <div className="max-w-xl mx-auto py-14 px-4">
         <GlassCard className="p-8 text-center space-y-6 relative overflow-hidden">
-          <BorderBeam duration={7} colorFrom="#C41E3A" colorTo="#D4A017" />
-          <div className="w-16 h-16 rounded-2xl bg-[#C41E3A] text-white flex items-center justify-center mx-auto shadow-lg shadow-[#C41E3A]/25">
-            <FileQuestion className="w-8 h-8" />
+          <div className="w-14 h-14 rounded-2xl bg-[#C41E3A] text-white flex items-center justify-center mx-auto shadow-md shadow-[#C41E3A]/20">
+            <FileQuestion className="w-7 h-7" />
           </div>
 
           <div className="space-y-2">
-            <span className="inline-block px-3 py-1 rounded-full bg-primary-50 text-[#C41E3A] text-xs font-black uppercase">
-              {testPreview?.testType === 'WORKBOOK' ? 'Luyện tập HSK' : 'Mô phỏng thi thật HSK'}
+            <span className="inline-block px-3 py-1 rounded-full bg-primary-50 text-[#C41E3A] text-xs font-extrabold uppercase">
+              {isLessonQuiz
+                ? 'Kiểm tra cuối bài'
+                : testPreview?.testType === 'WORKBOOK'
+                  ? 'Luyện tập HSK'
+                  : 'Đề thi mô phỏng HSK'}
             </span>
             <h1 className="text-2xl font-display font-extrabold text-gray-900 leading-snug">
-              {testPreview?.title || 'Phòng Thi HSK'}
+              {testPreview?.title || (isLessonQuiz ? 'Kiểm tra hoàn thành bài' : 'Đề thi HSK')}
             </h1>
             <p className="text-xs text-gray-600 leading-relaxed">
-              Phòng thi chia rõ từng phần Nghe – Đọc – Viết, bấm giờ độc lập và chấm điểm tự động kèm đáp án chi tiết.
+              {isLessonQuiz
+                ? `Đạt tối thiểu ${testPreview?.passingScore ?? 80}% để hoàn thành bài học${
+                    testPreview?.lessonTitle ? ` "${testPreview.lessonTitle}"` : ''
+                  } và chuyển sang phần kế tiếp.`
+                : 'Làm bài theo từng phần Nghe – Đọc – Viết, chấm điểm tự động kèm giải thích đáp án.'}
             </p>
           </div>
 
@@ -426,13 +438,13 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
             <div>
               <span className="text-[11px] font-semibold text-gray-400">Thời gian</span>
               <p className="font-black text-[#C41E3A] text-lg mt-0.5">
-                {testPreview?.timeLimitMins ?? 30} phút
+                {testPreview?.timeLimitMins ?? 15} phút
               </p>
             </div>
             <div>
               <span className="text-[11px] font-semibold text-gray-400">Điểm đạt</span>
               <p className="font-black text-emerald-600 text-lg mt-0.5">
-                ≥ {testPreview?.passingScore ?? 60}%
+                ≥ {testPreview?.passingScore ?? 80}%
               </p>
             </div>
           </div>
@@ -440,13 +452,13 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
           <div className="space-y-2.5">
             <ShimmerButton onClick={handleStartTest} size="lg" className="w-full">
               <ShieldCheck className="w-5 h-5" />
-              <span>Vào phòng thi ngay</span>
+              <span>{isLessonQuiz ? 'Bắt đầu kiểm tra' : 'Bắt đầu làm bài'}</span>
             </ShimmerButton>
             <a
-              href="#/exams"
+              href={backHref}
               className="inline-block text-xs font-bold text-gray-500 hover:text-[#C41E3A] pt-1"
             >
-              ← Quay lại kho đề thi
+              {isLessonQuiz ? '← Quay lại bài học' : '← Quay lại danh sách đề thi'}
             </a>
           </div>
         </GlassCard>
@@ -469,29 +481,29 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
 
   return (
     <div className="min-h-[calc(100vh-1rem)] flex flex-col bg-[#faf7f7] dark:bg-[#0b0f14] text-slate-900 dark:text-slate-100">
-      {/* ── TOP EXAM HEADER (Matching Image 3) ── */}
+      {/* ── TOP EXAM HEADER ── */}
       <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-white/95 dark:bg-[#10161e]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <a
-            href="#/exams"
-            title="Rời phòng thi"
+            href={backHref}
+            title={isLessonQuiz ? 'Quay lại bài học' : 'Rời phòng thi'}
             className="w-9 h-9 rounded-full bg-[#C41E3A] text-white flex items-center justify-center shrink-0 hover:bg-[#A51730] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
           </a>
           <div className="min-w-0">
             <h1 className="text-sm sm:text-base font-display font-extrabold text-slate-900 dark:text-white truncate">
-              {testSession?.title || 'Phòng thi HSK'}
+              {testSession?.title || (isLessonQuiz ? 'Kiểm tra cuối bài' : 'Đề thi HSK')}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-              {activeSection?.subtitle || 'Đề thi HSK'}
+              {activeSection?.subtitle || 'Làm bài kiểm tra'}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-4 shrink-0">
           <div className="hidden sm:block text-right">
-            <p className="text-[11px] text-slate-400 leading-none">Thí sinh</p>
+            <p className="text-[11px] text-slate-400 leading-none">Học viên</p>
             <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-1">
               {user?.displayName || 'Học viên'}
             </p>
@@ -506,7 +518,7 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
             {isSubmitting
               ? 'Đang chấm...'
               : isLastSection
-                ? 'Nộp bài thi'
+                ? 'Nộp bài'
                 : `Nộp phần ${activeSection?.viName}`}
           </button>
         </div>
@@ -589,7 +601,7 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                 <div className="p-6 rounded-2xl bg-white dark:bg-[#141c26] border border-slate-200/90 dark:border-white/10 shadow-sm space-y-3">
                   <div className="flex items-start justify-between gap-4">
                     <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">
-                      {currentQuestion.content}
+                      {stripListeningTranscriptPrefix(currentQuestion.content)}
                     </p>
                     {!isListeningSection && (
                       <button

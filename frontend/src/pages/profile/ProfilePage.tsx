@@ -1,7 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { api } from '../../lib/api';
+import {
+  studyApi,
+  suggestDailyVocabLimit,
+  evaluateClientStudyFeasibility,
+} from '../../lib/studyApi';
+import { DAILY_NEW_VOCAB_OPTIONS } from '../onboarding/onboarding.constants';
 import { celebrateSuccess } from '../../lib/celebration';
 import { appConfirm, appNotice } from '../../lib/dialog';
 import { GlassCard, UserAvatar, ShimmerButton } from '../../components/ui';
@@ -130,6 +138,7 @@ export const ProfilePage: React.FC = () => {
   const [targetGoal, setTargetGoal] = useState('HSK1');
   const [dailyCommitment, setDailyCommitment] = useState(15);
   const [targetWeeks, setTargetWeeks] = useState(8);
+  const [dailyNewVocabLimit, setDailyNewVocabLimit] = useState(10);
 
   // Admin account management
   const [adminUsers, setAdminUsers] = useState<any[]>([]);
@@ -137,9 +146,11 @@ export const ProfilePage: React.FC = () => {
   const [adminRoleFilter, setAdminRoleFilter] = useState('');
 
   const [isSaving, setIsSaving] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
   const [isRefreshingSessions, setIsRefreshingSessions] = useState(false);
+  const [sessionRefreshDeg, setSessionRefreshDeg] = useState(0);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
-  const [isTestingReminder, setIsTestingReminder] = useState(false);
+  const [isTogglingPush, setIsTogglingPush] = useState(false);
   const [savedSnapshot, setSavedSnapshot] = useState<{
     displayName: string;
     reminderTime: string;
@@ -148,8 +159,15 @@ export const ProfilePage: React.FC = () => {
     startingLevel: string;
     targetGoal: string;
     dailyCommitment: number;
+    targetWeeks: number;
+    dailyNewVocabLimit: number;
   } | null>(null);
+  const [highlightedSection, setHighlightedSection] = useState<'study-goal' | 'reminder' | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const studyGoalSectionRef = useRef<HTMLDivElement>(null);
+  const reminderSectionRef = useRef<HTMLDivElement>(null);
+  const dailyMinsSelectRef = useRef<HTMLSelectElement>(null);
 
   const handleAvatarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -204,6 +222,47 @@ export const ProfilePage: React.FC = () => {
     loadProfile();
     loadSessions();
   }, []);
+
+  // Tự động cuộn mượt tới đúng khu vực điều chỉnh khi người dùng bấm từ trang Tiến độ / Hôm nay
+  useEffect(() => {
+    let scrollTimer: number | undefined;
+    let clearHighlightTimer: number | undefined;
+
+    const scrollToRequestedSection = () => {
+      const hash = window.location.hash || '';
+      if (!hash.includes('?')) return;
+      const section = new URLSearchParams(hash.split('?')[1]).get('section');
+      if (section !== 'study-goal' && section !== 'reminder') return;
+
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearHighlightTimer);
+
+      scrollTimer = window.setTimeout(() => {
+        const el =
+          section === 'study-goal' ? studyGoalSectionRef.current : reminderSectionRef.current;
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setHighlightedSection(section);
+          if (section === 'study-goal') {
+            window.setTimeout(() => {
+              dailyMinsSelectRef.current?.focus({ preventScroll: true });
+            }, 380);
+          }
+          clearHighlightTimer = window.setTimeout(() => {
+            setHighlightedSection(null);
+          }, 2200);
+        }
+      }, 140);
+    };
+
+    scrollToRequestedSection();
+    window.addEventListener('hashchange', scrollToRequestedSection);
+    return () => {
+      window.removeEventListener('hashchange', scrollToRequestedSection);
+      window.clearTimeout(scrollTimer);
+      window.clearTimeout(clearHighlightTimer);
+    };
+  }, [isAdminRole]);
 
   useEffect(() => {
     if (user?.role === 'ADMIN') {
@@ -266,6 +325,17 @@ export const ProfilePage: React.FC = () => {
         userProf?.expected_duration;
       const loadedTargetWeeks = normalizeWeeks(savedWeeks, savedDuration);
 
+      const rawDailyVocab =
+        activeRm?.dailyNewVocabLimit ??
+        activeRm?.daily_new_vocab_limit ??
+        data.daily_new_vocab_limit ??
+        data.dailyNewVocabLimit ??
+        userProf?.daily_new_vocab_limit;
+      const loadedDailyNewVocabLimit =
+        Number.isFinite(Number(rawDailyVocab)) && Number(rawDailyVocab) > 0
+          ? Number(rawDailyVocab)
+          : suggestDailyVocabLimit(loadedDailyCommitment);
+
       const savedReminder =
         data.reminder_time ||
         data.reminderTime ||
@@ -294,6 +364,7 @@ export const ProfilePage: React.FC = () => {
       setTargetGoal(loadedTargetGoal);
       setDailyCommitment(loadedDailyCommitment);
       setTargetWeeks(loadedTargetWeeks);
+      setDailyNewVocabLimit(loadedDailyNewVocabLimit);
 
       // Kích hoạt watcher thông báo nhắc học trên client
       startClientReminderWatcher(loadedReminderTime, loadedNotifyWebpush, loadedCompletedLessons > 0);
@@ -306,6 +377,8 @@ export const ProfilePage: React.FC = () => {
         startingLevel: loadedStartingLevel,
         targetGoal: loadedTargetGoal,
         dailyCommitment: loadedDailyCommitment,
+        targetWeeks: loadedTargetWeeks,
+        dailyNewVocabLimit: loadedDailyNewVocabLimit,
       });
     } catch (err) {
       console.error('Failed to load profile:', err);
@@ -313,14 +386,22 @@ export const ProfilePage: React.FC = () => {
   };
 
   const loadSessions = async (showSpinner = false) => {
-    if (showSpinner) setIsRefreshingSessions(true);
+    if (showSpinner) {
+      setIsRefreshingSessions(true);
+      setSessionRefreshDeg((d) => d + 360);
+    }
+    const startedAt = Date.now();
     try {
       const data = await api.get<any[]>('/auth/sessions');
       setSessions(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error('Failed to load sessions:', err);
     } finally {
-      if (showSpinner) setIsRefreshingSessions(false);
+      if (showSpinner) {
+        const elapsed = Date.now() - startedAt;
+        const remain = Math.max(0, 520 - elapsed);
+        window.setTimeout(() => setIsRefreshingSessions(false), remain);
+      }
     }
   };
 
@@ -353,41 +434,31 @@ export const ProfilePage: React.FC = () => {
   };
 
   const handleToggleWebpush = async (checked: boolean) => {
-    if (checked) {
+    if (isTogglingPush) return;
+    if (!checked) {
+      setNotifyWebpush(false);
+      startClientReminderWatcher(reminderTime, false, completedLessonsCount > 0);
+      void unsubscribeWebPush();
+      return;
+    }
+
+    setIsTogglingPush(true);
+    try {
       const res = await requestPushSubscription();
       if (!res.success) {
-        appNotice(res.error || 'Không thể bật thông báo trình duyệt.', 'error');
+        appNotice(
+          res.error ||
+            'Trình duyệt đang chặn quyền thông báo. Hãy nhấn biểu tượng ổ khóa trên thanh địa chỉ để cho phép thông báo.',
+          'error'
+        );
         setNotifyWebpush(false);
         return;
       }
       setNotifyWebpush(true);
       startClientReminderWatcher(reminderTime, true, completedLessonsCount > 0);
-      celebrateSuccess('Đã kích hoạt thông báo trên trình duyệt', 'sparkle');
-    } else {
-      await unsubscribeWebPush();
-      setNotifyWebpush(false);
-      startClientReminderWatcher(reminderTime, false, completedLessonsCount > 0);
-    }
-  };
-
-  const handleSendTestReminder = async () => {
-    setIsTestingReminder(true);
-    try {
-      const res = await api.post<any>('/users/reminder-settings/test');
-      const details = res?.data || res;
-      let msg = 'Đã gửi thông báo kiểm tra!';
-      if (details?.email?.sent) {
-        msg += ' Đã gửi email nhắc học.';
-      }
-      if (details?.push?.sent) {
-        msg += ' Đã gửi thông báo Web Push tới trình duyệt.';
-      }
-      celebrateSuccess(msg, 'fireworks');
-      appNotice(msg, 'success');
-    } catch (err: any) {
-      appNotice(err.message || 'Lỗi khi gửi thông báo thử nghiệm.', 'error');
+      celebrateSuccess('Đã bật thông báo nhắc học trên thiết bị', 'sparkle');
     } finally {
-      setIsTestingReminder(false);
+      setIsTogglingPush(false);
     }
   };
 
@@ -421,16 +492,12 @@ export const ProfilePage: React.FC = () => {
 
         startClientReminderWatcher(reminderTime, notifyWebpush, completedLessonsCount > 0);
 
-        await api.post<any>('/users/onboarding', {
+        await studyApi.updateGoal({
           starting_level: startingLevel,
           target_goal: targetGoal,
           daily_commitment_mins: dailyCommitment,
-          target_weeks: targetWeeks,
-          targetWeeks: targetWeeks,
           expected_weeks: targetWeeks,
-          expectedWeeks: targetWeeks,
-          expected_duration: `${targetWeeks} tuần`,
-          expectedDuration: `${targetWeeks} tuần`,
+          daily_new_vocab_limit: dailyNewVocabLimit,
           reminder_time: reminderTime,
         });
 
@@ -445,8 +512,12 @@ export const ProfilePage: React.FC = () => {
         startingLevel,
         targetGoal,
         dailyCommitment,
+        targetWeeks,
+        dailyNewVocabLimit,
       });
-      celebrateSuccess('Đã lưu cài đặt tài khoản', 'sparkle');
+      setJustSaved(true);
+      window.setTimeout(() => setJustSaved(false), 2400);
+      celebrateSuccess('Đã lưu cài đặt tài khoản', 'confetti', 'Lộ trình & lịch nhắc đã đồng bộ.');
     } catch (err: any) {
       appNotice(err.message || 'Lỗi cập nhật hồ sơ.', 'error');
     } finally {
@@ -463,7 +534,9 @@ export const ProfilePage: React.FC = () => {
           notifyWebpush !== savedSnapshot.notifyWebpush ||
           startingLevel !== savedSnapshot.startingLevel ||
           targetGoal !== savedSnapshot.targetGoal ||
-          dailyCommitment !== savedSnapshot.dailyCommitment)))
+          dailyCommitment !== savedSnapshot.dailyCommitment ||
+          targetWeeks !== savedSnapshot.targetWeeks ||
+          dailyNewVocabLimit !== savedSnapshot.dailyNewVocabLimit)))
   );
 
   const handleResetChanges = () => {
@@ -475,6 +548,8 @@ export const ProfilePage: React.FC = () => {
     setStartingLevel(savedSnapshot.startingLevel);
     setTargetGoal(savedSnapshot.targetGoal);
     setDailyCommitment(savedSnapshot.dailyCommitment);
+    setTargetWeeks(savedSnapshot.targetWeeks);
+    setDailyNewVocabLimit(savedSnapshot.dailyNewVocabLimit);
   };
 
   const maxSessions = Number(sessions[0]?.maxSessions) || 3;
@@ -518,7 +593,11 @@ export const ProfilePage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-7">
+    <div
+      className={`w-full min-w-0 max-w-4xl mx-auto py-7 sm:py-10 px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 ${
+        hasUnsavedChanges ? 'pb-28' : ''
+      }`}
+    >
       {/* Page Title */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -531,19 +610,19 @@ export const ProfilePage: React.FC = () => {
               : 'Quản lý thông tin tài khoản, lộ trình HSK và lịch nhắc học mỗi ngày.'}
           </p>
         </div>
-        <span className="px-3.5 py-1.5 glass-light text-primary-700 dark:text-rose-300 rounded-full text-xs font-bold">
+        <span className="px-3.5 py-1.5 glass-light text-primary-700 dark:text-rose-300 rounded-full text-xs font-bold shrink-0 whitespace-nowrap">
           {ROLE_LABEL[user?.role || 'STUDENT'] || user?.role}
         </span>
       </div>
 
       {/* Theme Appearance Card (Light / Dark) */}
-      <GlassCard className="p-6 sm:p-8 space-y-4 rounded-[28px]">
+      <GlassCard className="p-5 sm:p-8 space-y-4 rounded-[28px]">
         <div className="flex items-center justify-between border-b border-white/75 pb-4">
           <div className="flex items-center gap-3">
             {theme === 'dark' ? (
-              <Moon className="w-5 h-5 text-indigo-400" />
+              <Moon className="w-5 h-5 text-indigo-400 shrink-0" />
             ) : (
-              <Sun className="w-5 h-5 text-amber-500" />
+              <Sun className="w-5 h-5 text-amber-500 shrink-0" />
             )}
             <div>
               <h2 className="text-lg font-display font-bold text-gray-900">Giao diện hiển thị</h2>
@@ -552,7 +631,7 @@ export const ProfilePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
           <button
             type="button"
             onClick={() => setTheme('light')}
@@ -589,16 +668,16 @@ export const ProfilePage: React.FC = () => {
         </div>
       </GlassCard>
 
-      <form onSubmit={handleSaveProfile} className="space-y-6">
+      <form ref={formRef} onSubmit={handleSaveProfile} className="space-y-6">
         {/* Section 1: Basic Profile & Single-Button Avatar */}
-        <GlassCard className="p-6 sm:p-8 space-y-6 rounded-[28px]">
-          <div className="flex items-center justify-between border-b border-white/75 pb-4">
+        <GlassCard className="p-5 sm:p-8 space-y-6 rounded-[28px]">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/75 pb-4">
             <div className="flex items-center gap-3">
-              <User className="w-5 h-5 text-primary-600 dark:text-primary-300" />
+              <User className="w-5 h-5 text-primary-600 dark:text-primary-300 shrink-0" />
               <h2 className="text-lg font-display font-bold text-gray-900">Thông tin tài khoản</h2>
             </div>
             {!isAdminRole && (
-              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900/70 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900/70 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
                 Đã hoàn thành: {completedLessonsCount} bài học
               </span>
             )}
@@ -665,7 +744,14 @@ export const ProfilePage: React.FC = () => {
 
         {/* Section 2: Student Study Goal (Complete Liquid Glass) */}
         {!isAdminRole && (
-          <GlassCard className="p-6 sm:p-8 space-y-6 rounded-[28px]">
+          <div ref={studyGoalSectionRef} id="study-goal-section" className="scroll-mt-20">
+          <GlassCard
+            className={`p-6 sm:p-8 space-y-6 rounded-[28px] transition-shadow duration-300 ${
+              highlightedSection === 'study-goal'
+                ? 'ring-2 ring-[#C41E3A]/50 shadow-[0_0_0_6px_rgba(196,30,58,0.08)]'
+                : ''
+            }`}
+          >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/75 pb-4">
               <div className="flex items-center gap-3">
                 <Compass className="w-5 h-5 text-amber-600 dark:text-amber-300" />
@@ -731,8 +817,12 @@ export const ProfilePage: React.FC = () => {
                   Thời gian mỗi ngày
                 </label>
                 <select
+                  ref={dailyMinsSelectRef}
                   value={dailyCommitment}
-                  onChange={(e) => setDailyCommitment(parseInt(e.target.value, 10))}
+                  onChange={(e) => {
+                    const nextMins = parseInt(e.target.value, 10);
+                    setDailyCommitment(nextMins);
+                  }}
                   className="w-full px-4 py-3 rounded-xl bg-white/65 border border-white/85 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm transition-colors"
                 >
                   <option value={15}>15 phút / ngày</option>
@@ -744,12 +834,109 @@ export const ProfilePage: React.FC = () => {
                 </select>
               </div>
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                  Thời hạn mục tiêu
+                </label>
+                <select
+                  value={targetWeeks}
+                  onChange={(e) => setTargetWeeks(parseInt(e.target.value, 10))}
+                  className="w-full px-4 py-3 rounded-xl bg-white/65 border border-white/85 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm transition-colors"
+                >
+                  <option value={4}>1 tháng (4 tuần)</option>
+                  <option value={8}>2 tháng (8 tuần)</option>
+                  <option value={12}>3 tháng (12 tuần)</option>
+                  <option value={16}>4 tháng (16 tuần)</option>
+                  <option value={24}>6 tháng (24 tuần)</option>
+                  <option value={36}>9 tháng (36 tuần)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
+                  Số từ mới mỗi ngày (SRS)
+                </label>
+                <select
+                  value={dailyNewVocabLimit}
+                  onChange={(e) => setDailyNewVocabLimit(parseInt(e.target.value, 10))}
+                  className="w-full px-4 py-3 rounded-xl bg-white/65 border border-white/85 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400 text-sm transition-colors"
+                >
+                  {DAILY_NEW_VOCAB_OPTIONS.map((opt) => (
+                    <option key={opt.count} value={opt.count}>
+                      {opt.label} — {opt.desc}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {(() => {
+              const check = evaluateClientStudyFeasibility(
+                startingLevel,
+                targetGoal,
+                targetWeeks,
+                dailyCommitment
+              );
+              const isWarn = check.status === 'INTENSIVE' || check.status === 'UNREALISTIC';
+              const prettyLevels = check.trackLevels.map((l) => l.replace('HSK', 'HSK '));
+              const trackLabel =
+                prettyLevels.length >= 4
+                  ? `${prettyLevels[0]} → ${prettyLevels[prettyLevels.length - 1]} (${prettyLevels.length} cấp)`
+                  : prettyLevels.join(' → ');
+              return (
+                <div
+                  className={`p-4 rounded-2xl border text-xs space-y-2 ${
+                    isWarn
+                      ? 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200'
+                      : 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold">
+                      Lộ trình: {trackLabel}
+                    </span>
+                    <span className="font-bold opacity-90">
+                      Dự kiến hoàn thành: {check.etaLabel}
+                    </span>
+                  </div>
+                  <p className="leading-relaxed opacity-90">{check.message}</p>
+                  {isWarn && check.recommendedDailyMins !== dailyCommitment && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDailyCommitment(check.recommendedDailyMins);
+                        setDailyNewVocabLimit(suggestDailyVocabLimit(check.recommendedDailyMins));
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/85 hover:bg-white border border-amber-300 text-amber-900 font-extrabold text-[11px] transition-colors cursor-pointer"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#C41E3A]" />
+                      <span>
+                        Chọn mức gợi ý {check.recommendedDailyMins} phút/ngày
+                      </span>
+                    </button>
+                  )}
+                  <p className="text-[11px] opacity-75 pt-1.5 border-t border-black/5 dark:border-white/10">
+                    Các bài đã học xong luôn được giữ nguyên khi bạn điều chỉnh mục tiêu.
+                  </p>
+                </div>
+              );
+            })()}
           </GlassCard>
+          </div>
         )}
 
         {/* Section 3: Notification Reminder Settings (Complete Liquid Glass) */}
         {!isAdminRole && (
-          <GlassCard className="p-6 sm:p-8 space-y-5 rounded-[28px]">
+          <div ref={reminderSectionRef} id="reminder-section" className="scroll-mt-20">
+          <GlassCard
+            className={`p-6 sm:p-8 space-y-5 rounded-[28px] transition-shadow duration-300 ${
+              highlightedSection === 'reminder'
+                ? 'ring-2 ring-[#C41E3A]/50 shadow-[0_0_0_6px_rgba(196,30,58,0.08)]'
+                : ''
+            }`}
+          >
             <div className="flex items-center gap-3 border-b border-white/75 pb-4">
               <Bell className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
               <div>
@@ -767,8 +954,8 @@ export const ProfilePage: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-primary-600 dark:text-primary-300 shrink-0" />
                   <div>
-                    <span className="text-sm font-bold text-gray-900">Giờ nhắc học</span>
-                    <p className="text-xs text-gray-500">Gửi lời nhắc ôn bài vào khung giờ này</p>
+                    <span className="text-sm font-bold text-gray-900">Giờ nhắc học cố định</span>
+                    <p className="text-xs text-gray-500">Khung giờ hệ thống nhắc bạn vào học mỗi ngày</p>
                   </div>
                 </div>
                 <input
@@ -779,94 +966,164 @@ export const ProfilePage: React.FC = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-2xl bg-white/50 border border-white/80">
-                <div>
-                  <span className="text-sm font-bold text-gray-900">Nhắc học qua Email</span>
-                  <p className="text-xs text-gray-500">Gửi email nhắc danh sách từ vựng cần ôn</p>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={notifyEmail}
-                  onChange={(e) => setNotifyEmail(e.target.checked)}
-                  className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500 cursor-pointer"
-                />
-              </div>
-
-              <div className="flex items-center justify-between p-4 rounded-2xl bg-white/50 border border-white/80">
-                <div>
-                  <span className="text-sm font-bold text-gray-900">Thông báo trên trình duyệt</span>
-                  <p className="text-xs text-gray-500">Nhận thông báo nhắc giờ học trên thiết bị</p>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={notifyWebpush}
-                  onChange={(e) => handleToggleWebpush(e.target.checked)}
-                  className="w-5 h-5 text-primary-600 rounded focus:ring-primary-500 cursor-pointer"
-                />
-              </div>
-
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  type="button"
-                  onClick={handleSendTestReminder}
-                  disabled={isTestingReminder}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs transition-colors cursor-pointer disabled:opacity-50"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isTestingReminder ? 'Đang gửi thử nghiệm...' : 'Gửi thử thông báo mẫu ngay'}</span>
-                </button>
-                <span className="text-[11px] text-gray-400">Gửi 1 email và 1 thông báo trình duyệt kiểm tra</span>
-              </div>
-            </div>
-          </GlassCard>
-        )}
-
-        {/* Balanced Form Save Bar (Sticky when unsaved changes exist, right-aligned CTA) */}
-        <div
-          className={`rounded-2xl px-5 py-3.5 border backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${hasUnsavedChanges
-            ? 'sticky bottom-4 z-30 bg-[#FCFBF8]/95 dark:bg-[#141c2b]/95 border-[#C41E3A]/35 dark:border-rose-400/40 shadow-[0_14px_34px_-14px_rgba(196,30,58,0.28)]'
-            : 'glass-light border-white/80'
-            }`}
-        >
-          <div className="flex items-center gap-2.5 text-xs font-semibold">
-            {hasUnsavedChanges ? (
-              <>
-                <span className="w-2 h-2 rounded-full bg-[#C41E3A] animate-pulse shrink-0" />
-                <span className="text-gray-800">Có thay đổi chưa lưu</span>
-              </>
-            ) : (
-              <>
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span className="text-gray-600">Đã lưu mọi thay đổi</span>
-              </>
-            )}
-          </div>
-
-          <div className="flex items-center justify-end gap-2.5 shrink-0">
-            {hasUnsavedChanges && (
               <button
                 type="button"
-                onClick={handleResetChanges}
-                disabled={isSaving}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/80 hover:bg-white border border-gray-200/80 text-xs font-bold text-gray-700 transition-colors cursor-pointer disabled:opacity-50"
+                role="switch"
+                aria-checked={notifyEmail}
+                onClick={() => setNotifyEmail((v) => !v)}
+                className="w-full flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/50 hover:bg-white/75 border border-white/80 text-left transition-colors cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Hủy thay đổi</span>
+                <div className="min-w-0">
+                  <span className="text-sm font-bold text-gray-900 block">Nhắc lịch học qua Email</span>
+                  <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                    Gửi email nhắc bài học và từ vựng cần ôn tới hộp thư của bạn
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 ${
+                    notifyEmail ? 'bg-[#C41E3A]' : 'bg-gray-300/90 dark:bg-slate-700'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      notifyEmail ? 'translate-x-5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
               </button>
-            )}
 
-            <ShimmerButton
-              type="submit"
-              disabled={isSaving || (savedSnapshot !== null && !hasUnsavedChanges)}
-              size="md"
-              className="rounded-xl"
-            >
-              <Save className="w-4 h-4" />
-              <span>{isSaving ? 'Đang lưu...' : 'Lưu cài đặt'}</span>
-            </ShimmerButton>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={notifyWebpush}
+                disabled={isTogglingPush}
+                onClick={() => void handleToggleWebpush(!notifyWebpush)}
+                className="w-full flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/50 hover:bg-white/75 border border-white/80 text-left transition-colors cursor-pointer disabled:opacity-65"
+              >
+                <div className="min-w-0">
+                  <span className="text-sm font-bold text-gray-900 block">
+                    Thông báo nhắc học trên thiết bị
+                  </span>
+                  <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                    Hiện hộp thông báo nhắc giờ học trực tiếp trên màn hình trình duyệt máy tính hoặc điện thoại
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 ${
+                    notifyWebpush ? 'bg-[#C41E3A]' : 'bg-gray-300/90 dark:bg-slate-700'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      notifyWebpush ? 'translate-x-5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
+          </GlassCard>
           </div>
-        </div>
+        )}
+
+        {/* Inline Resting Save Status Bar (when clean / just saved) */}
+        {!hasUnsavedChanges && (
+          <div
+            className={`rounded-2xl px-5 py-3.5 border backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors duration-300 ${
+              justSaved
+                ? 'bg-emerald-50/90 dark:bg-emerald-950/35 border-emerald-300/80 dark:border-emerald-700/60 shadow-sm'
+                : 'glass-light border-white/80'
+            }`}
+          >
+            <div
+              className={`flex items-center gap-2 text-xs font-semibold ${
+                justSaved
+                  ? 'text-emerald-700 dark:text-emerald-300 font-bold'
+                  : 'text-gray-600 dark:text-slate-300'
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>
+                {justSaved
+                  ? 'Đã lưu đồng bộ mọi thay đổi thành công!'
+                  : 'Đã lưu mọi thay đổi'}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-end shrink-0">
+              <ShimmerButton
+                type="submit"
+                disabled={isSaving || savedSnapshot !== null}
+                size="md"
+                className="rounded-xl"
+              >
+                <Save className="w-4 h-4" />
+                <span>Lưu cài đặt</span>
+              </ShimmerButton>
+            </div>
+          </div>
+        )}
       </form>
+
+      {/* Viewport-Pinned Floating Unsaved Changes Bar (Always stays floating at bottom on scroll) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {hasUnsavedChanges && (
+              <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom,0px))] lg:left-[var(--sidebar-w,269px)] z-40 transition-[left] duration-300 ease-out">
+                <div className="mx-auto w-full max-w-[1600px]">
+                  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <motion.div
+                      key="floating-unsaved-bar"
+                      initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 28, scale: 0.97 }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                      className="pointer-events-auto w-full rounded-2xl px-4 sm:px-5 py-3.5 bg-[#FCFBF8]/96 dark:bg-[#141c2b]/96 backdrop-blur-xl border border-[#C41E3A]/40 dark:border-rose-400/45 shadow-[0_20px_48px_-12px_rgba(196,30,58,0.34),0_6px_18px_-6px_rgba(28,25,23,0.16)] ring-1 ring-[#C41E3A]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    >
+                  <div className="flex items-center gap-2.5 text-xs font-bold text-[#A51730] dark:text-rose-300">
+                    <span className="relative flex h-2.5 w-2.5 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C41E3A] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C41E3A]" />
+                    </span>
+                    <span>Bạn có thay đổi chưa lưu trong hồ sơ &amp; lịch học</span>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handleResetChanges}
+                      disabled={isSaving}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-[#FAF6F0] border border-gray-200/90 dark:border-slate-700 text-xs font-bold text-gray-700 dark:text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Hủy thay đổi</span>
+                    </button>
+
+                    <ShimmerButton
+                      type="button"
+                      onClick={() => formRef.current?.requestSubmit()}
+                      disabled={isSaving}
+                      size="md"
+                      className="rounded-xl"
+                    >
+                      {isSaving ? (
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4" />
+                      )}
+                      <span>{isSaving ? 'Đang lưu...' : 'Lưu cài đặt'}</span>
+                    </ShimmerButton>
+                  </div>
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
 
       {/* Section 4: Device Sessions Management (Compact Liquid Glass) */}
       <GlassCard className="p-5 sm:p-6 space-y-4 rounded-[24px]">
@@ -901,12 +1158,15 @@ export const ProfilePage: React.FC = () => {
               onClick={() => loadSessions(true)}
               disabled={isRefreshingSessions}
               title="Làm mới danh sách thiết bị"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white/75 hover:bg-white border border-white/90 transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white/75 hover:bg-white border border-white/90 active:scale-95 transition-all cursor-pointer disabled:opacity-75"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 ${isRefreshingSessions ? 'animate-spin' : ''}`}
+                style={{ transform: `rotate(${sessionRefreshDeg}deg)` }}
+                className={`w-3.5 h-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isRefreshingSessions ? 'text-[#C41E3A]' : ''
+                }`}
               />
-              <span>Làm mới</span>
+              <span>{isRefreshingSessions ? 'Đang làm mới...' : 'Làm mới'}</span>
             </button>
 
             {sessions.length > 1 && (
@@ -937,14 +1197,14 @@ export const ProfilePage: React.FC = () => {
               return (
                 <div
                   key={sess.session_id}
-                  className={`p-3 sm:p-3.5 rounded-2xl border flex items-center justify-between gap-2.5 transition-colors ${sess.isCurrent
+                  className={`p-3 sm:p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${sess.isCurrent
                     ? 'bg-white/75 border-emerald-200/75 shadow-[0_6px_18px_-14px_rgba(16,185,129,0.45)]'
                     : 'bg-white/50 hover:bg-white/70 border-white/85'
                     }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                     <div
-                      className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${sess.isCurrent
+                      className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${sess.isCurrent
                         ? 'bg-emerald-50/90 border-emerald-200/80 text-emerald-700'
                         : 'bg-white/80 border-white/90 text-gray-600'
                         }`}
@@ -955,13 +1215,13 @@ export const ProfilePage: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className="text-sm font-bold text-gray-900 truncate"
+                          className="text-sm font-bold text-gray-900"
                           title={sess.user_agent || deviceLabel}
                         >
                           {deviceLabel}
                         </span>
                         {sess.isCurrent && (
-                          <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-500/12 text-emerald-700 border border-emerald-200/80 px-2 py-0.5 rounded-full font-bold shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-500/12 text-emerald-700 border border-emerald-200/80 px-2 py-0.5 rounded-full font-bold shrink-0 whitespace-nowrap">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             Hiện tại
                           </span>
@@ -987,7 +1247,7 @@ export const ProfilePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={logout}
-                      className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-gray-700 hover:text-rose-600 bg-white/85 hover:bg-rose-50/90 rounded-xl border border-gray-200/70 hover:border-rose-200 transition-colors cursor-pointer shrink-0"
+                      className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:text-rose-600 bg-white/85 hover:bg-rose-50/90 rounded-xl border border-gray-200/70 hover:border-rose-200 transition-colors cursor-pointer shrink-0 self-end sm:self-center whitespace-nowrap"
                       title="Đăng xuất phiên hiện tại"
                     >
                       <LogOut className="w-3.5 h-3.5" />
@@ -997,7 +1257,7 @@ export const ProfilePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleRevokeSession(sess.session_id)}
-                      className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50/90 rounded-xl border border-transparent hover:border-rose-200/60 transition-colors cursor-pointer shrink-0"
+                      className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50/90 rounded-xl border border-transparent hover:border-rose-200/60 transition-colors cursor-pointer shrink-0 self-end sm:self-center"
                       title="Đăng xuất thiết bị này"
                       aria-label={`Đăng xuất ${deviceLabel}`}
                     >
@@ -1013,10 +1273,10 @@ export const ProfilePage: React.FC = () => {
 
       {/* Section 5: Account Role Management (Visible for ADMIN) */}
       {user?.role === 'ADMIN' && (
-        <GlassCard className="p-6 sm:p-8 space-y-5 rounded-[28px]">
+        <GlassCard className="p-5 sm:p-8 space-y-5 rounded-[28px]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/75 pb-4">
             <div className="flex items-center gap-3">
-              <Shield className="w-5 h-5 text-primary-600 dark:text-primary-300" />
+              <Shield className="w-5 h-5 text-primary-600 dark:text-primary-300 shrink-0" />
               <div>
                 <h2 className="text-lg font-display font-bold text-gray-900">
                   Quản lý quyền tài khoản
@@ -1027,8 +1287,8 @@ export const ProfilePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="relative">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <div className="relative flex-1 sm:flex-initial min-w-[160px]">
                 <Search className="pointer-events-none w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
@@ -1036,7 +1296,7 @@ export const ProfilePage: React.FC = () => {
                   value={adminSearch}
                   onChange={(e) => setAdminSearch(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && loadAdminUsers()}
-                  className="pl-9 pr-3 py-2 rounded-xl bg-white/65 border border-white/85 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/65 border border-white/85 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400"
                 />
               </div>
               <select

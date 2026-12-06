@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
+import { ensurePracticeSeedFile } from './seed-bundle.helper';
 
 export interface PracticeSeedPayload {
   levels: Array<{
@@ -88,6 +89,10 @@ export async function seedPracticeFromJson(
   const overwrite = options?.overwrite ?? process.env.SEED_PRACTICE_OVERWRITE === 'true';
   const seedFilePath =
     options?.seedFilePath ?? path.resolve(__dirname, '../../prisma/data/practice-seed.json');
+
+  if (!options?.seedFilePath) {
+    await ensurePracticeSeedFile(seedFilePath);
+  }
 
   if (!fs.existsSync(seedFilePath)) {
     console.log(`  ⚠ ${seedFilePath} not found, skipping Practice CMS seed.`);
@@ -254,6 +259,9 @@ export async function seedPracticeFromJson(
     }
   }
 
+  let upgradedSetMedia = 0;
+  let upgradedQuestionMedia = 0;
+
   const setIdByCode = new Map<string, number>();
   for (const set of payload.exerciseSets) {
     const versionId =
@@ -297,13 +305,27 @@ export async function seedPracticeFromJson(
           }
         : {},
     });
+
+    // Tự động nâng cấp đường dẫn /media/practice/ cũ trên DB sẵn có sang link R2 CDN mới (không đụng nội dung Admin đã sửa)
+    if (
+      !overwrite &&
+      upserted.audioUrl?.startsWith('/media/practice/') &&
+      set.audioUrl?.startsWith('https://')
+    ) {
+      await prisma.practiceExerciseSet.update({
+        where: { id: upserted.id },
+        data: { audioUrl: set.audioUrl },
+      });
+      upgradedSetMedia++;
+    }
+
     setIdByCode.set(set.code, upserted.id);
   }
 
   for (const q of payload.questions) {
     const exerciseSetId = setIdByCode.get(q.exerciseSetCode);
     if (!exerciseSetId) continue;
-    await prisma.practiceQuestion.upsert({
+    const upsertedQ = await prisma.practiceQuestion.upsert({
       where: { code: q.code },
       create: {
         code: q.code,
@@ -333,9 +355,36 @@ export async function seedPracticeFromJson(
           }
         : {},
     });
+
+    if (!overwrite) {
+      const patch: { sourceAudio?: string | null; prompt?: string } = {};
+      if (
+        upsertedQ.sourceAudio?.startsWith('/media/practice/') &&
+        q.sourceAudio?.startsWith('https://')
+      ) {
+        patch.sourceAudio = q.sourceAudio;
+      }
+      if (
+        upsertedQ.prompt.includes('/media/practice/') &&
+        !q.prompt.includes('/media/practice/')
+      ) {
+        patch.prompt = q.prompt;
+      }
+      if (Object.keys(patch).length > 0) {
+        await prisma.practiceQuestion.update({
+          where: { id: upsertedQ.id },
+          data: patch,
+        });
+        upgradedQuestionMedia++;
+      }
+    }
   }
 
+  const upgradeNote =
+    upgradedSetMedia > 0 || upgradedQuestionMedia > 0
+      ? ` | upgraded R2 links: ${upgradedSetMedia} sets, ${upgradedQuestionMedia} questions`
+      : '';
   console.log(
-    `  ✔ Practice CMS seed complete [overwrite=${overwrite}] (${payload.collections.length} collections, ${payload.exerciseSets.length} sets, ${payload.questions.length} questions)`
+    `  ✔ Practice CMS seed complete [overwrite=${overwrite}] (${payload.collections.length} collections, ${payload.exerciseSets.length} sets, ${payload.questions.length} questions${upgradeNote})`
   );
 }

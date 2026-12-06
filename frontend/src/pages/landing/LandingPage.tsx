@@ -840,7 +840,7 @@ export const LandingPage: React.FC = () => {
               <HanziLogo variant="light" size="sm" showSubtitle={false} />
             </span>
             <span className="hidden sm:inline-flex">
-              <HanziLogo variant="light" size="md" subtitle="HỌC TIẾNG TRUNG HSK" />
+              <HanziLogo variant="light" size="md" showSubtitle={false} />
             </span>
           </button>
         ) : (

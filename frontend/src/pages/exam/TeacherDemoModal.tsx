@@ -10,11 +10,13 @@ import {
 import { resolveMediaUrl } from '../../lib/api';
 import { ListeningAudioPlayer } from './components/ListeningAudioPlayer';
 import { ExamChineseText } from './components/ExamChineseText';
+import { MatchingGroupQuestion, MatchingChildQuestion } from './components/MatchingGroupQuestion';
 import { SectionDraft } from './TeacherExamManager';
 import {
   normalizeMcqOptions,
   formatAnswerDisplay,
   formatQuestionTypeLabel,
+  buildDeliveryBlocks,
 } from './exam-helpers';
 
 export interface TeacherDemoModalProps {
@@ -97,19 +99,41 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
   if (!open) return null;
 
   const totalDurationMinutes = sections.reduce((sum, s) => sum + (Number(s.duration_minutes) || 0), 0);
-  const totalQuestionsCount = sections.reduce(
-    (sum, s) => sum + s.questions.filter((q) => !q.is_example).length,
-    0
-  );
-  const totalExamplesCount = sections.reduce(
-    (sum, s) => sum + s.questions.filter((q) => Boolean(q.is_example)).length,
-    0
-  );
-  const totalExamScore = sections.reduce(
-    (sum, s) =>
-      sum + s.questions.reduce((qSum, q) => qSum + (q.is_example ? 0 : Number(q.points) || 0), 0),
-    0
-  );
+  const totalQuestionsCount = sections.reduce((sum, s) => {
+    const flatReal = s.questions.filter((q) => !q.is_example).length;
+    const groupReal = (s.question_groups || []).reduce(
+      (gs, g) => gs + ((g.questions || []).filter((q: any) => !q.is_example).length),
+      0
+    );
+    return sum + flatReal + groupReal;
+  }, 0);
+  const totalExamplesCount = sections.reduce((sum, s) => {
+    const flatEx = s.questions.filter((q) => Boolean(q.is_example)).length;
+    const groupEx = (s.question_groups || []).reduce(
+      (gs, g) =>
+        gs +
+        (g.questions || []).filter((q: any) => Boolean(q.is_example)).length +
+        (g.example ? 1 : 0),
+      0
+    );
+    return sum + flatEx + groupEx;
+  }, 0);
+  const totalExamScore = sections.reduce((sum, s) => {
+    const flatPts = s.questions.reduce(
+      (qSum, q) => qSum + (q.is_example ? 0 : Number(q.points) || 0),
+      0
+    );
+    const groupPts = (s.question_groups || []).reduce(
+      (gs, g) =>
+        gs +
+        (g.questions || []).reduce(
+          (qSum: number, q: any) => qSum + (q.is_example ? 0 : Number(q.points) || 0),
+          0
+        ),
+      0
+    );
+    return sum + flatPts + groupPts;
+  }, 0);
 
   const handleResetDemo = () => {
     setDemoActiveSectionIndex(0);
@@ -226,7 +250,7 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
             ref={questionListScrollRef}
             className="flex-1 min-h-0 overflow-y-auto scroll-smooth px-6 py-6"
           >
-            <div className="max-w-3xl mx-auto space-y-6">
+            <div className="max-w-4xl mx-auto space-y-6">
               {/* Thông tin tóm tắt đề & Đồng hồ đồng bộ (Phần hiện tại / Toàn bài) */}
               <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between text-xs text-rose-900 gap-3">
                 <div className="space-y-1">
@@ -280,13 +304,46 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                     </div>
 
                     <div className="space-y-4">
-                      {/* Danh sách câu hỏi cuộn dọc */}
-                      <div className="space-y-3.5">
-                        {sec.questions.map((q, qIdx) => {
-                          const isExample = Boolean(q.is_example);
-                          return (
+                      {/* Danh sách câu hỏi & nhóm ghép nối xen kẽ cuộn dọc */}
+                      <div className="space-y-4">
+                        {buildDeliveryBlocks(sec.questions, sec.question_groups || []).map(
+                          (block, blockIdx) => {
+                            if (block.kind === 'group') {
+                              const childItems: MatchingChildQuestion[] = (block.questions || []).map(
+                                (cq, cIdx) => ({
+                                  id: cq.id || (blockIdx + 1) * 1000 + cIdx + 1,
+                                  questionNumber: cq.question_number,
+                                  isExample: Boolean(cq.is_example),
+                                  subPartLabel: cq.sub_part_label,
+                                  promptText: cq.prompt_text,
+                                  imageUrl: cq.image_url || null,
+                                  audioUrl: cq.audio_url || null,
+                                  points: cq.is_example ? 0 : Number(cq.points) || 5,
+                                  correctOptionId: cq.correct_option_id || null,
+                                  correctAnswer: cq.correct_answer || null,
+                                  explanation: cq.explanation || null,
+                                })
+                              );
+
+                              return (
+                                <MatchingGroupQuestion
+                                  key={`demo-grp-${block.group.id || block.group.client_id || blockIdx}`}
+                                  group={block.group}
+                                  childQuestions={childItems}
+                                  sectionType={sec.section_type}
+                                  mode="demo"
+                                  activeAudioTarget={activeAudioTarget}
+                                  onActiveAudioChange={setActiveAudioTarget}
+                                />
+                              );
+                            }
+
+                            const q = block.question;
+                            const qIdx = blockIdx;
+                            const isExample = Boolean(q.is_example);
+                            return (
                           <div
-                            key={qIdx}
+                            key={`demo-flat-${q.id || qIdx}`}
                             className={`p-4 rounded-2xl border shadow-sm space-y-3 text-xs ${
                               isExample
                                 ? 'bg-amber-50/55 border-amber-200'
@@ -375,30 +432,38 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
                                   </div>
                                 </>
                               ) : q.question_type === 'WRITING_FILL' || q.question_type === 'WRITING_ESSAY' ? (
-                                <div className="sm:col-span-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900">
-                                  <strong>{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong>{' '}
-                                  <ExamChineseText text={q.correct_answer} />
+                                <div className="sm:col-span-2 p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 space-y-1">
+                                  <strong className="block">{isExample ? 'Đáp án mẫu:' : 'Đáp án chuẩn:'}</strong>
+                                  <ExamChineseText
+                                    text={q.correct_answer}
+                                    className="whitespace-pre-line break-words leading-relaxed"
+                                  />
                                 </div>
                               ) : (
                                 (q.question_type.startsWith('MCQ') ? normalizeMcqOptions(q.options) : q.options).map((opt) => (
                                   <div
                                     key={opt.key}
-                                    className={`p-2.5 rounded-xl border flex items-center gap-2 ${q.correct_answer === opt.key
+                                    className={`p-2.5 rounded-xl border flex items-start gap-2 ${q.correct_answer === opt.key
                                       ? 'bg-emerald-50 border-emerald-500 font-semibold text-emerald-800'
                                       : 'bg-stone-50 border-stone-200 text-stone-700'
                                       }`}
                                   >
-                                    <span className="font-bold">{opt.key}.</span>
-                                    {opt.text && <ExamChineseText text={opt.text} className="flex-1" />}
+                                    <span className="font-bold shrink-0 mt-0.5">{opt.key}.</span>
+                                    {opt.text && (
+                                      <ExamChineseText
+                                        text={opt.text}
+                                        className="flex-1 min-w-0 whitespace-pre-line break-words leading-relaxed"
+                                      />
+                                    )}
                                     {opt.imageUrl && (
                                       <img
                                         src={resolveMediaUrl(opt.imageUrl)}
                                         alt="Option"
-                                        className="w-6 h-6 rounded object-cover border border-stone-200"
+                                        className="w-8 h-8 rounded object-cover border border-stone-200 shrink-0"
                                       />
                                     )}
                                     {q.correct_answer === opt.key && (
-                                      <Check className="w-3.5 h-3.5 text-emerald-600 ml-auto" />
+                                      <Check className="w-3.5 h-3.5 text-emerald-600 ml-auto shrink-0 mt-0.5" />
                                     )}
                                   </div>
                                 ))
@@ -407,9 +472,12 @@ export const TeacherDemoModal: React.FC<TeacherDemoModalProps> = ({
 
                             {/* Giải thích */}
                             {q.explanation && (
-                              <div className="mt-2 p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px] leading-[1.75]">
-                                <strong>{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong>{' '}
-                                <ExamChineseText text={q.explanation} />
+                              <div className="mt-2 p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/60 text-[11px]">
+                                <strong className="block mb-1">{isExample ? 'Giải thích mẫu:' : 'Giải thích:'}</strong>
+                                <ExamChineseText
+                                  text={q.explanation}
+                                  className="whitespace-pre-line break-words leading-relaxed"
+                                />
                               </div>
                             )}
                           </div>

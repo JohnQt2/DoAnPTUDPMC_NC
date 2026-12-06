@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T21:13:33.214Z",
+  "hskSeedData": {
+    "url": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/seed-bundles/hsk-seed-data.json.f9b40906.gz",
+    "sha256": "f9b40906000a64433c7c5a66927b2981f84c37be3fc9c9fc952f304981cceea1",
+    "fileCount": 164,
+    "compressedBytes": 1171423,
+    "uncompressedBytes": 5889288
+  },
+  "practiceSeed": {
+    "url": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/seed-bundles/practice-seed.json.163662c4.gz",
+    "sha256": "163662c4629bff79f85fdd67543a76d7029ab7e1eee676d468631665312c5649",
+    "fileCount": 1,
+    "compressedBytes": 47793,
+    "uncompressedBytes": 631598
+  }
+}

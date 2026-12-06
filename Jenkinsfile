@@ -50,10 +50,10 @@ pipeline {
                 sh '''
                     set -e
                     echo "==> Copy backend"
-                    mkdir -p "$APP_ROOT/backend/uploads/exams"
+                    mkdir -p "$APP_ROOT/backend/uploads/exams" "$APP_ROOT/backend/uploads/tts-cache"
                     rsync -a --delete backend/dist/         "$APP_ROOT/backend/dist/"
                     rsync -a --delete backend/node_modules/ "$APP_ROOT/backend/node_modules/"
-                    rsync -a --delete backend/prisma/       "$APP_ROOT/backend/prisma/"
+                    rsync -a --delete --exclude='seed-data/' --exclude='data/practice-seed.json' --exclude='data/.practice-seed.sha256' backend/prisma/ "$APP_ROOT/backend/prisma/"
                     cp backend/package.json "$APP_ROOT/backend/"
 
                     echo "==> Backup & sync database schema"
@@ -62,6 +62,13 @@ pipeline {
                     fi
                     cd "$APP_ROOT/backend"
                     npx prisma db push --skip-generate --accept-data-loss
+                    if [ "${ENABLE_DEPLOY_SEED:-false}" = "true" ]; then
+                        echo "==> Seed HSK 1-6 curriculum & Practice CMS (guarded by ENABLE_DEPLOY_SEED=true)"
+                        node dist/scripts/seed-hsk-curriculum.js
+                        node dist/scripts/seed-practice.js
+                    else
+                        echo "==> Skip deploy seed (set ENABLE_DEPLOY_SEED=true to enable)"
+                    fi
                     cd -
 
                     echo "==> Restart API"

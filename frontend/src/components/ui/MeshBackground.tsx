@@ -25,8 +25,10 @@ export const MeshBackground: React.FC<MeshBackgroundProps> = ({
 }) => {
   if (variant === 'light') {
     return (
-      <div className={cn('relative min-h-screen workspace-mesh-bg overflow-x-clip', className)}>
-        <div className="relative z-10">{children}</div>
+      <div className={cn('relative min-h-screen h-full min-h-0 overflow-x-clip workspace-mesh-bg', className)}>
+        <div className="relative z-10 flex flex-col lg:flex-row h-full min-h-0 w-full">
+          {children}
+        </div>
       </div>
     );
   }

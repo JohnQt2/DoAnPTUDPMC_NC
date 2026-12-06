@@ -41,13 +41,15 @@ frontend/public/media/
 *.wav
 *.mp4
 
-# Raw data & temporary reports (keep Practice seed JSON for VPS)
+# Raw data, large JSON seeds (hosted on Cloudflare R2 via backend/prisma/seed-manifest.json) & temporary reports
 practice-data/
+backend/prisma/seed-data/
+backend/prisma/data/practice-seed.json
+backend/prisma/data/.practice-seed.sha256
 MERGE_ORIGIN_DEV_AUDIT_REPORT.md
 *.report.md
 *.csv
 *.xlsx
-!backend/prisma/data/practice-seed.json
 
 # Local report markdown files
 MERGE_INTEGRATION_REPORT.md

@@ -9,9 +9,9 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { Prisma, PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { Prisma } from '@prisma/client';
+import { prisma } from '../shared/database/prisma.client';
+import { ensureHskSeedDataDir } from './seed-bundle.helper';
 
 const BACKEND_ROOT = path.resolve(__dirname, '..', '..');
 const SEED_DATA_DIR = path.join(BACKEND_ROOT, 'prisma', 'seed-data');
@@ -1337,6 +1337,9 @@ function buildCourseUnitPlans(
 async function main() {
   const resetUnits = process.argv.includes('--reset-units') || process.argv.includes('--force');
   console.log(`\n🌱 Bắt đầu nạp dữ liệu giáo trình HSK 1–6 từ prisma/seed-data/${resetUnits ? ' (chế độ --reset-units: cập nhật lại Lessons/LessonBlocks)' : ''}...\n`);
+
+  // Tự động tải gói nén HSK seed-data từ Cloudflare R2 nếu máy/VPS chưa có tệp JSON cục bộ
+  await ensureHskSeedDataDir(SEED_DATA_DIR);
 
   const stats: SeedStats = {
     courses: 0,

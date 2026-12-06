@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "..",
+    "declaration": false,
+    "typeRoots": ["../node_modules/@types"]
+  },
+  "include": [
+    "./**/*.ts",
+    "../src/scripts/practice-seed.helper.ts",
+    "../src/scripts/seed-bundle.helper.ts"
+  ],
+  "exclude": ["../node_modules", "../dist"]
+}
+

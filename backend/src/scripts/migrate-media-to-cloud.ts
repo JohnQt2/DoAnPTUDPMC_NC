@@ -37,29 +37,75 @@ async function main() {
   }
 
   const storage = getMediaStorage();
-  const files = walkFiles(practiceDir);
+  const files = walkFiles(practiceDir).filter((f) => Boolean(MIME_MAP[path.extname(f).toLowerCase()]));
   const urlMap = new Map<string, string>();
 
-  for (const filePath of files) {
-    const ext = path.extname(filePath).toLowerCase();
-    const mime = MIME_MAP[ext];
-    if (!mime) continue;
+  const CONCURRENCY = 6;
+  let completed = 0;
+  let uploadedCount = 0;
+  let skippedCount = 0;
+  let cursor = 0;
 
-    const relFromMedia = path.relative(mediaRoot, filePath).replace(/\\/g, '/');
-    const oldUrl = `/media/${relFromMedia}`;
-    const buffer = fs.readFileSync(filePath);
+  async function worker() {
+    while (true) {
+      const idx = cursor++;
+      if (idx >= files.length) return;
+      const filePath = files[idx];
+      const ext = path.extname(filePath).toLowerCase();
+      const mime = MIME_MAP[ext];
+      if (!mime) continue;
 
-    const uploaded = await storage.uploadBuffer({
-      logicalPath: relFromMedia,
-      buffer,
-      mimeType: mime,
-      appendContentHash: true,
-    });
+      const relFromMedia = path.relative(mediaRoot, filePath).replace(/\\/g, '/');
+      const oldUrl = `/media/${relFromMedia}`;
+      const buffer = await fs.promises.readFile(filePath);
 
-    urlMap.set(oldUrl, uploaded.publicUrl);
-    console.log(`${uploaded.skipped ? '⏭️ SKIP' : '✅ UP'} ${oldUrl} -> ${uploaded.publicUrl}`);
+      const uploaded = await storage.uploadBuffer({
+        logicalPath: relFromMedia,
+        buffer,
+        mimeType: mime,
+        appendContentHash: true,
+      });
+
+      urlMap.set(oldUrl, uploaded.publicUrl);
+      completed++;
+      if (uploaded.skipped) skippedCount++;
+      else uploadedCount++;
+      console.log(
+        `[${completed}/${files.length}] ${uploaded.skipped ? '⏭️ SKIP' : '✅ UP'} ${oldUrl} -> ${uploaded.publicUrl}`
+      );
+    }
   }
 
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, files.length) }, () => worker()));
+
+  const remapDeep = (node: any): { value: any; changed: boolean } => {
+    if (typeof node === 'string') {
+      const mapped = urlMap.get(node);
+      return mapped ? { value: mapped, changed: true } : { value: node, changed: false };
+    }
+    if (Array.isArray(node)) {
+      let changed = false;
+      const next = node.map((item) => {
+        const res = remapDeep(item);
+        if (res.changed) changed = true;
+        return res.value;
+      });
+      return { value: next, changed };
+    }
+    if (node && typeof node === 'object') {
+      let changed = false;
+      const next: Record<string, any> = {};
+      for (const [k, v] of Object.entries(node)) {
+        const res = remapDeep(v);
+        if (res.changed) changed = true;
+        next[k] = res.value;
+      }
+      return { value: next, changed };
+    }
+    return { value: node, changed: false };
+  };
+
+  let remappedSets = 0;
   const sets = await prisma.practiceExerciseSet.findMany({ where: { audioUrl: { not: null } } });
   for (const s of sets) {
     if (s.audioUrl && urlMap.has(s.audioUrl)) {
@@ -67,9 +113,11 @@ async function main() {
         where: { id: s.id },
         data: { audioUrl: urlMap.get(s.audioUrl)! },
       });
+      remappedSets++;
     }
   }
 
+  let remappedQuestions = 0;
   const questions = await prisma.practiceQuestion.findMany();
   for (const q of questions) {
     let changed = false;
@@ -82,24 +130,10 @@ async function main() {
     let nextPrompt = q.prompt;
     try {
       const parsed = JSON.parse(q.prompt);
-      if (parsed && typeof parsed === 'object') {
-        if (parsed.imageUrl && urlMap.has(parsed.imageUrl)) {
-          parsed.imageUrl = urlMap.get(parsed.imageUrl)!;
-          changed = true;
-        }
-        if (parsed.audioUrl && urlMap.has(parsed.audioUrl)) {
-          parsed.audioUrl = urlMap.get(parsed.audioUrl)!;
-          changed = true;
-        }
-        if (Array.isArray(parsed.options)) {
-          for (const opt of parsed.options) {
-            if (opt?.imageUrl && urlMap.has(opt.imageUrl)) {
-              opt.imageUrl = urlMap.get(opt.imageUrl)!;
-              changed = true;
-            }
-          }
-        }
-        if (changed) nextPrompt = JSON.stringify(parsed);
+      const remapped = remapDeep(parsed);
+      if (remapped.changed) {
+        nextPrompt = JSON.stringify(remapped.value);
+        changed = true;
       }
     } catch {
       // Giữ nguyên nếu prompt không phải JSON
@@ -110,10 +144,13 @@ async function main() {
         where: { id: q.id },
         data: { sourceAudio: nextSourceAudio, prompt: nextPrompt },
       });
+      remappedQuestions++;
     }
   }
 
-  console.log(`🎉 Hoàn tất remap ${urlMap.size} media URL sang [${env.MEDIA_BACKEND}].`);
+  console.log(
+    `🎉 Hoàn tất [${env.MEDIA_BACKEND}]: uploaded=${uploadedCount}, skipped=${skippedCount}, total=${urlMap.size} | remappedSets=${remappedSets}, remappedQuestions=${remappedQuestions}.`
+  );
 }
 
 main()

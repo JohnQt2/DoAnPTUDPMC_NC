@@ -84,8 +84,16 @@ export class UserController {
   getActiveRoadmap = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const userId = req.user!.userId;
+      const isOptional = req.query.optional === '1' || req.query.optional === 'true';
       const roadmap = await userService.getActiveRoadmap(userId);
       if (!roadmap) {
+        if (isOptional) {
+          res.status(200).json({
+            success: true,
+            data: null,
+          });
+          return;
+        }
         res.status(404).json({
           success: false,
           error: {
@@ -120,7 +128,8 @@ export class UserController {
   getWeeklyLeaderboard = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const userId = req.user!.userId;
-      const leaderboard = await userService.getWeeklyLeaderboard(userId);
+      const period = String(req.query.period || 'weekly').toLowerCase() === 'alltime' ? 'alltime' : 'weekly';
+      const leaderboard = await userService.getWeeklyLeaderboard(userId, period);
       res.status(200).json({
         success: true,
         data: leaderboard,

@@ -38,6 +38,10 @@ model Users {
   createdExams      Exam[]                 @relation("ExamCreator")
   examAttempts      ExamAttempt[]
 
+  // Adaptive Learning Session & Daily Study Tracking relations
+  learningSessions UserLearningSession[]
+  dailyStudyLogs   UserDailyStudyLog[]
+
   // Workbook Practice relations
   practiceAttempts            PracticeAttempt[]
   practiceProgress            PracticeLessonProgress[]
@@ -80,6 +84,7 @@ model UserProfiles {
   expected_duration            String?
   expected_weeks               Int?
   daily_study_minutes          Int?     @default(15)
+  daily_new_vocab_limit        Int?     @default(10)
   reminder_time                String?  @default("20:00")
   email_reminder_enabled       Boolean? @default(true)
   browser_notification_enabled Boolean? @default(false)
@@ -195,6 +200,7 @@ model Lessons {
   vocabularies LessonVocabularies[]
   tests        Tests[]
   progress     UserLessonProgress[]
+  sessionItems UserLearningSessionItem[]
 
   @@index([chapter_id, order_index])
   @@map("Lessons")
@@ -385,19 +391,24 @@ model UserLessonProgress {
 }
 
 model UserRoadmaps {
-  roadmap_id            Int      @id @default(autoincrement())
+  roadmap_id            Int       @id @default(autoincrement())
   user_id               Int
   course_id             Int
   starting_level        String
   target_goal           String
   expected_weeks        Int?
   expected_duration     String?
-  daily_commitment_mins Int      @default(15)
-  is_active             Boolean  @default(true)
-  created_at            DateTime @default(now())
+  daily_commitment_mins Int       @default(15)
+  daily_new_vocab_limit Int       @default(10)
+  target_finish_date    DateTime?
+  started_at            DateTime  @default(now())
+  is_active             Boolean   @default(true)
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @default(now()) @updatedAt
 
-  user   Users   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
-  course Courses @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+  user     Users                 @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  course   Courses               @relation(fields: [course_id], references: [course_id], onDelete: Cascade)
+  sessions UserLearningSession[]
 
   @@index([user_id, is_active])
   @@map("UserRoadmaps")
@@ -748,15 +759,18 @@ model Exam {
   title       String // VD: Đề thi thử HSK 1 – Mã H11332
   hsk_level   Int // 1–6
   description String?
-  pass_score  Int      @default(120) // Mặc định 120 điểm
-  status      String   @default("DRAFT") // DRAFT | PUBLISHED
-  created_by  Int?
-  created_at  DateTime @default(now())
-  updated_at  DateTime @default(now()) @updatedAt
+  pass_score        Int                 @default(120) // Mặc định 120 điểm
+  status            String              @default("DRAFT") // DRAFT | PUBLISHED
+  shuffle_questions Boolean             @default(false)
+  shuffle_options   Boolean             @default(false)
+  created_by        Int?
+  created_at        DateTime            @default(now())
+  updated_at        DateTime            @default(now()) @updatedAt
 
-  creator  Users?        @relation("ExamCreator", fields: [created_by], references: [user_id], onDelete: SetNull)
-  sections ExamSection[]
-  attempts ExamAttempt[]
+  creator        Users?              @relation("ExamCreator", fields: [created_by], references: [user_id], onDelete: SetNull)
+  sections       ExamSection[]
+  questionGroups ExamQuestionGroup[]
+  attempts       ExamAttempt[]
 
   @@index([hsk_level])
   @@index([status])
@@ -773,6 +787,7 @@ model ExamSection {
   audio_url        String? // URL file audio chung cho toàn phần Nghe (nếu có)
 
   exam            Exam                 @relation(fields: [exam_id], references: [id], onDelete: Cascade)
+  questionGroups  ExamQuestionGroup[]
   questions       ExamQuestion[]
   attemptSections ExamAttemptSection[]
 
@@ -781,27 +796,52 @@ model ExamSection {
   @@map("ExamSection")
 }
 
+model ExamQuestionGroup {
+  id             Int    @id @default(autoincrement())
+  exam_id        Int
+  section_id     Int
+  position       Int    @default(1) // Thứ tự block xen kẽ với câu phẳng trong phần thi
+  group_type     String // MATCHING_IMAGE | MATCHING_TEXT | FILL_BLANK
+  title          String @default("")
+  instruction    String @default("")
+  shared_options String @default("[]") // JSON: [{ option_id, label, text?, pinyin?, image_url?, is_example? }]
+  example        String? // JSON: { prompt_text?, pinyin?, audio_url?, answer_option_id?, answer_label? }
+
+  exam      Exam           @relation(fields: [exam_id], references: [id], onDelete: Cascade)
+  section   ExamSection    @relation(fields: [section_id], references: [id], onDelete: Cascade)
+  questions ExamQuestion[]
+
+  @@index([exam_id])
+  @@index([section_id, position])
+  @@map("ExamQuestionGroup")
+}
+
 
 model ExamQuestion {
-  id              Int     @id @default(autoincrement())
-  section_id      Int
-  question_number Int // Số thứ tự câu trong đề: 1, 2, ..., 40
-  sub_part_label  String  @default("Phần 1") // Nhóm tiểu mục (VD: Phần 1 · câu 1–5, Phần 2 · câu 6–10)
-  question_type   String // TRUE_FALSE | MCQ | WRITING_FILL | WRITING_ESSAY
-  prompt_text     String  @default("") // Nội dung câu hỏi / chữ Hán / Pinyin
-  image_url       String? // Hình ảnh minh họa cho câu hỏi HSK 1–2
-  audio_url       String? // File ghi âm riêng của từng câu nghe
-  options         String? // JSON mảng [{ key: "A", text: "...", imageUrl?: "..." }]
-  correct_answer  String  @default("A") // TRUE | FALSE | A..F | đáp án chuẩn
-  explanation     String? // Giải thích đáp án sư phạm
-  points          Float   @default(5) // Điểm của câu
-  is_example      Boolean @default(false) // Câu mẫu (例如) - không tính điểm
-  order_index     Int     @default(0) // Thứ tự hiển thị tuần tự trong phần thi
+  id                Int     @id @default(autoincrement())
+  section_id        Int
+  group_id          Int?
+  group_order       Int?
+  question_number   Int // Số thứ tự câu trong đề: 1, 2, ..., 40
+  sub_part_label    String  @default("Phần 1") // Nhóm tiểu mục (VD: Phần 1 · câu 1–5, Phần 2 · câu 6–10)
+  question_type     String // TRUE_FALSE | MCQ | WRITING_FILL | WRITING_ESSAY
+  prompt_text       String  @default("") // Nội dung câu hỏi / chữ Hán / Pinyin
+  image_url         String? // Hình ảnh minh họa cho câu hỏi HSK 1–2
+  audio_url         String? // File ghi âm riêng của từng câu nghe
+  options           String? // JSON mảng [{ key: "A", text: "...", imageUrl?: "..." }]
+  correct_answer    String  @default("A") // TRUE | FALSE | A..F | đáp án chuẩn
+  correct_option_id String? // Tham chiếu tới option_id trong ExamQuestionGroup.shared_options (nếu thuộc group)
+  explanation       String? // Giải thích đáp án sư phạm
+  points            Float   @default(5) // Điểm của câu
+  is_example        Boolean @default(false) // Câu mẫu (例如) - không tính điểm
+  order_index       Int     @default(0) // Thứ tự hiển thị tuần tự trong phần thi
 
   section        ExamSection         @relation(fields: [section_id], references: [id], onDelete: Cascade)
+  group          ExamQuestionGroup?  @relation(fields: [group_id], references: [id], onDelete: Cascade)
   attemptAnswers ExamAttemptAnswer[]
 
   @@index([section_id, question_number])
+  @@index([group_id, group_order])
   @@map("ExamQuestion")
 }
 
@@ -835,6 +875,7 @@ model ExamAttemptSection {
   submitted_at      DateTime?
   score             Float     @default(0)
   audio_play_counts String    @default("{}") // JSON: {"section": 1, "q_15": 2}
+  delivery_snapshot String? // JSON đóng băng thứ tự block/câu con/shared_options của phần thi cho lượt thi
 
   attempt ExamAttempt @relation(fields: [attempt_id], references: [id], onDelete: Cascade)
   section ExamSection @relation(fields: [section_id], references: [id], onDelete: Cascade)
@@ -845,11 +886,12 @@ model ExamAttemptSection {
 }
 
 model ExamAttemptAnswer {
-  id            Int      @id @default(autoincrement())
-  attempt_id    Int
-  question_id   Int
-  user_answer   String?
-  is_flagged    Boolean  @default(false)
+  id                 Int      @id @default(autoincrement())
+  attempt_id         Int
+  question_id        Int
+  user_answer        String?
+  selected_option_id String?
+  is_flagged         Boolean  @default(false)
   is_correct    Boolean?
   earned_points Float    @default(0)
 
@@ -1094,4 +1136,74 @@ model PracticeLessonProgress {
   @@unique([userId, lessonId])
   @@index([userId])
   @@map("PracticeLessonProgress")
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  ADAPTIVE STUDY SESSIONS & DAILY TIME TRACKING (Hanpeak-inspired)
+// ═══════════════════════════════════════════════════════════════
+
+model UserLearningSession {
+  session_id           Int       @id @default(autoincrement())
+  user_id              Int
+  roadmap_id           Int
+  session_number       Int       @default(1)
+  status               String    @default("ACTIVE") // ACTIVE | COMPLETED | SUPERSEDED
+  budget_mins          Int       @default(30)
+  estimated_total_mins Int       @default(0)
+  started_at           DateTime  @default(now())
+  completed_at         DateTime?
+  updated_at           DateTime  @default(now()) @updatedAt
+
+  user    Users                     @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  roadmap UserRoadmaps              @relation(fields: [roadmap_id], references: [roadmap_id], onDelete: Cascade)
+  items   UserLearningSessionItem[]
+
+  @@index([user_id, status])
+  @@index([roadmap_id, session_number])
+  @@map("UserLearningSessions")
+}
+
+model UserLearningSessionItem {
+  item_id        Int       @id @default(autoincrement())
+  session_id     Int
+  order_index    Int       @default(0)
+  bucket         String // NEW | REINFORCE | REVIEW
+  item_type      String // LESSON | SRS_REVIEW | LESSON_REINFORCE
+  lesson_id      Int?
+  title          String
+  subtitle       String?
+  course_level   String?
+  estimated_mins Int       @default(15)
+  status         String    @default("PENDING") // PENDING | IN_PROGRESS | COMPLETED
+  completed_at   DateTime?
+
+  session UserLearningSession @relation(fields: [session_id], references: [session_id], onDelete: Cascade)
+  lesson  Lessons?            @relation(fields: [lesson_id], references: [lesson_id], onDelete: SetNull)
+
+  @@index([session_id, order_index])
+  @@index([lesson_id])
+  @@map("UserLearningSessionItems")
+}
+
+model UserDailyStudyLog {
+  log_id              Int      @id @default(autoincrement())
+  user_id             Int
+  study_date          String // YYYY-MM-DD (Asia/Ho_Chi_Minh)
+  goal_mins           Int      @default(15)
+  studied_seconds     Int      @default(0)
+  lessons_completed   Int      @default(0)
+  vocab_reviewed      Int      @default(0)
+  speaking_completed  Int      @default(0)
+  exercises_completed Int      @default(0)
+  sessions_completed  Int      @default(0)
+  streak_kept         Boolean  @default(false)
+  goal_met            Boolean  @default(false)
+  created_at          DateTime @default(now())
+  updated_at          DateTime @default(now()) @updatedAt
+
+  user Users @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@unique([user_id, study_date], name: "UQ_User_StudyDate")
+  @@index([user_id, study_date])
+  @@map("UserDailyStudyLogs")
 }

@@ -4,6 +4,8 @@ import { recordAdminAuditLog } from '../../shared/audit/audit-log.service';
 import {
   CreateQuestionDto,
   UpdateQuestionDto,
+  SaveQuestionSetDto,
+  ToggleQuestionSetPublishDto,
   CreateTestDto,
   UpdateTestDto,
   AssignQuestionsDto,
@@ -83,6 +85,114 @@ export class AssessmentController {
         targetId: qId,
       });
       res.status(200).json({ success: true, data: { message: 'Đã xóa câu hỏi thành công.' } });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  // ─── Question Sets (Full Exam-Style Authoring in Question Bank) ──────
+
+  listQuestionSets = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const { level, search } = req.query;
+      const sets = await assessmentService.listQuestionSets({
+        level: level as string | undefined,
+        search: search as string | undefined,
+      });
+      res.status(200).json({ success: true, data: sets });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getQuestionSet = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const testId = parseInt(req.params.id, 10);
+      const data = await assessmentService.getQuestionSetForEditor(testId);
+      res.status(200).json({ success: true, data });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  createQuestionSet = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const dto = SaveQuestionSetDto.parse(req.body);
+      const result = await assessmentService.saveQuestionSet(dto);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'CREATE_QUESTION_SET',
+        targetEntity: 'Tests',
+        targetId: result.testId,
+        newValue: {
+          title: result.title,
+          level: `HSK${result.hsk_level}`,
+          isPublished: result.is_published,
+          questionsCount: result.savedQuestionsCount,
+        },
+      });
+      res.status(201).json({ success: true, data: result });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  updateQuestionSet = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const testId = parseInt(req.params.id, 10);
+      const dto = SaveQuestionSetDto.parse(req.body);
+      const result = await assessmentService.saveQuestionSet(dto, testId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'UPDATE_QUESTION_SET',
+        targetEntity: 'Tests',
+        targetId: testId,
+        newValue: {
+          title: result.title,
+          level: `HSK${result.hsk_level}`,
+          isPublished: result.is_published,
+          questionsCount: result.savedQuestionsCount,
+        },
+      });
+      res.status(200).json({ success: true, data: result });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  toggleQuestionSetPublish = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const testId = parseInt(req.params.id, 10);
+      const { is_published } = ToggleQuestionSetPublishDto.parse(req.body);
+      const result = await assessmentService.toggleQuestionSetPublish(testId, is_published);
+      void recordAdminAuditLog({
+        req,
+        actionType: is_published ? 'PUBLISH_QUESTION_SET' : 'UNPUBLISH_QUESTION_SET',
+        targetEntity: 'Tests',
+        targetId: testId,
+        newValue: { isPublished: is_published },
+      });
+      res.status(200).json({ success: true, data: result });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  deleteQuestionSet = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const testId = parseInt(req.params.id, 10);
+      await assessmentService.deleteQuestionSet(testId);
+      void recordAdminAuditLog({
+        req,
+        actionType: 'DELETE_QUESTION_SET',
+        targetEntity: 'Tests',
+        targetId: testId,
+      });
+      res.status(200).json({ success: true, data: { message: 'Đã xóa bộ câu hỏi thành công.' } });
     } catch (err) {
       next(err);
     }

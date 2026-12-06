@@ -5,10 +5,18 @@ import { AppError } from '../../shared/errors/app-error';
 import {
   CreateQuestionInput,
   UpdateQuestionInput,
+  SaveQuestionSetInput,
   CreateTestInput,
   UpdateTestInput,
   SubmitTestInput,
 } from './assessment.dto';
+import {
+  buildQuestionOptionsJson,
+  enrichQuestionRecord,
+  normalizeHskNumber,
+  parseQuestionPayload,
+  reconstructQuestionSetEditorData,
+} from './question-payload.helper';
 import { sessionPlannerService } from '../study/session-planner.service';
 import { studyTrackerService } from '../study/study-tracker.service';
 import { formatLessonDisplayTitle } from '../curriculum/lesson-enhancement.helper';
@@ -31,14 +39,16 @@ export class AssessmentService {
       where.content = { contains: query.search };
     }
 
-    const limit = Math.min(100, Math.max(1, query.limit || 50));
+    const limit = Math.min(200, Math.max(1, query.limit || 50));
 
-    return prisma.questions.findMany({
+    const rows = await prisma.questions.findMany({
       where,
       take: limit,
       orderBy: { created_at: 'desc' },
       include: { mediaResource: true },
     });
+
+    return rows.map((q) => enrichQuestionRecord(q));
   }
 
   /**
@@ -129,20 +139,39 @@ export class AssessmentService {
   }
 
   async createQuestion(data: CreateQuestionInput) {
+    const optionsJson = buildQuestionOptionsJson({
+      optionsJson: data.options_json,
+      options: data.options,
+      questionType: data.question_type,
+      meta: {
+        imageUrl: data.image_url,
+        audioUrl: data.audio_url,
+        sectionAudioUrl: data.section_audio_url,
+        sectionType: data.section_type,
+        sectionTitle: data.section_title,
+        sectionDurationMinutes: data.section_duration_minutes,
+        subPartLabel: data.sub_part_label,
+        points: data.points,
+        isExample: data.is_example,
+        groupMeta: data.group_meta || undefined,
+      },
+    });
+
     const created = await prisma.questions.create({
       data: {
         question_type: data.question_type,
         skill_category: data.skill_category,
         difficulty_level: data.difficulty_level,
         content: data.content,
-        options_json: data.options_json,
-        correct_answer: data.correct_answer,
+        options_json: optionsJson,
+        correct_answer: data.correct_answer ?? '',
         explanation: data.explanation || null,
         media_resource_id: data.media_resource_id || null,
       },
+      include: { mediaResource: true },
     });
     await this.syncQuestionToWorkbook(created.question_id, created.difficulty_level);
-    return created;
+    return enrichQuestionRecord(created);
   }
 
   async updateQuestion(questionId: number, data: UpdateQuestionInput) {
@@ -151,6 +180,49 @@ export class AssessmentService {
     });
     if (!question) throw AppError.notFound('Không tìm thấy câu hỏi.');
 
+    const hasRichUpdate =
+      data.options !== undefined ||
+      data.options_json !== undefined ||
+      data.image_url !== undefined ||
+      data.audio_url !== undefined ||
+      data.section_audio_url !== undefined ||
+      data.section_type !== undefined ||
+      data.section_title !== undefined ||
+      data.section_duration_minutes !== undefined ||
+      data.sub_part_label !== undefined ||
+      data.points !== undefined ||
+      data.is_example !== undefined ||
+      data.group_meta !== undefined;
+
+    const nextOptionsJson = hasRichUpdate
+      ? buildQuestionOptionsJson({
+          optionsJson: data.options_json,
+          options: data.options,
+          questionType: data.question_type || question.question_type,
+          existingOptionsJson: question.options_json,
+          meta: {
+            ...(data.image_url !== undefined ? { imageUrl: data.image_url || null } : {}),
+            ...(data.audio_url !== undefined ? { audioUrl: data.audio_url || null } : {}),
+            ...(data.section_audio_url !== undefined
+              ? { sectionAudioUrl: data.section_audio_url || null }
+              : {}),
+            ...(data.section_type !== undefined ? { sectionType: data.section_type || null } : {}),
+            ...(data.section_title !== undefined
+              ? { sectionTitle: data.section_title || null }
+              : {}),
+            ...(data.section_duration_minutes !== undefined
+              ? { sectionDurationMinutes: data.section_duration_minutes || null }
+              : {}),
+            ...(data.sub_part_label !== undefined
+              ? { subPartLabel: data.sub_part_label || null }
+              : {}),
+            ...(data.points !== undefined ? { points: data.points } : {}),
+            ...(data.is_example !== undefined ? { isExample: data.is_example } : {}),
+            ...(data.group_meta !== undefined ? { groupMeta: data.group_meta || null } : {}),
+          },
+        })
+      : undefined;
+
     const updated = await prisma.questions.update({
       where: { question_id: questionId },
       data: {
@@ -158,20 +230,458 @@ export class AssessmentService {
         skill_category: data.skill_category,
         difficulty_level: data.difficulty_level,
         content: data.content,
-        options_json: data.options_json,
+        options_json: nextOptionsJson,
         correct_answer: data.correct_answer,
         explanation: data.explanation,
         media_resource_id: data.media_resource_id,
       },
+      include: { mediaResource: true },
     });
     await this.syncQuestionToWorkbook(updated.question_id, updated.difficulty_level);
-    return updated;
+    return enrichQuestionRecord(updated);
   }
 
   async deleteQuestion(questionId: number) {
     return prisma.questions.delete({
       where: { question_id: questionId },
     });
+  }
+
+  // ─── Question Sets (Full Exam-Style Authoring in Question Bank, without Exam Code) ───
+
+  async listQuestionSets(query: { level?: string; search?: string }) {
+    const tests = await prisma.tests.findMany({
+      where: {
+        test_type: 'WORKBOOK',
+      },
+      orderBy: { created_at: 'desc' },
+      include: {
+        testQuestions: {
+          orderBy: { order_index: 'asc' },
+          include: {
+            question: {
+              include: { mediaResource: true },
+            },
+          },
+        },
+      },
+    });
+
+    const mapped = tests.map((t) => {
+      const enriched = t.testQuestions.map((tq) => enrichQuestionRecord(tq.question));
+      const titleMatch = t.title.match(/HSK\s*([1-6])/i);
+      const level =
+        enriched[0]?.difficulty_level?.toUpperCase() ||
+        (titleMatch ? `HSK${titleMatch[1]}` : 'HSK1');
+
+      const realCount = enriched.filter((q) => !q.isExample).length;
+      const exampleCount = enriched.filter((q) => q.isExample).length;
+      const totalPoints = enriched.reduce(
+        (sum, q) => sum + (q.isExample ? 0 : Number(q.points ?? 5)),
+        0
+      );
+      const sectionTypes = Array.from(
+        new Set(enriched.map((q) => q.sectionType).filter(Boolean))
+      );
+      const hasAudio = enriched.some((q) => Boolean(q.audioUrl || q.sectionAudioUrl));
+      const hasImages = enriched.some(
+        (q) =>
+          Boolean(q.imageUrl) ||
+          (Array.isArray(q.options) && q.options.some((o: any) => o && typeof o === 'object' && o.imageUrl))
+      );
+      const firstMeta = enriched[0];
+
+      return {
+        testId: t.test_id,
+        title: t.title,
+        description: firstMeta?.setDescription || null,
+        level,
+        hskLevel: normalizeHskNumber(level),
+        passingScore: t.passing_score,
+        passScore:
+          firstMeta?.passScore ??
+          (totalPoints > 0 ? Math.round((totalPoints * (t.passing_score || 60)) / 100) : 60),
+        timeLimitMins: t.time_limit_mins,
+        isPublished: t.is_published,
+        shuffleQuestions: Boolean(firstMeta?.shuffleQuestions),
+        shuffleOptions: Boolean(firstMeta?.shuffleOptions),
+        questionsCount: realCount,
+        examplesCount: exampleCount,
+        totalItemsCount: enriched.length,
+        totalPoints,
+        sectionTypes,
+        hasAudio,
+        hasImages,
+        createdAt: t.created_at,
+      };
+    });
+
+    return mapped.filter((item) => {
+      if (query.level && query.level !== 'ALL' && item.level !== query.level.toUpperCase()) {
+        return false;
+      }
+      if (query.search && query.search.trim()) {
+        const q = query.search.trim().toLowerCase();
+        if (
+          !item.title.toLowerCase().includes(q) &&
+          !(item.description || '').toLowerCase().includes(q)
+        ) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  async getQuestionSetForEditor(testId: number) {
+    const test = await prisma.tests.findUnique({
+      where: { test_id: testId },
+      include: {
+        testQuestions: {
+          orderBy: { order_index: 'asc' },
+          include: {
+            question: {
+              include: { mediaResource: true },
+            },
+          },
+        },
+      },
+    });
+
+    if (!test) throw AppError.notFound('Không tìm thấy bộ câu hỏi này.');
+    return reconstructQuestionSetEditorData(test);
+  }
+
+  async saveQuestionSet(data: SaveQuestionSetInput, existingTestId?: number) {
+    const hskNum = normalizeHskNumber(data.hsk_level);
+    const difficultyLevel = `HSK${hskNum}`;
+    const totalDurationMins = Math.min(
+      180,
+      Math.max(
+        1,
+        data.sections.reduce((sum, sec) => sum + (Number(sec.duration_minutes) || 0), 0)
+      )
+    );
+
+    // Flatten sections -> ordered list of questions (standalone + group children)
+    type FlattenedEntry = {
+      existingId?: number;
+      question_type: string;
+      skill_category: string;
+      difficulty_level: string;
+      content: string;
+      options_json: string;
+      correct_answer: string;
+      explanation: string | null;
+      points: number;
+      isExample: boolean;
+    };
+
+    const flattened: FlattenedEntry[] = [];
+
+    data.sections.forEach((sec, secIdx) => {
+      const secOrder = sec.order_index || secIdx + 1;
+      const defaultSkill = sec.section_type; // LISTENING | READING | WRITING
+
+      // Merge standalone questions & question_groups in unified block order
+      type BlockItem =
+        | { kind: 'question'; order: number; q: (typeof sec.questions)[number] }
+        | { kind: 'group'; order: number; gIdx: number; g: (typeof sec.question_groups)[number] };
+
+      const blocks: BlockItem[] = [
+        ...(sec.questions || []).map((q, idx) => ({
+          kind: 'question' as const,
+          order: q.order_index ?? idx + 1,
+          q,
+        })),
+        ...(sec.question_groups || []).map((g, gIdx) => ({
+          kind: 'group' as const,
+          order: g.order_index ?? (sec.questions?.length || 0) + gIdx + 1,
+          gIdx,
+          g,
+        })),
+      ].sort((a, b) => a.order - b.order);
+
+      blocks.forEach((block, blockIdx) => {
+        if (block.kind === 'question') {
+          const q = block.q;
+          const qType = q.question_type || 'MCQ';
+          const contentText = (q.prompt_text || '').trim() || `Câu hỏi ${flattened.length + 1}`;
+          const points = q.is_example ? 0 : Number(q.points ?? 5);
+
+          const optionsJson = buildQuestionOptionsJson({
+            options: q.options,
+            questionType: qType,
+            meta: {
+              imageUrl: q.image_url || null,
+              audioUrl: q.audio_url || null,
+              sectionAudioUrl: sec.audio_url || null,
+              sectionType: sec.section_type,
+              sectionTitle: sec.title,
+              sectionDurationMinutes: sec.duration_minutes,
+              sectionOrderIndex: secOrder,
+              subPartLabel: q.sub_part_label || null,
+              orderIndex: block.order || blockIdx + 1,
+              questionNumber: q.question_number ?? flattened.length + 1,
+              points,
+              isExample: Boolean(q.is_example),
+              setTitle: data.title,
+              setDescription: data.description || null,
+              passScore: data.pass_score ?? null,
+              shuffleQuestions: data.shuffle_questions,
+              shuffleOptions: data.shuffle_options,
+            },
+          });
+
+          flattened.push({
+            existingId: q.id,
+            question_type: qType,
+            skill_category: q.skill_category || defaultSkill,
+            difficulty_level: difficultyLevel,
+            content: contentText,
+            options_json: optionsJson,
+            correct_answer: (q.correct_answer || '').trim(),
+            explanation: (q.explanation || '').trim() || null,
+            points,
+            isExample: Boolean(q.is_example),
+          });
+        } else {
+          const g = block.g;
+          const groupKey = g.group_key || `grp_${secOrder}_${block.gIdx + 1}_${randomUUID().slice(0, 6)}`;
+          const sharedOpts = g.shared_options || [];
+          const answerableSharedOpts = sharedOpts.filter((o) => !o.is_example);
+
+          // Convert shared options to MCQ options so TestPage & checkAnswerMatch work natively
+          const groupMcqOptions = answerableSharedOpts.map((opt) => ({
+            key: opt.label,
+            text: [opt.text || '', opt.pinyin ? `(${opt.pinyin})` : ''].filter(Boolean).join(' ').trim() || `Phương án ${opt.label}`,
+            ...(opt.image_url ? { imageUrl: opt.image_url } : {}),
+          }));
+
+          (g.questions || []).forEach((child, childIdx) => {
+            const matchedShared = sharedOpts.find(
+              (o) =>
+                (child.correct_option_id && o.option_id === child.correct_option_id) ||
+                (child.correct_answer && o.label.toUpperCase() === child.correct_answer.toUpperCase())
+            );
+            const resolvedAnswer = (matchedShared?.label || child.correct_answer || '').trim();
+            const contentText =
+              (child.prompt_text || '').trim() ||
+              (g.title ? `${g.title} — Câu ${childIdx + 1}` : `Câu ghép nối ${childIdx + 1}`);
+            const points = child.is_example ? 0 : Number(child.points ?? 5);
+
+            const optionsJson = buildQuestionOptionsJson({
+              options: groupMcqOptions,
+              questionType: 'MCQ',
+              meta: {
+                imageUrl: child.image_url || g.image_url || null,
+                audioUrl: child.audio_url || g.audio_url || null,
+                sectionAudioUrl: sec.audio_url || null,
+                sectionType: sec.section_type,
+                sectionTitle: sec.title,
+                sectionDurationMinutes: sec.duration_minutes,
+                sectionOrderIndex: secOrder,
+                subPartLabel: child.sub_part_label || g.title || null,
+                orderIndex: block.order || blockIdx + 1,
+                questionNumber: child.question_number ?? flattened.length + 1,
+                points,
+                isExample: Boolean(child.is_example),
+                setTitle: data.title,
+                setDescription: data.description || null,
+                passScore: data.pass_score ?? null,
+                shuffleQuestions: data.shuffle_questions,
+                shuffleOptions: data.shuffle_options,
+                groupMeta: {
+                  groupKey,
+                  groupType: g.group_type,
+                  title: g.title || null,
+                  instruction: g.instruction || null,
+                  orderIndex: block.order || blockIdx + 1,
+                  imageUrl: g.image_url || null,
+                  audioUrl: g.audio_url || null,
+                  sharedOptions: sharedOpts,
+                  example: g.example || null,
+                  childIndex: childIdx + 1,
+                  correctOptionId: matchedShared?.option_id || child.correct_option_id || null,
+                },
+              },
+            });
+
+            flattened.push({
+              existingId: child.id,
+              question_type: 'MCQ',
+              skill_category: child.skill_category || defaultSkill,
+              difficulty_level: difficultyLevel,
+              content: contentText,
+              options_json: optionsJson,
+              correct_answer: resolvedAnswer,
+              explanation: (child.explanation || '').trim() || null,
+              points,
+              isExample: Boolean(child.is_example),
+            });
+          });
+        }
+      });
+    });
+
+    if (flattened.length === 0) {
+      throw AppError.badRequest('Bộ câu hỏi cần có ít nhất 1 câu hỏi trước khi lưu.');
+    }
+
+    const totalPoints = flattened.reduce(
+      (sum, item) => sum + (item.isExample ? 0 : item.points),
+      0
+    );
+    let passingPercent = 60;
+    if (data.passing_score !== undefined) {
+      passingPercent = Math.min(100, Math.max(0, Math.round(data.passing_score)));
+    } else if (data.pass_score !== undefined && totalPoints > 0) {
+      passingPercent = Math.min(100, Math.max(0, Math.round((data.pass_score / totalPoints) * 100)));
+    }
+
+    const savedTestId = await prisma.$transaction(async (tx) => {
+      let testId: number;
+      const existingLinkedQuestionIds = new Set<number>();
+
+      if (existingTestId) {
+        const existing = await tx.tests.findUnique({
+          where: { test_id: existingTestId },
+          include: { testQuestions: { select: { question_id: true } } },
+        });
+        if (!existing) throw AppError.notFound('Không tìm thấy bộ câu hỏi để cập nhật.');
+        existing.testQuestions.forEach((tq) => existingLinkedQuestionIds.add(tq.question_id));
+
+        await tx.tests.update({
+          where: { test_id: existingTestId },
+          data: {
+            title: data.title.trim(),
+            passing_score: passingPercent,
+            time_limit_mins: totalDurationMins,
+            is_published: data.is_published,
+          },
+        });
+        testId = existingTestId;
+      } else {
+        const createdTest = await tx.tests.create({
+          data: {
+            title: data.title.trim(),
+            test_type: 'WORKBOOK',
+            passing_score: passingPercent,
+            time_limit_mins: totalDurationMins,
+            is_published: data.is_published,
+          },
+        });
+        testId = createdTest.test_id;
+      }
+
+      const finalQuestionIds: number[] = [];
+      const keptExistingIds = new Set<number>();
+
+      for (const entry of flattened) {
+        if (entry.existingId && existingLinkedQuestionIds.has(entry.existingId)) {
+          await tx.questions.update({
+            where: { question_id: entry.existingId },
+            data: {
+              question_type: entry.question_type,
+              skill_category: entry.skill_category,
+              difficulty_level: entry.difficulty_level,
+              content: entry.content,
+              options_json: entry.options_json,
+              correct_answer: entry.correct_answer,
+              explanation: entry.explanation,
+            },
+          });
+          finalQuestionIds.push(entry.existingId);
+          keptExistingIds.add(entry.existingId);
+        } else {
+          const createdQ = await tx.questions.create({
+            data: {
+              question_type: entry.question_type,
+              skill_category: entry.skill_category,
+              difficulty_level: entry.difficulty_level,
+              content: entry.content,
+              options_json: entry.options_json,
+              correct_answer: entry.correct_answer,
+              explanation: entry.explanation,
+            },
+          });
+          finalQuestionIds.push(createdQ.question_id);
+        }
+      }
+
+      // Rebuild TestQuestions links in exact order
+      await tx.testQuestions.deleteMany({ where: { test_id: testId } });
+      await tx.testQuestions.createMany({
+        data: finalQuestionIds.map((qId, idx) => ({
+          test_id: testId,
+          question_id: qId,
+          order_index: idx + 1,
+        })),
+      });
+
+      // Safely clean up removed questions that belong to no other test and have no submissions
+      if (existingTestId) {
+        const removedIds = Array.from(existingLinkedQuestionIds).filter(
+          (id) => !keptExistingIds.has(id)
+        );
+        for (const removedId of removedIds) {
+          const [otherLinks, subCount] = await Promise.all([
+            tx.testQuestions.count({ where: { question_id: removedId } }),
+            tx.testSubmissionDetails.count({ where: { question_id: removedId } }),
+          ]);
+          if (otherLinks === 0 && subCount === 0) {
+            await tx.questions.delete({ where: { question_id: removedId } }).catch(() => {});
+          }
+        }
+      }
+
+      return testId;
+    });
+
+    const editorData = await this.getQuestionSetForEditor(savedTestId);
+    return {
+      ...editorData,
+      savedQuestionsCount: flattened.length,
+    };
+  }
+
+  async toggleQuestionSetPublish(testId: number, isPublished: boolean) {
+    const existing = await prisma.tests.findUnique({ where: { test_id: testId } });
+    if (!existing) throw AppError.notFound('Không tìm thấy bộ câu hỏi này.');
+    const updated = await prisma.tests.update({
+      where: { test_id: testId },
+      data: { is_published: isPublished },
+    });
+    return {
+      testId: updated.test_id,
+      title: updated.title,
+      isPublished: updated.is_published,
+    };
+  }
+
+  async deleteQuestionSet(testId: number) {
+    const existing = await prisma.tests.findUnique({
+      where: { test_id: testId },
+      include: { testQuestions: { select: { question_id: true } } },
+    });
+    if (!existing) throw AppError.notFound('Không tìm thấy bộ câu hỏi này.');
+
+    const candidateQuestionIds = existing.testQuestions.map((tq) => tq.question_id);
+
+    await prisma.$transaction(async (tx) => {
+      await tx.tests.delete({ where: { test_id: testId } });
+      for (const qId of candidateQuestionIds) {
+        const [otherLinks, subCount] = await Promise.all([
+          tx.testQuestions.count({ where: { question_id: qId } }),
+          tx.testSubmissionDetails.count({ where: { question_id: qId } }),
+        ]);
+        if (otherLinks === 0 && subCount === 0) {
+          await tx.questions.delete({ where: { question_id: qId } }).catch(() => {});
+        }
+      }
+    });
+
+    return { deletedTestId: testId };
   }
 
   // ─── Tests (UC05 / UC07) ───────────────────────────────────────────
@@ -321,6 +831,8 @@ export class AssessmentService {
     // If for student, redact correct_answer & explanation to avoid cheating
     const questions = test.testQuestions.map((tq) => {
       const q = tq.question;
+      const parsed = parseQuestionPayload(q.options_json, q.mediaResource?.public_url || null);
+      const m = parsed.meta;
       return {
         questionId: q.question_id,
         orderIndex: tq.order_index,
@@ -328,8 +840,18 @@ export class AssessmentService {
         skillCategory: q.skill_category,
         difficultyLevel: q.difficulty_level,
         content: q.content,
-        options: JSON.parse(q.options_json || '[]'),
-        mediaUrl: q.mediaResource?.public_url || null,
+        options: parsed.options,
+        mediaUrl: m.audioUrl || m.imageUrl || q.mediaResource?.public_url || null,
+        imageUrl: m.imageUrl || null,
+        audioUrl: m.audioUrl || null,
+        sectionAudioUrl: m.sectionAudioUrl || null,
+        sectionType: m.sectionType || null,
+        sectionTitle: m.sectionTitle || null,
+        sectionDurationMinutes: m.sectionDurationMinutes ?? null,
+        subPartLabel: m.subPartLabel || null,
+        points: m.points ?? 5,
+        isExample: Boolean(m.isExample),
+        groupMeta: m.groupMeta || null,
         correctAnswer: includeAnswers ? q.correct_answer : undefined,
         explanation: includeAnswers ? q.explanation : undefined,
       };
@@ -426,17 +948,125 @@ export class AssessmentService {
       }
     }
 
-    // Generate snapshot
-    const snapshotQuestions = test.testQuestions.map((tq) => ({
-      question_id: tq.question.question_id,
-      question_type: tq.question.question_type,
-      skill_category: tq.question.skill_category,
-      content: tq.question.content,
-      options_json: tq.question.options_json,
-      correct_answer: tq.question.correct_answer,
-      explanation: tq.question.explanation,
-      media_url: tq.question.mediaResource?.public_url || null,
-    }));
+    // Generate snapshot (unpacking rich payload cleanly + applying optional shuffle)
+    const rawSnapshot = test.testQuestions.map((tq) => {
+      const parsed = parseQuestionPayload(
+        tq.question.options_json,
+        tq.question.mediaResource?.public_url || null
+      );
+      return {
+        question_id: tq.question.question_id,
+        question_type: tq.question.question_type,
+        skill_category: tq.question.skill_category,
+        content: tq.question.content,
+        options_json: tq.question.options_json,
+        options: parsed.options,
+        meta: parsed.meta,
+        correct_answer: tq.question.correct_answer,
+        explanation: tq.question.explanation,
+        media_url:
+          parsed.meta.audioUrl ||
+          parsed.meta.imageUrl ||
+          tq.question.mediaResource?.public_url ||
+          null,
+      };
+    });
+
+    const shouldShuffleQuestions = rawSnapshot.some((q) => Boolean(q.meta.shuffleQuestions));
+    const shouldShuffleOptions = rawSnapshot.some((q) => Boolean(q.meta.shuffleOptions));
+
+    const shuffleArray = <T>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    // Shuffle question blocks within each section while keeping matching groups contiguous and examples pinned
+    let orderedSnapshot = rawSnapshot;
+    if (shouldShuffleQuestions) {
+      const bySection = new Map<string, typeof rawSnapshot>();
+      for (const item of rawSnapshot) {
+        const sKey = `${item.meta.sectionOrderIndex || 0}:${item.meta.sectionType || item.skill_category}`;
+        const list = bySection.get(sKey) || [];
+        list.push(item);
+        bySection.set(sKey, list);
+      }
+      orderedSnapshot = [];
+      for (const secItems of bySection.values()) {
+        const examples = secItems.filter((q) => q.meta.isExample);
+        const nonExamples = secItems.filter((q) => !q.meta.isExample);
+        // Group consecutive/matching group items together
+        const blocks: Array<typeof rawSnapshot> = [];
+        const groupMap = new Map<string, typeof rawSnapshot>();
+        for (const item of nonExamples) {
+          const gKey = item.meta.groupMeta?.groupKey;
+          if (gKey) {
+            let grp = groupMap.get(gKey);
+            if (!grp) {
+              grp = [];
+              groupMap.set(gKey, grp);
+              blocks.push(grp);
+            }
+            grp.push(item);
+          } else {
+            blocks.push([item]);
+          }
+        }
+        const shuffledBlocks = shuffleArray(blocks);
+        orderedSnapshot.push(...examples, ...shuffledBlocks.flat());
+      }
+    }
+
+    // Optional shuffle of MCQ options (remapping A..J keys & updating snapshot correct_answer)
+    const snapshotQuestions = orderedSnapshot.map((item) => {
+      if (
+        !shouldShuffleOptions ||
+        item.meta.isExample ||
+        item.meta.groupMeta ||
+        item.question_type === 'TRUE_FALSE' ||
+        item.question_type === 'WRITING_FILL' ||
+        item.question_type === 'WRITING_ESSAY' ||
+        !Array.isArray(item.options) ||
+        item.options.length < 2
+      ) {
+        return item;
+      }
+
+      const indexedOpts = item.options.map((opt: any, idx: number) => ({
+        opt,
+        origLetter: (typeof opt === 'object' && opt?.key ? String(opt.key) : String.fromCharCode(65 + idx)).toUpperCase(),
+        isCorrect: this.checkAnswerMatch(
+          typeof opt === 'object' && opt?.key ? String(opt.key) : String.fromCharCode(65 + idx),
+          item.correct_answer,
+          item.options_json
+        ),
+      }));
+      const shuffled = shuffleArray(indexedOpts);
+      let newCorrect = item.correct_answer;
+      const remappedOptions = shuffled.map((entry, idx) => {
+        const newKey = String.fromCharCode(65 + idx);
+        if (entry.isCorrect) newCorrect = newKey;
+        if (typeof entry.opt === 'string') {
+          const stripped = entry.opt.replace(/^[A-Za-z][\.\:\)\-\s]+/, '').trim();
+          return `${newKey}. ${stripped}`;
+        }
+        return { ...entry.opt, key: newKey };
+      });
+
+      return {
+        ...item,
+        options: remappedOptions,
+        correct_answer: newCorrect,
+        options_json: JSON.stringify({
+          __rich: true,
+          options: remappedOptions,
+          meta: item.meta,
+        }),
+      };
+    });
 
     const sessionToken = `test_sess_${randomUUID()}`;
     const sessionData = {
@@ -462,8 +1092,18 @@ export class AssessmentService {
       questionType: q.question_type,
       skillCategory: q.skill_category,
       content: q.content,
-      options: JSON.parse(q.options_json || '[]'),
+      options: q.options,
       mediaUrl: q.media_url,
+      imageUrl: q.meta.imageUrl || null,
+      audioUrl: q.meta.audioUrl || null,
+      sectionAudioUrl: q.meta.sectionAudioUrl || null,
+      sectionType: q.meta.sectionType || null,
+      sectionTitle: q.meta.sectionTitle || null,
+      sectionDurationMinutes: q.meta.sectionDurationMinutes ?? null,
+      subPartLabel: q.meta.subPartLabel || null,
+      points: q.meta.points ?? 5,
+      isExample: Boolean(q.meta.isExample),
+      groupMeta: q.meta.groupMeta || null,
     }));
 
     return {
@@ -584,7 +1224,8 @@ export class AssessmentService {
       userAnswersMap.set(ans.question_id, (ans.user_answer || '').trim());
     }
 
-    let correctCount = 0;
+    let earnedPoints = 0;
+    let totalPossiblePoints = 0;
     const evaluatedDetails: Array<{
       question_id: number;
       questionId: number;
@@ -595,13 +1236,23 @@ export class AssessmentService {
       correctAnswer: string;
       is_correct: boolean;
       isCorrect: boolean;
+      isExample: boolean;
       explanation: string | null;
     }> = [];
 
     for (const q of questionsForGrading) {
+      const parsed = parseQuestionPayload(q.options_json);
+      const isExample = Boolean(parsed.meta.isExample);
+      const weight = isExample ? 0 : Math.max(1, Number(parsed.meta.points ?? 1));
       const userAns = userAnswersMap.get(q.question_id) || '';
-      const isCorrect = this.checkAnswerMatch(userAns, q.correct_answer, q.options_json);
-      if (isCorrect) correctCount++;
+      const isCorrect = isExample
+        ? true
+        : this.checkAnswerMatch(userAns, q.correct_answer, q.options_json);
+
+      if (!isExample) {
+        totalPossiblePoints += weight;
+        if (isCorrect) earnedPoints += weight;
+      }
 
       evaluatedDetails.push({
         question_id: q.question_id,
@@ -613,15 +1264,20 @@ export class AssessmentService {
         correctAnswer: q.correct_answer,
         is_correct: isCorrect,
         isCorrect,
+        isExample,
         explanation: q.explanation,
       });
     }
 
-    const totalQuestions = questionsForGrading.length;
     const scorePercentage =
-      totalQuestions > 0 ? Number(((correctCount / totalQuestions) * 100).toFixed(1)) : 0;
-    // Quy tắc nghiệp vụ số 9: tối thiểu 80% để hoàn thành bài
-    const isPassed = scorePercentage >= 80;
+      totalPossiblePoints > 0
+        ? Number(((earnedPoints / totalPossiblePoints) * 100).toFixed(1))
+        : 0;
+    // Quy tắc nghiệp vụ số 9: bài kiểm tra bài học yêu cầu tối thiểu 80%; các bộ luyện tập dùng passing_score đã cấu hình
+    const effectivePassingScore = test.lesson_id
+      ? 80
+      : Math.min(100, Math.max(0, test.passing_score ?? 60));
+    const isPassed = scorePercentage >= effectivePassingScore;
 
     // 4. ATOMIC PRISMA TRANSACTION
     const result = await prisma.$transaction(async (tx) => {
@@ -853,7 +1509,7 @@ export class AssessmentService {
         submissionId: submission.submission_id,
         score: scorePercentage,
         isPassed,
-        passingScore: 80,
+        passingScore: effectivePassingScore,
         durationSeconds: data.duration_seconds,
         nextLessonUnlocked,
         nextLessonId,
@@ -1090,16 +1746,31 @@ export class AssessmentService {
       passingScore: submission.test.passing_score,
       durationSeconds: submission.duration_seconds,
       submittedAt: submission.submitted_at,
-      details: submission.details.map((d) => ({
-        questionId: d.question_id,
-        content: d.question.content,
-        options: JSON.parse(d.question.options_json || '[]'),
-        userAnswer: d.user_answer,
-        correctAnswer: d.question.correct_answer,
-        isCorrect: d.is_correct,
-        explanation: d.question.explanation,
-        mediaUrl: d.question.mediaResource?.public_url || null,
-      })),
+      details: submission.details.map((d) => {
+        const parsed = parseQuestionPayload(
+          d.question.options_json,
+          d.question.mediaResource?.public_url || null
+        );
+        return {
+          questionId: d.question_id,
+          questionType: d.question.question_type,
+          content: d.question.content,
+          options: parsed.options,
+          userAnswer: d.user_answer,
+          correctAnswer: d.question.correct_answer,
+          isCorrect: d.is_correct,
+          isExample: Boolean(parsed.meta.isExample),
+          explanation: d.question.explanation,
+          mediaUrl:
+            parsed.meta.audioUrl ||
+            parsed.meta.imageUrl ||
+            d.question.mediaResource?.public_url ||
+            null,
+          imageUrl: parsed.meta.imageUrl || null,
+          audioUrl: parsed.meta.audioUrl || null,
+          subPartLabel: parsed.meta.subPartLabel || null,
+        };
+      }),
     };
   }
 
@@ -1119,6 +1790,26 @@ export class AssessmentService {
     // 1. So khớp trực tiếp (bất kể hoa/thường)
     if (normUser === normCorrect) return true;
 
+    // 1b. So khớp TRUE_FALSE đa dạng ngôn ngữ (TRUE / Đúng / 对 / ✓ vs FALSE / Sai / 错 / ✗)
+    const normTf = (val: string): 'TRUE' | 'FALSE' | null => {
+      if (['true', 't', 'đúng', 'dung', '对', '✓', 'yes', '1'].includes(val)) return 'TRUE';
+      if (['false', 'f', 'sai', '错', '✗', '×', 'no', '0'].includes(val)) return 'FALSE';
+      return null;
+    };
+    const tfUser = normTf(normUser);
+    const tfCorrect = normTf(normCorrect);
+    if (tfUser && tfCorrect) {
+      return tfUser === tfCorrect;
+    }
+
+    // 1c. So khớp chuỗi viết (bỏ khoảng trắng thừa & dấu chấm/hỏi cuối câu)
+    const cleanSentence = (val: string) =>
+      val
+        .replace(/\s+/g, ' ')
+        .replace(/[。．.！!？?，,]+$/g, '')
+        .trim();
+    if (cleanSentence(normUser) === cleanSentence(normCorrect)) return true;
+
     // 2. Khớp tiền tố (user chọn "B. Xin chào" nhưng database lưu "B")
     const userPrefixMatch = normUser.match(/^([a-z])[\.\:\)\-\s]/);
     if (userPrefixMatch && userPrefixMatch[1] === normCorrect) return true;
@@ -1127,27 +1818,31 @@ export class AssessmentService {
     const correctPrefixMatch = normCorrect.match(/^([a-z])[\.\:\)\-\s]/);
     if (correctPrefixMatch && correctPrefixMatch[1] === normUser) return true;
 
-    // 4. So khớp thông qua mảng options_json
+    // 4. So khớp thông qua mảng options_json (hỗ trợ cả legacy array & rich envelope)
     if (optionsJson) {
       try {
-        const options = JSON.parse(optionsJson);
+        const { options } = parseQuestionPayload(optionsJson);
         if (Array.isArray(options)) {
           for (let i = 0; i < options.length; i++) {
             const opt = options[i];
-            const letter = String.fromCharCode(65 + i).toLowerCase(); // a, b, c, d...
-            const optStr = typeof opt === 'string' ? opt : (opt?.text || opt?.content || String(opt));
+            const explicitKey =
+              typeof opt === 'object' && opt !== null && (opt.key || opt.id)
+                ? String(opt.key || opt.id).trim().toLowerCase()
+                : null;
+            const letter = explicitKey || String.fromCharCode(65 + i).toLowerCase();
+            const optStr = typeof opt === 'string' ? opt : (opt?.text || opt?.content || '');
             const optNorm = optStr.trim().toLowerCase();
             const optTextOnly = optNorm.replace(/^([a-z])[\.\:\)\-\s]+/, '').trim();
 
             const optMatchesCorrect =
               normCorrect === letter ||
-              normCorrect === optNorm ||
-              normCorrect === optTextOnly;
+              (optNorm !== '' && normCorrect === optNorm) ||
+              (optTextOnly !== '' && normCorrect === optTextOnly);
 
             const optMatchesUser =
               normUser === letter ||
-              normUser === optNorm ||
-              normUser === optTextOnly;
+              (optNorm !== '' && normUser === optNorm) ||
+              (optTextOnly !== '' && normUser === optTextOnly);
 
             if (optMatchesCorrect && optMatchesUser) {
               return true;

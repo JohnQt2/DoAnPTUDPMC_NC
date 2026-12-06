@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { api } from '../../lib/api';
+import { api, resolveMediaUrl } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { appConfirm, appNotice } from '../../lib/dialog';
 import { GlassCard, BorderBeam, ShimmerButton } from '../../components/ui';
@@ -38,10 +38,11 @@ function buildExamSections(questions: any[], totalTimeMins: number): ExamSection
   const writing: Array<{ question: any; globalIdx: number }> = [];
 
   questions.forEach((q, idx) => {
+    const secType = String(q.sectionType || '').toUpperCase();
     const skill = String(q.skillCategory || '').toUpperCase();
-    if (LISTENING_SKILLS.has(skill)) {
+    if (secType === 'LISTENING' || (!secType && LISTENING_SKILLS.has(skill))) {
       listening.push({ question: q, globalIdx: idx });
-    } else if (WRITING_SKILLS.has(skill)) {
+    } else if (secType === 'WRITING' || (!secType && WRITING_SKILLS.has(skill))) {
       writing.push({ question: q, globalIdx: idx });
     } else {
       reading.push({ question: q, globalIdx: idx });
@@ -105,13 +106,18 @@ function buildExamSections(questions: any[], totalTimeMins: number): ExamSection
     }));
     const startGlobalIdx = cursor;
     cursor += reindexed.length;
-    const share = Math.max(60, Math.round((reindexed.length / totalQ) * totalSecs));
+    const explicitMins = reindexed.find((e) => Number(e.question?.sectionDurationMinutes) > 0)
+      ?.question?.sectionDurationMinutes;
+    const explicitTitle = reindexed.find((e) => e.question?.sectionTitle)?.question?.sectionTitle;
+    const share = explicitMins
+      ? Math.max(60, Number(explicitMins) * 60)
+      : Math.max(60, Math.round((reindexed.length / totalQ) * totalSecs));
     return {
       key: sec.key,
       index: idx + 1,
       viName: sec.viName,
       zhName: sec.zhName,
-      subtitle: sec.subtitle,
+      subtitle: explicitTitle || sec.subtitle,
       durationSecs: share,
       startGlobalIdx,
       questions: reindexed,
@@ -348,9 +354,10 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
       return;
     }
 
-    const audioUrl = question.audioUrl || question.mediaUrl;
-    if (audioUrl && /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(audioUrl)) {
-      const audio = new Audio(audioUrl);
+    const rawAudioUrl =
+      question.audioUrl || question.sectionAudioUrl || question.mediaUrl || null;
+    if (rawAudioUrl && /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(rawAudioUrl)) {
+      const audio = new Audio(resolveMediaUrl(rawAudioUrl));
       audio.volume = volume / 100;
       audioRef.current = audio;
       setIsPlayingAudio(true);
@@ -469,11 +476,18 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
   const currentSubPart = subParts.find((sp) =>
     sp.items.some((it) => it.localIdx === currentLocalIdx)
   );
-  const isListeningSection = activeSection?.key === 'LISTENING';
+  const isListeningSection =
+    activeSection?.key === 'LISTENING' ||
+    Boolean(currentQuestion?.audioUrl || currentQuestion?.sectionAudioUrl);
+  const currentQType = String(currentQuestion?.questionType || '').toUpperCase();
+  const isTrueFalseQuestion = currentQType === 'TRUE_FALSE';
   const isWritingQuestion =
-    activeSection?.key === 'WRITING' ||
-    !currentQuestion?.options ||
-    currentQuestion.options.length === 0;
+    currentQType === 'WRITING_FILL' ||
+    currentQType === 'WRITING_ESSAY' ||
+    (!isTrueFalseQuestion &&
+      (activeSection?.key === 'WRITING' ||
+        !currentQuestion?.options ||
+        currentQuestion.options.length === 0));
   const isLastSection = activeSectionIdx >= sections.length - 1;
   const isLastInSection = activeSection
     ? currentLocalIdx >= activeSection.questions.length - 1
@@ -539,15 +553,26 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                 className="max-w-3xl w-full mx-auto space-y-6"
               >
                 {/* Question Title Row: Câu 1 · Phần 1 · câu 1–5 */}
-                <div className="flex items-baseline gap-3 flex-wrap">
+                <div className="flex items-center gap-3 flex-wrap">
                   <h2 className="text-xl sm:text-2xl font-display font-black text-slate-900 dark:text-white">
-                    Câu {activeEntry.globalIdx + 1}
+                    {currentQuestion.isExample
+                      ? 'Câu mẫu (例如)'
+                      : `Câu ${activeEntry.globalIdx + 1}`}
                   </h2>
-                  {currentSubPart && (
+                  {currentQuestion.isExample && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">
+                      Không tính điểm
+                    </span>
+                  )}
+                  {currentQuestion.subPartLabel ? (
+                    <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+                      {currentQuestion.subPartLabel}
+                    </span>
+                  ) : currentSubPart ? (
                     <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
                       Phần {currentSubPart.partNo} · câu {currentSubPart.from}–{currentSubPart.to}
                     </span>
-                  )}
+                  ) : null}
                 </div>
 
                 {/* Listening Audio Player Bar (Image 3) */}
@@ -598,7 +623,18 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                 )}
 
                 {/* Question Prompt Card */}
-                <div className="p-6 rounded-2xl bg-white dark:bg-[#141c26] border border-slate-200/90 dark:border-white/10 shadow-sm space-y-3">
+                <div className="p-6 rounded-2xl bg-white dark:bg-[#141c26] border border-slate-200/90 dark:border-white/10 shadow-sm space-y-4">
+                  {currentQuestion.groupMeta?.instruction && (
+                    <div className="px-3.5 py-2 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/50 text-xs font-semibold text-indigo-800 dark:text-indigo-200">
+                      {currentQuestion.groupMeta.title && (
+                        <span className="font-extrabold mr-1.5">
+                          {currentQuestion.groupMeta.title}:
+                        </span>
+                      )}
+                      {currentQuestion.groupMeta.instruction}
+                    </div>
+                  )}
+
                   <div className="flex items-start justify-between gap-4">
                     <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">
                       {stripListeningTranscriptPrefix(currentQuestion.content)}
@@ -614,10 +650,47 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                       </button>
                     )}
                   </div>
+
+                  {currentQuestion.imageUrl && (
+                    <div className="pt-1 flex justify-center">
+                      <img
+                        src={resolveMediaUrl(currentQuestion.imageUrl)}
+                        alt="Hình minh họa câu hỏi"
+                        className="max-h-72 rounded-xl border border-slate-200/80 dark:border-white/10 object-contain bg-stone-50"
+                      />
+                    </div>
+                  )}
                 </div>
 
-                {/* Answer Area: Writing Textarea OR Option Cards (A/B/C/D) */}
-                {isWritingQuestion ? (
+                {/* Answer Area: TRUE_FALSE OR Writing Textarea OR Option Cards (A-J) */}
+                {isTrueFalseQuestion ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {[
+                      { val: 'TRUE', symbol: '✓', label: 'Đúng (对)', activeClass: 'border-emerald-500 bg-emerald-50/90 text-emerald-800 shadow-md shadow-emerald-500/15' },
+                      { val: 'FALSE', symbol: '✗', label: 'Sai (错)', activeClass: 'border-[#C41E3A] bg-primary-50/90 text-[#C41E3A] shadow-md shadow-[#C41E3A]/15' },
+                    ].map((choice) => {
+                      const isSelected = answers[currentQuestion.questionId] === choice.val;
+                      return (
+                        <button
+                          key={choice.val}
+                          type="button"
+                          onClick={() => handleSelectOption(currentQuestion.questionId, choice.val)}
+                          className={`p-5 rounded-2xl border-2 text-left transition-all duration-150 cursor-pointer flex items-center justify-between gap-3 ${
+                            isSelected
+                              ? choice.activeClass
+                              : 'border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#141c26] hover:border-[#C41E3A]/50'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="text-xl font-black">{choice.symbol}</span>
+                            <span className="text-base font-bold">{choice.label}</span>
+                          </div>
+                          {isSelected && <CheckCircle2 className="w-5 h-5 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : isWritingQuestion ? (
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                       Phần trả lời viết (书写)
@@ -643,7 +716,7 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                     {currentQuestion.options.map((opt: any, optIdx: number) => {
                       let letter = String.fromCharCode(65 + optIdx);
                       const optText =
-                        typeof opt === 'string' ? opt : opt.text || opt.content || String(opt);
+                        typeof opt === 'string' ? opt : opt.text || opt.content || '';
                       const optImage = typeof opt === 'object' ? opt.imageUrl || opt.image : null;
                       let optId = letter;
 
@@ -653,8 +726,9 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
                           letter = prefixMatch[1].toUpperCase();
                           optId = letter;
                         }
-                      } else if (opt.id) {
-                        optId = String(opt.id);
+                      } else if (opt.key || opt.id) {
+                        letter = String(opt.key || opt.id).toUpperCase();
+                        optId = letter;
                       }
 
                       const isSelected = answers[currentQuestion.questionId] === optId;
@@ -687,15 +761,17 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
 
                           {optImage ? (
                             <img
-                              src={optImage}
-                              alt={optText}
+                              src={resolveMediaUrl(optImage)}
+                              alt={optText || `Lựa chọn ${letter}`}
                               className="w-full h-36 object-contain rounded-xl bg-white/80"
                             />
                           ) : null}
 
-                          <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
-                            {optText}
-                          </span>
+                          {optText && (
+                            <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 leading-snug whitespace-pre-line">
+                              {optText}
+                            </span>
+                          )}
                         </button>
                       );
                     })}

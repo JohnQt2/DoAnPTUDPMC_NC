@@ -52,7 +52,7 @@ export const ProgressPage: React.FC = () => {
         } else {
           const [prog, rm] = await Promise.all([
             api.get<any>('/users/me/progress').catch(() => null),
-            api.get<any>('/users/roadmap').catch(() => null),
+            api.get<any>('/users/roadmap?optional=1').catch(() => null),
           ]);
           setFallbackProgress(prog);
           setFallbackRoadmap(rm?.roadmap || rm || null);

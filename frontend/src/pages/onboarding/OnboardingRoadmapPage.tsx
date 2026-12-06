@@ -149,7 +149,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
       const forceSurvey = rawHash.includes('mode=survey');
 
       const [roadmapRes, progressRes, profileRes] = await Promise.all([
-        api.get<any>('/users/roadmap').catch(() => null),
+        api.get<any>('/users/roadmap?optional=1').catch(() => null),
         api.get<any>('/users/me/progress').catch(() => null),
         api.get<any>('/users/me').catch(() => null),
       ]);

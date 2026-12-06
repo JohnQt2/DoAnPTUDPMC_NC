@@ -10,6 +10,10 @@
 
 ## ✨ 1. Tính Năng Cốt Lõi
 
+### 🌿 Màn hình giới thiệu cho khách (Guest Landing — `landing`)
+- Thiết kế bàn học ngập nắng tối giản theo tông màu đặc trưng của **Hanzi4U** với thông điệp *"Chinh phục tiếng Trung, bắt đầu từ hôm nay!"*, tập trung trực tiếp vào nút **Bắt đầu học miễn phí** (gỡ bỏ các phần học thử rườm rà và tối ưu bundle nhẹ chỉ ~23 kB).
+- Làm rõ các mốc học liệu chuẩn ngữ âm & từ vựng tiếng Trung: **21 thanh mẫu**, **36 vận mẫu**, **5.000 từ tiếng Trung** và **Giáo trình HSK 1–6**.
+
 ### 🧭 Lộ trình thích ứng & Buổi học hằng ngày (`study`, `user`)
 - Khảo sát trình độ đầu vào, mục tiêu HSK (`HSK 1 → HSK 6`), quỹ thời gian mỗi ngày và hạn mục tiêu để tự động xây dựng chuỗi lộ trình đa cấp.
 - Đóng gói **Buổi học hôm nay** (`#/today`) thành 3 ngăn ưu tiên: **Ôn lại (SRS)** → **Củng cố (bài chưa đạt)** → **Bài mới** vừa khít số phút cam kết.
@@ -23,15 +27,19 @@
 
 ### 🎙️ Học nói & Luyện nói giọng đọc Neural (`learning`)
 - **Học nói (`#/speak-learn`):**
-  1. **Pinyin & 4 Thanh điệu:** Trực quan hóa cao độ âm học $F_0$ (thang ngũ độ Chao), cặp âm tương phản tối thiểu (Minimal Pairs), quy tắc biến điệu (`不`, `一`, thanh 3 + thanh 3).
+  1. **21 Thanh mẫu, 36 Vận mẫu & 4 Thanh điệu:** Trực quan hóa cao độ âm học $F_0$ (thang ngũ độ Chao), cặp âm tương phản tối thiểu (Minimal Pairs), quy tắc biến điệu (`不`, `一`, thanh 3 + thanh 3).
   2. **Học nói theo mẫu (Shadowing):** Ngân hàng **72 câu mẫu** phủ đủ HSK 1–6 theo 6 chủ đề, điều chỉnh tốc độ, chọn giọng đọc và chấm phát âm.
 - **Luyện nói (`#/speak-practice`):** **6 phòng hội thoại 3D nhập vai** theo luồng *Nghe mẫu 2 vai → Đối đáp trực tiếp* (tăng dần từ HSK 1 đến HSK 6).
 - **Giọng đọc tiếng Trung Microsoft Edge Neural TTS (`msedge-tts`):** Endpoint `GET /api/v1/learning/tts` hỗ trợ nhiều giọng nam/nữ (`Yunxi`, `Yunyang`, `Yunjian`, `Xiaoxiao`) với **cache 3 tầng** (RAM backend + ổ đĩa `backend/uploads/tts-cache` + Blob URL trên trình duyệt).
 
-### 📝 Phòng thi thử HSK tuần tự & Sách bài tập CMS (`exam`, `practice`, `assessment`)
+### 📝 Phòng thi thử HSK tuần tự, Ngân hàng câu hỏi & Sách bài tập CMS (`exam`, `practice`, `assessment`)
 - **Mô phỏng thi thật (`#/exams`):** Khóa tuần tự từng phần (Nghe → Đọc → Viết), giới hạn số lượt nghe audio chuẩn thi thật, hỗ trợ nhóm câu hỏi ghép nối (`ExamQuestionGroup`), đáp án & lời giải thích dài nhiều dòng, bảo toàn trạng thái khi F5, quy trình soạn đề Draft/Publish cho Giáo viên & Admin.
+- **Ngân hàng câu hỏi & Bộ câu hỏi CMS (`#/admin/questions`):**
+  - Trình biên soạn toàn diện (`QuestionBankEditor.tsx`) tương đương Quản lý Đề thi thử HSK (không yêu cầu mã đề thi): chia phần Nghe / Đọc / Viết có thời gian độc lập, tải lên audio toàn phần & audio/hình ảnh từng câu (có tiến độ %, nghe thử, hủy/xóa), ảnh minh họa riêng cho từng phương án `A–J`.
+  - Hỗ trợ đủ dạng câu hỏi `Đúng/Sai (对/错)`, `Trắc nghiệm (2–10 lựa chọn)`, `Viết: Sắp xếp/Điền từ`, `Viết: Đoạn văn/Tự luận`, `Câu mẫu (例如)` không tính điểm, **Nhóm ghép nối (A–F)** (`MATCHING_IMAGE`, `MATCHING_TEXT`, `FILL_BLANK`), nhân bản/đảo thứ tự, trộn khối câu hỏi & trộn đáp án, **Xem Demo** mô phỏng trực tiếp và **Lưu nháp / Xuất bản** (`/api/v1/assessment/question-sets`).
+  - Đồng bộ trực tiếp sang phòng làm bài & kết quả chi tiết của học viên (`TestPage`, `TestResultPage`) với đầy đủ hình ảnh, audio, câu mẫu và lời giải nhiều dòng.
 - **Luyện tập Sách bài tập HSK 1–6 (`#/practice`):** **27 bộ bài tập** với CMS quản lý phiên bản (Draft → In Review → Published), phân công biên tập viên, kiểm duyệt và toàn bộ audio/hình ảnh phát từ **Cloudflare R2**.
-- **Đánh giá & Chống gian lận (`assessment`):** Snapshot câu hỏi tại thời điểm bắt đầu làm bài, `Idempotency-Key` chống nộp trùng, chấm điểm trong Prisma Transaction nguyên tử.
+- **Đánh giá & Chống gian lận (`assessment`):** Snapshot câu hỏi tại thời điểm bắt đầu làm bài, `Idempotency-Key` chống nộp trùng, chấm điểm trong Prisma Transaction nguyên tử (tự động bỏ qua câu mẫu và chuẩn hóa đa định dạng đáp án).
 
 ### 🧠 Ôn tập ngắt quãng SM-2 & Bảo mật tài khoản (`srs`, `auth`)
 - **SuperMemo-2 (SM-2):** Flashcard từ vựng tự tính `repetitions`, `ease_factor`, `interval_days`, `next_review_at` theo 4 mức (*Lại / Khó / Tốt / Dễ*).
@@ -72,7 +80,7 @@ DoAnPTUDPMC_NC/
 │       │   ├── curriculum/             # Khóa học, Unit, Bài học, Tách chặng, Auto-Quiz 295 bài, Tách chữ Hán đơn
 │       │   ├── content/                # API kho học liệu nguyên tử (Vocabulary, Grammar, Hanzi, Dialogue)
 │       │   ├── learning/               # Pinyin, Thanh điệu F0, Chữ Hán, Microsoft Neural TTS cache
-│       │   ├── assessment/             # Ngân hàng câu hỏi, Snapshot, Idempotency-Key, Mở khóa ≥ 80%
+│       │   ├── assessment/             # Ngân hàng câu hỏi & Bộ câu hỏi (question-payload.helper), Snapshot, Idempotency-Key, Mở khóa ≥ 80%
 │       │   ├── srs/                    # Lặp lại ngắt quãng SuperMemo-2 (SM-2)
 │       │   ├── study/                  # Buổi học thích ứng theo quỹ phút, Nhật ký học hằng ngày, BXH
 │       │   ├── exam/                   # Hệ thống thi thử HSK tuần tự theo phần, QuestionGroup, Review kết quả
@@ -89,7 +97,7 @@ DoAnPTUDPMC_NC/
 │       ├── hooks/                      # useStudyTimeTracker (đếm thời gian học thực tế)
 │       ├── lib/                        # API client (Silent Refresh), studyApi, chineseTts, cache, motionPresets
 │       └── pages/                      # landing, auth, onboarding, today, courses, lessons, learning,
-│                                       # practice, exam, test, srs, leaderboard, profile, admin
+│                                       # practice, exam, test, srs, leaderboard, profile, admin (AdminCMSPage, QuestionBankEditor)
 ├── deploy/                             # Cấu hình VPS Ubuntu: setup-vps.sh, nginx-hanzi4u.conf, hanzi4u-api.service
 ├── Jenkinsfile                         # Pipeline CI/CD tự động build, sync DB, seed từ R2 & deploy
 ├── docker-compose.yml                  # Cấu hình container phát triển
@@ -194,8 +202,8 @@ npx --prefix backend tsx backend/src/test/integration.test.ts
 
 | Vai trò | Email | Mật khẩu mẫu (Seed) | Quyền hạn chính |
 |---|---|---|---|
-| **Admin** | `admin@chinaeasy.vn` | `123456` | Toàn quyền quản trị hệ thống, RBAC, khóa học, đề thi, duyệt bài tập |
-| **Content Editor** | `editor@chinaeasy.vn` | `123456` | Soạn thảo khóa học, bài học, đề thi thử và phiên bản Sách bài tập |
+| **Admin** | `admin@chinaeasy.vn` | `123456` | Toàn quyền quản trị hệ thống, RBAC, khóa học, ngân hàng câu hỏi/bộ câu hỏi, đề thi, duyệt bài tập |
+| **Content Editor** | `editor@chinaeasy.vn` | `123456` | Soạn thảo khóa học, bài học, ngân hàng câu hỏi/bộ câu hỏi, đề thi thử và phiên bản Sách bài tập |
 | **Student** | `student@chinaeasy.vn` | `123456` | Học theo lộ trình/buổi học, học nói, luyện nói 3D, thi thử, luyện tập & SRS |
 
 ---

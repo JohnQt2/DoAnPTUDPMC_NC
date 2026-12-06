@@ -394,7 +394,11 @@ const AppContent: React.FC = () => {
             sidebarCollapsed ? 'lg:pl-[6.25rem]' : 'lg:pl-[17.25rem]'
           } min-h-screen w-full min-w-0 flex-1 flex flex-col transition-[padding] duration-300 ease-out`}
         >
-          <main className="w-full min-w-0 flex-1 overflow-x-clip pb-16">
+          <main
+            className={`w-full min-w-0 flex-1 ${
+              isExamManager ? 'h-screen overflow-hidden pb-0' : 'overflow-x-clip pb-16'
+            }`}
+          >
             <PageTransition
               routeKey={
                 isAdminProfile

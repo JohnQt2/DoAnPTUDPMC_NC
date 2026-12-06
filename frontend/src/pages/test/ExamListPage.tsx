@@ -8,6 +8,7 @@ import {
   exitExamFullscreen,
   lockExamEscapeKey,
   unlockExamEscapeKey,
+  mergeLegacyChineseAndPinyin,
 } from '../exam/exam-helpers';
 import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from '../exam/components/ExamChineseText';
 import { useAuth } from '../../context/AuthContext';
@@ -138,8 +139,10 @@ interface AttemptDetailData {
 }
 
 const HSK_LEVELS = ['HSK1', 'HSK2', 'HSK3', 'HSK4', 'HSK5', 'HSK6'] as const;
+const HSK_FILTER_TABS = ['ALL', ...HSK_LEVELS] as const;
 
 const LEVEL_GRADIENTS: Record<string, string> = {
+  ALL: 'from-[#1C1917] to-[#44403C]',
   HSK1: 'from-[#D97706] to-[#B45309]',
   HSK2: 'from-[#157A57] to-[#116145]',
   HSK3: 'from-[#D95B18] to-[#B4460E]',
@@ -169,12 +172,13 @@ function readModeFromHash(fallback: 'MOCK_EXAM' | 'WORKBOOK' | null): 'MOCK_EXAM
 }
 
 function readLevelFromHash(): string {
-  if (typeof window === 'undefined') return 'HSK1';
+  if (typeof window === 'undefined') return 'ALL';
   const raw = window.location.hash || '';
-  if (!raw.includes('?')) return 'HSK1';
+  if (!raw.includes('?')) return 'ALL';
   const lvl = new URLSearchParams(raw.split('?')[1]).get('level')?.toUpperCase().replace(/\s+/g, '');
+  if (lvl === 'ALL') return 'ALL';
   if (lvl && (HSK_LEVELS as readonly string[]).includes(lvl)) return lvl;
-  return 'HSK1';
+  return 'ALL';
 }
 
 function formatDateTime(iso?: string | null): string {
@@ -309,9 +313,9 @@ function normalizeAttemptDetail(raw: any): AttemptDetailData | null {
           user_answer: (q?.user_answer ?? q?.userAnswer ?? selOpt?.label ?? null) as string | null,
           correct_answer: (q?.correct_answer ?? q?.correctAnswer ?? corrOpt?.label ?? null) as string | null,
           selected_label: selOpt?.label ?? q?.user_answer ?? q?.userAnswer ?? null,
-          selected_option_text: selOpt?.text || selOpt?.pinyin || null,
+          selected_option_text: selOpt ? (mergeLegacyChineseAndPinyin(selOpt.text, selOpt.pinyin).trim() || null) : null,
           correct_label: corrOpt?.label ?? q?.correct_answer ?? q?.correctAnswer ?? null,
-          correct_option_text: corrOpt?.text || corrOpt?.pinyin || null,
+          correct_option_text: corrOpt ? (mergeLegacyChineseAndPinyin(corrOpt.text, corrOpt.pinyin).trim() || null) : null,
           sample_answer: q?.sample_answer ?? null,
           explanation: q?.explanation ?? null,
           is_correct: Boolean(q?.is_correct ?? q?.isCorrect),
@@ -681,8 +685,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredExamItems = useMemo(() => {
-    return examItems.filter((ex) => {
-      if (normalizeHskLevel(ex.hsk_level) !== selectedLevel.toUpperCase()) return false;
+    const items = examItems.filter((ex) => {
+      if (selectedLevel !== 'ALL' && normalizeHskLevel(ex.hsk_level) !== selectedLevel.toUpperCase()) {
+        return false;
+      }
       if (!normalizedQuery) return true;
       return (
         (ex.title || '').toLowerCase().includes(normalizedQuery) ||
@@ -690,12 +696,19 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         (ex.description || '').toLowerCase().includes(normalizedQuery)
       );
     });
+    return items.sort((a, b) => {
+      const lvlA = parseInt(normalizeHskLevel(a.hsk_level).replace(/\D/g, ''), 10) || 1;
+      const lvlB = parseInt(normalizeHskLevel(b.hsk_level).replace(/\D/g, ''), 10) || 1;
+      return lvlA - lvlB;
+    });
   }, [examItems, selectedLevel, normalizedQuery]);
 
   const filteredLegacyTests = useMemo(() => {
     const base = section === 'MOCK_EXAM' ? legacyMockTests : workbookTests;
     return base.filter((t) => {
-      if ((t.level || '').toUpperCase() !== selectedLevel.toUpperCase()) return false;
+      if (selectedLevel !== 'ALL' && (t.level || '').toUpperCase() !== selectedLevel.toUpperCase()) {
+        return false;
+      }
       if (!normalizedQuery) return true;
       return (t.title || '').toLowerCase().includes(normalizedQuery);
     });
@@ -703,6 +716,11 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
 
   const getLevelCount = (lvl: string) => {
     const upper = lvl.toUpperCase();
+    if (upper === 'ALL') {
+      return section === 'MOCK_EXAM'
+        ? examItems.length + legacyMockTests.length
+        : workbookTests.length;
+    }
     if (section === 'MOCK_EXAM') {
       const examCount = examItems.filter((ex) => normalizeHskLevel(ex.hsk_level) === upper).length;
       const legacyCount = legacyMockTests.filter((t) => (t.level || '').toUpperCase() === upper).length;
@@ -931,23 +949,24 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         </div>
       </motion.div>
 
-      {/* HSK 1–6 Level Pills + Quick Code/Title Search */}
+      {/* Tất cả + HSK 1–6 Level Pills + Quick Code/Title Search */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.44, delay: 0.08, ease: CALM_EASE }}
         className="flex flex-col md:flex-row md:items-center justify-between gap-3"
       >
-        <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl glass-light w-full sm:w-fit">
-          {HSK_LEVELS.map((lvl) => {
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl glass-light w-full sm:w-fit">
+          {HSK_FILTER_TABS.map((lvl) => {
             const active = selectedLevel === lvl;
             const countInLevel = getLevelCount(lvl);
+            const tabLabel = lvl === 'ALL' ? 'Tất cả' : lvl.replace('HSK', 'HSK ');
             return (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => setSelectedLevel(lvl)}
-                className={`relative px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-center whitespace-nowrap transition-colors cursor-pointer ${active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
+                className={`relative px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-center whitespace-nowrap transition-colors cursor-pointer ${active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
                   }`}
               >
                 {active && (
@@ -958,7 +977,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                   />
                 )}
                 <span className="relative z-10">
-                  {lvl.replace('HSK', 'HSK ')}{' '}
+                  {tabLabel}{' '}
                   <span className={active ? 'opacity-90' : 'opacity-50'}>({countInLevel})</span>
                 </span>
               </button>
@@ -994,8 +1013,10 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
           <FileText className="w-10 h-10 text-slate-300 mx-auto" />
           <p className="text-sm font-bold text-slate-700">
             {searchQuery
-              ? `Không tìm thấy đề phù hợp với "${searchQuery}" ở cấp độ ${selectedLevel.replace('HSK', 'HSK ')}.`
-              : `Chưa có bộ đề cho ${selectedLevel.replace('HSK', 'HSK ')} trong phân khu này.`}
+              ? `Không tìm thấy đề phù hợp với "${searchQuery}"${selectedLevel === 'ALL' ? '.' : ` ở cấp độ ${selectedLevel.replace('HSK', 'HSK ')}.`}`
+              : selectedLevel === 'ALL'
+                ? 'Chưa có bộ đề nào trong phân khu này.'
+                : `Chưa có bộ đề cho ${selectedLevel.replace('HSK', 'HSK ')} trong phân khu này.`}
           </p>
           {searchQuery && (
             <button
@@ -1003,7 +1024,9 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
               onClick={() => setSearchQuery('')}
               className="text-xs font-bold text-[#C41E3A] hover:underline cursor-pointer"
             >
-              Hiển thị tất cả đề {selectedLevel.replace('HSK', 'HSK ')}
+              {selectedLevel === 'ALL'
+                ? 'Hiển thị tất cả đề'
+                : `Hiển thị tất cả đề ${selectedLevel.replace('HSK', 'HSK ')}`}
             </button>
           )}
         </GlassCard>
@@ -1021,6 +1044,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             {isMockSection &&
               filteredExamItems.map((ex, exIdx) => {
                 const lvlKey = normalizeHskLevel(ex.hsk_level);
+                const lvlShort = `H${lvlKey.replace(/\D/g, '') || '1'}`;
                 const lvlGrad = LEVEL_GRADIENTS[lvlKey] || LEVEL_GRADIENTS.HSK1;
                 const uniqueSkills = Array.from(new Set(ex.section_types || []));
 
@@ -1040,11 +1064,18 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                     >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad}`}
-                        >
-                          {ex.code} • {lvlKey.replace('HSK', 'HSK ')}
-                        </span>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-7 h-7 rounded-lg text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad} flex items-center justify-center shrink-0 shadow-xs`}
+                          >
+                            {lvlShort}
+                          </span>
+                          <span
+                            className={`px-3 py-1 rounded-full text-[11px] font-black text-white bg-gradient-to-r ${lvlGrad}`}
+                          >
+                            {ex.code} • {lvlKey.replace('HSK', 'HSK ')}
+                          </span>
+                        </div>
 
                         {ex.user_best_score !== null && (
                           <span
@@ -1493,12 +1524,12 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                               />
                             )}
 
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs pl-6">
+                            <div className="flex flex-wrap items-start gap-x-4 gap-y-1 text-xs pl-6">
                               <span className="text-slate-600">
                                 Bạn chọn:{' '}
                                 <strong
                                   style={EXAM_CHINESE_FONT_STYLE}
-                                  className={q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}
+                                  className={`whitespace-pre-line break-words ${q.is_correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}`}
                                 >
                                   {q.group_id && q.selected_label
                                     ? `${q.selected_label}${q.selected_option_text ? ` (${q.selected_option_text})` : ''}`
@@ -1510,7 +1541,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                                   Đáp án chuẩn:{' '}
                                   <strong
                                     style={EXAM_CHINESE_FONT_STYLE}
-                                    className="text-emerald-700 dark:text-emerald-300"
+                                    className="whitespace-pre-line break-words text-emerald-700 dark:text-emerald-300"
                                   >
                                     {q.group_id && q.correct_label
                                       ? `${q.correct_label}${q.correct_option_text ? ` (${q.correct_option_text})` : ''}`
@@ -1521,8 +1552,14 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                             </div>
 
                             {q.explanation && (
-                              <div className="text-[11px] text-slate-500 pl-6 leading-[1.75]">
-                                Giải thích: <ExamChineseText text={q.explanation} />
+                              <div className="ml-6 mt-1.5 p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/60 text-xs text-slate-700 dark:text-slate-200">
+                                <span className="font-bold text-amber-900 dark:text-amber-300 block mb-0.5">
+                                  💡 Giải thích:
+                                </span>
+                                <ExamChineseText
+                                  text={q.explanation}
+                                  className="whitespace-pre-line break-words leading-relaxed"
+                                />
                               </div>
                             )}
 

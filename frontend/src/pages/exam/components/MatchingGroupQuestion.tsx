@@ -11,7 +11,7 @@ import {
 import { resolveMediaUrl } from '../../../lib/api';
 import { ExamChineseText } from './ExamChineseText';
 import { ListeningAudioPlayer } from './ListeningAudioPlayer';
-import { QuestionGroupItem, SharedOptionItem } from '../exam-helpers';
+import { QuestionGroupItem, SharedOptionItem, shouldRenderSeparatePinyin } from '../exam-helpers';
 
 export interface MatchingChildQuestion {
   id: number;
@@ -197,19 +197,19 @@ export const MatchingGroupQuestion: React.FC<MatchingGroupQuestionProps> = ({
             )}
 
             {(opt.text || opt.pinyin) && (
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {opt.text && (
                   <ExamChineseText
                     as="p"
                     text={opt.text}
-                    className="text-sm font-medium text-slate-900"
+                    className="text-sm font-medium text-slate-900 whitespace-pre-line break-words leading-relaxed"
                   />
                 )}
-                {opt.pinyin && (
+                {shouldRenderSeparatePinyin(opt.text, opt.pinyin) && (
                   <ExamChineseText
                     as="p"
                     text={opt.pinyin}
-                    className="text-xs text-slate-500"
+                    className="text-xs text-slate-500 whitespace-pre-line break-words leading-relaxed"
                   />
                 )}
               </div>
@@ -317,14 +317,14 @@ export const MatchingGroupQuestion: React.FC<MatchingGroupQuestionProps> = ({
                   <ExamChineseText
                     as="p"
                     text={group.example.prompt_text}
-                    className="text-sm font-medium text-slate-900"
+                    className="text-sm font-medium text-slate-900 whitespace-pre-line break-words"
                   />
                 )}
-                {group.example.pinyin && (
+                {shouldRenderSeparatePinyin(group.example.prompt_text, group.example.pinyin) && (
                   <ExamChineseText
                     as="p"
                     text={group.example.pinyin}
-                    className="text-xs text-slate-600"
+                    className="text-xs text-slate-600 whitespace-pre-line break-words"
                   />
                 )}
               </div>
@@ -471,8 +471,12 @@ export const MatchingGroupQuestion: React.FC<MatchingGroupQuestionProps> = ({
                 </div>
 
                 {(mode === 'demo' || mode === 'review') && q.explanation && (
-                  <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200/70 text-xs text-amber-950 leading-[1.75]">
-                    <strong>💡 Giải thích:</strong> <ExamChineseText text={q.explanation} />
+                  <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/70 text-xs text-amber-950">
+                    <strong className="block mb-1">💡 Giải thích:</strong>
+                    <ExamChineseText
+                      text={q.explanation}
+                      className="whitespace-pre-line break-words leading-relaxed"
+                    />
                   </div>
                 )}
               </div>

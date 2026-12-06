@@ -28,7 +28,7 @@ export const practiceAdminApi = {
     options?: { signal?: AbortSignal }
   ) => api.get<PracticeCollectionFacetedSummary>(`${ADMIN_PRACTICE_BASE}/collections/summary`, { params, ...options }),
 
-  listLevels: () => api.get<PracticeLevelOption[]>('/practice/levels'),
+  listLevels: () => api.get<PracticeLevelOption[]>(`${ADMIN_PRACTICE_BASE}/levels`),
 
   listAssignableUsers: (params: {
     role: 'ADMIN' | 'CONTENT_EDITOR';

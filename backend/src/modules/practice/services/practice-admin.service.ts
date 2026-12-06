@@ -40,8 +40,25 @@ import {
   mapExerciseSetDetail,
   mapQuestionDetail,
 } from '../practice.mapper';
+import { ensureDefaultPracticeLevels } from '../utils/practice-levels.helper';
 
 export class PracticeAdminService {
+  async listLevels() {
+    await ensureDefaultPracticeLevels(prisma);
+    return prisma.practiceLevel.findMany({
+      orderBy: { sortOrder: 'asc' },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        description: true,
+        sortOrder: true,
+        status: true,
+        isPublished: true,
+        createdAt: true,
+      },
+    });
+  }
   private redactQuestionAuditValue(targetEntity: string, value: any) {
     if (
       targetEntity !== 'PracticeQuestion' ||

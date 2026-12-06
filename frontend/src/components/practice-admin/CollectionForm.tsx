@@ -393,7 +393,7 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
               >
                 <span>
-                  {levelsError || 'Chưa tải được danh sách cấp độ HSK từ máy chủ.'}
+                  {levelsError || 'Máy chủ chưa có dữ liệu cấp độ HSK (0 bản ghi)'}
                 </span>
                 <button
                   type="button"

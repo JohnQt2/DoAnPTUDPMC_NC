@@ -35,8 +35,17 @@ export class PracticeAdminController {
   }
 
   // ==========================================
-  // Collections
+  // Levels & Collections
   // ==========================================
+
+  listLevels = async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await practiceAdminService.listLevels();
+      res.json({ success: true, data: result });
+    } catch (err) {
+      next(err);
+    }
+  };
 
   listCollections = async (req: Request, res: Response, next: NextFunction) => {
     try {

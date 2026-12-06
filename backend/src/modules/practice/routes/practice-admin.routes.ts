@@ -20,8 +20,9 @@ const router = Router();
 router.use(authenticate, authorize('ADMIN', 'CONTENT_EDITOR'));
 
 // ==========================================
-// 1. COLLECTIONS
+// 1. LEVELS & COLLECTIONS
 // ==========================================
+router.get('/levels', practiceAdminController.listLevels);
 router.get('/collections', practiceAdminController.listCollections);
 router.get('/collections/summary', practiceAdminController.getCollectionsSummary);
 router.post('/collections', practiceAdminController.createCollection);

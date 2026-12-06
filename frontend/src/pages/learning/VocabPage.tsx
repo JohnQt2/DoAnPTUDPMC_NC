@@ -303,21 +303,21 @@ export const VocabPage: React.FC<{
   }, []);
 
   const tabs = [
-    { id: "bank" as const, label: "Kho HSK 1–6", icon: Library },
-    { id: "srs" as const, label: "Ôn thẻ nhớ", icon: BookOpen },
-    { id: "writing" as const, label: "Tập viết Hán tự", icon: PenTool },
+    { id: "bank" as const, label: "Kho HSK 1–6", mobileLabel: "Kho HSK", icon: Library },
+    { id: "srs" as const, label: "Ôn thẻ nhớ", mobileLabel: "Ôn thẻ nhớ", icon: BookOpen },
+    { id: "writing" as const, label: "Tập viết Hán tự", mobileLabel: "Tập viết", icon: PenTool },
   ];
 
   return (
-    <div className="max-w-6xl mx-auto pt-7 pb-14 px-4 sm:px-6 space-y-6">
-      {/* Header & Clean Non-Scrolling Liquid Glass Capsule (Kept clean & steady as original) */}
+    <div className="w-full min-w-0 max-w-6xl mx-auto pt-6 sm:pt-7 pb-14 px-4 sm:px-6 space-y-6">
+      {/* Header & Clean Non-Scrolling Liquid Glass Capsule */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1C1917]/10">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#1C1917] flex items-center gap-2.5">
             <span className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C41E3A] to-[#A51730] text-white flex items-center justify-center shadow-md shadow-[#C41E3A]/20 shrink-0">
               <Library className="w-5 h-5" />
             </span>
-            <span>Từ vựng & Chữ Hán HSK 1–6</span>
+            <span className="min-w-0">Từ vựng &amp; Chữ Hán HSK 1–6</span>
           </h1>
           <p className="text-sm text-[#57534E] mt-1">
             Tra cứu từ vựng HSK 1–6 theo cấp độ, ôn thẻ nhớ và luyện viết chữ
@@ -325,8 +325,8 @@ export const VocabPage: React.FC<{
           </p>
         </div>
 
-        {/* Clean Liquid Capsule — Mobile horizontal scroll safe, ZERO scrollbars */}
-        <div className="inline-flex items-center gap-1 p-1.5 rounded-full glass-light self-start max-w-full overflow-x-auto no-scrollbar shrink-0">
+        {/* Clean Liquid Capsule — Full 3-column grid on mobile, capsule on sm+ */}
+        <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex items-center gap-1 p-1.5 rounded-2xl sm:rounded-full glass-light shrink-0">
           {tabs.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -335,7 +335,7 @@ export const VocabPage: React.FC<{
                 key={item.id}
                 type="button"
                 onClick={() => startTransition(() => setTab(item.id))}
-                className={`relative flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                className={`relative flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 rounded-xl sm:rounded-full text-[11.5px] sm:text-[13px] font-bold whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   active ? "text-white" : "text-[#57534E] hover:text-[#1C1917]"
                 }`}
               >
@@ -343,11 +343,12 @@ export const VocabPage: React.FC<{
                   <motion.span
                     layoutId="vocab-liquid-tab"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-[#C41E3A] shadow-sm shadow-[#C41E3A]/25"
+                    className="absolute inset-0 rounded-xl sm:rounded-full bg-[#C41E3A] shadow-sm shadow-[#C41E3A]/25"
                   />
                 )}
                 <Icon className="relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="relative z-10">{item.label}</span>
+                <span className="relative z-10 sm:hidden">{item.mobileLabel}</span>
+                <span className="relative z-10 hidden sm:inline">{item.label}</span>
               </button>
             );
           })}
@@ -356,14 +357,14 @@ export const VocabPage: React.FC<{
 
       {/* Tab Body — Instant SWR cached, zero skeleton frame flash, element-level entrance */}
       {tab === "bank" && (
-        <div className="space-y-6">
+        <div className="space-y-6 min-w-0">
           <GlassCard
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.36, ease: CALM_EASE }}
-            className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[26px]"
+            className="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 rounded-[26px]"
           >
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5 w-full md:w-auto">
               {(
                 ["ALL", "HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"] as const
               ).map((lvl) => {
@@ -373,7 +374,7 @@ export const VocabPage: React.FC<{
                     key={lvl}
                     type="button"
                     onClick={() => startTransition(() => setLevelFilter(lvl))}
-                    className={`px-3.5 py-2 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer whitespace-nowrap border ${
+                    className={`px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-bold text-center transition-colors duration-200 cursor-pointer whitespace-nowrap border ${
                       active
                         ? `bg-gradient-to-r ${LEVEL_COLORS[lvl]} text-white border-transparent shadow-sm`
                         : "bg-white/75 hover:bg-white text-[#57534E] hover:text-[#1C1917] border-[#1C1917]/10"
@@ -385,8 +386,8 @@ export const VocabPage: React.FC<{
               })}
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="relative flex-1 md:w-64">
+            <div className="flex items-center gap-2.5 sm:gap-3 w-full md:w-auto min-w-0">
+              <div className="relative flex-1 min-w-0 md:w-64">
                 <Search className="pointer-events-none w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                 <input
                   type="text"
@@ -396,11 +397,11 @@ export const VocabPage: React.FC<{
                   className="w-full pl-10 pr-4 py-2 rounded-full bg-white/70 focus:bg-white border border-white/85 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-rose-300 transition-colors"
                 />
               </div>
-                <span className="px-3.5 py-2 rounded-full bg-rose-100/75 border border-white text-rose-700 text-xs font-mono font-extrabold shrink-0">
-                  <NumberTicker value={vocabList.length} suffix=" từ" />
-                </span>
-              </div>
-            </GlassCard>
+              <span className="px-3 sm:px-3.5 py-2 rounded-full bg-rose-100/75 border border-white text-rose-700 text-xs font-mono font-extrabold shrink-0 whitespace-nowrap">
+                <NumberTicker value={vocabList.length} suffix=" từ" />
+              </span>
+            </div>
+          </GlassCard>
 
           {loadingBank ? null : visibleVocab.length === 0 ? (
             <GlassCard

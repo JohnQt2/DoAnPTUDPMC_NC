@@ -198,7 +198,7 @@ export const SrsReviewPage: React.FC = () => {
   const progressPct = cards.length > 0 ? Math.round(((currentIdx + 1) / cards.length) * 100) : 0;
 
   return (
-    <div className="max-w-xl mx-auto py-6 px-4 sm:px-6 space-y-6">
+    <div className="w-full min-w-0 max-w-xl mx-auto py-3 sm:py-6 px-0 sm:px-4 space-y-6">
       {/* Header & Review Stats */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">

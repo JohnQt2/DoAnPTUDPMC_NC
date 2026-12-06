@@ -109,7 +109,7 @@ export const CharacterPracticePage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-6 px-4 sm:px-6 space-y-6">
+    <div className="w-full min-w-0 max-w-6xl mx-auto py-3 sm:py-6 px-0 sm:px-2 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="space-y-1.5">
           <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900">

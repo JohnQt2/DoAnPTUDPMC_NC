@@ -9,7 +9,7 @@ export const SpeakingPracticePage: React.FC = () => {
   useStudyTimeTracker('SPEAKING');
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 space-y-6">
+    <div className="w-full min-w-0 max-w-6xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-6">
       {/* Focused Header for Dialogue Rooms */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}

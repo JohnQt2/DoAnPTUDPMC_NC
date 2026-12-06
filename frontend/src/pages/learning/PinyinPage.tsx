@@ -405,28 +405,28 @@ export const PinyinPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 space-y-7">
+    <div className="w-full min-w-0 max-w-6xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-6 sm:space-y-7">
       {/* Warm Porcelain & Crimson Frosted Hero Header */}
       <motion.div
         initial={{ opacity: 0, y: 10, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.44, ease: CALM_EASE }}
-        className="relative overflow-hidden rounded-[28px] p-6 sm:p-8 bg-gradient-to-br from-[#FCFBF8]/95 via-[#FBF4E7]/92 to-[#F9ECEE]/90 dark:from-[#1B1316] dark:via-[#221519] dark:to-[#1C1215] border border-[#C41E3A]/15 backdrop-blur-md shadow-[0_14px_38px_-14px_rgba(28,25,23,0.12),inset_0_1.5px_1px_rgba(255,255,255,0.96)]"
+        className="relative overflow-hidden rounded-[28px] p-5 sm:p-8 bg-gradient-to-br from-[#FCFBF8]/95 via-[#FBF4E7]/92 to-[#F9ECEE]/90 dark:from-[#1B1316] dark:via-[#221519] dark:to-[#1C1215] border border-[#C41E3A]/15 backdrop-blur-md shadow-[0_14px_38px_-14px_rgba(28,25,23,0.12),inset_0_1.5px_1px_rgba(255,255,255,0.96)]"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 border border-[#C41E3A]/15 text-xs font-extrabold uppercase tracking-wider text-[#C41E3A] dark:text-rose-300">
-              <Languages className="w-3.5 h-3.5 text-[#D4A017]" />
-              Học nói nền tảng • Pinyin & Đọc câu mẫu HSK 1–6
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 border border-[#C41E3A]/15 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#C41E3A] dark:text-rose-300">
+              <Languages className="w-3.5 h-3.5 text-[#D4A017] shrink-0" />
+              <span>Học nói nền tảng • Pinyin &amp; Đọc câu mẫu HSK 1–6</span>
             </span>
             <h1 className="text-2xl sm:text-4xl font-display font-extrabold text-[#1C1917] dark:text-white tracking-tight">
-              Học nói & Phát âm chuẩn
+              Học nói &amp; Phát âm chuẩn
             </h1>
             <p className="text-sm text-[#57534E] dark:text-stone-300 leading-relaxed">
-              Bắt đầu từ <strong className="text-[#1C1917] dark:text-white">63 âm Pinyin & 4 thanh điệu</strong>, sau đó luyện <strong className="text-[#1C1917] dark:text-white">72 câu nói theo mẫu</strong> phủ đủ 6 cấp độ HSK theo từng chủ đề.
+              Bắt đầu từ <strong className="text-[#1C1917] dark:text-white">63 âm Pinyin &amp; 4 thanh điệu</strong>, sau đó luyện <strong className="text-[#1C1917] dark:text-white">72 câu nói theo mẫu</strong> phủ đủ 6 cấp độ HSK theo từng chủ đề.
             </p>
           </div>
-          <ShimmerButton href="#/speak-practice" className="shrink-0">
+          <ShimmerButton href="#/speak-practice" className="shrink-0 w-full sm:w-auto justify-center">
             <Mic className="w-4 h-4" />
             <span>Sang Phòng hội thoại</span>
             <ArrowRight className="w-4 h-4" />
@@ -461,10 +461,10 @@ export const PinyinPage: React.FC = () => {
           </span>
           <div className="min-w-0">
             <span className="text-sm sm:text-base font-display font-extrabold block">
-              1. Pinyin & 4 Thanh điệu
+              1. Pinyin &amp; 4 Thanh điệu
             </span>
             <p
-              className={`text-xs mt-0.5 truncate ${
+              className={`text-xs mt-0.5 line-clamp-2 leading-snug ${
                 learnSection === 'PINYIN' ? 'text-white/85' : 'text-[#57534E] dark:text-stone-400'
               }`}
             >
@@ -496,11 +496,11 @@ export const PinyinPage: React.FC = () => {
               2. Học nói theo mẫu (HSK 1–6)
             </span>
             <p
-              className={`text-xs mt-0.5 truncate ${
+              className={`text-xs mt-0.5 line-clamp-2 leading-snug ${
                 learnSection === 'SHADOWING' ? 'text-white/85' : 'text-[#57534E] dark:text-stone-400'
               }`}
             >
-              72 câu chuẩn · 6 cấp độ × 6 chủ đề · giọng Neural & chấm âm
+              72 câu chuẩn · 6 cấp độ × 6 chủ đề · giọng Neural &amp; chấm âm
             </p>
           </div>
         </button>
@@ -515,7 +515,7 @@ export const PinyinPage: React.FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.46, delay: 0.1, ease: CALM_EASE }}
-            className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl glass-light w-fit mx-auto"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl glass-light w-full sm:w-fit mx-auto"
           >
         {tabs.map((t) => {
           const Icon = t.icon;
@@ -525,7 +525,7 @@ export const PinyinPage: React.FC = () => {
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
+              className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer ${
                 active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
               }`}
             >

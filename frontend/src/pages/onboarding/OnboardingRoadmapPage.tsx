@@ -336,7 +336,7 @@ export const OnboardingRoadmapPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="w-full min-w-0 max-w-4xl mx-auto py-7 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>

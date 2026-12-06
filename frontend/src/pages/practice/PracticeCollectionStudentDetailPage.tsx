@@ -189,7 +189,7 @@ export const PracticeCollectionStudentDetailPage: React.FC<Props> = ({ collectio
   const collectionProgressPercent = totalSets > 0 ? Math.round((completedSets / totalSets) * 100) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto py-6 px-4 sm:px-6 space-y-6">
+    <div className="w-full min-w-0 max-w-4xl mx-auto py-6 px-4 sm:px-6 space-y-6">
       {/* Back button */}
       <div>
         <a

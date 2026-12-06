@@ -13,11 +13,11 @@ export const HskLevelTabs: React.FC<HskLevelTabsProps> = ({
   counts,
 }) => {
   return (
-    <nav aria-label="Chọn cấp độ HSK" className="w-full">
+    <nav aria-label="Chọn cấp độ HSK" className="w-full min-w-0">
       <div
         role="tablist"
         aria-label="Cấp độ HSK 1 đến HSK 6"
-        className="inline-flex max-w-full items-center gap-1 overflow-x-auto no-scrollbar rounded-2xl border border-[var(--practice-border)] bg-[var(--practice-surface)] p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto max-w-full items-center gap-1.5 sm:gap-1 rounded-2xl border border-[var(--practice-border)] bg-[var(--practice-surface)] p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
       >
         {HSK_LEVELS.map((lvl) => {
           const isActive = selectedLevel.toUpperCase() === lvl;
@@ -31,7 +31,7 @@ export const HskLevelTabs: React.FC<HskLevelTabsProps> = ({
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelectLevel(lvl)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--practice-primary)] motion-reduce:transition-none ${
+              className={`inline-flex w-full sm:w-auto shrink-0 items-center justify-center sm:justify-start gap-1.5 sm:gap-2 rounded-xl px-2.5 sm:px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--practice-primary)] motion-reduce:transition-none ${
                 isActive
                   ? 'bg-[var(--practice-primary)] text-white shadow-sm'
                   : 'bg-transparent text-[var(--practice-text-secondary)] hover:bg-[var(--practice-primary-soft)] hover:text-[var(--practice-primary)] dark:text-slate-300 dark:hover:bg-rose-950/40 dark:hover:text-rose-300'

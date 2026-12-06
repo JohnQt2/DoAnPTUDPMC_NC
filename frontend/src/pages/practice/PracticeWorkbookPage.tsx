@@ -294,7 +294,7 @@ export const PracticeWorkbookPage: React.FC = () => {
   const safeCategory = normalizeWorkbookCategory(selectedCategory);
 
   return (
-    <div className="mx-auto w-[calc(100%-32px)] max-w-[1120px] pt-6 pb-12 sm:w-[calc(100%-48px)]">
+    <div className="mx-auto w-[calc(100%-32px)] min-w-0 max-w-[1120px] pt-6 pb-12 sm:w-[calc(100%-48px)]">
       {/* PageHeader */}
       <motion.header
         initial={{ opacity: 0, y: -10 }}

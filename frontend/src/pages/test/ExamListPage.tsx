@@ -721,7 +721,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   // ══════════════════════════════════════════════════════════════════════════
   if (!section) {
     return (
-      <div className="max-w-5xl mx-auto py-8 sm:py-10 px-4 sm:px-6 space-y-8">
+      <div className="w-full min-w-0 max-w-5xl mx-auto py-7 sm:py-10 px-4 sm:px-6 space-y-7 sm:space-y-8">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -855,7 +855,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   });
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6">
+    <div className="w-full min-w-0 max-w-5xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-6">
       {/* Compact Header with Back / Mode Switch */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -938,7 +938,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         transition={{ duration: 0.44, delay: 0.08, ease: CALM_EASE }}
         className="flex flex-col md:flex-row md:items-center justify-between gap-3"
       >
-        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl glass-light w-fit">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl glass-light w-full sm:w-fit">
           {HSK_LEVELS.map((lvl) => {
             const active = selectedLevel === lvl;
             const countInLevel = getLevelCount(lvl);
@@ -947,7 +947,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                 key={lvl}
                 type="button"
                 onClick={() => setSelectedLevel(lvl)}
-                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-colors cursor-pointer ${active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
+                className={`relative px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-center whitespace-nowrap transition-colors cursor-pointer ${active ? 'text-white' : 'text-[#57534E] hover:text-[#1C1917]'
                   }`}
               >
                 {active && (
@@ -1074,25 +1074,25 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-white/75 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 text-xs text-slate-600 font-semibold">
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-rose-500" />
+                    <div className="pt-4 border-t border-white/75 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 font-semibold">
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <Clock className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                           {ex.duration_minutes} phút
                         </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Award className="w-3.5 h-3.5 text-amber-500" />
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                           {ex.questions_count ?? 0} câu • Đạt ≥{formatScore(ex.pass_score)}/{formatScore(ex.total_score)}đ
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center justify-end gap-2 shrink-0 w-full sm:w-auto">
                         {ex.user_attempts_count > 0 && (
                           <button
                             type="button"
                             onClick={() => openLatestAttemptForExam(ex.id)}
                             title="Xem lại kết quả lần thi gần nhất"
-                            className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200/80 dark:border-white/15 text-[11px] font-bold text-slate-600 hover:text-[#C41E3A] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-200/80 dark:border-white/15 text-[11px] font-bold text-slate-600 hover:text-[#C41E3A] transition-colors cursor-pointer shrink-0"
                           >
                             <History className="w-3.5 h-3.5" />
                             <span>{ex.user_attempts_count}</span>
@@ -1111,7 +1111,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                           }
                           disabled={startingExamId === ex.id}
                           size="sm"
-                          className="rounded-xl"
+                          className="rounded-xl flex-1 sm:flex-initial justify-center whitespace-nowrap"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
                           <span>{startingExamId === ex.id ? 'Đang vào...' : 'Vào thi'}</span>
@@ -1182,19 +1182,19 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-white/75 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 text-xs text-slate-600 font-semibold">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-rose-500" />
+                  <div className="pt-4 border-t border-white/75 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 font-semibold">
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <Clock className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                         {exam.timeLimitMins} phút
                       </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Award className="w-3.5 h-3.5 text-amber-500" />
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                         {exam.questionsCount} câu • Đạt ≥{exam.passingScore}%
                       </span>
                     </div>
 
-                    <ShimmerButton href={`#/test/${exam.testId}`} size="sm" className="rounded-xl shrink-0">
+                    <ShimmerButton href={`#/test/${exam.testId}`} size="sm" className="rounded-xl shrink-0 w-full sm:w-auto justify-center whitespace-nowrap">
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>{isMockSection ? 'Vào thi' : 'Luyện tập'}</span>
                     </ShimmerButton>

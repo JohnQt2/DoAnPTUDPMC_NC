@@ -164,7 +164,7 @@ export const LeaderboardPage: React.FC = () => {
       : 'Tuần này';
 
   return (
-    <div className="max-w-3xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 space-y-6 pb-16">
+    <div className="w-full min-w-0 max-w-3xl mx-auto py-6 sm:py-8 px-3.5 sm:px-6 space-y-6 pb-16">
       {/* Header + Period Switcher (Tuần này / Mọi lúc) + Spinning Refresh */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}

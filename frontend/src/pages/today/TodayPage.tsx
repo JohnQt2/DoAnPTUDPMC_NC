@@ -183,7 +183,7 @@ export const TodayPage: React.FC = () => {
   );
 
   return (
-    <div className="max-w-5xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-6">
+    <div className="w-full min-w-0 max-w-5xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-6">
       {/* HEADER TỐI GIẢN */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-1 border-b border-[#1C1917]/8">
         <motion.div

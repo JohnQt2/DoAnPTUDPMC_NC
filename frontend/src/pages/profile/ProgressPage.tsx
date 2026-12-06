@@ -103,7 +103,7 @@ export const ProgressPage: React.FC = () => {
   const goalLineBottomPct = Math.min(92, Math.round((dailyMins / maxChartMins) * 100));
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 sm:px-6 space-y-6 pb-16">
+    <div className="w-full min-w-0 max-w-5xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-6 pb-16">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -353,22 +353,22 @@ export const ProgressPage: React.FC = () => {
               )}
 
               {summary && (
-                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#EFE7DB]">
-                  <div className="p-3 rounded-2xl bg-[#FAF6F0]/85 border border-[#E6DACB]/70">
-                    <p className="text-[11px] text-[#78716C] font-semibold">Tổng 30 ngày</p>
-                    <p className="text-base font-extrabold text-[#1C1917] mt-0.5">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-3 border-t border-[#EFE7DB]">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-[#FAF6F0]/85 border border-[#E6DACB]/70 min-w-0">
+                    <p className="text-[10.5px] sm:text-[11px] text-[#78716C] font-semibold truncate">Tổng 30 ngày</p>
+                    <p className="text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5 whitespace-nowrap">
                       {summary.totalStudiedMins} phút
                     </p>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAF6F0]/85 border border-[#E6DACB]/70">
-                    <p className="text-[11px] text-[#78716C] font-semibold">Trung bình/ngày</p>
-                    <p className="text-base font-extrabold text-[#1C1917] mt-0.5">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-[#FAF6F0]/85 border border-[#E6DACB]/70 min-w-0">
+                    <p className="text-[10.5px] sm:text-[11px] text-[#78716C] font-semibold truncate">Trung bình/ngày</p>
+                    <p className="text-sm sm:text-base font-extrabold text-[#1C1917] mt-0.5 whitespace-nowrap">
                       {summary.avgDailyMins} phút
                     </p>
                   </div>
-                  <div className="p-3 rounded-2xl bg-[#FAF6F0]/85 border border-[#E6DACB]/70">
-                    <p className="text-[11px] text-[#78716C] font-semibold">Ngày đạt mốc</p>
-                    <p className="text-base font-extrabold text-[#157A57] mt-0.5">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-[#FAF6F0]/85 border border-[#E6DACB]/70 min-w-0">
+                    <p className="text-[10.5px] sm:text-[11px] text-[#78716C] font-semibold truncate">Ngày đạt mốc</p>
+                    <p className="text-sm sm:text-base font-extrabold text-[#157A57] mt-0.5 whitespace-nowrap">
                       {summary.goalMetDays}/{summary.days} ngày
                     </p>
                   </div>
@@ -384,16 +384,16 @@ export const ProgressPage: React.FC = () => {
               transition={{ duration: 0.52, delay: 0.28, ease: CALM_EASE }}
               className="lg:col-span-5"
             >
-            <GlassCard className="p-6 h-full rounded-[28px] flex flex-col justify-between space-y-5">
+            <GlassCard className="p-5 sm:p-6 h-full rounded-[28px] flex flex-col justify-between space-y-5">
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-base font-display font-extrabold text-[#1C1917] flex items-center gap-2">
-                    <Target className="w-4 h-4 text-[#C41E3A]" />
-                    <span>Dự báo & Nhịp độ lộ trình</span>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-display font-extrabold text-[#1C1917] flex items-center gap-2 min-w-0">
+                    <Target className="w-4 h-4 text-[#C41E3A] shrink-0" />
+                    <span className="truncate">Dự báo &amp; Nhịp độ lộ trình</span>
                   </h2>
                   {pacing && (
                     <span
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold border shrink-0 whitespace-nowrap ${
                         pacing.paceStatus === 'BEHIND'
                           ? 'bg-[#C41E3A]/10 text-[#A51730] border-[#C41E3A]/20'
                           : pacing.paceStatus === 'AHEAD' || pacing.paceStatus === 'COMPLETED'

@@ -594,7 +594,7 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <div
-      className={`max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-7 ${
+      className={`w-full min-w-0 max-w-4xl mx-auto py-7 sm:py-10 px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 ${
         hasUnsavedChanges ? 'pb-28' : ''
       }`}
     >
@@ -610,19 +610,19 @@ export const ProfilePage: React.FC = () => {
               : 'Quản lý thông tin tài khoản, lộ trình HSK và lịch nhắc học mỗi ngày.'}
           </p>
         </div>
-        <span className="px-3.5 py-1.5 glass-light text-primary-700 dark:text-rose-300 rounded-full text-xs font-bold">
+        <span className="px-3.5 py-1.5 glass-light text-primary-700 dark:text-rose-300 rounded-full text-xs font-bold shrink-0 whitespace-nowrap">
           {ROLE_LABEL[user?.role || 'STUDENT'] || user?.role}
         </span>
       </div>
 
       {/* Theme Appearance Card (Light / Dark) */}
-      <GlassCard className="p-6 sm:p-8 space-y-4 rounded-[28px]">
+      <GlassCard className="p-5 sm:p-8 space-y-4 rounded-[28px]">
         <div className="flex items-center justify-between border-b border-white/75 pb-4">
           <div className="flex items-center gap-3">
             {theme === 'dark' ? (
-              <Moon className="w-5 h-5 text-indigo-400" />
+              <Moon className="w-5 h-5 text-indigo-400 shrink-0" />
             ) : (
-              <Sun className="w-5 h-5 text-amber-500" />
+              <Sun className="w-5 h-5 text-amber-500 shrink-0" />
             )}
             <div>
               <h2 className="text-lg font-display font-bold text-gray-900">Giao diện hiển thị</h2>
@@ -631,7 +631,7 @@ export const ProfilePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
           <button
             type="button"
             onClick={() => setTheme('light')}
@@ -670,14 +670,14 @@ export const ProfilePage: React.FC = () => {
 
       <form ref={formRef} onSubmit={handleSaveProfile} className="space-y-6">
         {/* Section 1: Basic Profile & Single-Button Avatar */}
-        <GlassCard className="p-6 sm:p-8 space-y-6 rounded-[28px]">
-          <div className="flex items-center justify-between border-b border-white/75 pb-4">
+        <GlassCard className="p-5 sm:p-8 space-y-6 rounded-[28px]">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/75 pb-4">
             <div className="flex items-center gap-3">
-              <User className="w-5 h-5 text-primary-600 dark:text-primary-300" />
+              <User className="w-5 h-5 text-primary-600 dark:text-primary-300 shrink-0" />
               <h2 className="text-lg font-display font-bold text-gray-900">Thông tin tài khoản</h2>
             </div>
             {!isAdminRole && (
-              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900/70 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-900/70 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
                 Đã hoàn thành: {completedLessonsCount} bài học
               </span>
             )}
@@ -1197,14 +1197,14 @@ export const ProfilePage: React.FC = () => {
               return (
                 <div
                   key={sess.session_id}
-                  className={`p-3 sm:p-3.5 rounded-2xl border flex items-center justify-between gap-2.5 transition-colors ${sess.isCurrent
+                  className={`p-3 sm:p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${sess.isCurrent
                     ? 'bg-white/75 border-emerald-200/75 shadow-[0_6px_18px_-14px_rgba(16,185,129,0.45)]'
                     : 'bg-white/50 hover:bg-white/70 border-white/85'
                     }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
                     <div
-                      className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${sess.isCurrent
+                      className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${sess.isCurrent
                         ? 'bg-emerald-50/90 border-emerald-200/80 text-emerald-700'
                         : 'bg-white/80 border-white/90 text-gray-600'
                         }`}
@@ -1215,13 +1215,13 @@ export const ProfilePage: React.FC = () => {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className="text-sm font-bold text-gray-900 truncate"
+                          className="text-sm font-bold text-gray-900"
                           title={sess.user_agent || deviceLabel}
                         >
                           {deviceLabel}
                         </span>
                         {sess.isCurrent && (
-                          <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-500/12 text-emerald-700 border border-emerald-200/80 px-2 py-0.5 rounded-full font-bold shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[10px] bg-emerald-500/12 text-emerald-700 border border-emerald-200/80 px-2 py-0.5 rounded-full font-bold shrink-0 whitespace-nowrap">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             Hiện tại
                           </span>
@@ -1247,7 +1247,7 @@ export const ProfilePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={logout}
-                      className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-gray-700 hover:text-rose-600 bg-white/85 hover:bg-rose-50/90 rounded-xl border border-gray-200/70 hover:border-rose-200 transition-colors cursor-pointer shrink-0"
+                      className="flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:text-rose-600 bg-white/85 hover:bg-rose-50/90 rounded-xl border border-gray-200/70 hover:border-rose-200 transition-colors cursor-pointer shrink-0 self-end sm:self-center whitespace-nowrap"
                       title="Đăng xuất phiên hiện tại"
                     >
                       <LogOut className="w-3.5 h-3.5" />
@@ -1257,7 +1257,7 @@ export const ProfilePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleRevokeSession(sess.session_id)}
-                      className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50/90 rounded-xl border border-transparent hover:border-rose-200/60 transition-colors cursor-pointer shrink-0"
+                      className="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50/90 rounded-xl border border-transparent hover:border-rose-200/60 transition-colors cursor-pointer shrink-0 self-end sm:self-center"
                       title="Đăng xuất thiết bị này"
                       aria-label={`Đăng xuất ${deviceLabel}`}
                     >
@@ -1273,10 +1273,10 @@ export const ProfilePage: React.FC = () => {
 
       {/* Section 5: Account Role Management (Visible for ADMIN) */}
       {user?.role === 'ADMIN' && (
-        <GlassCard className="p-6 sm:p-8 space-y-5 rounded-[28px]">
+        <GlassCard className="p-5 sm:p-8 space-y-5 rounded-[28px]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/75 pb-4">
             <div className="flex items-center gap-3">
-              <Shield className="w-5 h-5 text-primary-600 dark:text-primary-300" />
+              <Shield className="w-5 h-5 text-primary-600 dark:text-primary-300 shrink-0" />
               <div>
                 <h2 className="text-lg font-display font-bold text-gray-900">
                   Quản lý quyền tài khoản
@@ -1287,8 +1287,8 @@ export const ProfilePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="relative">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <div className="relative flex-1 sm:flex-initial min-w-[160px]">
                 <Search className="pointer-events-none w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
@@ -1296,7 +1296,7 @@ export const ProfilePage: React.FC = () => {
                   value={adminSearch}
                   onChange={(e) => setAdminSearch(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && loadAdminUsers()}
-                  className="pl-9 pr-3 py-2 rounded-xl bg-white/65 border border-white/85 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/65 border border-white/85 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400"
                 />
               </div>
               <select

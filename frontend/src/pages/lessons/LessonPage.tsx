@@ -908,19 +908,22 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
       {/* ══════════════════════════════════════════════════════════════════════════
           THANH TOP BAR TỐI GIẢN KHÔNG MENU — HIỆN RÕ ĐANG HỌC THEO BUỔI HAY BÀI LẺ
          ══════════════════════════════════════════════════════════════════════════ */}
-      <header className="sticky top-0 z-30 min-h-[56px] pt-[env(safe-area-inset-top,0px)] px-3.5 sm:px-8 bg-[#FCFBF8]/92 dark:bg-[#111722]/92 backdrop-blur-md border-b border-[#E8E0D4] dark:border-white/10 flex items-center justify-between gap-2.5 sm:gap-4">
+      <header className="sticky top-0 z-30 min-h-[56px] pt-[env(safe-area-inset-top,0px)] px-3 sm:px-8 bg-[#FCFBF8]/92 dark:bg-[#111722]/92 backdrop-blur-md border-b border-[#E8E0D4] dark:border-white/10 flex items-center justify-between gap-2 sm:gap-4">
         <button
           type="button"
           onClick={handleRequestExit}
-          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#57534E] dark:text-slate-300 hover:text-[#C41E3A] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#57534E] dark:text-slate-300 hover:text-[#C41E3A] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
         >
-          <ChevronLeft className="w-4 h-4" />
-          <span>{returnDest.label}</span>
+          <ChevronLeft className="w-4 h-4 shrink-0" />
+          <span className="sm:hidden">
+            {isInSession && session ? `Buổi ${session.sessionNumber}` : 'Thoát'}
+          </span>
+          <span className="hidden sm:inline">{returnDest.label}</span>
         </button>
 
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center justify-center gap-2 min-w-0">
           <span
-            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 ${
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border shrink-0 whitespace-nowrap ${
               showSessionSummary
                 ? 'bg-[#157A57]/12 text-[#157A57] border-[#157A57]/25'
                 : isInSession
@@ -930,7 +933,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     : 'bg-[#184375]/10 text-[#184375] border-[#184375]/20'
             }`}
           >
-            <Sparkles className="w-3 h-3" />
+            <Sparkles className="w-3 h-3 shrink-0" />
             <span>
               {showSessionSummary && session
                 ? `Tổng kết Buổi ${session.sessionNumber}`
@@ -940,7 +943,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             </span>
           </span>
           {!showSessionSummary && (
-            <span className="text-xs sm:text-sm font-display font-extrabold text-[#1C1917] dark:text-white truncate max-w-[115px] xs:max-w-[175px] sm:max-w-md">
+            <span className="hidden md:inline text-sm font-display font-extrabold text-[#1C1917] dark:text-white truncate max-w-md">
               {cleanTitle}
             </span>
           )}
@@ -1275,18 +1278,18 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28 }}
-            className="w-full py-4 sm:py-7 flex items-center justify-center gap-3 sm:gap-6 overflow-hidden select-none"
+            className="w-full py-3 sm:py-7 flex items-center justify-center gap-2 sm:gap-6 overflow-hidden select-none"
             aria-hidden="true"
           >
             {heroTokens.map((tok, idx) => (
               <React.Fragment key={`${tok}-${idx}`}>
-                <div className="px-6 sm:px-9 py-4 sm:py-6 rounded-[24px] border-2 border-[#C41E3A]/15 dark:border-white/10 bg-white/65 dark:bg-slate-900/60 shadow-xs">
-                  <span className="font-hanzi-serif font-bold text-4xl sm:text-5xl text-[#1C1917]/30 dark:text-white/25 tracking-wider">
+                <div className="px-4 sm:px-9 py-3.5 sm:py-6 rounded-[20px] sm:rounded-[24px] border-2 border-[#C41E3A]/15 dark:border-white/10 bg-white/65 dark:bg-slate-900/60 shadow-xs min-w-0">
+                  <span className="font-hanzi-serif font-bold text-3xl sm:text-5xl text-[#1C1917]/30 dark:text-white/25 tracking-wider">
                     {tok}
                   </span>
                 </div>
                 {idx < heroTokens.length - 1 && (
-                  <ArrowRight className="w-6 h-6 sm:w-8 sm:h-8 text-[#D4A017]/55 shrink-0" />
+                  <ArrowRight className="w-5 h-5 sm:w-8 sm:h-8 text-[#D4A017]/55 shrink-0" />
                 )}
               </React.Fragment>
             ))}
@@ -1301,7 +1304,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
           >
             {/* KHUNG ĐỊNH VỊ RÕ RÀNG: HỌC THEO BUỔI (GỒM CÁC PHẦN TUẦN TỰ) HAY HỌC BÀI LẺ */}
             {isInSession && session ? (
-              <div className="rounded-2xl bg-white/90 dark:bg-slate-900/85 border border-[#E6DACB] dark:border-slate-700 p-4 space-y-3 shadow-xs">
+              <div className="rounded-2xl bg-white/90 dark:bg-slate-900/85 border border-[#E6DACB] dark:border-slate-700 p-3.5 sm:p-4 space-y-3 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#C41E3A]/10 text-[#A51730] dark:text-rose-300 text-[11px] font-extrabold uppercase tracking-wider">
                     Học theo buổi · Buổi {session.sessionNumber}
@@ -1312,14 +1315,14 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                 </div>
 
                 {/* Dải các phần tuần tự trong Buổi */}
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   {session.items.map((it, idx) => {
                     const isCur = idx === sessionItemIdx;
                     const isDone = it.status === 'COMPLETED';
                     return (
                       <React.Fragment key={it.itemId}>
                         <div
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border max-w-full min-w-0 ${
                             isCur
                               ? 'bg-[#C41E3A] text-white border-[#C41E3A] shadow-xs'
                               : isDone
@@ -1330,9 +1333,9 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                           {isDone && !isCur ? (
                             <Check className="w-3 h-3 shrink-0" strokeWidth={2.75} />
                           ) : (
-                            <span>{idx + 1}.</span>
+                            <span className="shrink-0">{idx + 1}.</span>
                           )}
-                          <span className="truncate max-w-[160px] sm:max-w-[200px]">
+                          <span className="truncate max-w-[215px] sm:max-w-[240px]">
                             {stripLessonPrefix(it.title)}
                           </span>
                         </div>
@@ -2455,8 +2458,8 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
           {/* THANH HÀNH ĐỘNG ĐÁY MÀN HÌNH (Giống Ảnh 4: nút Tiếp tục bo tròn ở góc phải dưới) */}
           {!quizResult && (
-            <footer className="sticky bottom-0 z-20 px-4 sm:px-8 pt-3.5 pb-[max(0.9rem,env(safe-area-inset-bottom,0px))] bg-[#FAF8F5]/94 dark:bg-[#0d121a]/94 backdrop-blur-md border-t border-[#EAE1D5] dark:border-white/10">
-              <div className="max-w-3xl mx-auto flex items-center justify-between gap-4">
+            <footer className="sticky bottom-0 z-20 px-3.5 sm:px-8 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom,0px))] bg-[#FAF8F5]/94 dark:bg-[#0d121a]/94 backdrop-blur-md border-t border-[#EAE1D5] dark:border-white/10">
+              <div className="max-w-3xl mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => {
@@ -2467,9 +2470,9 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       goToStageIndex(stageIdx - 1);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold text-[#57534E] dark:text-slate-300 hover:bg-black/5 cursor-pointer"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-bold text-[#57534E] dark:text-slate-300 hover:bg-black/5 cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
                   <span>{stageIdx === 0 ? 'Giới thiệu bài' : 'Bước trước'}</span>
                 </button>
 
@@ -2477,16 +2480,16 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   <button
                     type="button"
                     onClick={() => goToStageIndex(stageIdx + 1)}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <span>Tiếp tục</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 ) : quizLoading ? (
                   <button
                     type="button"
                     disabled
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C41E3A]/60 text-white text-xs sm:text-sm font-extrabold opacity-70 cursor-not-allowed"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#C41E3A]/60 text-white text-xs sm:text-sm font-extrabold opacity-70 cursor-not-allowed whitespace-nowrap shrink-0"
                   >
                     <span>Đang tải câu hỏi...</span>
                   </button>
@@ -2495,18 +2498,18 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     type="button"
                     disabled={quizSubmitting}
                     onClick={handleSubmitInlineQuiz}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     <span>{quizSubmitting ? 'Đang chấm...' : 'Nộp bài & Hoàn thành'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 ) : hasPracticeQuiz && quizLoadError && !quizSkippedEmpty ? (
                   <button
                     type="button"
                     onClick={() => startInlineQuizSession(true)}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <RotateCcw className="w-4 h-4" />
+                    <RotateCcw className="w-4 h-4 shrink-0" />
                     <span>Tải lại câu hỏi</span>
                   </button>
                 ) : (
@@ -2514,10 +2517,10 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                     type="button"
                     disabled={quizSubmitting}
                     onClick={handleCompleteWithoutQuiz}
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#157A57] hover:bg-[#116145] text-white text-xs sm:text-sm font-extrabold shadow-md transition-all cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#157A57] hover:bg-[#116145] text-white text-xs sm:text-sm font-extrabold shadow-md transition-all cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     <span>{quizSubmitting ? 'Đang lưu...' : 'Hoàn thành bài học'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 )}
               </div>

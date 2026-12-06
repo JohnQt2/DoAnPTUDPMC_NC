@@ -321,18 +321,18 @@ export const ShadowingPracticeView: React.FC = () => {
     <div className="space-y-6 pb-16">
       {/* Sub-view Bar: Studio theo chủ đề / Lộ trình 6 chặng + Progress */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 p-1 rounded-2xl glass-light">
+        <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1 p-1 rounded-2xl glass-light">
           <button
             type="button"
             onClick={() => setViewMode('studio')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
               viewMode === 'studio'
                 ? 'bg-[#C41E3A] text-white shadow-sm'
                 : 'text-[#57534E] dark:text-stone-300 hover:text-[#1C1917]'
             }`}
           >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            <span>Theo cấp độ & Chủ đề</span>
+            <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+            <span>Theo cấp độ &amp; Chủ đề</span>
           </button>
           <button
             type="button"
@@ -340,13 +340,13 @@ export const ShadowingPracticeView: React.FC = () => {
               resetFeedbackState();
               setViewMode('path');
             }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
               viewMode === 'path'
                 ? 'bg-[#C41E3A] text-white shadow-sm'
                 : 'text-[#57534E] dark:text-stone-300 hover:text-[#1C1917]'
             }`}
           >
-            <Route className="w-3.5 h-3.5" />
+            <Route className="w-3.5 h-3.5 shrink-0" />
             <span>Lộ trình 6 chặng</span>
           </button>
         </div>

@@ -1,0 +1,41 @@
+{
+  "TC-M06-03": {
+    "pass": true,
+    "statuses": [
+      401,
+      401
+    ]
+  },
+  "TC-M06-04": {
+    "pass": true,
+    "all": 200,
+    "filtered": 200,
+    "minimalPairs": 200,
+    "invalidCat": 400
+  },
+  "TC-M06-06": {
+    "pass": true,
+    "status": 200,
+    "contentType": "audio/mpeg",
+    "byteLength": 11232
+  },
+  "TC-M06-07": {
+    "pass": true,
+    "emptyStatus": 400,
+    "emptyBody": {
+      "success": false,
+      "message": "Thiếu tham số text."
+    },
+    "longStatus": 414,
+    "longContentType": "text/html"
+  },
+  "TC-M06-08": {
+    "pass": true,
+    "targetUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/exams/1796302905022-597c1203__H11007.mp3",
+    "status": 206,
+    "contentType": "audio/mpeg",
+    "acceptRanges": "bytes",
+    "contentRange": "bytes 0-1023/5804160",
+    "byteLength": 1024
+  }
+}

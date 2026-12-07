@@ -1,0 +1,146 @@
+{
+  "TC-M03-01": {
+    "pass": true,
+    "statuses": [
+      401,
+      401,
+      401,
+      401,
+      401
+    ]
+  },
+  "TC-M03-03": {
+    "pass": false,
+    "status": 200,
+    "keys": [
+      "user",
+      "roadmap",
+      "session",
+      "todayProgress",
+      "streak",
+      "dailyHabits",
+      "pacing"
+    ],
+    "bucketKeys": []
+  },
+  "TC-M03-04": {
+    "pass": true,
+    "status": 200,
+    "secBefore": 0,
+    "secAfter": 30,
+    "pingData": {
+      "studyDate": "2026-12-07",
+      "goalMins": 15,
+      "studiedSeconds": 30,
+      "studiedMins": 1,
+      "progressPercent": 3,
+      "lessonsCompleted": 0,
+      "vocabReviewed": 0,
+      "speakingCompleted": 0,
+      "exercisesCompleted": 0,
+      "sessionsCompleted": 0,
+      "streakKept": false,
+      "goalMet": false
+    }
+  },
+  "TC-M03-05": {
+    "pass": true,
+    "zero": 400,
+    "over300": 400,
+    "invalidType": 400
+  },
+  "TC-M03-06": {
+    "pass": false,
+    "status": 200,
+    "restoredStatus": 200,
+    "origMins": 15
+  },
+  "TC-M03-07": {
+    "pass": true,
+    "min5": 400,
+    "max250": 400,
+    "badTime": 400
+  },
+  "TC-M03-08": {
+    "pass": true,
+    "status": 200,
+    "data": {
+      "session": {
+        "sessionId": 20,
+        "sessionNumber": 1,
+        "status": "ACTIVE",
+        "budgetMins": 15,
+        "estimatedTotalMins": 15,
+        "completedItemsCount": 0,
+        "totalItemsCount": 1,
+        "progressPercent": 0,
+        "startedAt": "2026-12-07T01:17:43.947Z",
+        "completedAt": null,
+        "nextActionHref": "#/lessons/1?from=session",
+        "nextActionLabel": "Bắt đầu Buổi 1",
+        "items": [
+          {
+            "itemId": 40,
+            "orderIndex": 0,
+            "bucket": "NEW",
+            "itemType": "LESSON",
+            "lessonId": 1,
+            "title": "Bài 1: 你好 (Chào anh) · Từ vựng và phát âm",
+            "subtitle": "HSK1 · Bài 1: 你好 (Chào anh)",
+            "courseLevel": "HSK1",
+            "estimatedMins": 15,
+            "status": "PENDING",
+            "completedAt": null,
+            "href": "#/lessons/1?from=session",
+            "highestScore": 0,
+            "masteryState": "PENDING_CHECK",
+            "checkpointLabel": "Chưa làm kiểm tra",
+            "statusLabel": "Chưa xác nhận",
+            "nextStepLabel": "Chờ kiểm tra",
+            "reasonText": "Bạn chưa hoàn tất bài kiểm tra cuối bài nên hệ thống chưa xác nhận hoàn thành mục này."
+          }
+        ],
+        "buckets": {
+          "new": [
+            {
+              "itemId": 40,
+              "orderIndex": 0,
+              "bucket": "NEW",
+              "itemType": "LESSON",
+              "lessonId": 1,
+              "title": "Bài 1: 你好 (Chào anh) · Từ vựng và phát âm",
+              "subtitle": "HSK1 · Bài 1: 你好 (Chào anh)",
+              "courseLevel": "HSK1",
+              "estimatedMins": 15,
+              "status": "PENDING",
+              "completedAt": null,
+              "href": "#/lessons/1?from=session",
+              "highestScore": 0,
+              "masteryState": "PENDING_CHECK",
+              "checkpointLabel": "Chưa làm kiểm tra",
+              "statusLabel": "Chưa xác nhận",
+              "nextStepLabel": "Chờ kiểm tra",
+              "reasonText": "Bạn chưa hoàn tất bài kiểm tra cuối bài nên hệ thống chưa xác nhận hoàn thành mục này."
+            }
+          ],
+          "reinforce": [],
+          "review": []
+        },
+        "todayLessonIds": [
+          1
+        ]
+      }
+    }
+  },
+  "TC-M03-09": {
+    "pass": true,
+    "days30": 200,
+    "days3": 400,
+    "days100": 400
+  },
+  "TC-M03-10_api": {
+    "pass": true,
+    "meProgressStatus": 200,
+    "progressAliasStatus": 200
+  }
+}

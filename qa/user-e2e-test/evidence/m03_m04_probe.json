@@ -1,0 +1,190 @@
+{
+  "todayA_sessionBuckets": [
+    "new",
+    "reinforce",
+    "review"
+  ],
+  "todayA_roadmapDailyMins": 15,
+  "todayAfterPatch30_dailyMins": 30,
+  "restoredStatus": 200,
+  "cAbc": {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Invalid `prisma.courses.findUnique()` invocation:\n\n{\n  where: {\n+   course_id: Int\n  },\n  include: {\n    chapters: {\n      orderBy: {\n        order_index: \"asc\"\n      },\n      include: {\n        lessons: {\n          orderBy: {\n            order_index: \"asc\"\n          },\n          include: {\n            _count: {\n              select: {\n                blocks: true,\n                vocabularies: true,\n                tests: true\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n\nArgument `course_id` is missing.",
+      "error": {
+        "message": "Invalid `prisma.courses.findUnique()` invocation:\n\n{\n  where: {\n+   course_id: Int\n  },\n  include: {\n    chapters: {\n      orderBy: {\n        order_index: \"asc\"\n      },\n      include: {\n        lessons: {\n          orderBy: {\n            order_index: \"asc\"\n          },\n          include: {\n            _count: {\n              select: {\n                blocks: true,\n                vocabularies: true,\n                tests: true\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n\nArgument `course_id` is missing.",
+        "code": "INTERNAL_SERVER_ERROR"
+      }
+    }
+  },
+  "qSubFail": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "submissionId": null,
+        "score": 0,
+        "isPassed": false,
+        "passingScore": 80,
+        "correctCount": 0,
+        "totalQuestions": 5,
+        "durationSeconds": 5,
+        "nextLessonUnlocked": false,
+        "nextLessonId": null,
+        "details": [
+          {
+            "question_id": 101,
+            "questionId": 101,
+            "content": "Nghĩa tiếng Việt tương ứng với 「您好 (nín hǎo)」 là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "B",
+            "correctAnswer": "B",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "「您好 (nín hǎo)」 có nghĩa là “Chào ngài / Chào ông”."
+          },
+          {
+            "question_id": 102,
+            "questionId": 102,
+            "content": "Cách đọc Pinyin chính xác của từ 「没关系」 (không sao, không có gì) là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "D",
+            "correctAnswer": "D",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "Từ 「没关系」 đọc là méi guānxi (không sao, không có gì)."
+          },
+          {
+            "question_id": 103,
+            "questionId": 103,
+            "content": "Từ tiếng Trung nào mang nghĩa là “xin lỗi”?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "C",
+            "correctAnswer": "C",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "“xin lỗi” trong tiếng Trung là 「对不起」 (duìbuqǐ)."
+          },
+          {
+            "question_id": 104,
+            "questionId": 104,
+            "content": "Từ 「好」 (hǎo) có nghĩa tiếng Việt là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "A",
+            "correctAnswer": "A",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "「好」 (hǎo) có nghĩa là “Tốt / Khỏe / An lành”."
+          },
+          {
+            "question_id": 105,
+            "questionId": 105,
+            "content": "Cách đọc Pinyin chính xác của từ 「你们」 (Các bạn / Các anh / Các chị) là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "A",
+            "correctAnswer": "A",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "Từ 「你们」 đọc là nǐmen (Các bạn / Các anh / Các chị)."
+          }
+        ]
+      }
+    }
+  },
+  "qSubBad": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "submissionId": null,
+        "score": 0,
+        "isPassed": false,
+        "passingScore": 80,
+        "correctCount": 0,
+        "totalQuestions": 5,
+        "durationSeconds": 30,
+        "nextLessonUnlocked": false,
+        "nextLessonId": null,
+        "details": [
+          {
+            "question_id": 101,
+            "questionId": 101,
+            "content": "Nghĩa tiếng Việt tương ứng với 「您好 (nín hǎo)」 là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "B",
+            "correctAnswer": "B",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "「您好 (nín hǎo)」 có nghĩa là “Chào ngài / Chào ông”."
+          },
+          {
+            "question_id": 102,
+            "questionId": 102,
+            "content": "Cách đọc Pinyin chính xác của từ 「没关系」 (không sao, không có gì) là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "D",
+            "correctAnswer": "D",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "Từ 「没关系」 đọc là méi guānxi (không sao, không có gì)."
+          },
+          {
+            "question_id": 103,
+            "questionId": 103,
+            "content": "Từ tiếng Trung nào mang nghĩa là “xin lỗi”?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "C",
+            "correctAnswer": "C",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "“xin lỗi” trong tiếng Trung là 「对不起」 (duìbuqǐ)."
+          },
+          {
+            "question_id": 104,
+            "questionId": 104,
+            "content": "Từ 「好」 (hǎo) có nghĩa tiếng Việt là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "A",
+            "correctAnswer": "A",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "「好」 (hǎo) có nghĩa là “Tốt / Khỏe / An lành”."
+          },
+          {
+            "question_id": 105,
+            "questionId": 105,
+            "content": "Cách đọc Pinyin chính xác của từ 「你们」 (Các bạn / Các anh / Các chị) là gì?",
+            "user_answer": "",
+            "userAnswer": "",
+            "correct_answer": "A",
+            "correctAnswer": "A",
+            "is_correct": false,
+            "isCorrect": false,
+            "explanation": "Từ 「你们」 đọc là nǐmen (Các bạn / Các anh / Các chị)."
+          }
+        ]
+      }
+    }
+  },
+  "comp1": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Bài học này có bài kiểm tra cuối bài. Hãy hoàn thành bài kiểm tra (đạt tối thiểu 80%) để qua bài.",
+      "error": {
+        "message": "Bài học này có bài kiểm tra cuối bài. Hãy hoàn thành bài kiểm tra (đạt tối thiểu 80%) để qua bài.",
+        "code": "BAD_REQUEST"
+      }
+    }
+  }
+}

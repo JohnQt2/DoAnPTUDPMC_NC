@@ -1,0 +1,149 @@
+{
+  "TC-M07-02": {
+    "pass": false,
+    "examsCount": 8,
+    "hsk1Count": 2,
+    "examId": 3,
+    "leakExamDet": [
+      "$.data.sections[0].questions[0].correct_answer",
+      "$.data.sections[0].questions[1].correct_answer",
+      "$.data.sections[0].questions[2].correct_answer",
+      "$.data.sections[0].questions[3].correct_answer",
+      "$.data.sections[0].questions[4].correct_answer",
+      "$.data.sections[0].questions[5].correct_answer",
+      "$.data.sections[0].questions[6].correct_answer",
+      "$.data.sections[0].questions[7].correct_answer",
+      "$.data.sections[1].questions[0].correct_answer"
+    ]
+  },
+  "TC-M07-03": {
+    "pass": true,
+    "statuses": [
+      401,
+      401,
+      401
+    ]
+  },
+  "TC-M07-04": {
+    "pass": false,
+    "attemptId": 35,
+    "sectionsSummary": [
+      {
+        "id": 13,
+        "type": "LISTENING",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "id": 14,
+        "type": "READING",
+        "status": "LOCKED"
+      }
+    ],
+    "leakAtt": [
+      "$.data.sections[0].questions[0].correct_answer",
+      "$.data.sections[0].questions[0].correctAnswer",
+      "$.data.sections[0].questions[1].correct_answer",
+      "$.data.sections[0].questions[1].correctAnswer",
+      "$.data.sections[0].questions[7].correct_answer",
+      "$.data.sections[0].questions[7].correctAnswer"
+    ]
+  },
+  "TC-M07-06": {
+    "pass": true,
+    "sectionId": 13,
+    "audioPlayStatuses": [
+      {
+        "attempt": 1,
+        "status": 200,
+        "msg": "Đã ghi nhận lượt nghe 1/1 cho \"section\"."
+      },
+      {
+        "attempt": 2,
+        "status": 403,
+        "msg": "Mỗi tệp âm thanh chỉ được phát duy nhất 1 lần (0 lượt còn lại)."
+      }
+    ]
+  },
+  "TC-M07-07": {
+    "pass": true,
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "Phần thi này chưa được mở khóa.",
+      "error": {
+        "message": "Phần thi này chưa được mở khóa.",
+        "code": "FORBIDDEN"
+      }
+    }
+  },
+  "TC-M07-08": {
+    "pass": true,
+    "submitLog": [
+      {
+        "sectionId": 13,
+        "status": 200
+      },
+      {
+        "sectionId": 14,
+        "status": 200
+      }
+    ],
+    "resultStatus": 200,
+    "totalScore": 0
+  },
+  "TC-M07-12": {
+    "pass": true,
+    "statuses": {
+      "get": 403,
+      "patch": 403,
+      "cancel": 403,
+      "result": 403
+    }
+  },
+  "TC-M07-09": {
+    "pass": true,
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Bài thi đã hoàn thành trước đó.",
+      "error": {
+        "message": "Bài thi đã hoàn thành trước đó.",
+        "code": "BAD_REQUEST"
+      }
+    }
+  },
+  "TC-M07-10": {
+    "pass": true,
+    "cancelId": 36,
+    "cancelStatus": 200
+  },
+  "TC-M07-11": {
+    "pass": false,
+    "status9999999": 404,
+    "statusAbc": 500,
+    "bodyAbc": {
+      "success": false,
+      "message": "Invalid `prisma.examAttempt.findUnique()` invocation:\n\n{\n  where: {\n+   id: Int\n  },\n  include: {\n    exam: {\n      select: {\n        status: true\n      }\n    },\n    sections: {\n      include: {\n        section: true\n      }\n    }\n  }\n}\n\nArgument `id` is missing.",
+      "error": {
+        "message": "Invalid `prisma.examAttempt.findUnique()` invocation:\n\n{\n  where: {\n+   id: Int\n  },\n  include: {\n    exam: {\n      select: {\n        status: true\n      }\n    },\n    sections: {\n      include: {\n        section: true\n      }\n    }\n  }\n}\n\nArgument `id` is missing.",
+        "code": "INTERNAL_SERVER_ERROR"
+      }
+    }
+  },
+  "TC-M07-13": {
+    "pass": true,
+    "statuses": [
+      403,
+      403,
+      403,
+      403
+    ]
+  },
+  "_uiAttemptId": 38,
+  "_examId": 3,
+  "_leakedSample": {
+    "questionId": 159,
+    "prompt": "c",
+    "correct_answer": "TRUE"
+  }
+}

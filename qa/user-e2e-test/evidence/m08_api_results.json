@@ -1,0 +1,65 @@
+{
+  "TC-M08-01": {
+    "pass": true,
+    "statuses": [
+      401,
+      401,
+      401
+    ]
+  },
+  "TC-M08-02": {
+    "pass": true,
+    "testsCount": 1,
+    "testId": 1,
+    "leakTestDet": []
+  },
+  "TC-M08-03": {
+    "pass": true,
+    "status": 200,
+    "questionsCount": 4,
+    "hasSessionToken": true
+  },
+  "TC-M08-04": {
+    "pass": true,
+    "sub1Status": 200,
+    "sub2Status": 200,
+    "subId": 30,
+    "subId2": 30,
+    "beforeCount": 0,
+    "afterCount": 1
+  },
+  "TC-M08-05": {
+    "pass": true,
+    "negDur": 400,
+    "badAns": 400,
+    "missing999": 404
+  },
+  "TC-M08-07": {
+    "pass": true,
+    "unlockStatus": 200,
+    "ownSubStatus": 200
+  },
+  "TC-M08-08": {
+    "pass": true,
+    "idorStatus": 404,
+    "idorBody": {
+      "success": false,
+      "message": "Không tìm thấy kết quả bài kiểm tra này.",
+      "error": {
+        "message": "Không tìm thấy kết quả bài kiểm tra này.",
+        "code": "NOT_FOUND"
+      }
+    },
+    "nonNumericSubmissionIdStatus": 500
+  },
+  "TC-M08-09": {
+    "pass": true,
+    "statuses": [
+      403,
+      403,
+      403,
+      403
+    ]
+  },
+  "_testId": 1
+}

@@ -1,0 +1,65 @@
+{
+  "exam3LeakCheck": {
+    "nonExLeaks": [
+      {
+        "id": 161,
+        "num": 1,
+        "is_example": false,
+        "correct_answer": "TRUE"
+      },
+      {
+        "id": 162,
+        "num": 2,
+        "is_example": false,
+        "correct_answer": "FALSE"
+      },
+      {
+        "id": 163,
+        "num": 3,
+        "is_example": false,
+        "correct_answer": "FALSE"
+      },
+      {
+        "id": 164,
+        "num": 4,
+        "is_example": false,
+        "correct_answer": "TRUE"
+      },
+      {
+        "id": 165,
+        "num": 5,
+        "is_example": false,
+        "correct_answer": "FALSE"
+      },
+      {
+        "id": 167,
+        "num": 6,
+        "is_example": false,
+        "correct_answer": "A"
+      }
+    ],
+    "exLeaksCount": 3
+  },
+  "attempt38LeakCheck": {
+    "nonExLeaks": [],
+    "exLeaksCount": 3
+  },
+  "savedAnswers38": [
+    {
+      "id": 159,
+      "userAnswer": "TRUE",
+      "flagged": false
+    },
+    {
+      "id": 160,
+      "userAnswer": "FALSE",
+      "flagged": false
+    },
+    {
+      "id": 166,
+      "userAnswer": "A",
+      "flagged": false
+    }
+  ],
+  "cancel38Status": 200
+}

@@ -555,22 +555,33 @@ export function resolveMediaUrl(url?: string | null): string {
   if (!url) return '';
   const trimmed = url.trim();
   if (!trimmed) return '';
+
+  const rawCloudBase = ((import.meta as any).env?.VITE_MEDIA_BASE_URL as string | undefined)?.trim();
+  const resolvedCloudBase =
+    rawCloudBase && rawCloudBase.startsWith('http') && !/^https?:\/\/[a-z0-9-]+\.r2\.dev(?:\/|$)/i.test(rawCloudBase)
+      ? rawCloudBase.replace(/\/+$/, '')
+      : 'https://media.hanzi4u.id.vn';
+
   if (
     trimmed.startsWith('http://') ||
     trimmed.startsWith('https://') ||
     trimmed.startsWith('blob:') ||
     trimmed.startsWith('data:')
   ) {
+    // Tự động chuyển mọi URL *.r2.dev cũ sang Custom Domain riêng của R2
+    const legacyR2Match = trimmed.match(/^https?:\/\/[a-z0-9-]+\.r2\.dev\/(.+)$/i);
+    if (legacyR2Match) {
+      return `${resolvedCloudBase}/${legacyR2Match[1]}`;
+    }
     return trimmed;
   }
 
   const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
 
-  // Nếu có VITE_MEDIA_BASE_URL (Cloudflare R2 / Supabase CDN), map các URL /media/... sang CDN
-  const cloudMediaBase = (import.meta as any).env?.VITE_MEDIA_BASE_URL as string | undefined;
-  if (cloudMediaBase && cloudMediaBase.startsWith('http') && normalizedPath.startsWith('/media/')) {
+  // Nếu có VITE_MEDIA_BASE_URL (Cloudflare R2 Custom Domain / Supabase CDN), map các URL /media/... sang CDN
+  if (rawCloudBase && rawCloudBase.startsWith('http') && normalizedPath.startsWith('/media/')) {
     const cleanKey = normalizedPath.replace(/^\/media\//, '');
-    return `${cloudMediaBase.replace(/\/+$/, '')}/${cleanKey}`;
+    return `${resolvedCloudBase}/${cleanKey}`;
   }
 
   // Lấy Backend origin từ biến môi trường VITE_API_URL hoặc fallback về server Backend

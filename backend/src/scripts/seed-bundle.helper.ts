@@ -1,7 +1,13 @@
+import * as dotenv from 'dotenv';
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as zlib from 'zlib';
+import { S3Client, GetObjectCommand } from '@aws-sdk/client-s3';
+import {
+  DEFAULT_CUSTOM_R2_PUBLIC_URL,
+  rewriteLegacyR2DevUrlsInString,
+} from '../shared/storage/r2-domain.helper';
 
 export interface SeedBundleEntry {
   url: string;
@@ -25,6 +31,7 @@ interface HskSeedBundleArchive {
 }
 
 const BACKEND_ROOT = path.resolve(__dirname, '..', '..');
+dotenv.config({ path: path.join(BACKEND_ROOT, '.env') });
 export const SEED_MANIFEST_PATH = path.join(BACKEND_ROOT, 'prisma', 'seed-manifest.json');
 const HSK_SHA_MARKER = '.bundle-sha256';
 const PRACTICE_SHA_MARKER = '.practice-seed.sha256';
@@ -39,13 +46,74 @@ export function readSeedManifest(): SeedManifest | null {
   }
 }
 
-async function downloadAndVerifyBundle(url: string, expectedSha256?: string): Promise<Buffer> {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Tải seed bundle thất bại (${res.status} ${res.statusText}): ${url}`);
+async function tryDownloadBundleViaR2S3(bundleUrl: string): Promise<Buffer | null> {
+  const accountId = (process.env.CF_ACCOUNT_ID || process.env.R2_ACCOUNT_ID || '').trim();
+  const accessKeyId = (process.env.R2_ACCESS_KEY_ID || '').trim();
+  const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
+  const bucket = (process.env.R2_BUCKET_NAME || '').trim();
+
+  if (!accountId || !accessKeyId || !secretAccessKey || !bucket) {
+    return null;
   }
-  const arrayBuf = await res.arrayBuffer();
-  const buf = Buffer.from(arrayBuf);
+
+  let objectKey = '';
+  try {
+    objectKey = new URL(bundleUrl).pathname.replace(/^\/+/, '');
+  } catch {
+    return null;
+  }
+  if (!objectKey) return null;
+
+  const s3 = new S3Client({
+    region: 'auto',
+    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId, secretAccessKey },
+  });
+
+  const resp = await s3.send(
+    new GetObjectCommand({
+      Bucket: bucket,
+      Key: objectKey,
+    })
+  );
+
+  if (!resp.Body || typeof (resp.Body as any).transformToByteArray !== 'function') {
+    return null;
+  }
+  const bytes = await (resp.Body as any).transformToByteArray();
+  return Buffer.from(bytes);
+}
+
+async function downloadAndVerifyBundle(rawUrl: string, expectedSha256?: string): Promise<Buffer> {
+  const url = rewriteLegacyR2DevUrlsInString(rawUrl, DEFAULT_CUSTOM_R2_PUBLIC_URL);
+  let buf: Buffer | null = null;
+  let primaryError: Error | null = null;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} ${res.statusText}`);
+    }
+    const arrayBuf = await res.arrayBuffer();
+    buf = Buffer.from(arrayBuf);
+  } catch (err: any) {
+    primaryError = err instanceof Error ? err : new Error(String(err));
+    try {
+      buf = await tryDownloadBundleViaR2S3(url);
+      if (buf) {
+        console.log(`☁️  Đã tải seed bundle trực tiếp từ Cloudflare R2 bucket qua S3 API.`);
+      }
+    } catch {
+      buf = null;
+    }
+  }
+
+  if (!buf) {
+    throw new Error(
+      `Tải seed bundle thất bại (${primaryError?.message || 'Unknown error'}): ${url}`
+    );
+  }
+
   if (expectedSha256) {
     const actualSha = crypto.createHash('sha256').update(buf).digest('hex');
     if (actualSha !== expectedSha256) {
@@ -66,7 +134,10 @@ export async function ensureHskSeedDataDir(seedDataDir: string): Promise<void> {
   const manifest = readSeedManifest();
   const envUrl = process.env.HSK_SEED_BUNDLE_URL?.trim();
   const expectedSha = envUrl ? undefined : manifest?.hskSeedData?.sha256;
-  const bundleUrl = envUrl || manifest?.hskSeedData?.url;
+  const rawBundleUrl = envUrl || manifest?.hskSeedData?.url;
+  const bundleUrl = rawBundleUrl
+    ? rewriteLegacyR2DevUrlsInString(rawBundleUrl, DEFAULT_CUSTOM_R2_PUBLIC_URL)
+    : undefined;
 
   const vocabDir = path.join(seedDataDir, 'contents', 'vocabularies');
   const markerPath = path.join(seedDataDir, HSK_SHA_MARKER);
@@ -74,7 +145,6 @@ export async function ensureHskSeedDataDir(seedDataDir: string): Promise<void> {
 
   if (hasLocalData) {
     if (!fs.existsSync(markerPath) || !expectedSha) {
-      // Giữ nguyên dữ liệu local chưa gắn marker (môi trường dev biên tập thủ công)
       return;
     }
     const cachedSha = fs.readFileSync(markerPath, 'utf-8').trim();
@@ -135,7 +205,10 @@ export async function ensurePracticeSeedFile(seedFilePath: string): Promise<void
   const manifest = readSeedManifest();
   const envUrl = process.env.PRACTICE_SEED_BUNDLE_URL?.trim();
   const expectedSha = envUrl ? undefined : manifest?.practiceSeed?.sha256;
-  const bundleUrl = envUrl || manifest?.practiceSeed?.url;
+  const rawBundleUrl = envUrl || manifest?.practiceSeed?.url;
+  const bundleUrl = rawBundleUrl
+    ? rewriteLegacyR2DevUrlsInString(rawBundleUrl, DEFAULT_CUSTOM_R2_PUBLIC_URL)
+    : undefined;
 
   const markerPath = path.join(path.dirname(seedFilePath), PRACTICE_SHA_MARKER);
   const hasLocalFile = fs.existsSync(seedFilePath) && fs.statSync(seedFilePath).size > 0;
@@ -171,4 +244,3 @@ export async function ensurePracticeSeedFile(seedFilePath: string): Promise<void
     `✅ Đã tải practice-seed.json (${(compressed.length / 1024).toFixed(1)} KB nén -> ${(Buffer.byteLength(rawJson, 'utf-8') / 1024).toFixed(1)} KB) vào ${seedFilePath}`
   );
 }
-

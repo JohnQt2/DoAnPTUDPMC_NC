@@ -4,10 +4,6 @@ import { api, resolveMediaUrl } from '../../lib/api';
 import {
   formatAnswerDisplay,
   formatQuestionTypeLabel,
-  requestExamFullscreen,
-  exitExamFullscreen,
-  lockExamEscapeKey,
-  unlockExamEscapeKey,
   mergeLegacyChineseAndPinyin,
 } from '../exam/exam-helpers';
 import { ExamChineseText, EXAM_CHINESE_FONT_STYLE } from '../exam/components/ExamChineseText';
@@ -41,7 +37,6 @@ import {
   BookOpen,
   PenTool,
   RefreshCw,
-  Maximize2,
   AlertTriangle,
 } from 'lucide-react';
 
@@ -618,20 +613,11 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
   const handleConfirmStartExam = async () => {
     if (!pendingExamConfirm || startingExamId !== null) return;
     const examId = pendingExamConfirm.examId;
-    // Phải gọi ĐỒNG BỘ trên document.documentElement ngay dòng đầu tiên của click handler trước mọi setState/await
-    const fsPromise = requestExamFullscreen();
-    const startApiPromise = api.post<any>(`/exams/${examId}/start`);
-
     setStartingExamId(examId);
     setReadyModalError(null);
 
-    const [fsResult, apiResult] = await Promise.allSettled([fsPromise, startApiPromise]);
-
-    if (apiResult.status === 'fulfilled') {
-      if (fsResult.status === 'fulfilled' && fsResult.value) {
-        await lockExamEscapeKey();
-      }
-      const startRes = apiResult.value;
+    try {
+      const startRes = await api.post<any>(`/exams/${examId}/start`);
       const attemptId = Number(startRes?.attemptId ?? startRes?.data?.attemptId ?? 0);
       const targetHash =
         Number.isFinite(attemptId) && attemptId > 0
@@ -640,16 +626,13 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
       setStartingExamId(null);
       setPendingExamConfirm(null);
       window.location.hash = targetHash;
-      return;
+    } catch (err: any) {
+      console.error('Failed to pre-start exam:', err);
+      setStartingExamId(null);
+      setReadyModalError(
+        err?.message || 'Không thể khởi tạo phiên thi. Vui lòng thử lại.'
+      );
     }
-
-    console.error('Failed to pre-start exam:', apiResult.reason);
-    unlockExamEscapeKey();
-    void exitExamFullscreen();
-    setStartingExamId(null);
-    setReadyModalError(
-      (apiResult.reason as any)?.message || 'Không thể khởi tạo phiên thi. Vui lòng thử lại.'
-    );
   };
 
   const openLatestAttemptForExam = async (examId: number) => {
@@ -1620,7 +1603,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
         )}
       </AnimatePresence>
 
-      {/* MODAL XÁC NHẬN SẴN SÀNG LÀM BÀI THI (TOÀN MÀN HÌNH) */}
+      {/* MODAL XÁC NHẬN SẴN SÀNG LÀM BÀI THI */}
       <AnimatePresence>
         {pendingExamConfirm && (
           <motion.div
@@ -1646,7 +1629,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-11 h-11 rounded-2xl bg-rose-100 text-[#BE123C] flex items-center justify-center shrink-0">
-                  <Maximize2 className="w-5 h-5" />
+                  <FileText className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 space-y-1">
                   <h3 className="text-lg font-display font-extrabold text-slate-900 dark:text-white leading-snug">
@@ -1678,7 +1661,7 @@ export const ExamListPage: React.FC<{ initialMode?: 'MOCK_EXAM' | 'WORKBOOK' | n
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#BE123C] shrink-0 mt-0.5" />
                   <span>
-                    Bài thi sẽ được thực hiện ở <strong>chế độ toàn màn hình</strong> để đảm bảo tập trung và tránh gián đoạn.
+                    Bài thi gồm các phần bấm giờ tuần tự; hãy kiểm tra âm thanh hoặc tai nghe trước khi bắt đầu.
                   </span>
                 </div>
                 <div className="flex items-start gap-2">

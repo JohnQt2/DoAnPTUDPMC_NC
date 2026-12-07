@@ -8,11 +8,6 @@ import {
   normalizeMcqOptions,
   formatAnswerDisplay,
   formatQuestionTypeLabel,
-  isDocumentFullscreen,
-  requestExamFullscreen,
-  exitExamFullscreen,
-  lockExamEscapeKey,
-  unlockExamEscapeKey,
   buildAudioStorageToken,
   loadAttemptPlayedAudioMap,
   markAttemptAudioPlayed,
@@ -340,8 +335,6 @@ export const StudentExamPage: React.FC<{
   const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
   const [showEscCancelModal, setShowEscCancelModal] = useState(false);
   const [cancellingAttempt, setCancellingAttempt] = useState(false);
-  const isIntentionalExitRef = useRef(false);
-  const wasInFullscreenRef = useRef(isDocumentFullscreen());
   const attemptIdRef = useRef<number | null>(null);
   attemptIdRef.current = attemptState?.attemptId ?? null;
   const [toastMessage, setToastMessage] = useState<{
@@ -389,8 +382,6 @@ export const StudentExamPage: React.FC<{
   };
 
   const triggerExamRevoked = useCallback(() => {
-    isIntentionalExitRef.current = true;
-    unlockExamEscapeKey();
     if (attemptIdRef.current) {
       clearAttemptPlayedAudio(attemptIdRef.current);
     }
@@ -407,14 +398,10 @@ export const StudentExamPage: React.FC<{
           // ignore
         }
       });
-      void exitExamFullscreen();
     }
   }, []);
 
   const handleExitToExamList = () => {
-    isIntentionalExitRef.current = true;
-    unlockExamEscapeKey();
-    void exitExamFullscreen();
     if (onBack) {
       onBack();
     } else {
@@ -422,13 +409,8 @@ export const StudentExamPage: React.FC<{
     }
   };
 
-  const handleResumeFullscreen = async () => {
+  const handleCloseExitConfirmModal = () => {
     setShowEscCancelModal(false);
-    const ok = await requestExamFullscreen();
-    if (ok || isDocumentFullscreen()) {
-      wasInFullscreenRef.current = true;
-      await lockExamEscapeKey();
-    }
   };
 
   const handleCancelAttemptAndExit = async () => {
@@ -437,8 +419,6 @@ export const StudentExamPage: React.FC<{
     try {
       await api.post(`/exams/attempts/${attemptState.attemptId}/cancel`);
       clearAttemptPlayedAudio(attemptState.attemptId);
-      isIntentionalExitRef.current = true;
-      unlockExamEscapeKey();
       setActiveAudioTarget(null);
       if (typeof document !== 'undefined') {
         document.querySelectorAll('audio').forEach((audioEl) => {
@@ -449,7 +429,6 @@ export const StudentExamPage: React.FC<{
           }
         });
       }
-      await exitExamFullscreen();
       setShowEscCancelModal(false);
       if (onBack) {
         onBack();
@@ -540,9 +519,7 @@ export const StudentExamPage: React.FC<{
 
       // Nếu đã hoàn tất, tự động chuyển sang trang kết quả & dọn dữ liệu lưu tạm
       if (stateRes.status === 'COMPLETED') {
-        isIntentionalExitRef.current = true;
         clearAttemptPlayedAudio(attemptId);
-        void exitExamFullscreen();
         const rawResult = await api.get<any>(
           `/exams/attempts/${attemptId}/result`
         );
@@ -694,82 +671,13 @@ export const StudentExamPage: React.FC<{
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [isExamRevoked]);
 
-  // ── Theo dõi chế độ toàn màn hình (Fullscreen) khi đang làm bài thật ──────
+  // ── Trạng thái phiên làm bài đang diễn ra ──────────────────────────────────
   const isExamActive = Boolean(
     attemptState &&
       attemptState.status === 'IN_PROGRESS' &&
       !attemptResult &&
       !isExamRevoked
   );
-
-  // Giữ khóa phím Esc & bắt sự kiện Esc ngay trong chế độ toàn màn hình để mở modal xác nhận
-  useEffect(() => {
-    if (!isExamActive) {
-      unlockExamEscapeKey();
-      return;
-    }
-
-    isIntentionalExitRef.current = false;
-
-    if (isDocumentFullscreen()) {
-      void lockExamEscapeKey();
-    }
-
-    const handleEscapeKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        setShowEscCancelModal(true);
-      }
-    };
-
-    window.addEventListener('keydown', handleEscapeKeyDown, true);
-    return () => {
-      window.removeEventListener('keydown', handleEscapeKeyDown, true);
-    };
-  }, [isExamActive]);
-
-  useEffect(() => {
-    const syncFullscreen = () => {
-      const nowFs = isDocumentFullscreen();
-      if (nowFs) {
-        wasInFullscreenRef.current = true;
-        if (isExamActive) {
-          void lockExamEscapeKey();
-        }
-        return;
-      }
-
-      unlockExamEscapeKey();
-      if (isExamActive && !isIntentionalExitRef.current && wasInFullscreenRef.current) {
-        setShowEscCancelModal(true);
-      }
-    };
-
-    syncFullscreen();
-    document.addEventListener('fullscreenchange', syncFullscreen);
-    document.addEventListener('webkitfullscreenchange', syncFullscreen as EventListener);
-    return () => {
-      document.removeEventListener('fullscreenchange', syncFullscreen);
-      document.removeEventListener('webkitfullscreenchange', syncFullscreen as EventListener);
-    };
-  }, [isExamActive]);
-
-  // Chỉ thoát toàn màn hình khi đổi route thực sự rời khỏi phòng thi (tránh React StrictMode double-mount cleanup)
-  useEffect(() => {
-    const handleRouteExitFullscreen = () => {
-      const hash = window.location.hash || '';
-      const stillInExamRoom = hash.includes('/exams/attempt/') || /^#\/exams\/\d+/.test(hash);
-      if (!stillInExamRoom) {
-        isIntentionalExitRef.current = true;
-        unlockExamEscapeKey();
-        void exitExamFullscreen();
-      }
-    };
-
-    window.addEventListener('hashchange', handleRouteExitFullscreen);
-    return () => window.removeEventListener('hashchange', handleRouteExitFullscreen);
-  }, []);
 
   // Format mm:ss
   const formatTime = (seconds: number) => {
@@ -928,10 +836,8 @@ export const StudentExamPage: React.FC<{
       setShowSubmitModal(false);
 
       if (submitRes?.isCompleted) {
-        // Bài thi đã hoàn tất cả các phần! Dọn dữ liệu tạm, thoát fullscreen & lấy kết quả
-        isIntentionalExitRef.current = true;
+        // Bài thi đã hoàn tất cả các phần! Dọn dữ liệu tạm & lấy kết quả
         clearAttemptPlayedAudio(attemptState.attemptId);
-        void exitExamFullscreen();
         const rawRes = await api.get<any>(
           `/exams/attempts/${attemptState.attemptId}/result`
         );
@@ -1712,10 +1618,8 @@ export const StudentExamPage: React.FC<{
       ? 'Nộp bài thi'
       : `Hoàn tất & Nộp phần ${sectionShortName}`;
 
-  const isFullscreenBlocked = isExamActive && showEscCancelModal;
-
   return (
-    <div className="exam-fullscreen-root h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200 relative">
+    <div className="h-screen w-screen overflow-hidden bg-[#FAF7F7] text-slate-900 font-sans flex flex-col selection:bg-rose-200 relative">
       {/* Toast thông báo in-app (thay thế window.alert) */}
       {toastMessage && (
         <div
@@ -1746,7 +1650,7 @@ export const StudentExamPage: React.FC<{
       )}
 
       {/* HEADER PHÒNG THI */}
-      <header className={`shrink-0 z-40 bg-white border-b border-slate-200/80 px-6 py-3 transition-all duration-200 ${isFullscreenBlocked ? 'blur-md pointer-events-none select-none' : ''}`}>
+      <header className="shrink-0 z-40 bg-white border-b border-slate-200/80 px-6 py-3 transition-all duration-200">
         <div className="flex items-center justify-between gap-4">
           {/* Trái: Nút tròn đỏ đô mũi tên ← + Tiêu đề đề thi + Tên phần */}
           <div className="flex items-center gap-3.5 min-w-0">
@@ -1791,7 +1695,7 @@ export const StudentExamPage: React.FC<{
       </header>
 
       {/* NỘI DUNG CHÍNH: 2 CỘT KHÓA CHIỀU CAO */}
-      <main className={`flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden w-full transition-all duration-200 ${isFullscreenBlocked ? 'blur-md pointer-events-none select-none' : ''}`}>
+      <main className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden w-full transition-all duration-200">
         {/* CỘT TRÁI: FLEXBOX 2 TẦNG (AUDIO CỐ ĐỊNH + CÂU HỎI CUỘN ĐỘC LẬP) */}
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#FAF7F7]">
           {/* TẦNG 1 — THANH PHÁT AUDIO TỔNG QUÁT GHIM CỐ ĐỊNH Ở TRÊN (NGOÀI VÙNG CUỘN) */}
@@ -2252,7 +2156,7 @@ export const StudentExamPage: React.FC<{
               <button
                 type="button"
                 disabled={cancellingAttempt}
-                onClick={handleResumeFullscreen}
+                onClick={handleCloseExitConfirmModal}
                 className="px-5 py-2.5 rounded-xl bg-[#BE123C] hover:bg-rose-800 text-white text-xs font-semibold shadow-sm transition-colors disabled:opacity-50"
               >
                 Tiếp tục làm bài

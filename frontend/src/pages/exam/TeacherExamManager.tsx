@@ -224,7 +224,11 @@ function isManagedMediaUrl(url?: string | null): boolean {
   if (!url) return false;
   const cleanUrl = url.trim().split('?')[0];
   if (cleanUrl.startsWith('/uploads/exams/')) return true;
-  if (/^https?:\/\/[^/]*\.r2\.dev\/exams\/.+/i.test(cleanUrl)) return true;
+  if (cleanUrl.startsWith('https://media.hanzi4u.id.vn/exams/')) return true;
+  const envMediaBase = ((import.meta as any).env?.VITE_MEDIA_BASE_URL as string | undefined)
+    ?.trim()
+    .replace(/\/+$/, '');
+  if (envMediaBase && cleanUrl.startsWith(`${envMediaBase}/exams/`)) return true;
   if (/^https?:\/\/[^/]+\/exams\/[^/?#]+__[^/?#]+$/i.test(cleanUrl)) return true;
   return false;
 }

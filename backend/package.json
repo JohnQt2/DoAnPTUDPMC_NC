@@ -14,6 +14,7 @@
     "seed:hsk:reset": "tsx src/scripts/seed-hsk-curriculum.ts --reset-units",
     "seed:practice": "tsx src/scripts/seed-practice.ts",
     "seed:upload-bundles": "tsx src/scripts/upload-seed-bundles.ts",
+    "media:migrate-domain": "tsx src/scripts/migrate-r2-domain.ts",
     "check:smtp": "tsx src/scripts/check-smtp.ts",
     "test": "node --test dist/**/*.test.js"
   },

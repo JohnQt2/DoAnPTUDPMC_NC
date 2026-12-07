@@ -21,6 +21,7 @@ import { userController } from './modules/user/user.controller';
 import { authenticate } from './shared/middleware/auth.middleware';
 
 import { practiceRoutes, practiceAdminRoutes } from './modules/practice';
+import { r2StreamRoutes } from './shared/storage/r2-stream.routes';
 
 export const app = express();
 
@@ -31,7 +32,7 @@ app.set('trust proxy', 1);
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   // Allow framing for uploads (Media files: Audio, Images across different dev ports)
-  if (req.path.startsWith('/uploads')) {
+  if (req.path.startsWith('/uploads') || req.path.startsWith('/api/v1/media/r2')) {
     res.removeHeader('X-Frame-Options');
     res.setHeader('Content-Security-Policy', "frame-ancestors *");
   } else {
@@ -152,6 +153,9 @@ app.use(
     },
   })
 );
+
+// Cloudflare R2 Custom Domain Stream Gateway (phục vụ https://media.hanzi4u.id.vn qua Nginx hoặc trực tiếp)
+app.use('/api/v1/media/r2', r2StreamRoutes);
 
 // Workbook Practice CMS Admin Module (Must be mounted before dynamic /practice routes)
 app.use('/api/v1/practice/admin', practiceAdminRoutes);

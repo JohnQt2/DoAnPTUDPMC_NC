@@ -68,13 +68,21 @@ const SKILL_OPTIONS: Array<{ value: string; label: string }> = [
 ];
 
 function isManagedMediaUrl(url: string): boolean {
-  const clean = (url || '').trim();
+  const clean = (url || '').trim().split('?')[0];
   if (!clean) return false;
-  return (
+  if (
     clean.startsWith('/uploads/exams/') ||
     clean.startsWith('/api/uploads/exams/') ||
-    clean.includes('/uploads/exams/')
-  );
+    clean.includes('/uploads/exams/') ||
+    clean.startsWith('https://media.hanzi4u.id.vn/exams/')
+  ) {
+    return true;
+  }
+  const envMediaBase = ((import.meta as any).env?.VITE_MEDIA_BASE_URL as string | undefined)
+    ?.trim()
+    .replace(/\/+$/, '');
+  if (envMediaBase && clean.startsWith(`${envMediaBase}/exams/`)) return true;
+  return /^https?:\/\/[^/]+\/exams\/[^/?#]+__[^/?#]+$/i.test(clean);
 }
 
 function getDisplayMediaName(url: string, uploadedMap: Record<string, string>): string {

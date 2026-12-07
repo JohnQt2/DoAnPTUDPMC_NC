@@ -1,0 +1,348 @@
+{
+  "TC-M09-02": {
+    "pass": true,
+    "collectionsCount": 4,
+    "colId": 1,
+    "firstSetId": 6,
+    "questionsCount": 7,
+    "setLeak": []
+  },
+  "TC-M09-03": {
+    "pass": true,
+    "statuses": {
+      "page0": 400,
+      "limit500": 400,
+      "badCat": 400,
+      "badStatus": 400
+    }
+  },
+  "TC-M09-04": {
+    "pass": true,
+    "statuses": [
+      401,
+      401,
+      401
+    ]
+  },
+  "TC-M09-05": {
+    "pass": true,
+    "startStatus": 200,
+    "pAttemptId": 5,
+    "detailStatus": 200
+  },
+  "TC-M09-07": {
+    "pass": true,
+    "readAloudFound": {
+      "setId": 6,
+      "questionId": 51
+    },
+    "xssStatus": 400,
+    "urlStatus": 400
+  },
+  "TC-M09-10": {
+    "pass": true,
+    "statuses": {
+      "get": 403,
+      "put": 403,
+      "submit": 403,
+      "result": 403
+    }
+  },
+  "TC-M09-08": {
+    "pass": false,
+    "submit1": 200,
+    "result": 200,
+    "submit2": 200,
+    "submit2Body": {
+      "success": true,
+      "data": {
+        "attemptId": 5,
+        "exerciseSetId": 6,
+        "exerciseSetTitle": "语音练习",
+        "collectionId": 1,
+        "versionId": 1,
+        "skill": "PHONETICS",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-07T01:24:54.913Z",
+        "submittedAt": "2026-12-07T01:24:55.150Z",
+        "durationSeconds": 0,
+        "totalQuestions": 7,
+        "correctCount": 0,
+        "wrongCount": 6,
+        "accuracyRate": 0,
+        "score100": 0,
+        "totalScore": 5,
+        "earnedScore": 0,
+        "percentage": 0,
+        "questions": [
+          {
+            "id": 51,
+            "code": "HSK1-L01-PRONUNCIATION-Q01",
+            "type": "TEXT_INPUT",
+            "score": 1,
+            "sortOrder": 1,
+            "prompt": {
+              "instruction": "朗读下列单音节词语 (Đọc to các từ có một âm tiết dưới đây)",
+              "content": "mā · má · mǎ · mà · bō · bó · bǒ · bò · fēi · féi · fěi · fèi · qī · qí · qǐ · qì · xiē · xié · xiě · xiè · tiāo · tiáo · tiǎo · tiào · huā · huá · huǎ · huà · māo · máo · mǎo · mào"
+            },
+            "userAnswer": "A",
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": {
+              "value": "mā\nmá\nmǎ\nmà\nbā\nbá\nbǎ\nbà\nfēi\nféi\nfěi\nfèi\nqiē\nqié\nqiě\nqiè\nxuē\nxué\nxuě\nxuè\ntiāo\ntiáo\ntiǎo\ntiào\nhuō\nhuó\nhuǒ\nhuò\nmāo\nmáo\nmǎo\nmào"
+            },
+            "explanation": "Luyện đọc các âm tiết đơn và thanh điệu tương ứng trong bài học 1."
+          },
+          {
+            "id": 52,
+            "code": "HSK1-L01-PRONUNCIATION-Q02",
+            "type": "READ_ALOUD",
+            "score": 0,
+            "sortOrder": 2,
+            "prompt": {
+              "instruction": "朗读下列双音节词语 (Đọc to các từ có hai âm tiết dưới đây)",
+              "content": "xiàyǔ · xiàwǔ · tèbié · dàyú · yīxué · pǎobù · huídá · jiànkāng · dìtú · fēijī · tóngxué · tóngshì · dǎsǎo · gǎnxè · kāishǐ · zhōngguó"
+            },
+            "userAnswer": {
+              "completed": false,
+              "completedItemIndexes": [],
+              "currentItemIndex": 0
+            },
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": null,
+            "explanation": "Luyện đọc các từ ngữ song âm tiết kết hợp biến điệu thanh điệu trong bài học 1."
+          },
+          {
+            "id": 53,
+            "code": "HSK1-L01-PRONUNCIATION-Q03",
+            "type": "IMAGE_CHOICE",
+            "score": 1,
+            "sortOrder": 3,
+            "prompt": {
+              "instruction": "看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)",
+              "dialogue": "咖啡 (kāfēi)",
+              "options": [
+                {
+                  "key": "1",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-pie.5d8085f0.png"
+                },
+                {
+                  "key": "2",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-ballet.b1621d6f.png"
+                },
+                {
+                  "key": "3",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-coffee.5f0426bd.png"
+                },
+                {
+                  "key": "4",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-guitar.869670ba.png"
+                },
+                {
+                  "key": "5",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-cola.f10cb225.png"
+                }
+              ],
+              "wordZh": "咖啡",
+              "wordPinyin": "kāfēi"
+            },
+            "userAnswer": null,
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": {
+              "value": "3"
+            },
+            "explanation": "Từ \"咖啡\" (kāfēi - cà phê) tương ứng với hình tách cà phê (Lựa chọn 3)."
+          },
+          {
+            "id": 54,
+            "code": "HSK1-L01-PRONUNCIATION-Q04",
+            "type": "IMAGE_CHOICE",
+            "score": 1,
+            "sortOrder": 4,
+            "prompt": {
+              "instruction": "看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)",
+              "dialogue": "可乐 (kělè)",
+              "options": [
+                {
+                  "key": "1",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-pie.5d8085f0.png"
+                },
+                {
+                  "key": "2",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-ballet.b1621d6f.png"
+                },
+                {
+                  "key": "3",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-coffee.5f0426bd.png"
+                },
+                {
+                  "key": "4",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-guitar.869670ba.png"
+                },
+                {
+                  "key": "5",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-cola.f10cb225.png"
+                }
+              ],
+              "wordZh": "可乐",
+              "wordPinyin": "kělè"
+            },
+            "userAnswer": null,
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": {
+              "value": "5"
+            },
+            "explanation": "Từ \"可乐\" (kělè - coca-cola) tương ứng với hình ly nước ngọt cola (Lựa chọn 5)."
+          },
+          {
+            "id": 55,
+            "code": "HSK1-L01-PRONUNCIATION-Q05",
+            "type": "IMAGE_CHOICE",
+            "score": 1,
+            "sortOrder": 5,
+            "prompt": {
+              "instruction": "看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)",
+              "dialogue": "芭蕾 (bālěi)",
+              "options": [
+                {
+                  "key": "1",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-pie.5d8085f0.png"
+                },
+                {
+                  "key": "2",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-ballet.b1621d6f.png"
+                },
+                {
+                  "key": "3",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-coffee.5f0426bd.png"
+                },
+                {
+                  "key": "4",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-guitar.869670ba.png"
+                },
+                {
+                  "key": "5",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-cola.f10cb225.png"
+                }
+              ],
+              "wordZh": "芭蕾",
+              "wordPinyin": "bālěi"
+            },
+            "userAnswer": null,
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": {
+              "value": "2"
+            },
+            "explanation": "Từ \"芭蕾\" (bālěi - múa ba-lê) tương ứng với hình cô gái múa ba-lê (Lựa chọn 2)."
+          },
+          {
+            "id": 56,
+            "code": "HSK1-L01-PRONUNCIATION-Q06",
+            "type": "IMAGE_CHOICE",
+            "score": 1,
+            "sortOrder": 6,
+            "prompt": {
+              "instruction": "看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)",
+              "dialogue": "派 (pài)",
+              "options": [
+                {
+                  "key": "1",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-pie.5d8085f0.png"
+                },
+                {
+                  "key": "2",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-ballet.b1621d6f.png"
+                },
+                {
+                  "key": "3",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-coffee.5f0426bd.png"
+                },
+                {
+                  "key": "4",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-guitar.869670ba.png"
+                },
+                {
+                  "key": "5",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-cola.f10cb225.png"
+                }
+              ],
+              "wordZh": "派",
+              "wordPinyin": "pài"
+            },
+            "userAnswer": null,
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": {
+              "value": "1"
+            },
+            "explanation": "Từ \"派\" (pài - bánh pie) tương ứng với hình chiếc bánh pie (Lựa chọn 1)."
+          },
+          {
+            "id": 57,
+            "code": "HSK1-L01-PRONUNCIATION-Q07",
+            "type": "IMAGE_CHOICE",
+            "score": 1,
+            "sortOrder": 7,
+            "prompt": {
+              "instruction": "看词语选出对应的图片 (Xem từ vựng chọn hình ảnh tương ứng)",
+              "dialogue": "吉他 (jítā)",
+              "options": [
+                {
+                  "key": "1",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-pie.5d8085f0.png"
+                },
+                {
+                  "key": "2",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-ballet.b1621d6f.png"
+                },
+                {
+                  "key": "3",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-coffee.5f0426bd.png"
+                },
+                {
+                  "key": "4",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-guitar.869670ba.png"
+                },
+                {
+                  "key": "5",
+                  "imageUrl": "https://pub-9bef7784186948e6ab5ebe515453ae78.r2.dev/practice/hsk1/images/lesson-01/vocab-cola.f10cb225.png"
+                }
+              ],
+              "wordZh": "吉他",
+              "wordPinyin": "jítā"
+            },
+            "userAnswer": null,
+            "isCorrect": false,
+            "earnedScore": 0,
+            "correctAnswer": {
+              "value": "4"
+            },
+            "explanation": "Từ \"吉他\" (jítā - đàn ghi-ta) tương ứng với hình cây đàn ghi-ta (Lựa chọn 4)."
+          }
+        ],
+        "lesson": {
+          "id": 1,
+          "number": 1,
+          "titleZh": "你好",
+          "levelCode": "HSK1"
+        }
+      }
+    }
+  },
+  "TC-M09-11": {
+    "pass": true,
+    "statuses": [
+      403,
+      403,
+      403,
+      403
+    ]
+  },
+  "_uiSetId": 7,
+  "_submittedAttemptId": 5,
+  "_uiExamAttemptId": 39
+}

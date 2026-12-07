@@ -1,0 +1,42 @@
+{
+  "TC-M05-01": {
+    "pass": true,
+    "paged": true,
+    "flipped": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M05-03": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M05-08": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M06-01": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M06-02": {
+    "pass": true,
+    "clickedShadow": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M06-05": {
+    "pass": true,
+    "textSample": "汉 Hanzi4U Hôm nay Lộ trình Từ vựng Học nói Luyện nói Đề thi và Luyện tập Xếp hạng Tiến độ H Học viên Demo Học viên Luyện nói hội thoại Nghe mẫu 2 vai rồi nhập vai đối đáp trực tiếp trong 6 phòng c",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  }
+}

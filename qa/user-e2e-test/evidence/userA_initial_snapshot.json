@@ -1,0 +1,1552 @@
+{
+  "me": {
+    "success": true,
+    "data": {
+      "id": 4,
+      "userId": 4,
+      "email": "student@chinaeasy.vn",
+      "fullName": "Học viên Demo",
+      "full_name": "Học viên Demo",
+      "displayName": "Học viên Demo",
+      "display_name": "Học viên Demo",
+      "role": "STUDENT",
+      "status": "ACTIVE",
+      "avatarUrl": null,
+      "avatar_url": null,
+      "createdAt": "2026-11-18T22:44:58.597Z",
+      "created_at": "2026-11-18T22:44:58.597Z",
+      "lastLoginAt": "2026-12-07T01:15:37.779Z",
+      "last_login_at": "2026-12-07T01:15:37.779Z",
+      "profile": {
+        "profileId": 38,
+        "profile_id": 38,
+        "goal": "HSK1",
+        "current_level": "BEGINNER",
+        "expected_duration": "12 tuần",
+        "expected_weeks": null,
+        "expectedWeeks": null,
+        "target_weeks": null,
+        "targetWeeks": null,
+        "daily_study_minutes": 15,
+        "phone": null,
+        "bio": null,
+        "createdAt": "2026-11-20T07:09:16.308Z",
+        "updatedAt": "2026-11-20T07:09:16.308Z"
+      },
+      "goal": "HSK1",
+      "target_goal": "HSK1",
+      "targetGoal": "HSK1",
+      "current_level": "BEGINNER",
+      "starting_level": "BEGINNER",
+      "startingLevel": "BEGINNER",
+      "expected_duration": "12 tuần",
+      "expectedDuration": "12 tuần",
+      "expected_weeks": null,
+      "expectedWeeks": null,
+      "target_weeks": null,
+      "targetWeeks": null,
+      "daily_study_minutes": 15,
+      "daily_commitment_mins": 15,
+      "dailyCommitmentMins": 15,
+      "daily_new_vocab_limit": 10,
+      "dailyNewVocabLimit": 10,
+      "reminder_time": "20:00",
+      "reminderTime": "20:00",
+      "daily_reminder_time": "20:00",
+      "dailyReminderTime": "20:00",
+      "email_reminder_enabled": true,
+      "emailReminderEnabled": true,
+      "browser_notification_enabled": false,
+      "browserNotificationEnabled": false,
+      "phone": null,
+      "bio": null,
+      "completedLessonsCount": 0,
+      "activeRoadmap": {
+        "roadmapId": 44,
+        "roadmap_id": 44,
+        "courseId": 1,
+        "course_id": 1,
+        "courseTitle": "HSK 1 - Sơ cấp",
+        "courseCode": "HSK1",
+        "courseLevel": "HSK1",
+        "startingLevel": "ZERO",
+        "starting_level": "ZERO",
+        "targetGoal": "HSK1",
+        "target_goal": "HSK1",
+        "dailyCommitmentMins": 15,
+        "daily_commitment_mins": 15,
+        "daily_study_minutes": 15,
+        "expected_duration": "12 tuần",
+        "expectedDuration": "12 tuần",
+        "expected_weeks": null,
+        "expectedWeeks": null,
+        "target_weeks": null,
+        "targetWeeks": null,
+        "reminder_time": "20:00",
+        "reminderTime": "20:00",
+        "daily_reminder_time": "20:00",
+        "completed_lessons_count": 0,
+        "total_lessons_count": 34,
+        "completion_percentage": 0,
+        "completedLessonsCount": 0,
+        "totalLessonsCount": 34,
+        "completionPercentage": 0,
+        "current_lesson": {
+          "lessonId": 1,
+          "title": "Từ vựng và phát âm",
+          "orderIndex": 1,
+          "chapterTitle": "Bài 1: 你好 (Chào anh)",
+          "estimatedDurationMins": 15,
+          "status": "IN_PROGRESS"
+        },
+        "currentLesson": {
+          "lessonId": 1,
+          "title": "Từ vựng và phát âm",
+          "orderIndex": 1,
+          "chapterTitle": "Bài 1: 你好 (Chào anh)",
+          "estimatedDurationMins": 15,
+          "status": "IN_PROGRESS"
+        }
+      },
+      "active_roadmap": {
+        "roadmapId": 44,
+        "roadmap_id": 44,
+        "courseId": 1,
+        "course_id": 1,
+        "courseTitle": "HSK 1 - Sơ cấp",
+        "courseCode": "HSK1",
+        "courseLevel": "HSK1",
+        "startingLevel": "ZERO",
+        "starting_level": "ZERO",
+        "targetGoal": "HSK1",
+        "target_goal": "HSK1",
+        "dailyCommitmentMins": 15,
+        "daily_commitment_mins": 15,
+        "daily_study_minutes": 15,
+        "expected_duration": "12 tuần",
+        "expectedDuration": "12 tuần",
+        "expected_weeks": null,
+        "expectedWeeks": null,
+        "target_weeks": null,
+        "targetWeeks": null,
+        "reminder_time": "20:00",
+        "reminderTime": "20:00",
+        "daily_reminder_time": "20:00",
+        "completed_lessons_count": 0,
+        "total_lessons_count": 34,
+        "completion_percentage": 0,
+        "completedLessonsCount": 0,
+        "totalLessonsCount": 34,
+        "completionPercentage": 0,
+        "current_lesson": {
+          "lessonId": 1,
+          "title": "Từ vựng và phát âm",
+          "orderIndex": 1,
+          "chapterTitle": "Bài 1: 你好 (Chào anh)",
+          "estimatedDurationMins": 15,
+          "status": "IN_PROGRESS"
+        },
+        "currentLesson": {
+          "lessonId": 1,
+          "title": "Từ vựng và phát âm",
+          "orderIndex": 1,
+          "chapterTitle": "Bài 1: 你好 (Chào anh)",
+          "estimatedDurationMins": 15,
+          "status": "IN_PROGRESS"
+        }
+      },
+      "notificationSettings": {
+        "reminderTime": "20:00",
+        "reminder_time": "20:00",
+        "notifyEmail": true,
+        "notify_email": true,
+        "notifyWebpush": false,
+        "notify_webpush": false,
+        "emailReminderEnabled": true,
+        "email_reminder_enabled": true,
+        "browserNotificationEnabled": false,
+        "browser_notification_enabled": false
+      }
+    }
+  },
+  "studyToday": {
+    "success": true,
+    "data": {
+      "user": {
+        "userId": 4,
+        "displayName": "Học viên Demo"
+      },
+      "roadmap": {
+        "roadmapId": 44,
+        "startingLevel": "ZERO",
+        "targetGoal": "HSK1",
+        "currentCourseId": 1,
+        "activeCourseLevel": "HSK1",
+        "dailyCommitmentMins": 15,
+        "dailyNewVocabLimit": 10,
+        "expectedWeeks": 5,
+        "expectedDuration": "5 tuần",
+        "reminderTime": "20:00",
+        "trackLevels": [
+          "HSK1"
+        ],
+        "trackCourses": [
+          {
+            "courseId": 1,
+            "code": "HSK1",
+            "title": "HSK 1 - Sơ cấp",
+            "level": "HSK1",
+            "totalLessons": 34,
+            "totalDurationMins": 510
+          }
+        ]
+      },
+      "session": {
+        "sessionId": 16,
+        "sessionNumber": 1,
+        "status": "ACTIVE",
+        "budgetMins": 15,
+        "estimatedTotalMins": 15,
+        "completedItemsCount": 0,
+        "totalItemsCount": 1,
+        "progressPercent": 0,
+        "startedAt": "2026-12-07T01:15:38.381Z",
+        "completedAt": null,
+        "nextActionHref": "#/lessons/1?from=session",
+        "nextActionLabel": "Bắt đầu Buổi 1",
+        "items": [
+          {
+            "itemId": 35,
+            "orderIndex": 0,
+            "bucket": "NEW",
+            "itemType": "LESSON",
+            "lessonId": 1,
+            "title": "Bài 1: 你好 (Chào anh) · Từ vựng và phát âm",
+            "subtitle": "HSK1 · Bài 1: 你好 (Chào anh)",
+            "courseLevel": "HSK1",
+            "estimatedMins": 15,
+            "status": "PENDING",
+            "completedAt": null,
+            "href": "#/lessons/1?from=session",
+            "highestScore": 0,
+            "masteryState": "PENDING_CHECK",
+            "checkpointLabel": "Chưa làm kiểm tra",
+            "statusLabel": "Chưa xác nhận",
+            "nextStepLabel": "Chờ kiểm tra",
+            "reasonText": "Bạn chưa hoàn tất bài kiểm tra cuối bài nên hệ thống chưa xác nhận hoàn thành mục này."
+          }
+        ],
+        "buckets": {
+          "new": [
+            {
+              "itemId": 35,
+              "orderIndex": 0,
+              "bucket": "NEW",
+              "itemType": "LESSON",
+              "lessonId": 1,
+              "title": "Bài 1: 你好 (Chào anh) · Từ vựng và phát âm",
+              "subtitle": "HSK1 · Bài 1: 你好 (Chào anh)",
+              "courseLevel": "HSK1",
+              "estimatedMins": 15,
+              "status": "PENDING",
+              "completedAt": null,
+              "href": "#/lessons/1?from=session",
+              "highestScore": 0,
+              "masteryState": "PENDING_CHECK",
+              "checkpointLabel": "Chưa làm kiểm tra",
+              "statusLabel": "Chưa xác nhận",
+              "nextStepLabel": "Chờ kiểm tra",
+              "reasonText": "Bạn chưa hoàn tất bài kiểm tra cuối bài nên hệ thống chưa xác nhận hoàn thành mục này."
+            }
+          ],
+          "reinforce": [],
+          "review": []
+        },
+        "todayLessonIds": [
+          1
+        ]
+      },
+      "todayProgress": {
+        "studyDate": "2026-12-07",
+        "goalMins": 15,
+        "studiedSeconds": 0,
+        "studiedMins": 0,
+        "remainingMins": 15,
+        "progressPercent": 0,
+        "lessonsCompleted": 0,
+        "vocabReviewed": 0,
+        "speakingCompleted": 0,
+        "exercisesCompleted": 0,
+        "sessionsCompleted": 0,
+        "streakKept": false,
+        "goalMet": false
+      },
+      "streak": {
+        "currentStreak": 0,
+        "longestStreak": 0,
+        "todayKeptStreak": false,
+        "todayGoalMet": false,
+        "currentWeek": [
+          {
+            "label": "T2",
+            "date": "2026-12-07",
+            "isToday": true,
+            "isFuture": false,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          },
+          {
+            "label": "T3",
+            "date": "2026-12-08",
+            "isToday": false,
+            "isFuture": true,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          },
+          {
+            "label": "T4",
+            "date": "2026-12-09",
+            "isToday": false,
+            "isFuture": true,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          },
+          {
+            "label": "T5",
+            "date": "2026-12-10",
+            "isToday": false,
+            "isFuture": true,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          },
+          {
+            "label": "T6",
+            "date": "2026-12-11",
+            "isToday": false,
+            "isFuture": true,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          },
+          {
+            "label": "T7",
+            "date": "2026-12-12",
+            "isToday": false,
+            "isFuture": true,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          },
+          {
+            "label": "CN",
+            "date": "2026-12-13",
+            "isToday": false,
+            "isFuture": true,
+            "studiedMins": 0,
+            "goalMins": 15,
+            "streakKept": false,
+            "goalMet": false
+          }
+        ]
+      },
+      "dailyHabits": {
+        "completedCount": 0,
+        "totalCount": 3,
+        "items": [
+          {
+            "id": "vocab-srs",
+            "title": "Ôn thẻ từ vựng",
+            "subtitle": "Giới hạn 10 từ mới/ngày",
+            "actionLabel": "Kho từ",
+            "href": "#/vocab",
+            "done": false,
+            "badgeCount": 0
+          },
+          {
+            "id": "speaking",
+            "title": "Luyện phát âm",
+            "subtitle": "Nghe câu mẫu và đọc lặp lại",
+            "actionLabel": "Luyện nói",
+            "href": "#/speak-practice",
+            "done": false,
+            "badgeCount": 0
+          },
+          {
+            "id": "practice-exam",
+            "title": "Đề thi & Bài tập",
+            "subtitle": "Đề thi thử và bài luyện HSK1",
+            "actionLabel": "Mở đề",
+            "href": "#/exams?level=HSK1",
+            "done": false,
+            "badgeCount": 0
+          }
+        ]
+      },
+      "pacing": {
+        "totalLessons": 34,
+        "completedLessons": 0,
+        "remainingLessons": 34,
+        "remainingDurationMins": 510,
+        "completionPercent": 0,
+        "estimatedRemainingDays": 34,
+        "estimatedRemainingWeeks": 5,
+        "estimatedFinishDate": "2027-01-10",
+        "expectedWeeks": 5,
+        "daysElapsed": 1,
+        "expectedCompletedByToday": 0,
+        "deltaLessons": 0,
+        "paceStatus": "ON_TRACK",
+        "paceLabel": "Đúng tiến độ",
+        "paceHint": "Duy trì 15 phút/ngày để hoàn thành đúng kế hoạch.",
+        "recommendedDailyMins": 15,
+        "feasibilityStatus": "BALANCED",
+        "feasibilityMessage": "Phù hợp kế hoạch: 15 phút/ngày giúp hoàn thành sau khoảng 5 tuần."
+      }
+    }
+  },
+  "roadmap": {
+    "success": true,
+    "data": {
+      "roadmapId": 44,
+      "roadmap_id": 44,
+      "courseId": 1,
+      "course_id": 1,
+      "courseTitle": "HSK 1 - Sơ cấp",
+      "courseCode": "HSK1",
+      "courseLevel": "HSK1",
+      "startingLevel": "ZERO",
+      "starting_level": "ZERO",
+      "targetGoal": "HSK1",
+      "target_goal": "HSK1",
+      "dailyCommitmentMins": 15,
+      "daily_commitment_mins": 15,
+      "daily_study_minutes": 15,
+      "dailyStudyMinutes": 15,
+      "expected_duration": "12 tuần",
+      "expectedDuration": "12 tuần",
+      "expected_weeks": 12,
+      "expectedWeeks": 12,
+      "target_weeks": 12,
+      "targetWeeks": 12,
+      "reminder_time": "20:00",
+      "reminderTime": "20:00",
+      "daily_reminder_time": "20:00",
+      "dailyReminderTime": "20:00",
+      "isActive": true,
+      "is_active": true,
+      "createdAt": "2026-11-20T07:09:16.310Z",
+      "created_at": "2026-11-20T07:09:16.310Z",
+      "completed_lessons_count": 0,
+      "total_lessons_count": 34,
+      "completion_percentage": 0,
+      "completedLessonsCount": 0,
+      "totalLessonsCount": 34,
+      "completionPercentage": 0,
+      "current_lesson": {
+        "lessonId": 1,
+        "title": "Từ vựng và phát âm",
+        "orderIndex": 1,
+        "chapterId": 1,
+        "chapterTitle": "Bài 1: 你好 (Chào anh)",
+        "estimatedDurationMins": 15,
+        "status": "IN_PROGRESS",
+        "isCompleted": false,
+        "highestScore": 0
+      },
+      "currentLesson": {
+        "lessonId": 1,
+        "title": "Từ vựng và phát âm",
+        "orderIndex": 1,
+        "chapterId": 1,
+        "chapterTitle": "Bài 1: 你好 (Chào anh)",
+        "estimatedDurationMins": 15,
+        "status": "IN_PROGRESS",
+        "isCompleted": false,
+        "highestScore": 0
+      },
+      "estimatedDays": 34,
+      "lessonsPerWeek": 7,
+      "learningFocus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+      "chaptersProgress": [
+        {
+          "chapterId": 1,
+          "title": "Bài 1: 你好 (Chào anh)",
+          "orderIndex": 1,
+          "totalLessons": 4,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 2,
+          "title": "Bài 2: 谢谢你！",
+          "orderIndex": 2,
+          "totalLessons": 3,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 3,
+          "title": "Bài 3: 你叫什么名字？",
+          "orderIndex": 3,
+          "totalLessons": 3,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 4,
+          "title": "Unit 4: Trong lớp học - Hỏi về người khác",
+          "orderIndex": 4,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 5,
+          "title": "Unit 5: Ở trường - Hỏi số thành viên trong gia đình",
+          "orderIndex": 5,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 6,
+          "title": "Unit 6: Ở trường",
+          "orderIndex": 6,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 7,
+          "title": "Unit 7: Ở ngân hàng",
+          "orderIndex": 7,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 8,
+          "title": "Unit 8: Ở quán ăn",
+          "orderIndex": 8,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 9,
+          "title": "Unit 9: Ở nhà",
+          "orderIndex": 9,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 10,
+          "title": "Unit 10: Trong văn phòng",
+          "orderIndex": 10,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 11,
+          "title": "Unit 11: Ở thư viện",
+          "orderIndex": 11,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 12,
+          "title": "Unit 12: Trên đường",
+          "orderIndex": 12,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 13,
+          "title": "Unit 13: Gọi điện thoại",
+          "orderIndex": 13,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 14,
+          "title": "Unit 14: Ở ký túc xá",
+          "orderIndex": 14,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        },
+        {
+          "chapterId": 15,
+          "title": "Unit 15: Ở bàn ăn",
+          "orderIndex": 15,
+          "totalLessons": 2,
+          "completedLessons": 0,
+          "isCompleted": false
+        }
+      ],
+      "weekly_milestones": [
+        {
+          "week": 1,
+          "title": "Tuần 1 (HSK1): Chinh phục 7 bài (Từ vựng và phát âm – Kiểm tra tổng hợp và mẫu câu dùng trong lớp)",
+          "lessonCount": 7,
+          "lessonIds": [
+            1,
+            2,
+            3,
+            10,
+            4,
+            5,
+            6
+          ],
+          "lessonTitles": [
+            "Từ vựng và phát âm",
+            "Hội thoại và ghép câu",
+            "Tập viết chữ Hán và kiểm tra",
+            "nghe",
+            "Từ vựng và phát âm",
+            "Hội thoại, ghép câu và chữ Hán",
+            "Kiểm tra tổng hợp và mẫu câu dùng trong lớp"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 1,
+              "title": "Từ vựng và phát âm",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "IN_PROGRESS",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 2,
+              "title": "Hội thoại và ghép câu",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 3,
+              "title": "Tập viết chữ Hán và kiểm tra",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 10,
+              "title": "nghe",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 4,
+              "title": "Từ vựng và phát âm",
+              "chapterTitle": "Bài 2: 谢谢你！",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 5,
+              "title": "Hội thoại, ghép câu và chữ Hán",
+              "chapterTitle": "Bài 2: 谢谢你！",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 6,
+              "title": "Kiểm tra tổng hợp và mẫu câu dùng trong lớp",
+              "chapterTitle": "Bài 2: 谢谢你！",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Tuần 2 (HSK1): Chinh phục 7 bài (Từ vựng và phát âm – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 7,
+          "lessonIds": [
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "lessonTitles": [
+            "Từ vựng và phát âm",
+            "Hội thoại, ghép câu và ngữ pháp",
+            "Tập viết chữ Hán, kiểm tra và vận dụng",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 7,
+              "title": "Từ vựng và phát âm",
+              "chapterTitle": "Bài 3: 你叫什么名字？",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 8,
+              "title": "Hội thoại, ghép câu và ngữ pháp",
+              "chapterTitle": "Bài 3: 你叫什么名字？",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 9,
+              "title": "Tập viết chữ Hán, kiểm tra và vận dụng",
+              "chapterTitle": "Bài 3: 你叫什么名字？",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 11,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 4: Trong lớp học - Hỏi về người khác",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 12,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 4: Trong lớp học - Hỏi về người khác",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 13,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 5: Ở trường - Hỏi số thành viên trong gia đình",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 14,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 5: Ở trường - Hỏi số thành viên trong gia đình",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Tuần 3 (HSK1): Chinh phục 7 bài (Từ vựng & Chữ Hán – Từ vựng & Chữ Hán)",
+          "lessonCount": 7,
+          "lessonIds": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "lessonTitles": [
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 15,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 6: Ở trường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 16,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 6: Ở trường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 17,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 7: Ở ngân hàng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 18,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 7: Ở ngân hàng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 19,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 8: Ở quán ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 20,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 8: Ở quán ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 21,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 9: Ở nhà",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Tuần 4 (HSK1): Chinh phục 7 bài (Hội thoại & Luyện đọc hiểu – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 7,
+          "lessonIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "lessonTitles": [
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 22,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 9: Ở nhà",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 23,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 10: Trong văn phòng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 24,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 10: Trong văn phòng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 25,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 11: Ở thư viện",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 26,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 11: Ở thư viện",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 27,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 12: Trên đường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 28,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 12: Trên đường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Tuần 5 (HSK1): Chinh phục 6 bài (Từ vựng & Chữ Hán – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 6,
+          "lessonIds": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "lessonTitles": [
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 29,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 13: Gọi điện thoại",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 30,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 13: Gọi điện thoại",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 31,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 14: Ở ký túc xá",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 32,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 14: Ở ký túc xá",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 33,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 15: Ở bàn ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 34,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 15: Ở bàn ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        }
+      ],
+      "weeklyMilestones": [
+        {
+          "week": 1,
+          "title": "Tuần 1 (HSK1): Chinh phục 7 bài (Từ vựng và phát âm – Kiểm tra tổng hợp và mẫu câu dùng trong lớp)",
+          "lessonCount": 7,
+          "lessonIds": [
+            1,
+            2,
+            3,
+            10,
+            4,
+            5,
+            6
+          ],
+          "lessonTitles": [
+            "Từ vựng và phát âm",
+            "Hội thoại và ghép câu",
+            "Tập viết chữ Hán và kiểm tra",
+            "nghe",
+            "Từ vựng và phát âm",
+            "Hội thoại, ghép câu và chữ Hán",
+            "Kiểm tra tổng hợp và mẫu câu dùng trong lớp"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 1,
+              "title": "Từ vựng và phát âm",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "IN_PROGRESS",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 2,
+              "title": "Hội thoại và ghép câu",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 3,
+              "title": "Tập viết chữ Hán và kiểm tra",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 10,
+              "title": "nghe",
+              "chapterTitle": "Bài 1: 你好 (Chào anh)",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 4,
+              "title": "Từ vựng và phát âm",
+              "chapterTitle": "Bài 2: 谢谢你！",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 5,
+              "title": "Hội thoại, ghép câu và chữ Hán",
+              "chapterTitle": "Bài 2: 谢谢你！",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 6,
+              "title": "Kiểm tra tổng hợp và mẫu câu dùng trong lớp",
+              "chapterTitle": "Bài 2: 谢谢你！",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "title": "Tuần 2 (HSK1): Chinh phục 7 bài (Từ vựng và phát âm – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 7,
+          "lessonIds": [
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "lessonTitles": [
+            "Từ vựng và phát âm",
+            "Hội thoại, ghép câu và ngữ pháp",
+            "Tập viết chữ Hán, kiểm tra và vận dụng",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 7,
+              "title": "Từ vựng và phát âm",
+              "chapterTitle": "Bài 3: 你叫什么名字？",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 8,
+              "title": "Hội thoại, ghép câu và ngữ pháp",
+              "chapterTitle": "Bài 3: 你叫什么名字？",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 9,
+              "title": "Tập viết chữ Hán, kiểm tra và vận dụng",
+              "chapterTitle": "Bài 3: 你叫什么名字？",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 11,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 4: Trong lớp học - Hỏi về người khác",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 12,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 4: Trong lớp học - Hỏi về người khác",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 13,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 5: Ở trường - Hỏi số thành viên trong gia đình",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 14,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 5: Ở trường - Hỏi số thành viên trong gia đình",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "title": "Tuần 3 (HSK1): Chinh phục 7 bài (Từ vựng & Chữ Hán – Từ vựng & Chữ Hán)",
+          "lessonCount": 7,
+          "lessonIds": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "lessonTitles": [
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 15,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 6: Ở trường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 16,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 6: Ở trường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 17,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 7: Ở ngân hàng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 18,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 7: Ở ngân hàng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 19,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 8: Ở quán ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 20,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 8: Ở quán ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 21,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 9: Ở nhà",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "title": "Tuần 4 (HSK1): Chinh phục 7 bài (Hội thoại & Luyện đọc hiểu – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 7,
+          "lessonIds": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "lessonTitles": [
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 22,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 9: Ở nhà",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 23,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 10: Trong văn phòng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 24,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 10: Trong văn phòng",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 25,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 11: Ở thư viện",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 26,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 11: Ở thư viện",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 27,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 12: Trên đường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 28,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 12: Trên đường",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "title": "Tuần 5 (HSK1): Chinh phục 6 bài (Từ vựng & Chữ Hán – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 6,
+          "lessonIds": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "lessonTitles": [
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80,
+          "completedLessonsCount": 0,
+          "isCompleted": false,
+          "lessons": [
+            {
+              "lessonId": 29,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 13: Gọi điện thoại",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 30,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 13: Gọi điện thoại",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 31,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 14: Ở ký túc xá",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 32,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 14: Ở ký túc xá",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 33,
+              "title": "Từ vựng & Chữ Hán",
+              "chapterTitle": "Unit 15: Ở bàn ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            },
+            {
+              "lessonId": 34,
+              "title": "Hội thoại & Luyện đọc hiểu",
+              "chapterTitle": "Unit 15: Ở bàn ăn",
+              "estimatedDurationMins": 15,
+              "status": "LOCKED",
+              "isCompleted": false,
+              "highestScore": 0
+            }
+          ]
+        }
+      ],
+      "notificationSettings": {
+        "reminderTime": "20:00",
+        "reminder_time": "20:00",
+        "notifyEmail": true,
+        "notify_email": true,
+        "notifyWebpush": false,
+        "notify_webpush": false
+      },
+      "roadmap": {
+        "roadmapId": 44,
+        "roadmap_id": 44,
+        "courseId": 1,
+        "course_id": 1,
+        "courseTitle": "HSK 1 - Sơ cấp",
+        "courseCode": "HSK1",
+        "courseLevel": "HSK1",
+        "startingLevel": "ZERO",
+        "starting_level": "ZERO",
+        "targetGoal": "HSK1",
+        "target_goal": "HSK1",
+        "dailyCommitmentMins": 15,
+        "daily_commitment_mins": 15,
+        "daily_study_minutes": 15,
+        "expected_duration": "12 tuần",
+        "expectedDuration": "12 tuần",
+        "target_weeks": 12,
+        "targetWeeks": 12,
+        "reminder_time": "20:00",
+        "reminderTime": "20:00",
+        "daily_reminder_time": "20:00",
+        "dailyReminderTime": "20:00",
+        "isActive": true,
+        "is_active": true,
+        "createdAt": "2026-11-20T07:09:16.310Z",
+        "created_at": "2026-11-20T07:09:16.310Z"
+      }
+    }
+  }
+}

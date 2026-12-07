@@ -1,0 +1,89 @@
+{
+  "TC-M07-05": {
+    "pass": true,
+    "uiExamAttemptId": 39,
+    "optCount": 10,
+    "clickedAns": true,
+    "patchStatus": 200,
+    "savedNonEx": [
+      {
+        "id": 165,
+        "ans": "FALSE"
+      }
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M08-06": {
+    "pass": true,
+    "hashAfterTest": "#/test-result/31",
+    "hashAfterTestF5": "#/test-result/31",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M09-06": {
+    "pass": true,
+    "uiSetId": 7,
+    "interacted": true,
+    "putPracticeStatus": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M09-09": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M09-01": {
+    "pass": true,
+    "wbHash": "#/exams/workbook?level=HSK1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M09-12": {
+    "pass": true,
+    "consoleErrors": [],
+    "http5xx": []
+  },
+  "TC-M10-01_ui": {
+    "pass": true,
+    "consoleErrors": [],
+    "http5xx": []
+  },
+  "TC-M10-02": {
+    "pass": true,
+    "nameAfterF5": "Học viên Demo QA",
+    "nameRestored": "Học viên Demo",
+    "apiPutBioStatus": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M10-07": {
+    "pass": true,
+    "persistedUiState": {
+      "sidebarCollapsed": "1",
+      "hasDarkClass": true
+    },
+    "consoleErrors": [],
+    "http5xx": []
+  },
+  "TC-M10-08_ui": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M10-10": {
+    "pass": true,
+    "hashAdmU": "#/admin/users",
+    "hashAdmC": "#/admin/courses",
+    "consoleErrors": [],
+    "http5xx": []
+  }
+}

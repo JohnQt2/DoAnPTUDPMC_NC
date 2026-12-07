@@ -1,0 +1,84 @@
+{
+  "TC-M04-02": {
+    "pass": false,
+    "coursesCount": 6,
+    "firstCourseId": 1,
+    "validLessonId": 1,
+    "detailStatus": 200,
+    "status999999": 404,
+    "statusAbc": 500
+  },
+  "TC-M04-03": {
+    "pass": true,
+    "statuses": [
+      401,
+      401,
+      401
+    ]
+  },
+  "TC-M04-05": {
+    "pass": true,
+    "detailStatus": 200,
+    "blocksCount": 2,
+    "progressStatus": 200
+  },
+  "TC-M04-06": {
+    "pass": true,
+    "status": 200,
+    "questionsCount": 5,
+    "leakedKeys": []
+  },
+  "TC-M04-07": {
+    "pass": false,
+    "wrongSubmitStatus": 200,
+    "wrongSubmitScore": 0,
+    "badPayloadStatus": 200
+  },
+  "TC-M04-08": {
+    "pass": false,
+    "completeOkStatus": 400,
+    "complete999Status": 404
+  },
+  "TC-M04-09": {
+    "pass": true,
+    "coursesStatus": 200,
+    "unitsStatus": 200,
+    "unitId": 1,
+    "unitDetailStatus": 200
+  },
+  "TC-M04-10": {
+    "pass": true,
+    "subStatuses": {
+      "vocabularies": 200,
+      "sentence-patterns": 200,
+      "grammars": 200,
+      "dialogues": 200,
+      "phonetics": 200,
+      "hanzi": 200,
+      "exercises": 200
+    }
+  },
+  "TC-M04-11": {
+    "pass": true,
+    "hanziStatus": 200,
+    "searchOkStatus": 200,
+    "searchEmptyStatus": 200
+  },
+  "TC-M04-12": {
+    "pass": true,
+    "statuses": [
+      403,
+      403,
+      403,
+      403
+    ]
+  },
+  "TC-M04-13": {
+    "pass": true,
+    "statuses": [
+      403,
+      403,
+      403
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "srs999": {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Invalid `prisma.userSrsItems.upsert()` invocation:\n\n\nForeign key constraint violated: `foreign key`",
+      "error": {
+        "message": "Invalid `prisma.userSrsItems.upsert()` invocation:\n\n\nForeign key constraint violated: `foreign key`",
+        "code": "INTERNAL_SERVER_ERROR"
+      }
+    }
+  },
+  "firstChar": "你",
+  "charSearchHitCount": 1
+}

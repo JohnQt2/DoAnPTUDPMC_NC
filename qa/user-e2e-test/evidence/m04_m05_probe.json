@@ -1,0 +1,98 @@
+{
+  "passSubmit": {
+    "status": 200,
+    "score": 100,
+    "isPassed": true
+  },
+  "compAfterPass": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "lessonId": 1,
+        "isCompleted": true,
+        "nextLessonId": 2,
+        "session": {
+          "sessionId": 20,
+          "sessionNumber": 1,
+          "status": "COMPLETED",
+          "budgetMins": 15,
+          "estimatedTotalMins": 15,
+          "completedItemsCount": 1,
+          "totalItemsCount": 1,
+          "progressPercent": 100,
+          "startedAt": "2026-12-07T01:17:43.947Z",
+          "completedAt": "2026-12-07T01:20:35.108Z",
+          "nextActionHref": "#/lessons/1?from=session",
+          "nextActionLabel": "Xem Buổi 2",
+          "items": [
+            {
+              "itemId": 40,
+              "orderIndex": 0,
+              "bucket": "NEW",
+              "itemType": "LESSON",
+              "lessonId": 1,
+              "title": "Bài 1: 你好 (Chào anh) · Từ vựng và phát âm",
+              "subtitle": "HSK1 · Bài 1: 你好 (Chào anh)",
+              "courseLevel": "HSK1",
+              "estimatedMins": 15,
+              "status": "COMPLETED",
+              "completedAt": "2026-12-07T01:20:35.108Z",
+              "href": "#/lessons/1?from=session",
+              "highestScore": 100,
+              "masteryState": "MASTERED",
+              "checkpointLabel": "Kiểm tra đạt (100%)",
+              "statusLabel": "Đã nắm vững",
+              "nextStepLabel": "Mở bài kế tiếp",
+              "reasonText": "Bạn đạt 100% bài kiểm tra cuối bài (ngưỡng chuẩn ≥ 80%), đủ điều kiện mở khóa nội dung kế tiếp."
+            }
+          ],
+          "buckets": {
+            "new": [
+              {
+                "itemId": 40,
+                "orderIndex": 0,
+                "bucket": "NEW",
+                "itemType": "LESSON",
+                "lessonId": 1,
+                "title": "Bài 1: 你好 (Chào anh) · Từ vựng và phát âm",
+                "subtitle": "HSK1 · Bài 1: 你好 (Chào anh)",
+                "courseLevel": "HSK1",
+                "estimatedMins": 15,
+                "status": "COMPLETED",
+                "completedAt": "2026-12-07T01:20:35.108Z",
+                "href": "#/lessons/1?from=session",
+                "highestScore": 100,
+                "masteryState": "MASTERED",
+                "checkpointLabel": "Kiểm tra đạt (100%)",
+                "statusLabel": "Đã nắm vững",
+                "nextStepLabel": "Mở bài kế tiếp",
+                "reasonText": "Bạn đạt 100% bài kiểm tra cuối bài (ngưỡng chuẩn ≥ 80%), đủ điều kiện mở khóa nội dung kế tiếp."
+              }
+            ],
+            "reinforce": [],
+            "review": []
+          },
+          "todayLessonIds": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "vocabListCount": 195,
+  "vocabFirstWord": "桌子",
+  "vocabSearchFirstCount": 1,
+  "vocabSearchNiCount": 2,
+  "srs999": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+      "error": {
+        "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+        "code": "SESSION_REVOKED"
+      }
+    }
+  }
+}

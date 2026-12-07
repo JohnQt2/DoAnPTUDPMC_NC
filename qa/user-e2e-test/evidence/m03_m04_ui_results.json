@@ -1,0 +1,29 @@
+{
+  "TC-M03-02": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M03-10_ui": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M04-01": {
+    "pass": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  },
+  "TC-M04-04": {
+    "pass": true,
+    "validLessonId": 1,
+    "textLen1": 610,
+    "textLen2": 610,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "http5xx": []
+  }
+}

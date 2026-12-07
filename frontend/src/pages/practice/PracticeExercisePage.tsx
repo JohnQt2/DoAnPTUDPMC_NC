@@ -5,10 +5,7 @@ import { appConfirm, appNotice } from '../../lib/dialog';
 import { AudioPlayer } from '../../components/practice/AudioPlayer';
 import { QuestionRenderer } from '../../components/practice/QuestionRenderer';
 import {
-  exitPracticeFullscreen,
   getPracticeAttemptReturnRoute,
-  isPracticeFullscreenActive,
-  requestPracticeFullscreen,
 } from './practice-navigation';
 import {
   ArrowLeft,
@@ -16,8 +13,6 @@ import {
   Send,
   AlertCircle,
   HelpCircle,
-  Maximize2,
-  Minimize2,
 } from 'lucide-react';
 
 interface PracticeExercisePageProps {
@@ -104,9 +99,6 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
   const [saveError, setSaveError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [fullscreenNotice, setFullscreenNotice] = useState('');
-  const [fullscreenAnnouncement, setFullscreenAnnouncement] = useState('');
   const exerciseHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   // Debounce refs cho autosave text
@@ -116,29 +108,15 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
 
   useEffect(() => {
     exerciseHeadingRef.current?.focus();
-    setIsFullscreen(isPracticeFullscreenActive());
 
-    const handleFullscreenChange = () => {
-      const active = isPracticeFullscreenActive();
-      setIsFullscreen(active);
-      setFullscreenNotice('');
-      setFullscreenAnnouncement(
-        active ? 'Đã bật toàn màn hình' : 'Đã thoát toàn màn hình'
-      );
-    };
     const handleRouteChange = () => {
       const nextPath = window.location.hash.split('?')[0].replace(/\/+$/, '');
       if (/^#\/practice\/exercise\/\d+$/.test(nextPath)) return;
       window.dispatchEvent(new Event('practice-exercise-exit'));
-      void exitPracticeFullscreen();
     };
 
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     window.addEventListener('hashchange', handleRouteChange);
     return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       window.removeEventListener('hashchange', handleRouteChange);
     };
   }, []);
@@ -336,22 +314,7 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
     const returnTo = params.get('returnTo');
 
     window.dispatchEvent(new Event('practice-exercise-exit'));
-    await exitPracticeFullscreen();
     window.location.hash = getPracticeAttemptReturnRoute({ collectionId, returnTo });
-  };
-
-  const handleToggleFullscreen = async () => {
-    if (isPracticeFullscreenActive()) {
-      await exitPracticeFullscreen();
-      return;
-    }
-
-    const entered = await requestPracticeFullscreen();
-    if (!entered) {
-      setFullscreenNotice(
-        'Không thể bật toàn màn hình. Chế độ tập trung vẫn hoạt động; bạn có thể thử lại.'
-      );
-    }
   };
 
   // Cleanup timer khi unmount
@@ -476,7 +439,6 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
         : `#/practice/results/${attempt.attemptId}`;
 
       window.dispatchEvent(new Event('practice-exercise-exit'));
-      await exitPracticeFullscreen();
       window.history.pushState(
         {
           collectionId,
@@ -494,11 +456,11 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
   };
 
   const title = exerciseSet?.titleZh || 'Bài luyện tập';
-  const containerWidthClass = isFullscreen ? 'max-w-[1440px] sm:px-6 lg:px-10' : 'max-w-[1200px]';
+  const containerWidthClass = 'max-w-[1200px]';
   const renderFocusShell = (content: React.ReactNode) => (
     <section className="flex min-h-[100dvh] w-full min-w-0 flex-col overflow-x-hidden">
       <header className="sticky top-0 z-30 w-full border-b border-[#F3E8D6] bg-[#FAF8F6]/95 px-3 py-2.5 shadow-sm backdrop-blur sm:px-4">
-        <div className={`mx-auto flex w-full ${containerWidthClass} flex-wrap items-center gap-2.5 transition-[max-width] duration-200`}>
+        <div className={`mx-auto flex w-full ${containerWidthClass} flex-wrap items-center gap-2.5`}>
           <button
             type="button"
             onClick={handleExitPractice}
@@ -538,33 +500,8 @@ export const PracticeExercisePage: React.FC<PracticeExercisePageProps> = ({ exer
                 Câu {currentIdx + 1} / {totalQuestions}
               </span>
             )}
-            <button
-              type="button"
-              onClick={handleToggleFullscreen}
-              aria-label={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-              aria-pressed={isFullscreen}
-              title={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#F3E8D6] bg-white px-3 text-xs font-semibold text-[#1F2937] transition-colors hover:bg-[#FAF7F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Maximize2 className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span className="text-[11px] sm:text-xs">
-                {isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'}
-              </span>
-            </button>
           </div>
         </div>
-        {fullscreenNotice && (
-          <p className={`mx-auto mt-2 w-full ${containerWidthClass} text-xs text-amber-800`} role="status">
-            {fullscreenNotice}
-          </p>
-        )}
-        <span className="sr-only" aria-live="polite">
-          {fullscreenAnnouncement}
-        </span>
       </header>
       <div
         className={`mx-auto flex w-full ${containerWidthClass} min-w-0 flex-1 flex-col gap-4 px-3 py-4 transition-[max-width] duration-200 sm:px-4 sm:py-6`}

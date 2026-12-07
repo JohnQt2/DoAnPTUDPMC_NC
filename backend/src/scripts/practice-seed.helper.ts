@@ -2,6 +2,11 @@ import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
 import { ensurePracticeSeedFile } from './seed-bundle.helper';
+import {
+  getTargetCustomR2BaseUrl,
+  rewriteLegacyR2DevUrlsInString,
+} from '../shared/storage/r2-domain.helper';
+import { upgradeLegacyR2DomainInDb } from './migrate-r2-domain';
 
 export interface PracticeSeedPayload {
   levels: Array<{
@@ -262,8 +267,13 @@ export async function seedPracticeFromJson(
   let upgradedSetMedia = 0;
   let upgradedQuestionMedia = 0;
 
+  const targetR2BaseUrl = getTargetCustomR2BaseUrl();
+
   const setIdByCode = new Map<string, number>();
   for (const set of payload.exerciseSets) {
+    const normalizedSetAudioUrl = set.audioUrl
+      ? rewriteLegacyR2DevUrlsInString(set.audioUrl, targetR2BaseUrl)
+      : set.audioUrl;
     const versionId =
       set.collectionCode && set.versionNumber != null
         ? versionIdByKey.get(`${set.collectionCode}:${set.versionNumber}`) ?? null
@@ -287,7 +297,7 @@ export async function seedPracticeFromJson(
         status: set.status,
         isPublished: set.isPublished,
         estimatedMinutes: set.estimatedMinutes,
-        audioUrl: set.audioUrl,
+        audioUrl: normalizedSetAudioUrl,
       },
       update: overwrite
         ? {
@@ -301,7 +311,7 @@ export async function seedPracticeFromJson(
             status: set.status,
             isPublished: set.isPublished,
             estimatedMinutes: set.estimatedMinutes,
-            audioUrl: set.audioUrl,
+            audioUrl: normalizedSetAudioUrl,
           }
         : {},
     });
@@ -310,11 +320,11 @@ export async function seedPracticeFromJson(
     if (
       !overwrite &&
       upserted.audioUrl?.startsWith('/media/practice/') &&
-      set.audioUrl?.startsWith('https://')
+      normalizedSetAudioUrl?.startsWith('https://')
     ) {
       await prisma.practiceExerciseSet.update({
         where: { id: upserted.id },
-        data: { audioUrl: set.audioUrl },
+        data: { audioUrl: normalizedSetAudioUrl },
       });
       upgradedSetMedia++;
     }
@@ -325,33 +335,37 @@ export async function seedPracticeFromJson(
   for (const q of payload.questions) {
     const exerciseSetId = setIdByCode.get(q.exerciseSetCode);
     if (!exerciseSetId) continue;
+    const normalizedPrompt = rewriteLegacyR2DevUrlsInString(q.prompt, targetR2BaseUrl);
+    const normalizedSourceAudio = q.sourceAudio
+      ? rewriteLegacyR2DevUrlsInString(q.sourceAudio, targetR2BaseUrl)
+      : q.sourceAudio;
     const upsertedQ = await prisma.practiceQuestion.upsert({
       where: { code: q.code },
       create: {
         code: q.code,
         exerciseSetId,
         type: q.type,
-        prompt: q.prompt,
+        prompt: normalizedPrompt,
         answer: q.answer,
         explanation: q.explanation,
         score: q.score,
         sortOrder: q.sortOrder,
         status: q.status,
         sourcePage: q.sourcePage,
-        sourceAudio: q.sourceAudio,
+        sourceAudio: normalizedSourceAudio,
       },
       update: overwrite
         ? {
             exerciseSetId,
             type: q.type,
-            prompt: q.prompt,
+            prompt: normalizedPrompt,
             answer: q.answer,
             explanation: q.explanation,
             score: q.score,
             sortOrder: q.sortOrder,
             status: q.status,
             sourcePage: q.sourcePage,
-            sourceAudio: q.sourceAudio,
+            sourceAudio: normalizedSourceAudio,
           }
         : {},
     });
@@ -360,15 +374,15 @@ export async function seedPracticeFromJson(
       const patch: { sourceAudio?: string | null; prompt?: string } = {};
       if (
         upsertedQ.sourceAudio?.startsWith('/media/practice/') &&
-        q.sourceAudio?.startsWith('https://')
+        normalizedSourceAudio?.startsWith('https://')
       ) {
-        patch.sourceAudio = q.sourceAudio;
+        patch.sourceAudio = normalizedSourceAudio;
       }
       if (
         upsertedQ.prompt.includes('/media/practice/') &&
-        !q.prompt.includes('/media/practice/')
+        !normalizedPrompt.includes('/media/practice/')
       ) {
-        patch.prompt = q.prompt;
+        patch.prompt = normalizedPrompt;
       }
       if (Object.keys(patch).length > 0) {
         await prisma.practiceQuestion.update({
@@ -379,6 +393,9 @@ export async function seedPracticeFromJson(
       }
     }
   }
+
+  // Nâng cấp mọi URL *.r2.dev cũ trong DB (Practice, Exam, QuestionBank, Media...) sang domain riêng
+  await upgradeLegacyR2DomainInDb(prisma, targetR2BaseUrl);
 
   const upgradeNote =
     upgradedSetMedia > 0 || upgradedQuestionMedia > 0

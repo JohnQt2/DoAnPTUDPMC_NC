@@ -455,6 +455,109 @@ async function runAuthProfileOnboardingTests() {
     }
     console.log('    ✔ Hỗ trợ trọn vẹn và thông suốt mọi cấp độ từ HSK1 đến HSK6.');
 
+    // ═══════════════════════════════════════════════════════════════════════
+    // NHÓM 5: BẢO MẬT CHỐNG CHIẾM TÀI KHOẢN GOOGLE (ACCOUNT TAKEOVER)
+    // ═══════════════════════════════════════════════════════════════════════
+    console.log('\n▶ [PHẦN 5] BẢO MẬT CHỐNG CHIẾM TÀI KHOẢN GOOGLE QUA /auth/register');
+    const googleVictimEmail = `google_victim_${timestamp}@gmail.com`;
+    const bannedGoogleEmail = `google_banned_${timestamp}@gmail.com`;
+    const googleVictim = await prisma.users.create({
+      data: {
+        email: googleVictimEmail,
+        password_hash: null,
+        display_name: 'Chủ Tài Khoản Google Thật',
+        role: 'STUDENT',
+        status: 'ACTIVE',
+        is_verified: true,
+      },
+    });
+    const bannedGoogle = await prisma.users.create({
+      data: {
+        email: bannedGoogleEmail,
+        password_hash: null,
+        display_name: 'Tài Khoản Google Bị Khóa',
+        role: 'STUDENT',
+        status: 'BANNED',
+        is_verified: true,
+      },
+    });
+
+    try {
+      // 5.1 Kẻ tấn công gọi thẳng POST /auth/register vào email tài khoản Google chưa có mật khẩu
+      const hijackRes = await fetch(`${baseUrl}/api/v1/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '10.88.0.1' },
+        body: JSON.stringify({
+          email: googleVictimEmail,
+          password: 'AttackerPassword123!',
+          displayName: 'Tên Kẻ Tấn Công',
+        }),
+      });
+      assert.strictEqual(
+        hijackRes.status,
+        400,
+        'Gọi /auth/register vào tài khoản Google chưa có mật khẩu phải bị chặn 400'
+      );
+      const hijackBody = (await hijackRes.json()) as any;
+      assert.strictEqual(hijackBody.success, false);
+      assert.strictEqual(hijackBody.error?.code, 'EMAIL_ALREADY_REGISTERED');
+      assert.strictEqual(hijackBody.data?.accessToken, undefined, 'Tuyệt đối không cấp accessToken');
+
+      // Kiểm tra DB không bị ghi đè password_hash hay display_name
+      const victimAfter = await prisma.users.findUnique({ where: { user_id: googleVictim.user_id } });
+      assert.strictEqual(victimAfter?.password_hash, null, 'password_hash phải giữ nguyên là null');
+      assert.strictEqual(
+        victimAfter?.display_name,
+        'Chủ Tài Khoản Google Thật',
+        'display_name tuyệt đối không bị ghi đè'
+      );
+
+      // Kẻ tấn công thử đăng nhập với mật khẩu tự đặt phải thất bại
+      const attackerLoginRes = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '10.88.0.2' },
+        body: JSON.stringify({
+          email: googleVictimEmail,
+          password: 'AttackerPassword123!',
+        }),
+      });
+      assert.strictEqual(attackerLoginRes.status, 401, 'Đăng nhập bằng mật khẩu kẻ tấn công phải thất bại 401');
+
+      // 5.2 Kẻ tấn công gọi POST /auth/register vào tài khoản Google đang bị BANNED
+      const bannedHijackRes = await fetch(`${baseUrl}/api/v1/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '10.88.0.3' },
+        body: JSON.stringify({
+          email: bannedGoogleEmail,
+          password: 'AttackerPassword123!',
+          displayName: 'Hack Unban',
+        }),
+      });
+      assert.strictEqual(bannedHijackRes.status, 400);
+      const bannedAfter = await prisma.users.findUnique({ where: { user_id: bannedGoogle.user_id } });
+      assert.strictEqual(bannedAfter?.status, 'BANNED', 'Không được tự mở khóa tài khoản BANNED');
+      assert.strictEqual(bannedAfter?.password_hash, null);
+
+      // 5.3 Chặn gửi OTP đăng ký (mode: 'register') vào email Google đã tồn tại
+      const otpRegHijackRes = await fetch(`${baseUrl}/api/v1/auth/otp/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': '10.88.0.4' },
+        body: JSON.stringify({
+          email: googleVictimEmail,
+          password: 'AttackerPassword123!',
+          mode: 'register',
+        }),
+      });
+      assert.strictEqual(otpRegHijackRes.status, 400, 'Không được gửi OTP đăng ký mới cho tài khoản Google đã tồn tại');
+      console.log('    ✔ Đã chặn triệt để Account Takeover qua /auth/register & /auth/otp/send (mode=register)!');
+    } finally {
+      await prisma.users
+        .deleteMany({
+          where: { user_id: { in: [googleVictim.user_id, bannedGoogle.user_id] } },
+        })
+        .catch(() => {});
+    }
+
     console.log('\n========================================================================');
     console.log('🎉 TẤT CẢ CÁC BÀI KIỂM THỬ AUTH - PROFILE - ONBOARDING ĐÃ VƯỢT QUA 100%!');
     console.log('========================================================================\n');

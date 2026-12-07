@@ -3,6 +3,10 @@ import path from 'path';
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { env } from '../../config/env';
 import { AppError } from '../errors/app-error';
+import {
+  DEFAULT_CUSTOM_R2_PUBLIC_URL,
+  resolveConfiguredR2PublicBaseUrl,
+} from './r2-domain.helper';
 
 export type MediaStorageType = 'r2' | 'local';
 
@@ -30,8 +34,22 @@ const MIME_BY_EXT: Record<string, string> = {
 let cachedR2Client: S3Client | null = null;
 
 function getR2PublicBaseUrl(): string | null {
-  if (!env.R2_PUBLIC_URL) return null;
-  return env.R2_PUBLIC_URL.replace(/\/+$/, '');
+  return resolveConfiguredR2PublicBaseUrl();
+}
+
+function extractR2ExamRelativePart(cleanUrl: string): string | null {
+  const r2Base = getR2PublicBaseUrl();
+  if (r2Base && cleanUrl.startsWith(`${r2Base}/exams/`)) {
+    return cleanUrl.slice(`${r2Base}/exams/`.length);
+  }
+  if (cleanUrl.startsWith(`${DEFAULT_CUSTOM_R2_PUBLIC_URL}/exams/`)) {
+    return cleanUrl.slice(`${DEFAULT_CUSTOM_R2_PUBLIC_URL}/exams/`.length);
+  }
+  const legacyMatch = cleanUrl.match(/^https?:\/\/[a-z0-9-]+\.r2\.dev\/exams\/(.+)$/i);
+  if (legacyMatch) {
+    return legacyMatch[1];
+  }
+  return null;
 }
 
 export function isR2Enabled(): boolean {
@@ -79,9 +97,7 @@ class MediaStorageService {
     if (!rawUrl || typeof rawUrl !== 'string') return false;
     const clean = rawUrl.trim().split('?')[0];
     if (clean.startsWith('/uploads/exams/')) return true;
-    const r2Base = getR2PublicBaseUrl();
-    if (r2Base && clean.startsWith(`${r2Base}/exams/`)) return true;
-    return false;
+    return extractR2ExamRelativePart(clean) !== null;
   }
 
   /**
@@ -93,11 +109,10 @@ class MediaStorageService {
       throw AppError.forbidden('Đường dẫn tệp tin không hợp lệ.');
     }
 
-    const r2Base = getR2PublicBaseUrl();
-    if (r2Base && cleanUrl.startsWith(`${r2Base}/exams/`)) {
-      const relativePart = cleanUrl.slice(`${r2Base}/exams/`.length);
-      const safeFilename = path.basename(relativePart);
-      if (!safeFilename || safeFilename !== relativePart || safeFilename === '.' || safeFilename === '..') {
+    const r2RelativePart = extractR2ExamRelativePart(cleanUrl);
+    if (r2RelativePart !== null) {
+      const safeFilename = path.basename(r2RelativePart);
+      if (!safeFilename || safeFilename !== r2RelativePart || safeFilename === '.' || safeFilename === '..') {
         throw AppError.forbidden('Đường dẫn tệp tin không hợp lệ.');
       }
       return {

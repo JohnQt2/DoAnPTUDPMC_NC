@@ -483,7 +483,7 @@ export const LoginPage: React.FC = () => {
         otp: fullOtp,
       });
       login(res.accessToken, res.user);
-      window.location.hash = getRedirectTarget(res.isNewUser);
+      window.location.hash = getRedirectTarget(res.user?.role, res.isNewUser);
     } catch (err: any) {
       const code = err.data?.error?.code || null;
       setErrorCode(code);
@@ -555,7 +555,7 @@ export const LoginPage: React.FC = () => {
                 accessToken: tokenResponse.access_token,
               });
               login(res.accessToken, res.user);
-              window.location.hash = getRedirectTarget(res.isNewUser);
+              window.location.hash = getRedirectTarget(res.user?.role, res.isNewUser);
             } catch (err: any) {
               setErrorMessage(err.message || 'Đăng nhập bằng Google OAuth2 thất bại.');
             } finally {

@@ -85,7 +85,7 @@ ufw --force enable
 
 echo "==> [8/8] Xin SSL Let's Encrypt"
 certbot --nginx --non-interactive --agree-tos --redirect -m "$EMAIL" \
-    -d hanzi4u.id.vn -d www.hanzi4u.id.vn -d jenkins.hanzi4u.id.vn
+    -d hanzi4u.id.vn -d www.hanzi4u.id.vn -d jenkins.hanzi4u.id.vn -d media.hanzi4u.id.vn
 
 echo ""
 echo "======================================================"

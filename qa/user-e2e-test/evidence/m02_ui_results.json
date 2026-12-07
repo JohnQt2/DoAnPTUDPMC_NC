@@ -1,0 +1,56 @@
+{
+  "M01_01_detail": {
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "failedReqs": [
+      {
+        "url": "https://hanzi4u.id.vn/api/v1/auth/refresh",
+        "status": 401
+      }
+    ]
+  },
+  "M01_02_detail": {
+    "allLinksOnGuard": [
+      {
+        "text": "汉\nHanzi4U",
+        "href": "#/"
+      },
+      {
+        "text": "Đăng nhập",
+        "href": "#/login"
+      },
+      {
+        "text": "Bắt đầu miễn phí",
+        "href": "#/login?tab=register"
+      },
+      {
+        "text": "Đăng nhập ngay",
+        "href": "#/login?redirect=%23%2Ftoday"
+      },
+      {
+        "text": "Về trang chủ",
+        "href": "#/"
+      }
+    ],
+    "hasRedirectHref": true
+  },
+  "TC-M02-04": {
+    "hashAfterLoginB": "#/today",
+    "autoLandedOnOnboarding": false,
+    "onboardingFormRendered": true,
+    "hashAfterF5": "#/onboarding",
+    "consoleErrors": [],
+    "http5xx": []
+  },
+  "TC-M02-05": {
+    "pass": false,
+    "submittedUi": true,
+    "hashAfterSubmit": "#/today",
+    "hashAfterF5": "#/today",
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "http5xx": []
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "TC-M01-04": {
+    "pass": true,
+    "wrongPass": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Mật khẩu không chính xác. Bạn còn 4 lần thử trước khi tài khoản bị tạm khóa 15 phút.",
+        "error": {
+          "message": "Mật khẩu không chính xác. Bạn còn 4 lần thử trước khi tài khoản bị tạm khóa 15 phút.",
+          "code": "INVALID_PASSWORD",
+          "details": {
+            "remainingAttempts": 4
+          }
+        }
+      }
+    },
+    "missingEmail": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Email này chưa được đăng ký tài khoản trên Hanzi4U. Vui lòng kiểm tra lại hoặc chuyển sang tab \"Tạo tài khoản\".",
+        "error": {
+          "message": "Email này chưa được đăng ký tài khoản trên Hanzi4U. Vui lòng kiểm tra lại hoặc chuyển sang tab \"Tạo tài khoản\".",
+          "code": "ACCOUNT_NOT_FOUND"
+        }
+      }
+    }
+  },
+  "TC-M01-05": {
+    "pass": true,
+    "invalidEmail": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "email: Địa chỉ email không đúng định dạng.",
+        "error": {
+          "message": "email: Địa chỉ email không đúng định dạng.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "email",
+              "message": "Địa chỉ email không đúng định dạng."
+            }
+          ]
+        }
+      }
+    },
+    "emptyPass": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "password: Vui lòng nhập mật khẩu.",
+        "error": {
+          "message": "password: Vui lòng nhập mật khẩu.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "password",
+              "message": "Vui lòng nhập mật khẩu."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "TC-M01-06": {
+    "pass": true,
+    "dupEmail": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "Địa chỉ email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.",
+        "error": {
+          "message": "Địa chỉ email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.",
+          "code": "EMAIL_ALREADY_REGISTERED"
+        }
+      }
+    },
+    "spacePass": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "password: Mật khẩu không được chứa dấu cách.",
+        "error": {
+          "message": "password: Mật khẩu không được chứa dấu cách.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "password",
+              "message": "Mật khẩu không được chứa dấu cách."
+            }
+          ]
+        }
+      }
+    },
+    "badEmailShortPass": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "email: Địa chỉ email không đúng định dạng.",
+        "error": {
+          "message": "email: Địa chỉ email không đúng định dạng.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "email",
+              "message": "Địa chỉ email không đúng định dạng."
+            },
+            {
+              "path": "password",
+              "message": "Mật khẩu phải có ít nhất 6 ký tự."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "TC-M01-07": {
+    "pass": true,
+    "status": 404,
+    "body": {
+      "success": false,
+      "error": {
+        "message": "Endpoint không khả dụng."
+      }
+    }
+  },
+  "TC-M01-08": {
+    "pass": true,
+    "sendNotFound": {
+      "status": 404,
+      "body": {
+        "success": false,
+        "message": "Email này chưa được đăng ký tài khoản trên Hanzi4U. Vui lòng chuyển sang tab \"Tạo tài khoản\" để đăng ký mới.",
+        "error": {
+          "message": "Email này chưa được đăng ký tài khoản trên Hanzi4U. Vui lòng chuyển sang tab \"Tạo tài khoản\" để đăng ký mới.",
+          "code": "ACCOUNT_NOT_FOUND"
+        }
+      }
+    },
+    "sendMissingPass": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "Vui lòng nhập mật khẩu tối thiểu 6 ký tự để đăng ký tài khoản mới.",
+        "error": {
+          "message": "Vui lòng nhập mật khẩu tối thiểu 6 ký tự để đăng ký tài khoản mới.",
+          "code": "BAD_REQUEST"
+        }
+      }
+    },
+    "verifyBadFmt": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "otp: Mã OTP phải gồm đúng 6 chữ số.",
+        "error": {
+          "message": "otp: Mã OTP phải gồm đúng 6 chữ số.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "otp",
+              "message": "Mã OTP phải gồm đúng 6 chữ số."
+            }
+          ]
+        }
+      }
+    },
+    "verifyWrongOtp": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "Mã OTP đã hết hiệu lực hoặc chưa được yêu cầu. Vui lòng bấm gửi lại mã mới.",
+        "error": {
+          "message": "Mã OTP đã hết hiệu lực hoặc chưa được yêu cầu. Vui lòng bấm gửi lại mã mới.",
+          "code": "OTP_EXPIRED"
+        }
+      }
+    }
+  },
+  "TC-M01-10": {
+    "pass": true,
+    "forgotBadEmail": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "email: Địa chỉ email không đúng định dạng.",
+        "error": {
+          "message": "email: Địa chỉ email không đúng định dạng.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "email",
+              "message": "Địa chỉ email không đúng định dạng."
+            }
+          ]
+        }
+      }
+    },
+    "verifyBadOtp": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "otp: Mã OTP phải gồm đúng 6 chữ số.",
+        "error": {
+          "message": "otp: Mã OTP phải gồm đúng 6 chữ số.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "otp",
+              "message": "Mã OTP phải gồm đúng 6 chữ số."
+            }
+          ]
+        }
+      }
+    },
+    "resetInvalid": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "newPassword: Mật khẩu mới phải có ít nhất 6 ký tự.",
+        "error": {
+          "message": "newPassword: Mật khẩu mới phải có ít nhất 6 ký tự.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "newPassword",
+              "message": "Mật khẩu mới phải có ít nhất 6 ký tự."
+            },
+            {
+              "path": "otp",
+              "message": "Thiếu mã xác thực OTP hoặc phiên đặt lại mật khẩu."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "TC-M01-12": {
+    "pass": true,
+    "config": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": {
+          "clientId": "236710689789-ipu0ad4sdke0paakb5ujmu0ukq9b4mc9.apps.googleusercontent.com",
+          "callbackUrl": "https://hanzi4u.id.vn/api/v1/auth/google/callback",
+          "authUrl": "https://accounts.google.com/o/oauth2/v2/auth?client_id=236710689789-ipu0ad4sdke0paakb5ujmu0ukq9b4mc9.apps.googleusercontent.com&redirect_uri=https%3A%2F%2Fhanzi4u.id.vn%2Fapi%2Fv1%2Fauth%2Fgoogle%2Fcallback&response_type=code&scope=openid+email+profile&access_type=offline&prompt=select_account"
+        }
+      }
+    },
+    "fakeGoogle": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Google Access Token không hợp lệ hoặc đã hết hạn.",
+        "error": {
+          "message": "Google Access Token không hợp lệ hoặc đã hết hạn.",
+          "code": "GOOGLE_INVALID_ACCESS_TOKEN"
+        }
+      }
+    }
+  },
+  "TC-M01-14": {
+    "pass": true,
+    "status": 401,
+    "body": {
+      "success": false,
+      "error": {
+        "message": "Yêu cầu Refresh Token hợp lệ.",
+        "code": "REFRESH_TOKEN_REQUIRED"
+      }
+    }
+  },
+  "TC-M01-16": {
+    "pass": true,
+    "sessionsCount": 3,
+    "delStatus": 200,
+    "delBody": {
+      "success": true,
+      "data": {
+        "message": "Đã thu hồi phiên đăng nhập thiết bị thành công."
+      }
+    },
+    "probeRevokedS2": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+        "error": {
+          "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+          "code": "SESSION_REVOKED"
+        }
+      }
+    }
+  },
+  "TC-M01-17": {
+    "pass": true,
+    "revokeOthers": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": {
+          "message": "Đã thu hồi thành công 1 phiên đăng nhập trên các thiết bị khác.",
+          "revokedCount": 1
+        }
+      }
+    },
+    "probeS1After": 200,
+    "probeS3After": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+        "error": {
+          "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+          "code": "SESSION_REVOKED"
+        }
+      }
+    }
+  },
+  "TC-M01-15": {
+    "pass": true,
+    "refresh1": {
+      "status": 200,
+      "hasNewCookie": true
+    },
+    "reuseRt1": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Phát hiện hành vi sử dụng lại token cũ (Token Reuse Detected). Toàn bộ phiên đăng nhập của bạn đã bị hủy để bảo vệ tài khoản và tiến độ học.",
+        "error": {
+          "message": "Phát hiện hành vi sử dụng lại token cũ (Token Reuse Detected). Toàn bộ phiên đăng nhập của bạn đã bị hủy để bảo vệ tài khoản và tiến độ học.",
+          "code": "TOKEN_FAMILY_REVOKED"
+        }
+      }
+    },
+    "probeAt2AfterReuse": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+        "error": {
+          "message": "Phiên đăng nhập trên thiết bị này đã kết thúc hoặc bị thu hồi. Vui lòng đăng nhập lại.",
+          "code": "SESSION_REVOKED"
+        }
+      }
+    },
+    "probeRt2AfterReuse": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "message": "Phát hiện hành vi sử dụng lại token cũ (Token Reuse Detected). Toàn bộ phiên đăng nhập của bạn đã bị hủy để bảo vệ tài khoản và tiến độ học.",
+        "error": {
+          "message": "Phát hiện hành vi sử dụng lại token cũ (Token Reuse Detected). Toàn bộ phiên đăng nhập của bạn đã bị hủy để bảo vệ tài khoản và tiến độ học.",
+          "code": "TOKEN_FAMILY_REVOKED"
+        }
+      }
+    }
+  },
+  "TC-M01-18": {
+    "pass": true,
+    "idorDeleteStatus": 404,
+    "idorDeleteBody": {
+      "success": false,
+      "message": "Không tìm thấy phiên đăng nhập này.",
+      "error": {
+        "message": "Không tìm thấy phiên đăng nhập này.",
+        "code": "NOT_FOUND"
+      }
+    },
+    "userBStillAlive": 200
+  }
+}

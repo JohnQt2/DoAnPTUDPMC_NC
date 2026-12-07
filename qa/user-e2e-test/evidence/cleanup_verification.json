@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-07T01:32:44.455Z",
+  "userARestore": {
+    "putMeStatus": 200,
+    "patchGoalStatus": 200,
+    "patchNotifStatus": 200,
+    "verifiedDisplayName": "Học viên Demo",
+    "verifiedPhone": null,
+    "verifiedBio": null,
+    "verifiedDailyMins": 15,
+    "verifiedReminderTime": "20:00"
+  },
+  "cancelledAttempts": {
+    "userA": [],
+    "userB": []
+  },
+  "sessionsCleanup": {
+    "userA": {
+      "revokeOthers": 200,
+      "logout": 200
+    },
+    "userB": {
+      "revokeOthers": 200,
+      "logout": 200
+    }
+  }
+}

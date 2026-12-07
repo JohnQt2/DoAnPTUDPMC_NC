@@ -1,0 +1,89 @@
+{
+  "TC-M05-02": {
+    "pass": false,
+    "listCount": 195,
+    "searchCount": 0
+  },
+  "TC-M05-04": {
+    "pass": true,
+    "statuses": [
+      401,
+      401,
+      401,
+      401,
+      401
+    ]
+  },
+  "TC-M05-09": {
+    "pass": false,
+    "charsCount": 0,
+    "charId": 1,
+    "detailStatus": 200,
+    "status999999": 404
+  },
+  "TC-M05-05": {
+    "pass": true,
+    "queueStatus": 200,
+    "statsStatus": 200,
+    "previewStatus": 200,
+    "previewData": {
+      "again": {
+        "intervalDays": 1,
+        "label": "1 ngày"
+      },
+      "hard": {
+        "intervalDays": 1,
+        "label": "1 ngày"
+      },
+      "good": {
+        "intervalDays": 1,
+        "label": "1 ngày"
+      },
+      "easy": {
+        "intervalDays": 1,
+        "label": "1 ngày"
+      }
+    }
+  },
+  "TC-M05-06": {
+    "pass": true,
+    "status": 200,
+    "data": {
+      "srsId": 62,
+      "charId": 1,
+      "character": "你",
+      "repetitions": 1,
+      "easeFactor": 2.5,
+      "intervalDays": 1,
+      "nextReviewAt": "2026-12-08T01:19:31.820Z",
+      "message": "Đã cập nhật lịch ôn tập: 1 ngày sau."
+    }
+  },
+  "TC-M05-07": {
+    "pass": false,
+    "negId": 400,
+    "badRating": 400,
+    "missingId": 500
+  },
+  "TC-M05-10": {
+    "pass": true,
+    "postStatus": 201,
+    "statsStatus": 200,
+    "statsData": {
+      "totalPractices": 2,
+      "successfulPractices": 2,
+      "accuracyPercentage": 100,
+      "breakdownByType": [
+        {
+          "type": "HANZI_STROKE",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "TC-M05-11": {
+    "pass": true,
+    "badType": 400,
+    "badScore": 400
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "TC-M10-01_api": {
+    "pass": true,
+    "meStatus": 200,
+    "profStatus": 200,
+    "leakMe": []
+  },
+  "TC-M10-03": {
+    "pass": true,
+    "statuses": {
+      "shortName": 400,
+      "badPhone": 400,
+      "ftpAvatar": 400,
+      "longBio": 400
+    }
+  },
+  "TC-M10-04": {
+    "pass": true,
+    "status": 400,
+    "body": {
+      "success": false,
+      "error": {
+        "message": "Không được phép chỉnh sửa trường nhạy cảm: user_id",
+        "code": "FORBIDDEN_FIELD_MODIFICATION"
+      }
+    },
+    "roleAfter": "STUDENT"
+  },
+  "TC-M10-05": {
+    "pass": true,
+    "okStatus": 200,
+    "badStatus": 400,
+    "testStatus": 200,
+    "testBody": {
+      "success": true,
+      "data": {
+        "success": true,
+        "message": "Đã gửi thông báo kiểm tra nhắc học.",
+        "email": {
+          "sent": true,
+          "messageId": "<reminder-1796606695577-808b6077-bd00-4f54-80cd-8c7b254f43fa@gmail.com>"
+        },
+        "push": {
+          "sent": false,
+          "sentCount": 0,
+          "failedCount": 0,
+          "note": "Chưa có thiết bị nào đăng ký nhận Web Push"
+        }
+      }
+    },
+    "restoreStatus": 200
+  },
+  "TC-M10-06": {
+    "pass": true,
+    "vapidStatus": 200,
+    "subBadStatus": 400,
+    "unsubStatus": 200
+  },
+  "TC-M10-08_api": {
+    "pass": true,
+    "weeklyStatus": 200,
+    "alltimeStatus": 200,
+    "leakLb": []
+  },
+  "TC-M10-09": {
+    "pass": true,
+    "statuses": [
+      403,
+      403,
+      403
+    ]
+  }
+}

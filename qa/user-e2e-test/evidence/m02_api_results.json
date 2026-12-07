@@ -1,0 +1,245 @@
+{
+  "TC-M02-01": {
+    "pass": true,
+    "roadmap": 401,
+    "preview": 401,
+    "onboarding": 401
+  },
+  "TC-M02-02": {
+    "pass": true,
+    "status": 200,
+    "data": {
+      "message": "Tạo bản xem trước lộ trình đề xuất thành công.",
+      "courseId": 1,
+      "courseTitle": "HSK 1 - Sơ cấp",
+      "courseCode": "HSK1",
+      "courseLevel": "HSK1",
+      "startingLevel": "ZERO",
+      "targetGoal": "HSK1",
+      "dailyCommitmentMins": 30,
+      "suggestedDailyVocabLimit": 10,
+      "reminderTime": "20:00",
+      "estimatedDays": 17,
+      "estimatedWeeks": 3,
+      "lessonsPerWeek": 14,
+      "totalLessons": 34,
+      "totalTrackDurationMins": 510,
+      "trackLevels": [
+        "HSK1"
+      ],
+      "trackCourses": [
+        {
+          "courseId": 1,
+          "code": "HSK1",
+          "title": "HSK 1 - Sơ cấp",
+          "level": "HSK1",
+          "totalLessons": 34,
+          "totalDurationMins": 510
+        }
+      ],
+      "recommendedDailyMins": 15,
+      "feasibilityStatus": "COMFORTABLE",
+      "feasibilityMessage": "Với 30 phút/ngày, dự kiến hoàn thành sau khoảng 3 tuần (sớm hơn mốc 12 tuần).",
+      "estimatedFinishDate": "2026-12-24",
+      "targetWeeks": 12,
+      "target_weeks": 12,
+      "learningFocus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+      "initialUnlockedLessonIds": [
+        1
+      ],
+      "recommended_first_lesson": {
+        "lessonId": 1,
+        "title": "Từ vựng và phát âm",
+        "orderIndex": 1,
+        "chapterId": 1,
+        "chapterTitle": "Bài 1: 你好 (Chào anh)",
+        "estimatedDurationMins": 15,
+        "status": "UNLOCKED"
+      },
+      "recommendedFirstLessonId": 1,
+      "weekly_milestones": [
+        {
+          "week": 1,
+          "title": "Tuần 1 (HSK1): Chinh phục 14 bài (Từ vựng và phát âm – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 14,
+          "lessonIds": [
+            1,
+            2,
+            3,
+            10,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "lessonTitles": [
+            "Từ vựng và phát âm",
+            "Hội thoại và ghép câu",
+            "Tập viết chữ Hán và kiểm tra",
+            "nghe",
+            "Từ vựng và phát âm",
+            "Hội thoại, ghép câu và chữ Hán",
+            "Kiểm tra tổng hợp và mẫu câu dùng trong lớp",
+            "Từ vựng và phát âm",
+            "Hội thoại, ghép câu và ngữ pháp",
+            "Tập viết chữ Hán, kiểm tra và vận dụng",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80
+        },
+        {
+          "week": 2,
+          "title": "Tuần 2 (HSK1): Chinh phục 14 bài (Từ vựng & Chữ Hán – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 14,
+          "lessonIds": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "lessonTitles": [
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80
+        },
+        {
+          "week": 3,
+          "title": "Tuần 3 (HSK1): Chinh phục 6 bài (Từ vựng & Chữ Hán – Hội thoại & Luyện đọc hiểu)",
+          "lessonCount": 6,
+          "lessonIds": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "lessonTitles": [
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu",
+            "Từ vựng & Chữ Hán",
+            "Hội thoại & Luyện đọc hiểu"
+          ],
+          "courseLevel": "HSK1",
+          "focus": "Làm chủ 150–300 từ vựng căn bản, nắm chắc cấu trúc ngữ pháp HSK 1, quy tắc bút thuận chữ Hán và vượt qua bài kiểm tra củng cố đạt ≥ 80%.",
+          "targetScore": 80
+        }
+      ]
+    }
+  },
+  "TC-M02-03": {
+    "pass": true,
+    "zeroMins": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "daily_study_minutes: Thời gian rảnh mỗi ngày phải lớn hơn 0.",
+        "error": {
+          "message": "daily_study_minutes: Thời gian rảnh mỗi ngày phải lớn hơn 0.",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "daily_study_minutes",
+              "message": "Thời gian rảnh mỗi ngày phải lớn hơn 0."
+            },
+            {
+              "path": "daily_study_minutes",
+              "message": "Thời gian rảnh mỗi ngày (daily_study_minutes) phải là số nguyên dương."
+            }
+          ]
+        }
+      }
+    },
+    "missingGoal": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "goal: Vui lòng cung cấp mục tiêu học tập (goal).",
+        "error": {
+          "message": "goal: Vui lòng cung cấp mục tiêu học tập (goal).",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "goal",
+              "message": "Vui lòng cung cấp mục tiêu học tập (goal)."
+            }
+          ]
+        }
+      }
+    },
+    "weeksOver104": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "message": "expected_weeks: Number must be less than or equal to 104",
+        "error": {
+          "message": "expected_weeks: Number must be less than or equal to 104",
+          "code": "VALIDATION_ERROR",
+          "details": [
+            {
+              "path": "expected_weeks",
+              "message": "Number must be less than or equal to 104"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "TC-M02-07": {
+    "pass": true,
+    "roadmapStatus": 200,
+    "activeStatus": 200,
+    "optionalStatus": 200,
+    "courseCode": "HSK1",
+    "leaksSensitive": false
+  },
+  "TC-M02-06": {
+    "pass": true,
+    "status": 200,
+    "goalAfterSkip": "HSK1",
+    "goalAfterUiBeforeSkip": "HSK2"
+  },
+  "TC-M02-08": {
+    "pass": true,
+    "status": 200,
+    "restoredGoal": "HSK1"
+  }
+}

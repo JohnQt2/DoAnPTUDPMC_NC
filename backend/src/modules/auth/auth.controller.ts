@@ -51,6 +51,20 @@ export class AuthController {
 
   register = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
+      // Bảo mật Production: Bắt buộc đăng ký qua xác thực OTP email (/auth/otp/send -> /auth/otp/verify)
+      // để chống Pre-Account Takeover và đăng ký hàng loạt không xác minh chủ sở hữu email.
+      if (env.NODE_ENV === 'production') {
+        res.status(403).json({
+          success: false,
+          error: {
+            code: 'OTP_VERIFICATION_REQUIRED',
+            message:
+              'Đăng ký tài khoản mới yêu cầu xác thực mã OTP qua email. Vui lòng sử dụng luồng gửi và xác thực OTP.',
+          },
+        });
+        return;
+      }
+
       const dto = RegisterDto.parse(req.body);
       const clientInfo = this.getClientInfo(req);
 

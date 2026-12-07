@@ -58,9 +58,16 @@ export class AuthService {
       if (!options.password || options.password.length < 6) {
         throw AppError.badRequest('Vui lòng nhập mật khẩu tối thiểu 6 ký tự để đăng ký tài khoản mới.');
       }
-      if (existingUser && existingUser.password_hash) {
+      if (existingUser) {
+        if (existingUser.status === 'BANNED' || existingUser.status === 'LOCKED') {
+          throw AppError.forbidden(
+            'Tài khoản của bạn đang bị tạm khóa. Vui lòng liên hệ quản trị viên.'
+          );
+        }
         throw AppError.badRequest(
-          'Email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.',
+          existingUser.password_hash
+            ? 'Email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.'
+            : 'Email này đã tồn tại tài khoản (đăng nhập bằng Google hoặc OTP). Vui lòng đăng nhập bằng Google / mã OTP, hoặc dùng "Quên mật khẩu?" để tạo mật khẩu mới.',
           'EMAIL_ALREADY_REGISTERED'
         );
       }
@@ -192,9 +199,13 @@ export class AuthService {
       displayName?: string;
     };
 
-    const inputHash = hashString(otp);
+    const inputHashBuf = Buffer.from(hashString(otp), 'hex');
+    const expectedHashBuf = Buffer.from(record.hash, 'hex');
+    const isValidOtp =
+      inputHashBuf.length === expectedHashBuf.length &&
+      timingSafeEqual(inputHashBuf, expectedHashBuf);
 
-    if (inputHash !== record.hash) {
+    if (!isValidOtp) {
       const newAttempts = record.attempts + 1;
       const ttlRemaining = await redisService.ttl(otpKey);
 
@@ -242,6 +253,7 @@ export class AuthService {
           display_name: defaultName,
           role: 'STUDENT',
           status: 'ACTIVE',
+          is_verified: true,
           notificationSettings: {
             create: {
               reminder_time: '20:00',
@@ -290,12 +302,13 @@ export class AuthService {
         throw AppError.forbidden('Tài khoản đã bị tạm khóa. Vui lòng liên hệ quản trị viên.');
       }
 
+      // Bảo mật: Tuyệt đối KHÔNG cho phép luồng OTP login ghi đè password_hash hoặc display_name của tài khoản đã tồn tại.
+      // Việc đặt / đổi mật khẩu cho tài khoản đã tồn tại phải đi qua luồng Quên mật khẩu hoặc đổi mật khẩu sau khi đăng nhập.
       user = await prisma.users.update({
         where: { user_id: user.user_id },
         data: {
           last_login_at: new Date(),
-          ...(record.passwordHash ? { password_hash: record.passwordHash } : {}),
-          ...(record.displayName ? { display_name: record.displayName.trim() } : {}),
+          is_verified: true,
         } as any,
       });
 
@@ -361,9 +374,14 @@ export class AuthService {
       where: { email },
     });
 
-    if (existingUser && existingUser.password_hash) {
+    // BẢO MẬT CHỐNG ACCOUNT TAKEOVER:
+    // Chặn tuyệt đối mọi trường hợp email đã tồn tại trong CSDL (kể cả tài khoản Google / OTP chưa có password_hash
+    // hoặc tài khoản bị LOCKED/BANNED). Không bao giờ cho phép /auth/register ghi đè tài khoản cũ.
+    if (existingUser) {
       throw AppError.badRequest(
-        'Địa chỉ email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.',
+        existingUser.password_hash
+          ? 'Địa chỉ email này đã được đăng ký tài khoản. Vui lòng chuyển sang tab Đăng nhập.'
+          : 'Địa chỉ email này đã tồn tại tài khoản (đăng nhập bằng Google hoặc OTP). Vui lòng đăng nhập bằng Google hoặc chọn "Quên mật khẩu?" để tạo mật khẩu sau khi xác thực OTP.',
         'EMAIL_ALREADY_REGISTERED'
       );
     }
@@ -375,74 +393,46 @@ export class AuthService {
       input.display_name?.trim() ||
       email.split('@')[0];
 
-    let user: any;
-    if (existingUser) {
-      user = await prisma.users.update({
-        where: { user_id: existingUser.user_id },
-        data: {
-          password_hash: passwordHash,
-          display_name: defaultName,
-          status: 'ACTIVE',
-          is_verified: true,
-          last_login_at: new Date(),
+    const user = await prisma.users.create({
+      data: {
+        email,
+        password_hash: passwordHash,
+        display_name: defaultName,
+        role: 'STUDENT',
+        status: 'ACTIVE',
+        is_verified: false,
+        notificationSettings: {
+          create: {
+            reminder_time: '20:00',
+            notify_email: true,
+            notify_webpush: false,
+          },
         },
-      });
+        profile: {
+          create: {
+            phone: input.phone || null,
+            bio: input.bio || null,
+            daily_study_minutes: 15,
+          },
+        },
+      },
+    });
 
-      await prisma.userProfiles.upsert({
-        where: { user_id: user.user_id },
-        create: {
+    const defaultCourse = await prisma.courses.findFirst({
+      where: { level: 'HSK1' },
+    });
+
+    if (defaultCourse) {
+      await prisma.userRoadmaps.create({
+        data: {
           user_id: user.user_id,
-          phone: input.phone || null,
-          bio: input.bio || null,
-          daily_study_minutes: 15,
-        },
-        update: {
-          phone: input.phone || undefined,
-          bio: input.bio || undefined,
+          course_id: defaultCourse.course_id,
+          starting_level: 'ZERO',
+          target_goal: 'HSK1',
+          daily_commitment_mins: 15,
+          is_active: true,
         },
       });
-    } else {
-      user = await prisma.users.create({
-        data: {
-          email,
-          password_hash: passwordHash,
-          display_name: defaultName,
-          role: 'STUDENT',
-          status: 'ACTIVE',
-          is_verified: true,
-          notificationSettings: {
-            create: {
-              reminder_time: '20:00',
-              notify_email: true,
-              notify_webpush: false,
-            },
-          },
-          profile: {
-            create: {
-              phone: input.phone || null,
-              bio: input.bio || null,
-              daily_study_minutes: 15,
-            },
-          },
-        },
-      });
-
-      const defaultCourse = await prisma.courses.findFirst({
-        where: { level: 'HSK1' },
-      });
-
-      if (defaultCourse) {
-        await prisma.userRoadmaps.create({
-          data: {
-            user_id: user.user_id,
-            course_id: defaultCourse.course_id,
-            starting_level: 'ZERO',
-            target_goal: 'HSK1',
-            daily_commitment_mins: 15,
-            is_active: true,
-          },
-        });
-      }
     }
 
     await prisma.auditLogs.create({
@@ -1203,6 +1193,7 @@ export class AuthService {
           avatar_resource_id: avatarResourceId,
           role: 'STUDENT',
           status: 'ACTIVE',
+          is_verified: true,
           notificationSettings: {
             create: {
               reminder_time: '20:00',
@@ -1261,10 +1252,23 @@ export class AuthService {
         avatarResourceId = media.resource_id;
       }
 
+      // Bảo mật chống Pre-Account Takeover:
+      // Nếu trước đó tồn tại bản ghi CHƯA xác minh email (is_verified === false), khi chủ thật của Gmail
+      // đăng nhập qua Google OAuth đã xác minh, xóa bỏ mật khẩu chưa xác minh & thu hồi toàn bộ phiên cũ.
+      const wasUnverified = !user.is_verified;
+      if (wasUnverified) {
+        await prisma.userSessions.updateMany({
+          where: { user_id: user.user_id, is_revoked: false },
+          data: { is_revoked: true },
+        });
+      }
+
       user = await prisma.users.update({
         where: { user_id: user.user_id },
         data: {
           last_login_at: new Date(),
+          is_verified: true,
+          ...(wasUnverified ? { password_hash: null } : {}),
           ...(avatarResourceId ? { avatar_resource_id: avatarResourceId } : {}),
         },
         include: { avatarResource: true },

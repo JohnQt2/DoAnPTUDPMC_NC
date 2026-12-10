@@ -11,6 +11,8 @@ import { HanziLogoMark } from '../../components/HanziLogo';
 import { HanziCanvas } from '../../components/HanziCanvas';
 import { extractHanziChars } from '../../components/hanziStrokes.data';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
+import { GrammarStagePlayer } from './components/GrammarStagePlayer';
+import { buildGrammarTopics } from './components/grammar-blocks.helper';
 import {
   Volume2,
   VolumeX,
@@ -116,6 +118,8 @@ interface LessonDetailData {
     title: string;
     structure?: string | null;
     explanation: string;
+    notes?: unknown;
+    examples?: unknown[];
   }>;
   phonetics?: Array<{
     id: number;
@@ -129,6 +133,8 @@ interface LessonDetailData {
     title?: string | null;
     pattern: string;
     explanation: string;
+    notes?: unknown;
+    examples?: unknown[];
   }>;
   tests: Array<{
     test_id: number;
@@ -254,8 +260,11 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   const [isAutoPlayingDialogue, setIsAutoPlayingDialogue] = useState(false);
   const autoPlayTimerRef = useRef<any>(null);
 
-  // Vocabulary & Hanzi states
+  // Vocabulary, Grammar & Hanzi states
   const [activeVocabIdx, setActiveVocabIdx] = useState(0);
+  const [grammarTopicIdx, setGrammarTopicIdx] = useState(0);
+  const [grammarRevealedCount, setGrammarRevealedCount] = useState(1);
+  const [completedGrammarTopicIds, setCompletedGrammarTopicIds] = useState<string[]>([]);
   const [selectedCharIdx, setSelectedCharIdx] = useState(0);
   const [selectedPinyinTone, setSelectedPinyinTone] = useState<number>(1);
   const [selectedPinyinSyllable, setSelectedPinyinSyllable] = useState<string>('mā');
@@ -300,6 +309,9 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     setAdvancingNextSession(false);
     setShowTranscript(false);
     setActiveVocabIdx(0);
+    setGrammarTopicIdx(0);
+    setGrammarRevealedCount(1);
+    setCompletedGrammarTopicIds([]);
     setSelectedCharIdx(0);
     setQuizSession(null);
     setQuizLoading(false);
@@ -630,6 +642,76 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
   const pinyinBlocks = (lesson.blocks || []).filter((b) => b.blockType === 'PINYIN');
   const showPinyinVisualizer =
     lesson.includePinyinVisualizer ?? (courseLevelKey === 'HSK1' && pinyinBlocks.length > 0);
+  const grammarTopics = buildGrammarTopics({
+    grammars: lesson.grammars,
+    theoryBlocks: grammarBlocks,
+    sentencePatterns: lesson.sentencePatterns,
+    showPinyinVisualizer,
+  });
+  const safeGrammarTopicIdx =
+    grammarTopics.length > 0
+      ? Math.max(0, Math.min(grammarTopics.length - 1, grammarTopicIdx))
+      : 0;
+  const activeGrammarTopic = grammarTopics[safeGrammarTopicIdx] || null;
+  const activeGrammarTotalBlocks = activeGrammarTopic?.blocks.length || 0;
+  const safeGrammarRevealedCount = Math.max(
+    1,
+    Math.min(Math.max(1, activeGrammarTotalBlocks), grammarRevealedCount)
+  );
+  const hasMoreGrammarBlocks = Boolean(
+    activeGrammarTopic && safeGrammarRevealedCount < activeGrammarTotalBlocks
+  );
+  const hasNextGrammarTopic = safeGrammarTopicIdx < grammarTopics.length - 1;
+  const shouldStepWithinGrammar =
+    activeStage.key === 'grammar' && (hasMoreGrammarBlocks || hasNextGrammarTopic);
+
+  const markGrammarTopicCompleted = (topicId?: string | null) => {
+    if (!topicId) return;
+    setCompletedGrammarTopicIds((prev) => (prev.includes(topicId) ? prev : [...prev, topicId]));
+  };
+
+  const handleSelectGrammarTopic = (nextIdx: number) => {
+    const clamped = Math.max(0, Math.min(grammarTopics.length - 1, nextIdx));
+    const targetTopic = grammarTopics[clamped];
+    stopSpeech();
+    setGrammarTopicIdx(clamped);
+    if (targetTopic && completedGrammarTopicIds.includes(targetTopic.id)) {
+      setGrammarRevealedCount(Math.max(1, targetTopic.blocks.length));
+    } else {
+      setGrammarRevealedCount(1);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRevealNextGrammarBlock = () => {
+    if (!activeGrammarTopic) return;
+    const nextCount = Math.min(activeGrammarTotalBlocks, safeGrammarRevealedCount + 1);
+    setGrammarRevealedCount(nextCount);
+    if (nextCount >= activeGrammarTotalBlocks) {
+      markGrammarTopicCompleted(activeGrammarTopic.id);
+    }
+  };
+
+  const handleRevealAllInGrammarTopic = () => {
+    if (!activeGrammarTopic) return;
+    setGrammarRevealedCount(Math.max(1, activeGrammarTotalBlocks));
+    markGrammarTopicCompleted(activeGrammarTopic.id);
+  };
+
+  const handleCollapseGrammarToStepMode = () => {
+    setGrammarRevealedCount(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAdvanceNextGrammarTopic = () => {
+    if (activeGrammarTopic) {
+      markGrammarTopicCompleted(activeGrammarTopic.id);
+    }
+    if (hasNextGrammarTopic) {
+      handleSelectGrammarTopic(safeGrammarTopicIdx + 1);
+    }
+  };
+
   const hanziStageIdx = activeStages.findIndex((s) => s.key === 'hanzi');
 
   // Danh sách chữ Hán đơn cho chặng 写 (bảo đảm mỗi mục là 1 ký tự Hán đơn kể cả fallback HSK 4–6)
@@ -1404,6 +1486,12 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   <span>{lesson.vocabularies.length} từ vựng</span>
                 </>
               )}
+              {activeStages.some((s) => s.key === 'grammar') && grammarTopics.length > 0 && (
+                <>
+                  <span>·</span>
+                  <span>{grammarTopics.length} phần ngữ pháp</span>
+                </>
+              )}
               {activeStages.some((s) => s.key === 'hanzi') && hanziPracticeList.length > 0 && (
                 <>
                   <span>·</span>
@@ -1495,7 +1583,11 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
           </div>
 
           {/* Sân khấu trung tâm của từng chặng */}
-          <main className="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 py-6 flex flex-col justify-center">
+          <main
+            className={`flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 py-6 flex flex-col ${
+              activeStage.key === 'grammar' ? 'justify-start' : 'justify-center'
+            }`}
+          >
             <AnimatePresence mode="wait">
               {/* ── CHẶNG 1: 听 (NGHE MỞ ĐẦU NGỮ CẢNH — Giống Ảnh 4) ── */}
               {activeStage.key === 'listen' && (
@@ -1742,7 +1834,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                 </motion.div>
               )}
 
-              {/* ── CHẶNG 3: 懂 (NGỮ PHÁP, MẪU CÂU & THANH ĐIỆU PINYIN) ── */}
+              {/* ── CHẶNG 3: 懂 (NGỮ PHÁP CHIA NHỎ TỪNG BLOCK KIỂU HANPEAK) ── */}
               {activeStage.key === 'grammar' && (
                 <motion.div
                   key="stage-grammar"
@@ -1750,175 +1842,105 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="space-y-5"
                 >
-                  {grammarBlocks.map((b) => {
-                    let content: any = {};
-                    try {
-                      content = JSON.parse(b.contentJson);
-                    } catch {}
-                    return (
-                      <div
-                        key={b.blockId}
-                        className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-3"
-                      >
-                        <h3 className="text-base font-display font-extrabold text-[#1C1917] dark:text-white">
-                          {content.title || 'Điểm ngữ pháp trọng tâm'}
-                        </h3>
-                        <p className="text-sm text-[#44403C] dark:text-slate-300 leading-relaxed whitespace-pre-line">
-                          {content.content ||
-                            (Array.isArray(content.points)
-                              ? content.points.join('\n')
-                              : content.summary)}
-                        </p>
-                      </div>
-                    );
-                  })}
+                  <GrammarStagePlayer
+                    topics={grammarTopics}
+                    activeTopicIdx={safeGrammarTopicIdx}
+                    revealedCount={safeGrammarRevealedCount}
+                    completedTopicIds={completedGrammarTopicIds}
+                    onSelectTopic={handleSelectGrammarTopic}
+                    onRevealNextBlock={handleRevealNextGrammarBlock}
+                    onRevealAllInTopic={handleRevealAllInGrammarTopic}
+                    onCollapseToStepMode={handleCollapseGrammarToStepMode}
+                    onAdvanceNextTopic={handleAdvanceNextGrammarTopic}
+                    playSpeech={playSpeech}
+                    renderPinyinVisualizer={
+                      showPinyinVisualizer
+                        ? () => (
+                            <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-4">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                  <h3 className="text-base font-display font-extrabold text-[#1C1917] dark:text-white">
+                                    Luyện thanh điệu Pinyin
+                                  </h3>
+                                  <p className="text-xs text-[#78716C]">
+                                    Bấm từng thanh hoặc âm tiết bên dưới để nghe mẫu cao độ chuẩn
+                                  </p>
+                                </div>
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  {[
+                                    { tone: 1, syl: 'mā', label: 'Thanh 1' },
+                                    { tone: 2, syl: 'má', label: 'Thanh 2' },
+                                    { tone: 3, syl: 'mǎ', label: 'Thanh 3' },
+                                    { tone: 4, syl: 'mà', label: 'Thanh 4' },
+                                  ].map((t) => (
+                                    <button
+                                      key={t.tone}
+                                      type="button"
+                                      onClick={() => {
+                                        setSelectedPinyinTone(t.tone);
+                                        setSelectedPinyinSyllable(t.syl);
+                                        playSpeech(t.syl);
+                                      }}
+                                      className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
+                                        selectedPinyinTone === t.tone
+                                          ? 'bg-[#C41E3A] text-white'
+                                          : 'bg-[#FAF6F0] dark:bg-slate-800 text-[#57534E]'
+                                      }`}
+                                    >
+                                      {t.label}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
 
-                  {lesson.grammars?.map((g) => (
-                    <div
-                      key={g.grammarId}
-                      className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-2.5"
-                    >
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <h3 className="text-base font-display font-extrabold text-[#1C1917] dark:text-white">
-                          {g.title}
-                        </h3>
-                        {g.structure && (
-                          <span className="px-3 py-1 rounded-full bg-[#C41E3A]/10 text-[#A51730] text-xs font-bold">
-                            {g.structure}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm text-[#44403C] dark:text-slate-300 leading-relaxed">
-                        {g.explanation}
-                      </p>
-                    </div>
-                  ))}
+                              <div className="max-w-sm mx-auto">
+                                <PitchVisualizer
+                                  tone={selectedPinyinTone}
+                                  syllable={selectedPinyinSyllable}
+                                />
+                              </div>
 
-                  {lesson.sentencePatterns && lesson.sentencePatterns.length > 0 && (
-                    <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-3">
-                      <h3 className="text-base font-display font-extrabold text-[#1C1917] dark:text-white">
-                        Mẫu câu áp dụng
-                      </h3>
-                      <div className="space-y-2">
-                        {lesson.sentencePatterns.map((sp) => (
-                          <div
-                            key={sp.sentencePatternId}
-                            className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800 border border-[#EAE1D5] dark:border-slate-700 flex items-center justify-between gap-3"
-                          >
-                            <div>
-                              <p className="text-base font-chinese font-bold text-[#1C1917] dark:text-white">
-                                {sp.pattern}
-                              </p>
-                              <p className="text-xs text-[#57534E] dark:text-slate-300">
-                                {sp.explanation}
-                              </p>
+                              {pinyinBlocks.length > 0 && (
+                                <div className="pt-3 border-t border-[#EFE7DB] dark:border-slate-800 flex flex-wrap gap-2">
+                                  {pinyinBlocks.map((b) => {
+                                    let pContent: any = {};
+                                    try {
+                                      pContent = JSON.parse(b.contentJson);
+                                    } catch {}
+                                    const syls = Array.isArray(pContent.syllables)
+                                      ? pContent.syllables.filter(
+                                          (s: unknown): s is string =>
+                                            typeof s === 'string' &&
+                                            /^[a-züvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+$/i.test(s)
+                                        )
+                                      : [];
+                                    return syls.map((s: string, idx: number) => (
+                                      <button
+                                        key={`${b.blockId}-${idx}`}
+                                        type="button"
+                                        onClick={() => {
+                                          const tone = getPinyinTone(s);
+                                          if (tone !== null) {
+                                            setSelectedPinyinSyllable(s);
+                                            setSelectedPinyinTone(tone);
+                                          }
+                                          playSpeech(s);
+                                        }}
+                                        className="px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#C41E3A]/10 border border-[#E6DACB] text-xs font-pinyin font-bold text-[#1C1917] cursor-pointer inline-flex items-center gap-1.5"
+                                      >
+                                        <Volume2 className="w-3 h-3 text-[#C41E3A]" />
+                                        <span>{s}</span>
+                                      </button>
+                                    ));
+                                  })}
+                                </div>
+                              )}
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => playSpeech(sp.pattern)}
-                              className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 border border-[#E6DACB] text-[#C41E3A] flex items-center justify-center shrink-0 cursor-pointer"
-                            >
-                              <Volume2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Khung trực quan 4 thanh điệu Pinyin (chỉ hiển thị cho bài có block Ngữ âm / PINYIN) */}
-                  {showPinyinVisualizer ? (
-                  <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <h3 className="text-base font-display font-extrabold text-[#1C1917] dark:text-white">
-                          Luyện thanh điệu Pinyin
-                        </h3>
-                        <p className="text-xs text-[#78716C]">
-                          Bấm từng thanh hoặc âm tiết bên dưới để nghe mẫu cao độ chuẩn
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {[
-                          { tone: 1, syl: 'mā', label: 'Thanh 1' },
-                          { tone: 2, syl: 'má', label: 'Thanh 2' },
-                          { tone: 3, syl: 'mǎ', label: 'Thanh 3' },
-                          { tone: 4, syl: 'mà', label: 'Thanh 4' },
-                        ].map((t) => (
-                          <button
-                            key={t.tone}
-                            type="button"
-                            onClick={() => {
-                              setSelectedPinyinTone(t.tone);
-                              setSelectedPinyinSyllable(t.syl);
-                              playSpeech(t.syl);
-                            }}
-                            className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
-                              selectedPinyinTone === t.tone
-                                ? 'bg-[#C41E3A] text-white'
-                                : 'bg-[#FAF6F0] dark:bg-slate-800 text-[#57534E]'
-                            }`}
-                          >
-                            {t.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="max-w-sm mx-auto">
-                      <PitchVisualizer
-                        tone={selectedPinyinTone}
-                        syllable={selectedPinyinSyllable}
-                      />
-                    </div>
-
-                    {pinyinBlocks.length > 0 && (
-                      <div className="pt-3 border-t border-[#EFE7DB] dark:border-slate-800 flex flex-wrap gap-2">
-                        {pinyinBlocks.map((b) => {
-                          let pContent: any = {};
-                          try {
-                            pContent = JSON.parse(b.contentJson);
-                          } catch {}
-                          const syls = Array.isArray(pContent.syllables)
-                            ? pContent.syllables.filter(
-                                (s: unknown): s is string =>
-                                  typeof s === 'string' &&
-                                  /^[a-züvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+$/i.test(s)
-                              )
-                            : [];
-                          return syls.map((s: string, idx: number) => (
-                            <button
-                              key={`${b.blockId}-${idx}`}
-                              type="button"
-                              onClick={() => {
-                                const tone = getPinyinTone(s);
-                                if (tone !== null) {
-                                  setSelectedPinyinSyllable(s);
-                                  setSelectedPinyinTone(tone);
-                                }
-                                playSpeech(s);
-                              }}
-                              className="px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#C41E3A]/10 border border-[#E6DACB] text-xs font-pinyin font-bold text-[#1C1917] cursor-pointer inline-flex items-center gap-1.5"
-                            >
-                              <Volume2 className="w-3 h-3 text-[#C41E3A]" />
-                              <span>{s}</span>
-                            </button>
-                          ));
-                        })}
-                      </div>
-                    )}
-                  </div>
-                  ) : (
-                    grammarBlocks.length === 0 &&
-                    (!lesson.grammars || lesson.grammars.length === 0) &&
-                    (!lesson.sentencePatterns || lesson.sentencePatterns.length === 0) && (
-                      <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-center text-sm text-[#57534E] dark:text-slate-300">
-                        Nội dung trọng tâm của bài này nằm ở hội thoại và từ vựng. Bấm Tiếp tục để sang phần tập viết.
-                      </div>
-                    )
-                  )}
+                          )
+                        : undefined
+                    }
+                  />
                 </motion.div>
               )}
 
@@ -2463,6 +2485,10 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                 <button
                   type="button"
                   onClick={() => {
+                    if (activeStage.key === 'grammar' && safeGrammarTopicIdx > 0) {
+                      handleSelectGrammarTopic(safeGrammarTopicIdx - 1);
+                      return;
+                    }
                     if (stageIdx === 0) {
                       stopSpeech();
                       setViewMode('intro');
@@ -2473,10 +2499,29 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   className="inline-flex items-center gap-1 sm:gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-bold text-[#57534E] dark:text-slate-300 hover:bg-black/5 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <ChevronLeft className="w-4 h-4 shrink-0" />
-                  <span>{stageIdx === 0 ? 'Giới thiệu bài' : 'Bước trước'}</span>
+                  <span>
+                    {activeStage.key === 'grammar' && safeGrammarTopicIdx > 0
+                      ? 'Phần ngữ pháp trước'
+                      : stageIdx === 0
+                        ? 'Giới thiệu bài'
+                        : 'Bước trước'}
+                  </span>
                 </button>
 
-                {stageIdx < activeStages.length - 1 ? (
+                {shouldStepWithinGrammar ? (
+                  <button
+                    type="button"
+                    onClick={
+                      hasMoreGrammarBlocks
+                        ? handleRevealNextGrammarBlock
+                        : handleAdvanceNextGrammarTopic
+                    }
+                    className="inline-flex items-center gap-1.5 sm:gap-2 px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white text-xs sm:text-sm font-extrabold shadow-md shadow-[#C41E3A]/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <span>{hasMoreGrammarBlocks ? 'Xem tiếp' : 'Phần tiếp theo'}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </button>
+                ) : stageIdx < activeStages.length - 1 ? (
                   <button
                     type="button"
                     onClick={() => goToStageIndex(stageIdx + 1)}

@@ -3,6 +3,7 @@ import React, {
   useEffect,
   useMemo,
   useCallback,
+  useRef,
   useTransition,
 } from "react";
 import { motion } from "framer-motion";
@@ -14,6 +15,12 @@ import { SrsReviewPage } from "../srs/SrsReviewPage";
 import { CharacterPracticePage } from "../learning/CharacterPracticePage";
 import { GlassCard, NumberTicker } from "../../components/ui";
 import {
+  classifyVocabTopic,
+  groupVocabByTopic,
+  groupVocabByUnit,
+  VOCAB_TOPICS,
+} from "../../lib/vocabTopics";
+import {
   BookOpen,
   PenTool,
   Library,
@@ -24,6 +31,9 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ArrowLeft,
+  FolderKanban,
+  Layers,
 } from "lucide-react";
 
 interface VocabEntry {
@@ -33,8 +43,23 @@ interface VocabEntry {
   meaning: string;
   wordType: string | null;
   hskLevel: string;
+  unitId?: number | null;
+  unitOrder?: number | null;
+  unitTitle?: string | null;
   examples: Array<{ cn?: string; py?: string; vi?: string }>;
   notes?: { sinoVietnamese?: string; radical?: string } | null;
+}
+
+const MASTERED_VOCAB_STORAGE_KEY = "hanzi4u_mastered_vocab_v1";
+
+function loadMasteredVocab(): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(MASTERED_VOCAB_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
 }
 
 const LEVEL_COLORS: Record<string, string> = {
@@ -203,18 +228,21 @@ export const VocabPage: React.FC<{
 }> = ({ initialTab = "bank" }) => {
   const [tab, setTab] = useState<"bank" | "srs" | "writing">(initialTab);
   const [levelFilter, setLevelFilter] = useState<string>("HSK1");
+  const [groupMode, setGroupMode] = useState<"topic" | "unit">("topic");
+  const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [vocabList, setVocabList] = useState<VocabEntry[]>(
-    () => getCached<VocabEntry[]>("vocab:v2:HSK1:") || [],
+    () => getCached<VocabEntry[]>("vocab:v3:HSK1:") || [],
   );
   const [loadingBank, setLoadingBank] = useState(
-    () => !getCached<VocabEntry[]>("vocab:v2:HSK1:"),
+    () => !getCached<VocabEntry[]>("vocab:v3:HSK1:"),
   );
   const [page, setPage] = useState(1);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
-  const [masteredIds, setMasteredIds] = useState<Record<string, boolean>>({});
+  const [masteredIds, setMasteredIds] = useState<Record<string, boolean>>(loadMasteredVocab);
   const [, startTransition] = useTransition();
+  const clusterStripRef = useRef<HTMLDivElement | null>(null);
 
   // Debounce search input so typing feels effortless and avoids extra API requests
   useEffect(() => {
@@ -224,7 +252,7 @@ export const VocabPage: React.FC<{
 
   useEffect(() => {
     if (tab !== "bank") return;
-    const cacheKey = `vocab:v2:${levelFilter}:${debouncedSearch.toLowerCase()}`;
+    const cacheKey = `vocab:v3:${levelFilter}:${debouncedSearch.toLowerCase()}`;
     const cached = getCached<VocabEntry[]>(cacheKey);
     setPage(1);
 
@@ -263,11 +291,42 @@ export const VocabPage: React.FC<{
     };
   }, [tab, levelFilter, debouncedSearch]);
 
-  const totalPages = Math.max(1, Math.ceil(vocabList.length / PAGE_SIZE));
+  // Chia kho từ vựng thành các cụm chủ đề nhỏ (theo Chủ đề ngữ nghĩa hoặc theo Bài/Unit)
+  const clusters = useMemo(() => {
+    if (groupMode === "unit") {
+      return groupVocabByUnit(vocabList);
+    }
+    return groupVocabByTopic(vocabList);
+  }, [vocabList, groupMode]);
+
+  const activeCluster = useMemo(() => {
+    if (!selectedClusterId) return null;
+    return clusters.find((c) => c.id === selectedClusterId) || null;
+  }, [clusters, selectedClusterId]);
+
+  const isSearching = debouncedSearch.length > 0;
+  const activeItems = isSearching
+    ? vocabList
+    : activeCluster
+      ? activeCluster.items
+      : [];
+
+  const effectivePageSize = activeItems.length <= 15 ? Math.max(PAGE_SIZE, activeItems.length) : PAGE_SIZE;
+  const totalPages = Math.max(1, Math.ceil(activeItems.length / effectivePageSize));
+  const safePage = Math.max(1, Math.min(totalPages, page));
   const visibleVocab = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return vocabList.slice(start, start + PAGE_SIZE);
-  }, [vocabList, page]);
+    const start = (safePage - 1) * effectivePageSize;
+    return activeItems.slice(start, start + effectivePageSize);
+  }, [activeItems, safePage, effectivePageSize]);
+
+  const scrollClusterStrip = useCallback((direction: "left" | "right") => {
+    const el = clusterStripRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: direction === "left" ? -340 : 340,
+      behavior: "smooth",
+    });
+  }, []);
 
   const speakWord = useCallback((text: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -288,6 +347,11 @@ export const VocabPage: React.FC<{
     setMasteredIds((prev) => {
       const nextVal = !prev[v.vocabularyId];
       const next = { ...prev, [v.vocabularyId]: nextVal };
+      try {
+        localStorage.setItem(MASTERED_VOCAB_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
       if (nextVal) {
         const total = Object.values(next).filter(Boolean).length;
         celebrateSuccess(
@@ -362,48 +426,102 @@ export const VocabPage: React.FC<{
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.36, ease: CALM_EASE }}
-            className="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 rounded-[26px]"
+            className="p-3.5 sm:p-4 space-y-3 rounded-[26px]"
           >
-            <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5 w-full md:w-auto">
-              {(
-                ["ALL", "HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"] as const
-              ).map((lvl) => {
-                const active = levelFilter === lvl;
-                return (
-                  <button
-                    key={lvl}
-                    type="button"
-                    onClick={() => startTransition(() => setLevelFilter(lvl))}
-                    className={`px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-bold text-center transition-colors duration-200 cursor-pointer whitespace-nowrap border ${
-                      active
-                        ? `bg-gradient-to-r ${LEVEL_COLORS[lvl]} text-white border-transparent shadow-sm`
-                        : "bg-white/75 hover:bg-white text-[#57534E] hover:text-[#1C1917] border-[#1C1917]/10"
-                    }`}
-                  >
-                    {lvl === "ALL" ? "Tất cả" : lvl.replace("HSK", "HSK ")}
-                  </button>
-                );
-              })}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
+              <div className="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5 w-full md:w-auto">
+                {(
+                  ["ALL", "HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"] as const
+                ).map((lvl) => {
+                  const active = levelFilter === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() =>
+                        startTransition(() => {
+                          setLevelFilter(lvl);
+                          setSelectedClusterId(null);
+                          setPage(1);
+                        })
+                      }
+                      className={`px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-bold text-center transition-colors duration-200 cursor-pointer whitespace-nowrap border ${
+                        active
+                          ? `bg-gradient-to-r ${LEVEL_COLORS[lvl]} text-white border-transparent shadow-sm`
+                          : "bg-white/75 hover:bg-white text-[#57534E] hover:text-[#1C1917] border-[#1C1917]/10"
+                      }`}
+                    >
+                      {lvl === "ALL" ? "Tất cả" : lvl.replace("HSK", "HSK ")}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-2.5 sm:gap-3 w-full md:w-auto min-w-0">
+                <div className="relative flex-1 min-w-0 md:w-64">
+                  <Search className="pointer-events-none w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
+                  <input
+                    type="text"
+                    value={searchInput}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    placeholder="Tìm chữ Hán, pinyin, nghĩa..."
+                    className="w-full pl-10 pr-4 py-2 rounded-full bg-white/70 focus:bg-white border border-white/85 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-rose-300 transition-colors"
+                  />
+                </div>
+                <span className="px-3 sm:px-3.5 py-2 rounded-full bg-rose-100/75 border border-white text-rose-700 text-xs font-mono font-extrabold shrink-0 whitespace-nowrap">
+                  <NumberTicker value={vocabList.length} suffix=" từ" />
+                </span>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-3 w-full md:w-auto min-w-0">
-              <div className="relative flex-1 min-w-0 md:w-64">
-                <Search className="pointer-events-none w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
-                <input
-                  type="text"
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Tìm chữ Hán, pinyin, nghĩa..."
-                  className="w-full pl-10 pr-4 py-2 rounded-full bg-white/70 focus:bg-white border border-white/85 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-rose-300 transition-colors"
-                />
+            {/* Thanh chọn chế độ chia cụm nhỏ: Chủ đề ngữ nghĩa / Bài giáo trình */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-[#1C1917]/8">
+              <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#FAF6F0] border border-[#E6DACB]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGroupMode("topic");
+                    setSelectedClusterId(null);
+                    setPage(1);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    groupMode === "topic"
+                      ? "bg-[#1C1917] text-white shadow-xs"
+                      : "text-[#57534E] hover:text-[#1C1917]"
+                  }`}
+                >
+                  <FolderKanban className="w-3.5 h-3.5" />
+                  <span>Cụm chủ đề nhỏ</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGroupMode("unit");
+                    setSelectedClusterId(null);
+                    setPage(1);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    groupMode === "unit"
+                      ? "bg-[#1C1917] text-white shadow-xs"
+                      : "text-[#57534E] hover:text-[#1C1917]"
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Theo bài giáo trình</span>
+                </button>
               </div>
-              <span className="px-3 sm:px-3.5 py-2 rounded-full bg-rose-100/75 border border-white text-rose-700 text-xs font-mono font-extrabold shrink-0 whitespace-nowrap">
-                <NumberTicker value={vocabList.length} suffix=" từ" />
+
+              <span className="text-xs font-semibold text-[#78716C]">
+                {isSearching
+                  ? `Kết quả tìm kiếm cho “${debouncedSearch}”`
+                  : activeCluster
+                    ? `Đang học cụm: ${activeCluster.title} (${activeCluster.items.length} từ)`
+                    : `Chia thành ${clusters.length} ${groupMode === "topic" ? "cụm chủ đề nhỏ" : "bài học"} · Bấm vào từng cụm để học`}
               </span>
             </div>
           </GlassCard>
 
-          {loadingBank ? null : visibleVocab.length === 0 ? (
+          {loadingBank ? null : vocabList.length === 0 ? (
             <GlassCard
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -413,61 +531,295 @@ export const VocabPage: React.FC<{
               Không tìm thấy từ vựng phù hợp. Hãy thử đổi từ khóa hoặc cấp độ
               HSK.
             </GlassCard>
-          ) : (
-            <>
-              <div
-                key={`${levelFilter}-${page}`}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-              >
-                {visibleVocab.map((v, idx) => (
-                  <motion.div
-                    key={v.vocabularyId}
-                    initial={{ opacity: 0, y: 16, scale: 0.94 }}
+          ) : !isSearching && !activeCluster ? (
+            /* ── DANH SÁCH CÁC CỤM CHỦ ĐỀ NHỎ ── */
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {clusters.map((cluster, idx) => {
+                const masteredInCluster = cluster.items.filter(
+                  (it) => masteredIds[it.vocabularyId],
+                ).length;
+                const progressPct =
+                  cluster.items.length > 0
+                    ? Math.round((masteredInCluster / cluster.items.length) * 100)
+                    : 0;
+                const sampleWords = cluster.items.slice(0, 5);
+
+                return (
+                  <motion.button
+                    key={cluster.id}
+                    type="button"
+                    initial={{ opacity: 0, y: 14, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{
-                      duration: 0.44,
-                      delay: staggerDelay(idx, 0.04, 0.32),
+                      duration: 0.34,
+                      delay: staggerDelay(idx, 0.03, 0.25),
                       ease: CALM_EASE,
                     }}
+                    onClick={() => {
+                      setSelectedClusterId(cluster.id);
+                      setPage(1);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="group text-left rounded-[24px] bg-white/90 hover:bg-white border border-[#E6DACB] hover:border-[#C41E3A]/45 p-5 shadow-[0_10px_28px_-20px_rgba(28,25,23,0.18)] hover:shadow-[0_16px_34px_-18px_rgba(196,30,58,0.2)] transition-all cursor-pointer flex flex-col justify-between gap-4"
                   >
-                    <VocabFlashcard
-                      v={v}
-                      isFlipped={!!flippedIds[v.vocabularyId]}
-                      isMastered={!!masteredIds[v.vocabularyId]}
-                      onToggleFlip={toggleFlip}
-                      onMarkMastered={markMastered}
-                      onSpeak={speakWord}
-                    />
-                  </motion.div>
-                ))}
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`w-11 h-11 rounded-2xl ${cluster.accentBg} ${cluster.accentText} border ${cluster.accentBorder} flex items-center justify-center font-hanzi-serif text-xl font-black shrink-0`}
+                          >
+                            {cluster.glyph}
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="text-sm sm:text-base font-display font-extrabold text-[#1C1917] group-hover:text-[#C41E3A] transition-colors line-clamp-1">
+                              {cluster.title}
+                            </h3>
+                            <p className="text-[11.5px] text-[#78716C] line-clamp-1 mt-0.5">
+                              {cluster.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#E6DACB] text-[11px] font-mono font-extrabold text-[#44403C] shrink-0">
+                          {cluster.items.length} từ
+                        </span>
+                      </div>
+
+                      {/* Preview từ mẫu trong cụm */}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {sampleWords.map((sw) => (
+                          <span
+                            key={sw.vocabularyId}
+                            className="px-2.5 py-1 rounded-xl bg-[#FAF8F5] border border-[#EFE7DB] text-xs font-chinese font-bold text-[#292524]"
+                          >
+                            {sw.word}
+                          </span>
+                        ))}
+                        {cluster.items.length > sampleWords.length && (
+                          <span className="text-[11px] font-bold text-[#A8A29E] px-1">
+                            +{cluster.items.length - sampleWords.length}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Tiến độ thuộc trong cụm */}
+                    <div className="space-y-1.5 pt-2 border-t border-[#F3ECE2]">
+                      <div className="flex items-center justify-between text-[11px] font-bold">
+                        <span className="text-[#78716C]">
+                          Đã thuộc {masteredInCluster}/{cluster.items.length} từ
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[#C41E3A] group-hover:translate-x-0.5 transition-transform">
+                          <span>Mở cụm</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-[#EFE7DB] overflow-hidden">
+                        <div
+                          style={{ width: `${progressPct}%` }}
+                          className="h-full rounded-full bg-[#157A57] transition-all duration-300"
+                        />
+                      </div>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          ) : (
+            /* ── CHI TIẾT TỪ VỰNG TRONG 1 CỤM CHỦ ĐỀ (HOẶC KẾT QUẢ TÌM KIẾM) ── */
+            <div className="space-y-5">
+              {!isSearching && activeCluster && (
+                <div className="rounded-[24px] bg-white/90 border border-[#E6DACB] p-4 sm:p-5 space-y-3.5 shadow-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedClusterId(null);
+                          setPage(1);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FAF6F0] hover:bg-[#EFE7DB] border border-[#E6DACB] text-xs font-bold text-[#44403C] cursor-pointer shrink-0 transition-colors"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Tất cả cụm</span>
+                      </button>
+
+                      <span
+                        className={`w-9 h-9 rounded-xl ${activeCluster.accentBg} ${activeCluster.accentText} border ${activeCluster.accentBorder} flex items-center justify-center font-hanzi-serif text-base font-black shrink-0`}
+                      >
+                        {activeCluster.glyph}
+                      </span>
+                      <div className="min-w-0">
+                        <h2 className="text-base font-display font-extrabold text-[#1C1917] truncate">
+                          {activeCluster.title}
+                        </h2>
+                        <p className="text-xs text-[#78716C] truncate">
+                          {activeCluster.items.length} từ · Đã thuộc{" "}
+                          {
+                            activeCluster.items.filter((it) => masteredIds[it.vocabularyId])
+                              .length
+                          }
+                          /{activeCluster.items.length}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Chọn nhanh nhóm con 12 từ nếu cụm có nhiều từ */}
+                    {totalPages > 1 && (
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {Array.from({ length: totalPages }).map((_, idx) => {
+                          const pNum = idx + 1;
+                          const startN = idx * effectivePageSize + 1;
+                          const endN = Math.min(activeItems.length, pNum * effectivePageSize);
+                          return (
+                            <button
+                              key={pNum}
+                              type="button"
+                              onClick={() => setPage(pNum)}
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors cursor-pointer ${
+                                safePage === pNum
+                                  ? "bg-[#C41E3A] text-white border-[#C41E3A]"
+                                  : "bg-[#FAF8F5] text-[#57534E] border-[#E6DACB] hover:border-[#C41E3A]/40"
+                              }`}
+                            >
+                              Nhóm {pNum} ({startN}–{endN})
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Chuyển nhanh sang cụm chủ đề lân cận (có nút trượt trái/phải + thanh cuộn ngang + cuộn chuột) */}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => scrollClusterStrip("left")}
+                      aria-label="Trượt sang trái"
+                      title="Trượt sang trái"
+                      className="w-8 h-8 rounded-full bg-[#FAF6F0] hover:bg-[#EFE7DB] border border-[#E6DACB] text-[#44403C] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+
+                    <div
+                      ref={clusterStripRef}
+                      onWheel={(e) => {
+                        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                          e.currentTarget.scrollLeft += e.deltaY;
+                        }
+                      }}
+                      className="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto pb-2 scroll-smooth"
+                    >
+                      {clusters.map((c) => {
+                        const active = c.id === activeCluster.id;
+                        return (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={(e) => {
+                              setSelectedClusterId(c.id);
+                              setPage(1);
+                              e.currentTarget.scrollIntoView({
+                                behavior: "smooth",
+                                block: "nearest",
+                                inline: "center",
+                              });
+                            }}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                              active
+                                ? "bg-[#1C1917] text-white border-[#1C1917]"
+                                : "bg-[#FAF8F5] text-[#57534E] border-[#E6DACB] hover:border-[#C41E3A]/40"
+                            }`}
+                          >
+                            <span className="font-hanzi-serif">{c.glyph}</span>
+                            <span>{c.shortTitle}</span>
+                            <span className="opacity-70 text-[10.5px]">({c.items.length})</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => scrollClusterStrip("right")}
+                      aria-label="Trượt sang phải"
+                      title="Trượt sang phải"
+                      className="w-8 h-8 rounded-full bg-[#FAF6F0] hover:bg-[#EFE7DB] border border-[#E6DACB] text-[#44403C] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div
+                key={`${levelFilter}-${activeCluster?.id || "search"}-${safePage}`}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
+                {visibleVocab.map((v, idx) => {
+                  const topicMeta = VOCAB_TOPICS[classifyVocabTopic(v)];
+                  return (
+                    <motion.div
+                      key={v.vocabularyId}
+                      initial={{ opacity: 0, y: 16, scale: 0.94 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: staggerDelay(idx, 0.035, 0.28),
+                        ease: CALM_EASE,
+                      }}
+                      className="space-y-1.5"
+                    >
+                      {isSearching && (
+                        <div className="flex items-center justify-between px-2 text-[10.5px] font-bold text-[#78716C]">
+                          <span className={topicMeta.accentText}>
+                            {topicMeta.glyph} · {topicMeta.title}
+                          </span>
+                          {v.unitTitle && (
+                            <span className="truncate max-w-[160px]">{v.unitTitle}</span>
+                          )}
+                        </div>
+                      )}
+                      <VocabFlashcard
+                        v={v}
+                        isFlipped={!!flippedIds[v.vocabularyId]}
+                        isMastered={!!masteredIds[v.vocabularyId]}
+                        onToggleFlip={toggleFlip}
+                        onMarkMastered={markMastered}
+                        onSpeak={speakWord}
+                      />
+                    </motion.div>
+                  );
+                })}
               </div>
 
               {totalPages > 1 && (
                 <div className="flex items-center justify-center gap-2 pt-2">
                   <button
                     type="button"
-                    disabled={page === 1}
+                    disabled={safePage === 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full glass-light hover:bg-white text-xs font-bold text-slate-700 disabled:opacity-70 cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full glass-light hover:bg-white text-xs font-bold text-slate-700 disabled:opacity-50 cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                    Trang trước
+                    Nhóm trước
                   </button>
                   <span className="px-4 py-2 rounded-full glass-light text-xs font-mono font-bold text-rose-600">
-                    {page} / {totalPages}
+                    {safePage} / {totalPages}
                   </span>
                   <button
                     type="button"
-                    disabled={page === totalPages}
+                    disabled={safePage === totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full glass-light hover:bg-white text-xs font-bold text-slate-700 disabled:opacity-70 cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-4 py-2 rounded-full glass-light hover:bg-white text-xs font-bold text-slate-700 disabled:opacity-50 cursor-pointer transition-colors"
                   >
-                    Trang sau
+                    Nhóm sau
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               )}
-            </>
+            </div>
           )}
         </div>
       )}

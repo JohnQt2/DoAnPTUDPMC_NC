@@ -13,6 +13,7 @@ import { extractHanziChars } from '../../components/hanziStrokes.data';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
 import { GrammarStagePlayer } from './components/GrammarStagePlayer';
 import { buildGrammarTopics } from './components/grammar-blocks.helper';
+import { buildLessonVocabClusters } from '../../lib/vocabTopics';
 import {
   Volume2,
   VolumeX,
@@ -43,6 +44,7 @@ interface VocabularyItem {
   pinyin: string;
   sinoVietnamese: string;
   meaning: string;
+  wordType?: string | null;
   strokesCount: number;
   strokeOrderSvg?: string | null;
   audioUrl?: string | null;
@@ -262,6 +264,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
   // Vocabulary, Grammar & Hanzi states
   const [activeVocabIdx, setActiveVocabIdx] = useState(0);
+  const [activeVocabClusterIdx, setActiveVocabClusterIdx] = useState(0);
   const [grammarTopicIdx, setGrammarTopicIdx] = useState(0);
   const [grammarRevealedCount, setGrammarRevealedCount] = useState(1);
   const [completedGrammarTopicIds, setCompletedGrammarTopicIds] = useState<string[]>([]);
@@ -309,6 +312,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     setAdvancingNextSession(false);
     setShowTranscript(false);
     setActiveVocabIdx(0);
+    setActiveVocabClusterIdx(0);
     setGrammarTopicIdx(0);
     setGrammarRevealedCount(1);
     setCompletedGrammarTopicIds([]);
@@ -750,10 +754,55 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     return splitList;
   })();
 
-  const activeVocab =
-    lesson.vocabularies.length > 0
-      ? lesson.vocabularies[Math.min(activeVocabIdx, lesson.vocabularies.length - 1)]
-      : null;
+  const lessonVocabClusters = buildLessonVocabClusters(
+    lesson.vocabularies.map((v) => ({
+      ...v,
+      word: v.character,
+    })),
+    8
+  );
+  const safeVocabClusterIdx =
+    lessonVocabClusters.length > 0
+      ? Math.max(0, Math.min(lessonVocabClusters.length - 1, activeVocabClusterIdx))
+      : 0;
+  const activeVocabCluster = lessonVocabClusters[safeVocabClusterIdx] || null;
+  const activeClusterVocabItems = activeVocabCluster?.items || [];
+  const safeVocabItemPos =
+    activeClusterVocabItems.length > 0
+      ? Math.max(0, Math.min(activeClusterVocabItems.length - 1, activeVocabIdx))
+      : 0;
+  const activeVocab = activeClusterVocabItems[safeVocabItemPos]?.item || null;
+
+  const isAtFirstVocabOverall = safeVocabClusterIdx === 0 && safeVocabItemPos === 0;
+  const isAtLastVocabOverall =
+    safeVocabClusterIdx >= lessonVocabClusters.length - 1 &&
+    safeVocabItemPos >= activeClusterVocabItems.length - 1;
+
+  const handleSelectVocabCluster = (clusterIdx: number) => {
+    const clamped = Math.max(0, Math.min(lessonVocabClusters.length - 1, clusterIdx));
+    setActiveVocabClusterIdx(clamped);
+    setActiveVocabIdx(0);
+  };
+
+  const handlePrevVocab = () => {
+    if (safeVocabItemPos > 0) {
+      setActiveVocabIdx(safeVocabItemPos - 1);
+    } else if (safeVocabClusterIdx > 0) {
+      const prevCluster = lessonVocabClusters[safeVocabClusterIdx - 1];
+      setActiveVocabClusterIdx(safeVocabClusterIdx - 1);
+      setActiveVocabIdx(Math.max(0, (prevCluster?.items.length || 1) - 1));
+    }
+  };
+
+  const handleNextVocab = () => {
+    if (safeVocabItemPos < activeClusterVocabItems.length - 1) {
+      setActiveVocabIdx(safeVocabItemPos + 1);
+    } else if (safeVocabClusterIdx < lessonVocabClusters.length - 1) {
+      setActiveVocabClusterIdx(safeVocabClusterIdx + 1);
+      setActiveVocabIdx(0);
+    }
+  };
+
   const selectedChar =
     hanziPracticeList.length > 0
       ? hanziPracticeList[Math.min(selectedCharIdx, hanziPracticeList.length - 1)]
@@ -1716,17 +1765,70 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   transition={{ duration: 0.2 }}
                   className="space-y-5"
                 >
-                  {activeVocab ? (
+                  {activeVocab && activeVocabCluster ? (
                     <>
-                      {/* Dải chọn nhanh các từ trong bài */}
+                      {/* Thanh cụm chủ đề nhỏ của phần Từ vựng trong bài */}
+                      {lessonVocabClusters.length > 1 && (
+                        <div className="rounded-[22px] bg-white/90 dark:bg-slate-900/90 border border-[#E6DACB] dark:border-slate-700/80 px-4 py-3 space-y-2.5 shadow-xs">
+                          <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-[#1C1917] dark:text-white">
+                            <span className="inline-flex items-center gap-2">
+                              <span className="w-6 h-6 rounded-lg bg-[#C41E3A] text-white text-[11px] font-hanzi-serif flex items-center justify-center">
+                                {activeVocabCluster.glyph}
+                              </span>
+                              <span>
+                                Cụm {safeVocabClusterIdx + 1}/{lessonVocabClusters.length} ·{' '}
+                                {activeVocabCluster.title}
+                              </span>
+                            </span>
+                            <span className="text-[11px] font-bold text-[#78716C] dark:text-slate-400">
+                              {lesson.vocabularies.length} từ trong bài
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            {lessonVocabClusters.map((cluster, cIdx) => {
+                              const isCurrent = cIdx === safeVocabClusterIdx;
+                              const isPast = cIdx < safeVocabClusterIdx;
+                              return (
+                                <button
+                                  key={cluster.id}
+                                  type="button"
+                                  onClick={() => handleSelectVocabCluster(cIdx)}
+                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                                    isCurrent
+                                      ? 'bg-[#1C1917] dark:bg-white text-white dark:text-[#1C1917] border-[#1C1917] dark:border-white'
+                                      : isPast
+                                        ? 'bg-[#157A57]/10 text-[#157A57] dark:text-emerald-300 border-[#157A57]/30'
+                                        : 'bg-[#FAF8F5] dark:bg-slate-800 text-[#57534E] dark:text-slate-300 border-[#E6DACB] dark:border-slate-700 hover:border-[#C41E3A]/40'
+                                  }`}
+                                >
+                                  {isPast ? (
+                                    <Check className="w-3 h-3 shrink-0" />
+                                  ) : (
+                                    <span className="font-hanzi-serif opacity-85">
+                                      {cluster.glyph}
+                                    </span>
+                                  )}
+                                  <span>{cluster.shortTitle}</span>
+                                  <span className="text-[10.5px] opacity-75">
+                                    ({cluster.items.length})
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Dải chọn nhanh các từ trong cụm hiện tại (tối đa 8 từ gọn mắt) */}
                       <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                        {lesson.vocabularies.map((v, idx) => (
+                        {activeClusterVocabItems.map(({ item: v }, idx) => (
                           <button
-                            key={v.charId || idx}
+                            key={`${activeVocabCluster.id}-${v.charId || idx}`}
                             type="button"
                             onClick={() => setActiveVocabIdx(idx)}
                             className={`px-3 py-1.5 rounded-full text-xs font-chinese font-bold border transition-all cursor-pointer ${
-                              idx === activeVocabIdx
+                              idx === safeVocabItemPos
                                 ? 'bg-[#C41E3A] text-white border-[#C41E3A]'
                                 : 'bg-white dark:bg-slate-800 text-[#44403C] dark:text-slate-200 border-[#E6DACB] dark:border-slate-700 hover:border-[#C41E3A]/40'
                             }`}
@@ -1738,9 +1840,14 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
                       {/* Thẻ từ vựng lớn tập trung ở giữa màn hình */}
                       <div className="max-w-lg mx-auto rounded-[28px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 shadow-[0_16px_40px_-18px_rgba(28,25,23,0.14)] p-7 sm:p-9 text-center space-y-5">
-                        <div className="flex items-center justify-between text-xs font-bold text-[#78716C]">
-                          <span>
-                            Từ {activeVocabIdx + 1} / {lesson.vocabularies.length}
+                        <div className="flex items-center justify-between text-xs font-bold text-[#78716C] gap-2 flex-wrap">
+                          <span className="inline-flex items-center gap-1.5">
+                            <span>
+                              Từ {safeVocabItemPos + 1} / {activeClusterVocabItems.length}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 border border-[#E6DACB] dark:border-slate-700 text-[10.5px] text-[#57534E] dark:text-slate-300">
+                              {activeVocabCluster.shortTitle}
+                            </span>
                           </span>
                           <button
                             type="button"
@@ -1778,12 +1885,12 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                           </p>
                         </div>
 
-                        {/* Điều hướng Từ trước / Từ tiếp ngay trong bộ thẻ */}
+                        {/* Điều hướng Từ trước / Từ tiếp (tự chuyển cụm kế tiếp khi hết cụm) */}
                         <div className="flex items-center justify-between pt-2">
                           <button
                             type="button"
-                            disabled={activeVocabIdx === 0}
-                            onClick={() => setActiveVocabIdx((i) => Math.max(0, i - 1))}
+                            disabled={isAtFirstVocabOverall}
+                            onClick={handlePrevVocab}
                             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#E6DACB] text-xs font-bold text-[#57534E] disabled:opacity-35 hover:bg-[#FAF6F0] cursor-pointer"
                           >
                             <ChevronLeft className="w-3.5 h-3.5" />
@@ -1812,15 +1919,16 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
                           <button
                             type="button"
-                            disabled={activeVocabIdx >= lesson.vocabularies.length - 1}
-                            onClick={() =>
-                              setActiveVocabIdx((i) =>
-                                Math.min(lesson.vocabularies.length - 1, i + 1)
-                              )
-                            }
+                            disabled={isAtLastVocabOverall}
+                            onClick={handleNextVocab}
                             className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full border border-[#E6DACB] text-xs font-bold text-[#1C1917] disabled:opacity-35 hover:bg-[#FAF6F0] cursor-pointer"
                           >
-                            <span>Từ tiếp</span>
+                            <span>
+                              {safeVocabItemPos >= activeClusterVocabItems.length - 1 &&
+                              safeVocabClusterIdx < lessonVocabClusters.length - 1
+                                ? 'Cụm tiếp'
+                                : 'Từ tiếp'}
+                            </span>
                             <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         </div>

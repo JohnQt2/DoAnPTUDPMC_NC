@@ -10,6 +10,8 @@ import {
   CheckCircle2,
   PenTool,
   ArrowRight,
+  AlertTriangle,
+  Sparkles,
 } from 'lucide-react';
 import { appNotice } from '../lib/dialog';
 import {
@@ -20,6 +22,13 @@ import {
   MakeMeAHanziData,
 } from './hanziStrokes.data';
 import { LANDING_HANZI_STROKE_DATA } from './landing/landingHanziStrokes.data';
+import {
+  StrokePoint,
+  getStrokeEndArrow,
+  medianToSvgPoints,
+  sampleFallbackSvgPathTo1024,
+  validateUserStroke,
+} from './hanziStrokeValidator';
 
 interface HanziCanvasProps {
   character: string;
@@ -30,16 +39,15 @@ interface HanziCanvasProps {
   strokeOrderSvg?: string | null;
   audioUrl?: string | null;
   isAlreadyCompleted?: boolean;
+  readOnly?: boolean;
+  autoCompleteOnFullStrokes?: boolean;
+  onStrokeProgress?: (completedStrokes: number, totalStrokes: number) => void;
+  onReset?: () => void;
   onPracticeComplete?: (drawnStrokes: number) => void;
   onNextCharacter?: () => void;
 }
 
-interface Point {
-  x: number;
-  y: number;
-}
-
-function pointsToSmoothPath(pts: Point[]): string {
+function pointsToSmoothPath(pts: StrokePoint[]): string {
   if (pts.length === 0) return '';
   if (pts.length === 1) {
     return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)} L ${(pts[0].x + 1).toFixed(1)} ${(pts[0].y + 1).toFixed(1)}`;
@@ -64,6 +72,10 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   strokeOrderSvg,
   audioUrl,
   isAlreadyCompleted = false,
+  readOnly = false,
+  autoCompleteOnFullStrokes = false,
+  onStrokeProgress,
+  onReset,
   onPracticeComplete,
   onNextCharacter,
 }) => {
@@ -73,7 +85,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   const [doneSubChars, setDoneSubChars] = useState<Record<number, boolean>>({});
   const activeSingleChar = hanziList[subCharIdx] || hanziList[0] || character;
 
-  // Unified board state: stroke guide + animated demo + direct SVG calligraphy brush
+  // Unified board state: stroke guide + animated demo + strict stroke-by-stroke tracing
   const [richData, setRichData] = useState<MakeMeAHanziData | null>(
     () => LANDING_HANZI_STROKE_DATA[activeSingleChar] || null
   );
@@ -85,16 +97,25 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   const [demoStrokeIdx, setDemoStrokeIdx] = useState<number>(-1);
   const [previewStrokeIdx, setPreviewStrokeIdx] = useState<number | null>(null);
 
-  // User drawn strokes (SVG 1024x1024 space, strictly capped at targetStrokes)
-  const [drawnPaths, setDrawnPaths] = useState<Point[][]>([]);
-  const [currentPoints, setCurrentPoints] = useState<Point[]>([]);
+  // Validated user strokes (each index i is ONLY accepted when it accurately traces stroke i!)
+  const [drawnPaths, setDrawnPaths] = useState<StrokePoint[][]>([]);
+  const [currentPoints, setCurrentPoints] = useState<StrokePoint[]>([]);
+  const [rejectedPoints, setRejectedPoints] = useState<StrokePoint[] | null>(null);
+  const [strokeFeedback, setStrokeFeedback] = useState<{
+    type: 'error' | 'success';
+    text: string;
+    pulseId: number;
+  } | null>(null);
+  const [mistakesCount, setMistakesCount] = useState<number>(0);
   const [justCompleted, setJustCompleted] = useState<boolean>(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const isDrawingRef = useRef<boolean>(false);
   const activePointerIdRef = useRef<number | null>(null);
-  const pointsBufferRef = useRef<Point[]>([]);
+  const pointsBufferRef = useRef<StrokePoint[]>([]);
   const travelDistanceRef = useRef<number>(0);
+  const rejectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoCompletedRef = useRef<boolean>(false);
 
   // Offline simple SVG paths fallback (viewBox 0..100)
   const fallbackSimplePaths = useMemo<string[]>(() => {
@@ -114,19 +135,32 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
     return richData.strokes.map((_, idx) => medianToSvgPath(richData.medians[idx] || []));
   }, [richData]);
 
-  // Compute stroke start badge coordinates in SVG 0..1024 space (y_svg = 900 - y_raw)
+  // Reference stroke polylines in 0..1024 SVG coordinate space (used for strict stroke validation & arrow cues)
+  const targetStrokePointsList = useMemo<StrokePoint[][]>(() => {
+    if (richData) {
+      return richData.strokes.map((_, idx) => medianToSvgPoints(richData.medians[idx]));
+    }
+    if (fallbackSimplePaths.length > 0) {
+      return fallbackSimplePaths.map((d) => sampleFallbackSvgPathTo1024(d));
+    }
+    return [];
+  }, [richData, fallbackSimplePaths]);
+
+  // Compute stroke start badge + directional end arrow coordinates in SVG 0..1024 space
   const strokeOrderMarkers = useMemo(() => {
-    if (!richData) return [];
-    return richData.medians.map((med, idx) => {
-      const start = med[0] || [512, 450];
+    return targetStrokePointsList.map((pts, idx) => {
+      const start = pts[0] || { x: 512, y: 450 };
+      const arrow = getStrokeEndArrow(pts);
+      const rawMed = richData?.medians[idx];
       return {
         idx,
-        startX: start[0],
-        startY: 900 - start[1],
-        medianPath: medianToSvgPath(med),
+        startX: start.x,
+        startY: start.y,
+        arrow,
+        medianPath: rawMed ? medianToSvgPath(rawMed) : pointsToSmoothPath(pts),
       };
     });
-  }, [richData]);
+  }, [targetStrokePointsList, richData]);
 
   const totalAnimatableStrokes = richData ? richData.strokes.length : fallbackSimplePaths.length;
   const targetStrokes = richData
@@ -136,15 +170,38 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
       : strokesCount || 6;
 
   const completedCount = drawnPaths.length;
-  const isLimitReached = completedCount >= targetStrokes;
+  const isLimitReached = completedCount >= targetStrokes && targetStrokes > 0;
   const isInspectingStroke = isPlayingDemo || previewStrokeIdx !== null;
   const activeAnimIdx = isPlayingDemo ? demoStrokeIdx : previewStrokeIdx ?? -1;
+  const activeMarker = !isLimitReached ? strokeOrderMarkers[completedCount] || null : null;
+
+  const allSubCharsCompleted = useMemo(() => {
+    if (hanziList.length <= 1) return isLimitReached;
+    return hanziList.every((_, idx) =>
+      idx === subCharIdx ? isLimitReached || Boolean(doneSubChars[idx]) : Boolean(doneSubChars[idx])
+    );
+  }, [hanziList, subCharIdx, isLimitReached, doneSubChars]);
+
+  const remainingSubChars = useMemo(() => {
+    if (hanziList.length <= 1) return [];
+    return hanziList
+      .map((ch, idx) => ({ ch, idx }))
+      .filter(({ idx }) => !(idx === subCharIdx ? isLimitReached || doneSubChars[idx] : doneSubChars[idx]));
+  }, [hanziList, subCharIdx, isLimitReached, doneSubChars]);
+
+  // Cleanup reject flash timer
+  useEffect(() => {
+    return () => {
+      if (rejectTimerRef.current) clearTimeout(rejectTimerRef.current);
+    };
+  }, []);
 
   // Reset sub-character selection when parent word changes
   useEffect(() => {
     setSubCharIdx(0);
     setDoneSubChars({});
     setJustCompleted(false);
+    autoCompletedRef.current = false;
   }, [character]);
 
   // Fetch full MakeMeAHanzi calligraphic stroke data
@@ -176,6 +233,9 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   useEffect(() => {
     setDrawnPaths([]);
     setCurrentPoints([]);
+    setRejectedPoints(null);
+    setStrokeFeedback(null);
+    setMistakesCount(0);
     setIsPlayingDemo(false);
     setDemoStrokeIdx(-1);
     setPreviewStrokeIdx(null);
@@ -185,12 +245,27 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
     travelDistanceRef.current = 0;
   }, [character, activeSingleChar]);
 
-  // Mark sub-character done locally when user completes all strokes for it
+  // Notify stroke progress & mark sub-character done when ALL strokes of active char are completed accurately
   useEffect(() => {
+    onStrokeProgress?.(completedCount, targetStrokes);
     if (isLimitReached && targetStrokes > 0) {
       setDoneSubChars((prev) => (prev[subCharIdx] ? prev : { ...prev, [subCharIdx]: true }));
     }
-  }, [isLimitReached, targetStrokes, subCharIdx]);
+  }, [completedCount, isLimitReached, targetStrokes, subCharIdx]);
+
+  // Optional auto-complete trigger (used by Workbook Practice CharacterWritingQuestion)
+  useEffect(() => {
+    if (
+      autoCompleteOnFullStrokes &&
+      allSubCharsCompleted &&
+      isLimitReached &&
+      !autoCompletedRef.current
+    ) {
+      autoCompletedRef.current = true;
+      setJustCompleted(true);
+      onPracticeComplete?.(targetStrokes);
+    }
+  }, [autoCompleteOnFullStrokes, allSubCharsCompleted, isLimitReached, targetStrokes, onPracticeComplete]);
 
   // Sequential stroke-order demo driver
   useEffect(() => {
@@ -237,16 +312,36 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   const handleClearStrokes = () => {
     setDrawnPaths([]);
     setCurrentPoints([]);
+    setRejectedPoints(null);
+    setStrokeFeedback(null);
+    setMistakesCount(0);
     setJustCompleted(false);
     setIsPlayingDemo(false);
     setDemoStrokeIdx(-1);
     setPreviewStrokeIdx(null);
+    autoCompletedRef.current = false;
+    setDoneSubChars((prev) => {
+      if (!prev[subCharIdx]) return prev;
+      const next = { ...prev };
+      delete next[subCharIdx];
+      return next;
+    });
+    onReset?.();
   };
 
   const handleUndoStroke = () => {
     if (drawnPaths.length === 0) return;
     setDrawnPaths((prev) => prev.slice(0, -1));
+    setStrokeFeedback(null);
     setJustCompleted(false);
+    autoCompletedRef.current = false;
+    setDoneSubChars((prev) => {
+      if (!prev[subCharIdx]) return prev;
+      const next = { ...prev };
+      delete next[subCharIdx];
+      return next;
+    });
+    onReset?.();
   };
 
   const playPronunciation = () => {
@@ -269,7 +364,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   };
 
   // Pointer coordinates mapped directly to SVG 0..1024 viewBox
-  const getSvgCoords = (e: React.PointerEvent<SVGSVGElement>): Point | null => {
+  const getSvgCoords = (e: React.PointerEvent<SVGSVGElement>): StrokePoint | null => {
     const svg = svgRef.current;
     if (!svg) return null;
     const rect = svg.getBoundingClientRect();
@@ -282,7 +377,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     e.stopPropagation();
-    if (isLimitReached) return;
+    if (readOnly || isLimitReached) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
 
     const pt = getSvgCoords(e);
@@ -304,13 +399,14 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
     activePointerIdRef.current = e.pointerId;
     isDrawingRef.current = true;
     setJustCompleted(false);
+    setRejectedPoints(null);
     travelDistanceRef.current = 0;
     pointsBufferRef.current = [pt];
     setCurrentPoints([pt]);
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!isDrawingRef.current) return;
+    if (!isDrawingRef.current || readOnly) return;
     if (activePointerIdRef.current !== null && e.pointerId !== activePointerIdRef.current) return;
 
     const pt = getSvgCoords(e);
@@ -347,30 +443,83 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
     isDrawingRef.current = false;
     activePointerIdRef.current = null;
 
-    const buf = pointsBufferRef.current;
-    // Require >= 14 units travel in 1024-space (allows crisp dot strokes while filtering accidental taps)
-    if (buf.length >= 2 && travelDistanceRef.current >= 14) {
-      setDrawnPaths((prev) => {
-        if (prev.length >= targetStrokes) return prev;
-        return [...prev, buf];
-      });
-    }
+    const buf = [...pointsBufferRef.current];
+    const travel = travelDistanceRef.current;
 
     pointsBufferRef.current = [];
     travelDistanceRef.current = 0;
     setCurrentPoints([]);
+
+    // Lọc chạm nhầm cực nhỏ (< 10px)
+    if (buf.length < 2 || travel < 10) {
+      return;
+    }
+
+    const strokeIdx = drawnPaths.length;
+    if (strokeIdx >= targetStrokes) return;
+
+    const targetMedian = targetStrokePointsList[strokeIdx] || [];
+    const verdict = validateUserStroke(buf, targetMedian, strokeIdx + 1);
+
+    if (verdict.valid) {
+      const nextCount = strokeIdx + 1;
+      setDrawnPaths((prev) => (prev.length >= targetStrokes ? prev : [...prev, buf]));
+      setRejectedPoints(null);
+      setStrokeFeedback({
+        type: 'success',
+        text:
+          nextCount >= targetStrokes
+            ? `Xuất sắc! Đã viết chuẩn đủ ${targetStrokes}/${targetStrokes} nét như hình mẫu.`
+            : `Chuẩn nét ${nextCount}/${targetStrokes}! Tiếp tục tô nét số ${nextCount + 1}.`,
+        pulseId: Date.now(),
+      });
+    } else {
+      // Từ chối nét vẽ sai vị trí / sai chiều / thiếu độ dài
+      setMistakesCount((m) => m + 1);
+      setRejectedPoints(buf);
+      setStrokeFeedback({
+        type: 'error',
+        text:
+          verdict.message ||
+          `Nét chưa khớp mẫu — hãy đặt bút ở số ${strokeIdx + 1} và tô hết trọn nét đỏ.`,
+        pulseId: Date.now(),
+      });
+
+      // Tự bật gợi ý thứ tự nét nếu người học đang tắt để dễ căn đúng ô mẫu
+      if (!showOrder) {
+        setShowOrder(true);
+      }
+
+      if (rejectTimerRef.current) clearTimeout(rejectTimerRef.current);
+      rejectTimerRef.current = setTimeout(() => {
+        setRejectedPoints(null);
+      }, 420);
+    }
   };
 
   const handleConfirmComplete = () => {
-    if (completedCount < 1) {
-      appNotice('Hãy tập viết chữ lên ô trước khi bấm hoàn thành nhé.', 'info');
+    if (!isLimitReached) {
+      appNotice(
+        `Hãy viết đúng và đủ trọn bộ ${targetStrokes} nét theo hình mẫu (hiện đạt ${completedCount}/${targetStrokes} nét).`,
+        'info'
+      );
+      return;
+    }
+    if (!allSubCharsCompleted && remainingSubChars.length > 0) {
+      const nextMissing = remainingSubChars[0];
+      appNotice(
+        `Từ “${character}” còn chữ 「${nextMissing.ch}」 chưa viết xong. Hãy hoàn thành đủ tất cả các chữ nhé.`,
+        'info'
+      );
+      setSubCharIdx(nextMissing.idx);
       return;
     }
     setJustCompleted(true);
-    onPracticeComplete?.(completedCount);
+    onPracticeComplete?.(targetStrokes);
   };
 
   const hasMoreSubChars = hanziList.length > 1 && subCharIdx < hanziList.length - 1;
+  const isShowingFullCompletedInk = (isAlreadyCompleted && readOnly) || isLimitReached;
 
   return (
     <div className="glass-light rounded-[28px] p-5 sm:p-6 flex flex-col items-center w-full">
@@ -406,17 +555,17 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
         </div>
 
         <span className="text-xs bg-white/75 border border-white/90 text-slate-600 px-3 py-1 rounded-full font-semibold shrink-0 tabular-nums">
-          {targetStrokes} nét viết
+          {targetStrokes} nét chuẩn
         </span>
       </div>
 
       {/* Multi-character splitter pills (e.g., 你好 -> [你] [好]) */}
       {hanziList.length > 1 && (
         <div className="flex items-center gap-1.5 mb-4 flex-wrap justify-center">
-          <span className="text-[11px] font-bold text-slate-500 mr-1">Chọn từng chữ:</span>
+          <span className="text-[11px] font-bold text-slate-500 mr-1">Viết đủ từng chữ:</span>
           {hanziList.map((ch, idx) => {
             const active = idx === subCharIdx;
-            const subDone = Boolean(doneSubChars[idx]);
+            const subDone = idx === subCharIdx ? isLimitReached || Boolean(doneSubChars[idx]) : Boolean(doneSubChars[idx]);
             return (
               <button
                 key={`${ch}-${idx}`}
@@ -425,7 +574,9 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                 className={`relative w-10 h-10 rounded-xl font-hanzi-serif text-lg font-bold transition-all cursor-pointer border ${
                   active
                     ? 'bg-[#C41E3A] text-white border-[#C41E3A] shadow-sm shadow-[#C41E3A]/25'
-                    : 'bg-white/75 hover:bg-white text-slate-700 border-white/90'
+                    : subDone
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                      : 'bg-white/75 hover:bg-white text-slate-700 border-white/90'
                 }`}
               >
                 {ch}
@@ -441,7 +592,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
       )}
 
       {/* Unified Walnut & Brushed-Brass Framed Xuan-Paper TianZiGe Calligraphy Board */}
-      <div className="relative w-[272px] h-[272px] sm:w-[320px] sm:h-[320px] p-[8px] sm:p-[10px] bg-[#3B2C25] rounded-[12px] shadow-[0_22px_48px_-20px_rgba(28,25,23,0.48)] select-none">
+      <div className="relative w-[276px] h-[276px] sm:w-[324px] sm:h-[324px] p-[8px] sm:p-[10px] bg-[#3B2C25] rounded-[12px] shadow-[0_22px_48px_-20px_rgba(28,25,23,0.48)] select-none">
         {/* Inlaid Champagne-Brass Inner Collar */}
         <div className="w-full h-full p-[2.5px] bg-[#C29940] rounded-[5px]">
           {/* Matte Xuan-Paper Face */}
@@ -453,16 +604,16 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
               </span>
               <span
                 className={`px-2 py-0.5 rounded-full font-sans text-[10px] sm:text-[11px] font-bold tabular-nums transition-colors ${
-                  isLimitReached
+                  isShowingFullCompletedInk
                     ? 'bg-[#157A57] text-white shadow-xs'
                     : 'bg-[#1C1917]/8 text-[#1C1917]'
                 }`}
               >
-                {completedCount}/{targetStrokes} nét
+                {isShowingFullCompletedInk ? targetStrokes : completedCount}/{targetStrokes} nét
               </span>
             </div>
 
-            {/* Interactive SVG TianZiGe + Calligraphic Guides + Animated Demo + Smooth Brush Drawing */}
+            {/* Interactive SVG TianZiGe + Calligraphic Guides + Animated Demo + Strict Tracing */}
             <svg
               ref={svgRef}
               viewBox="0 0 1024 1024"
@@ -471,7 +622,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
               onPointerUp={finishStroke}
               onPointerCancel={finishStroke}
               className={`w-full h-full touch-none ${
-                isLimitReached ? 'cursor-not-allowed' : 'cursor-crosshair'
+                readOnly || isLimitReached ? 'cursor-default' : 'cursor-crosshair'
               }`}
             >
               {/* Clip paths for authentic MakeMeAHanzi brush flow animation */}
@@ -492,8 +643,12 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                 width="856"
                 height="856"
                 fill="none"
-                stroke="rgba(196, 30, 58, 0.45)"
-                strokeWidth="6"
+                stroke={
+                  strokeFeedback?.type === 'error' && rejectedPoints
+                    ? 'rgba(225, 29, 72, 0.85)'
+                    : 'rgba(196, 30, 58, 0.45)'
+                }
+                strokeWidth={strokeFeedback?.type === 'error' && rejectedPoints ? '9' : '6'}
               />
               <line
                 x1="512"
@@ -532,38 +687,47 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                 strokeDasharray="16 16"
               />
 
-              {/* Layer 1: Character Outlines, Next-Stroke Highlight & Calligraphic Demo Playback */}
+              {/* Layer 1: Character Outlines, Completed Full-Ink Calligraphic Strokes & Next-Stroke Highlight */}
               {richData ? (
                 <g transform="scale(1, -1) translate(0, -900)">
-                  {/* Faint base outlines + contextual highlight */}
                   {richData.strokes.map((pathStr, idx) => {
                     const isDemoPast = isInspectingStroke && activeAnimIdx >= 0 && idx < activeAnimIdx;
                     const isNextTarget =
-                      !isInspectingStroke && showOrder && idx === completedCount && !isLimitReached;
-                    const isAlreadyDrawn = !isInspectingStroke && idx < completedCount;
+                      !isInspectingStroke && !readOnly && idx === completedCount && !isLimitReached;
+                    const isAlreadyDrawn =
+                      !isInspectingStroke &&
+                      (idx < completedCount || (readOnly && isAlreadyCompleted));
 
                     const fill = isDemoPast
                       ? '#1C1917'
-                      : isNextTarget
-                        ? 'rgba(196, 30, 58, 0.23)'
-                        : isAlreadyDrawn
-                          ? 'rgba(28, 25, 23, 0.14)'
-                          : 'rgba(28, 25, 23, 0.12)';
+                      : isAlreadyDrawn
+                        ? '#1C1917'
+                        : isNextTarget
+                          ? rejectedPoints
+                            ? 'rgba(225, 29, 72, 0.36)'
+                            : 'rgba(196, 30, 58, 0.24)'
+                          : 'rgba(28, 25, 23, 0.11)';
 
                     return (
                       <path
                         key={`guide-${idx}`}
                         d={pathStr}
                         fill={fill}
-                        stroke={isNextTarget ? 'rgba(196, 30, 58, 0.5)' : 'none'}
-                        strokeWidth={isNextTarget ? 6 : 0}
+                        stroke={
+                          isNextTarget
+                            ? rejectedPoints
+                              ? '#E11D48'
+                              : 'rgba(196, 30, 58, 0.65)'
+                            : 'none'
+                        }
+                        strokeWidth={isNextTarget ? (rejectedPoints ? 10 : 7) : 0}
                       />
                     );
                   })}
 
                   {/* Directional Dashed Median Guide for the NEXT stroke to write */}
-                  {showOrder &&
-                    !isInspectingStroke &&
+                  {!isInspectingStroke &&
+                    !readOnly &&
                     !isLimitReached &&
                     strokeOrderMarkers[completedCount] && (
                       <path
@@ -573,7 +737,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                         strokeWidth="12"
                         strokeLinecap="round"
                         strokeDasharray="22 18"
-                        opacity="0.72"
+                        opacity={showOrder ? '0.82' : '0.45'}
                       />
                     )}
 
@@ -610,8 +774,11 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                   {fallbackSimplePaths.map((path, idx) => {
                     const isDemoPast = isInspectingStroke && activeAnimIdx >= 0 && idx < activeAnimIdx;
                     const isCurrent = isInspectingStroke && idx === activeAnimIdx;
+                    const isAlreadyDrawn =
+                      !isInspectingStroke &&
+                      (idx < completedCount || (readOnly && isAlreadyCompleted));
                     const isNextTarget =
-                      !isInspectingStroke && showOrder && idx === completedCount && !isLimitReached;
+                      !isInspectingStroke && !readOnly && idx === completedCount && !isLimitReached;
                     return (
                       <path
                         key={`${activeSingleChar}-fb-${idx}-${isCurrent ? 'cur' : 'std'}`}
@@ -620,13 +787,13 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                         stroke={
                           isCurrent
                             ? '#C41E3A'
-                            : isDemoPast
+                            : isDemoPast || isAlreadyDrawn
                               ? '#1C1917'
                               : isNextTarget
-                                ? 'rgba(196, 30, 58, 0.35)'
+                                ? 'rgba(196, 30, 58, 0.55)'
                                 : 'rgba(28, 25, 23, 0.16)'
                         }
-                        strokeWidth={isCurrent ? '7' : '5.5'}
+                        strokeWidth={isCurrent || isAlreadyDrawn ? '7.5' : '6'}
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         pathLength={isCurrent ? 1 : undefined}
@@ -653,19 +820,35 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                 </text>
               )}
 
-              {/* Layer 2: User's Drawn Calligraphic Brush Strokes (faded cleanly during demo playback) */}
+              {/* Layer 2: Live Brush Trail (only during dragging, or fallback user strokes when no vector outline exists) */}
               <g style={{ opacity: isInspectingStroke ? 0.15 : 1, transition: 'opacity 180ms ease' }}>
-                {drawnPaths.map((pts, idx) => (
+                {/* Khi không có vector mẫu (hiếm), vẫn hiện các nét đã vẽ của người dùng */}
+                {!richData &&
+                  fallbackSimplePaths.length === 0 &&
+                  drawnPaths.map((pts, idx) => (
+                    <path
+                      key={`drawn-raw-${idx}`}
+                      d={pointsToSmoothPath(pts)}
+                      fill="none"
+                      stroke="#1C1917"
+                      strokeWidth="54"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  ))}
+
+                {/* Nét bị từ chối nháy đỏ rồi tan biến */}
+                {rejectedPoints && rejectedPoints.length > 0 && (
                   <path
-                    key={`drawn-${idx}`}
-                    d={pointsToSmoothPath(pts)}
+                    d={pointsToSmoothPath(rejectedPoints)}
                     fill="none"
-                    stroke="#1C1917"
-                    strokeWidth="54"
+                    stroke="#E11D48"
+                    strokeWidth="44"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    opacity="0.65"
                   />
-                ))}
+                )}
 
                 {/* Active in-progress crimson brush stroke */}
                 {currentPoints.length > 0 && (
@@ -673,27 +856,55 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                     d={pointsToSmoothPath(currentPoints)}
                     fill="none"
                     stroke="#C41E3A"
-                    strokeWidth="54"
+                    strokeWidth="52"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    opacity="0.92"
                   />
                 )}
               </g>
 
-              {/* Layer 3: Numbered Stroke Start Badges (1..N) when "Thứ tự viết" is ON */}
-              {showOrder &&
-                !isInspectingStroke &&
+              {/* Layer 3: Directional End Arrowhead for the active stroke (shows exact finish point!) */}
+              {!isInspectingStroke &&
+                !readOnly &&
+                !isLimitReached &&
+                activeMarker?.arrow && (
+                  <g
+                    transform={`translate(${activeMarker.arrow.x}, ${activeMarker.arrow.y}) rotate(${activeMarker.arrow.angleDeg})`}
+                    className="pointer-events-none"
+                  >
+                    <polygon
+                      points="18,0 -16,-14 -10,0 -16,14"
+                      fill="#C41E3A"
+                      stroke="#FFFFFF"
+                      strokeWidth="3"
+                    />
+                  </g>
+                )}
+
+              {/* Layer 4: Numbered Stroke Start Badges (1..N) */}
+              {!isInspectingStroke &&
+                !readOnly &&
                 strokeOrderMarkers.map((m) => {
                   const isCurrentTarget = m.idx === completedCount && !isLimitReached;
                   const isDone = m.idx < completedCount;
+                  if (!showOrder && !isCurrentTarget) return null;
                   return (
                     <g
                       key={`badge-${m.idx}`}
                       transform={`translate(${m.startX}, ${m.startY})`}
                       className="pointer-events-none"
                     >
+                      {isCurrentTarget && (
+                        <circle
+                          r="40"
+                          fill="rgba(196, 30, 58, 0.18)"
+                          stroke="rgba(196, 30, 58, 0.45)"
+                          strokeWidth="3"
+                        />
+                      )}
                       <circle
-                        r={isCurrentTarget ? 28 : 22}
+                        r={isCurrentTarget ? 28 : 20}
                         fill={
                           isCurrentTarget ? '#C41E3A' : isDone ? '#157A57' : '#FFFFFF'
                         }
@@ -706,7 +917,7 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                         textAnchor="middle"
                         dominantBaseline="central"
                         fill={isCurrentTarget || isDone ? '#FFFFFF' : '#C41E3A'}
-                        fontSize="23"
+                        fontSize={isCurrentTarget ? '24' : '20'}
                         fontWeight="800"
                         fontFamily='"JetBrains Mono", monospace'
                       >
@@ -730,16 +941,16 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                   Nét mẫu {activeAnimIdx + 1}/{totalAnimatableStrokes}
                 </span>
               </div>
-            ) : isLimitReached ? (
+            ) : isShowingFullCompletedInk ? (
               <div className="pointer-events-none absolute bottom-2.5 left-3 right-11 z-20 px-2.5 py-0.5 rounded bg-[#157A57]/95 text-white text-[10px] sm:text-[11px] font-semibold inline-flex items-center gap-1.5 shadow-xs w-fit">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>Hoàn thành đủ {targetStrokes} nét</span>
+                <span>Chuẩn đủ {targetStrokes}/{targetStrokes} nét</span>
               </div>
             ) : (
-              <div className="pointer-events-none absolute bottom-2.5 left-3 z-20 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/90 border border-[#1C1917]/12 text-[10px] sm:text-[11px] font-semibold text-[#57534E]">
+              <div className="pointer-events-none absolute bottom-2.5 left-3 z-20 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/92 border border-[#1C1917]/12 text-[10px] sm:text-[11px] font-semibold text-[#57534E]">
                 <PenTool className="w-3 h-3 text-[#C41E3A]" />
                 <span>
-                  Tô nét {completedCount + 1}/{targetStrokes}
+                  Tô hết nét {completedCount + 1}/{targetStrokes}
                 </span>
               </div>
             )}
@@ -747,13 +958,33 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
         </div>
       </div>
 
+      {/* Live Stroke Accuracy Feedback Banner */}
+      {strokeFeedback && !readOnly && (
+        <div
+          key={strokeFeedback.pulseId}
+          className={`mt-3 w-full max-w-sm px-3.5 py-2 rounded-2xl border text-xs font-semibold flex items-start gap-2 transition-all ${
+            strokeFeedback.type === 'error'
+              ? 'bg-rose-50/95 border-rose-200 text-rose-800 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-200'
+              : 'bg-emerald-50/95 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-200'
+          }`}
+          role="status"
+        >
+          {strokeFeedback.type === 'error' ? (
+            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          ) : (
+            <Sparkles className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          )}
+          <span className="leading-snug">{strokeFeedback.text}</span>
+        </div>
+      )}
+
       {/* Interactive Numbered Stroke Chips (click any chip 1..N to inspect that exact stroke!) */}
       {totalAnimatableStrokes > 0 && (
         <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 max-w-sm">
           {Array.from({ length: totalAnimatableStrokes }).map((_, idx) => {
             const isPreviewing = isInspectingStroke && idx === activeAnimIdx;
             const isNextToWrite = !isInspectingStroke && idx === completedCount && !isLimitReached;
-            const isWritten = idx < completedCount;
+            const isWritten = idx < completedCount || (readOnly && isAlreadyCompleted);
             return (
               <button
                 key={idx}
@@ -777,78 +1008,80 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
         </div>
       )}
 
-      {/* Tactile Calligraphy Action Toolbar (Guest + User unified controls) */}
-      <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-        <button
-          type="button"
-          onClick={handleUndoStroke}
-          disabled={completedCount === 0}
-          className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 border border-white/95 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
-          title="Xóa nét vừa vẽ"
-        >
-          <Undo2 className="w-3.5 h-3.5" />
-          <span>Hoàn tác</span>
-        </button>
+      {/* Tactile Calligraphy Action Toolbar */}
+      {!readOnly && (
+        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={handleUndoStroke}
+            disabled={completedCount === 0}
+            className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 border border-white/95 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
+            title="Xóa nét vừa vẽ"
+          >
+            <Undo2 className="w-3.5 h-3.5" />
+            <span>Hoàn tác</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={handleClearStrokes}
-          disabled={completedCount === 0 && !isInspectingStroke}
-          className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-[#C41E3A] text-slate-700 hover:text-white border border-white/95 hover:border-[#C41E3A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>Xóa nét</span>
-        </button>
+          <button
+            type="button"
+            onClick={handleClearStrokes}
+            disabled={completedCount === 0 && !isInspectingStroke && mistakesCount === 0}
+            className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-[#C41E3A] text-slate-700 hover:text-white border border-white/95 hover:border-[#C41E3A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Viết lại</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setShowOrder((v) => !v)}
-          className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-            showOrder
-              ? 'bg-[#1C1917] text-white border-[#1C1917] dark:bg-slate-200 dark:text-slate-900 dark:border-slate-200'
-              : 'bg-white/80 text-slate-700 border-white/95 hover:bg-white'
-          }`}
-        >
-          {showOrder ? (
-            <Eye className="w-3.5 h-3.5 text-[#FDE68A] dark:text-[#C41E3A]" />
-          ) : (
-            <EyeOff className="w-3.5 h-3.5" />
-          )}
-          <span>Thứ tự viết</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setShowOrder((v) => !v)}
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              showOrder
+                ? 'bg-[#1C1917] text-white border-[#1C1917] dark:bg-slate-200 dark:text-slate-900 dark:border-slate-200'
+                : 'bg-white/80 text-slate-700 border-white/95 hover:bg-white'
+            }`}
+          >
+            {showOrder ? (
+              <Eye className="w-3.5 h-3.5 text-[#FDE68A] dark:text-[#C41E3A]" />
+            ) : (
+              <EyeOff className="w-3.5 h-3.5" />
+            )}
+            <span>Thứ tự nét</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={handleTogglePlayDemo}
-          disabled={isLoadingStrokes && totalAnimatableStrokes === 0}
-          className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
-            isPlayingDemo
-              ? 'bg-[#C41E3A] text-white border-[#C41E3A] shadow-sm'
-              : 'bg-white/85 hover:bg-rose-50/90 text-[#C41E3A] dark:text-rose-300 border-[#C41E3A]/35'
-          }`}
-        >
-          {isPlayingDemo ? (
-            <>
-              <Square className="w-3 h-3 fill-current" />
-              <span>Dừng mẫu</span>
-            </>
-          ) : (
-            <>
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Xem mẫu</span>
-            </>
-          )}
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={handleTogglePlayDemo}
+            disabled={isLoadingStrokes && totalAnimatableStrokes === 0}
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
+              isPlayingDemo
+                ? 'bg-[#C41E3A] text-white border-[#C41E3A] shadow-sm'
+                : 'bg-white/85 hover:bg-rose-50/90 text-[#C41E3A] dark:text-rose-300 border-[#C41E3A]/35'
+            }`}
+          >
+            {isPlayingDemo ? (
+              <>
+                <Square className="w-3 h-3 fill-current" />
+                <span>Dừng mẫu</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Xem mẫu</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Practice Completion & Progression Controls */}
-      {(onPracticeComplete || onNextCharacter || hasMoreSubChars) && (
+      {!readOnly && (onPracticeComplete || onNextCharacter || hasMoreSubChars) && (
         <div className="mt-4 pt-3.5 border-t border-white/75 w-full flex flex-wrap items-center justify-center gap-2.5">
           {justCompleted ? (
             <>
               <button
                 type="button"
-                onClick={clearCanvasAndRetry}
+                onClick={handleClearStrokes}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/80 hover:bg-white border border-white/95 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -879,22 +1112,36 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
                 </button>
               )}
 
-              {onPracticeComplete && (
+              {onPracticeComplete && !autoCompleteOnFullStrokes && (
                 <button
                   type="button"
                   onClick={handleConfirmComplete}
-                  className={`flex items-center gap-1.5 px-5 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                    isLimitReached
-                      ? 'bg-[#157A57] hover:bg-[#116145] text-white shadow-md shadow-[#157A57]/25'
-                      : completedCount > 0
-                        ? 'bg-[#157A57]/12 hover:bg-[#157A57] text-[#157A57] hover:text-white border border-[#157A57]/35 dark:text-emerald-300'
-                        : 'bg-white/65 border border-white/90 text-slate-500 hover:bg-white'
+                  disabled={!allSubCharsCompleted}
+                  className={`flex items-center gap-1.5 px-5 py-2 rounded-xl font-bold text-xs transition-all ${
+                    allSubCharsCompleted
+                      ? 'bg-[#157A57] hover:bg-[#116145] text-white shadow-md shadow-[#157A57]/25 cursor-pointer'
+                      : 'bg-white/65 border border-white/90 text-slate-400 cursor-not-allowed'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>
-                    {isLimitReached ? 'Lưu hoàn thành chữ này' : 'Hoàn thành chữ này'}
+                    {allSubCharsCompleted
+                      ? 'Lưu hoàn thành chữ này'
+                      : isLimitReached && remainingSubChars.length > 0
+                        ? `Còn ${remainingSubChars.length} chữ chưa viết xong`
+                        : `Viết đủ ${completedCount}/${targetStrokes} nét để hoàn thành`}
                   </span>
+                </button>
+              )}
+
+              {onNextCharacter && isLimitReached && !onPracticeComplete && (
+                <button
+                  type="button"
+                  onClick={onNextCharacter}
+                  className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#C41E3A] hover:bg-[#A51730] text-white font-bold text-xs shadow-md shadow-[#C41E3A]/20 transition-colors cursor-pointer"
+                >
+                  <span>Sang chữ tiếp theo</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               )}
             </>
@@ -903,8 +1150,4 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
       )}
     </div>
   );
-
-  function clearCanvasAndRetry() {
-    handleClearStrokes();
-  }
 };

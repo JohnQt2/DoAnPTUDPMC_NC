@@ -84,6 +84,21 @@ export class CurriculumService {
     const items = await prisma.vocabulary.findMany({
       where,
       orderBy: [{ hsk_level: 'asc' }, { vocabulary_id: 'asc' }],
+      include: {
+        unitVocabularies: {
+          take: 1,
+          orderBy: { order_index: 'asc' },
+          include: {
+            unit: {
+              select: {
+                chapter_id: true,
+                title: true,
+                order_index: true,
+              },
+            },
+          },
+        },
+      },
     });
 
     return items.map((v) => {
@@ -99,6 +114,7 @@ export class CurriculumService {
       } catch {
         notes = v.notes;
       }
+      const primaryUnit = v.unitVocabularies?.[0]?.unit || null;
       return {
         vocabularyId: v.vocabulary_id,
         word: v.word,
@@ -106,6 +122,9 @@ export class CurriculumService {
         meaning: v.meaning,
         wordType: v.word_type,
         hskLevel: v.hsk_level,
+        unitId: primaryUnit?.chapter_id ?? null,
+        unitOrder: primaryUnit?.order_index ?? null,
+        unitTitle: primaryUnit?.title ?? null,
         examples,
         notes,
       };

@@ -11,13 +11,138 @@ const FEMALE_ROLE_PATTERN =
 const MATURE_MALE_ROLE_PATTERN =
   /giám đốc|trưởng nhóm|giáo sư|chuyên gia|nghệ nhân|chủ nhà|quản lý|chủ chuỗi|bảo tàng|đối tác|cố vấn|điều phối|tọa đàm|podcast/i;
 
+const HANZI_CHAR_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/;
+const VIETNAMESE_ONLY_DIACRITIC_RE =
+  /[ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/;
+
+// Ánh xạ các âm tiết Pinyin cơ bản sang chữ Hán đại diện để giọng đọc zh-CN phát âm chuẩn 100% thanh điệu
+const PINYIN_TO_SAMPLE_HANZI: Record<string, string> = {
+  mā: '妈',
+  má: '麻',
+  mǎ: '马',
+  mà: '骂',
+  ma: '吗',
+  bā: '八',
+  bá: '拔',
+  bǎ: '把',
+  bà: '爸',
+  pā: '趴',
+  pá: '爬',
+  pà: '怕',
+  fā: '发',
+  fá: '罚',
+  fǎ: '法',
+  dā: '搭',
+  dá: '答',
+  dǎ: '打',
+  dà: '大',
+  tā: '他',
+  tǎ: '塔',
+  tà: '踏',
+  nǐ: '你',
+  hǎo: '好',
+  wǒ: '我',
+  shì: '是',
+  bù: '不',
+  yī: '一',
+  èr: '二',
+  sān: '三',
+  sì: '四',
+  wǔ: '五',
+  liù: '六',
+  qī: '七',
+  bāo: '包',
+  jiǔ: '九',
+  shí: '十',
+  xué: '学',
+  xí: '习',
+  zhōng: '中',
+  guó: '国',
+  xiè: '谢',
+  zài: '再',
+  jiàn: '见',
+  ā: '啊',
+  á: '啊',
+  ǎ: '啊',
+  à: '啊',
+  ō: '喔',
+  ē: '鹅',
+  ī: '衣',
+  ū: '乌',
+  ǖ: '迂',
+};
+
+/**
+ * Lọc nghiêm ngặt văn bản để TTS CHỈ đọc tiếng Trung, TUYỆT ĐỐI KHÔNG đọc lẫn tiếng Việt.
+ * - Nếu có chữ Hán: trích đúng các cụm chữ Hán (giữ số gắn đơn vị tiếng Trung như 320元, 9月1号),
+ *   bỏ hoàn toàn tiếng Việt, nhãn "A:", "B:", và ghi chú tiếng Việt trong ngoặc.
+ * - Nếu không có chữ Hán: chặn toàn bộ văn bản tiếng Việt; chỉ giữ âm tiết Pinyin thuần hợp lệ.
+ */
+export function sanitizeChineseSpeechText(rawText?: string | null): string {
+  const input = String(rawText || '').trim();
+  if (!input) return '';
+
+  if (HANZI_CHAR_RE.test(input)) {
+    const withoutViParens = input.replace(/[（(][^()（）]*[)）]/g, (seg) =>
+      HANZI_CHAR_RE.test(seg) ? seg : ' '
+    );
+
+    const segments = withoutViParens.match(
+      /(?:\d+(?:[.,]\d+)?\s*)?[\u4e00-\u9fff\u3400-\u4dbf][\u4e00-\u9fff\u3400-\u4dbf\d.,，。！？、；：…—\s]*/g
+    );
+    if (!segments || segments.length === 0) return '';
+
+    const cleaned = segments
+      .map((seg) =>
+        seg
+          .replace(/[^\u4e00-\u9fff\u3400-\u4dbf\d.,，。！？、；：…]/g, '')
+          .replace(/^[，。！？、；：….,]+/, '')
+          .trim()
+      )
+      .filter((seg) => HANZI_CHAR_RE.test(seg))
+      .join('，')
+      .replace(/[，,]{2,}/g, '，')
+      .trim();
+
+    return cleaned;
+  }
+
+  // Tuyệt đối không đọc tiếng Việt
+  if (VIETNAMESE_ONLY_DIACRITIC_RE.test(input)) {
+    return '';
+  }
+
+  // Nếu là Pinyin có dấu thanh thuần (VD: mā, nǐ hǎo, zhōngguó)
+  const trimmed = input.trim();
+  const lower = trimmed.toLowerCase();
+  if (PINYIN_TO_SAMPLE_HANZI[lower]) {
+    return PINYIN_TO_SAMPLE_HANZI[lower];
+  }
+
+  const hasPinyinToneMark = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/i.test(trimmed);
+  const isPurePinyinShape = /^[a-züvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s,'!?.-]{1,48}$/i.test(trimmed);
+
+  // Chỉ chấp nhận chuỗi Latin nếu thực sự là âm tiết Pinyin (có dấu thanh hoặc 1 âm tiết đơn <= 6 ký tự)
+  if (isPurePinyinShape && (hasPinyinToneMark || /^[a-zü]{1,6}$/i.test(trimmed))) {
+    // Chuyển từng âm tiết đơn quen thuộc sang Hán tự nếu có
+    const words = lower.split(/\s+/).filter(Boolean);
+    const mapped = words.map((w) => PINYIN_TO_SAMPLE_HANZI[w] || w).join(' ');
+    return mapped;
+  }
+
+  return '';
+}
+
+export function hasSpeakableChinese(rawText?: string | null): boolean {
+  return sanitizeChineseSpeechText(rawText).length > 0;
+}
+
 export function pickDialogueVoice(
   speaker: 'ai' | 'user',
   mode: DialogueVoiceMode,
   aiRole?: string
 ): ChineseVoiceId {
   if (mode === 'female') {
-    // Người dùng muốn luyện giọng nữ: câu mẫu của bạn dùng nữ Xiaoxiao, đối tác dùng nam Yunxi cho dễ phân biệt
     return speaker === 'user' ? 'zh-CN-XiaoxiaoNeural' : 'zh-CN-YunxiNeural';
   }
 
@@ -29,7 +154,6 @@ export function pickDialogueVoice(
     return 'zh-CN-YunjianNeural';
   }
 
-  // Mặc định mode === 'male': phù hợp hình ảnh nam trong phòng luyện nói, tách 2 âm sắc nam rõ rệt
   if (speaker === 'user') return 'zh-CN-YunxiNeural';
   return MATURE_MALE_ROLE_PATTERN.test(aiRole || '')
     ? 'zh-CN-YunyangNeural'
@@ -112,7 +236,7 @@ export function prefetchChineseTts(
   text: string,
   options?: { voice?: ChineseVoiceId; rate?: number }
 ): void {
-  const clean = text.trim();
+  const clean = sanitizeChineseSpeechText(text);
   if (!clean || typeof window === 'undefined') return;
   const voice = options?.voice ?? 'zh-CN-YunxiNeural';
   const rate = options?.rate ?? 0.85;
@@ -142,7 +266,9 @@ export function stopChineseTts(): void {
 function pickBestBrowserVoice(preferMale: boolean): SpeechSynthesisVoice | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices();
-  const zhVoices = voices.filter((v) => /zh[-_](CN|SG|Hans)/i.test(v.lang) || /^zh$/i.test(v.lang));
+  const zhVoices = voices.filter(
+    (v) => /zh[-_](CN|SG|Hans)/i.test(v.lang) || /^zh$/i.test(v.lang)
+  );
   if (zhVoices.length === 0) return null;
 
   const maleRegex = /yunxi|yunyang|yunjian|kangkang|male|man|男/i;
@@ -171,14 +297,18 @@ function speakBrowserFallback(
     onError?.();
     return;
   }
+  const clean = sanitizeChineseSpeechText(text);
+  if (!clean) {
+    onEnd?.();
+    return;
+  }
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(clean);
   u.lang = 'zh-CN';
   u.rate = rate;
   const preferMale = voice !== 'zh-CN-XiaoxiaoNeural';
   const chosen = pickBestBrowserVoice(preferMale);
   if (chosen) u.voice = chosen;
-  // Giữ cao độ trầm tự nhiên hơn cho giọng nam trên fallback trình duyệt
   u.pitch = preferMale ? 0.92 : 1.02;
 
   u.onend = () => {
@@ -192,17 +322,24 @@ function speakBrowserFallback(
   window.speechSynthesis.speak(u);
 }
 
+/**
+ * Phát âm tiếng Trung chuẩn (chỉ đọc tiếng Trung, tự loại bỏ tiếng Việt nếu có lẫn trong chuỗi).
+ * Ưu tiên file audioUrl tĩnh (nếu truyền) -> giọng Neural zh-CN trên backend -> giọng zh-CN trình duyệt.
+ */
 export async function playChineseTts(
   text: string,
   options?: {
+    audioUrl?: string | null;
     voice?: ChineseVoiceId;
     rate?: number;
     onEnd?: () => void;
     onError?: () => void;
   }
 ): Promise<void> {
-  const clean = text.trim();
-  if (!clean) {
+  const clean = sanitizeChineseSpeechText(text);
+  const audioUrl = options?.audioUrl?.trim() || null;
+
+  if (!clean && !audioUrl) {
     options?.onEnd?.();
     return;
   }
@@ -212,6 +349,36 @@ export async function playChineseTts(
   const voice = options?.voice ?? 'zh-CN-YunxiNeural';
   const rate = options?.rate ?? 0.85;
 
+  // 1. Nếu có file audioUrl thực tế (MP3 từ R2 / uploads), phát trực tiếp trước
+  if (audioUrl) {
+    try {
+      const directAudio = new Audio(audioUrl);
+      directAudio.playbackRate = rate;
+      currentAudio = directAudio;
+      await new Promise<void>((resolve, reject) => {
+        directAudio.onended = () => {
+          if (currentAudio === directAudio) currentAudio = null;
+          resolve();
+        };
+        directAudio.onerror = () => {
+          if (currentAudio === directAudio) currentAudio = null;
+          reject(new Error('Direct audio playback failed'));
+        };
+        directAudio.play().catch(reject);
+      });
+      if (activePlayToken === token) options?.onEnd?.();
+      return;
+    } catch {
+      if (activePlayToken !== token) return;
+      // Fallback xuống Neural TTS bằng chuỗi tiếng Trung sạch
+      if (!clean) {
+        options?.onError?.();
+        return;
+      }
+    }
+  }
+
+  // 2. Phát giọng Neural zh-CN từ backend
   try {
     const objectUrl = await fetchNeuralAudioUrl(clean, voice, rate);
     if (activePlayToken !== token) return;
@@ -237,4 +404,3 @@ export async function playChineseTts(
     speakBrowserFallback(clean, voice, rate, token, options?.onEnd, options?.onError);
   }
 }
-

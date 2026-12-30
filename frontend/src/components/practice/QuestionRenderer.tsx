@@ -15,6 +15,7 @@ import { CharacterWritingQuestion } from './CharacterWritingQuestion';
 import { AudioPlayer } from './AudioPlayer';
 import { ReadAloudRecorder } from './ReadAloudRecorder';
 import { resolveMediaUrl } from '../../lib/api';
+import { hasSpeakableChinese, playChineseTts, stopChineseTts } from '../../lib/chineseTts';
 
 // Component hiển thị hình ảnh an toàn có fallback
 export const SafeImage: React.FC<{
@@ -283,18 +284,19 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
       return;
     }
 
-    if (supportsSpeechSynthesis) {
-      const rawText = String(hanziText || pinyinText || '').normalize('NFC').trim();
-      if (!rawText) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(rawText);
-      utter.lang = 'zh-CN';
-      utter.rate = 0.85;
-      utter.onend = () => setIsPlayingAudio(false);
-      utter.onerror = () => setIsPlayingAudio(false);
-      setIsPlayingAudio(true);
-      window.speechSynthesis.speak(utter);
+    const rawText = String(hanziText || pinyinText || '').normalize('NFC').trim();
+    if (!hasSpeakableChinese(rawText)) return;
+    if (isPlayingAudio) {
+      stopChineseTts();
+      setIsPlayingAudio(false);
+      return;
     }
+    setIsPlayingAudio(true);
+    void playChineseTts(rawText, {
+      rate: 0.85,
+      onEnd: () => setIsPlayingAudio(false),
+      onError: () => setIsPlayingAudio(false),
+    });
   };
 
   const saveItemProgress = (
@@ -582,7 +584,7 @@ export const ReadAloudPlayer: React.FC<ReadAloudPlayerProps> = ({
             )}
 
             {/* Item-level audio or TTS button (never replays full set/question MP3) */}
-            {(itemAudioSource || (supportsSpeechSynthesis && (hanziText || pinyinText))) && (
+            {(itemAudioSource || hasSpeakableChinese(hanziText || pinyinText)) && (
               <button
                 type="button"
                 onClick={playItemSampleAudio}

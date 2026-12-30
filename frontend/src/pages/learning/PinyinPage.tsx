@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../../lib/api';
+import { playChineseTts } from '../../lib/chineseTts';
 import { celebrateSuccess } from '../../lib/celebration';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
 import { PathMap, PathNode } from '../../components/PathMap';
@@ -153,12 +154,7 @@ export const PinyinPage: React.FC = () => {
   }, []);
 
   const playSound = (text: string, rate = 0.78) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
+    void playChineseTts(text, { rate });
   };
 
   const handleSelectChar = (item: PinyinCharItem) => {

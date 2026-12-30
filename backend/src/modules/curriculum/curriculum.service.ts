@@ -25,6 +25,7 @@ import {
   UpdateLessonInput,
   CreateLessonBlockInput,
   UpdateLessonBlockInput,
+  UpsertLessonReviewInput,
 } from './curriculum.dto';
 
 export class CurriculumService {
@@ -1935,6 +1936,128 @@ export class CurriculumService {
       isPublished: updated.is_published,
       message: 'Đã xuất bản khóa học thành công.',
     };
+  }
+
+  // ─── Lesson Reviews (Đánh giá & Review bài học cho toàn bộ bài giảng) ───
+
+  private parseReviewTags(raw: string | null | undefined): string[] {
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed)
+        ? parsed.filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async getLessonReviews(lessonId: number, userId?: number) {
+    if (!Number.isFinite(lessonId) || lessonId <= 0) {
+      throw AppError.badRequest('Mã bài học không hợp lệ.');
+    }
+
+    const lesson = await prisma.lessons.findUnique({
+      where: { lesson_id: lessonId },
+      select: { lesson_id: true, title: true },
+    });
+    if (!lesson) {
+      throw AppError.notFound('Không tìm thấy bài học này.');
+    }
+
+    const rows = await prisma.lessonReviews.findMany({
+      where: { lesson_id: lessonId },
+      include: {
+        user: {
+          select: {
+            user_id: true,
+            display_name: true,
+            avatarResource: { select: { public_url: true } },
+          },
+        },
+      },
+      orderBy: { updated_at: 'desc' },
+      take: 30,
+    });
+
+    const totalReviews = rows.length;
+    const sumRating = rows.reduce((acc, r) => acc + r.rating, 0);
+    const averageRating =
+      totalReviews > 0 ? Math.round((sumRating / totalReviews) * 10) / 10 : 0;
+
+    const distribution: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    rows.forEach((r) => {
+      if (r.rating >= 1 && r.rating <= 5) {
+        distribution[r.rating] = (distribution[r.rating] || 0) + 1;
+      }
+    });
+
+    const mapped = rows.map((r) => ({
+      reviewId: r.review_id,
+      lessonId: r.lesson_id,
+      userId: r.user_id,
+      displayName: r.user?.display_name || 'Học viên Hanzi4U',
+      avatarUrl: r.user?.avatarResource?.public_url || null,
+      rating: r.rating,
+      tags: this.parseReviewTags(r.tags_json),
+      comment: r.comment || '',
+      createdAt: r.created_at,
+      updatedAt: r.updated_at,
+      isMine: Boolean(userId && r.user_id === userId),
+    }));
+
+    const myReview = userId ? mapped.find((r) => r.userId === userId) || null : null;
+
+    return {
+      lessonId,
+      averageRating,
+      totalReviews,
+      distribution,
+      myReview,
+      reviews: mapped,
+    };
+  }
+
+  async upsertLessonReview(userId: number, lessonId: number, dto: UpsertLessonReviewInput) {
+    if (!Number.isFinite(lessonId) || lessonId <= 0) {
+      throw AppError.badRequest('Mã bài học không hợp lệ.');
+    }
+
+    const lesson = await prisma.lessons.findUnique({
+      where: { lesson_id: lessonId },
+      select: { lesson_id: true },
+    });
+    if (!lesson) {
+      throw AppError.notFound('Không tìm thấy bài học này.');
+    }
+
+    const cleanTags = Array.from(
+      new Set((dto.tags || []).map((t) => t.trim()).filter(Boolean))
+    ).slice(0, 6);
+    const cleanComment = dto.comment?.trim() || null;
+
+    await prisma.lessonReviews.upsert({
+      where: {
+        UQ_LessonReview_Lesson_User: {
+          lesson_id: lessonId,
+          user_id: userId,
+        },
+      },
+      create: {
+        lesson_id: lessonId,
+        user_id: userId,
+        rating: dto.rating,
+        tags_json: cleanTags.length > 0 ? JSON.stringify(cleanTags) : null,
+        comment: cleanComment,
+      },
+      update: {
+        rating: dto.rating,
+        tags_json: cleanTags.length > 0 ? JSON.stringify(cleanTags) : null,
+        comment: cleanComment,
+      },
+    });
+
+    return this.getLessonReviews(lessonId, userId);
   }
 }
 

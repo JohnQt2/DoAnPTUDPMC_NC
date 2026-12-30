@@ -41,6 +41,7 @@ model Users {
   // Adaptive Learning Session & Daily Study Tracking relations
   learningSessions UserLearningSession[]
   dailyStudyLogs   UserDailyStudyLog[]
+  lessonReviews    LessonReviews[]
 
   // Workbook Practice relations
   practiceAttempts            PracticeAttempt[]
@@ -201,6 +202,7 @@ model Lessons {
   tests        Tests[]
   progress     UserLessonProgress[]
   sessionItems UserLearningSessionItem[]
+  reviews      LessonReviews[]
 
   @@index([chapter_id, order_index])
   @@map("Lessons")
@@ -1206,4 +1208,22 @@ model UserDailyStudyLog {
   @@unique([user_id, study_date], name: "UQ_User_StudyDate")
   @@index([user_id, study_date])
   @@map("UserDailyStudyLogs")
+}
+
+model LessonReviews {
+  review_id  Int      @id @default(autoincrement())
+  lesson_id  Int
+  user_id    Int
+  rating     Int      // 1..5
+  tags_json  String?  // JSON array of selected feedback tags
+  comment    String?
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  lesson Lessons @relation(fields: [lesson_id], references: [lesson_id], onDelete: Cascade)
+  user   Users   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@unique([lesson_id, user_id], name: "UQ_LessonReview_Lesson_User")
+  @@index([lesson_id, created_at])
+  @@map("LessonReviews")
 }

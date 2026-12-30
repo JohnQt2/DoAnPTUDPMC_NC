@@ -8,6 +8,8 @@ import React, {
 } from "react";
 import { motion } from "framer-motion";
 import { api } from "../../lib/api";
+import { playChineseTts } from "../../lib/chineseTts";
+import { ensurePinyin } from "../../lib/pinyinHelper";
 import { getCached, setCached } from "../../lib/cache";
 import { celebrateSuccess } from "../../lib/celebration";
 import { CALM_EASE, staggerDelay } from "../../lib/motionPresets";
@@ -92,6 +94,8 @@ const VocabFlashcard = React.memo(
   }) => {
     const lvlGrad = LEVEL_COLORS[v.hskLevel] || LEVEL_COLORS.HSK1;
     const firstEx = Array.isArray(v.examples) ? v.examples[0] : null;
+    const firstExPinyin = firstEx?.cn ? ensurePinyin(firstEx.cn, firstEx.py) : "";
+    const resolvedPinyin = ensurePinyin(v.word, v.pinyin);
     const sino = v.notes?.sinoVietnamese;
 
     return (
@@ -151,7 +155,7 @@ const VocabFlashcard = React.memo(
                 {v.word}
               </p>
               <p className="text-[14px] font-pinyin font-bold text-[#C41E3A]">
-                {v.pinyin}
+                {resolvedPinyin}
               </p>
               <p className="text-sm font-semibold text-[#57534E]">
                 {v.meaning}
@@ -172,7 +176,7 @@ const VocabFlashcard = React.memo(
                   {v.word}
                 </span>
                 <span className="text-xs font-pinyin font-bold text-[#C41E3A] truncate">
-                  {v.pinyin}
+                  {resolvedPinyin}
                 </span>
               </div>
               {sino && (
@@ -197,9 +201,9 @@ const VocabFlashcard = React.memo(
                     <Volume2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                {firstEx.py && (
+                {firstExPinyin && (
                   <p className="text-[11.5px] font-pinyin text-[#C41E3A]">
-                    {firstEx.py}
+                    {firstExPinyin}
                   </p>
                 )}
                 {firstEx.vi && (
@@ -330,12 +334,7 @@ export const VocabPage: React.FC<{
 
   const speakWord = useCallback((text: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "zh-CN";
-    u.rate = 0.85;
-    window.speechSynthesis.speak(u);
+    void playChineseTts(text, { rate: 0.85 });
   }, []);
 
   const toggleFlip = useCallback((id: string) => {

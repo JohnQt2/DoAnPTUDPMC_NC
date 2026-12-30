@@ -59,6 +59,12 @@ export const UpdateLessonBlockDto = z.object({
   media_resource_id: z.number().int().positive().optional().nullable(),
 });
 
+export const UpsertLessonReviewDto = z.object({
+  rating: z.number().int().min(1, 'Đánh giá tối thiểu 1 sao.').max(5, 'Đánh giá tối đa 5 sao.'),
+  tags: z.array(z.string().trim().min(1).max(60)).max(6).optional().default([]),
+  comment: z.string().trim().max(1000, 'Nhận xét tối đa 1000 ký tự.').optional().nullable(),
+});
+
 export type CreateCourseInput = z.infer<typeof CreateCourseDto>;
 export type UpdateCourseInput = z.infer<typeof UpdateCourseDto>;
 export type CreateChapterInput = z.infer<typeof CreateChapterDto>;
@@ -67,3 +73,4 @@ export type CreateLessonInput = z.infer<typeof CreateLessonDto>;
 export type UpdateLessonInput = z.infer<typeof UpdateLessonDto>;
 export type CreateLessonBlockInput = z.infer<typeof CreateLessonBlockDto>;
 export type UpdateLessonBlockInput = z.infer<typeof UpdateLessonBlockDto>;
+export type UpsertLessonReviewInput = z.infer<typeof UpsertLessonReviewDto>;

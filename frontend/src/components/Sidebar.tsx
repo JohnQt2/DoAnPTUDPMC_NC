@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { HanziLogo, HanziLogoMark } from './HanziLogo';
 import { UserAvatar } from './ui';
 import {
@@ -27,21 +28,23 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 export const STUDENT_SIDEBAR_ITEMS = [
-  { label: 'Hôm nay', hash: '#/today', icon: Home },
-  { label: 'Lộ trình', hash: '#/courses', icon: Route },
-  { label: 'Từ vựng', hash: '#/vocab', icon: BookOpen },
-  { label: 'Học nói', hash: '#/speak-learn', icon: Languages },
-  { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare },
-  { label: 'Đề thi và Luyện tập', hash: '#/exams', icon: FileText },
-  { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy },
-  { label: 'Tiến độ', hash: '#/progress', icon: TrendingUp },
+  { label: 'Hôm nay', hash: '#/today', icon: Home, group: 'Học tập' },
+  { label: 'Lộ trình', hash: '#/courses', icon: Route, group: 'Học tập' },
+  { label: 'Từ vựng', hash: '#/vocab', icon: BookOpen, group: 'Học tập' },
+  { label: 'Học nói', hash: '#/speak-learn', icon: Languages, group: 'Luyện kỹ năng' },
+  { label: 'Luyện nói', hash: '#/speak-practice', icon: MessagesSquare, group: 'Luyện kỹ năng' },
+  { label: 'Đề thi & Bài tập', hash: '#/exams', icon: FileText, group: 'Luyện kỹ năng' },
+  { label: 'Tiến độ', hash: '#/progress', icon: TrendingUp, group: 'Theo dõi' },
+  { label: 'Xếp hạng', hash: '#/leaderboard', icon: Trophy, group: 'Theo dõi' },
 ];
 
 interface NavContentProps {
-  menuItems: Array<{ label: string; hash: string; icon: React.ComponentType<any> }>;
+  menuItems: Array<{ label: string; hash: string; icon: React.ComponentType<any>; group?: string }>;
   activeHash: string;
   isAdmin: boolean;
   isSuperAdmin: boolean;
@@ -68,6 +71,8 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
   collapsed = false,
   onSelect,
 }) => {
+  const { theme, setTheme } = useTheme();
+  const isDark = theme === 'dark';
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const hasMountedActiveRef = useRef(false);
   const hasVisibleHoverRef = useRef(false);
@@ -157,11 +162,11 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
         >
           {collapsed ? (
             <HanziLogoMark
-              variant="light"
+              variant={isDark ? 'dark' : 'light'}
               className="w-9 h-9 transition-transform duration-200 group-hover:scale-105"
             />
           ) : (
-            <HanziLogo variant="light" size="md" showSubtitle={false} />
+            <HanziLogo variant={isDark ? 'dark' : 'light'} size="md" showSubtitle={false} />
           )}
         </a>
       </div>
@@ -208,58 +213,81 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
           className="pointer-events-none absolute left-3 right-3 top-0 m-0 rounded-[18px] overflow-hidden bg-white/75 dark:bg-[#c5283d]/18 border border-[#c5283d]/20 dark:border-[#c5283d]/40 shadow-[0_2px_10px_-4px_rgba(197,40,61,0.10)] will-change-transform"
         />
 
-        {menuItems.map((item) => {
+        {menuItems.map((item, idx) => {
           const Icon = item.icon;
           const active = item.hash === activeHash;
+          const prevGroup = idx > 0 ? menuItems[idx - 1].group : undefined;
+          const showGroupHeader = !collapsed && !isAdmin && item.group && item.group !== prevGroup;
 
           return (
-            <a
-              key={item.hash}
-              ref={(el) => {
-                itemRefs.current[item.hash] = el;
-              }}
-              href={item.hash}
-              onClick={onSelect}
-              title={collapsed ? item.label : undefined}
-              aria-label={item.label}
-              aria-current={active ? 'page' : undefined}
-              onMouseEnter={() => setHoveredHash(item.hash)}
-              className={`group/nav relative z-10 flex items-center ${
-                collapsed ? 'justify-center px-0' : 'justify-between px-3.5'
-              } h-11 rounded-[22px] text-[14px] leading-snug transition-colors duration-200 ${
-                active
-                  ? 'text-[#A51730] font-bold'
-                  : 'text-[#57534E] font-semibold hover:text-[#1C1917]'
-              }`}
-            >
-              <span className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3 min-w-0'}`}>
-                <Icon
-                  aria-hidden="true"
-                  className={`w-[18px] h-[18px] shrink-0 transition-colors duration-200 ${
-                    active ? 'text-[#C41E3A]' : 'text-[#78716C] group-hover/nav:text-[#C41E3A]'
-                  }`}
-                  strokeWidth={active ? 2.25 : 1.9}
-                />
-                {!collapsed && <span className="leading-normal py-0.5 truncate">{item.label}</span>}
-              </span>
-              {!collapsed && active && (
-                <motion.span
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-                  className="w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-[#C41E3A] to-[#D4A017] shadow-[0_0_8px_rgba(196,30,58,0.45)] shrink-0"
-                />
+            <React.Fragment key={item.hash}>
+              {showGroupHeader && (
+                <div
+                  className={`px-3.5 ${
+                    idx === 0 ? 'pt-0.5 pb-1' : 'pt-3 pb-1'
+                  } text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#A8A29E] dark:text-slate-500 select-none`}
+                >
+                  {item.group}
+                </div>
               )}
-            </a>
+              <a
+                ref={(el) => {
+                  itemRefs.current[item.hash] = el;
+                }}
+                href={item.hash}
+                onClick={onSelect}
+                title={collapsed ? item.label : undefined}
+                aria-label={item.label}
+                aria-current={active ? 'page' : undefined}
+                onMouseEnter={() => setHoveredHash(item.hash)}
+                className={`group/nav relative z-10 flex items-center ${
+                  collapsed ? 'justify-center px-0' : 'justify-between px-3.5'
+                } h-10 rounded-[18px] text-[13.5px] leading-snug transition-colors duration-200 ${
+                  active
+                    ? 'text-[#A51730] dark:text-rose-400 font-bold'
+                    : 'text-[#57534E] dark:text-slate-300 font-semibold hover:text-[#1C1917] dark:hover:text-white'
+                }`}
+              >
+                <span className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3 min-w-0'}`}>
+                  <Icon
+                    aria-hidden="true"
+                    className={`w-[18px] h-[18px] shrink-0 transition-colors duration-200 ${
+                      active
+                        ? 'text-[#C41E3A] dark:text-rose-400'
+                        : 'text-[#78716C] dark:text-slate-400 group-hover/nav:text-[#C41E3A] dark:group-hover/nav:text-rose-400'
+                    }`}
+                    strokeWidth={active ? 2.25 : 1.9}
+                  />
+                  {!collapsed && <span className="leading-normal py-0.5 truncate">{item.label}</span>}
+                </span>
+                {!collapsed && active && (
+                  <motion.span
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+                    className="w-1.5 h-1.5 rounded-full bg-gradient-to-tr from-[#C41E3A] to-[#D4A017] shadow-[0_0_8px_rgba(196,30,58,0.45)] shrink-0"
+                  />
+                )}
+              </a>
+            </React.Fragment>
           );
         })}
       </nav>
 
-      {/* Bottom User Profile & Logout (Synced with hanzi4u.id.vn & Image 6) */}
+      {/* Bottom User Profile, Theme Toggle & Logout */}
       {user && (
-        <div className="p-2 border-t border-[#1C1917]/8">
+        <div className="p-2 border-t border-[#1C1917]/8 dark:border-white/10">
           {collapsed ? (
             <div className="flex flex-col items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setTheme(isDark ? 'light' : 'dark')}
+                title={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                aria-label="Đổi giao diện sáng/tối"
+                className="p-1.5 text-[#78716C] dark:text-slate-300 hover:text-[#C41E3A] hover:bg-[#C41E3A]/8 rounded-xl transition-colors cursor-pointer"
+              >
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              </button>
               <a
                 href="#/profile"
                 onClick={onSelect}
@@ -276,13 +304,13 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
                 }}
                 title="Đăng xuất"
                 aria-label="Đăng xuất"
-                className="p-1.5 text-[#78716C] hover:text-[#C41E3A] hover:bg-[#C41E3A]/8 rounded-xl transition-colors cursor-pointer"
+                className="p-1.5 text-[#78716C] dark:text-slate-400 hover:text-[#C41E3A] hover:bg-[#C41E3A]/8 rounded-xl transition-colors cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#f7f5f0] dark:bg-slate-800/75 border border-[#ece7e2] dark:border-white/10 shadow-sm">
+            <div className="flex items-center justify-between gap-1.5 px-3 py-2 rounded-2xl bg-[#f7f5f0] dark:bg-slate-800/75 border border-[#ece7e2] dark:border-white/10 shadow-sm">
               <a
                 href="#/profile"
                 onClick={onSelect}
@@ -290,8 +318,8 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
               >
                 <UserAvatar avatarUrl={user.avatarUrl} displayName={user.displayName} size="sm" />
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#1C1917] truncate">{user.displayName || user.email}</p>
-                  <p className="text-[10px] text-[#78716C] truncate">
+                  <p className="text-xs font-bold text-[#1C1917] dark:text-slate-100 truncate">{user.displayName || user.email}</p>
+                  <p className="text-[10px] text-[#78716C] dark:text-slate-400 truncate">
                     {isAdmin
                       ? isSuperAdmin
                         ? 'Quản trị viên'
@@ -303,13 +331,23 @@ const SidebarNavContent: React.FC<NavContentProps> = ({
 
               <button
                 type="button"
+                onClick={() => setTheme(isDark ? 'light' : 'dark')}
+                title={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                aria-label="Đổi giao diện sáng/tối"
+                className="p-1.5 text-[#78716C] dark:text-slate-300 hover:text-[#c5283d] dark:hover:text-amber-300 rounded-lg transition-colors cursor-pointer shrink-0"
+              >
+                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+              </button>
+
+              <button
+                type="button"
                 onClick={() => {
                   onSelect?.();
                   logout();
                 }}
                 title="Đăng xuất"
                 aria-label="Đăng xuất"
-                className="p-1 text-[#78716C] hover:text-[#c5283d] transition-colors cursor-pointer shrink-0"
+                className="p-1.5 text-[#78716C] dark:text-slate-400 hover:text-[#c5283d] rounded-lg transition-colors cursor-pointer shrink-0"
               >
                 <LogOut className="w-4 h-4" />
               </button>

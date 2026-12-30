@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api, resolveMediaUrl } from '../../lib/api';
+import { playChineseTts, sanitizeChineseSpeechText, stopChineseTts } from '../../lib/chineseTts';
 import { useAuth } from '../../context/AuthContext';
 import { appConfirm, appNotice } from '../../lib/dialog';
 import { GlassCard, BorderBeam, ShimmerButton } from '../../components/ui';
@@ -197,9 +198,7 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
 
   // Cleanup speech / audio on unmount or question change
   const stopAudio = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopChineseTts();
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -372,15 +371,11 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
       return;
     }
 
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
     const raw = String(question.content || '');
-    const quoted = raw.match(/"([^"]+)"|“([^”]+)”/);
-    const spoken = quoted ? quoted[1] || quoted[2] : raw;
-    const utterance = new SpeechSynthesisUtterance(spoken);
-    utterance.lang = 'zh-CN';
-    utterance.rate = 0.85;
-    utterance.volume = volume / 100;
+    const quoted = raw.match(/"([^"]+)"|“([^”]+)”|「([^」]+)」/);
+    const candidate = quoted ? quoted[1] || quoted[2] || quoted[3] : raw;
+    const spoken = sanitizeChineseSpeechText(candidate);
+    if (!spoken) return;
 
     setIsPlayingAudio(true);
     setAudioProgress(8);
@@ -388,12 +383,14 @@ export const TestPage: React.FC<{ testId: number }> = ({ testId }) => {
       setAudioProgress((p) => (p >= 92 ? 92 : p + 7));
     }, 220);
 
-    utterance.onend = () => {
-      setAudioProgress(100);
-      window.setTimeout(() => stopAudio(), 250);
-    };
-    utterance.onerror = () => stopAudio();
-    window.speechSynthesis.speak(utterance);
+    void playChineseTts(spoken, {
+      rate: 0.85,
+      onEnd: () => {
+        setAudioProgress(100);
+        window.setTimeout(() => stopAudio(), 250);
+      },
+      onError: () => stopAudio(),
+    });
   };
 
   const formatTimer = (secs: number) => {

@@ -10,6 +10,7 @@ import {
   UpdateLessonDto,
   CreateLessonBlockDto,
   UpdateLessonBlockDto,
+  UpsertLessonReviewDto,
 } from './curriculum.dto';
 
 export class CurriculumController {
@@ -258,6 +259,29 @@ export class CurriculumController {
         success: true,
         data: result,
       });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getLessonReviews = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const lessonId = parseInt(req.params.id, 10);
+      const userId = req.user?.userId;
+      const result = await curriculumService.getLessonReviews(lessonId, userId);
+      res.status(200).json({ success: true, data: result });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  upsertLessonReview = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const lessonId = parseInt(req.params.id, 10);
+      const userId = req.user!.userId;
+      const dto = UpsertLessonReviewDto.parse(req.body);
+      const result = await curriculumService.upsertLessonReview(userId, lessonId, dto);
+      res.status(200).json({ success: true, data: result });
     } catch (err) {
       next(err);
     }

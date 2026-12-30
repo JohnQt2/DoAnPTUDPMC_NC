@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../lib/api';
+import { playChineseTts } from '../../lib/chineseTts';
+import { ensurePinyin } from '../../lib/pinyinHelper';
 import { GlassCard, ShimmerButton, NumberTicker } from '../../components/ui';
 import {
   BookOpen,
@@ -216,12 +218,7 @@ export const CourseDetailPage: React.FC<{ courseId: number }> = ({ courseId }) =
   };
 
   const speakWord = (text: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    u.rate = 0.85;
-    window.speechSynthesis.speak(u);
+    void playChineseTts(text, { rate: 0.85 });
   };
 
   if (isLoading) {
@@ -514,7 +511,7 @@ export const CourseDetailPage: React.FC<{ courseId: number }> = ({ courseId }) =
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-2">
                     <span className="font-hanzi-serif font-bold text-xl text-gray-900">{v.word}</span>
-                    <span className="text-xs font-mono font-bold text-primary-600">{v.pinyin}</span>
+                    <span className="text-xs font-mono font-bold text-primary-600">{ensurePinyin(v.word, v.pinyin)}</span>
                   </div>
                   <p className="text-xs text-gray-600 truncate mt-0.5">{v.meaning}</p>
                 </div>

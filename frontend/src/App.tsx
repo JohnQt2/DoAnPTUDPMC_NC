@@ -293,14 +293,16 @@ const AppContent: React.FC = () => {
     const attemptId = parseInt(basePath.replace('#/exams/attempt/', ''), 10);
     if (Number.isFinite(attemptId) && attemptId > 0) {
       return (
-        <Suspense fallback={<HanziLoadingScreen visible={true} progress={75} />}>
-          <StudentExamPage
-            attemptId={attemptId}
-            onBack={() => {
-              window.location.hash = '#/exams?mode=mock';
-            }}
-          />
-        </Suspense>
+        <div className="app-immersive-shell min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0b0f14] text-[#1C1917] dark:text-slate-100">
+          <Suspense fallback={<HanziLoadingScreen visible={true} progress={75} />}>
+            <StudentExamPage
+              attemptId={attemptId}
+              onBack={() => {
+                window.location.hash = '#/exams?mode=mock';
+              }}
+            />
+          </Suspense>
+        </div>
       );
     }
   }
@@ -311,14 +313,16 @@ const AppContent: React.FC = () => {
       : basePath.replace('#/mock-exam/', '');
     const id = parseInt(rawId, 10);
     return (
-      <Suspense fallback={<HanziLoadingScreen visible={true} progress={75} />}>
-        <StudentExamPage
-          examId={id || 1}
-          onBack={() => {
-            window.location.hash = '#/exams?mode=mock';
-          }}
-        />
-      </Suspense>
+      <div className="app-immersive-shell min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0b0f14] text-[#1C1917] dark:text-slate-100">
+        <Suspense fallback={<HanziLoadingScreen visible={true} progress={75} />}>
+          <StudentExamPage
+            examId={id || 1}
+            onBack={() => {
+              window.location.hash = '#/exams?mode=mock';
+            }}
+          />
+        </Suspense>
+      </div>
     );
   }
 
@@ -326,7 +330,7 @@ const AppContent: React.FC = () => {
   if (isAdminRole && isImmersiveLessonRoute) {
     const lid = parseInt(basePath.replace('#/lessons/', ''), 10);
     return (
-      <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0d121a] font-sans text-[#1C1917]">
+      <div className="app-immersive-shell min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0b0f14] font-sans text-[#1C1917] dark:text-slate-100">
         <main className="min-h-[100dvh] w-full min-w-0">
           <Suspense fallback={<PracticeAdminLoading />}>
             <LessonPage lessonId={lid || 1} />
@@ -674,7 +678,7 @@ const AppContent: React.FC = () => {
 
   if (isPracticeExerciseRoute || isImmersiveLessonRoute) {
     return (
-      <div className="min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0d121a] font-sans text-gray-900">
+      <div className="app-immersive-shell min-h-[100dvh] w-full min-w-0 overflow-x-hidden bg-[#FAF8F5] dark:bg-[#0b0f14] font-sans text-gray-900 dark:text-slate-100">
         <main className="min-h-[100dvh] w-full min-w-0">
           <Suspense fallback={<PracticeAdminLoading />}>
             {renderCurrentPage()}

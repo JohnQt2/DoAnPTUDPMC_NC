@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { PinyinCharItem } from './pinyin.data';
+import { playChineseTts } from '../../lib/chineseTts';
 import {
   Volume2,
   Mic,
@@ -77,12 +78,7 @@ export const PinyinMiniQuizModal: React.FC<PinyinMiniQuizModalProps> = ({
   const currentQ = questions[currentIdx];
 
   const speakHanzi = (hanzi: string, rate = 0.78) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(hanzi);
-    u.lang = 'zh-CN';
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
+    void playChineseTts(hanzi, { rate });
   };
 
   // Auto-play audio on listen questions

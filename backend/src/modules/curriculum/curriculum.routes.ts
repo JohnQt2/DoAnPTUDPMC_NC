@@ -26,6 +26,8 @@ router.post('/lessons/:lessonId/progress', authenticate, curriculumController.re
 router.post('/lessons/:id/complete', authenticate, curriculumController.completeLesson);
 router.post('/lessons/:id/quiz/start', authenticate, curriculumController.startLessonAutoQuiz);
 router.post('/lessons/:id/quiz/submit', authenticate, curriculumController.submitLessonAutoQuiz);
+router.get('/lessons/:id/reviews', optionalAuthenticate, curriculumController.getLessonReviews);
+router.post('/lessons/:id/reviews', authenticate, curriculumController.upsertLessonReview);
 router.post('/lessons', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), curriculumController.createLesson);
 router.put('/lessons/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), curriculumController.updateLesson);
 router.delete('/lessons/:id', authenticate, authorize('ADMIN', 'CONTENT_EDITOR'), curriculumController.deleteLesson);

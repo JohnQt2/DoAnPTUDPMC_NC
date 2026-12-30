@@ -18,6 +18,70 @@ const MAX_TEXT_LENGTH = 350;
 const MAX_MEM_CACHE_ITEMS = 120;
 const SYNTH_TIMEOUT_MS = 9000;
 
+const HANZI_CHAR_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/;
+const VIETNAMESE_ONLY_DIACRITIC_RE =
+  /[ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/;
+const PINYIN_SINGLE_MAP: Record<string, string> = {
+  mā: '妈',
+  má: '麻',
+  mǎ: '马',
+  mà: '骂',
+  ma: '吗',
+};
+
+/**
+ * Lọc nghiêm ngặt văn bản đầu vào cho TTS tiếng Trung:
+ * - Nếu có chữ Hán: loại bỏ hoàn toàn tiếng Việt/Latin/nhãn người nói, chỉ giữ chữ Hán + số gắn đơn vị tiếng Trung + dấu câu tiếng Trung.
+ * - Nếu không có chữ Hán: chặn tuyệt đối tiếng Việt; chỉ giữ âm tiết Pinyin thuần (ánh xạ mẫu đơn nếu có).
+ */
+export function sanitizeChineseTtsText(rawText: string): string {
+  const input = String(rawText || '').trim();
+  if (!input) return '';
+
+  if (HANZI_CHAR_RE.test(input)) {
+    // Bỏ ghi chú giải nghĩa tiếng Việt trong ngoặc đơn không chứa chữ Hán
+    const withoutViParens = input.replace(/[（(][^()（）]*[)）]/g, (seg) =>
+      HANZI_CHAR_RE.test(seg) ? seg : ' '
+    );
+    // Tách các cụm chữ Hán hợp lệ (cho phép số đi liền với lượng từ/ngày giờ tiếng Trung như 320元, 9月1号)
+    const segments = withoutViParens.match(
+      /(?:\d+(?:[.,]\d+)?\s*)?[\u4e00-\u9fff\u3400-\u4dbf][\u4e00-\u9fff\u3400-\u4dbf\d.,，。！？、；：…—\s]*/g
+    );
+    if (!segments || segments.length === 0) return '';
+
+    const cleaned = segments
+      .map((seg) =>
+        seg
+          .replace(/[^\u4e00-\u9fff\u3400-\u4dbf\d.,，。！？、；：…]/g, '')
+          .replace(/^[，。！？、；：….,]+/, '')
+          .trim()
+      )
+      .filter((seg) => HANZI_CHAR_RE.test(seg))
+      .join('，')
+      .replace(/[，,]{2,}/g, '，')
+      .trim();
+
+    return cleaned.slice(0, MAX_TEXT_LENGTH);
+  }
+
+  // Không có chữ Hán: tuyệt đối không đọc văn bản tiếng Việt
+  if (VIETNAMESE_ONLY_DIACRITIC_RE.test(input)) {
+    return '';
+  }
+
+  const lower = input.toLowerCase().trim();
+  if (PINYIN_SINGLE_MAP[lower]) {
+    return PINYIN_SINGLE_MAP[lower];
+  }
+
+  // Chỉ cho phép chuỗi Pinyin ngắn gọn không có từ tiếng Việt
+  if (/^[a-züvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s,'!?.-]{1,60}$/i.test(input)) {
+    return input;
+  }
+
+  return '';
+}
+
 const memoryCache = new Map<string, Buffer>();
 const inflightRequests = new Map<string, Promise<Buffer>>();
 
@@ -98,9 +162,9 @@ export async function getChineseNeuralTtsAudio(
   rawVoice?: string,
   rawRate?: unknown
 ): Promise<Buffer> {
-  const text = String(rawText || '').trim();
+  const text = sanitizeChineseTtsText(rawText);
   if (!text || text.length > MAX_TEXT_LENGTH) {
-    throw new Error(`Text must be between 1 and ${MAX_TEXT_LENGTH} characters.`);
+    throw new Error(`Text must contain valid Chinese text (1-${MAX_TEXT_LENGTH} chars).`);
   }
 
   const voice =
@@ -155,12 +219,13 @@ export async function getChineseNeuralTtsAudio(
 }
 
 export async function handleChineseTtsRequest(req: Request, res: Response): Promise<void> {
-  const text = typeof req.query.text === 'string' ? req.query.text.trim() : '';
+  const rawText = typeof req.query.text === 'string' ? req.query.text.trim() : '';
+  const text = sanitizeChineseTtsText(rawText);
   const voice = typeof req.query.voice === 'string' ? req.query.voice.trim() : DEFAULT_CHINESE_VOICE;
   const rate = req.query.rate;
 
   if (!text) {
-    res.status(400).json({ success: false, message: 'Thiếu tham số text.' });
+    res.status(400).json({ success: false, message: 'Nội dung đọc không chứa tiếng Trung hợp lệ.' });
     return;
   }
 

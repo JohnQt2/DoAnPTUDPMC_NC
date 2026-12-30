@@ -13,7 +13,10 @@ import { extractHanziChars } from '../../components/hanziStrokes.data';
 import { PitchVisualizer } from '../../components/PitchVisualizer';
 import { GrammarStagePlayer } from './components/GrammarStagePlayer';
 import { buildGrammarTopics } from './components/grammar-blocks.helper';
+import { LessonReviewSection } from './components/LessonReviewSection';
 import { buildLessonVocabClusters } from '../../lib/vocabTopics';
+import { hasSpeakableChinese, playChineseTts, stopChineseTts } from '../../lib/chineseTts';
+import { ensurePinyin, hasHanzi, toChinesePinyin } from '../../lib/pinyinHelper';
 import {
   Volume2,
   VolumeX,
@@ -36,6 +39,7 @@ import {
   Info,
   KeyRound,
   Clock,
+  Star,
 } from 'lucide-react';
 
 interface VocabularyItem {
@@ -254,10 +258,11 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
   // Audio & Dialogue states
   const [muted, setMuted] = useState(false);
-  const [speechRate] = useState<number>(0.85);
-  const [showTranscript, setShowTranscript] = useState(false);
+  const [speechRate, setSpeechRate] = useState<number>(0.85);
+  const [showTranscript, setShowTranscript] = useState(true);
   const [showPinyin, setShowPinyin] = useState(true);
   const [showTranslation, setShowTranslation] = useState(true);
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [playingDialogueIdx, setPlayingDialogueIdx] = useState<number | null>(null);
   const [isAutoPlayingDialogue, setIsAutoPlayingDialogue] = useState(false);
   const autoPlayTimerRef = useRef<any>(null);
@@ -310,7 +315,8 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     setExpandedReasonIds({});
     setShowRuleExplainer(false);
     setAdvancingNextSession(false);
-    setShowTranscript(false);
+    setShowTranscript(true);
+    setReviewModalOpen(false);
     setActiveVocabIdx(0);
     setActiveVocabClusterIdx(0);
     setGrammarTopicIdx(0);
@@ -364,7 +370,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
       cancelled = true;
       window.clearInterval(pTimer);
       if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-      window.speechSynthesis?.cancel();
+      stopChineseTts();
     };
   }, [lessonId]);
 
@@ -468,35 +474,15 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
     if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
     setIsAutoPlayingDialogue(false);
     setPlayingDialogueIdx(null);
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  };
-
-  const playSpeechFallback = (text: string, customRate?: number) => {
-    if (muted) return;
-    try {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'zh-CN';
-        utterance.rate = customRate ?? speechRate;
-        window.speechSynthesis.speak(utterance);
-      }
-    } catch {
-      // ignore unsupported TTS
-    }
+    stopChineseTts();
   };
 
   const playSpeech = (text: string, customAudioUrl?: string | null, customRate?: number) => {
     if (muted) return;
-    if (customAudioUrl) {
-      const audio = new Audio(customAudioUrl);
-      audio.playbackRate = customRate ?? speechRate;
-      audio.play().catch(() => playSpeechFallback(text, customRate));
-    } else {
-      playSpeechFallback(text, customRate);
-    }
+    void playChineseTts(text, {
+      audioUrl: customAudioUrl || null,
+      rate: customRate ?? speechRate,
+    });
   };
 
   // Trích xuất hội thoại & học liệu của bài
@@ -808,22 +794,35 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
       ? hanziPracticeList[Math.min(selectedCharIdx, hanziPracticeList.length - 1)]
       : null;
 
-  const heroTokens = (() => {
-    if (lesson.vocabularies.length >= 2) {
-      return lesson.vocabularies.slice(0, 3).map((v) => v.character);
+  const heroPreviewCards = (() => {
+    if (lesson.vocabularies.length > 0) {
+      return lesson.vocabularies.slice(0, 3).map((v) => ({
+        hanzi: v.character,
+        pinyin: ensurePinyin(v.character, v.pinyin),
+        meaning: v.meaning,
+        audioUrl: v.audioUrl || null,
+      }));
     }
-    if (hanziPracticeList.length >= 2) {
-      return hanziPracticeList.slice(0, 3).map((h) => h.character);
+    if (hanziPracticeList.length > 0) {
+      return hanziPracticeList.slice(0, 3).map((h) => ({
+        hanzi: h.character,
+        pinyin: ensurePinyin(h.character, h.pinyin),
+        meaning: h.meaning,
+        audioUrl: h.audioUrl || null,
+      }));
     }
     if (allDialogues.length > 0) {
-      const chars = Array.from(
-        new Set(
-          allDialogues.flatMap((d) => extractHanziChars(d.hanzi))
-        )
-      ).slice(0, 3);
-      if (chars.length >= 2) return chars;
+      return allDialogues.slice(0, 2).map((d) => ({
+        hanzi: d.hanzi,
+        pinyin: ensurePinyin(d.hanzi, d.pinyin),
+        meaning: d.meaning,
+        audioUrl: null,
+      }));
     }
-    return ['学', '汉', '语'];
+    return [
+      { hanzi: '学', pinyin: 'xué', meaning: 'Học', audioUrl: null },
+      { hanzi: '汉语', pinyin: 'hàn yǔ', meaning: 'Tiếng Trung', audioUrl: null },
+    ];
   })();
 
   const sampleWordsText =
@@ -1081,6 +1080,16 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setReviewModalOpen(true)}
+            title="Tổng ôn nhanh & Đánh giá bài học"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 hover:bg-[#EFE7DB] dark:hover:bg-slate-700 border border-[#E6DACB] dark:border-slate-700 text-xs font-bold text-[#44403C] dark:text-slate-200 cursor-pointer transition-colors"
+          >
+            <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+            <span className="hidden sm:inline">Review</span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -1347,6 +1356,17 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             </AnimatePresence>
           </div>
 
+          {/* Tổng ôn & Đánh giá bài học ngay dưới tổng kết buổi */}
+          <LessonReviewSection
+            lessonId={lesson.lessonId}
+            lessonTitle={cleanTitle}
+            vocabularies={lesson.vocabularies}
+            dialogues={allDialogues}
+            grammarTopics={grammarTopics}
+            mode="embedded"
+            defaultTab="rating"
+          />
+
           {/* Cụm nút chuyển tiếp chính cuối trang (giống Ảnh 1) */}
           <div className="pt-2 flex flex-col items-center gap-3.5">
             {completedSessionCount >= session.totalItemsCount ? (
@@ -1404,25 +1424,37 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             MÀN 1: TRANG MỞ ĐẦU PHÒNG HỌC — GHI RÕ LUỒNG HỌC THEO BUỔI HAY BÀI LẺ
            ══════════════════════════════════════════════════════════════════════════ */
         <main className="flex-1 flex flex-col justify-between max-w-4xl w-full mx-auto px-5 sm:px-10 py-6 sm:py-10">
-          {/* Dải sơ đồ chữ Hán trực quan phía trên */}
+          {/* Dải thẻ xem trước trực quan (chữ Hán + Pinyin + Nghĩa, bấm để nghe tiếng Trung ngay) */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28 }}
-            className="w-full py-3 sm:py-7 flex items-center justify-center gap-2 sm:gap-6 overflow-hidden select-none"
-            aria-hidden="true"
+            className="w-full py-2 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5"
           >
-            {heroTokens.map((tok, idx) => (
-              <React.Fragment key={`${tok}-${idx}`}>
-                <div className="px-4 sm:px-9 py-3.5 sm:py-6 rounded-[20px] sm:rounded-[24px] border-2 border-[#C41E3A]/15 dark:border-white/10 bg-white/65 dark:bg-slate-900/60 shadow-xs min-w-0">
-                  <span className="font-hanzi-serif font-bold text-3xl sm:text-5xl text-[#1C1917]/30 dark:text-white/25 tracking-wider">
-                    {tok}
-                  </span>
+            {heroPreviewCards.map((card, idx) => (
+              <button
+                key={`${card.hanzi}-${idx}`}
+                type="button"
+                onClick={() => playSpeech(card.hanzi, card.audioUrl)}
+                className="group p-4 rounded-[20px] border border-[#E6DACB] dark:border-slate-700 bg-white/85 dark:bg-slate-900/80 hover:border-[#C41E3A]/45 shadow-xs text-left flex items-center justify-between gap-3 transition-all cursor-pointer"
+              >
+                <div className="min-w-0 space-y-0.5">
+                  <p className="font-hanzi-serif font-bold text-2xl sm:text-3xl text-[#1C1917] dark:text-white leading-tight truncate">
+                    {card.hanzi}
+                  </p>
+                  {card.pinyin && (
+                    <p className="text-xs font-pinyin font-bold text-[#C41E3A] dark:text-rose-400 truncate">
+                      {card.pinyin}
+                    </p>
+                  )}
+                  <p className="text-xs text-[#57534E] dark:text-slate-300 truncate">
+                    {card.meaning}
+                  </p>
                 </div>
-                {idx < heroTokens.length - 1 && (
-                  <ArrowRight className="w-5 h-5 sm:w-8 sm:h-8 text-[#D4A017]/55 shrink-0" />
-                )}
-              </React.Fragment>
+                <span className="w-9 h-9 rounded-full bg-[#FAF6F0] dark:bg-slate-800 group-hover:bg-[#C41E3A] text-[#C41E3A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                  <Volume2 className="w-4 h-4" />
+                </span>
+              </button>
             ))}
           </motion.div>
 
@@ -1638,7 +1670,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             }`}
           >
             <AnimatePresence mode="wait">
-              {/* ── CHẶNG 1: 听 (NGHE MỞ ĐẦU NGỮ CẢNH — Giống Ảnh 4) ── */}
+              {/* ── CHẶNG 1: 听 (NGHE HỘI THOẠI KÈM PINYIN & NGHĨA MỞ SẴN DỄ HỌC) ── */}
               {activeStage.key === 'listen' && (
                 <motion.div
                   key="stage-listen"
@@ -1646,75 +1678,90 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="space-y-6 text-center py-2"
+                  className="space-y-5 py-1"
                 >
-                  <div className="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto rounded-[28px] overflow-hidden border border-[#E6DACB] dark:border-slate-700 shadow-md bg-[#F5EFE6]">
-                    <img
-                      src="/images/intro-hanzi-notebook.webp"
-                      alt="Ngữ cảnh hội thoại"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#1C1917]/75 via-[#1C1917]/30 to-transparent text-white text-xs font-bold">
-                      {cleanTitle}
-                    </div>
-                  </div>
-
-                  <p className="text-sm sm:text-base text-[#44403C] dark:text-slate-200 max-w-lg mx-auto leading-relaxed">
-                    Nghe thử một lượt để làm quen ngữ điệu câu. Chưa nhớ hết ngay cũng không sao — các bước tiếp theo sẽ bóc tách từng phần.
-                  </p>
-
-                  {/* Nút tròn Nghe trung tâm */}
-                  <div className="flex items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={handleToggleAutoPlayDialogue}
-                      className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white dark:bg-slate-800 hover:bg-[#FAF6F0] border border-[#E6DACB] dark:border-slate-700 shadow-sm cursor-pointer transition-all"
-                    >
-                      <span className="w-11 h-11 rounded-full bg-[#C41E3A] text-white flex items-center justify-center shadow-sm">
+                  {/* Thanh điều khiển nghe hội thoại gọn gàng + chọn tốc độ chậm/chuẩn */}
+                  <div className="rounded-[24px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <button
+                        type="button"
+                        onClick={handleToggleAutoPlayDialogue}
+                        className="w-12 h-12 rounded-full bg-[#C41E3A] hover:bg-[#A51730] text-white flex items-center justify-center shadow-md shadow-[#C41E3A]/20 shrink-0 cursor-pointer transition-colors"
+                        aria-label={isAutoPlayingDialogue ? 'Tạm dừng' : 'Nghe toàn bộ hội thoại'}
+                      >
                         {isAutoPlayingDialogue ? (
                           <Pause className="w-5 h-5 fill-current" />
                         ) : (
                           <Play className="w-5 h-5 fill-current ml-0.5" />
                         )}
-                      </span>
-                      <span className="text-sm font-extrabold text-[#1C1917] dark:text-white pr-1">
-                        {isAutoPlayingDialogue ? 'Tạm dừng' : 'Nghe hội thoại'}
-                      </span>
-                    </button>
+                      </button>
+                      <div className="min-w-0">
+                        <h2 className="text-base font-display font-extrabold text-[#1C1917] dark:text-white truncate">
+                          {isAutoPlayingDialogue ? 'Đang phát hội thoại...' : 'Nghe hội thoại mẫu'}
+                        </h2>
+                        <p className="text-xs text-[#57534E] dark:text-slate-300">
+                          Bấm vào từng câu bên dưới để nghe phát âm tiếng Trung chuẩn.
+                        </p>
+                      </div>
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setShowTranscript((v) => !v)}
-                      className="px-4 py-3 rounded-full bg-white/75 dark:bg-slate-800/75 hover:bg-white border border-[#E6DACB] dark:border-slate-700 text-xs font-bold text-[#57534E] dark:text-slate-300 cursor-pointer transition-colors"
-                    >
-                      {showTranscript ? 'Ẩn lời thoại' : 'Xem lời thoại'}
-                    </button>
+                    <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setSpeechRate((r) => (r <= 0.78 ? 0.92 : 0.72))}
+                        className="px-3 py-1.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 border border-[#E6DACB] dark:border-slate-700 text-xs font-bold text-[#44403C] dark:text-slate-200 cursor-pointer"
+                        title="Đổi tốc độ đọc"
+                      >
+                        {speechRate <= 0.78 ? 'Tốc độ: Chậm (0.75x)' : 'Tốc độ: Chuẩn (1x)'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowTranscript((v) => !v)}
+                        className="px-3 py-1.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 border border-[#E6DACB] dark:border-slate-700 text-xs font-bold text-[#57534E] dark:text-slate-300 cursor-pointer"
+                      >
+                        {showTranscript ? 'Ẩn lời thoại' : 'Hiện lời thoại'}
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Lời thoại chi tiết khi người học bấm mở hoặc đang phát */}
+                  {/* Lời thoại chi tiết mở sẵn kèm Pinyin & Nghĩa */}
                   {(showTranscript || playingDialogueIdx !== null) && allDialogues.length > 0 && (
-                    <div className="text-left rounded-[24px] bg-white/90 dark:bg-slate-900/90 border border-[#E6DACB] dark:border-slate-700 p-4 sm:p-5 space-y-3 max-w-2xl mx-auto">
-                      <div className="flex items-center justify-end gap-2 pb-1">
-                        <button
-                          type="button"
-                          onClick={() => setShowPinyin((v) => !v)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] dark:bg-slate-800 text-[11px] font-bold text-[#57534E] cursor-pointer"
-                        >
-                          {showPinyin ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                          <span>Pinyin</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setShowTranslation((v) => !v)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] dark:bg-slate-800 text-[11px] font-bold text-[#57534E] cursor-pointer"
-                        >
-                          {showTranslation ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                          <span>Nghĩa</span>
-                        </button>
+                    <div className="text-left rounded-[24px] bg-white/95 dark:bg-slate-900/95 border border-[#E6DACB] dark:border-slate-700 p-4 sm:p-5 space-y-3">
+                      <div className="flex items-center justify-between gap-2 pb-1">
+                        <span className="text-xs font-extrabold text-[#78716C] dark:text-slate-400">
+                          {allDialogues.length} câu hội thoại
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setShowPinyin((v) => !v)}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer transition-colors ${
+                              showPinyin
+                                ? 'bg-[#C41E3A]/10 text-[#C41E3A] border-[#C41E3A]/25'
+                                : 'bg-[#FAF6F0] dark:bg-slate-800 text-[#57534E] dark:text-slate-300 border-[#E6DACB] dark:border-slate-700'
+                            }`}
+                          >
+                            {showPinyin ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                            <span>Pinyin</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setShowTranslation((v) => !v)}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer transition-colors ${
+                              showTranslation
+                                ? 'bg-[#157A57]/10 text-[#157A57] border-[#157A57]/25'
+                                : 'bg-[#FAF6F0] dark:bg-slate-800 text-[#57534E] dark:text-slate-300 border-[#E6DACB] dark:border-slate-700'
+                            }`}
+                          >
+                            {showTranslation ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                            <span>Nghĩa</span>
+                          </button>
+                        </div>
                       </div>
 
                       {allDialogues.map((line, idx) => {
                         const isPlaying = playingDialogueIdx === idx;
+                        const resolvedLinePinyin = ensurePinyin(line.hanzi, line.pinyin);
                         return (
                           <div
                             key={idx}
@@ -1724,29 +1771,31 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                             }}
                             className={`p-3.5 rounded-2xl border flex items-start justify-between gap-3 cursor-pointer transition-colors ${
                               isPlaying
-                                ? 'bg-[#C41E3A]/[0.06] border-[#C41E3A]/40'
-                                : 'bg-[#FAF8F5] dark:bg-slate-800/60 border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/30'
+                                ? 'bg-[#C41E3A]/[0.07] border-[#C41E3A]/45'
+                                : 'bg-[#FAF8F5] dark:bg-slate-800/60 border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/35'
                             }`}
                           >
-                            <div className="space-y-1">
-                              <p className="text-lg font-chinese font-bold text-[#1C1917] dark:text-white">
+                            <div className="space-y-1 min-w-0">
+                              <p className="text-lg font-chinese font-bold text-[#1C1917] dark:text-white leading-snug">
                                 <span className="text-xs font-sans font-extrabold text-[#C41E3A] mr-2">
                                   {line.speaker}.
                                 </span>
                                 {line.hanzi}
                               </p>
-                              {showPinyin && (
-                                <p className="text-xs font-pinyin font-semibold text-[#C41E3A]">
-                                  {line.pinyin}
+                              {showPinyin && resolvedLinePinyin && (
+                                <p className="text-xs font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                  {resolvedLinePinyin}
                                 </p>
                               )}
-                              {showTranslation && (
+                              {showTranslation && line.meaning && (
                                 <p className="text-xs text-[#57534E] dark:text-slate-300">
                                   {line.meaning}
                                 </p>
                               )}
                             </div>
-                            <Volume2 className="w-4 h-4 text-[#C41E3A] shrink-0 mt-1" />
+                            <span className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-[#C41E3A] flex items-center justify-center shrink-0 mt-0.5">
+                              <Volume2 className="w-4 h-4" />
+                            </span>
                           </div>
                         );
                       })}
@@ -1861,28 +1910,71 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
 
                         <div
                           onClick={() => playSpeech(activeVocab.character, activeVocab.audioUrl)}
-                          className="py-4 space-y-2.5 cursor-pointer"
+                          className="py-3 space-y-2 cursor-pointer"
                         >
                           <p className="text-6xl sm:text-7xl font-hanzi-serif font-bold text-[#1C1917] dark:text-white leading-none">
                             {activeVocab.character}
                           </p>
-                          <p className="text-xl font-pinyin font-extrabold text-[#C41E3A] pt-1">
-                            {activeVocab.pinyin}
+                          <p className="text-xl font-pinyin font-extrabold text-[#C41E3A] dark:text-rose-400 pt-1">
+                            {ensurePinyin(activeVocab.character, activeVocab.pinyin)}
                           </p>
                         </div>
 
-                        <div className="pt-4 border-t border-[#EFE7DB] dark:border-slate-800 space-y-1.5">
-                          {activeVocab.sinoVietnamese && (
-                            <p className="text-xs font-semibold text-[#78716C]">
-                              Hán-Việt:{' '}
-                              <strong className="text-[#44403C] dark:text-slate-200">
-                                {activeVocab.sinoVietnamese}
-                              </strong>
-                            </p>
-                          )}
+                        <div className="pt-4 border-t border-[#EFE7DB] dark:border-slate-800 space-y-2">
+                          <div className="flex items-center justify-center gap-2 flex-wrap">
+                            {activeVocab.wordType && (
+                              <span className="px-2.5 py-0.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 border border-[#E6DACB] dark:border-slate-700 text-[11px] font-bold text-[#57534E] dark:text-slate-300">
+                                {activeVocab.wordType}
+                              </span>
+                            )}
+                            {activeVocab.sinoVietnamese && (
+                              <span className="text-xs font-semibold text-[#78716C] dark:text-slate-400">
+                                Hán-Việt:{' '}
+                                <strong className="text-[#44403C] dark:text-slate-200">
+                                  {activeVocab.sinoVietnamese}
+                                </strong>
+                              </span>
+                            )}
+                          </div>
                           <p className="text-lg font-display font-extrabold text-[#1C1917] dark:text-white">
                             {activeVocab.meaning}
                           </p>
+
+                          {/* Câu ví dụ ngữ cảnh ngay trên thẻ từ (nếu có trong hội thoại của bài) */}
+                          {(() => {
+                            const contextLine = allDialogues.find(
+                              (d) => d.hanzi && d.hanzi.includes(activeVocab.character) && d.hanzi !== activeVocab.character
+                            );
+                            if (!contextLine) return null;
+                            const ctxPinyin = ensurePinyin(contextLine.hanzi, contextLine.pinyin);
+                            return (
+                              <button
+                                type="button"
+                                onClick={() => playSpeech(contextLine.hanzi)}
+                                className="mt-2 w-full p-3 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/80 border border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40 text-left flex items-start justify-between gap-2.5 transition-colors cursor-pointer"
+                              >
+                                <div className="space-y-0.5 min-w-0">
+                                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#8A7E72] dark:text-slate-400">
+                                    Ví dụ trong bài
+                                  </p>
+                                  <p className="text-sm font-chinese font-bold text-[#1C1917] dark:text-white">
+                                    {contextLine.hanzi}
+                                  </p>
+                                  {ctxPinyin && (
+                                    <p className="text-[11.5px] font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                      {ctxPinyin}
+                                    </p>
+                                  )}
+                                  {contextLine.meaning && (
+                                    <p className="text-xs text-[#57534E] dark:text-slate-300">
+                                      {contextLine.meaning}
+                                    </p>
+                                  )}
+                                </div>
+                                <Volume2 className="w-4 h-4 text-[#C41E3A] shrink-0 mt-1" />
+                              </button>
+                            );
+                          })()}
                         </div>
 
                         {/* Điều hướng Từ trước / Từ tiếp (tự chuyển cụm kế tiếp khi hết cụm) */}
@@ -2103,27 +2195,30 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                             : ''
                         }`}
                       >
-                        {hanziPracticeList.map((v, idx) => (
-                          <button
-                            key={`${v.charId}-${v.character}-${idx}`}
-                            type="button"
-                            onClick={() => setSelectedCharIdx(idx)}
-                            className={`px-3.5 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                              selectedCharIdx === idx
-                                ? 'bg-[#C41E3A] text-white border-[#C41E3A]'
-                                : 'bg-white dark:bg-slate-800 border-[#E6DACB] dark:border-slate-700 text-[#44403C] dark:text-slate-200'
-                            }`}
-                          >
-                            <span className="font-chinese text-base leading-none">{v.character}</span>
-                            {v.pinyin && <span className="font-pinyin opacity-85">{v.pinyin}</span>}
-                          </button>
-                        ))}
+                        {hanziPracticeList.map((v, idx) => {
+                          const chipPinyin = ensurePinyin(v.character, v.pinyin);
+                          return (
+                            <button
+                              key={`${v.charId}-${v.character}-${idx}`}
+                              type="button"
+                              onClick={() => setSelectedCharIdx(idx)}
+                              className={`px-3.5 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                                selectedCharIdx === idx
+                                  ? 'bg-[#C41E3A] text-white border-[#C41E3A]'
+                                  : 'bg-white dark:bg-slate-800 border-[#E6DACB] dark:border-slate-700 text-[#44403C] dark:text-slate-200'
+                              }`}
+                            >
+                              <span className="font-chinese text-base leading-none">{v.character}</span>
+                              {chipPinyin && <span className="font-pinyin opacity-85">{chipPinyin}</span>}
+                            </button>
+                          );
+                        })}
                       </div>
 
                       <div className="rounded-[28px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-6 sm:p-7 shadow-xs">
                         <HanziCanvas
                           character={selectedChar.character}
-                          pinyin={selectedChar.pinyin}
+                          pinyin={ensurePinyin(selectedChar.character, selectedChar.pinyin)}
                           meaning={selectedChar.meaning}
                           sinoVietnamese={selectedChar.sinoVietnamese}
                           strokesCount={selectedChar.strokesCount}
@@ -2415,6 +2510,18 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                           )}
                         </div>
                       </div>
+                      {/* Review & Đánh giá bài học ngay sau khi hoàn thành kiểm tra */}
+                      <div className="pt-2">
+                        <LessonReviewSection
+                          lessonId={lesson.lessonId}
+                          lessonTitle={cleanTitle}
+                          vocabularies={lesson.vocabularies}
+                          dialogues={allDialogues}
+                          grammarTopics={grammarTopics}
+                          mode="embedded"
+                          defaultTab="rating"
+                        />
+                      </div>
                     </div>
                   ) : hasPracticeQuiz && currentQuizQuestion ? (
                     /* Trình làm câu hỏi luyện tập trực tiếp trong chặng 练 */
@@ -2449,19 +2556,42 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       </div>
 
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-base sm:text-lg font-display font-bold text-[#1C1917] dark:text-white leading-relaxed whitespace-pre-line">
-                          {currentQuizQuestion.content}
-                        </h3>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            playSpeech(currentQuizQuestion.audioText || currentQuizQuestion.content)
-                          }
-                          className="w-9 h-9 rounded-full bg-[#FAF6F0] dark:bg-slate-800 text-[#C41E3A] flex items-center justify-center shrink-0 cursor-pointer"
-                          title="Nghe câu hỏi"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
+                        <div className="space-y-1 min-w-0 flex-1">
+                          <h3 className="text-base sm:text-lg font-display font-bold text-[#1C1917] dark:text-white leading-relaxed whitespace-pre-line">
+                            {currentQuizQuestion.content}
+                          </h3>
+                          {showPinyin && hasHanzi(currentQuizQuestion.content) && (
+                            <p className="text-xs font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                              {toChinesePinyin(currentQuizQuestion.content)}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => setShowPinyin((v) => !v)}
+                            title={showPinyin ? 'Ẩn Pinyin' : 'Hiện Pinyin'}
+                            className="px-2.5 py-1.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 border border-[#E6DACB] dark:border-slate-700 text-[11px] font-bold text-[#57534E] dark:text-slate-300 cursor-pointer"
+                          >
+                            {showPinyin ? 'Pinyin' : 'Ẩn Pinyin'}
+                          </button>
+                          {hasSpeakableChinese(
+                            currentQuizQuestion.audioText || currentQuizQuestion.content
+                          ) && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                playSpeech(
+                                  currentQuizQuestion.audioText || currentQuizQuestion.content
+                                )
+                              }
+                              className="w-9 h-9 rounded-full bg-[#FAF6F0] dark:bg-slate-800 text-[#C41E3A] flex items-center justify-center shrink-0 cursor-pointer"
+                              title="Nghe phần tiếng Trung"
+                            >
+                              <Volume2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
                       </div>
 
                       {Array.isArray(currentQuizQuestion.options) &&
@@ -2474,6 +2604,10 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                                 ? opt
                                 : opt?.text || opt?.content || String(opt);
                             const cleanOptText = optText.replace(/^[A-Da-d][\.\:\)\-\s]+/, '');
+                            const optPinyin =
+                              showPinyin && hasHanzi(cleanOptText)
+                                ? toChinesePinyin(cleanOptText)
+                                : '';
                             const picked = quizAnswers[currentQuizQuestion.questionId] === letter;
 
                             return (
@@ -2492,7 +2626,7 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                                     : 'bg-[#FAF8F5] dark:bg-slate-800/70 hover:bg-white border-[#EAE1D5] dark:border-slate-700'
                                 }`}
                               >
-                                <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
                                   <span
                                     className={`w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${
                                       picked
@@ -2502,7 +2636,14 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                                   >
                                     {letter}
                                   </span>
-                                  <span className="text-sm font-semibold">{cleanOptText}</span>
+                                  <div className="min-w-0">
+                                    <span className="text-sm font-semibold block">{cleanOptText}</span>
+                                    {optPinyin && (
+                                      <span className="text-[11.5px] font-pinyin font-medium text-[#C41E3A] dark:text-rose-400 block">
+                                        {optPinyin}
+                                      </span>
+                                    )}
+                                  </div>
                                 </div>
                                 {picked && <Check className="w-4 h-4 text-[#C41E3A] shrink-0" />}
                               </button>
@@ -2568,17 +2709,29 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
                       </button>
                     </div>
                   ) : (
-                    /* Khi bài học không gắn đề test: xác nhận hoàn thành trực tiếp */
-                    <div className="rounded-[28px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-8 text-center space-y-4">
-                      <div className="w-14 h-14 rounded-2xl bg-[#157A57]/12 text-[#157A57] flex items-center justify-center mx-auto">
-                        <CheckCircle2 className="w-7 h-7" />
+                    /* Khi bài học không gắn đề test: xác nhận hoàn thành + Review bài học trực tiếp */
+                    <div className="space-y-4">
+                      <div className="rounded-[28px] bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 p-7 text-center space-y-3">
+                        <div className="w-12 h-12 rounded-2xl bg-[#157A57]/12 text-[#157A57] flex items-center justify-center mx-auto">
+                          <CheckCircle2 className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-display font-extrabold text-[#1C1917] dark:text-white">
+                          Đã học xong nội dung bài
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#57534E] dark:text-slate-300 max-w-md mx-auto">
+                          Ôn nhanh hoặc đánh giá bài học bên dưới, rồi bấm Hoàn thành bài học để lưu tiến độ.
+                        </p>
                       </div>
-                      <h3 className="text-xl font-display font-extrabold text-[#1C1917] dark:text-white">
-                        Đã học xong nội dung bài
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#57534E] max-w-md mx-auto">
-                        Xác nhận hoàn thành để lưu tiến độ và chuyển sang phần tiếp theo trong buổi học hôm nay.
-                      </p>
+
+                      <LessonReviewSection
+                        lessonId={lesson.lessonId}
+                        lessonTitle={cleanTitle}
+                        vocabularies={lesson.vocabularies}
+                        dialogues={allDialogues}
+                        grammarTopics={grammarTopics}
+                        mode="embedded"
+                        defaultTab="recap"
+                      />
                     </div>
                   )}
                 </motion.div>
@@ -2680,6 +2833,20 @@ export const LessonPage: React.FC<{ lessonId: number }> = ({ lessonId }) => {
             </footer>
           )}
         </>
+      )}
+
+      {/* MODAL TỔNG ÔN & REVIEW BÀI HỌC (MỞ BẤT KỲ LÚC NÀO TỪ THANH HEADER) */}
+      {reviewModalOpen && (
+        <LessonReviewSection
+          lessonId={lesson.lessonId}
+          lessonTitle={cleanTitle}
+          vocabularies={lesson.vocabularies}
+          dialogues={allDialogues}
+          grammarTopics={grammarTopics}
+          mode="modal"
+          defaultTab="recap"
+          onClose={() => setReviewModalOpen(false)}
+        />
       )}
 
       {/* ══════════════════════════════════════════════════════════════════════════

@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { appNotice } from '../lib/dialog';
+import { playChineseTts } from '../lib/chineseTts';
 import {
   extractHanziChars,
   fetchHanziStrokeData,
@@ -345,22 +346,10 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
   };
 
   const playPronunciation = () => {
-    if (audioUrl) {
-      const audio = new Audio(audioUrl);
-      audio.play().catch(() => speakWithTts());
-    } else {
-      speakWithTts();
-    }
-  };
-
-  const speakWithTts = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(character);
-      utterance.lang = 'zh-CN';
-      utterance.rate = 0.85;
-      window.speechSynthesis.speak(utterance);
-    }
+    void playChineseTts(character, {
+      audioUrl: audioUrl || null,
+      rate: 0.85,
+    });
   };
 
   // Pointer coordinates mapped directly to SVG 0..1024 viewBox
@@ -595,8 +584,8 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
       <div className="relative w-[276px] h-[276px] sm:w-[324px] sm:h-[324px] p-[8px] sm:p-[10px] bg-[#3B2C25] rounded-[12px] shadow-[0_22px_48px_-20px_rgba(28,25,23,0.48)] select-none">
         {/* Inlaid Champagne-Brass Inner Collar */}
         <div className="w-full h-full p-[2.5px] bg-[#C29940] rounded-[5px]">
-          {/* Matte Xuan-Paper Face */}
-          <div className="relative w-full h-full bg-[#FCF9F4] rounded-[3px] overflow-hidden">
+          {/* Matte Xuan-Paper Face (giữ giấy sáng rõ nét mực trong cả giao diện tối) */}
+          <div className="relative w-full h-full bg-[#FCF9F4] rounded-[3px] overflow-hidden preserve-light-paper">
             {/* Top-left Pinyin & Top-right Live Stroke Counter inside Slab */}
             <div className="pointer-events-none absolute top-2.5 inset-x-3.5 z-20 flex items-center justify-between">
               <span className="font-pinyin text-[12px] sm:text-[13px] font-bold text-[#C41E3A]">
@@ -1008,55 +997,17 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
         </div>
       )}
 
-      {/* Tactile Calligraphy Action Toolbar */}
+      {/* Tactile Calligraphy Action Toolbar (tối giản 3 nút chính + Hoàn tác khi đã viết) */}
       {!readOnly && (
         <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
-            onClick={handleUndoStroke}
-            disabled={completedCount === 0}
-            className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 border border-white/95 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
-            title="Xóa nét vừa vẽ"
-          >
-            <Undo2 className="w-3.5 h-3.5" />
-            <span>Hoàn tác</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleClearStrokes}
-            disabled={completedCount === 0 && !isInspectingStroke && mistakesCount === 0}
-            className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-[#C41E3A] text-slate-700 hover:text-white border border-white/95 hover:border-[#C41E3A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-45 disabled:pointer-events-none"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Viết lại</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowOrder((v) => !v)}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              showOrder
-                ? 'bg-[#1C1917] text-white border-[#1C1917] dark:bg-slate-200 dark:text-slate-900 dark:border-slate-200'
-                : 'bg-white/80 text-slate-700 border-white/95 hover:bg-white'
-            }`}
-          >
-            {showOrder ? (
-              <Eye className="w-3.5 h-3.5 text-[#FDE68A] dark:text-[#C41E3A]" />
-            ) : (
-              <EyeOff className="w-3.5 h-3.5" />
-            )}
-            <span>Thứ tự nét</span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleTogglePlayDemo}
             disabled={isLoadingStrokes && totalAnimatableStrokes === 0}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
+            className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 ${
               isPlayingDemo
                 ? 'bg-[#C41E3A] text-white border-[#C41E3A] shadow-sm'
-                : 'bg-white/85 hover:bg-rose-50/90 text-[#C41E3A] dark:text-rose-300 border-[#C41E3A]/35'
+                : 'bg-white/85 dark:bg-slate-800 hover:bg-rose-50/90 text-[#C41E3A] dark:text-rose-300 border-[#C41E3A]/35'
             }`}
           >
             {isPlayingDemo ? (
@@ -1067,10 +1018,50 @@ export const HanziCanvas: React.FC<HanziCanvasProps> = ({
             ) : (
               <>
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Xem mẫu</span>
+                <span>Xem nét mẫu</span>
               </>
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={() => setShowOrder((v) => !v)}
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+              showOrder
+                ? 'bg-[#1C1917] text-white border-[#1C1917] dark:bg-slate-700 dark:text-white dark:border-slate-500'
+                : 'bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-white/95 dark:border-slate-700 hover:bg-white'
+            }`}
+          >
+            {showOrder ? (
+              <Eye className="w-3.5 h-3.5 text-[#FDE68A]" />
+            ) : (
+              <EyeOff className="w-3.5 h-3.5" />
+            )}
+            <span>Thứ tự nét</span>
+          </button>
+
+          {completedCount > 0 && (
+            <button
+              type="button"
+              onClick={handleUndoStroke}
+              className="p-2 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-white text-slate-700 dark:text-slate-200 border border-white/95 dark:border-slate-700 transition-colors cursor-pointer"
+              title="Xóa nét vừa vẽ"
+              aria-label="Hoàn tác 1 nét"
+            >
+              <Undo2 className="w-3.5 h-3.5" />
+            </button>
+          )}
+
+          {(completedCount > 0 || isInspectingStroke || mistakesCount > 0) && (
+            <button
+              type="button"
+              onClick={handleClearStrokes}
+              className="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-[#C41E3A] text-slate-700 dark:text-slate-200 hover:text-white border border-white/95 dark:border-slate-700 hover:border-[#C41E3A] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Viết lại</span>
+            </button>
+          )}
         </div>
       )}
 

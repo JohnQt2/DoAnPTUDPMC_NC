@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Volume2,
   CheckCircle2,
-  ChevronRight,
   ChevronDown,
   Sparkles,
   Lightbulb,
@@ -11,8 +10,6 @@ import {
   GitCompareArrows,
   BookOpen,
   MessageSquareQuote,
-  Eye,
-  EyeOff,
   Layers,
   Check,
 } from 'lucide-react';
@@ -20,6 +17,7 @@ import {
   GrammarSubBlock,
   GrammarTopic,
 } from './grammar-blocks.helper';
+import { ensurePinyin, toChinesePinyin } from '../../../lib/pinyinHelper';
 
 interface GrammarStagePlayerProps {
   topics: GrammarTopic[];
@@ -162,14 +160,13 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
   revealedCount,
   completedTopicIds,
   onSelectTopic,
-  onRevealNextBlock,
+  onRevealNextBlock: _onRevealNextBlock,
   onRevealAllInTopic,
   onCollapseToStepMode,
-  onAdvanceNextTopic,
+  onAdvanceNextTopic: _onAdvanceNextTopic,
   playSpeech,
   renderPinyinVisualizer,
 }) => {
-  const [highlightKeywords, setHighlightKeywords] = useState(true);
   const [expandedExampleBlocks, setExpandedExampleBlocks] = useState<Record<string, boolean>>({});
   const [activeAudioKey, setActiveAudioKey] = useState<string | null>(null);
   const latestBlockRef = useRef<HTMLDivElement | null>(null);
@@ -202,9 +199,7 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
   const safeRevealedCount = Math.max(1, Math.min(totalBlocks, revealedCount));
   const visibleBlocks = activeTopic.blocks.slice(0, safeRevealedCount);
   const hasMoreBlocks = safeRevealedCount < totalBlocks;
-  const nextBlock = hasMoreBlocks ? activeTopic.blocks[safeRevealedCount] : null;
   const hasNextTopic = activeTopicIdx < totalTopics - 1;
-  const nextTopic = hasNextTopic ? topics[activeTopicIdx + 1] : null;
   const isTopicFullyRevealed = !hasMoreBlocks;
   const isAllGrammarCompleted = isTopicFullyRevealed && !hasNextTopic;
 
@@ -384,39 +379,29 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
                     </h3>
                   </div>
 
-                  {/* Nút phát âm từ khóa Hán tự chính ở Block Khái niệm */}
-                  {block.kind === 'core' && activeTopic.primaryAudioText && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        triggerSpeak(activeTopic.primaryAudioText!, `${block.id}-kw`)
-                      }
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-extrabold transition-all shrink-0 cursor-pointer ${
-                        activeAudioKey === `${block.id}-kw`
-                          ? 'bg-[#C41E3A] text-white border-[#C41E3A] scale-[1.02]'
-                          : 'bg-[#C41E3A]/8 hover:bg-[#C41E3A] text-[#C41E3A] hover:text-white border-[#C41E3A]/20'
-                      }`}
-                    >
-                      <Volume2 className="w-3.5 h-3.5" />
-                      <span className="font-chinese text-sm">{activeTopic.primaryAudioText}</span>
-                    </button>
-                  )}
-
-                  {/* Nút bật/tắt tô nổi bật từ khóa ngữ pháp ở Block Ví dụ */}
-                  {block.kind === 'examples' && activeTopic.keywords.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setHighlightKeywords((v) => !v)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF6F0] dark:bg-slate-800 hover:bg-[#F3E9DB] border border-[#E6DACB] dark:border-slate-700 text-[11px] font-bold text-[#57534E] dark:text-slate-300 cursor-pointer shrink-0"
-                    >
-                      {highlightKeywords ? (
-                        <Eye className="w-3.5 h-3.5 text-[#C41E3A]" />
-                      ) : (
-                        <EyeOff className="w-3.5 h-3.5 text-[#78716C]" />
-                      )}
-                      <span>{highlightKeywords ? 'Đang tô trọng tâm' : 'Hiện tô trọng tâm'}</span>
-                    </button>
-                  )}
+                  {/* Nút phát âm từ khóa Hán tự chính ở Block Khái niệm (kèm Pinyin) */}
+                  {block.kind === 'core' && activeTopic.primaryAudioText && (() => {
+                    const kwPinyin = toChinesePinyin(activeTopic.primaryAudioText);
+                    return (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          triggerSpeak(activeTopic.primaryAudioText!, `${block.id}-kw`)
+                        }
+                        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs font-extrabold transition-all shrink-0 cursor-pointer ${
+                          activeAudioKey === `${block.id}-kw`
+                            ? 'bg-[#C41E3A] text-white border-[#C41E3A] scale-[1.02]'
+                            : 'bg-[#C41E3A]/8 hover:bg-[#C41E3A] text-[#C41E3A] hover:text-white border-[#C41E3A]/20'
+                        }`}
+                      >
+                        <Volume2 className="w-3.5 h-3.5 shrink-0" />
+                        <span className="font-chinese text-sm">{activeTopic.primaryAudioText}</span>
+                        {kwPinyin && (
+                          <span className="font-pinyin text-[11px] opacity-85">({kwPinyin})</span>
+                        )}
+                      </button>
+                    );
+                  })()}
                 </div>
 
                 {/* Hộp Công thức trực quan dạng các mảnh ghép */}
@@ -466,49 +451,67 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
                   </div>
                 )}
 
-                {/* Thẻ đối chiếu so sánh trực quan (VD: 我吃完了 vs 我吃好了) */}
+                {/* Thẻ đối chiếu so sánh trực quan (VD: 我吃完了 vs 我吃好了) kèm Pinyin */}
                 {block.comparisonPairs && block.comparisonPairs.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    {block.comparisonPairs.map((pair, pairIdx) => (
-                      <div
-                        key={pairIdx}
-                        className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 p-3 rounded-2xl bg-white/90 dark:bg-slate-800/70 border border-indigo-200/70 dark:border-indigo-800/50"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => triggerSpeak(pair.left, `${block.id}-cmp-l-${pairIdx}`)}
-                          className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                            activeAudioKey === `${block.id}-cmp-l-${pairIdx}`
-                              ? 'bg-[#C41E3A]/10 border-[#C41E3A]/40'
-                              : 'bg-[#FAF8F5] dark:bg-slate-900 border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40'
-                          }`}
+                    {block.comparisonPairs.map((pair, pairIdx) => {
+                      const leftPy = toChinesePinyin(pair.left);
+                      const rightPy = toChinesePinyin(pair.right);
+                      return (
+                        <div
+                          key={pairIdx}
+                          className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 p-3 rounded-2xl bg-white/90 dark:bg-slate-800/70 border border-indigo-200/70 dark:border-indigo-800/50"
                         >
-                          <span className="font-chinese font-bold text-base text-[#1C1917] dark:text-white">
-                            {pair.left}
-                          </span>
-                          <Volume2 className="w-4 h-4 text-[#C41E3A] shrink-0" />
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => triggerSpeak(pair.left, `${block.id}-cmp-l-${pairIdx}`)}
+                            className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              activeAudioKey === `${block.id}-cmp-l-${pairIdx}`
+                                ? 'bg-[#C41E3A]/10 border-[#C41E3A]/40'
+                                : 'bg-[#FAF8F5] dark:bg-slate-900 border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <p className="font-chinese font-bold text-base text-[#1C1917] dark:text-white">
+                                {pair.left}
+                              </p>
+                              {leftPy && (
+                                <p className="text-[11.5px] font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                  {leftPy}
+                                </p>
+                              )}
+                            </div>
+                            <Volume2 className="w-4 h-4 text-[#C41E3A] shrink-0" />
+                          </button>
 
-                        <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-300 text-center px-1">
-                          vs
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => triggerSpeak(pair.right, `${block.id}-cmp-r-${pairIdx}`)}
-                          className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
-                            activeAudioKey === `${block.id}-cmp-r-${pairIdx}`
-                              ? 'bg-[#C41E3A]/10 border-[#C41E3A]/40'
-                              : 'bg-[#FAF8F5] dark:bg-slate-900 border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40'
-                          }`}
-                        >
-                          <span className="font-chinese font-bold text-base text-[#1C1917] dark:text-white">
-                            {pair.right}
+                          <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-300 text-center px-1">
+                            vs
                           </span>
-                          <Volume2 className="w-4 h-4 text-[#C41E3A] shrink-0" />
-                        </button>
-                      </div>
-                    ))}
+
+                          <button
+                            type="button"
+                            onClick={() => triggerSpeak(pair.right, `${block.id}-cmp-r-${pairIdx}`)}
+                            className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              activeAudioKey === `${block.id}-cmp-r-${pairIdx}`
+                                ? 'bg-[#C41E3A]/10 border-[#C41E3A]/40'
+                                : 'bg-[#FAF8F5] dark:bg-slate-900 border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <p className="font-chinese font-bold text-base text-[#1C1917] dark:text-white">
+                                {pair.right}
+                              </p>
+                              {rightPy && (
+                                <p className="text-[11.5px] font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                  {rightPy}
+                                </p>
+                              )}
+                            </div>
+                            <Volume2 className="w-4 h-4 text-[#C41E3A] shrink-0" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
 
@@ -532,34 +535,46 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
                               key={eIdx}
                               className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/80 border border-[#EAE1D5] dark:border-slate-700 space-y-2"
                             >
-                              {ex.dialogueTurns.map((turn, tIdx) => (
-                                <div
-                                  key={tIdx}
-                                  onClick={() =>
-                                    triggerSpeak(turn.text, `${audioKey}-t-${tIdx}`)
-                                  }
-                                  className="flex items-center justify-between gap-3 cursor-pointer group"
-                                >
-                                  <div className="flex items-baseline gap-2 min-w-0">
-                                    <span className="text-xs font-extrabold text-[#C41E3A] shrink-0">
-                                      {turn.speaker}:
+                              {ex.dialogueTurns.map((turn, tIdx) => {
+                                const turnPy = toChinesePinyin(turn.text);
+                                return (
+                                  <div
+                                    key={tIdx}
+                                    onClick={() =>
+                                      triggerSpeak(turn.text, `${audioKey}-t-${tIdx}`)
+                                    }
+                                    className="flex items-start justify-between gap-3 cursor-pointer group"
+                                  >
+                                    <div className="flex items-baseline gap-2 min-w-0">
+                                      <span className="text-xs font-extrabold text-[#C41E3A] shrink-0">
+                                        {turn.speaker}:
+                                      </span>
+                                      <div className="min-w-0 space-y-0.5">
+                                        <p className="text-base sm:text-[17px] font-chinese font-bold text-[#1C1917] dark:text-white leading-relaxed group-hover:text-[#A51730] transition-colors">
+                                          <HighlightedChineseSentence
+                                            text={turn.text}
+                                            keywords={activeTopic.keywords}
+                                            highlightEnabled={true}
+                                          />
+                                        </p>
+                                        {turnPy && (
+                                          <p className="text-xs font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                            {turnPy}
+                                          </p>
+                                        )}
+                                      </div>
+                                    </div>
+                                    <span className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-[#C41E3A] flex items-center justify-center shrink-0 group-hover:bg-[#C41E3A] group-hover:text-white transition-colors">
+                                      <Volume2 className="w-3.5 h-3.5" />
                                     </span>
-                                    <p className="text-base sm:text-[17px] font-chinese font-bold text-[#1C1917] dark:text-white leading-relaxed group-hover:text-[#A51730] transition-colors">
-                                      <HighlightedChineseSentence
-                                        text={turn.text}
-                                        keywords={activeTopic.keywords}
-                                        highlightEnabled={highlightKeywords}
-                                      />
-                                    </p>
                                   </div>
-                                  <span className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-[#C41E3A] flex items-center justify-center shrink-0 group-hover:bg-[#C41E3A] group-hover:text-white transition-colors">
-                                    <Volume2 className="w-3.5 h-3.5" />
-                                  </span>
-                                </div>
-                              ))}
+                                );
+                              })}
                             </div>
                           );
                         }
+
+                        const resolvedPinyin = ensurePinyin(ex.hanzi, ex.pinyin);
 
                         return (
                           <div
@@ -580,12 +595,12 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
                                   <HighlightedChineseSentence
                                     text={ex.hanzi}
                                     keywords={activeTopic.keywords}
-                                    highlightEnabled={highlightKeywords}
+                                    highlightEnabled={true}
                                   />
                                 </p>
-                                {ex.pinyin && (
-                                  <p className="text-xs font-pinyin font-semibold text-[#C41E3A]">
-                                    {ex.pinyin}
+                                {resolvedPinyin && (
+                                  <p className="text-xs font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                    {resolvedPinyin}
                                   </p>
                                 )}
                                 {ex.meaning && (
@@ -630,83 +645,59 @@ export const GrammarStagePlayer: React.FC<GrammarStagePlayerProps> = ({
                   );
                 })()}
 
-                {/* Block Mẫu câu áp dụng */}
+                {/* Block Mẫu câu áp dụng (kèm Pinyin tự động) */}
                 {block.patterns && block.patterns.length > 0 && (
                   <div className="space-y-2.5">
-                    {block.patterns.map((sp) => (
-                      <div
-                        key={sp.sentencePatternId}
-                        onClick={() => triggerSpeak(sp.pattern, `pat-${sp.sentencePatternId}`)}
-                        className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800 border border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40 flex items-center justify-between gap-3 cursor-pointer transition-colors"
-                      >
-                        <div className="space-y-0.5 min-w-0">
-                          <p className="text-base font-chinese font-bold text-[#1C1917] dark:text-white">
-                            {sp.pattern}
-                          </p>
-                          <p className="text-xs text-[#57534E] dark:text-slate-300">
-                            {sp.explanation}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            triggerSpeak(sp.pattern, `pat-${sp.sentencePatternId}`);
-                          }}
-                          className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-[#C41E3A] hover:bg-[#C41E3A] hover:text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                    {block.patterns.map((sp) => {
+                      const patPinyin = toChinesePinyin(sp.pattern);
+                      return (
+                        <div
+                          key={sp.sentencePatternId}
+                          onClick={() => triggerSpeak(sp.pattern, `pat-${sp.sentencePatternId}`)}
+                          className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800 border border-[#EAE1D5] dark:border-slate-700 hover:border-[#C41E3A]/40 flex items-center justify-between gap-3 cursor-pointer transition-colors"
                         >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    ))}
+                          <div className="space-y-0.5 min-w-0">
+                            <p className="text-base font-chinese font-bold text-[#1C1917] dark:text-white">
+                              {sp.pattern}
+                            </p>
+                            {patPinyin && (
+                              <p className="text-xs font-pinyin font-semibold text-[#C41E3A] dark:text-rose-400">
+                                {patPinyin}
+                              </p>
+                            )}
+                            <p className="text-xs text-[#57534E] dark:text-slate-300">
+                              {sp.explanation}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              triggerSpeak(sp.pattern, `pat-${sp.sentencePatternId}`);
+                            }}
+                            className="w-9 h-9 rounded-full bg-white dark:bg-slate-900 border border-[#E6DACB] dark:border-slate-700 text-[#C41E3A] hover:bg-[#C41E3A] hover:text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                          >
+                            <Volume2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </motion.div>
             );
           })}
 
-          {/* ── THANH HÀNH ĐỘNG MỞ BLOCK TIẾP THEO / SANG PHẦN NGỮ PHÁP KẾ TIẾP ── */}
-          <div className="pt-1">
-            {hasMoreBlocks && nextBlock ? (
-              <button
-                type="button"
-                onClick={onRevealNextBlock}
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#1C1917] dark:bg-white hover:bg-[#C41E3A] dark:hover:bg-[#C41E3A] text-white dark:text-[#1C1917] dark:hover:text-white font-display font-extrabold text-sm shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer group"
-              >
-                <span className="inline-flex items-center gap-2 text-left">
-                  <span className="px-2 py-0.5 rounded-md bg-white/15 dark:bg-black/10 text-[11px] font-bold">
-                    {safeRevealedCount + 1}/{totalBlocks}
-                  </span>
-                  <span>Tiếp theo: {nextBlock.badge}</span>
-                </span>
-                <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-              </button>
-            ) : hasNextTopic && nextTopic ? (
-              <button
-                type="button"
-                onClick={onAdvanceNextTopic}
-                className="w-full py-3.5 px-5 rounded-2xl bg-[#157A57] hover:bg-[#116145] text-white font-display font-extrabold text-sm shadow-sm transition-all flex items-center justify-between gap-3 cursor-pointer group"
-              >
-                <span className="inline-flex items-center gap-2 min-w-0 text-left">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span className="truncate">
-                    Đã hiểu · Sang phần {activeTopicIdx + 2}/{totalTopics}: {nextTopic.shortTitle}
-                  </span>
-                </span>
-                <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-              </button>
-            ) : isAllGrammarCompleted ? (
-              <div className="rounded-2xl bg-[#157A57]/10 dark:bg-emerald-950/35 border border-[#157A57]/30 px-4 py-3 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#116145] dark:text-emerald-300">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-[#157A57]" />
-                  <span>
-                    Bạn đã xem xong toàn bộ {totalTopics} phần ngữ pháp của bài này! Bấm{' '}
-                    <strong className="font-extrabold">Tiếp tục</strong> bên dưới để sang chặng tiếp theo.
-                  </span>
-                </div>
-              </div>
-            ) : null}
-          </div>
+          {/* Thông báo gọn khi đã xem hết tất cả các phần ngữ pháp (nút đi tiếp đã có sẵn ở thanh dưới) */}
+          {isAllGrammarCompleted && (
+            <div className="rounded-2xl bg-[#157A57]/10 dark:bg-emerald-950/35 border border-[#157A57]/30 px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#116145] dark:text-emerald-300">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-[#157A57]" />
+              <span>
+                Đã xem xong toàn bộ {totalTopics} phần ngữ pháp. Bấm{' '}
+                <strong className="font-extrabold">Tiếp tục</strong> bên dưới để sang bước kế tiếp.
+              </span>
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>
